@@ -118,6 +118,8 @@ module Anthropic
             Anthropic::Beta::Organization::BetaStorageProfileStillRequiredErrorDetails,
             Anthropic::Beta::Organization::BetaStorageChangedConcurrentlyErrorDetails,
             Anthropic::Beta::Organization::BetaWorkspaceChangedConcurrentlyErrorDetails,
+            Anthropic::Beta::BetaReportPageTooLargeErrorDetails,
+            Anthropic::Beta::BetaTooManyReportGroupsErrorDetails,
             Anthropic::Beta::Organization::BetaSpendLimitsAdminAPIWritesNotEnabledErrorDetails,
             Anthropic::BetaUnsupportedCharsetErrorDetails,
             Anthropic::Beta::Organization::BetaPluginNameTakenErrorDetails,
@@ -697,6 +699,16 @@ module Anthropic
         WORKSPACE_CHANGED_CONCURRENTLY =
           T.let(
             :workspace_changed_concurrently,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        REPORT_PAGE_TOO_LARGE =
+          T.let(
+            :report_page_too_large,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        TOO_MANY_REPORT_GROUPS =
+          T.let(
+            :too_many_report_groups,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         SPEND_LIMITS_ADMIN_API_WRITES_NOT_ENABLED =

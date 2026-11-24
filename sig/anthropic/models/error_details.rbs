@@ -111,6 +111,8 @@ module Anthropic
       | Anthropic::Beta::Organization::BetaStorageProfileStillRequiredErrorDetails
       | Anthropic::Beta::Organization::BetaStorageChangedConcurrentlyErrorDetails
       | Anthropic::Beta::Organization::BetaWorkspaceChangedConcurrentlyErrorDetails
+      | Anthropic::Beta::BetaReportPageTooLargeErrorDetails
+      | Anthropic::Beta::BetaTooManyReportGroupsErrorDetails
       | Anthropic::Beta::Organization::BetaSpendLimitsAdminAPIWritesNotEnabledErrorDetails
       | Anthropic::BetaUnsupportedCharsetErrorDetails
       | Anthropic::Beta::Organization::BetaPluginNameTakenErrorDetails
@@ -250,6 +252,8 @@ module Anthropic
         | :storage_profile_still_required
         | :storage_changed_concurrently
         | :workspace_changed_concurrently
+        | :report_page_too_large
+        | :too_many_report_groups
         | :spend_limits_admin_api_writes_not_enabled
         | :unsupported_charset
         | :plugin_name_taken
@@ -388,6 +392,8 @@ module Anthropic
         STORAGE_PROFILE_STILL_REQUIRED: :storage_profile_still_required
         STORAGE_CHANGED_CONCURRENTLY: :storage_changed_concurrently
         WORKSPACE_CHANGED_CONCURRENTLY: :workspace_changed_concurrently
+        REPORT_PAGE_TOO_LARGE: :report_page_too_large
+        TOO_MANY_REPORT_GROUPS: :too_many_report_groups
         SPEND_LIMITS_ADMIN_API_WRITES_NOT_ENABLED: :spend_limits_admin_api_writes_not_enabled
         UNSUPPORTED_CHARSET: :unsupported_charset
         PLUGIN_NAME_TAKEN: :plugin_name_taken
@@ -819,6 +825,12 @@ module Anthropic
           | "workspace_changed_concurrently",
           field: Anthropic::Models::Beta::Organization::beta_workspace_changed_concurrently_field
         ) -> Anthropic::Beta::Organization::BetaWorkspaceChangedConcurrentlyErrorDetails
+        | (
+          error_code: :report_page_too_large | "report_page_too_large"
+        ) -> Anthropic::Beta::BetaReportPageTooLargeErrorDetails
+        | (
+          error_code: :too_many_report_groups | "too_many_report_groups"
+        ) -> Anthropic::Beta::BetaTooManyReportGroupsErrorDetails
         | (
           error_code: :spend_limits_admin_api_writes_not_enabled
           | "spend_limits_admin_api_writes_not_enabled"

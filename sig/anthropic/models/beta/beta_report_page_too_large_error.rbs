@@ -1,0 +1,11 @@
+module Anthropic
+  module Models
+    module Beta
+      class BetaReportPageTooLargeError < Anthropic::Errors::BadRequestError
+        def error_code: -> :report_page_too_large
+
+        def details: -> Anthropic::Beta::BetaReportPageTooLargeErrorDetails
+      end
+    end
+  end
+end
