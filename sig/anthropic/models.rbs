@@ -3,6 +3,10 @@ module Anthropic
 
   class APIErrorObject = Anthropic::Models::APIErrorObject
 
+  class APIKeyRequesterUnconfirmedError = Anthropic::Models::APIKeyRequesterUnconfirmedError
+
+  class APIKeyRequesterUnconfirmedErrorDetails = Anthropic::Models::APIKeyRequesterUnconfirmedErrorDetails
+
   class AssistantMessageParam = Anthropic::Models::AssistantMessageParam
 
   class AuthenticationError = Anthropic::Models::AuthenticationError

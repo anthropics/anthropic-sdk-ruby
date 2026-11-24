@@ -1,0 +1,23 @@
+# frozen_string_literal: true
+
+module Anthropic
+  module Models
+    class APIKeyRequesterUnconfirmedErrorDetails < Anthropic::Internal::Type::BaseModel
+      # @!attribute error_code
+      #
+      #   @return [Symbol, :api_key_requester_unconfirmed]
+      required :error_code, const: :api_key_requester_unconfirmed
+
+      # @!method initialize(error_code: :api_key_requester_unconfirmed)
+      #   The API could not confirm that this request came from your organization, so it
+      #   refused a change to an API key. If you were updating an API key, the key did not
+      #   change. If you were archiving a service account, it is archived, but some of its
+      #   API keys are not. If you were removing a user, they are still a member, but they
+      #   may be signed out and some of their API keys may be turned off. It is safe to
+      #   send the same request again. If the error continues, contact Anthropic support
+      #   and give them the `request_id` from this response.
+      #
+      #   @param error_code [Symbol, :api_key_requester_unconfirmed]
+    end
+  end
+end

@@ -44,6 +44,7 @@ module Anthropic
       | Anthropic::CMEKContextUnavailableErrorDetails
       | Anthropic::Organization::OrgAPIKeyLimitExceededErrorDetails
       | Anthropic::Organization::WorkspaceAPIKeyLimitExceededErrorDetails
+      | Anthropic::APIKeyRequesterUnconfirmedErrorDetails
       | Anthropic::SandboxEgressRestrictedErrorDetails
       | Anthropic::UserProfileNotFoundErrorDetails
       | Anthropic::Organization::ExternalKeyInWorkspacePolicyErrorDetails
@@ -182,6 +183,7 @@ module Anthropic
         | :cmek_context_unavailable
         | :org_api_key_limit_exceeded
         | :workspace_api_key_limit_exceeded
+        | :api_key_requester_unconfirmed
         | :sandbox_egress_restricted
         | :user_profile_not_found
         | :external_key_in_workspace_policy
@@ -319,6 +321,7 @@ module Anthropic
         CMEK_CONTEXT_UNAVAILABLE: :cmek_context_unavailable
         ORG_API_KEY_LIMIT_EXCEEDED: :org_api_key_limit_exceeded
         WORKSPACE_API_KEY_LIMIT_EXCEEDED: :workspace_api_key_limit_exceeded
+        API_KEY_REQUESTER_UNCONFIRMED: :api_key_requester_unconfirmed
         SANDBOX_EGRESS_RESTRICTED: :sandbox_egress_restricted
         USER_PROFILE_NOT_FOUND: :user_profile_not_found
         EXTERNAL_KEY_IN_WORKSPACE_POLICY: :external_key_in_workspace_policy
@@ -571,6 +574,10 @@ module Anthropic
           error_code: :workspace_api_key_limit_exceeded
           | "workspace_api_key_limit_exceeded"
         ) -> Anthropic::Organization::WorkspaceAPIKeyLimitExceededErrorDetails
+        | (
+          error_code: :api_key_requester_unconfirmed
+          | "api_key_requester_unconfirmed"
+        ) -> Anthropic::APIKeyRequesterUnconfirmedErrorDetails
         | (
           error_code: :sandbox_egress_restricted | "sandbox_egress_restricted"
         ) -> Anthropic::SandboxEgressRestrictedErrorDetails

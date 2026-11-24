@@ -111,6 +111,7 @@ module Anthropic
         [400, "workspace_policy_violation"] => Anthropic::Models::Organization::WorkspacePolicyViolationError,
         [402, "linked_organization_billing_unavailable"] => Anthropic::Models::LinkedOrganizationBillingUnavailableError,
         [402, "linked_organization_spend_limit_reached"] => Anthropic::Models::LinkedOrganizationSpendLimitReachedError,
+        [403, "api_key_requester_unconfirmed"] => Anthropic::Models::APIKeyRequesterUnconfirmedError,
         [403, "api_key_scope_missing"] => Anthropic::Models::Beta::Organization::BetaAPIKeyScopeMissingError,
         [403, "cannot_sign_out_managed_member"] => Anthropic::Models::Beta::Organization::BetaCannotSignOutManagedMemberError,
         [403, "cannot_sign_out_membership_admin"] => Anthropic::Models::Beta::Organization::BetaCannotSignOutMembershipAdminError,

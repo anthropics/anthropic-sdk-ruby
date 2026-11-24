@@ -43,6 +43,10 @@ module Anthropic
 
   APIErrorObject = Anthropic::Models::APIErrorObject
 
+  APIKeyRequesterUnconfirmedError = Anthropic::Models::APIKeyRequesterUnconfirmedError
+
+  APIKeyRequesterUnconfirmedErrorDetails = Anthropic::Models::APIKeyRequesterUnconfirmedErrorDetails
+
   AssistantMessageParam = Anthropic::Models::AssistantMessageParam
 
   AuthenticationError = Anthropic::Models::AuthenticationError

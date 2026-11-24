@@ -51,6 +51,7 @@ module Anthropic
             Anthropic::CMEKContextUnavailableErrorDetails,
             Anthropic::Organization::OrgAPIKeyLimitExceededErrorDetails,
             Anthropic::Organization::WorkspaceAPIKeyLimitExceededErrorDetails,
+            Anthropic::APIKeyRequesterUnconfirmedErrorDetails,
             Anthropic::SandboxEgressRestrictedErrorDetails,
             Anthropic::UserProfileNotFoundErrorDetails,
             Anthropic::Organization::ExternalKeyInWorkspacePolicyErrorDetails,
@@ -361,6 +362,11 @@ module Anthropic
         WORKSPACE_API_KEY_LIMIT_EXCEEDED =
           T.let(
             :workspace_api_key_limit_exceeded,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        API_KEY_REQUESTER_UNCONFIRMED =
+          T.let(
+            :api_key_requester_unconfirmed,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         SANDBOX_EGRESS_RESTRICTED =
