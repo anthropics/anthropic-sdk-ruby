@@ -71,6 +71,7 @@ module Anthropic
             Anthropic::Organization::ExternalKeyChangedErrorDetails,
             Anthropic::Organization::WorkspaceCreatedIncompleteErrorDetails,
             Anthropic::Organization::StorageProfileMismatchErrorDetails,
+            Anthropic::Organization::UserProfileClearedErrorDetails,
             Anthropic::ChangeOutcomeUnknownErrorDetails,
             Anthropic::Organization::StorageAttachedDuringArchiveErrorDetails,
             Anthropic::Organization::WorkspaceMemberLimitExceededErrorDetails,
@@ -464,6 +465,11 @@ module Anthropic
         STORAGE_PROFILE_MISMATCH =
           T.let(
             :storage_profile_mismatch,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        USER_PROFILE_CLEARED =
+          T.let(
+            :user_profile_cleared,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         CHANGE_OUTCOME_UNKNOWN =

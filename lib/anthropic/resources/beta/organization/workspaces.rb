@@ -155,6 +155,7 @@ module Anthropic
           # @raise [Anthropic::Models::Beta::Organization::BetaStorageProfileStillRequiredError]
           # @raise [Anthropic::Models::Beta::Organization::BetaStorageVerificationFailedError]
           # @raise [Anthropic::Models::Beta::Organization::BetaTranscriptsStorageRequiredError]
+          # @raise [Anthropic::Models::Organization::UserProfileClearedError]
           # @raise [Anthropic::Models::UserProfileNotFoundError]
           # @raise [Anthropic::Models::Organization::WorkspacePolicyViolationError]
           # @raise [Anthropic::Models::SandboxEgressRestrictedError]

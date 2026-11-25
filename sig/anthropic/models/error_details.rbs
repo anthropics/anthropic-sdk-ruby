@@ -64,6 +64,7 @@ module Anthropic
       | Anthropic::Organization::ExternalKeyChangedErrorDetails
       | Anthropic::Organization::WorkspaceCreatedIncompleteErrorDetails
       | Anthropic::Organization::StorageProfileMismatchErrorDetails
+      | Anthropic::Organization::UserProfileClearedErrorDetails
       | Anthropic::ChangeOutcomeUnknownErrorDetails
       | Anthropic::Organization::StorageAttachedDuringArchiveErrorDetails
       | Anthropic::Organization::WorkspaceMemberLimitExceededErrorDetails
@@ -205,6 +206,7 @@ module Anthropic
         | :external_key_changed
         | :workspace_created_incomplete
         | :storage_profile_mismatch
+        | :user_profile_cleared
         | :change_outcome_unknown
         | :storage_attached_during_archive
         | :workspace_member_limit_exceeded
@@ -345,6 +347,7 @@ module Anthropic
         EXTERNAL_KEY_CHANGED: :external_key_changed
         WORKSPACE_CREATED_INCOMPLETE: :workspace_created_incomplete
         STORAGE_PROFILE_MISMATCH: :storage_profile_mismatch
+        USER_PROFILE_CLEARED: :user_profile_cleared
         CHANGE_OUTCOME_UNKNOWN: :change_outcome_unknown
         STORAGE_ATTACHED_DURING_ARCHIVE: :storage_attached_during_archive
         WORKSPACE_MEMBER_LIMIT_EXCEEDED: :workspace_member_limit_exceeded
@@ -653,6 +656,9 @@ module Anthropic
           error_code: :storage_profile_mismatch | "storage_profile_mismatch",
           field: String
         ) -> Anthropic::Organization::StorageProfileMismatchErrorDetails
+        | (
+          error_code: :user_profile_cleared | "user_profile_cleared"
+        ) -> Anthropic::Organization::UserProfileClearedErrorDetails
         | (
           error_code: :change_outcome_unknown | "change_outcome_unknown"
         ) -> Anthropic::ChangeOutcomeUnknownErrorDetails

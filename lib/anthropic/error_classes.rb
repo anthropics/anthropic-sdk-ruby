@@ -105,6 +105,7 @@ module Anthropic
         [400, "transcripts_storage_required"] => Anthropic::Models::Beta::Organization::BetaTranscriptsStorageRequiredError,
         [400, "unsupported_charset"] => Anthropic::Models::BetaUnsupportedCharsetError,
         [400, "unsupported_region"] => Anthropic::Models::Beta::Organization::BetaUnsupportedRegionError,
+        [400, "user_profile_cleared"] => Anthropic::Models::Organization::UserProfileClearedError,
         [400, "user_profile_not_found"] => Anthropic::Models::UserProfileNotFoundError,
         [400, "user_profile_required"] => Anthropic::Models::UserProfileRequiredError,
         [400, "workspace_api_key_limit_exceeded"] => Anthropic::Models::Organization::WorkspaceAPIKeyLimitExceededError,

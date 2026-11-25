@@ -1,0 +1,16 @@
+module Anthropic
+  module Models
+    module Organization
+      type user_profile_cleared_error_details =
+        { error_code: :user_profile_cleared }
+
+      class UserProfileClearedErrorDetails < Anthropic::Internal::Type::BaseModel
+        attr_accessor error_code: :user_profile_cleared
+
+        def initialize: (?error_code: :user_profile_cleared) -> void
+
+        def to_hash: -> { error_code: :user_profile_cleared }
+      end
+    end
+  end
+end

@@ -110,6 +110,7 @@ module Anthropic
         # @raise [Anthropic::Models::Organization::ExternalKeyValidationTimedOutError]
         # @raise [Anthropic::Models::Organization::KeyProfileMismatchError]
         # @raise [Anthropic::Models::Organization::StorageProfileMismatchError]
+        # @raise [Anthropic::Models::Organization::UserProfileClearedError]
         # @raise [Anthropic::Models::UserProfileNotFoundError]
         # @raise [Anthropic::Models::Organization::WorkspacePolicyViolationError]
         # @raise [Anthropic::Models::SandboxEgressRestrictedError]
