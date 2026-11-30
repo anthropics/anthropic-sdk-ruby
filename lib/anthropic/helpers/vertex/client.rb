@@ -195,6 +195,9 @@ module Anthropic
           if path.start_with?("v1/user_profiles")
             raise NotImplementedError.new("Managing user profiles is not supported on Vertex.")
           end
+          if path.start_with?("v1/organizations")
+            raise NotImplementedError.new("Managing an organization is not supported on Vertex.")
+          end
 
           super
         end

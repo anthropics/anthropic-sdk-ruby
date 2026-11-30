@@ -813,6 +813,18 @@ class Anthropic::Test::BedrockClientTest < Minitest::Test
     end
   end
 
+  def test_organization_routes_raise_before_sending
+    client = make_client
+    [
+      -> { client.organization.users.list },
+      -> { client.beta.organization.providers.google.projects.data_controls.retrieve("123") }
+    ].each do |call|
+      err = assert_raises(NotImplementedError, &call)
+      assert_equal("Managing an organization is not supported on Bedrock.", err.message)
+    end
+    assert_not_requested(:any, /./)
+  end
+
   # First-party static env keys must never fold into a Bedrock client.
   def test_does_not_fold_env_static_keys
     original = %w[ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN].to_h { [_1, ENV.fetch(_1, nil)] }

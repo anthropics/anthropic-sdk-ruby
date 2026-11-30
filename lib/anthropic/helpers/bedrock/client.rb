@@ -326,6 +326,8 @@ module Anthropic
             raise NotImplementedError.new(message)
           in %r{^v1/user_profiles}
             raise NotImplementedError.new("User profiles are not supported on Bedrock.")
+          in %r{^v1/organizations}
+            raise NotImplementedError.new("Managing an organization is not supported on Bedrock.")
           else
           end
         end

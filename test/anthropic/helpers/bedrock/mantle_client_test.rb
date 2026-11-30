@@ -585,6 +585,17 @@ class Anthropic::Test::BedrockMantleClientTest < Minitest::Test
     assert_raises(NotImplementedError) { client.user_profiles }
   end
 
+  def test_organization_raises_not_implemented
+    client = Anthropic::BedrockMantleClient.new(api_key: "sk-ant-xxx", base_url: "http://localhost")
+    err = assert_raises(NotImplementedError) { client.organization.users.list }
+    assert_equal(
+      "Organization management is not supported on Bedrock Mantle. " \
+      "Only Messages (/v1/messages) is supported.",
+      err.message
+    )
+    assert_not_requested(:any, /./)
+  end
+
   def test_beta_user_profiles_raises_not_implemented
     client = Anthropic::BedrockMantleClient.new(api_key: "sk-ant-xxx", base_url: "http://localhost")
     assert_raises(NotImplementedError) { client.beta.user_profiles }

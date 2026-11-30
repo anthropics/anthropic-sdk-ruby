@@ -141,6 +141,13 @@ module Anthropic
                 "Only Messages (/v1/messages) is supported."
         end
 
+        # Organization management is not supported on Bedrock Mantle. Only Messages (/v1/messages) is supported.
+        def organization
+          raise NotImplementedError,
+                "Organization management is not supported on Bedrock Mantle. " \
+                "Only Messages (/v1/messages) is supported."
+        end
+
         # @api private
         #
         # @return [Hash{String=>String}]
