@@ -23,7 +23,7 @@ module Anthropic
       #   anthropic  = Anthropic::Client.new
       #
       #   runner = anthropic.beta.messages.tool_runner(
-      #     model: "claude-sonnet-4-5",
+      #     model: "claude-sonnet-5-5",
       #     max_tokens: 1024,
       #     messages: [{role: "user", content: "Use the available tools"}],
       #     tools: Anthropic::Mcp.tools(mcp_client.tools, mcp_client)

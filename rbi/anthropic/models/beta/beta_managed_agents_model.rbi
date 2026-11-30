@@ -140,20 +140,6 @@ module Anthropic
             :"claude-opus-4-5-20251101",
             Anthropic::Beta::BetaManagedAgentsModel::TaggedSymbol
           )
-
-        # High-performance model for agents and coding
-        CLAUDE_SONNET_4_5 =
-          T.let(
-            :"claude-sonnet-4-5",
-            Anthropic::Beta::BetaManagedAgentsModel::TaggedSymbol
-          )
-
-        # High-performance model for agents and coding
-        CLAUDE_SONNET_4_5_20250929 =
-          T.let(
-            :"claude-sonnet-4-5-20250929",
-            Anthropic::Beta::BetaManagedAgentsModel::TaggedSymbol
-          )
       end
     end
   end

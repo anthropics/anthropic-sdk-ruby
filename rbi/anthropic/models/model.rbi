@@ -93,14 +93,6 @@ module Anthropic
       # Powerful intelligence for long-running agents and coding
       CLAUDE_OPUS_4_5_20251101 =
         T.let(:"claude-opus-4-5-20251101", Anthropic::Model::TaggedSymbol)
-
-      # High-performance model for agents and coding
-      CLAUDE_SONNET_4_5 =
-        T.let(:"claude-sonnet-4-5", Anthropic::Model::TaggedSymbol)
-
-      # High-performance model for agents and coding
-      CLAUDE_SONNET_4_5_20250929 =
-        T.let(:"claude-sonnet-4-5-20250929", Anthropic::Model::TaggedSymbol)
     end
   end
 end
