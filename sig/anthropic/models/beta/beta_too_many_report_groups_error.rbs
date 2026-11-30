@@ -1,0 +1,11 @@
+module Anthropic
+  module Models
+    module Beta
+      class BetaTooManyReportGroupsError < Anthropic::Errors::BadRequestError
+        def error_code: -> :too_many_report_groups
+
+        def details: -> Anthropic::Beta::BetaTooManyReportGroupsErrorDetails
+      end
+    end
+  end
+end

@@ -1,0 +1,14 @@
+module Anthropic
+  module Models
+    type api_key_requester_unconfirmed_error_details =
+      { error_code: :api_key_requester_unconfirmed }
+
+    class APIKeyRequesterUnconfirmedErrorDetails < Anthropic::Internal::Type::BaseModel
+      attr_accessor error_code: :api_key_requester_unconfirmed
+
+      def initialize: (?error_code: :api_key_requester_unconfirmed) -> void
+
+      def to_hash: -> { error_code: :api_key_requester_unconfirmed }
+    end
+  end
+end

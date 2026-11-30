@@ -77,6 +77,10 @@ module Anthropic
         def user_profiles
         end
 
+        sig { returns(T.noreturn) }
+        def organization
+        end
+
         # @api private
         sig { override.returns(Anthropic::Middleware::Entry) }
         private def provider_middleware

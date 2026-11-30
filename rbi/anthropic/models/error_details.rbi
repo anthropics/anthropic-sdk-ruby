@@ -51,6 +51,7 @@ module Anthropic
             Anthropic::CMEKContextUnavailableErrorDetails,
             Anthropic::Organization::OrgAPIKeyLimitExceededErrorDetails,
             Anthropic::Organization::WorkspaceAPIKeyLimitExceededErrorDetails,
+            Anthropic::APIKeyRequesterUnconfirmedErrorDetails,
             Anthropic::SandboxEgressRestrictedErrorDetails,
             Anthropic::UserProfileNotFoundErrorDetails,
             Anthropic::Organization::ExternalKeyInWorkspacePolicyErrorDetails,
@@ -70,6 +71,7 @@ module Anthropic
             Anthropic::Organization::ExternalKeyChangedErrorDetails,
             Anthropic::Organization::WorkspaceCreatedIncompleteErrorDetails,
             Anthropic::Organization::StorageProfileMismatchErrorDetails,
+            Anthropic::Organization::UserProfileClearedErrorDetails,
             Anthropic::ChangeOutcomeUnknownErrorDetails,
             Anthropic::Organization::StorageAttachedDuringArchiveErrorDetails,
             Anthropic::Organization::WorkspaceMemberLimitExceededErrorDetails,
@@ -117,6 +119,8 @@ module Anthropic
             Anthropic::Beta::Organization::BetaStorageProfileStillRequiredErrorDetails,
             Anthropic::Beta::Organization::BetaStorageChangedConcurrentlyErrorDetails,
             Anthropic::Beta::Organization::BetaWorkspaceChangedConcurrentlyErrorDetails,
+            Anthropic::Beta::BetaReportPageTooLargeErrorDetails,
+            Anthropic::Beta::BetaTooManyReportGroupsErrorDetails,
             Anthropic::Beta::Organization::BetaSpendLimitsAdminAPIWritesNotEnabledErrorDetails,
             Anthropic::BetaUnsupportedCharsetErrorDetails,
             Anthropic::Beta::Organization::BetaPluginNameTakenErrorDetails,
@@ -363,6 +367,11 @@ module Anthropic
             :workspace_api_key_limit_exceeded,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
+        API_KEY_REQUESTER_UNCONFIRMED =
+          T.let(
+            :api_key_requester_unconfirmed,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
         SANDBOX_EGRESS_RESTRICTED =
           T.let(
             :sandbox_egress_restricted,
@@ -456,6 +465,11 @@ module Anthropic
         STORAGE_PROFILE_MISMATCH =
           T.let(
             :storage_profile_mismatch,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        USER_PROFILE_CLEARED =
+          T.let(
+            :user_profile_cleared,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         CHANGE_OUTCOME_UNKNOWN =
@@ -691,6 +705,16 @@ module Anthropic
         WORKSPACE_CHANGED_CONCURRENTLY =
           T.let(
             :workspace_changed_concurrently,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        REPORT_PAGE_TOO_LARGE =
+          T.let(
+            :report_page_too_large,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        TOO_MANY_REPORT_GROUPS =
+          T.let(
+            :too_many_report_groups,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         SPEND_LIMITS_ADMIN_API_WRITES_NOT_ENABLED =

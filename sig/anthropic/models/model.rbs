@@ -21,8 +21,6 @@ module Anthropic
       | :"claude-haiku-4-5-20251001"
       | :"claude-opus-4-5"
       | :"claude-opus-4-5-20251101"
-      | :"claude-sonnet-4-5"
-      | :"claude-sonnet-4-5-20250929"
       | String
 
     module Model
@@ -87,12 +85,6 @@ module Anthropic
 
       # Powerful intelligence for long-running agents and coding
       CLAUDE_OPUS_4_5_20251101: :"claude-opus-4-5-20251101"
-
-      # High-performance model for agents and coding
-      CLAUDE_SONNET_4_5: :"claude-sonnet-4-5"
-
-      # High-performance model for agents and coding
-      CLAUDE_SONNET_4_5_20250929: :"claude-sonnet-4-5-20250929"
     end
   end
 end

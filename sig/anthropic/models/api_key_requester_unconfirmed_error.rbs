@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class APIKeyRequesterUnconfirmedError < Anthropic::Errors::PermissionDeniedError
+      def error_code: -> :api_key_requester_unconfirmed
+
+      def details: -> Anthropic::APIKeyRequesterUnconfirmedErrorDetails
+    end
+  end
+end

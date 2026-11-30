@@ -110,6 +110,7 @@ module Anthropic
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
           # @raise [Anthropic::Models::Organization::CannotRemoveLastMemberError]
+          # @raise [Anthropic::Models::APIKeyRequesterUnconfirmedError]
           # @raise [Anthropic::Models::SandboxEgressRestrictedError]
           # @raise [Anthropic::Models::ConcurrentMembershipChangeError]
           #

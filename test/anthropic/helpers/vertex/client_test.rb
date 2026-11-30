@@ -690,6 +690,18 @@ class Anthropic::Test::VertexClientTest < Minitest::Test
     end
   end
 
+  def test_organization_routes_raise_before_sending
+    client = Anthropic::VertexClient.new(region: "us-east5", project_id: "proj")
+    [
+      -> { client.organization.users.list },
+      -> { client.beta.organization.providers.google.projects.data_controls.retrieve("123") }
+    ].each do |call|
+      err = assert_raises(NotImplementedError, &call)
+      assert_equal("Managing an organization is not supported on Vertex.", err.message)
+    end
+    assert_not_requested(:any, /./)
+  end
+
   def test_messages_send_the_user_profile_id_header
     base = "https://us-east5-aiplatform.googleapis.com/v1/projects/proj/locations/us-east5/" \
            "publishers/anthropic/models"

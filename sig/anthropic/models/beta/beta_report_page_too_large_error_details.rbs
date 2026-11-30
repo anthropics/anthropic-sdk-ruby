@@ -1,0 +1,18 @@
+module Anthropic
+  module Models
+    class BetaReportPageTooLargeErrorDetails = Beta::BetaReportPageTooLargeErrorDetails
+
+    module Beta
+      type beta_report_page_too_large_error_details =
+        { error_code: :report_page_too_large }
+
+      class BetaReportPageTooLargeErrorDetails < Anthropic::Internal::Type::BaseModel
+        attr_accessor error_code: :report_page_too_large
+
+        def initialize: (?error_code: :report_page_too_large) -> void
+
+        def to_hash: -> { error_code: :report_page_too_large }
+      end
+    end
+  end
+end

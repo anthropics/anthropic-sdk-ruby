@@ -44,6 +44,7 @@ module Anthropic
       | Anthropic::CMEKContextUnavailableErrorDetails
       | Anthropic::Organization::OrgAPIKeyLimitExceededErrorDetails
       | Anthropic::Organization::WorkspaceAPIKeyLimitExceededErrorDetails
+      | Anthropic::APIKeyRequesterUnconfirmedErrorDetails
       | Anthropic::SandboxEgressRestrictedErrorDetails
       | Anthropic::UserProfileNotFoundErrorDetails
       | Anthropic::Organization::ExternalKeyInWorkspacePolicyErrorDetails
@@ -63,6 +64,7 @@ module Anthropic
       | Anthropic::Organization::ExternalKeyChangedErrorDetails
       | Anthropic::Organization::WorkspaceCreatedIncompleteErrorDetails
       | Anthropic::Organization::StorageProfileMismatchErrorDetails
+      | Anthropic::Organization::UserProfileClearedErrorDetails
       | Anthropic::ChangeOutcomeUnknownErrorDetails
       | Anthropic::Organization::StorageAttachedDuringArchiveErrorDetails
       | Anthropic::Organization::WorkspaceMemberLimitExceededErrorDetails
@@ -110,6 +112,8 @@ module Anthropic
       | Anthropic::Beta::Organization::BetaStorageProfileStillRequiredErrorDetails
       | Anthropic::Beta::Organization::BetaStorageChangedConcurrentlyErrorDetails
       | Anthropic::Beta::Organization::BetaWorkspaceChangedConcurrentlyErrorDetails
+      | Anthropic::Beta::BetaReportPageTooLargeErrorDetails
+      | Anthropic::Beta::BetaTooManyReportGroupsErrorDetails
       | Anthropic::Beta::Organization::BetaSpendLimitsAdminAPIWritesNotEnabledErrorDetails
       | Anthropic::BetaUnsupportedCharsetErrorDetails
       | Anthropic::Beta::Organization::BetaPluginNameTakenErrorDetails
@@ -182,6 +186,7 @@ module Anthropic
         | :cmek_context_unavailable
         | :org_api_key_limit_exceeded
         | :workspace_api_key_limit_exceeded
+        | :api_key_requester_unconfirmed
         | :sandbox_egress_restricted
         | :user_profile_not_found
         | :external_key_in_workspace_policy
@@ -201,6 +206,7 @@ module Anthropic
         | :external_key_changed
         | :workspace_created_incomplete
         | :storage_profile_mismatch
+        | :user_profile_cleared
         | :change_outcome_unknown
         | :storage_attached_during_archive
         | :workspace_member_limit_exceeded
@@ -248,6 +254,8 @@ module Anthropic
         | :storage_profile_still_required
         | :storage_changed_concurrently
         | :workspace_changed_concurrently
+        | :report_page_too_large
+        | :too_many_report_groups
         | :spend_limits_admin_api_writes_not_enabled
         | :unsupported_charset
         | :plugin_name_taken
@@ -319,6 +327,7 @@ module Anthropic
         CMEK_CONTEXT_UNAVAILABLE: :cmek_context_unavailable
         ORG_API_KEY_LIMIT_EXCEEDED: :org_api_key_limit_exceeded
         WORKSPACE_API_KEY_LIMIT_EXCEEDED: :workspace_api_key_limit_exceeded
+        API_KEY_REQUESTER_UNCONFIRMED: :api_key_requester_unconfirmed
         SANDBOX_EGRESS_RESTRICTED: :sandbox_egress_restricted
         USER_PROFILE_NOT_FOUND: :user_profile_not_found
         EXTERNAL_KEY_IN_WORKSPACE_POLICY: :external_key_in_workspace_policy
@@ -338,6 +347,7 @@ module Anthropic
         EXTERNAL_KEY_CHANGED: :external_key_changed
         WORKSPACE_CREATED_INCOMPLETE: :workspace_created_incomplete
         STORAGE_PROFILE_MISMATCH: :storage_profile_mismatch
+        USER_PROFILE_CLEARED: :user_profile_cleared
         CHANGE_OUTCOME_UNKNOWN: :change_outcome_unknown
         STORAGE_ATTACHED_DURING_ARCHIVE: :storage_attached_during_archive
         WORKSPACE_MEMBER_LIMIT_EXCEEDED: :workspace_member_limit_exceeded
@@ -385,6 +395,8 @@ module Anthropic
         STORAGE_PROFILE_STILL_REQUIRED: :storage_profile_still_required
         STORAGE_CHANGED_CONCURRENTLY: :storage_changed_concurrently
         WORKSPACE_CHANGED_CONCURRENTLY: :workspace_changed_concurrently
+        REPORT_PAGE_TOO_LARGE: :report_page_too_large
+        TOO_MANY_REPORT_GROUPS: :too_many_report_groups
         SPEND_LIMITS_ADMIN_API_WRITES_NOT_ENABLED: :spend_limits_admin_api_writes_not_enabled
         UNSUPPORTED_CHARSET: :unsupported_charset
         PLUGIN_NAME_TAKEN: :plugin_name_taken
@@ -572,6 +584,10 @@ module Anthropic
           | "workspace_api_key_limit_exceeded"
         ) -> Anthropic::Organization::WorkspaceAPIKeyLimitExceededErrorDetails
         | (
+          error_code: :api_key_requester_unconfirmed
+          | "api_key_requester_unconfirmed"
+        ) -> Anthropic::APIKeyRequesterUnconfirmedErrorDetails
+        | (
           error_code: :sandbox_egress_restricted | "sandbox_egress_restricted"
         ) -> Anthropic::SandboxEgressRestrictedErrorDetails
         | (
@@ -640,6 +656,9 @@ module Anthropic
           error_code: :storage_profile_mismatch | "storage_profile_mismatch",
           field: String
         ) -> Anthropic::Organization::StorageProfileMismatchErrorDetails
+        | (
+          error_code: :user_profile_cleared | "user_profile_cleared"
+        ) -> Anthropic::Organization::UserProfileClearedErrorDetails
         | (
           error_code: :change_outcome_unknown | "change_outcome_unknown"
         ) -> Anthropic::ChangeOutcomeUnknownErrorDetails
@@ -812,6 +831,12 @@ module Anthropic
           | "workspace_changed_concurrently",
           field: Anthropic::Models::Beta::Organization::beta_workspace_changed_concurrently_field
         ) -> Anthropic::Beta::Organization::BetaWorkspaceChangedConcurrentlyErrorDetails
+        | (
+          error_code: :report_page_too_large | "report_page_too_large"
+        ) -> Anthropic::Beta::BetaReportPageTooLargeErrorDetails
+        | (
+          error_code: :too_many_report_groups | "too_many_report_groups"
+        ) -> Anthropic::Beta::BetaTooManyReportGroupsErrorDetails
         | (
           error_code: :spend_limits_admin_api_writes_not_enabled
           | "spend_limits_admin_api_writes_not_enabled"
