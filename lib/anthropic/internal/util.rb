@@ -961,8 +961,9 @@ module Anthropic
                 current = {}
               in /^:/
                 next
-              in /^([^:]+):\s?(.*)$/
-                field, value = Regexp.last_match.captures
+              in /^([^:]+):\s?/
+                field = Regexp.last_match(1)
+                value = Regexp.last_match.post_match
                 case field
                 in "event"
                   current.merge!(event: value)
