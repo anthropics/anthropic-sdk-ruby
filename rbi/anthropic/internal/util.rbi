@@ -268,6 +268,11 @@ module Anthropic
         end
 
         # @api private
+        sig { returns(T.nilable(T::Boolean)) }
+        def failed?
+        end
+
+        # @api private
         sig { void }
         def close
         end

@@ -174,9 +174,12 @@ module Anthropic
         #
         #   @option request [Float] :deadline
         #
+        #   @option request [Float] :timeout
+        #
         # @return [Array(Integer, Net::HTTPResponse, Enumerable<String>)]
         def execute(request)
-          url, deadline = request.fetch_values(:url, :deadline)
+          url, deadline, timeout = request.fetch_values(:url, :deadline, :timeout)
+          host = "#{url.host}#{":#{url.port}" unless url.port == url.default_port}"
 
           req = nil
           finished = false
@@ -229,9 +232,25 @@ module Anthropic
               end
             end
           rescue Timeout::Error
-            raise Anthropic::Errors::APITimeoutError.new(url: url, request: req)
-          rescue StandardError
-            raise Anthropic::Errors::APIConnectionError.new(url: url, request: req)
+            message = "Request to #{host} timed out after #{timeout.to_s.delete_suffix('.0')}s"
+            raise Anthropic::Errors::APITimeoutError.new(url: url, request: req, message: message)
+          rescue StandardError => e
+            if req&.body_stream&.failed?
+              raise Anthropic::Errors::APIConnectionError.new(url: url, request: req)
+            end
+
+            e = e.cause until e.cause.nil?
+            reason =
+              case e
+              when SystemCallError, SocketError, IOError, OpenSSL::SSL::SSLError,
+                   Net::ProtocolError, Net::HTTPBadResponse, Net::HTTPHeaderSyntaxError
+                e.message
+              else
+                # Other errors can print their input: NoMatchingPatternError's text is the whole request body.
+                e.class
+              end
+            message = "Connection#{" to #{host}" unless host.empty?} failed: #{reason}"
+            raise Anthropic::Errors::APIConnectionError.new(url: url, request: req, message: message)
           ensure
             OpenTelemetry::Context.detach(token) unless token.nil?
           end
@@ -267,7 +286,16 @@ module Anthropic
         end
 
         define_sorbet_constant!(:Request) do
-          T.type_alias { {method: Symbol, url: URI::Generic, headers: T::Hash[String, String], body: T.anything, deadline: Float} }
+          T.type_alias do
+            {
+              method: Symbol,
+              url: URI::Generic,
+              headers: T::Hash[String, String],
+              body: T.anything,
+              deadline: Float,
+              timeout: Float
+            }
+          end
         end
       end
     end

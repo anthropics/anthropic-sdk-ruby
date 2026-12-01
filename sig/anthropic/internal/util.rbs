@@ -92,6 +92,8 @@ module Anthropic
       class ReadIOAdapter
         def close?: -> bool?
 
+        def failed?: -> bool?
+
         def close: -> void
 
         private def read_enum: (Integer? max_len) -> String?

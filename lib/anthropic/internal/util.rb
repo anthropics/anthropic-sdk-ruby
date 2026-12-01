@@ -461,6 +461,11 @@ module Anthropic
         def close? = @closing
 
         # @api private
+        #
+        # @return [Boolean, nil]
+        def failed? = @failed
+
+        # @api private
         def close
           case @stream
           in Enumerator
@@ -520,6 +525,9 @@ module Anthropic
             end
           end
             .tap(&@blk)
+        rescue StandardError
+          @failed = true
+          raise
         end
 
         # @api private

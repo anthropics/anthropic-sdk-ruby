@@ -622,7 +622,8 @@ module Anthropic
               url: r.url,
               headers: enc_headers,
               body: encoded,
-              deadline: Anthropic::Internal::Util.monotonic_secs + timeout
+              deadline: Anthropic::Internal::Util.monotonic_secs + timeout,
+              timeout: timeout
             }
             http_status, raw, body = @requester.execute(input)
             attempt_body = body
