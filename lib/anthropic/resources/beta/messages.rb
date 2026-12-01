@@ -169,6 +169,7 @@ module Anthropic
         # @raise [Anthropic::Models::EnforcedSpendLimitReachedError]
         # @raise [Anthropic::Models::RampLimitExceededError]
         # @raise [Anthropic::Models::CMEKKeyUnreachableError]
+        # @raise [Anthropic::Models::StorageNotReadyError]
         # @raise [Anthropic::Models::CompactionUnavailableError]
         #
         # @return [Anthropic::Models::Beta::BetaMessage]
@@ -328,6 +329,7 @@ module Anthropic
         # @raise [Anthropic::Models::EnforcedSpendLimitReachedError]
         # @raise [Anthropic::Models::RampLimitExceededError]
         # @raise [Anthropic::Models::CMEKKeyUnreachableError]
+        # @raise [Anthropic::Models::StorageNotReadyError]
         # @raise [Anthropic::Models::CompactionUnavailableError]
         #
         # @return [Anthropic::Internal::Type::BaseStream<Anthropic::Models::Beta::BetaRawMessageStartEvent, Anthropic::Models::Beta::BetaRawMessageDeltaEvent, Anthropic::Models::Beta::BetaRawMessageStopEvent, Anthropic::Models::Beta::BetaRawContentBlockStartEvent, Anthropic::Models::Beta::BetaRawContentBlockDeltaEvent, Anthropic::Models::Beta::BetaRawContentBlockStopEvent>]
@@ -560,6 +562,7 @@ module Anthropic
         # @raise [Anthropic::Models::EnforcedSpendLimitReachedError]
         # @raise [Anthropic::Models::RampLimitExceededError]
         # @raise [Anthropic::Models::CMEKKeyUnreachableError]
+        # @raise [Anthropic::Models::StorageNotReadyError]
         # @raise [Anthropic::Models::CompactionUnavailableError]
         #
         # @return [Anthropic::Helpers::Streaming::MessageStream]

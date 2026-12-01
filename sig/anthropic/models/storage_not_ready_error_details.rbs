@@ -1,0 +1,13 @@
+module Anthropic
+  module Models
+    type storage_not_ready_error_details = { error_code: :storage_not_ready }
+
+    class StorageNotReadyErrorDetails < Anthropic::Internal::Type::BaseModel
+      attr_accessor error_code: :storage_not_ready
+
+      def initialize: (?error_code: :storage_not_ready) -> void
+
+      def to_hash: -> { error_code: :storage_not_ready }
+    end
+  end
+end

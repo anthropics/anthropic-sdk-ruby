@@ -159,6 +159,7 @@ module Anthropic
         [503, "cmek_context_unavailable"] => Anthropic::Models::CMEKContextUnavailableError,
         [503, "cmek_key_unreachable"] => Anthropic::Models::CMEKKeyUnreachableError,
         [503, "registration_pending"] => Anthropic::Models::Beta::Organization::BetaRegistrationPendingError,
+        [503, "storage_not_ready"] => Anthropic::Models::StorageNotReadyError,
         [503, "workspace_created_incomplete"] => Anthropic::Models::Organization::WorkspaceCreatedIncompleteError,
         [529, "compaction_unavailable"] => Anthropic::Models::CompactionUnavailableError
       }.freeze

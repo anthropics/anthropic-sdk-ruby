@@ -936,6 +936,10 @@ module Anthropic
 
   StopReason = Anthropic::Models::StopReason
 
+  StorageNotReadyError = Anthropic::Models::StorageNotReadyError
+
+  StorageNotReadyErrorDetails = Anthropic::Models::StorageNotReadyErrorDetails
+
   StorageQuotaExceededError = Anthropic::Models::StorageQuotaExceededError
 
   StorageQuotaExceededErrorDetails = Anthropic::Models::StorageQuotaExceededErrorDetails

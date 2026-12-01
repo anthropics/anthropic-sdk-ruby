@@ -43,6 +43,7 @@ module Anthropic
             Anthropic::EnforcedSpendLimitReachedErrorDetails,
             Anthropic::RampLimitExceededErrorDetails,
             Anthropic::CMEKKeyUnreachableErrorDetails,
+            Anthropic::StorageNotReadyErrorDetails,
             Anthropic::CompactionUnavailableErrorDetails,
             Anthropic::WorkspaceHumanReviewDisabledErrorDetails,
             Anthropic::StorageQuotaExceededErrorDetails,
@@ -328,6 +329,11 @@ module Anthropic
         CMEK_KEY_UNREACHABLE =
           T.let(
             :cmek_key_unreachable,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        STORAGE_NOT_READY =
+          T.let(
+            :storage_not_ready,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         COMPACTION_UNAVAILABLE =
