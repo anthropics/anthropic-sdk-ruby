@@ -256,6 +256,13 @@ module Anthropic
           end
           # rubocop:enable Metrics/BlockLength
 
+          # The enumerator runs in a fiber of its own, so an error raised there has none of the caller's frames.
+          enum.define_singleton_method(:next) do
+            super()
+          rescue Anthropic::Errors::APIConnectionError => e
+            raise e.class.new(url: url, request: req, message: e.message), cause: e.cause
+          end
+
           _, response = enum.next
           body = Anthropic::Internal::Util.fused_enum(enum, external: true) do
             finished = true

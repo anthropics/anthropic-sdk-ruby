@@ -509,6 +509,7 @@ class AnthropicTest < Minitest::Test
     end
 
     assert_match(/\AConnection to 127\.0\.0\.1:#{port} failed: Connection refused/, e.message)
+    assert_includes(e.backtrace_locations.map(&:base_label), __method__.to_s)
   ensure
     WebMock.enable!
     socket&.close
@@ -543,6 +544,7 @@ class AnthropicTest < Minitest::Test
     end
 
     assert_equal("Connection to 127.0.0.1:#{port} failed: end of file reached", e.message)
+    assert_includes(e.backtrace_locations.map(&:base_label), __method__.to_s)
   ensure
     WebMock.enable!
     thread&.join
