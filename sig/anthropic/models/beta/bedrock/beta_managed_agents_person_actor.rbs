@@ -1,0 +1,30 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        type beta_managed_agents_person_actor =
+          { issuer: String, subject: String, type: :person_actor }
+
+        class BetaManagedAgentsPersonActor < Anthropic::Internal::Type::BaseModel
+          attr_accessor issuer: String
+
+          attr_accessor subject: String
+
+          attr_accessor type: :person_actor
+
+          def initialize: (
+            issuer: String,
+            subject: String,
+            ?type: :person_actor
+          ) -> void
+
+          def to_hash: -> {
+            issuer: String,
+            subject: String,
+            type: :person_actor
+          }
+        end
+      end
+    end
+  end
+end

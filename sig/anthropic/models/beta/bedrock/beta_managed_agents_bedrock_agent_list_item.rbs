@@ -1,0 +1,64 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        type beta_managed_agents_bedrock_agent_list_item =
+          {
+            id: String,
+            archived_at: Time?,
+            created_at: Time,
+            model: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockAgentListItemModel,
+            name: String,
+            resource_arn: String?,
+            type: :agent,
+            updated_at: Time,
+            version: Integer
+          }
+
+        class BetaManagedAgentsBedrockAgentListItem < Anthropic::Internal::Type::BaseModel
+          attr_accessor id: String
+
+          attr_accessor archived_at: Time?
+
+          attr_accessor created_at: Time
+
+          attr_accessor model: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockAgentListItemModel
+
+          attr_accessor name: String
+
+          attr_accessor resource_arn: String?
+
+          attr_accessor type: :agent
+
+          attr_accessor updated_at: Time
+
+          attr_accessor version: Integer
+
+          def initialize: (
+            id: String,
+            archived_at: Time?,
+            created_at: Time,
+            model: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockAgentListItemModel,
+            name: String,
+            resource_arn: String?,
+            updated_at: Time,
+            version: Integer,
+            ?type: :agent
+          ) -> void
+
+          def to_hash: -> {
+            id: String,
+            archived_at: Time?,
+            created_at: Time,
+            model: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockAgentListItemModel,
+            name: String,
+            resource_arn: String?,
+            type: :agent,
+            updated_at: Time,
+            version: Integer
+          }
+        end
+      end
+    end
+  end
+end

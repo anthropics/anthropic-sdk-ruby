@@ -36,6 +36,7 @@ module Anthropic
       | Anthropic::EnforcedSpendLimitReachedErrorDetails
       | Anthropic::RampLimitExceededErrorDetails
       | Anthropic::CMEKKeyUnreachableErrorDetails
+      | Anthropic::StorageNotReadyErrorDetails
       | Anthropic::CompactionUnavailableErrorDetails
       | Anthropic::WorkspaceHumanReviewDisabledErrorDetails
       | Anthropic::StorageQuotaExceededErrorDetails
@@ -178,6 +179,7 @@ module Anthropic
         | :enforced_spend_limit_reached
         | :ramp_limit_exceeded
         | :cmek_key_unreachable
+        | :storage_not_ready
         | :compaction_unavailable
         | :workspace_human_review_disabled
         | :storage_quota_exceeded
@@ -319,6 +321,7 @@ module Anthropic
         ENFORCED_SPEND_LIMIT_REACHED: :enforced_spend_limit_reached
         RAMP_LIMIT_EXCEEDED: :ramp_limit_exceeded
         CMEK_KEY_UNREACHABLE: :cmek_key_unreachable
+        STORAGE_NOT_READY: :storage_not_ready
         COMPACTION_UNAVAILABLE: :compaction_unavailable
         WORKSPACE_HUMAN_REVIEW_DISABLED: :workspace_human_review_disabled
         STORAGE_QUOTA_EXCEEDED: :storage_quota_exceeded
@@ -557,6 +560,9 @@ module Anthropic
         | (
           error_code: :cmek_key_unreachable | "cmek_key_unreachable"
         ) -> Anthropic::CMEKKeyUnreachableErrorDetails
+        | (
+          error_code: :storage_not_ready | "storage_not_ready"
+        ) -> Anthropic::StorageNotReadyErrorDetails
         | (
           error_code: :compaction_unavailable | "compaction_unavailable"
         ) -> Anthropic::CompactionUnavailableErrorDetails

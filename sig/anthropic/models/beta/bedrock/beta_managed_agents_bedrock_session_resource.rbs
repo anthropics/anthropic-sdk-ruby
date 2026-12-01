@@ -1,0 +1,97 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        type beta_managed_agents_bedrock_session_resource =
+          Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockMemoryStoreResource
+          | Anthropic::Beta::Bedrock::BetaManagedAgentsS3MountResource
+          | Anthropic::Beta::Bedrock::BetaManagedAgentsS3ObjectResource
+          | Anthropic::Beta::Bedrock::BetaManagedAgentsSandboxPathResource
+
+        module BetaManagedAgentsBedrockSessionResource
+          extend Anthropic::Internal::Type::Union
+
+          type type_ = :memory_store | :s3_mount | :s3_object | :sandbox_path
+
+          module Type
+            extend Anthropic::Internal::Type::Enum
+
+            MEMORY_STORE: :memory_store
+            S3_MOUNT: :s3_mount
+            S3_OBJECT: :s3_object
+            SANDBOX_PATH: :sandbox_path
+
+            def self?.values: -> ::Array[Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionResource::type_]
+          end
+
+          def self?.variants: -> ::Array[Anthropic::Models::Beta::Bedrock::beta_managed_agents_bedrock_session_resource]
+
+          def self.new:
+            (
+              type: :memory_store | "memory_store",
+              id: String,
+              access: Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockMemoryStoreResource::access,
+              created_at: Time,
+              description: String,
+              instructions: String?,
+              memory_store_id: String,
+              name: String,
+              updated_at: Time
+            ) -> Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockMemoryStoreResource
+            | (
+              type: :s3_mount | "s3_mount",
+              id: String,
+              created_at: Time,
+              description: String?,
+              instructions: String?,
+              is_output: bool,
+              mount_as: Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResource::mount_as,
+              mount_path: String,
+              region: String,
+              s3_uri: String,
+              updated_at: Time
+            ) -> Anthropic::Beta::Bedrock::BetaManagedAgentsS3MountResource
+            | (
+              type: :s3_object | "s3_object",
+              id: String,
+              created_at: Time,
+              description: String?,
+              instructions: String?,
+              mount_path: String,
+              region: String,
+              s3_uri: String,
+              updated_at: Time
+            ) -> Anthropic::Beta::Bedrock::BetaManagedAgentsS3ObjectResource
+            | (
+              type: :sandbox_path | "sandbox_path",
+              id: String,
+              created_at: Time,
+              description: String?,
+              instructions: String?,
+              is_output: bool,
+              path: String,
+              updated_at: Time
+            ) -> Anthropic::Beta::Bedrock::BetaManagedAgentsSandboxPathResource
+            | (
+              type: Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionResource::type_
+              | String,
+              id: String,
+              created_at: Time,
+              description: String | String?,
+              instructions: String?,
+              updated_at: Time,
+              ?access: Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockMemoryStoreResource::access,
+              ?memory_store_id: String,
+              ?name: String,
+              ?is_output: bool,
+              ?mount_as: Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResource::mount_as,
+              ?mount_path: String,
+              ?region: String,
+              ?s3_uri: String,
+              ?path: String
+            ) -> Anthropic::Models::Beta::Bedrock::beta_managed_agents_bedrock_session_resource
+        end
+      end
+    end
+  end
+end

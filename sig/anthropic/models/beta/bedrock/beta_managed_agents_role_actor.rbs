@@ -1,0 +1,26 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        type beta_managed_agents_role_actor =
+          { arn: String, role_id: String, type: :role_actor }
+
+        class BetaManagedAgentsRoleActor < Anthropic::Internal::Type::BaseModel
+          attr_accessor arn: String
+
+          attr_accessor role_id: String
+
+          attr_accessor type: :role_actor
+
+          def initialize: (
+            arn: String,
+            role_id: String,
+            ?type: :role_actor
+          ) -> void
+
+          def to_hash: -> { arn: String, role_id: String, type: :role_actor }
+        end
+      end
+    end
+  end
+end

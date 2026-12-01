@@ -1,0 +1,96 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        type bedrock_agent_create_params =
+          {
+            execution_identity: Anthropic::Beta::BetaManagedAgentsAWSRoleExecutionIdentityParams,
+            model: Anthropic::Models::Beta::Bedrock::BedrockAgentCreateParams::model,
+            name: String,
+            description: String?,
+            mcp_servers: ::Array[Anthropic::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServerParams]?,
+            metadata: ::Hash[Symbol, String],
+            multiagent: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockMultiagentCoordinatorParams?,
+            skills: ::Array[Anthropic::Models::Beta::Bedrock::beta_managed_agents_sandbox_skill_params]?,
+            system_: String?,
+            tools: ::Array[Anthropic::Models::Beta::Bedrock::beta_managed_agents_bedrock_agent_tool_params]?,
+            betas: ::Array[Anthropic::Models::anthropic_beta]
+          }
+          & Anthropic::Internal::Type::request_parameters
+
+        class BedrockAgentCreateParams < Anthropic::Internal::Type::BaseModel
+          extend Anthropic::Internal::Type::RequestParameters::Converter
+          include Anthropic::Internal::Type::RequestParameters
+
+          attr_accessor execution_identity: Anthropic::Beta::BetaManagedAgentsAWSRoleExecutionIdentityParams
+
+          attr_accessor model: Anthropic::Models::Beta::Bedrock::BedrockAgentCreateParams::model
+
+          attr_accessor name: String
+
+          attr_accessor description: String?
+
+          attr_accessor mcp_servers: ::Array[Anthropic::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServerParams]?
+
+          attr_reader metadata: ::Hash[Symbol, String]?
+
+          def metadata=: (::Hash[Symbol, String]) -> ::Hash[Symbol, String]
+
+          attr_accessor multiagent: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockMultiagentCoordinatorParams?
+
+          attr_accessor skills: ::Array[Anthropic::Models::Beta::Bedrock::beta_managed_agents_sandbox_skill_params]?
+
+          attr_accessor system_: String?
+
+          attr_accessor tools: ::Array[Anthropic::Models::Beta::Bedrock::beta_managed_agents_bedrock_agent_tool_params]?
+
+          attr_reader betas: ::Array[Anthropic::Models::anthropic_beta]?
+
+          def betas=: (
+            ::Array[Anthropic::Models::anthropic_beta]
+          ) -> ::Array[Anthropic::Models::anthropic_beta]
+
+          def initialize: (
+            execution_identity: Anthropic::Beta::BetaManagedAgentsAWSRoleExecutionIdentityParams,
+            model: Anthropic::Models::Beta::Bedrock::BedrockAgentCreateParams::model,
+            name: String,
+            ?description: String?,
+            ?mcp_servers: ::Array[Anthropic::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServerParams]?,
+            ?metadata: ::Hash[Symbol, String],
+            ?multiagent: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockMultiagentCoordinatorParams?,
+            ?skills: ::Array[Anthropic::Models::Beta::Bedrock::beta_managed_agents_sandbox_skill_params]?,
+            ?system_: String?,
+            ?tools: ::Array[Anthropic::Models::Beta::Bedrock::beta_managed_agents_bedrock_agent_tool_params]?,
+            ?betas: ::Array[Anthropic::Models::anthropic_beta],
+            ?request_options: Anthropic::request_opts
+          ) -> void
+
+          def to_hash: -> {
+            execution_identity: Anthropic::Beta::BetaManagedAgentsAWSRoleExecutionIdentityParams,
+            model: Anthropic::Models::Beta::Bedrock::BedrockAgentCreateParams::model,
+            name: String,
+            description: String?,
+            mcp_servers: ::Array[Anthropic::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServerParams]?,
+            metadata: ::Hash[Symbol, String],
+            multiagent: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockMultiagentCoordinatorParams?,
+            skills: ::Array[Anthropic::Models::Beta::Bedrock::beta_managed_agents_sandbox_skill_params]?,
+            system_: String?,
+            tools: ::Array[Anthropic::Models::Beta::Bedrock::beta_managed_agents_bedrock_agent_tool_params]?,
+            betas: ::Array[Anthropic::Models::anthropic_beta],
+            request_options: Anthropic::RequestOptions
+          }
+
+          type model =
+            Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockModelConfigParams
+            | String
+
+          module Model
+            extend Anthropic::Internal::Type::Union
+
+            def self?.variants: -> ::Array[Anthropic::Models::Beta::Bedrock::BedrockAgentCreateParams::model]
+          end
+        end
+      end
+    end
+  end
+end

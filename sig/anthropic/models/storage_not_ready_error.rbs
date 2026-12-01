@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class StorageNotReadyError < Anthropic::Errors::ServiceUnavailableError
+      def error_code: -> :storage_not_ready
+
+      def details: -> Anthropic::StorageNotReadyErrorDetails
+    end
+  end
+end

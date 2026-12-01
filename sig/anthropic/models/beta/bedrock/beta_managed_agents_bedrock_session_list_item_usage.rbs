@@ -1,0 +1,27 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        type beta_managed_agents_bedrock_session_list_item_usage =
+          { input_tokens: Integer, output_tokens: Integer }
+
+        class BetaManagedAgentsBedrockSessionListItemUsage < Anthropic::Internal::Type::BaseModel
+          attr_reader input_tokens: Integer?
+
+          def input_tokens=: (Integer) -> Integer
+
+          attr_reader output_tokens: Integer?
+
+          def output_tokens=: (Integer) -> Integer
+
+          def initialize: (
+            ?input_tokens: Integer,
+            ?output_tokens: Integer
+          ) -> void
+
+          def to_hash: -> { input_tokens: Integer, output_tokens: Integer }
+        end
+      end
+    end
+  end
+end

@@ -1,0 +1,131 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        module Sessions
+          type beta_managed_agents_bedrock_user_custom_tool_result_event =
+            {
+              id: String,
+              custom_tool_use_id: String,
+              sent_by: Anthropic::Models::Beta::Bedrock::beta_managed_agents_caller_identity?,
+              type: :"user.custom_tool_result",
+              content: ::Array[Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserCustomToolResultEvent::content],
+              is_error: bool,
+              processed_at: Time,
+              session_thread_id: String
+            }
+
+          class BetaManagedAgentsBedrockUserCustomToolResultEvent < Anthropic::Internal::Type::BaseModel
+            attr_accessor id: String
+
+            attr_accessor custom_tool_use_id: String
+
+            attr_accessor sent_by: Anthropic::Models::Beta::Bedrock::beta_managed_agents_caller_identity?
+
+            attr_accessor type: :"user.custom_tool_result"
+
+            attr_reader content: ::Array[Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserCustomToolResultEvent::content]?
+
+            def content=: (
+              ::Array[Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserCustomToolResultEvent::content]
+            ) -> ::Array[Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserCustomToolResultEvent::content]
+
+            attr_reader is_error: bool?
+
+            def is_error=: (bool) -> bool
+
+            attr_reader processed_at: Time?
+
+            def processed_at=: (Time) -> Time
+
+            attr_reader session_thread_id: String?
+
+            def session_thread_id=: (String) -> String
+
+            def initialize: (
+              id: String,
+              custom_tool_use_id: String,
+              sent_by: Anthropic::Models::Beta::Bedrock::beta_managed_agents_caller_identity?,
+              ?content: ::Array[Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserCustomToolResultEvent::content],
+              ?is_error: bool,
+              ?processed_at: Time,
+              ?session_thread_id: String,
+              ?type: :"user.custom_tool_result"
+            ) -> void
+
+            def to_hash: -> {
+              id: String,
+              custom_tool_use_id: String,
+              sent_by: Anthropic::Models::Beta::Bedrock::beta_managed_agents_caller_identity?,
+              type: :"user.custom_tool_result",
+              content: ::Array[Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserCustomToolResultEvent::content],
+              is_error: bool,
+              processed_at: Time,
+              session_thread_id: String
+            }
+
+            type content =
+              Anthropic::Beta::Sessions::BetaManagedAgentsTextBlock
+              | Anthropic::Beta::Sessions::BetaManagedAgentsImageBlock
+              | Anthropic::Beta::Sessions::BetaManagedAgentsDocumentBlock
+              | Anthropic::Beta::Sessions::BetaManagedAgentsSearchResultBlock
+
+            module Content
+              extend Anthropic::Internal::Type::Union
+
+              type type_ = :text | :image | :document | :search_result
+
+              module Type
+                extend Anthropic::Internal::Type::Enum
+
+                TEXT: :text
+                IMAGE: :image
+                DOCUMENT: :document
+                SEARCH_RESULT: :search_result
+
+                def self?.values: -> ::Array[Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserCustomToolResultEvent::Content::type_]
+              end
+
+              def self?.variants: -> ::Array[Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserCustomToolResultEvent::content]
+
+              def self.new:
+                (
+                  type: :text | "text",
+                  text: String
+                ) -> Anthropic::Beta::Sessions::BetaManagedAgentsTextBlock
+                | (
+                  type: :image | "image",
+                  source: Anthropic::Models::Beta::Sessions::BetaManagedAgentsImageBlock::source
+                ) -> Anthropic::Beta::Sessions::BetaManagedAgentsImageBlock
+                | (
+                  type: :document | "document",
+                  source: Anthropic::Models::Beta::Sessions::BetaManagedAgentsDocumentBlock::source,
+                  ?context: String?,
+                  ?title: String?
+                ) -> Anthropic::Beta::Sessions::BetaManagedAgentsDocumentBlock
+                | (
+                  type: :search_result | "search_result",
+                  citations: Anthropic::Beta::Sessions::BetaManagedAgentsSearchResultCitations,
+                  content: ::Array[Anthropic::Beta::Sessions::BetaManagedAgentsSearchResultContent],
+                  source: String,
+                  title: String
+                ) -> Anthropic::Beta::Sessions::BetaManagedAgentsSearchResultBlock
+                | (
+                  type: Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserCustomToolResultEvent::Content::type_
+                  | String,
+                  ?text: String,
+                  ?source: Anthropic::Models::Beta::Sessions::BetaManagedAgentsImageBlock::source
+                  | Anthropic::Models::Beta::Sessions::BetaManagedAgentsDocumentBlock::source
+                  | String,
+                  ?context: String?,
+                  ?title: String? | String,
+                  ?citations: Anthropic::Beta::Sessions::BetaManagedAgentsSearchResultCitations,
+                  ?content: ::Array[Anthropic::Beta::Sessions::BetaManagedAgentsSearchResultContent]
+                ) -> Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserCustomToolResultEvent::content
+            end
+          end
+        end
+      end
+    end
+  end
+end

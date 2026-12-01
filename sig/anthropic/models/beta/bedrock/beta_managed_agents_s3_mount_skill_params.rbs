@@ -1,0 +1,39 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        type beta_managed_agents_s3_mount_skill_params =
+          {
+            mount_path: String,
+            region: String,
+            :s3_uri => String,
+            type: :s3_mount
+          }
+
+        class BetaManagedAgentsS3MountSkillParams < Anthropic::Internal::Type::BaseModel
+          attr_accessor mount_path: String
+
+          attr_accessor region: String
+
+          attr_accessor s3_uri: String
+
+          attr_accessor type: :s3_mount
+
+          def initialize: (
+            mount_path: String,
+            region: String,
+            s3_uri: String,
+            ?type: :s3_mount
+          ) -> void
+
+          def to_hash: -> {
+            mount_path: String,
+            region: String,
+            :s3_uri => String,
+            type: :s3_mount
+          }
+        end
+      end
+    end
+  end
+end

@@ -1,0 +1,76 @@
+module Anthropic
+  module Resources
+    class Beta
+      class Bedrock
+        class BedrockSessions
+          attr_reader events: Anthropic::Resources::Beta::Bedrock::BedrockSessions::BedrockEvents
+
+          attr_reader threads: Anthropic::Resources::Beta::Bedrock::BedrockSessions::BedrockThreads
+
+          def create: (
+            agent: Anthropic::Models::Beta::Bedrock::BedrockSessionCreateParams::agent,
+            environment_id: String,
+            ?budget: Anthropic::Beta::BetaManagedAgentsBudgetLimit,
+            ?execution_identity: Anthropic::Beta::BetaManagedAgentsAWSRoleExecutionIdentityParams,
+            ?initial_events: ::Array[Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMessageEventParams]?,
+            ?metadata: ::Hash[Symbol, String],
+            ?resources: ::Array[Anthropic::Models::Beta::Bedrock::beta_managed_agents_bedrock_session_resource_params]?,
+            ?role_arn: String,
+            ?title: String?,
+            ?working_directory: String?,
+            ?betas: ::Array[Anthropic::Models::anthropic_beta],
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSession
+
+          def retrieve: (
+            String session_id,
+            ?betas: ::Array[Anthropic::Models::anthropic_beta],
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSession
+
+          def update: (
+            String session_id,
+            ?agent: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionAgentUpdate?,
+            ?budget: Anthropic::Beta::BetaManagedAgentsBudgetLimit?,
+            ?metadata: ::Hash[Symbol, String?]?,
+            ?title: String?,
+            ?betas: ::Array[Anthropic::Models::anthropic_beta],
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSession
+
+          def list: (
+            ?agent_id: String,
+            ?agent_version: Integer,
+            ?created_at_gt: Time,
+            ?created_at_gte: Time,
+            ?created_at_lt: Time,
+            ?created_at_lte: Time,
+            ?created_by_me: bool,
+            ?include_archived: bool,
+            ?limit: Integer,
+            ?memory_store_id: String,
+            ?order: Anthropic::Models::Beta::Bedrock::BedrockSessionListParams::order,
+            ?page: String,
+            ?statuses: ::Array[Anthropic::Models::Beta::Bedrock::BedrockSessionListParams::status],
+            ?betas: ::Array[Anthropic::Models::anthropic_beta],
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Internal::BidirectionalPageCursor[Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItem]
+
+          def delete: (
+            String session_id,
+            ?betas: ::Array[Anthropic::Models::anthropic_beta],
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Beta::BetaManagedAgentsDeletedSession
+
+          def archive: (
+            String session_id,
+            ?betas: ::Array[Anthropic::Models::anthropic_beta],
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSession
+
+          def initialize: (client: Anthropic::Client) -> void
+        end
+      end
+    end
+  end
+end

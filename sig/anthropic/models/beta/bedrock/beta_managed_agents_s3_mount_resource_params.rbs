@@ -1,0 +1,70 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        type beta_managed_agents_s3_mount_resource_params =
+          {
+            mount_as: Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResourceParams::mount_as,
+            mount_path: String,
+            region: String,
+            :s3_uri => String,
+            type: :s3_mount,
+            description: String?,
+            instructions: String?,
+            is_output: bool?
+          }
+
+        class BetaManagedAgentsS3MountResourceParams < Anthropic::Internal::Type::BaseModel
+          attr_accessor mount_as: Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResourceParams::mount_as
+
+          attr_accessor mount_path: String
+
+          attr_accessor region: String
+
+          attr_accessor s3_uri: String
+
+          attr_accessor type: :s3_mount
+
+          attr_accessor description: String?
+
+          attr_accessor instructions: String?
+
+          attr_accessor is_output: bool?
+
+          def initialize: (
+            mount_as: Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResourceParams::mount_as,
+            mount_path: String,
+            region: String,
+            s3_uri: String,
+            ?description: String?,
+            ?instructions: String?,
+            ?is_output: bool?,
+            ?type: :s3_mount
+          ) -> void
+
+          def to_hash: -> {
+            mount_as: Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResourceParams::mount_as,
+            mount_path: String,
+            region: String,
+            :s3_uri => String,
+            type: :s3_mount,
+            description: String?,
+            instructions: String?,
+            is_output: bool?
+          }
+
+          type mount_as = :read_write | :read_only
+
+          module MountAs
+            extend Anthropic::Internal::Type::Enum
+
+            READ_WRITE: :read_write
+            READ_ONLY: :read_only
+
+            def self?.values: -> ::Array[Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResourceParams::mount_as]
+          end
+        end
+      end
+    end
+  end
+end

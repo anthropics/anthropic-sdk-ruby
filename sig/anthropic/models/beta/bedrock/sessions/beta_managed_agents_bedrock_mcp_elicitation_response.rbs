@@ -1,0 +1,47 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        module Sessions
+          type beta_managed_agents_bedrock_mcp_elicitation_response =
+            Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationAccept
+            | Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationDecline
+            | Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationCancel
+
+          module BetaManagedAgentsBedrockMCPElicitationResponse
+            extend Anthropic::Internal::Type::Union
+
+            type type_ = :accept | :decline | :cancel
+
+            module Type
+              extend Anthropic::Internal::Type::Enum
+
+              ACCEPT: :accept
+              DECLINE: :decline
+              CANCEL: :cancel
+
+              def self?.values: -> ::Array[Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationResponse::type_]
+            end
+
+            def self?.variants: -> ::Array[Anthropic::Models::Beta::Bedrock::Sessions::beta_managed_agents_bedrock_mcp_elicitation_response]
+
+            def self.new:
+              (
+                type: :accept | "accept"
+              ) -> Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationAccept
+              | (
+                type: :decline | "decline"
+              ) -> Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationDecline
+              | (
+                type: :cancel | "cancel"
+              ) -> Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationCancel
+              | (
+                type: Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationResponse::type_
+                | String
+              ) -> Anthropic::Models::Beta::Bedrock::Sessions::beta_managed_agents_bedrock_mcp_elicitation_response
+          end
+        end
+      end
+    end
+  end
+end

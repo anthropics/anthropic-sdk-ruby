@@ -975,6 +975,14 @@ class Anthropic::Test::UtilSseTest < Minitest::Test
           {data: "hello world\n leading space\n"}
         ]
       },
+      "colon in value" => {
+        [
+          "data: {\"a\": \"b:c\"}\n",
+          "\n"
+        ] => [
+          {data: "{\"a\": \"b:c\"}\n"}
+        ]
+      },
       "no final newline" => {
         [
           "data: hello\n",

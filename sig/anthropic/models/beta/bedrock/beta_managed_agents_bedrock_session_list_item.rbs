@@ -1,0 +1,99 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        type beta_managed_agents_bedrock_session_list_item =
+          {
+            id: String,
+            agent: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItemAgent,
+            archived_at: Time?,
+            created_at: Time,
+            created_by_me: bool,
+            resource_arn: String?,
+            resources: ::Array[Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItemMemoryStoreResource],
+            status: Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItem::status,
+            title: String?,
+            type: :session,
+            updated_at: Time,
+            usage: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItemUsage?
+          }
+
+        class BetaManagedAgentsBedrockSessionListItem < Anthropic::Internal::Type::BaseModel
+          attr_accessor id: String
+
+          attr_accessor agent: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItemAgent
+
+          attr_accessor archived_at: Time?
+
+          attr_accessor created_at: Time
+
+          attr_accessor created_by_me: bool
+
+          attr_accessor resource_arn: String?
+
+          attr_accessor resources: ::Array[Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItemMemoryStoreResource]
+
+          attr_accessor status: Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItem::status
+
+          attr_accessor title: String?
+
+          attr_accessor type: :session
+
+          attr_accessor updated_at: Time
+
+          attr_accessor usage: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItemUsage?
+
+          def initialize: (
+            id: String,
+            agent: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItemAgent,
+            archived_at: Time?,
+            created_at: Time,
+            created_by_me: bool,
+            resource_arn: String?,
+            resources: ::Array[Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItemMemoryStoreResource],
+            status: Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItem::status,
+            title: String?,
+            updated_at: Time,
+            usage: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItemUsage?,
+            ?type: :session
+          ) -> void
+
+          def to_hash: -> {
+            id: String,
+            agent: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItemAgent,
+            archived_at: Time?,
+            created_at: Time,
+            created_by_me: bool,
+            resource_arn: String?,
+            resources: ::Array[Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItemMemoryStoreResource],
+            status: Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItem::status,
+            title: String?,
+            type: :session,
+            updated_at: Time,
+            usage: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItemUsage?
+          }
+
+          type status = :rescheduling | :running | :idle | :terminated
+
+          module Status
+            extend Anthropic::Internal::Type::Enum
+
+            # Transient error occurred, retrying automatically.
+            RESCHEDULING: :rescheduling
+
+            # Agent is actively executing.
+            RUNNING: :running
+
+            # Agent is waiting for input, including user messages or tool confirmations. Sessions start in idle.
+            IDLE: :idle
+
+            # Session has ended, either due to an error or completion.
+            TERMINATED: :terminated
+
+            def self?.values: -> ::Array[Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItem::status]
+          end
+        end
+      end
+    end
+  end
+end

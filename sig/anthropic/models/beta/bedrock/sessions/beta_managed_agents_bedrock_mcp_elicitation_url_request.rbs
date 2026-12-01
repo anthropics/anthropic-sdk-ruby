@@ -1,0 +1,24 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        module Sessions
+          type beta_managed_agents_bedrock_mcp_elicitation_url_request =
+            { message: String, type: :url, url: String? }
+
+          class BetaManagedAgentsBedrockMCPElicitationURLRequest < Anthropic::Internal::Type::BaseModel
+            attr_accessor message: String
+
+            attr_accessor type: :url
+
+            attr_accessor url: String?
+
+            def initialize: (message: String, url: String?, ?type: :url) -> void
+
+            def to_hash: -> { message: String, type: :url, url: String? }
+          end
+        end
+      end
+    end
+  end
+end

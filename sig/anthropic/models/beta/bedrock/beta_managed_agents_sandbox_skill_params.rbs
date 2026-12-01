@@ -1,0 +1,48 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        type beta_managed_agents_sandbox_skill_params =
+          Anthropic::Beta::Bedrock::BetaManagedAgentsSandboxPathSkillParams
+          | Anthropic::Beta::Bedrock::BetaManagedAgentsS3MountSkillParams
+
+        module BetaManagedAgentsSandboxSkillParams
+          extend Anthropic::Internal::Type::Union
+
+          type type_ = :sandbox_path | :s3_mount
+
+          module Type
+            extend Anthropic::Internal::Type::Enum
+
+            SANDBOX_PATH: :sandbox_path
+            S3_MOUNT: :s3_mount
+
+            def self?.values: -> ::Array[Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxSkillParams::type_]
+          end
+
+          def self?.variants: -> ::Array[Anthropic::Models::Beta::Bedrock::beta_managed_agents_sandbox_skill_params]
+
+          def self.new:
+            (
+              type: :sandbox_path | "sandbox_path",
+              path: String
+            ) -> Anthropic::Beta::Bedrock::BetaManagedAgentsSandboxPathSkillParams
+            | (
+              type: :s3_mount | "s3_mount",
+              mount_path: String,
+              region: String,
+              s3_uri: String
+            ) -> Anthropic::Beta::Bedrock::BetaManagedAgentsS3MountSkillParams
+            | (
+              type: Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxSkillParams::type_
+              | String,
+              ?path: String,
+              ?mount_path: String,
+              ?region: String,
+              ?s3_uri: String
+            ) -> Anthropic::Models::Beta::Bedrock::beta_managed_agents_sandbox_skill_params
+        end
+      end
+    end
+  end
+end

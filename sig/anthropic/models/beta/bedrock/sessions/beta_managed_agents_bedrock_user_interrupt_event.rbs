@@ -1,0 +1,50 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        module Sessions
+          type beta_managed_agents_bedrock_user_interrupt_event =
+            {
+              id: String,
+              sent_by: Anthropic::Models::Beta::Bedrock::beta_managed_agents_caller_identity?,
+              type: :"user.interrupt",
+              processed_at: Time,
+              session_thread_id: String
+            }
+
+          class BetaManagedAgentsBedrockUserInterruptEvent < Anthropic::Internal::Type::BaseModel
+            attr_accessor id: String
+
+            attr_accessor sent_by: Anthropic::Models::Beta::Bedrock::beta_managed_agents_caller_identity?
+
+            attr_accessor type: :"user.interrupt"
+
+            attr_reader processed_at: Time?
+
+            def processed_at=: (Time) -> Time
+
+            attr_reader session_thread_id: String?
+
+            def session_thread_id=: (String) -> String
+
+            def initialize: (
+              id: String,
+              sent_by: Anthropic::Models::Beta::Bedrock::beta_managed_agents_caller_identity?,
+              ?processed_at: Time,
+              ?session_thread_id: String,
+              ?type: :"user.interrupt"
+            ) -> void
+
+            def to_hash: -> {
+              id: String,
+              sent_by: Anthropic::Models::Beta::Bedrock::beta_managed_agents_caller_identity?,
+              type: :"user.interrupt",
+              processed_at: Time,
+              session_thread_id: String
+            }
+          end
+        end
+      end
+    end
+  end
+end

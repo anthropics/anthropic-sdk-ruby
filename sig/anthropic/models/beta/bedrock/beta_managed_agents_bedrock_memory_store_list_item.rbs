@@ -1,0 +1,59 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        type beta_managed_agents_bedrock_memory_store_list_item =
+          {
+            id: String,
+            archived_at: Time?,
+            created_at: Time,
+            created_by_me: bool,
+            name: String,
+            resource_arn: String?,
+            type: :memory_store,
+            updated_at: Time
+          }
+
+        class BetaManagedAgentsBedrockMemoryStoreListItem < Anthropic::Internal::Type::BaseModel
+          attr_accessor id: String
+
+          attr_accessor archived_at: Time?
+
+          attr_accessor created_at: Time
+
+          attr_accessor created_by_me: bool
+
+          attr_accessor name: String
+
+          attr_accessor resource_arn: String?
+
+          attr_accessor type: :memory_store
+
+          attr_accessor updated_at: Time
+
+          def initialize: (
+            id: String,
+            archived_at: Time?,
+            created_at: Time,
+            created_by_me: bool,
+            name: String,
+            resource_arn: String?,
+            updated_at: Time,
+            ?type: :memory_store
+          ) -> void
+
+          def to_hash: -> {
+            id: String,
+            archived_at: Time?,
+            created_at: Time,
+            created_by_me: bool,
+            name: String,
+            resource_arn: String?,
+            type: :memory_store,
+            updated_at: Time
+          }
+        end
+      end
+    end
+  end
+end
