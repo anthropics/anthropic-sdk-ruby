@@ -1,0 +1,107 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        type bedrock_session_create_params =
+          {
+            agent: Anthropic::Models::Beta::Bedrock::BedrockSessionCreateParams::agent,
+            environment_id: String,
+            budget: Anthropic::Beta::BetaManagedAgentsBudgetLimit,
+            execution_identity: Anthropic::Beta::BetaManagedAgentsAWSRoleExecutionIdentityParams,
+            initial_events: ::Array[Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMessageEventParams]?,
+            metadata: ::Hash[Symbol, String],
+            resources: ::Array[Anthropic::Models::Beta::Bedrock::beta_managed_agents_bedrock_session_resource_params]?,
+            role_arn: String,
+            title: String?,
+            working_directory: String?,
+            betas: ::Array[Anthropic::Models::anthropic_beta]
+          }
+          & Anthropic::Internal::Type::request_parameters
+
+        class BedrockSessionCreateParams < Anthropic::Internal::Type::BaseModel
+          extend Anthropic::Internal::Type::RequestParameters::Converter
+          include Anthropic::Internal::Type::RequestParameters
+
+          attr_accessor agent: Anthropic::Models::Beta::Bedrock::BedrockSessionCreateParams::agent
+
+          attr_accessor environment_id: String
+
+          attr_reader budget: Anthropic::Beta::BetaManagedAgentsBudgetLimit?
+
+          def budget=: (
+            Anthropic::Beta::BetaManagedAgentsBudgetLimit
+          ) -> Anthropic::Beta::BetaManagedAgentsBudgetLimit
+
+          attr_reader execution_identity: Anthropic::Beta::BetaManagedAgentsAWSRoleExecutionIdentityParams?
+
+          def execution_identity=: (
+            Anthropic::Beta::BetaManagedAgentsAWSRoleExecutionIdentityParams
+          ) -> Anthropic::Beta::BetaManagedAgentsAWSRoleExecutionIdentityParams
+
+          attr_accessor initial_events: ::Array[Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMessageEventParams]?
+
+          attr_reader metadata: ::Hash[Symbol, String]?
+
+          def metadata=: (::Hash[Symbol, String]) -> ::Hash[Symbol, String]
+
+          attr_accessor resources: ::Array[Anthropic::Models::Beta::Bedrock::beta_managed_agents_bedrock_session_resource_params]?
+
+          attr_reader role_arn: String?
+
+          def role_arn=: (String) -> String
+
+          attr_accessor title: String?
+
+          attr_accessor working_directory: String?
+
+          attr_reader betas: ::Array[Anthropic::Models::anthropic_beta]?
+
+          def betas=: (
+            ::Array[Anthropic::Models::anthropic_beta]
+          ) -> ::Array[Anthropic::Models::anthropic_beta]
+
+          def initialize: (
+            agent: Anthropic::Models::Beta::Bedrock::BedrockSessionCreateParams::agent,
+            environment_id: String,
+            ?budget: Anthropic::Beta::BetaManagedAgentsBudgetLimit,
+            ?execution_identity: Anthropic::Beta::BetaManagedAgentsAWSRoleExecutionIdentityParams,
+            ?initial_events: ::Array[Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMessageEventParams]?,
+            ?metadata: ::Hash[Symbol, String],
+            ?resources: ::Array[Anthropic::Models::Beta::Bedrock::beta_managed_agents_bedrock_session_resource_params]?,
+            ?role_arn: String,
+            ?title: String?,
+            ?working_directory: String?,
+            ?betas: ::Array[Anthropic::Models::anthropic_beta],
+            ?request_options: Anthropic::request_opts
+          ) -> void
+
+          def to_hash: -> {
+            agent: Anthropic::Models::Beta::Bedrock::BedrockSessionCreateParams::agent,
+            environment_id: String,
+            budget: Anthropic::Beta::BetaManagedAgentsBudgetLimit,
+            execution_identity: Anthropic::Beta::BetaManagedAgentsAWSRoleExecutionIdentityParams,
+            initial_events: ::Array[Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMessageEventParams]?,
+            metadata: ::Hash[Symbol, String],
+            resources: ::Array[Anthropic::Models::Beta::Bedrock::beta_managed_agents_bedrock_session_resource_params]?,
+            role_arn: String,
+            title: String?,
+            working_directory: String?,
+            betas: ::Array[Anthropic::Models::anthropic_beta],
+            request_options: Anthropic::RequestOptions
+          }
+
+          type agent =
+            Anthropic::Beta::BetaManagedAgentsAgentParams
+            | Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockAgentWithOverridesParams
+            | String
+
+          module Agent
+            extend Anthropic::Internal::Type::Union
+
+            def self?.variants: -> ::Array[Anthropic::Models::Beta::Bedrock::BedrockSessionCreateParams::agent]
+          end
+        end
+      end
+    end
+  end
+end

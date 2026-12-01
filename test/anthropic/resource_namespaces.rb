@@ -18,8 +18,34 @@ module Anthropic
         end
       end
 
+      module Bedrock
+        module Agents
+        end
+
+        module MemoryStores
+        end
+
+        module Sessions
+          module Threads
+          end
+        end
+      end
+
       module Beta
         module Agents
+        end
+
+        module Bedrock
+          module Agents
+          end
+
+          module MemoryStores
+          end
+
+          module Sessions
+            module Threads
+            end
+          end
         end
 
         module Compliance

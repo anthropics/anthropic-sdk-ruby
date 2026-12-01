@@ -1,0 +1,67 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        type beta_managed_agents_bedrock_session_updated_event =
+          {
+            id: String,
+            processed_at: Time,
+            sent_by: Anthropic::Models::Beta::Bedrock::beta_managed_agents_caller_identity?,
+            type: :"session.updated",
+            agent: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionAgent,
+            budget: Anthropic::Beta::BetaManagedAgentsBudgetLimit?,
+            metadata: ::Hash[Symbol, String],
+            title: String
+          }
+
+        class BetaManagedAgentsBedrockSessionUpdatedEvent < Anthropic::Internal::Type::BaseModel
+          attr_accessor id: String
+
+          attr_accessor processed_at: Time
+
+          attr_accessor sent_by: Anthropic::Models::Beta::Bedrock::beta_managed_agents_caller_identity?
+
+          attr_accessor type: :"session.updated"
+
+          attr_reader agent: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionAgent?
+
+          def agent=: (
+            Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionAgent
+          ) -> Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionAgent
+
+          attr_accessor budget: Anthropic::Beta::BetaManagedAgentsBudgetLimit?
+
+          attr_reader metadata: ::Hash[Symbol, String]?
+
+          def metadata=: (::Hash[Symbol, String]) -> ::Hash[Symbol, String]
+
+          attr_reader title: String?
+
+          def title=: (String) -> String
+
+          def initialize: (
+            id: String,
+            processed_at: Time,
+            sent_by: Anthropic::Models::Beta::Bedrock::beta_managed_agents_caller_identity?,
+            ?agent: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionAgent,
+            ?budget: Anthropic::Beta::BetaManagedAgentsBudgetLimit?,
+            ?metadata: ::Hash[Symbol, String],
+            ?title: String,
+            ?type: :"session.updated"
+          ) -> void
+
+          def to_hash: -> {
+            id: String,
+            processed_at: Time,
+            sent_by: Anthropic::Models::Beta::Bedrock::beta_managed_agents_caller_identity?,
+            type: :"session.updated",
+            agent: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionAgent,
+            budget: Anthropic::Beta::BetaManagedAgentsBudgetLimit?,
+            metadata: ::Hash[Symbol, String],
+            title: String
+          }
+        end
+      end
+    end
+  end
+end

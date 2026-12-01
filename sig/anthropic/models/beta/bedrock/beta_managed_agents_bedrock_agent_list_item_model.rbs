@@ -1,0 +1,22 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        type beta_managed_agents_bedrock_agent_list_item_model =
+          { id: Anthropic::Models::Beta::beta_managed_agents_model }
+
+        class BetaManagedAgentsBedrockAgentListItemModel < Anthropic::Internal::Type::BaseModel
+          attr_accessor id: Anthropic::Models::Beta::beta_managed_agents_model
+
+          def initialize: (
+            id: Anthropic::Models::Beta::beta_managed_agents_model
+          ) -> void
+
+          def to_hash: -> {
+            id: Anthropic::Models::Beta::beta_managed_agents_model
+          }
+        end
+      end
+    end
+  end
+end

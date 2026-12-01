@@ -1,0 +1,36 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        module Sessions
+          type beta_managed_agents_bedrock_user_mcp_elicitation_response_event_params =
+            {
+              mcp_elicitation_id: String,
+              response: Anthropic::Models::Beta::Bedrock::Sessions::beta_managed_agents_bedrock_mcp_elicitation_response,
+              type: :"user.mcp_elicitation_response"
+            }
+
+          class BetaManagedAgentsBedrockUserMCPElicitationResponseEventParams < Anthropic::Internal::Type::BaseModel
+            attr_accessor mcp_elicitation_id: String
+
+            attr_accessor response: Anthropic::Models::Beta::Bedrock::Sessions::beta_managed_agents_bedrock_mcp_elicitation_response
+
+            attr_accessor type: :"user.mcp_elicitation_response"
+
+            def initialize: (
+              mcp_elicitation_id: String,
+              response: Anthropic::Models::Beta::Bedrock::Sessions::beta_managed_agents_bedrock_mcp_elicitation_response,
+              ?type: :"user.mcp_elicitation_response"
+            ) -> void
+
+            def to_hash: -> {
+              mcp_elicitation_id: String,
+              response: Anthropic::Models::Beta::Bedrock::Sessions::beta_managed_agents_bedrock_mcp_elicitation_response,
+              type: :"user.mcp_elicitation_response"
+            }
+          end
+        end
+      end
+    end
+  end
+end

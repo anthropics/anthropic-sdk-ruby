@@ -1,0 +1,78 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        module Sessions
+          type beta_managed_agents_bedrock_user_tool_confirmation_event =
+            {
+              id: String,
+              result: Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserToolConfirmationEvent::result,
+              sent_by: Anthropic::Models::Beta::Bedrock::beta_managed_agents_caller_identity?,
+              tool_use_id: String,
+              type: :"user.tool_confirmation",
+              deny_message: String,
+              processed_at: Time,
+              session_thread_id: String
+            }
+
+          class BetaManagedAgentsBedrockUserToolConfirmationEvent < Anthropic::Internal::Type::BaseModel
+            attr_accessor id: String
+
+            attr_accessor result: Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserToolConfirmationEvent::result
+
+            attr_accessor sent_by: Anthropic::Models::Beta::Bedrock::beta_managed_agents_caller_identity?
+
+            attr_accessor tool_use_id: String
+
+            attr_accessor type: :"user.tool_confirmation"
+
+            attr_reader deny_message: String?
+
+            def deny_message=: (String) -> String
+
+            attr_reader processed_at: Time?
+
+            def processed_at=: (Time) -> Time
+
+            attr_reader session_thread_id: String?
+
+            def session_thread_id=: (String) -> String
+
+            def initialize: (
+              id: String,
+              result: Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserToolConfirmationEvent::result,
+              sent_by: Anthropic::Models::Beta::Bedrock::beta_managed_agents_caller_identity?,
+              tool_use_id: String,
+              ?deny_message: String,
+              ?processed_at: Time,
+              ?session_thread_id: String,
+              ?type: :"user.tool_confirmation"
+            ) -> void
+
+            def to_hash: -> {
+              id: String,
+              result: Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserToolConfirmationEvent::result,
+              sent_by: Anthropic::Models::Beta::Bedrock::beta_managed_agents_caller_identity?,
+              tool_use_id: String,
+              type: :"user.tool_confirmation",
+              deny_message: String,
+              processed_at: Time,
+              session_thread_id: String
+            }
+
+            type result = :allow | :deny
+
+            module Result
+              extend Anthropic::Internal::Type::Enum
+
+              ALLOW: :allow
+              DENY: :deny
+
+              def self?.values: -> ::Array[Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserToolConfirmationEvent::result]
+            end
+          end
+        end
+      end
+    end
+  end
+end

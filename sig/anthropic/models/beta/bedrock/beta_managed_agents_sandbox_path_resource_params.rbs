@@ -1,0 +1,44 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        type beta_managed_agents_sandbox_path_resource_params =
+          {
+            path: String,
+            type: :sandbox_path,
+            description: String?,
+            instructions: String?,
+            is_output: bool?
+          }
+
+        class BetaManagedAgentsSandboxPathResourceParams < Anthropic::Internal::Type::BaseModel
+          attr_accessor path: String
+
+          attr_accessor type: :sandbox_path
+
+          attr_accessor description: String?
+
+          attr_accessor instructions: String?
+
+          attr_accessor is_output: bool?
+
+          def initialize: (
+            path: String,
+            ?description: String?,
+            ?instructions: String?,
+            ?is_output: bool?,
+            ?type: :sandbox_path
+          ) -> void
+
+          def to_hash: -> {
+            path: String,
+            type: :sandbox_path,
+            description: String?,
+            instructions: String?,
+            is_output: bool?
+          }
+        end
+      end
+    end
+  end
+end

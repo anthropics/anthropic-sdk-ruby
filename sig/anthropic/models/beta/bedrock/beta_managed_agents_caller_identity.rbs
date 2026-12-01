@@ -1,0 +1,48 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        type beta_managed_agents_caller_identity =
+          Anthropic::Beta::Bedrock::BetaManagedAgentsPersonActor
+          | Anthropic::Beta::Bedrock::BetaManagedAgentsRoleActor
+
+        module BetaManagedAgentsCallerIdentity
+          extend Anthropic::Internal::Type::Union
+
+          type type_ = :person_actor | :role_actor
+
+          module Type
+            extend Anthropic::Internal::Type::Enum
+
+            PERSON_ACTOR: :person_actor
+            ROLE_ACTOR: :role_actor
+
+            def self?.values: -> ::Array[Anthropic::Models::Beta::Bedrock::BetaManagedAgentsCallerIdentity::type_]
+          end
+
+          def self?.variants: -> ::Array[Anthropic::Models::Beta::Bedrock::beta_managed_agents_caller_identity]
+
+          def self.new:
+            (
+              type: :person_actor | "person_actor",
+              issuer: String,
+              subject: String
+            ) -> Anthropic::Beta::Bedrock::BetaManagedAgentsPersonActor
+            | (
+              type: :role_actor | "role_actor",
+              arn: String,
+              role_id: String
+            ) -> Anthropic::Beta::Bedrock::BetaManagedAgentsRoleActor
+            | (
+              type: Anthropic::Models::Beta::Bedrock::BetaManagedAgentsCallerIdentity::type_
+              | String,
+              ?issuer: String,
+              ?subject: String,
+              ?arn: String,
+              ?role_id: String
+            ) -> Anthropic::Models::Beta::Bedrock::beta_managed_agents_caller_identity
+        end
+      end
+    end
+  end
+end

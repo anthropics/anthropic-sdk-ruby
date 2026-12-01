@@ -1,0 +1,74 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        type beta_managed_agents_bedrock_memory_store =
+          {
+            id: String,
+            archived_at: Time?,
+            backend: Anthropic::Beta::Bedrock::BetaManagedAgentsManagedMemoryStoreBackend,
+            created_at: Time,
+            created_by: Anthropic::Models::Beta::Bedrock::beta_managed_agents_caller_identity?,
+            description: String,
+            metadata: ::Hash[Symbol, String],
+            name: String,
+            resource_arn: String?,
+            type: :memory_store,
+            updated_at: Time
+          }
+
+        class BetaManagedAgentsBedrockMemoryStore < Anthropic::Internal::Type::BaseModel
+          attr_accessor id: String
+
+          attr_accessor archived_at: Time?
+
+          attr_accessor backend: Anthropic::Beta::Bedrock::BetaManagedAgentsManagedMemoryStoreBackend
+
+          attr_accessor created_at: Time
+
+          attr_accessor created_by: Anthropic::Models::Beta::Bedrock::beta_managed_agents_caller_identity?
+
+          attr_accessor description: String
+
+          attr_accessor metadata: ::Hash[Symbol, String]
+
+          attr_accessor name: String
+
+          attr_accessor resource_arn: String?
+
+          attr_accessor type: :memory_store
+
+          attr_accessor updated_at: Time
+
+          def initialize: (
+            id: String,
+            archived_at: Time?,
+            backend: Anthropic::Beta::Bedrock::BetaManagedAgentsManagedMemoryStoreBackend,
+            created_at: Time,
+            created_by: Anthropic::Models::Beta::Bedrock::beta_managed_agents_caller_identity?,
+            description: String,
+            metadata: ::Hash[Symbol, String],
+            name: String,
+            resource_arn: String?,
+            updated_at: Time,
+            ?type: :memory_store
+          ) -> void
+
+          def to_hash: -> {
+            id: String,
+            archived_at: Time?,
+            backend: Anthropic::Beta::Bedrock::BetaManagedAgentsManagedMemoryStoreBackend,
+            created_at: Time,
+            created_by: Anthropic::Models::Beta::Bedrock::beta_managed_agents_caller_identity?,
+            description: String,
+            metadata: ::Hash[Symbol, String],
+            name: String,
+            resource_arn: String?,
+            type: :memory_store,
+            updated_at: Time
+          }
+        end
+      end
+    end
+  end
+end

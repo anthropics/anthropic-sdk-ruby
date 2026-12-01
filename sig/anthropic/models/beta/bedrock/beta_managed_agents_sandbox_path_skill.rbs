@@ -1,0 +1,20 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        type beta_managed_agents_sandbox_path_skill =
+          { path: String, type: :sandbox_path }
+
+        class BetaManagedAgentsSandboxPathSkill < Anthropic::Internal::Type::BaseModel
+          attr_accessor path: String
+
+          attr_accessor type: :sandbox_path
+
+          def initialize: (path: String, ?type: :sandbox_path) -> void
+
+          def to_hash: -> { path: String, type: :sandbox_path }
+        end
+      end
+    end
+  end
+end

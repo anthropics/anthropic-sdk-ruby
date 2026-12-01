@@ -1,0 +1,67 @@
+module Anthropic
+  module Resources
+    class Beta
+      class Bedrock
+        class BedrockAgents
+          attr_reader versions: Anthropic::Resources::Beta::Bedrock::BedrockAgents::BedrockVersions
+
+          def create: (
+            execution_identity: Anthropic::Beta::BetaManagedAgentsAWSRoleExecutionIdentityParams,
+            model: Anthropic::Models::Beta::Bedrock::BedrockAgentCreateParams::model,
+            name: String,
+            ?description: String?,
+            ?mcp_servers: ::Array[Anthropic::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServerParams]?,
+            ?metadata: ::Hash[Symbol, String],
+            ?multiagent: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockMultiagentCoordinatorParams?,
+            ?skills: ::Array[Anthropic::Models::Beta::Bedrock::beta_managed_agents_sandbox_skill_params]?,
+            ?system_: String?,
+            ?tools: ::Array[Anthropic::Models::Beta::Bedrock::beta_managed_agents_bedrock_agent_tool_params]?,
+            ?betas: ::Array[Anthropic::Models::anthropic_beta],
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockAgent
+
+          def retrieve: (
+            String agent_id,
+            ?version: Integer,
+            ?betas: ::Array[Anthropic::Models::anthropic_beta],
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockAgent
+
+          def update: (
+            String agent_id,
+            ?description: String?,
+            ?mcp_servers: ::Array[Anthropic::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServerParams]?,
+            ?metadata: ::Hash[Symbol, String?]?,
+            ?model: Anthropic::Models::Beta::Bedrock::BedrockAgentUpdateParams::model,
+            ?multiagent: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockMultiagentCoordinatorParams?,
+            ?name: String,
+            ?skills: ::Array[Anthropic::Models::Beta::Bedrock::beta_managed_agents_sandbox_skill_params]?,
+            ?system_: String?,
+            ?tools: ::Array[Anthropic::Models::Beta::Bedrock::beta_managed_agents_bedrock_agent_tool_params]?,
+            ?version: Integer?,
+            ?betas: ::Array[Anthropic::Models::anthropic_beta],
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockAgent
+
+          def list: (
+            ?created_at_gte: Time,
+            ?created_at_lte: Time,
+            ?include_archived: bool,
+            ?limit: Integer,
+            ?page: String,
+            ?betas: ::Array[Anthropic::Models::anthropic_beta],
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Internal::PageCursor[Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockAgentListItem]
+
+          def archive: (
+            String agent_id,
+            ?betas: ::Array[Anthropic::Models::anthropic_beta],
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockAgent
+
+          def initialize: (client: Anthropic::Client) -> void
+        end
+      end
+    end
+  end
+end

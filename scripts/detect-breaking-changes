@@ -150,6 +150,16 @@ TEST_PATHS=(
 	test/anthropic/resources/beta/organization/claude_tag/slack_workspaces_test.rb
 	test/anthropic/resources/beta/organization/claude_tag/bundles_test.rb
 	test/anthropic/resources/beta/organization/claude_tag/bundles/targets_test.rb
+	test/anthropic/resources/beta/bedrock_test.rb
+	test/anthropic/resources/beta/bedrock/agents_test.rb
+	test/anthropic/resources/beta/bedrock/agents/versions_test.rb
+	test/anthropic/resources/beta/bedrock/sessions_test.rb
+	test/anthropic/resources/beta/bedrock/sessions/events_test.rb
+	test/anthropic/resources/beta/bedrock/sessions/threads_test.rb
+	test/anthropic/resources/beta/bedrock/sessions/threads/events_test.rb
+	test/anthropic/resources/beta/bedrock/memory_stores_test.rb
+	test/anthropic/resources/beta/bedrock/memory_stores/memories_test.rb
+	test/anthropic/resources/beta/bedrock/memory_stores/memory_versions_test.rb
 	test/anthropic/client_test.rb
 )
 

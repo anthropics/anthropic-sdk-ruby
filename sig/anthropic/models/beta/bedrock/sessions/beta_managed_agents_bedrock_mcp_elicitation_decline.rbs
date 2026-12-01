@@ -1,0 +1,20 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        module Sessions
+          type beta_managed_agents_bedrock_mcp_elicitation_decline =
+            { type: :decline }
+
+          class BetaManagedAgentsBedrockMCPElicitationDecline < Anthropic::Internal::Type::BaseModel
+            attr_accessor type: :decline
+
+            def initialize: (?type: :decline) -> void
+
+            def to_hash: -> { type: :decline }
+          end
+        end
+      end
+    end
+  end
+end

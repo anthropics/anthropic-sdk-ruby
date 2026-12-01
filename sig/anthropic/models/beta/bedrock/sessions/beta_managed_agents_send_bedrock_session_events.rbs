@@ -1,0 +1,26 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        module Sessions
+          type beta_managed_agents_send_bedrock_session_events =
+            {
+              data: ::Array[Anthropic::Models::Beta::Bedrock::Sessions::beta_managed_agents_bedrock_input_event]
+            }
+
+          class BetaManagedAgentsSendBedrockSessionEvents < Anthropic::Internal::Type::BaseModel
+            attr_accessor data: ::Array[Anthropic::Models::Beta::Bedrock::Sessions::beta_managed_agents_bedrock_input_event]
+
+            def initialize: (
+              data: ::Array[Anthropic::Models::Beta::Bedrock::Sessions::beta_managed_agents_bedrock_input_event]
+            ) -> void
+
+            def to_hash: -> {
+              data: ::Array[Anthropic::Models::Beta::Bedrock::Sessions::beta_managed_agents_bedrock_input_event]
+            }
+          end
+        end
+      end
+    end
+  end
+end

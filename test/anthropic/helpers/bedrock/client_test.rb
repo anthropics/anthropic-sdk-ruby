@@ -730,6 +730,114 @@ class Anthropic::Test::BedrockClientTest < Minitest::Test
     original.nil? ? ENV.delete("ANTHROPIC_BEDROCK_BASE_URL") : ENV["ANTHROPIC_BEDROCK_BASE_URL"] = original
   end
 
+  # Fails when the generator adds a resource that `Anthropic::Helpers::Bedrock::Client::Beta` does not mount.
+  def test_beta_mounts_every_generated_bedrock_resource
+    client = make_client
+    generated = Anthropic::Resources::Beta::Bedrock.new(client: client)
+    names = Anthropic::Resources::Beta::Bedrock.public_instance_methods(false)
+
+    assert_equal(
+      names.to_h { [_1, generated.public_send(_1).class] },
+      names.to_h { [_1, client.beta.public_send(_1).class] }
+    )
+  end
+
+  {
+    sig_v4: [
+      {aws_access_key: "ak", aws_secret_key: "sk"},
+      %r{\AAWS4-HMAC-SHA256 Credential=ak/\d{8}/us-east-1/bedrock/aws4_request}
+    ],
+    api_key: [{api_key: "test-api-key"}, /\ABearer test-api-key\z/]
+  }.each do |auth, (credentials, authorization)|
+    define_method(:"test_bedrock_resource_request_goes_to_the_bedrock_host_as_built_with_#{auth}") do
+      uri = "https://bedrock.us-east-1.amazonaws.com/anthropic/v1/agents"
+      stub_request(:post, uri).to_return_json(status: 200, body: {})
+      client = Anthropic::BedrockClient.new(aws_region: "us-east-1", **credentials)
+
+      client.beta.agents.create(model: "example-model", name: "example-agent")
+
+      assert_requested(:post, uri, times: 1) do |req|
+        assert_equal({"model" => "example-model", "name" => "example-agent"}, JSON.parse(req.body))
+        assert_match(/\A\d{4}-\d{2}-\d{2}\z/, req.headers.fetch("Anthropic-Version"))
+        assert_match(authorization, req.headers.fetch("Authorization"))
+      end
+    end
+  end
+
+  def test_bedrock_resource_request_is_signed_over_the_path_it_is_sent_to
+    uri = "https://bedrock.us-east-1.amazonaws.com/anthropic/v1/agents"
+    stub_request(:post, uri).to_return_json(status: 200, body: {})
+    client = Anthropic::BedrockClient.new(aws_region: "us-east-1", aws_access_key: "ak", aws_secret_key: "sk")
+    signed = []
+    client.instance_variable_get(:@signer).define_singleton_method(:sign_request) do |**request|
+      signed << request.fetch(:url).to_s
+      super(**request)
+    end
+
+    client.beta.agents.create(model: "example-model", name: "example-agent")
+
+    assert_equal([uri], signed)
+    assert_requested(:post, uri, times: 1)
+  end
+
+  def test_bedrock_resource_request_adds_nothing_to_a_supplied_base_url_path
+    uri = "https://bedrock.us-east-1.amazonaws.com/anthropic/v1/agents/agent_1"
+    stub_request(:get, uri).to_return_json(status: 200, body: {id: "agent_1"})
+
+    agent =
+      make_client(base_url: "https://bedrock.us-east-1.amazonaws.com/anthropic").beta.agents.retrieve("agent_1")
+
+    assert_equal("agent_1", agent.id)
+    assert_requested(:get, uri, times: 1)
+  end
+
+  def test_bedrock_resource_request_goes_to_a_supplied_base_url
+    original = ENV.fetch("ANTHROPIC_BEDROCK_BASE_URL", nil)
+    ENV["ANTHROPIC_BEDROCK_BASE_URL"] = "https://env.example.com"
+    uris = %w[
+      https://env.example.com/v1/agents/agent_1
+      https://bedrock-runtime.us-east-1.amazonaws.com/v1/agents/agent_1
+    ]
+    uris.each { stub_request(:get, _1).to_return_json(status: 200, body: {id: "agent_1"}) }
+
+    agents = [
+      make_client.beta.agents.retrieve("agent_1"),
+      make_client(base_url: "https://bedrock-runtime.us-east-1.amazonaws.com").beta.agents.retrieve("agent_1")
+    ]
+
+    assert_equal(%w[agent_1 agent_1], agents.map(&:id))
+    uris.each { assert_requested(:get, _1, times: 1) }
+  ensure
+    original.nil? ? ENV.delete("ANTHROPIC_BEDROCK_BASE_URL") : ENV["ANTHROPIC_BEDROCK_BASE_URL"] = original
+  end
+
+  def test_bedrock_resource_stream_is_read_as_server_sent_events
+    uri = "https://bedrock.us-east-1.amazonaws.com/anthropic/v1/sessions/sesn_1/events/stream"
+    stub_request(:get, uri).to_return(
+      headers: {"content-type" => "text/event-stream"},
+      body: %(event: session.status_idle\ndata: {"type":"session.status_idle","id":"sevt_1"}\n\n)
+    )
+
+    events = make_client.beta.sessions.events.stream_events("sesn_1").to_a
+
+    assert_equal(["sevt_1"], events.map(&:id))
+  end
+
+  def test_beta_messages_request_still_goes_to_the_runtime_host
+    uri = "https://bedrock-runtime.us-east-1.amazonaws.com/model/example-model/invoke"
+    stub_request(:post, uri).to_return_json(status: 200, body: {})
+
+    make_client.beta.messages.create(
+      max_tokens: 16,
+      messages: [{content: "Hello", role: :user}],
+      model: "example-model"
+    )
+
+    assert_requested(:post, uri, times: 1) do |req|
+      assert_includes(JSON.parse(req.body), "anthropic_version")
+    end
+  end
+
   # ANTHROPIC_CUSTOM_HEADERS applies to Bedrock clients like any other client.
   def test_custom_headers_env_applies
     original = ENV.fetch("ANTHROPIC_CUSTOM_HEADERS", nil)

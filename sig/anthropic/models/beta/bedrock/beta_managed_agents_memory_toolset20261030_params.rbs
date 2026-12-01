@@ -1,0 +1,34 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        type beta_managed_agents_memory_toolset20261030_params =
+          {
+            type: :memory_toolset_20261030,
+            configs: ::Array[Anthropic::Beta::Bedrock::BetaManagedAgentsMemoryToolConfigParams]?,
+            default_config: Anthropic::Beta::BetaManagedAgentsAgentToolsetDefaultConfigParams?
+          }
+
+        class BetaManagedAgentsMemoryToolset20261030Params < Anthropic::Internal::Type::BaseModel
+          attr_accessor type: :memory_toolset_20261030
+
+          attr_accessor configs: ::Array[Anthropic::Beta::Bedrock::BetaManagedAgentsMemoryToolConfigParams]?
+
+          attr_accessor default_config: Anthropic::Beta::BetaManagedAgentsAgentToolsetDefaultConfigParams?
+
+          def initialize: (
+            ?configs: ::Array[Anthropic::Beta::Bedrock::BetaManagedAgentsMemoryToolConfigParams]?,
+            ?default_config: Anthropic::Beta::BetaManagedAgentsAgentToolsetDefaultConfigParams?,
+            ?type: :memory_toolset_20261030
+          ) -> void
+
+          def to_hash: -> {
+            type: :memory_toolset_20261030,
+            configs: ::Array[Anthropic::Beta::Bedrock::BetaManagedAgentsMemoryToolConfigParams]?,
+            default_config: Anthropic::Beta::BetaManagedAgentsAgentToolsetDefaultConfigParams?
+          }
+        end
+      end
+    end
+  end
+end

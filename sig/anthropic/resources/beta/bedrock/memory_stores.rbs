@@ -1,0 +1,62 @@
+module Anthropic
+  module Resources
+    class Beta
+      class Bedrock
+        class BedrockMemoryStores
+          attr_reader memories: Anthropic::Resources::Beta::Bedrock::BedrockMemoryStores::BedrockMemories
+
+          attr_reader memory_versions: Anthropic::Resources::Beta::Bedrock::BedrockMemoryStores::BedrockMemoryVersions
+
+          def create: (
+            name: String,
+            ?backend: Anthropic::Beta::Bedrock::BetaManagedAgentsManagedMemoryStoreBackend?,
+            ?description: String,
+            ?metadata: ::Hash[Symbol, String],
+            ?betas: ::Array[Anthropic::Models::anthropic_beta],
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockMemoryStore
+
+          def retrieve: (
+            String memory_store_id,
+            ?betas: ::Array[Anthropic::Models::anthropic_beta],
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockMemoryStore
+
+          def update: (
+            String memory_store_id,
+            ?description: String?,
+            ?metadata: ::Hash[Symbol, String?]?,
+            ?name: String?,
+            ?betas: ::Array[Anthropic::Models::anthropic_beta],
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockMemoryStore
+
+          def list: (
+            ?created_at_gte: Time,
+            ?created_at_lte: Time,
+            ?created_by_me: bool,
+            ?include_archived: bool,
+            ?limit: Integer,
+            ?page: String,
+            ?betas: ::Array[Anthropic::Models::anthropic_beta],
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Internal::PageCursor[Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockMemoryStoreListItem]
+
+          def delete: (
+            String memory_store_id,
+            ?betas: ::Array[Anthropic::Models::anthropic_beta],
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Beta::BetaManagedAgentsDeletedMemoryStore
+
+          def archive: (
+            String memory_store_id,
+            ?betas: ::Array[Anthropic::Models::anthropic_beta],
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockMemoryStore
+
+          def initialize: (client: Anthropic::Client) -> void
+        end
+      end
+    end
+  end
+end

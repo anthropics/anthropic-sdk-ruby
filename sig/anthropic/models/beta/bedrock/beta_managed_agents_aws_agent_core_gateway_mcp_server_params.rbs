@@ -1,0 +1,30 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        type beta_managed_agents_aws_agent_core_gateway_mcp_server_params =
+          { gateway_arn: String, name: String, type: :aws_agentcore_gateway }
+
+        class BetaManagedAgentsAWSAgentCoreGatewayMCPServerParams < Anthropic::Internal::Type::BaseModel
+          attr_accessor gateway_arn: String
+
+          attr_accessor name: String
+
+          attr_accessor type: :aws_agentcore_gateway
+
+          def initialize: (
+            gateway_arn: String,
+            name: String,
+            ?type: :aws_agentcore_gateway
+          ) -> void
+
+          def to_hash: -> {
+            gateway_arn: String,
+            name: String,
+            type: :aws_agentcore_gateway
+          }
+        end
+      end
+    end
+  end
+end

@@ -1,0 +1,48 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        module Sessions
+          type beta_managed_agents_bedrock_document_source =
+            Anthropic::Beta::Sessions::BetaManagedAgentsBase64DocumentSource
+            | Anthropic::Beta::Sessions::BetaManagedAgentsPlainTextDocumentSource
+
+          module BetaManagedAgentsBedrockDocumentSource
+            extend Anthropic::Internal::Type::Union
+
+            type type_ = :base64 | :text
+
+            module Type
+              extend Anthropic::Internal::Type::Enum
+
+              BASE64: :base64
+              TEXT: :text
+
+              def self?.values: -> ::Array[Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockDocumentSource::type_]
+            end
+
+            def self?.variants: -> ::Array[Anthropic::Models::Beta::Bedrock::Sessions::beta_managed_agents_bedrock_document_source]
+
+            def self.new:
+              (
+                type: :base64 | "base64",
+                data: String,
+                media_type: String
+              ) -> Anthropic::Beta::Sessions::BetaManagedAgentsBase64DocumentSource
+              | (
+                type: :text | "text",
+                data: String,
+                ?media_type: :"text/plain"
+              ) -> Anthropic::Beta::Sessions::BetaManagedAgentsPlainTextDocumentSource
+              | (
+                type: Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockDocumentSource::type_
+                | String,
+                data: String,
+                media_type: String | :"text/plain"
+              ) -> Anthropic::Models::Beta::Bedrock::Sessions::beta_managed_agents_bedrock_document_source
+          end
+        end
+      end
+    end
+  end
+end

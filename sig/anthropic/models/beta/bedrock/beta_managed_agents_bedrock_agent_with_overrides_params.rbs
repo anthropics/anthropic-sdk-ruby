@@ -1,0 +1,73 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        type beta_managed_agents_bedrock_agent_with_overrides_params =
+          {
+            id: String,
+            type: :agent_with_overrides,
+            mcp_servers: ::Array[Anthropic::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServerParams]?,
+            model: Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockAgentWithOverridesParams::model,
+            skills: ::Array[Anthropic::Models::Beta::Bedrock::beta_managed_agents_sandbox_skill_params]?,
+            system_: String?,
+            tools: ::Array[Anthropic::Models::Beta::Bedrock::beta_managed_agents_bedrock_agent_tool_params]?,
+            version: Integer?
+          }
+
+        class BetaManagedAgentsBedrockAgentWithOverridesParams < Anthropic::Internal::Type::BaseModel
+          attr_accessor id: String
+
+          attr_accessor type: :agent_with_overrides
+
+          attr_accessor mcp_servers: ::Array[Anthropic::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServerParams]?
+
+          attr_reader model: Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockAgentWithOverridesParams::model?
+
+          def model=: (
+            Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockAgentWithOverridesParams::model
+          ) -> Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockAgentWithOverridesParams::model
+
+          attr_accessor skills: ::Array[Anthropic::Models::Beta::Bedrock::beta_managed_agents_sandbox_skill_params]?
+
+          attr_accessor system_: String?
+
+          attr_accessor tools: ::Array[Anthropic::Models::Beta::Bedrock::beta_managed_agents_bedrock_agent_tool_params]?
+
+          attr_accessor version: Integer?
+
+          def initialize: (
+            id: String,
+            ?mcp_servers: ::Array[Anthropic::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServerParams]?,
+            ?model: Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockAgentWithOverridesParams::model,
+            ?skills: ::Array[Anthropic::Models::Beta::Bedrock::beta_managed_agents_sandbox_skill_params]?,
+            ?system_: String?,
+            ?tools: ::Array[Anthropic::Models::Beta::Bedrock::beta_managed_agents_bedrock_agent_tool_params]?,
+            ?version: Integer?,
+            ?type: :agent_with_overrides
+          ) -> void
+
+          def to_hash: -> {
+            id: String,
+            type: :agent_with_overrides,
+            mcp_servers: ::Array[Anthropic::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServerParams]?,
+            model: Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockAgentWithOverridesParams::model,
+            skills: ::Array[Anthropic::Models::Beta::Bedrock::beta_managed_agents_sandbox_skill_params]?,
+            system_: String?,
+            tools: ::Array[Anthropic::Models::Beta::Bedrock::beta_managed_agents_bedrock_agent_tool_params]?,
+            version: Integer?
+          }
+
+          type model =
+            Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockModelConfigParams
+            | String
+
+          module Model
+            extend Anthropic::Internal::Type::Union
+
+            def self?.variants: -> ::Array[Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockAgentWithOverridesParams::model]
+          end
+        end
+      end
+    end
+  end
+end

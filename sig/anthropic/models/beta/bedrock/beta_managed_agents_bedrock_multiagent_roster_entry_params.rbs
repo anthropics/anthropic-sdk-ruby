@@ -1,0 +1,18 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        type beta_managed_agents_bedrock_multiagent_roster_entry_params =
+          Anthropic::Beta::BetaManagedAgentsAgentParams
+          | Anthropic::Beta::BetaManagedAgentsMultiagentSelfParams
+          | String
+
+        module BetaManagedAgentsBedrockMultiagentRosterEntryParams
+          extend Anthropic::Internal::Type::Union
+
+          def self?.variants: -> ::Array[Anthropic::Models::Beta::Bedrock::beta_managed_agents_bedrock_multiagent_roster_entry_params]
+        end
+      end
+    end
+  end
+end

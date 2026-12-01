@@ -1,0 +1,207 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        module Sessions
+          type beta_managed_agents_bedrock_session_error_event =
+            {
+              id: String,
+              error: Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockSessionErrorEvent::error,
+              processed_at: Time,
+              type: :"session.error"
+            }
+
+          class BetaManagedAgentsBedrockSessionErrorEvent < Anthropic::Internal::Type::BaseModel
+            attr_accessor id: String
+
+            attr_accessor error: Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockSessionErrorEvent::error
+
+            attr_accessor processed_at: Time
+
+            attr_accessor type: :"session.error"
+
+            def initialize: (
+              id: String,
+              error: Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockSessionErrorEvent::error,
+              processed_at: Time,
+              ?type: :"session.error"
+            ) -> void
+
+            def to_hash: -> {
+              id: String,
+              error: Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockSessionErrorEvent::error,
+              processed_at: Time,
+              type: :"session.error"
+            }
+
+            type error =
+              Anthropic::Beta::Sessions::BetaManagedAgentsUnknownErrorObject
+              | Anthropic::Beta::Sessions::BetaManagedAgentsModelOverloadedErrorObject
+              | Anthropic::Beta::Sessions::BetaManagedAgentsModelRateLimitedErrorObject
+              | Anthropic::Beta::Sessions::BetaManagedAgentsModelRequestFailedErrorObject
+              | Anthropic::Beta::Sessions::BetaManagedAgentsMCPConnectionFailedErrorObject
+              | Anthropic::Beta::Sessions::BetaManagedAgentsMCPAuthenticationFailedErrorObject
+              | Anthropic::Beta::Sessions::BetaManagedAgentsToolUseLimitReachedErrorObject
+              | Anthropic::Beta::Sessions::BetaManagedAgentsCompactionLimitReachedErrorObject
+              | Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsS3AccessDeniedErrorObject
+              | Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsS3NotFoundErrorObject
+              | Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsS3MountErrorObject
+              | Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsS3CopyErrorObject
+              | Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsMountPathConflictErrorObject
+              | Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsWorkingDirectoryErrorObject
+
+            module Error
+              extend Anthropic::Internal::Type::Union
+
+              type type_ =
+                :unknown_error
+                | :model_overloaded_error
+                | :model_rate_limited_error
+                | :model_request_failed_error
+                | :mcp_connection_failed_error
+                | :mcp_authentication_failed_error
+                | :tool_use_limit_reached_error
+                | :compaction_limit_reached_error
+                | :s3_access_denied_error
+                | :s3_not_found_error
+                | :s3_mount_error
+                | :s3_copy_error
+                | :mount_path_conflict_error
+                | :working_directory_error
+
+              module Type
+                extend Anthropic::Internal::Type::Enum
+
+                UNKNOWN_ERROR: :unknown_error
+                MODEL_OVERLOADED_ERROR: :model_overloaded_error
+                MODEL_RATE_LIMITED_ERROR: :model_rate_limited_error
+                MODEL_REQUEST_FAILED_ERROR: :model_request_failed_error
+                MCP_CONNECTION_FAILED_ERROR: :mcp_connection_failed_error
+                MCP_AUTHENTICATION_FAILED_ERROR: :mcp_authentication_failed_error
+                TOOL_USE_LIMIT_REACHED_ERROR: :tool_use_limit_reached_error
+                COMPACTION_LIMIT_REACHED_ERROR: :compaction_limit_reached_error
+                S3_ACCESS_DENIED_ERROR: :s3_access_denied_error
+                S3_NOT_FOUND_ERROR: :s3_not_found_error
+                S3_MOUNT_ERROR: :s3_mount_error
+                S3_COPY_ERROR: :s3_copy_error
+                MOUNT_PATH_CONFLICT_ERROR: :mount_path_conflict_error
+                WORKING_DIRECTORY_ERROR: :working_directory_error
+
+                def self?.values: -> ::Array[Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockSessionErrorEvent::Error::type_]
+              end
+
+              def self?.variants: -> ::Array[Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockSessionErrorEvent::error]
+
+              def self.new:
+                (
+                  type: :unknown_error | "unknown_error",
+                  message: String,
+                  retry_status: Anthropic::Models::Beta::Sessions::BetaManagedAgentsUnknownErrorObject::retry_status
+                ) -> Anthropic::Beta::Sessions::BetaManagedAgentsUnknownErrorObject
+                | (
+                  type: :model_overloaded_error | "model_overloaded_error",
+                  message: String,
+                  retry_status: Anthropic::Models::Beta::Sessions::BetaManagedAgentsModelOverloadedErrorObject::retry_status
+                ) -> Anthropic::Beta::Sessions::BetaManagedAgentsModelOverloadedErrorObject
+                | (
+                  type: :model_rate_limited_error | "model_rate_limited_error",
+                  message: String,
+                  retry_status: Anthropic::Models::Beta::Sessions::BetaManagedAgentsModelRateLimitedErrorObject::retry_status
+                ) -> Anthropic::Beta::Sessions::BetaManagedAgentsModelRateLimitedErrorObject
+                | (
+                  type: :model_request_failed_error
+                  | "model_request_failed_error",
+                  message: String,
+                  retry_status: Anthropic::Models::Beta::Sessions::BetaManagedAgentsModelRequestFailedErrorObject::retry_status
+                ) -> Anthropic::Beta::Sessions::BetaManagedAgentsModelRequestFailedErrorObject
+                | (
+                  type: :mcp_connection_failed_error
+                  | "mcp_connection_failed_error",
+                  mcp_server_name: String,
+                  message: String,
+                  retry_status: Anthropic::Models::Beta::Sessions::BetaManagedAgentsMCPConnectionFailedErrorObject::retry_status
+                ) -> Anthropic::Beta::Sessions::BetaManagedAgentsMCPConnectionFailedErrorObject
+                | (
+                  type: :mcp_authentication_failed_error
+                  | "mcp_authentication_failed_error",
+                  mcp_server_name: String,
+                  message: String,
+                  retry_status: Anthropic::Models::Beta::Sessions::BetaManagedAgentsMCPAuthenticationFailedErrorObject::retry_status
+                ) -> Anthropic::Beta::Sessions::BetaManagedAgentsMCPAuthenticationFailedErrorObject
+                | (
+                  type: :tool_use_limit_reached_error
+                  | "tool_use_limit_reached_error",
+                  message: String,
+                  retry_status: Anthropic::Models::Beta::Sessions::BetaManagedAgentsToolUseLimitReachedErrorObject::retry_status
+                ) -> Anthropic::Beta::Sessions::BetaManagedAgentsToolUseLimitReachedErrorObject
+                | (
+                  type: :compaction_limit_reached_error
+                  | "compaction_limit_reached_error",
+                  message: String,
+                  retry_status: Anthropic::Models::Beta::Sessions::BetaManagedAgentsCompactionLimitReachedErrorObject::retry_status
+                ) -> Anthropic::Beta::Sessions::BetaManagedAgentsCompactionLimitReachedErrorObject
+                | (
+                  type: :s3_access_denied_error | "s3_access_denied_error",
+                  message: String,
+                  path: String?,
+                  retry_status: Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsS3AccessDeniedErrorObject::retry_status
+                ) -> Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsS3AccessDeniedErrorObject
+                | (
+                  type: :s3_not_found_error | "s3_not_found_error",
+                  message: String,
+                  path: String?,
+                  retry_status: Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsS3NotFoundErrorObject::retry_status
+                ) -> Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsS3NotFoundErrorObject
+                | (
+                  type: :s3_mount_error | "s3_mount_error",
+                  message: String,
+                  path: String?,
+                  retry_status: Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsS3MountErrorObject::retry_status
+                ) -> Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsS3MountErrorObject
+                | (
+                  type: :s3_copy_error | "s3_copy_error",
+                  message: String,
+                  path: String?,
+                  retry_status: Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsS3CopyErrorObject::retry_status
+                ) -> Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsS3CopyErrorObject
+                | (
+                  type: :mount_path_conflict_error
+                  | "mount_path_conflict_error",
+                  message: String,
+                  path: String?,
+                  retry_status: Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsMountPathConflictErrorObject::retry_status
+                ) -> Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsMountPathConflictErrorObject
+                | (
+                  type: :working_directory_error | "working_directory_error",
+                  message: String,
+                  path: String?,
+                  retry_status: Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsWorkingDirectoryErrorObject::retry_status
+                ) -> Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsWorkingDirectoryErrorObject
+                | (
+                  type: Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockSessionErrorEvent::Error::type_
+                  | String,
+                  message: String,
+                  retry_status: Anthropic::Models::Beta::Sessions::BetaManagedAgentsUnknownErrorObject::retry_status
+                  | Anthropic::Models::Beta::Sessions::BetaManagedAgentsModelOverloadedErrorObject::retry_status
+                  | Anthropic::Models::Beta::Sessions::BetaManagedAgentsModelRateLimitedErrorObject::retry_status
+                  | Anthropic::Models::Beta::Sessions::BetaManagedAgentsModelRequestFailedErrorObject::retry_status
+                  | Anthropic::Models::Beta::Sessions::BetaManagedAgentsMCPConnectionFailedErrorObject::retry_status
+                  | Anthropic::Models::Beta::Sessions::BetaManagedAgentsMCPAuthenticationFailedErrorObject::retry_status
+                  | Anthropic::Models::Beta::Sessions::BetaManagedAgentsToolUseLimitReachedErrorObject::retry_status
+                  | Anthropic::Models::Beta::Sessions::BetaManagedAgentsCompactionLimitReachedErrorObject::retry_status
+                  | Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsS3AccessDeniedErrorObject::retry_status
+                  | Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsS3NotFoundErrorObject::retry_status
+                  | Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsS3MountErrorObject::retry_status
+                  | Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsS3CopyErrorObject::retry_status
+                  | Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsMountPathConflictErrorObject::retry_status
+                  | Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsWorkingDirectoryErrorObject::retry_status,
+                  ?mcp_server_name: String,
+                  ?path: String?
+                ) -> Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockSessionErrorEvent::error
+            end
+          end
+        end
+      end
+    end
+  end
+end

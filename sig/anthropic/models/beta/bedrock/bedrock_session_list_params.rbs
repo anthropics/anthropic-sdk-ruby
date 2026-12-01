@@ -1,0 +1,160 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        type bedrock_session_list_params =
+          {
+            agent_id: String,
+            agent_version: Integer,
+            created_at_gt: Time,
+            created_at_gte: Time,
+            created_at_lt: Time,
+            created_at_lte: Time,
+            created_by_me: bool,
+            include_archived: bool,
+            limit: Integer,
+            memory_store_id: String,
+            order: Anthropic::Models::Beta::Bedrock::BedrockSessionListParams::order,
+            page: String,
+            statuses: ::Array[Anthropic::Models::Beta::Bedrock::BedrockSessionListParams::status],
+            betas: ::Array[Anthropic::Models::anthropic_beta]
+          }
+          & Anthropic::Internal::Type::request_parameters
+
+        class BedrockSessionListParams < Anthropic::Internal::Type::BaseModel
+          extend Anthropic::Internal::Type::RequestParameters::Converter
+          include Anthropic::Internal::Type::RequestParameters
+
+          attr_reader agent_id: String?
+
+          def agent_id=: (String) -> String
+
+          attr_reader agent_version: Integer?
+
+          def agent_version=: (Integer) -> Integer
+
+          attr_reader created_at_gt: Time?
+
+          def created_at_gt=: (Time) -> Time
+
+          attr_reader created_at_gte: Time?
+
+          def created_at_gte=: (Time) -> Time
+
+          attr_reader created_at_lt: Time?
+
+          def created_at_lt=: (Time) -> Time
+
+          attr_reader created_at_lte: Time?
+
+          def created_at_lte=: (Time) -> Time
+
+          attr_reader created_by_me: bool?
+
+          def created_by_me=: (bool) -> bool
+
+          attr_reader include_archived: bool?
+
+          def include_archived=: (bool) -> bool
+
+          attr_reader limit: Integer?
+
+          def limit=: (Integer) -> Integer
+
+          attr_reader memory_store_id: String?
+
+          def memory_store_id=: (String) -> String
+
+          attr_reader order: Anthropic::Models::Beta::Bedrock::BedrockSessionListParams::order?
+
+          def order=: (
+            Anthropic::Models::Beta::Bedrock::BedrockSessionListParams::order
+          ) -> Anthropic::Models::Beta::Bedrock::BedrockSessionListParams::order
+
+          attr_reader page: String?
+
+          def page=: (String) -> String
+
+          attr_reader statuses: ::Array[Anthropic::Models::Beta::Bedrock::BedrockSessionListParams::status]?
+
+          def statuses=: (
+            ::Array[Anthropic::Models::Beta::Bedrock::BedrockSessionListParams::status]
+          ) -> ::Array[Anthropic::Models::Beta::Bedrock::BedrockSessionListParams::status]
+
+          attr_reader betas: ::Array[Anthropic::Models::anthropic_beta]?
+
+          def betas=: (
+            ::Array[Anthropic::Models::anthropic_beta]
+          ) -> ::Array[Anthropic::Models::anthropic_beta]
+
+          def initialize: (
+            ?agent_id: String,
+            ?agent_version: Integer,
+            ?created_at_gt: Time,
+            ?created_at_gte: Time,
+            ?created_at_lt: Time,
+            ?created_at_lte: Time,
+            ?created_by_me: bool,
+            ?include_archived: bool,
+            ?limit: Integer,
+            ?memory_store_id: String,
+            ?order: Anthropic::Models::Beta::Bedrock::BedrockSessionListParams::order,
+            ?page: String,
+            ?statuses: ::Array[Anthropic::Models::Beta::Bedrock::BedrockSessionListParams::status],
+            ?betas: ::Array[Anthropic::Models::anthropic_beta],
+            ?request_options: Anthropic::request_opts
+          ) -> void
+
+          def to_hash: -> {
+            agent_id: String,
+            agent_version: Integer,
+            created_at_gt: Time,
+            created_at_gte: Time,
+            created_at_lt: Time,
+            created_at_lte: Time,
+            created_by_me: bool,
+            include_archived: bool,
+            limit: Integer,
+            memory_store_id: String,
+            order: Anthropic::Models::Beta::Bedrock::BedrockSessionListParams::order,
+            page: String,
+            statuses: ::Array[Anthropic::Models::Beta::Bedrock::BedrockSessionListParams::status],
+            betas: ::Array[Anthropic::Models::anthropic_beta],
+            request_options: Anthropic::RequestOptions
+          }
+
+          type order = :asc | :desc
+
+          module Order
+            extend Anthropic::Internal::Type::Enum
+
+            ASC: :asc
+            DESC: :desc
+
+            def self?.values: -> ::Array[Anthropic::Models::Beta::Bedrock::BedrockSessionListParams::order]
+          end
+
+          type status = :rescheduling | :running | :idle | :terminated
+
+          module Status
+            extend Anthropic::Internal::Type::Enum
+
+            # Transient error occurred, retrying automatically.
+            RESCHEDULING: :rescheduling
+
+            # Agent is actively executing.
+            RUNNING: :running
+
+            # Agent is waiting for input, including user messages or tool confirmations. Sessions start in idle.
+            IDLE: :idle
+
+            # Session has ended, either due to an error or completion.
+            TERMINATED: :terminated
+
+            def self?.values: -> ::Array[Anthropic::Models::Beta::Bedrock::BedrockSessionListParams::status]
+          end
+        end
+      end
+    end
+  end
+end

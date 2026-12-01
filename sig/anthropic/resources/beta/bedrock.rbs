@@ -1,0 +1,15 @@
+module Anthropic
+  module Resources
+    class Beta
+      class Bedrock
+        attr_reader agents: Anthropic::Resources::Beta::Bedrock::BedrockAgents
+
+        attr_reader sessions: Anthropic::Resources::Beta::Bedrock::BedrockSessions
+
+        attr_reader memory_stores: Anthropic::Resources::Beta::Bedrock::BedrockMemoryStores
+
+        def initialize: (client: Anthropic::Client) -> void
+      end
+    end
+  end
+end

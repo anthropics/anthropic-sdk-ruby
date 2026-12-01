@@ -9,7 +9,7 @@ module Anthropic
         # @return [Anthropic::Resources::Messages]
         attr_reader :messages
 
-        # @return [Anthropic::Resources::Beta]
+        # @return [Anthropic::Helpers::Bedrock::Client::Beta]
         attr_reader :beta
 
         # @return [String]
@@ -41,7 +41,8 @@ module Anthropic
         # @param api_key [String, nil] Optional API key for Bearer token authentication. Mutually exclusive with AWS
         #   credentials. Falls back to the `AWS_BEARER_TOKEN_BEDROCK` environment variable if not provided.
         #
-        # @param base_url [String, nil] Override the default base URL for the API, e.g., `"https://api.example.com/v2/"`
+        # @param base_url [String, nil] Override the default base URL for the API, e.g., `"https://api.example.com/v2/"`.
+        #   Every request goes to it, including those that otherwise go to `https://bedrock.{aws_region}.amazonaws.com/anthropic`.
         #
         # @param max_retries [Integer] The maximum number of times to retry a request if it fails
         #
@@ -123,7 +124,8 @@ module Anthropic
           end
 
           base_url = ENV["ANTHROPIC_BEDROCK_BASE_URL"] if base_url.to_s.empty?
-          base_url = "https://bedrock-runtime.#{@aws_region}.amazonaws.com" if base_url.to_s.empty?
+          @base_url_derived = base_url.to_s.empty?
+          base_url = "https://bedrock-runtime.#{@aws_region}.amazonaws.com" if @base_url_derived
 
           # For AWSAuth#auth_headers: suppress key headers in SigV4 mode; in
           # API-key mode fall through to the base bearer-token handling.
@@ -142,6 +144,8 @@ module Anthropic
             middleware: middleware,
             open_telemetry: open_telemetry
           )
+
+          @beta = Beta.new(client: self)
         end
 
         # The Models API is not available on Bedrock, so the resource the
@@ -212,7 +216,11 @@ module Anthropic
         # @return [Hash{Symbol=>Object}]
         private def build_request(req, opts)
           validate_bedrock_request!(req)
-          super
+          return super unless req[:qualifiers]&.key?(:bedrock)
+
+          path = Anthropic::Internal::Util.interpolate_path(req.fetch(:path))
+          path = "https://bedrock.#{@aws_region}.amazonaws.com/anthropic/#{path}" if @base_url_derived
+          super({**req, path: path}, opts).tap { _1.fetch(:metadata)[:control_plane] = true }
         end
 
         # @api private
@@ -238,7 +246,7 @@ module Anthropic
         # @return [#call]
         private def provider_middleware
           lambda do |req, nxt|
-            req = adapt_request(req)
+            req = adapt_request(req) unless req.metadata[:control_plane]
             # `follow_redirect` stripped `authorization` for a cross-origin
             # hop — don't re-sign and leak credentials to the new origin.
             req = sign_aws_request(req) if @signer && !req.metadata[:cross_origin_redirect]

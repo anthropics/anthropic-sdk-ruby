@@ -1,0 +1,18 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        type beta_managed_agents_managed_memory_store_backend =
+          { type: :managed }
+
+        class BetaManagedAgentsManagedMemoryStoreBackend < Anthropic::Internal::Type::BaseModel
+          attr_accessor type: :managed
+
+          def initialize: (?type: :managed) -> void
+
+          def to_hash: -> { type: :managed }
+        end
+      end
+    end
+  end
+end

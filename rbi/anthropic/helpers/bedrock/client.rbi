@@ -10,7 +10,7 @@ module Anthropic
         sig { returns(Anthropic::Resources::Messages) }
         attr_reader :messages
 
-        sig { returns(Anthropic::Resources::Beta) }
+        sig { returns(Beta) }
         attr_reader :beta
 
         sig { returns(T.noreturn) }
@@ -124,6 +124,20 @@ module Anthropic
           open_telemetry: nil
         )
         end
+
+        class Beta < Anthropic::Resources::Beta
+          sig { returns(Anthropic::Resources::Beta::Bedrock::BedrockAgents) }
+          attr_reader :agents
+
+          sig { returns(Anthropic::Resources::Beta::Bedrock::BedrockSessions) }
+          attr_reader :sessions
+
+          sig do
+            returns(Anthropic::Resources::Beta::Bedrock::BedrockMemoryStores)
+          end
+          attr_reader :memory_stores
+        end
+        private_constant :Beta
       end
     end
   end

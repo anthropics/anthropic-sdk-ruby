@@ -1,0 +1,58 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        type bedrock_memory_store_create_params =
+          {
+            name: String,
+            backend: Anthropic::Beta::Bedrock::BetaManagedAgentsManagedMemoryStoreBackend?,
+            description: String,
+            metadata: ::Hash[Symbol, String],
+            betas: ::Array[Anthropic::Models::anthropic_beta]
+          }
+          & Anthropic::Internal::Type::request_parameters
+
+        class BedrockMemoryStoreCreateParams < Anthropic::Internal::Type::BaseModel
+          extend Anthropic::Internal::Type::RequestParameters::Converter
+          include Anthropic::Internal::Type::RequestParameters
+
+          attr_accessor name: String
+
+          attr_accessor backend: Anthropic::Beta::Bedrock::BetaManagedAgentsManagedMemoryStoreBackend?
+
+          attr_reader description: String?
+
+          def description=: (String) -> String
+
+          attr_reader metadata: ::Hash[Symbol, String]?
+
+          def metadata=: (::Hash[Symbol, String]) -> ::Hash[Symbol, String]
+
+          attr_reader betas: ::Array[Anthropic::Models::anthropic_beta]?
+
+          def betas=: (
+            ::Array[Anthropic::Models::anthropic_beta]
+          ) -> ::Array[Anthropic::Models::anthropic_beta]
+
+          def initialize: (
+            name: String,
+            ?backend: Anthropic::Beta::Bedrock::BetaManagedAgentsManagedMemoryStoreBackend?,
+            ?description: String,
+            ?metadata: ::Hash[Symbol, String],
+            ?betas: ::Array[Anthropic::Models::anthropic_beta],
+            ?request_options: Anthropic::request_opts
+          ) -> void
+
+          def to_hash: -> {
+            name: String,
+            backend: Anthropic::Beta::Bedrock::BetaManagedAgentsManagedMemoryStoreBackend?,
+            description: String,
+            metadata: ::Hash[Symbol, String],
+            betas: ::Array[Anthropic::Models::anthropic_beta],
+            request_options: Anthropic::RequestOptions
+          }
+        end
+      end
+    end
+  end
+end

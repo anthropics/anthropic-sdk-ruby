@@ -6,7 +6,7 @@ module Anthropic
 
         attr_reader messages: Anthropic::Resources::Messages
 
-        attr_reader beta: Anthropic::Resources::Beta
+        def beta: -> Anthropic::Helpers::Bedrock::Client::Beta
 
         def models: -> bot
 
@@ -52,6 +52,14 @@ module Anthropic
           middleware: Anthropic::Middleware::entry_or_array?,
           ?open_telemetry: Anthropic::Internal::Tracing::client_option?
         ) -> void
+
+        class Beta < Anthropic::Resources::Beta
+          def agents: -> Anthropic::Resources::Beta::Bedrock::BedrockAgents
+
+          def sessions: -> Anthropic::Resources::Beta::Bedrock::BedrockSessions
+
+          def memory_stores: -> Anthropic::Resources::Beta::Bedrock::BedrockMemoryStores
+        end
       end
     end
   end

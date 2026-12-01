@@ -1,0 +1,76 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        module Sessions
+          type beta_managed_agents_bedrock_session_thread =
+            {
+              id: String,
+              agent: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionThreadAgent,
+              archived_at: Time?,
+              created_at: Time,
+              parent_thread_id: String?,
+              session_id: String,
+              stats: Anthropic::Beta::Sessions::BetaManagedAgentsSessionThreadStats?,
+              status: Anthropic::Models::Beta::Sessions::beta_managed_agents_session_thread_status,
+              type: :session_thread,
+              updated_at: Time,
+              usage: Anthropic::Beta::Sessions::BetaManagedAgentsSessionThreadUsage?
+            }
+
+          class BetaManagedAgentsBedrockSessionThread < Anthropic::Internal::Type::BaseModel
+            attr_accessor id: String
+
+            attr_accessor agent: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionThreadAgent
+
+            attr_accessor archived_at: Time?
+
+            attr_accessor created_at: Time
+
+            attr_accessor parent_thread_id: String?
+
+            attr_accessor session_id: String
+
+            attr_accessor stats: Anthropic::Beta::Sessions::BetaManagedAgentsSessionThreadStats?
+
+            attr_accessor status: Anthropic::Models::Beta::Sessions::beta_managed_agents_session_thread_status
+
+            attr_accessor type: :session_thread
+
+            attr_accessor updated_at: Time
+
+            attr_accessor usage: Anthropic::Beta::Sessions::BetaManagedAgentsSessionThreadUsage?
+
+            def initialize: (
+              id: String,
+              agent: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionThreadAgent,
+              archived_at: Time?,
+              created_at: Time,
+              parent_thread_id: String?,
+              session_id: String,
+              stats: Anthropic::Beta::Sessions::BetaManagedAgentsSessionThreadStats?,
+              status: Anthropic::Models::Beta::Sessions::beta_managed_agents_session_thread_status,
+              updated_at: Time,
+              usage: Anthropic::Beta::Sessions::BetaManagedAgentsSessionThreadUsage?,
+              ?type: :session_thread
+            ) -> void
+
+            def to_hash: -> {
+              id: String,
+              agent: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionThreadAgent,
+              archived_at: Time?,
+              created_at: Time,
+              parent_thread_id: String?,
+              session_id: String,
+              stats: Anthropic::Beta::Sessions::BetaManagedAgentsSessionThreadStats?,
+              status: Anthropic::Models::Beta::Sessions::beta_managed_agents_session_thread_status,
+              type: :session_thread,
+              updated_at: Time,
+              usage: Anthropic::Beta::Sessions::BetaManagedAgentsSessionThreadUsage?
+            }
+          end
+        end
+      end
+    end
+  end
+end

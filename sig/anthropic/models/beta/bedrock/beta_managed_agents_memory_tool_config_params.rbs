@@ -1,0 +1,81 @@
+module Anthropic
+  module Models
+    module Beta
+      module Bedrock
+        type beta_managed_agents_memory_tool_config_params =
+          {
+            name: Anthropic::Models::Beta::Bedrock::beta_managed_agents_memory_tool_name,
+            enabled: bool?,
+            permission_policy: Anthropic::Models::Beta::Bedrock::BetaManagedAgentsMemoryToolConfigParams::permission_policy?,
+            type: Anthropic::Models::Beta::Bedrock::beta_managed_agents_memory_tool_name
+          }
+
+        class BetaManagedAgentsMemoryToolConfigParams < Anthropic::Internal::Type::BaseModel
+          attr_accessor name: Anthropic::Models::Beta::Bedrock::beta_managed_agents_memory_tool_name
+
+          attr_accessor enabled: bool?
+
+          attr_accessor permission_policy: Anthropic::Models::Beta::Bedrock::BetaManagedAgentsMemoryToolConfigParams::permission_policy?
+
+          attr_reader type: Anthropic::Models::Beta::Bedrock::beta_managed_agents_memory_tool_name?
+
+          def type=: (
+            Anthropic::Models::Beta::Bedrock::beta_managed_agents_memory_tool_name
+          ) -> Anthropic::Models::Beta::Bedrock::beta_managed_agents_memory_tool_name
+
+          def initialize: (
+            name: Anthropic::Models::Beta::Bedrock::beta_managed_agents_memory_tool_name,
+            ?enabled: bool?,
+            ?permission_policy: Anthropic::Models::Beta::Bedrock::BetaManagedAgentsMemoryToolConfigParams::permission_policy?,
+            ?type: Anthropic::Models::Beta::Bedrock::beta_managed_agents_memory_tool_name
+          ) -> void
+
+          def to_hash: -> {
+            name: Anthropic::Models::Beta::Bedrock::beta_managed_agents_memory_tool_name,
+            enabled: bool?,
+            permission_policy: Anthropic::Models::Beta::Bedrock::BetaManagedAgentsMemoryToolConfigParams::permission_policy?,
+            type: Anthropic::Models::Beta::Bedrock::beta_managed_agents_memory_tool_name
+          }
+
+          type permission_policy =
+            Anthropic::Beta::BetaManagedAgentsAlwaysAllowPolicy
+            | Anthropic::Beta::BetaManagedAgentsAlwaysAskPolicy
+            | Anthropic::Beta::BetaManagedAgentsAutoPolicy
+
+          module PermissionPolicy
+            extend Anthropic::Internal::Type::Union
+
+            type type_ = :always_allow | :always_ask | :auto
+
+            module Type
+              extend Anthropic::Internal::Type::Enum
+
+              ALWAYS_ALLOW: :always_allow
+              ALWAYS_ASK: :always_ask
+              AUTO: :auto
+
+              def self?.values: -> ::Array[Anthropic::Models::Beta::Bedrock::BetaManagedAgentsMemoryToolConfigParams::PermissionPolicy::type_]
+            end
+
+            def self?.variants: -> ::Array[Anthropic::Models::Beta::Bedrock::BetaManagedAgentsMemoryToolConfigParams::permission_policy]
+
+            def self.new:
+              (
+                type: :always_allow | "always_allow"
+              ) -> Anthropic::Beta::BetaManagedAgentsAlwaysAllowPolicy
+              | (
+                type: :always_ask | "always_ask"
+              ) -> Anthropic::Beta::BetaManagedAgentsAlwaysAskPolicy
+              | (
+                type: :auto | "auto"
+              ) -> Anthropic::Beta::BetaManagedAgentsAutoPolicy
+              | (
+                type: Anthropic::Models::Beta::Bedrock::BetaManagedAgentsMemoryToolConfigParams::PermissionPolicy::type_
+                | String
+              ) -> Anthropic::Models::Beta::Bedrock::BetaManagedAgentsMemoryToolConfigParams::permission_policy
+          end
+        end
+      end
+    end
+  end
+end

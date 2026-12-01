@@ -1,0 +1,37 @@
+module Anthropic
+  module Resources
+    class Beta
+      class Bedrock
+        class BedrockSessions
+          class BedrockThreads
+            attr_reader events: Anthropic::Resources::Beta::Bedrock::BedrockSessions::BedrockThreads::BedrockEvents
+
+            def retrieve: (
+              String thread_id,
+              session_id: String,
+              ?betas: ::Array[Anthropic::Models::anthropic_beta],
+              ?request_options: Anthropic::request_opts
+            ) -> Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockSessionThread
+
+            def list: (
+              String session_id,
+              ?limit: Integer,
+              ?page: String,
+              ?betas: ::Array[Anthropic::Models::anthropic_beta],
+              ?request_options: Anthropic::request_opts
+            ) -> Anthropic::Internal::PageCursor[Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockSessionThread]
+
+            def archive: (
+              String thread_id,
+              session_id: String,
+              ?betas: ::Array[Anthropic::Models::anthropic_beta],
+              ?request_options: Anthropic::request_opts
+            ) -> Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockSessionThread
+
+            def initialize: (client: Anthropic::Client) -> void
+          end
+        end
+      end
+    end
+  end
+end
