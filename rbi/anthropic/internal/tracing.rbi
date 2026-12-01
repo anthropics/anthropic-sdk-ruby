@@ -410,6 +410,8 @@ module Anthropic
         ORGANIZATION_PROVIDERS_GOOGLE_PROJECTS_DATA_CONTROLS_UPDATE =
           "anthropic.organization.providers.google.projects.data_controls.update"
         ORGANIZATION_USERS_SIGN_OUT = "anthropic.organization.users.sign_out"
+        ORGANIZATION_ANALYTICS_PROJECTS_LIST =
+          "anthropic.organization.analytics.projects.list"
         ORGANIZATION_ANALYTICS_USAGE_LIST =
           "anthropic.organization.analytics.usage.list"
         ORGANIZATION_ANALYTICS_COST_LIST =

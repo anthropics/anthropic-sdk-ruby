@@ -1,0 +1,94 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_analytics_session_project_activity =
+          {
+            attributed_list_price: String?,
+            created_at: Time?,
+            created_by: Anthropic::Beta::Organization::BetaAnalyticsProjectCreatorActor?,
+            currency: String?,
+            distinct_session_count: Integer?,
+            distinct_user_count: Integer,
+            estimated_overage_spend: String?,
+            message_count: Integer,
+            project_id: String,
+            project_name: String?,
+            project_status: Anthropic::Models::Beta::Organization::beta_analytics_session_project_status?,
+            product: String?,
+            rbac_group_id: String?,
+            rbac_group_name: String?,
+            user_id: String?
+          }
+
+        class BetaAnalyticsSessionProjectActivity < Anthropic::Internal::Type::BaseModel
+          attr_accessor attributed_list_price: String?
+
+          attr_accessor created_at: Time?
+
+          attr_accessor created_by: Anthropic::Beta::Organization::BetaAnalyticsProjectCreatorActor?
+
+          attr_accessor currency: String?
+
+          attr_accessor distinct_session_count: Integer?
+
+          attr_accessor distinct_user_count: Integer
+
+          attr_accessor estimated_overage_spend: String?
+
+          attr_accessor message_count: Integer
+
+          attr_accessor project_id: String
+
+          attr_accessor project_name: String?
+
+          attr_accessor project_status: Anthropic::Models::Beta::Organization::beta_analytics_session_project_status?
+
+          attr_accessor product: String?
+
+          attr_accessor rbac_group_id: String?
+
+          attr_accessor rbac_group_name: String?
+
+          attr_accessor user_id: String?
+
+          def initialize: (
+            attributed_list_price: String?,
+            created_at: Time?,
+            created_by: Anthropic::Beta::Organization::BetaAnalyticsProjectCreatorActor?,
+            currency: String?,
+            distinct_session_count: Integer?,
+            distinct_user_count: Integer,
+            estimated_overage_spend: String?,
+            message_count: Integer,
+            project_id: String,
+            project_name: String?,
+            project_status: Anthropic::Models::Beta::Organization::beta_analytics_session_project_status?,
+            ?product: String?,
+            ?rbac_group_id: String?,
+            ?rbac_group_name: String?,
+            ?user_id: String?
+          ) -> void
+
+          def to_hash: -> {
+            attributed_list_price: String?,
+            created_at: Time?,
+            created_by: Anthropic::Beta::Organization::BetaAnalyticsProjectCreatorActor?,
+            currency: String?,
+            distinct_session_count: Integer?,
+            distinct_user_count: Integer,
+            estimated_overage_spend: String?,
+            message_count: Integer,
+            project_id: String,
+            project_name: String?,
+            project_status: Anthropic::Models::Beta::Organization::beta_analytics_session_project_status?,
+            product: String?,
+            rbac_group_id: String?,
+            rbac_group_name: String?,
+            user_id: String?
+          }
+        end
+      end
+    end
+  end
+end
