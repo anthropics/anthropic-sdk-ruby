@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.16.0](https://github.com/anthropics/anthropic-sdk-ruby/compare/v2.15.0...v2.16.0) (2026-12-01)
+
+### Features
+
+* **api:** add support for Claude Managed Agents on Amazon Bedrock
+* **api:** add the storage_not_ready error code
+
+
+### Performance Improvements
+
+* **client:** decode large streaming events faster
+
 ## [2.15.0](https://github.com/anthropics/anthropic-sdk-ruby/compare/v2.14.0...v2.15.0) (2026-11-30)
 
 ### Features
