@@ -152,7 +152,7 @@ module Anthropic
           retry_count: Integer,
           send_retry_header: bool,
           ?span: top?
-        ) -> [Integer, top, ::Hash[String, String], Enumerable[String]]
+        ) -> [Integer, top, ::Hash[String, String], Enumerable[String], URI::Generic]
 
         def request: (
           Symbol method,

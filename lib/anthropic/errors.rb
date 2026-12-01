@@ -227,7 +227,32 @@ module Anthropic
       # @param response [nil]
       # @param message [String, nil]
       def initialize(url:, status:, headers:, body:, request:, response:, message: nil)
-        message ||= {url: url.to_s, status: status, body: body}
+        first_string = ->(*values) { values.find { _1.is_a?(String) && !_1.empty? } }
+        text = first_string.call(
+          message,
+          Anthropic::Internal::Util.dig(body, [:error, :message]),
+          body
+        )&.chomp
+        details = Anthropic::Internal::Util.dig(body, [:error, :details]) if text
+        text ||= JSON.generate(body) unless body.nil? || body == ""
+        full_message = text && status < 400 ? text : "#{status} #{text || 'status code (no body)'}"
+        items =
+          {
+            error_code: first_string.call(
+              Anthropic::Internal::Util.dig(
+                body,
+                [:error, :details, :error_code]
+              )
+            ),
+            request_id: first_string.call(
+              headers&.[]("request-id"),
+              Anthropic::Internal::Util.dig(body, [:request_id])
+            ),
+            path: url.path,
+            type: first_string.call(Anthropic::Internal::Util.dig(body, [:error, :type]))
+          }.compact
+        full_message += " (#{items.map { "#{_1}: #{_2}" }.join(', ')})"
+        full_message += "\n\n#{JSON.pretty_generate(details)}" unless details.nil? || (details.is_a?(Hash) && details.except(:error_code).empty?)
         super(
           url: url,
           status: status,
@@ -235,7 +260,7 @@ module Anthropic
           body: body,
           request: request,
           response: response,
-          message: message&.to_s
+          message: full_message
         )
       end
     end

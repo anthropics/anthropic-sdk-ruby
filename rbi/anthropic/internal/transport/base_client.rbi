@@ -325,7 +325,8 @@ module Anthropic
               Integer,
               T.nilable(Net::HTTPResponse),
               T::Hash[String, String],
-              T::Enumerable[String]
+              T::Enumerable[String],
+              URI::Generic
             ]
           )
         end

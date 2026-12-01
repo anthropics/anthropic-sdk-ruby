@@ -562,7 +562,7 @@ module Anthropic
         # @param span [OpenTelemetry::Trace::Span, nil] the span of the API call
         #
         # @raise [Anthropic::Errors::APIError]
-        # @return [Array(Integer, Net::HTTPResponse|nil, Hash{String=>String}, Enumerable<String>)]
+        # @return [Array(Integer, Net::HTTPResponse|nil, Hash{String=>String}, Enumerable<String>, URI::Generic)]
         def send_request(request, redirect_count:, retry_count:, send_retry_header:, span: nil)
           if send_retry_header
             request.fetch(:headers)["x-stainless-retry-count"] = retry_count.to_s
@@ -659,7 +659,7 @@ module Anthropic
 
           case status
           in ..299
-            [status, response, headers, stream]
+            [status, response, headers, stream, adapted_url]
           in 300..399 if redirect_count >= self.class::MAX_REDIRECTS
             self.class.reap_connection!(status, stream: stream)
 
@@ -851,14 +851,13 @@ module Anthropic
           opts = req[:options].to_h
           unwrap = req[:unwrap]
           request = build_request(req.except(:options), opts)
-          url = request.fetch(:url)
           if span && @open_telemetry_propagation
             request.fetch(:headers).update(Anthropic::Internal::Tracing.inject(span))
           end
 
           # Don't send the current retry count in the headers if the caller modified the header defaults.
           send_retry_header = request.fetch(:headers)["x-stainless-retry-count"] == "0"
-          status, response, headers, stream = send_request(
+          status, response, headers, stream, url = send_request(
             request,
             redirect_count: 0,
             retry_count: 0,

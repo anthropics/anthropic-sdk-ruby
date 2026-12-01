@@ -598,7 +598,7 @@ class AnthropicTest < Minitest::Test
       end
       assert_equal(413, e.status)
       assert_equal(body, e.body)
-      assert_includes(e.message, body.inspect)
+      assert_equal("413 #{body.empty? ? 'status code (no body)' : body} (path: #{e.url.path})", e.message)
     end
   end
 
@@ -731,6 +731,20 @@ class AnthropicTest < Minitest::Test
       refute_includes(headers, "content-type")
       assert_nil(_1.body)
     end
+  end
+
+  def test_error_event_in_a_stream_has_the_url_that_was_sent
+    stub_request(:get, "http://localhost/foo").to_return(status: 307, headers: {"location" => "/redirected"})
+    stub_request(:get, "http://localhost/redirected").to_return(
+      headers: {"content-type" => "text/event-stream"},
+      body: "event: error\ndata: {}\n\n"
+    )
+    client = Anthropic::Client.new(base_url: "http://localhost", api_key: "my-anthropic-api-key")
+    stream = client.request(method: :get, path: "foo", stream: Anthropic::Internal::Stream)
+
+    e = assert_raises(Anthropic::Errors::APIStatusError) { stream.to_a }
+
+    assert_equal("http://localhost/redirected", e.url.to_s)
   end
 
   def test_client_redirect_auth_keep_same_origin
