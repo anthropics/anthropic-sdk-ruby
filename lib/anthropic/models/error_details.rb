@@ -117,7 +117,7 @@ module Anthropic
       # The workspace's customer-managed encryption key could not be reached. Retry the request; if this continues, check that the key is available in your key management service, or contact Anthropic support.
       variant :cmek_key_unreachable, -> { Anthropic::CMEKKeyUnreachableErrorDetails }
 
-      # This workspace isn't ready yet: it's still being connected to its storage. Try again in a few minutes.
+      # This workspace isn't ready yet: it's still being connected to its storage. Try again in a minute.
       variant :storage_not_ready, -> { Anthropic::StorageNotReadyErrorDetails }
 
       # The compaction could not be completed for a transient server reason. Retry the request.
