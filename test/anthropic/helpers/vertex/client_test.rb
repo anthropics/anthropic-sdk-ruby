@@ -487,6 +487,25 @@ class Anthropic::Test::VertexClientTest < Minitest::Test
     Thread.current.thread_variable_set(:mock_sleep, nil)
   end
 
+  def test_stream_error_event_url_is_provider_path
+    uri = "https://us-east5-aiplatform.googleapis.com/v1/projects/proj/locations/us-east5/" \
+          "publishers/anthropic/models/m:streamRawPredict"
+    stub_request(:post, uri).to_return(
+      headers: {"content-type" => "text/event-stream"},
+      body: "event: error\ndata: {}\n\n"
+    )
+    stream = Anthropic::VertexClient.new(region: "us-east5", project_id: "proj").messages.stream_raw(
+      max_tokens: 1024,
+      messages: [{content: "hi", role: :user}],
+      model: :m,
+      request_options: {extra_headers: {"authorization" => "Bearer fake-token"}}
+    )
+
+    err = assert_raises(Anthropic::Errors::APIStatusError) { stream.to_a }
+
+    assert_equal(uri, err.url.to_s)
+  end
+
   # Auth runs in the provider middleware: each `nxt.call` (e.g. a
   # middleware-initiated re-issue) re-fetches a token, mirroring the Bedrock
   # SigV4 placement — and the deep-frozen headers a user middleware saw must

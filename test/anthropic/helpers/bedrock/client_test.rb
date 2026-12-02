@@ -391,6 +391,23 @@ class Anthropic::Test::BedrockClientTest < Minitest::Test
     assert_equal(uri, err.url.to_s)
   end
 
+  def test_stream_error_event_url_is_provider_path
+    uri = "https://bedrock-runtime.us-east-1.amazonaws.com/model/claude-3-7-sonnet-latest/invoke-with-response-stream"
+    stub_request(:post, uri).to_return(
+      headers: {"content-type" => "text/event-stream"},
+      body: "event: error\ndata: {}\n\n"
+    )
+    stream = make_client.messages.stream_raw(
+      max_tokens: 1024,
+      messages: [{content: "Hello, world", role: :user}],
+      model: :"claude-3-7-sonnet-latest"
+    )
+
+    err = assert_raises(Anthropic::Errors::APIStatusError) { stream.to_a }
+
+    assert_equal(uri, err.url.to_s)
+  end
+
   def test_middleware_sees_canonical_request
     uri = "https://bedrock-runtime.us-east-1.amazonaws.com/model/claude-3-7-sonnet-latest/invoke"
     stub_request(:post, uri).to_return_json(status: 200, body: {})
