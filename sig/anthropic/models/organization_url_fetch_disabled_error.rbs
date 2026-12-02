@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class OrganizationURLFetchDisabledError < Anthropic::Errors::BadRequestError
+      def error_code: -> :organization_url_fetch_disabled
+
+      def details: -> Anthropic::OrganizationURLFetchDisabledErrorDetails
+    end
+  end
+end

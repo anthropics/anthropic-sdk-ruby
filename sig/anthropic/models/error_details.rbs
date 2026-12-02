@@ -16,6 +16,7 @@ module Anthropic
       | Anthropic::CompactionToolChangesMismatchErrorDetails
       | Anthropic::ImageDimensionsTooLargeErrorDetails
       | Anthropic::OrganizationOnHoldErrorDetails
+      | Anthropic::OrganizationURLFetchDisabledErrorDetails
       | Anthropic::RequestBodyEncodingInvalidErrorDetails
       | Anthropic::RequestBodyEncodingUnsupportedErrorDetails
       | Anthropic::ThreadAlreadyContinuedErrorDetails
@@ -159,6 +160,7 @@ module Anthropic
         | :compaction_tool_changes_mismatch
         | :image_dimensions_too_large
         | :organization_on_hold
+        | :organization_url_fetch_disabled
         | :request_body_encoding_invalid
         | :request_body_encoding_unsupported
         | :thread_already_continued
@@ -301,6 +303,7 @@ module Anthropic
         COMPACTION_TOOL_CHANGES_MISMATCH: :compaction_tool_changes_mismatch
         IMAGE_DIMENSIONS_TOO_LARGE: :image_dimensions_too_large
         ORGANIZATION_ON_HOLD: :organization_on_hold
+        ORGANIZATION_URL_FETCH_DISABLED: :organization_url_fetch_disabled
         REQUEST_BODY_ENCODING_INVALID: :request_body_encoding_invalid
         REQUEST_BODY_ENCODING_UNSUPPORTED: :request_body_encoding_unsupported
         THREAD_ALREADY_CONTINUED: :thread_already_continued
@@ -488,6 +491,10 @@ module Anthropic
           error_code: :organization_on_hold | "organization_on_hold",
           ?appeal_url: String?
         ) -> Anthropic::OrganizationOnHoldErrorDetails
+        | (
+          error_code: :organization_url_fetch_disabled
+          | "organization_url_fetch_disabled"
+        ) -> Anthropic::OrganizationURLFetchDisabledErrorDetails
         | (
           error_code: :request_body_encoding_invalid
           | "request_body_encoding_invalid"
