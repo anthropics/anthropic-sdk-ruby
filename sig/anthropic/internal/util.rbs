@@ -5,8 +5,6 @@ module Anthropic
 
       def self?.monotonic_secs: -> Float
 
-      def self?.deep_frozen_copy: (top obj) -> top
-
       def self?.walk_namespaces: (
         Module | Class ns
       ) -> Enumerable[(Module | Class)]
@@ -36,6 +34,8 @@ module Anthropic
         ?sentinel: top?,
         ?concat: bool
       ) -> top
+
+      def self?.deep_frozen_copy: (top obj) -> top
 
       def self?.dig: (
         ::Hash[Symbol, top] | ::Array[top] | top data,

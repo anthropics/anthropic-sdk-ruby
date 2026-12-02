@@ -59,6 +59,13 @@ module Anthropic
     #   @return [Hash{Symbol=>String}, nil]
     optional :open_telemetry, Anthropic::Internal::Type::HashOf[String]
 
+    # @!attribute middleware
+    #   Middleware for this request: a `#call(req, nxt)` callable or an array of them.
+    #   It runs inside the client's middleware. See {Anthropic::Middleware}.
+    #
+    #   @return [Array<#call>, #call, nil]
+    optional :middleware, Anthropic::Internal::Type::Unknown
+
     # @!attribute max_retries
     #   Maximum number of retries to attempt after a failed initial request.
     #
@@ -70,15 +77,6 @@ module Anthropic
     #
     #   @return [Float, nil]
     optional :timeout, Float
-
-    # @!attribute middleware
-    #   Per-request HTTP around-middleware — a single `#call(req, nxt)` callable
-    #   or an array of them (see {Anthropic::Middleware}). Appended innermost,
-    #   below any client-level middleware, so client-level entries still wrap
-    #   every request this one fabricates or retries.
-    #
-    #   @return [Array<#call>, #call, nil]
-    optional :middleware, Anthropic::Internal::Type::Unknown
 
     # @!attribute fallback_state
     #   Shared {Anthropic::BetaFallbackState} for

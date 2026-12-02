@@ -187,6 +187,10 @@ module Anthropic
     # @param timeout [Float, nil] Request timeout in seconds. Defaults to
     # `Anthropic::Client::DEFAULT_TIMEOUT_IN_SECONDS` when `nil`.
     #
+    # @param middleware [Array<#call>, #call, nil] Middleware that runs around each attempt of a request: a `#call(req, nxt)`
+    # callable that returns an `Anthropic::APIResponse`, or an array of them,
+    # outermost first. See {Anthropic::Middleware}.
+    #
     # @param open_telemetry [Hash{Symbol=>Object}, Boolean, nil] OpenTelemetry tracing of this client's API calls. Each call emits a span when
     # the application has registered a tracer provider with the OpenTelemetry API.
     # `true` and `false` are short for `{traces: true}` and `{traces: false}`. Keys
@@ -221,10 +225,6 @@ module Anthropic
     #
     # @param max_retry_delay [Float]
     #
-    # @param middleware [Array<#call>, #call, nil] Per-attempt HTTP around-middleware. Each
-    #   entry is a `#call(req, nxt) -> Anthropic::APIResponse` callable. See
-    #   {Anthropic::Middleware}.
-    #
     # @raise [ArgumentError] If more than one of +api_key:+, +auth_token:+,
     #   +credentials:+, +config:+ is passed.
     def initialize(
@@ -237,10 +237,10 @@ module Anthropic
       proxy: nil,
       max_retries: self.class::DEFAULT_MAX_RETRIES,
       timeout: nil,
+      middleware: nil,
       open_telemetry: nil,
       initial_retry_delay: self.class::DEFAULT_INITIAL_RETRY_DELAY,
-      max_retry_delay: self.class::DEFAULT_MAX_RETRY_DELAY,
-      middleware: nil
+      max_retry_delay: self.class::DEFAULT_MAX_RETRY_DELAY
     )
       @timeout_overridden = !timeout.nil?
       timeout ||= self.class::DEFAULT_TIMEOUT_IN_SECONDS
@@ -328,11 +328,11 @@ module Anthropic
         proxy: proxy,
         timeout: timeout,
         open_telemetry: open_telemetry,
+        middleware: middleware,
         max_retries: max_retries,
         initial_retry_delay: initial_retry_delay,
         max_retry_delay: max_retry_delay,
-        headers: headers,
-        middleware: middleware
+        headers: headers
       )
 
       @messages = Anthropic::Resources::Messages.new(client: self)

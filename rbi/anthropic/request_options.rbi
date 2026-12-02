@@ -45,6 +45,11 @@ module Anthropic
     sig { returns(T.nilable({ conversation_id: T.nilable(String) })) }
     attr_accessor :open_telemetry
 
+    # Middleware for this request: a `#call(req, nxt)` callable or an array of them.
+    # It runs inside the client's middleware. See {Anthropic::Middleware}.
+    sig { returns(T.nilable(Anthropic::Middleware::EntryOrArray)) }
+    attr_accessor :middleware
+
     # Maximum number of retries to attempt after a failed initial request.
     sig { returns(T.nilable(Integer)) }
     attr_accessor :max_retries
@@ -52,11 +57,6 @@ module Anthropic
     # Request timeout in seconds.
     sig { returns(T.nilable(Float)) }
     attr_accessor :timeout
-
-    # Per-request HTTP around-middleware appended innermost. See
-    # {Anthropic::Middleware}.
-    sig { returns(T.nilable(Anthropic::Middleware::EntryOrArray)) }
-    attr_accessor :middleware
 
     # Shared {Anthropic::BetaFallbackState} for
     # {Anthropic::BetaRefusalFallbackMiddleware}. Requests that pass the same

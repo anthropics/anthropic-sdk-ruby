@@ -49,10 +49,10 @@ module Anthropic
       ?proxy: (String | URI::Generic)?,
       ?max_retries: Integer,
       ?timeout: Float?,
+      ?middleware: Anthropic::Middleware::entry_or_array?,
       ?open_telemetry: Anthropic::Internal::Tracing::client_option?,
       ?initial_retry_delay: Float,
-      ?max_retry_delay: Float,
-      ?middleware: Anthropic::Middleware::entry_or_array?
+      ?max_retry_delay: Float
     ) -> void
   end
 end

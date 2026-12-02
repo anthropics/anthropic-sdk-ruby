@@ -22,11 +22,6 @@ module Anthropic
 
       class << self
         # @api private
-        sig { params(obj: T.anything).returns(T.anything) }
-        def deep_frozen_copy(obj)
-        end
-
-        # @api private
         sig { returns(String) }
         def arch
         end
@@ -126,6 +121,14 @@ module Anthropic
           # whether to merge sequences by concatenation.
           concat: false
         )
+        end
+
+        # @api private
+        #
+        # Copies hashes, arrays, strings and URIs, nested ones included, and freezes the
+        # copies. Anything else is returned as it is: an IO has to stay readable.
+        sig { params(obj: T.anything).returns(T.anything) }
+        def deep_frozen_copy(obj)
         end
 
         # @api private

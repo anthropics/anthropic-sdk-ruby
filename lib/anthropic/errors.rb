@@ -8,20 +8,6 @@ module Anthropic
       #   @return [StandardError, nil]
     end
 
-    # Raise from a middleware to explicitly opt a middleware-origin failure
-    # into the SDK's retry loop. Retry classification walks `Exception#cause`,
-    # so a middleware may wrap with its own error class and still have the SDK
-    # retry as long as `RetryableError` is reachable via the cause chain.
-    #
-    # @example
-    #   begin
-    #     backend.call
-    #   rescue BackendUnavailable => e
-    #     raise Anthropic::Errors::RetryableError, cause: e
-    #   end
-    class RetryableError < Anthropic::Errors::Error
-    end
-
     class ConversionError < Anthropic::Errors::Error
       # @return [StandardError, nil]
       def cause = @cause.nil? ? super : @cause
@@ -45,6 +31,19 @@ module Anthropic
         @cause = cause
         super(message)
       end
+    end
+
+    # Raise it from a middleware to have the client retry the request. An error that
+    # has one in its `cause` chain is retried too, so a middleware can wrap it in an
+    # error class of its own.
+    #
+    # @example
+    #   begin
+    #     backend.call
+    #   rescue BackendUnavailable => e
+    #     raise Anthropic::Errors::RetryableError, cause: e
+    #   end
+    class RetryableError < Anthropic::Errors::Error
     end
 
     class APIError < Anthropic::Errors::Error

@@ -29,38 +29,6 @@ module Anthropic
       class << self
         # @api private
         #
-        # Structurally copy and freeze `obj` (Hash/Array recursively; mutable
-        # `String` leaves dup-frozen; `URI::Generic` re-parsed with each
-        # component string frozen) so the result is fully de-aliased from the
-        # input and any in-place mutation raises `FrozenError`. Other leaves
-        # (Integer/Symbol — already frozen; typed models; IO) pass through, IO
-        # because it must stay live for streamed uploads.
-        #
-        # @param obj [Object]
-        # @return [Object]
-        def deep_frozen_copy(obj)
-          case obj
-          when Hash
-            obj.transform_values { deep_frozen_copy(_1) }.freeze
-          when Array
-            obj.map { deep_frozen_copy(_1) }.freeze
-          when String
-            obj.frozen? ? obj : obj.dup.freeze
-          when URI::Generic
-            # Re-parse de-aliases every component string; freezing each via its
-            # public reader (then the URI) makes `url.path << "x"` raise without
-            # reaching below `URI::Generic`'s public surface. Callers `dup` then
-            # reassign components, so a frozen URI is fine to derive from.
-            URI.parse(obj.to_s).tap do |u|
-              [u.scheme, u.userinfo, u.host, u.path, u.query, u.opaque, u.fragment].each { _1&.freeze }
-            end.freeze
-          else
-            obj
-          end
-        end
-
-        # @api private
-        #
         # @return [String]
         def arch
           case (arch = RbConfig::CONFIG["arch"])&.downcase
@@ -234,6 +202,32 @@ module Anthropic
             end
           else
             sentinel
+          end
+        end
+
+        # @api private
+        #
+        # Copies hashes, arrays, strings and URIs, nested ones included, and freezes the
+        # copies. Anything else is returned as it is: an IO has to stay readable.
+        #
+        # @param obj [Object]
+        #
+        # @return [Object]
+        def deep_frozen_copy(obj)
+          case obj
+          when Hash
+            obj.transform_values { deep_frozen_copy(_1) }.freeze
+          when Array
+            obj.map { deep_frozen_copy(_1) }.freeze
+          when String
+            obj.frozen? ? obj : obj.dup.freeze
+          when URI::Generic
+            # Freezing a URI leaves the strings of its parts mutable.
+            URI.parse(obj.to_s).tap do |u|
+              [u.scheme, u.userinfo, u.host, u.path, u.query, u.opaque, u.fragment].each { _1&.freeze }
+            end.freeze
+          else
+            obj
           end
         end
 

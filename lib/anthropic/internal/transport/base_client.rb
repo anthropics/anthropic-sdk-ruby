@@ -103,9 +103,23 @@ module Anthropic
           #
           #   @option request [Hash{Symbol=>String}, nil] :qualifiers
           #
+          #   @option request [Array<String>] :user_header_keys
+          #
+          #   @option request [Anthropic::Internal::Type::Converter, Class, nil] :cast_to
+          #
+          #   @option request [Class, nil] :stream
+          #
+          #   @option request [Symbol, Integer, Array<Symbol, Integer>, Proc, nil] :unwrap
+          #
           #   @option request [Array<String>, nil] :span_query
           #
           #   @option request [Array<String>, nil] :span_content_query
+          #
+          #   @option request [Hash{Symbol=>Object}] :options
+          #
+          #   @option request [Array<#call>] :middleware
+          #
+          #   @option request [Hash{Symbol=>Object}] :metadata
           #
           # @param status [Integer]
           #
@@ -159,11 +173,10 @@ module Anthropic
             if Anthropic::Internal::Util.uri_origin(url) != Anthropic::Internal::Util.uri_origin(location)
               # The trace context is for the API's origin only, like the credentials dropped here.
               drop = %w[authorization cookie host proxy-authorization] + Anthropic::Internal::Tracing.trace_header_names(span)
-              # The sentinel keeps the strip durable: provider middleware
-              # (Vertex OAuth, Bedrock SigV4) runs per attempt and would
-              # otherwise re-add `authorization` on the redirected leg.
+              # Without `user_header_keys` no later attempt adds the credentials again.
+              # The mark tells a middleware that authenticates not to.
               request = {
-                **request,
+                **request.except(:user_header_keys),
                 headers: request.fetch(:headers).except(*drop, "x-api-key"),
                 metadata: {**request.fetch(:metadata, {}), cross_origin_redirect: true}
               }
@@ -212,7 +225,7 @@ module Anthropic
         # @return [Anthropic::Internal::Transport::PooledNetRequester]
         attr_reader :requester
 
-        # @return [Array<#call>] the middleware chain (first = outermost).
+        # @return [Array<#call>]
         attr_reader :middleware
 
         # @api private
@@ -224,9 +237,9 @@ module Anthropic
         # @param initial_retry_delay [Float]
         # @param max_retry_delay [Float]
         # @param open_telemetry [Hash{Symbol=>Object}, Boolean, nil]
+        # @param middleware [Array<#call>, #call, nil]
         # @param headers [Hash{String=>String, Integer, Array<String, Integer, nil>, nil}]
         # @param idempotency_header [String, nil]
-        # @param middleware [Array<#call>, #call, nil]
         # @param requester [Anthropic::Internal::Transport::PooledNetRequester, nil]
         def initialize(
           base_url:,
@@ -236,9 +249,9 @@ module Anthropic
           initial_retry_delay: 0.0,
           max_retry_delay: 0.0,
           open_telemetry: nil,
+          middleware: nil,
           headers: {},
           idempotency_header: nil,
-          middleware: nil,
           requester: nil
         )
           @middleware = Array(middleware).freeze
@@ -270,6 +283,47 @@ module Anthropic
         #
         # @return [Hash{String=>String}]
         private def auth_headers = {}
+
+        # @api private
+        #
+        # The innermost middleware, inside the client's and the request's. A client for
+        # another platform overrides it to adapt and authenticate each attempt. It must
+        # not change the request it gets, which later attempts reuse.
+        #
+        # @return [#call, nil]
+        private def provider_middleware = nil
+
+        # @api private
+        #
+        # Whether to retry after a response with this status and these headers.
+        #
+        # @param status [Integer]
+        # @param headers [Hash{String=>String}]
+        #
+        # @return [Boolean]
+        def retry_request?(status, headers:)
+          self.class.should_retry?(status, headers: headers)
+        end
+
+        # @api private
+        #
+        # Whether `err`, or an error in its `cause` chain, is one that the client retries.
+        #
+        # @param err [Exception]
+        #
+        # @return [Boolean]
+        private def retryable_error?(err)
+          seen = {}.compare_by_identity
+          while err && !seen[err]
+            seen[err] = true
+            case err
+            when Anthropic::Errors::RetryableError, Anthropic::Errors::APIConnectionError
+              return true
+            end
+            err = err.cause
+          end
+          false
+        end
 
         # @api private
         #
@@ -363,6 +417,8 @@ module Anthropic
         #
         #   @option opts [Hash{Symbol=>String}, nil] :open_telemetry
         #
+        #   @option opts [Array<#call>, #call, nil] :middleware
+        #
         #   @option opts [Integer, nil] :max_retries
         #
         #   @option opts [Float, nil] :timeout
@@ -421,12 +477,6 @@ module Anthropic
             {**req, path: path, query: query}
           )
 
-          # Per-request middleware rides in `request_options` but is kept out of
-          # the `options` view a middleware sees — it is the live chain, not
-          # serializable request configuration, and surfacing it there would be
-          # self-referential.
-          request_middleware = Array(opts[:middleware])
-
           {
             method: method,
             url: url,
@@ -436,16 +486,14 @@ module Anthropic
             timeout: timeout,
             qualifiers: req[:qualifiers],
             user_header_keys: user_header_keys,
-            # For paginated requests `model` is the page's *item* type, not the
-            # response envelope's — middleware `parse` falls back to the raw
-            # decoded page data instead of mis-coercing.
+            # The `model` of a paginated request is the type of the page's items, not of the response.
             cast_to: req[:page] ? nil : req.fetch(:model, Anthropic::Internal::Type::Unknown),
             stream: req[:stream],
             unwrap: req[:unwrap],
             span_query: req[:span_query],
             span_content_query: req[:span_content_query],
             options: opts.except(:middleware),
-            middleware: request_middleware,
+            middleware: Array(opts[:middleware]),
             metadata: {qualifiers: req[:qualifiers]}.compact
           }
         end
@@ -480,59 +528,6 @@ module Anthropic
 
         # @api private
         #
-        # The default innermost middleware. 3p provider clients
-        # (Bedrock/Vertex/AWS) override this to return a `#call(req, nxt)`
-        # entry that rewrites the canonical Anthropic request into the
-        # provider's wire shape and applies provider auth (SigV4 signing,
-        # OAuth tokens).
-        #
-        # It is appended below all user middleware on every dispatch — client-
-        # and request-level entries alike always see the canonical request
-        # (`body[:model]`, `/v1/messages` URL) regardless of provider
-        # ("3p-inner" ordering) — and, like any middleware, runs per attempt, so
-        # SDK retries and middleware-re-issued requests are re-adapted and
-        # re-signed for their own leg.
-        #
-        # The requests it receives are reused across retry attempts — it MUST
-        # be pure and must not mutate `req` or any object reachable from it.
-        #
-        # @return [#call, nil]
-        private def provider_middleware = nil
-
-        # @api private
-        #
-        # @param status [Integer]
-        # @param headers [Hash{String=>String}]
-        #
-        # @return [Boolean]
-        def retry_request?(status, headers:)
-          self.class.should_retry?(status, headers: headers)
-        end
-
-        # @api private
-        #
-        # Whether `err` (or any error reachable via `Exception#cause`) is one
-        # the SDK retries — {Anthropic::Errors::RetryableError},
-        # {Anthropic::Errors::APIConnectionError}, or its subclass
-        # {Anthropic::Errors::APITimeoutError}.
-        #
-        # @param err [Exception]
-        # @return [Boolean]
-        private def retryable_error?(err)
-          seen = {}.compare_by_identity
-          while err && !seen[err]
-            seen[err] = true
-            case err
-            when Anthropic::Errors::RetryableError, Anthropic::Errors::APIConnectionError
-              return true
-            end
-            err = err.cause
-          end
-          false
-        end
-
-        # @api private
-        #
         # @param request [Hash{Symbol=>Object}] .
         #
         #   @option request [Symbol] :method
@@ -549,9 +544,23 @@ module Anthropic
         #
         #   @option request [Hash{Symbol=>String}, nil] :qualifiers
         #
+        #   @option request [Array<String>] :user_header_keys
+        #
+        #   @option request [Anthropic::Internal::Type::Converter, Class, nil] :cast_to
+        #
+        #   @option request [Class, nil] :stream
+        #
+        #   @option request [Symbol, Integer, Array<Symbol, Integer>, Proc, nil] :unwrap
+        #
         #   @option request [Array<String>, nil] :span_query
         #
         #   @option request [Array<String>, nil] :span_content_query
+        #
+        #   @option request [Hash{Symbol=>Object}] :options
+        #
+        #   @option request [Array<#call>] :middleware
+        #
+        #   @option request [Hash{Symbol=>Object}] :metadata
         #
         # @param redirect_count [Integer]
         #
@@ -562,29 +571,17 @@ module Anthropic
         # @param span [OpenTelemetry::Trace::Span, nil] the span of the API call
         #
         # @raise [Anthropic::Errors::APIError]
-        # @return [Array(Integer, Net::HTTPResponse|nil, Hash{String=>String}, Enumerable<String>, URI::Generic)]
+        # @return [Array(Integer, Net::HTTPResponse, Hash{String=>String}, Enumerable<String>, URI::Generic)]
         def send_request(request, redirect_count:, retry_count:, send_retry_header:, span: nil)
           if send_retry_header
             request.fetch(:headers)["x-stainless-retry-count"] = retry_count.to_s
           end
 
           url, max_retries, timeout = request.fetch_values(:url, :max_retries, :timeout)
-
-          # Request-level middleware (from `request_options`) runs innermost
-          # among user middleware — below client-level entries, above the
-          # provider middleware.
           request_middleware = request.fetch(:middleware, [])
 
-          # Per-attempt defensive copies: the `request` hash and its members are
-          # reused across retry recursions (the SDK mutates `request[:headers]`
-          # for retry-count/auth stamping), so the immutable view middleware sees
-          # must not alias them. With no user middleware at all only the terminal
-          # and the provider middleware read these (both are pure), so the deep
-          # freeze is skipped. Only `headers` change across retries, so the frozen
-          # `url`/`body`/`options` copies are cached on `request` and reused; the
-          # redirect path drops the stale `url`/`body` copies. `metadata` is the
-          # deliberate exception — it is the cross-attempt scratchpad a middleware
-          # may write to.
+          # `request` is reused by later attempts, so user middleware gets frozen copies of its members. Only
+          # `headers` change between attempts, so the other copies are kept. `metadata` is shared on purpose.
           user_middleware_empty = @middleware.empty? && request_middleware.empty?
           freeze = user_middleware_empty ? ->(o) { o } : Anthropic::Internal::Util.method(:deep_frozen_copy)
           api_req = Anthropic::APIRequest.new(
@@ -602,31 +599,32 @@ module Anthropic
             metadata: request.fetch(:metadata, {})
           )
 
-          # The provider request the response actually came from — captured
-          # inside the terminal so error reporting, relative-redirect
-          # resolution, and redirect re-sends see the post-`provider_middleware`
-          # (Bedrock/Vertex) URL and body, not the canonical `/v1/messages`
-          # shape. Falls back to the canonical values when middleware
-          # short-circuits before `nxt.call`.
+          # What the innermost middleware sent, which errors and redirects go by.
           adapted_url = url
           adapted_body = request[:body]
-          attempt_body = nil
+          attempt_bodies = []
           attempt_headers = nil
           terminal = lambda do |r|
+            attempt_headers = nil
             adapted_url = r.url
             adapted_body = r.body
             Anthropic::Internal::Tracing.record_send(span, self, request, r.url) if span
-            enc_headers, encoded = Anthropic::Internal::Util.encode_content(r.headers, r.body)
+            # A body that is sent again keeps its encoding: a new one would send an IO that was read as an empty file.
+            sent = [r.headers["content-type"], r.body]
+            unless request[:encoded]&.first == sent
+              request[:encoded] = [sent, *Anthropic::Internal::Util.encode_content(r.headers, r.body)]
+            end
+            _, enc_headers, encoded = request[:encoded]
             input = {
               method: r.method,
               url: r.url,
-              headers: enc_headers,
+              headers: r.headers.merge(enc_headers.slice("content-type")),
               body: encoded,
               deadline: Anthropic::Internal::Util.monotonic_secs + timeout,
               timeout: timeout
             }
             http_status, raw, body = @requester.execute(input)
-            attempt_body = body
+            attempt_bodies << body
             res = Anthropic::APIResponse.wrap(http_status, raw, body, request: r)
             attempt_headers = res.headers
             res
@@ -642,18 +640,18 @@ module Anthropic
               raise TypeError,
                     "middleware returned #{mres.class}, expected Anthropic::APIResponse"
             end
-            status, response, headers, stream = mres.to_tuple
+            status, response, headers, returned = mres.to_tuple
+            # A middleware can drop a response that it got, whose unread body would hold its connection for good.
+            stream = Anthropic::Internal::Util.fused_enum(returned) do
+              [returned, *attempt_bodies].each { Anthropic::Internal::Util.close_fused!(_1) }
+            end
+            # Only a stream is read later. Any other body is read here, so that a connection dropped midway is retried.
+            stream = stream.to_a if request[:stream].nil? && status < 300
           rescue StandardError => e
-            # A middleware may raise after `nxt.call` returned a live response
-            # (e.g. `raise RetryableError if res.status >= 500`); release the
-            # pooled connection its un-consumed body still holds.
-            Anthropic::Internal::Util.close_fused!(attempt_body)
+            attempt_bodies.each { Anthropic::Internal::Util.close_fused!(_1) }
             raise unless retryable_error?(e)
             status = e
-            # A middleware may raise after observing a live response (e.g. a 429
-            # carrying `Retry-After`); keep that response's headers so retry
-            # backoff still honors server-driven delay. `nil` when the terminal
-            # itself raised — a connection failure carries no response.
+            # The headers of that response, so that the retry waits as long as the server asked.
             headers = attempt_headers || {}
           end
 
@@ -672,11 +670,7 @@ module Anthropic
           in 300..399
             self.class.reap_connection!(status, stream: stream)
 
-            # Re-send the provider-adapted body: the redirect target is a
-            # provider URL that fails the provider middleware's adapt gate, so
-            # the canonical body would otherwise go out un-adapted on
-            # Bedrock/Vertex. A SigV4-signed `StringIO` body was consumed by
-            # the prior attempt and must be rewound before re-signing.
+            # The last attempt read an IO body to its end.
             adapted_body.rewind if adapted_body.is_a?(StringIO) || adapted_body.is_a?(IO)
             request = self.class.follow_redirect(
               request.merge(url: adapted_url, body: adapted_body),
@@ -684,9 +678,6 @@ module Anthropic
               response_headers: headers,
               span: (span if @open_telemetry_propagation)
             )
-            # The redirect retargets the URL, and `follow_redirect` may drop the
-            # body (303 → GET); the cached frozen copies would then be stale, so
-            # they are recomputed on the redirected attempt.
             request.delete(:frozen_body)
             request.delete(:frozen_url)
             send_request(
@@ -696,7 +687,8 @@ module Anthropic
               send_retry_header: send_retry_header,
               span: span
             )
-          in Exception if retry_count >= max_retries
+          in Exception if retry_count >= max_retries ||
+            (status.is_a?(Anthropic::Errors::APIConnectionError) && Anthropic::Internal::Util.coerce_boolean(headers["x-should-retry"]) == false)
             raise status
           in (400..) if retry_count >= max_retries || !retry_request?(status, headers: headers)
             decoded = Kernel.then do
@@ -720,17 +712,12 @@ module Anthropic
             delay = retry_delay(headers, retry_count: retry_count)
             sleep(delay)
 
-            # Refresh auth headers across retries: credential providers (e.g. OAuth
-            # token caches invalidated by a 401) may return a different token now
-            # than at initial build_request time. Skip keys the caller supplied so
-            # per-request overrides aren't clobbered.
-            user_keys = request.fetch(:user_header_keys, [])
-
-            # A cross-origin redirect dropped the credential; it stays dropped.
-            unless request.fetch(:metadata, {})[:cross_origin_redirect]
+            # The credentials can have changed since the last attempt. A header that the caller set stays. Only a
+            # request from `build_request` that no cross-origin redirect has moved has `user_header_keys`.
+            if (user_keys = request[:user_header_keys])
               auth_headers.each do |k, v|
                 k_norm = k.to_s.downcase
-                next if user_keys.include?(k_norm)
+                next if user_keys.include?(k_norm) || v.to_s.empty?
                 request.fetch(:headers)[k_norm] = v.to_s.strip
               end
             end
@@ -792,6 +779,8 @@ module Anthropic
         #   @option options [Object, nil] :extra_body
         #
         #   @option options [Hash{Symbol=>String}, nil] :open_telemetry
+        #
+        #   @option options [Array<#call>, #call, nil] :middleware
         #
         #   @option options [Integer, nil] :max_retries
         #

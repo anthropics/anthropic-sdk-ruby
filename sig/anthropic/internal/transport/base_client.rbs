@@ -104,15 +104,24 @@ module Anthropic
           ?initial_retry_delay: Float,
           ?max_retry_delay: Float,
           ?open_telemetry: Anthropic::Internal::Tracing::client_option?,
+          ?middleware: Anthropic::Middleware::entry_or_array?,
           ?headers: ::Hash[String, (String
           | Integer
           | ::Array[(String | Integer)?])?],
           ?idempotency_header: String?,
-          ?middleware: Anthropic::Middleware::entry_or_array?,
           ?requester: Anthropic::Internal::Transport::PooledNetRequester?
         ) -> void
 
         private def auth_headers: -> ::Hash[String, String]
+
+        private def provider_middleware: -> Anthropic::Middleware::entry?
+
+        def retry_request?: (
+          Integer status,
+          headers: ::Hash[String, String]
+        ) -> bool
+
+        private def retryable_error?: (Exception err) -> bool
 
         def open_telemetry_attributes: -> ::Hash[String, String]
 
@@ -138,13 +147,6 @@ module Anthropic
           ::Hash[String, String] headers,
           retry_count: Integer
         ) -> Float
-
-        private def provider_middleware: -> Anthropic::Middleware::entry?
-
-        def retry_request?: (
-          Integer status,
-          headers: ::Hash[String, String]
-        ) -> bool
 
         def send_request: (
           Anthropic::Internal::Transport::BaseClient::request_input request,
