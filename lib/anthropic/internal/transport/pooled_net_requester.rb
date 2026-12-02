@@ -213,6 +213,8 @@ module Anthropic
                       y << [req, rsp]
                       ::Kernel.throw(:jump) if finished
 
+                      # A body shorter than its content-length is a dropped connection, not a whole body.
+                      rsp.ignore_eof = false if rsp.is_a?(Net::HTTPSuccess)
                       rsp.read_body do |bytes|
                         y << bytes.force_encoding(Encoding::BINARY)
                         ::Kernel.throw(:jump) if finished
