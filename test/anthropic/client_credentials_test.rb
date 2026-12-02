@@ -375,6 +375,64 @@ class Anthropic::ClientCredentialsTest < Minitest::Test
     assert_equal("https://env.example.com", client.base_url.to_s)
   end
 
+  left_out = "(the URL is left out because it may hold a password)"
+  cleartext = "the token-exchange endpoint carries secret material and cannot be used over cleartext HTTP."
+
+  {
+    a_password: ["http://user:pw-dummy@gw.invalid", "must use https #{left_out}; #{cleartext}", NilClass],
+    a_password_with_an_at_sign_and_a_slash:
+      ["http://user:a@b/dummy@gw.invalid", "must use https #{left_out}; #{cleartext}", NilClass],
+    a_password_with_a_question_mark:
+      ["http://user:pw?dummy@gw.invalid", "is not a valid URL #{left_out}", NilClass],
+    a_password_with_a_hash: ["http://user:pw#dummy@gw.invalid", "is not a valid URL #{left_out}", NilClass],
+    no_password: ["http://gw.invalid", "must use https (got 'http://gw.invalid'); #{cleartext}", NilClass],
+    no_password_and_a_bad_port: [
+      "http://gw.invalid:notaport",
+      "is not a valid URL (got 'http://gw.invalid:notaport')",
+      URI::InvalidURIError
+    ]
+  }.each do |name, (base_url, message, cause)|
+    define_method(:"test_token_endpoint_error_for_a_base_url_with_#{name}") do
+      error = assert_raises(Anthropic::Errors::ConfigurationError) do
+        Anthropic::Client.new(config: federation_config, base_url: base_url)
+      end
+
+      assert_equal("base_url #{message}", error.message)
+      assert_instance_of(cause, error.cause)
+    end
+  end
+
+  def test_token_endpoint_error_leaves_out_a_password_wherever_the_base_url_comes_from
+    base_url = "http://user:pw-dummy@gw.invalid"
+    write_user_oauth_profile(base_url: base_url, name: "named")
+    federation_env = {
+      "ANTHROPIC_IDENTITY_TOKEN" => "jwt",
+      "ANTHROPIC_FEDERATION_RULE_ID" => "fdrl_01abc",
+      "ANTHROPIC_ORGANIZATION_ID" => "org-123"
+    }
+    cases = {
+      "ANTHROPIC_BASE_URL" => [{"ANTHROPIC_BASE_URL" => base_url}, {config: federation_config}, "base_url"],
+      "a federation config" => [{}, {config: federation_config("base_url" => base_url)}, "base_url"],
+      "a user OAuth config" => [{}, {config: user_oauth_config("base_url" => base_url)}, "base_url"],
+      "federation from the env" => [{**federation_env, "ANTHROPIC_BASE_URL" => base_url}, {}, "base_url"],
+      "a profile" => [{"ANTHROPIC_PROFILE" => "named"}, {}, "#{@tmpdir}/configs/named.json: base_url"]
+    }
+
+    cases.each do |name, (env, args, field)|
+      ENV.update(env)
+
+      error = assert_raises(Anthropic::Errors::ConfigurationError, name) { Anthropic::Client.new(**args) }
+
+      assert_equal(
+        "#{field} must use https (the URL is left out because it may hold a password); " \
+        "the token-exchange endpoint carries secret material and cannot be used over cleartext HTTP.",
+        error.message,
+        name
+      )
+      env.each_key { ENV.delete(_1) }
+    end
+  end
+
   def test_subclass_without_default_credentials_never_falls_back_to_first_party_base_url
     ENV["ANTHROPIC_BASE_URL"] = "http://wrong-host.example.com"
     platform_client = Class.new(Anthropic::Client) do
@@ -531,5 +589,13 @@ class Anthropic::ClientCredentialsTest < Minitest::Test
     File.write(creds_path, JSON.generate(creds))
     File.chmod(0o600, creds_path)
     {"authentication" => {"type" => "user_oauth", "credentials_path" => creds_path}, **overrides}
+  end
+
+  def federation_config(overrides = {})
+    {
+      "organization_id" => "org-123",
+      "authentication" => {"type" => "oidc_federation", "federation_rule_id" => "rule-456"},
+      **overrides
+    }
   end
 end
