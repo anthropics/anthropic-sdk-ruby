@@ -1,7 +1,9 @@
 # frozen_string_literal: true
 
-# The gems that `./scripts/lint` uses. They have a `Gemfile` of their own so that they may require a newer
-# Ruby than the oldest one this library supports.
+# The gems that `./scripts/lint` and `./scripts/format` use. A `Gemfile` of their own lets them need a newer Ruby than this
+# library's oldest, and lets their lock hold hashes: hand edits can add gems to the main lock, and a frozen install refuses those.
+#
+# After changing a gem, run `BUNDLE_GEMFILE=lint/Gemfile bundle lock --add-checksums` from the repository root.
 
 source "https://rubygems.org"
 
@@ -17,3 +19,6 @@ gem "rbs"
 gem "rubocop"
 gem "sorbet"
 gem "steep"
+# same limit as in the main `Gemfile`, which gives the reason
+gem "syntax_tree", "< 5"
+gem "syntax_tree-rbs"
