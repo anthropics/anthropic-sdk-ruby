@@ -48,10 +48,8 @@ module Anthropic
         required :name, String
 
         # @!attribute organization_role
-        #   Org-level role. A federation rule may only be created or retargeted to grant
-        #   `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target
-        #   is later demoted to `developer` is rejected at token exchange. Rules granting
-        #   `org:admin` are managed in the Console.
+        #   Org-level role. A token with `org:admin` scope can do only what the service
+        #   account's roles allow. Rules granting `org:admin` are managed in the Console.
         #
         #   @return [Symbol, Anthropic::Models::Organization::ServiceAccount::OrganizationRole]
         required :organization_role, enum: -> { Anthropic::Organization::ServiceAccount::OrganizationRole }
@@ -96,7 +94,7 @@ module Anthropic
         #
         #   @param name [String] Admin-chosen slug identifier.
         #
-        #   @param organization_role [Symbol, Anthropic::Models::Organization::ServiceAccount::OrganizationRole] Org-level role. A federation rule may only be created or retargeted to grant
+        #   @param organization_role [Symbol, Anthropic::Models::Organization::ServiceAccount::OrganizationRole] Org-level role. A token with `org:admin` scope can do only what the service acco
         #
         #   @param updated_at [Time] When this service account was last updated.
         #
@@ -104,10 +102,8 @@ module Anthropic
         #
         #   @param type [Symbol, :service_account]
 
-        # Org-level role. A federation rule may only be created or retargeted to grant
-        # `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target
-        # is later demoted to `developer` is rejected at token exchange. Rules granting
-        # `org:admin` are managed in the Console.
+        # Org-level role. A token with `org:admin` scope can do only what the service
+        # account's roles allow. Rules granting `org:admin` are managed in the Console.
         #
         # @see Anthropic::Models::Organization::ServiceAccount#organization_role
         module OrganizationRole
