@@ -21,7 +21,7 @@ module Anthropic
         #   Enrollment URL to send to the end user. Valid until `expires_at`.
         #
         #   @return [String]
-        required :url, String
+        required :url, String, sensitive: true
 
         # @!method initialize(expires_at:, url:, type: :enrollment_url)
         #   A URL to give to the entity that a user profile represents, so that the entity

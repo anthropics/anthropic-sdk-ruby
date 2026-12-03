@@ -54,7 +54,7 @@ module Anthropic
           #   be populated when polling for work; null on all other retrieval paths.
           #
           #   @return [String, nil]
-          required :secret, String, nil?: true
+          required :secret, String, nil?: true, sensitive: true
 
           # @!attribute started_at
           #   RFC 3339 timestamp when work execution started

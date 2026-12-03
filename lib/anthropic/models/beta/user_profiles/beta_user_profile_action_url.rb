@@ -23,7 +23,7 @@ module Anthropic
           #   it until `expires_at`.
           #
           #   @return [String]
-          required :url, String
+          required :url, String, sensitive: true
 
           # @!method initialize(expires_at:, url:, type: :user_profile_action_url)
           #   A URL to give to the person who takes the requested action.

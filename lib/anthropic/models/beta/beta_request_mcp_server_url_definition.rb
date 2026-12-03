@@ -17,12 +17,12 @@ module Anthropic
         # @!attribute url
         #
         #   @return [String]
-        required :url, String
+        required :url, String, sensitive: true
 
         # @!attribute authorization_token
         #
         #   @return [String, nil]
-        optional :authorization_token, String, nil?: true
+        optional :authorization_token, String, nil?: true, sensitive: true
 
         # @!attribute tool_configuration
         #
