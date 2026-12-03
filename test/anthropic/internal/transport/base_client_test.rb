@@ -144,6 +144,20 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
     assert_equal({"name" => "z", "tags" => ["b"]}, JSON.parse(@sent.first.body))
   end
 
+  def test_body_that_a_middleware_edits_between_two_sends
+    stub_statuses(200)
+    twice = lambda do |req, nxt|
+      body = req.body.dup
+      nxt.call(req.with(body: body))
+      body[:name] = "z"
+      nxt.call(req.with(body: body))
+    end
+
+    post(client(middleware: twice))
+
+    assert_equal(%w[a z], @sent.map { JSON.parse(_1.body)["name"] })
+  end
+
   def test_with_refuses_an_unknown_member
     stub_statuses(200)
     seen = []

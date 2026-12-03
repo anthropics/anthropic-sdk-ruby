@@ -612,7 +612,8 @@ module Anthropic
             # A body that is sent again keeps its encoding: a new one would send an IO that was read as an empty file.
             sent = [r.headers["content-type"], r.body]
             unless request[:encoded]&.first == sent
-              request[:encoded] = [sent, *Anthropic::Internal::Util.encode_content(r.headers, r.body)]
+              request[:encoded] =
+                [freeze.call(sent), *Anthropic::Internal::Util.encode_content(r.headers, r.body)]
             end
             _, enc_headers, encoded = request[:encoded]
             input = {
