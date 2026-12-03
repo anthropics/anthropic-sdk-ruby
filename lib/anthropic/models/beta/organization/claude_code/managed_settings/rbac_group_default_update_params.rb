@@ -14,7 +14,8 @@ module Anthropic
               # @!attribute settings
               #   The whole settings document, a JSON object of Claude Code managed settings. It
               #   replaces any stored document, or `null` clears the default settings. At most 1
-              #   MiB as the server stores it, which can be larger than the request body.
+              #   MiB, measured as compact JSON with non-ASCII characters written as Unicode
+              #   escapes.
               #
               #   @return [Hash{Symbol=>Object}, nil]
               required :settings,
