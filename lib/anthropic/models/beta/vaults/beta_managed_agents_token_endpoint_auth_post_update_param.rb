@@ -18,7 +18,7 @@ module Anthropic
           #   this secret is the other one.
           #
           #   @return [String, nil]
-          optional :client_secret, String, nil?: true
+          optional :client_secret, String, nil?: true, sensitive: true
 
           # @!method initialize(client_secret: nil, type: :client_secret_post)
           #   Updated POST body authentication parameters for the token endpoint.

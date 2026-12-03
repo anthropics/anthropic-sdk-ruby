@@ -51,6 +51,8 @@ module Anthropic
           #   @option spec [Proc] :union
           #
           #   @option spec [Boolean] :"nil?"
+          #
+          #   @option spec [Boolean] :sensitive
           private def add_field(name_sym, required:, type_info:, spec:)
             type_fn, info =
               case type_info
@@ -64,6 +66,7 @@ module Anthropic
             setter = :"#{name_sym}="
             api_name = info.fetch(:api_name, name_sym)
             nilable = info.fetch(:nil?, false)
+            sensitive = info.fetch(:sensitive, false)
             const = required && !nilable ? info.fetch(:const, Anthropic::Internal::OMIT) : Anthropic::Internal::OMIT
 
             [name_sym, setter].each { undef_method(_1) } if known_fields.key?(name_sym)
@@ -74,6 +77,7 @@ module Anthropic
                 api_name: api_name,
                 required: required,
                 nilable: nilable,
+                sensitive: sensitive,
                 const: const,
                 type_fn: type_fn,
                 meta: meta
@@ -151,6 +155,8 @@ module Anthropic
           #   @option spec [Proc] :union
           #
           #   @option spec [Boolean] :"nil?"
+          #
+          #   @option spec [Boolean] :sensitive
           def required(name_sym, type_info, spec = {})
             add_field(name_sym, required: true, type_info: type_info, spec: spec)
           end
@@ -170,6 +176,8 @@ module Anthropic
           #   @option spec [Proc] :union
           #
           #   @option spec [Boolean] :"nil?"
+          #
+          #   @option spec [Boolean] :sensitive
           def optional(name_sym, type_info, spec = {})
             add_field(name_sym, required: false, type_info: type_info, spec: spec)
           end
@@ -365,21 +373,20 @@ module Anthropic
           #
           # @param model [Anthropic::Internal::Type::BaseModel]
           # @param convert [Boolean]
+          # @param redact [Boolean]
           #
           # @return [Hash{Symbol=>Object}]
-          def recursively_to_h(model, convert:)
+          def recursively_to_h(model, convert:, redact:)
             rec = ->(x) do
               case x
               in Anthropic::Internal::Type::BaseModel
-                if convert
-                  fields = x.class.known_fields
-                  x.to_h.to_h do |key, val|
-                    [key, rec.call(fields.key?(key) ? x.public_send(key) : val)]
-                  rescue Anthropic::Errors::ConversionError
-                    [key, rec.call(val)]
-                  end
-                else
-                  rec.call(x.to_h)
+                fields = x.class.known_fields
+                x.to_h.to_h do |key, val|
+                  next [key, "REDACTED"] if redact && fields.dig(key, :sensitive)
+
+                  [key, rec.call(convert && fields.key?(key) ? x.public_send(key) : val)]
+                rescue Anthropic::Errors::ConversionError
+                  [key, rec.call(val)]
                 end
               in Hash
                 x.transform_values(&rec)
@@ -435,7 +442,7 @@ module Anthropic
         # `#to_h` on nested models.
         #
         # @return [Hash{Symbol=>Object}]
-        def deep_to_h = self.class.recursively_to_h(@data, convert: false)
+        def deep_to_h = self.class.recursively_to_h(@data, convert: false, redact: false)
 
         # @param keys [Array<Symbol>, nil]
         #
@@ -515,18 +522,18 @@ module Anthropic
         # @api public
         #
         # @return [String]
-        def to_s = deep_to_h.to_s
+        def to_s = self.class.recursively_to_h(self, convert: false, redact: true).to_s
 
         # @api private
         #
         # @return [String]
         def inspect
-          converted = self.class.recursively_to_h(self, convert: true)
+          converted = self.class.recursively_to_h(self, convert: true, redact: true)
           "#<#{self.class}:0x#{object_id.to_s(16)} #{converted}>"
         end
 
         define_sorbet_constant!(:KnownField) do
-          T.type_alias { {mode: T.nilable(Symbol), required: T::Boolean, nilable: T::Boolean} }
+          T.type_alias { {mode: T.nilable(Symbol), required: T::Boolean, nilable: T::Boolean, sensitive: T::Boolean} }
         end
       end
     end

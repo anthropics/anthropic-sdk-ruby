@@ -17,7 +17,7 @@ module Anthropic
         # @!attribute url
         #
         #   @return [String]
-        required :url, String
+        required :url, String, sensitive: true
 
         # @!method initialize(name:, url:, type: :url)
         #   URL-based MCP server connection as returned in API responses.

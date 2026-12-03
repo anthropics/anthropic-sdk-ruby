@@ -14,7 +14,8 @@ module Anthropic
             {
               mode: T.nilable(Symbol),
               required: T::Boolean,
-              nilable: T::Boolean
+              nilable: T::Boolean,
+              sensitive: T::Boolean
             }
           end
 
@@ -95,6 +96,7 @@ module Anthropic
                         )
                       ),
                     api_name: Symbol,
+                    sensitive: T::Boolean,
                     nil?: T::Boolean
                   },
                   T.proc.returns(Anthropic::Internal::Type::Converter::Input),
@@ -211,10 +213,11 @@ module Anthropic
           sig do
             params(
               model: Anthropic::Internal::Type::BaseModel,
-              convert: T::Boolean
+              convert: T::Boolean,
+              redact: T::Boolean
             ).returns(Anthropic::Internal::AnyHash)
           end
-          def recursively_to_h(model, convert:)
+          def recursively_to_h(model, convert:, redact:)
           end
         end
 

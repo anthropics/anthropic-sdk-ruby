@@ -6,7 +6,12 @@ module Anthropic
         extend Anthropic::Internal::Util::SorbetRuntimeSupport
 
         type known_field =
-          { mode: (:coerce | :dump)?, required: bool, nilable: bool }
+          {
+            mode: (:coerce | :dump)?,
+            required: bool,
+            nilable: bool,
+            sensitive: bool
+          }
 
         def self.inherited: (self child) -> void
 
@@ -23,7 +28,8 @@ module Anthropic
             const: (nil | bool | Integer | Float | Symbol)?,
             enum: ^-> Anthropic::Internal::Type::Converter::input?,
             union: ^-> Anthropic::Internal::Type::Converter::input?,
-            api_name: Symbol
+            api_name: Symbol,
+            sensitive: bool
           }
           | ^-> Anthropic::Internal::Type::Converter::input
           | Anthropic::Internal::Type::Converter::input,
@@ -72,7 +78,8 @@ module Anthropic
 
         def self.recursively_to_h: (
           Anthropic::Internal::Type::BaseModel model,
-          convert: bool
+          convert: bool,
+          redact: bool
         ) -> ::Hash[Symbol, top]
 
         def []: (Symbol key) -> top?

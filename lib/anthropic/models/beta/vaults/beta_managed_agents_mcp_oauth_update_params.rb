@@ -14,7 +14,7 @@ module Anthropic
           #   The new OAuth access token to replace the stored one.
           #
           #   @return [String, nil]
-          optional :access_token, String, nil?: true
+          optional :access_token, String, nil?: true, sensitive: true
 
           # @!attribute expires_at
           #   When the credential's access token expires, in RFC 3339. Leave it out to keep

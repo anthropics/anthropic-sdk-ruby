@@ -14,7 +14,7 @@ module Anthropic
           #   The new static bearer token to replace the stored one.
           #
           #   @return [String, nil]
-          optional :token, String, nil?: true
+          optional :token, String, nil?: true, sensitive: true
 
           # @!method initialize(token: nil, type: :static_bearer)
           #   Parameters for updating a static bearer token credential. The `mcp_server_url`

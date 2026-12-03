@@ -17,13 +17,13 @@ module Anthropic
           #   current one expires.
           #
           #   @return [String]
-          required :refresh_token, String
+          required :refresh_token, String, sensitive: true
 
           # @!attribute token_endpoint
           #   Token endpoint URL used to refresh the access token.
           #
           #   @return [String]
-          required :token_endpoint, String
+          required :token_endpoint, String, sensitive: true
 
           # @!attribute token_endpoint_auth
           #

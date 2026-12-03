@@ -9,7 +9,7 @@ module Anthropic
           #   The OAuth client secret, sent to `token_endpoint` in the POST body.
           #
           #   @return [String]
-          required :client_secret, String
+          required :client_secret, String, sensitive: true
 
           # @!attribute type
           #

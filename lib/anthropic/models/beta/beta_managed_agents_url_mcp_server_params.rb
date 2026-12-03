@@ -20,7 +20,7 @@ module Anthropic
         #   Endpoint URL for the MCP server.
         #
         #   @return [String]
-        required :url, String
+        required :url, String, sensitive: true
 
         # @!method initialize(name:, url:, type: :url)
         #   URL-based MCP server connection.

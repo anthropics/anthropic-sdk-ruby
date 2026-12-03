@@ -52,7 +52,7 @@ module Anthropic
           #   this check, `_` in a name counts as `-`.
           #
           #   @return [Hash{Symbol=>String}, nil]
-          optional :headers, Anthropic::Internal::Type::HashOf[String]
+          optional :headers, Anthropic::Internal::Type::HashOf[String], sensitive: true
 
           # @!attribute traces
           #   The settings for the traces that the destination receives. If you leave it out,

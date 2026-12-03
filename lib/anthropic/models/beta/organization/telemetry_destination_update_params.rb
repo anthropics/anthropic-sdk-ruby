@@ -52,7 +52,10 @@ module Anthropic
           #   the values of the others again in the same request.
           #
           #   @return [Hash{Symbol=>String, nil}, nil]
-          optional :headers, Anthropic::Internal::Type::HashOf[String, nil?: true], nil?: true
+          optional :headers,
+                   Anthropic::Internal::Type::HashOf[String, nil?: true],
+                   nil?: true,
+                   sensitive: true
 
           # @!attribute state
           #   Whether the destination receives deliveries after the update. The field can't be

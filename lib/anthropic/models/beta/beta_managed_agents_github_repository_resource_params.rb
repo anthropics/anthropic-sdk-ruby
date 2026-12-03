@@ -20,7 +20,7 @@ module Anthropic
         #   repositories; optional for public ones.
         #
         #   @return [String, nil]
-        optional :authorization_token, String
+        optional :authorization_token, String, sensitive: true
 
         # @!attribute checkout
         #   Branch or commit to check out. Defaults to the repository's default branch.

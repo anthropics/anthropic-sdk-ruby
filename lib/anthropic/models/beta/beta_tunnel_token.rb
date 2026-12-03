@@ -16,7 +16,7 @@ module Anthropic
         #   The connector token used to run the tunnel. Treat as a credential.
         #
         #   @return [String]
-        required :tunnel_token, String
+        required :tunnel_token, String, sensitive: true
 
         # @!attribute type
         #
