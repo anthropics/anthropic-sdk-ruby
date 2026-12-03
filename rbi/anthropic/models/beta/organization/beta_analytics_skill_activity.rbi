@@ -168,6 +168,23 @@ module Anthropic
           end
           attr_writer :office_metrics
 
+          # ID of the plugin recorded as having delivered the skill (for example
+          # `plugin_01JyHfbRkZvD1gW7oTqXc3Ne`): the `id` that the Plugins API
+          # (`/v1/organizations/plugins`) returns for that plugin, so that a skill's usage
+          # can be matched to its plugin. The value is the same on every `group_by[]` and
+          # `filter[]` cut of the skill. In date-range rollup mode
+          # (`starting_date`/`ending_date`) it is the one ID recorded in the range, or null
+          # if more than one was. Null when `skill_name` is a name rather than an opaque
+          # skill id, when no plugin is recorded as having delivered the skill, for skills
+          # from plugins that Anthropic publishes, and when plugin IDs are not enabled for
+          # this organization. One skill's usage can be split between a row keyed by its id
+          # and a row keyed by its name, so a sum by `plugin_id` can under-count a plugin's
+          # use. The plugin may since have been deleted, so a lookup of the ID can
+          # return 404. This is not the `plugin_id` of
+          # `/v1/organizations/analytics/plugins`, which is a `name@marketplace` identifier.
+          sig { returns(T.nilable(String)) }
+          attr_accessor :plugin_id
+
           # Skill share status (claude.ai only): one of `private`, `organization`, or
           # `public`. Null for skills used only in Claude Code or Office (no per-skill
           # share-status concept) and when share-status reporting is not yet available for
@@ -271,6 +288,7 @@ module Anthropic
               invocation_count: T.nilable(Integer),
               office_metrics:
                 Anthropic::Beta::Organization::BetaAnalyticsSkillOfficeMetrics::OrHash,
+              plugin_id: T.nilable(String),
               share_status:
                 T.nilable(
                   Anthropic::Beta::Organization::BetaAnalyticsSkillActivity::ShareStatus::OrSymbol
@@ -375,6 +393,21 @@ module Anthropic
             # Office Agent activity metrics for a single skill on a given day, broken out by
             # Office product.
             office_metrics:,
+            # ID of the plugin recorded as having delivered the skill (for example
+            # `plugin_01JyHfbRkZvD1gW7oTqXc3Ne`): the `id` that the Plugins API
+            # (`/v1/organizations/plugins`) returns for that plugin, so that a skill's usage
+            # can be matched to its plugin. The value is the same on every `group_by[]` and
+            # `filter[]` cut of the skill. In date-range rollup mode
+            # (`starting_date`/`ending_date`) it is the one ID recorded in the range, or null
+            # if more than one was. Null when `skill_name` is a name rather than an opaque
+            # skill id, when no plugin is recorded as having delivered the skill, for skills
+            # from plugins that Anthropic publishes, and when plugin IDs are not enabled for
+            # this organization. One skill's usage can be split between a row keyed by its id
+            # and a row keyed by its name, so a sum by `plugin_id` can under-count a plugin's
+            # use. The plugin may since have been deleted, so a lookup of the ID can
+            # return 404. This is not the `plugin_id` of
+            # `/v1/organizations/analytics/plugins`, which is a `name@marketplace` identifier.
+            plugin_id:,
             # Skill share status (claude.ai only): one of `private`, `organization`, or
             # `public`. Null for skills used only in Claude Code or Office (no per-skill
             # share-status concept) and when share-status reporting is not yet available for
@@ -443,6 +476,7 @@ module Anthropic
                 invocation_count: T.nilable(Integer),
                 office_metrics:
                   Anthropic::Beta::Organization::BetaAnalyticsSkillOfficeMetrics,
+                plugin_id: T.nilable(String),
                 share_status:
                   T.nilable(
                     Anthropic::Beta::Organization::BetaAnalyticsSkillActivity::ShareStatus::TaggedSymbol
