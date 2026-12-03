@@ -26,7 +26,8 @@ module Anthropic
             sig { returns(String) }
             attr_accessor :user_id
 
-            # A signed-in user.
+            # A user: the signed-in user who sent the message, the user that the sending API
+            # key is linked to, or the creator of a key in a Claude Code Workspace.
             sig do
               params(
                 email_address: T.nilable(String),

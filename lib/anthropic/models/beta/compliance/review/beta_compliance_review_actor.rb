@@ -5,16 +5,16 @@ module Anthropic
     module Beta
       module Compliance
         module Review
-          # Who sent a message.
+          # Who a message is attributed to.
           module BetaComplianceReviewActor
             extend Anthropic::Internal::Type::Union
 
             discriminator :type
 
-            # A signed-in user.
+            # A user: the signed-in user who sent the message, the user that the sending API key is linked to, or the creator of a key in a Claude Code Workspace.
             variant :user_actor, -> { Anthropic::Beta::Compliance::Review::BetaComplianceReviewUserActor }
 
-            # An API key.
+            # An API key, when the message is attributed to no user or service account.
             variant :api_actor, -> { Anthropic::Beta::Compliance::Review::BetaComplianceReviewAPIActor }
 
             # A service account.
