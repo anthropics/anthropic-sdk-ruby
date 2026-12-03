@@ -14,6 +14,9 @@ module Anthropic
           # @return [Anthropic::Resources::Beta::Organization::Analytics::Apps]
           attr_reader :apps
 
+          # @return [Anthropic::Resources::Beta::Organization::Analytics::Projects]
+          attr_reader :projects
+
           # @return [Anthropic::Resources::Beta::Organization::Analytics::Connectors]
           attr_reader :connectors
 
@@ -52,6 +55,7 @@ module Anthropic
             @summaries = Anthropic::Resources::Beta::Organization::Analytics::Summaries.new(client: client)
             @users = Anthropic::Resources::Beta::Organization::Analytics::Users.new(client: client)
             @apps = Anthropic::Resources::Beta::Organization::Analytics::Apps.new(client: client)
+            @projects = Anthropic::Resources::Beta::Organization::Analytics::Projects.new(client: client)
             @connectors = Anthropic::Resources::Beta::Organization::Analytics::Connectors.new(client: client)
             @plugins = Anthropic::Resources::Beta::Organization::Analytics::Plugins.new(client: client)
             @skills = Anthropic::Resources::Beta::Organization::Analytics::Skills.new(client: client)

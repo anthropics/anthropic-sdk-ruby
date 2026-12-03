@@ -4,9 +4,6 @@ module Anthropic
       attr_accessor cause: StandardError?
     end
 
-    class RetryableError < Anthropic::Errors::Error
-    end
-
     class ConversionError < Anthropic::Errors::Error
       def cause: -> StandardError?
 
@@ -17,6 +14,9 @@ module Anthropic
         value: top,
         ?cause: StandardError?
       ) -> void
+    end
+
+    class RetryableError < Anthropic::Errors::Error
     end
 
     class APIError < Anthropic::Errors::Error

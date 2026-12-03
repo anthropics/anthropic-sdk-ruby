@@ -9,6 +9,8 @@ module Anthropic
 
           attr_reader apps: Anthropic::Resources::Beta::Organization::Analytics::Apps
 
+          attr_reader projects: Anthropic::Resources::Beta::Organization::Analytics::Projects
+
           attr_reader connectors: Anthropic::Resources::Beta::Organization::Analytics::Connectors
 
           attr_reader plugins: Anthropic::Resources::Beta::Organization::Analytics::Plugins

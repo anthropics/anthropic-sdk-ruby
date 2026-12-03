@@ -74,6 +74,7 @@ module Anthropic
         [400, "organization_not_enrolled_in_beta"] => Anthropic::Models::BetaOrganizationNotEnrolledInBetaError,
         [400, "organization_on_hold"] => Anthropic::Models::OrganizationOnHoldError,
         [400, "organization_type_not_supported"] => Anthropic::Models::OrganizationTypeNotSupportedError,
+        [400, "organization_url_fetch_disabled"] => Anthropic::Models::OrganizationURLFetchDisabledError,
         [400, "parent_organization_required"] => Anthropic::Models::ParentOrganizationRequiredError,
         [400, "provider_not_allowed"] => Anthropic::Models::Beta::Organization::BetaProviderNotAllowedError,
         [400, "rbac_group_grants_owner_access"] => Anthropic::Models::Organization::RBACGroupGrantsOwnerAccessError,

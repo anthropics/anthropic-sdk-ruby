@@ -1,0 +1,14 @@
+module Anthropic
+  module Models
+    type organization_url_fetch_disabled_error_details =
+      { error_code: :organization_url_fetch_disabled }
+
+    class OrganizationURLFetchDisabledErrorDetails < Anthropic::Internal::Type::BaseModel
+      attr_accessor error_code: :organization_url_fetch_disabled
+
+      def initialize: (?error_code: :organization_url_fetch_disabled) -> void
+
+      def to_hash: -> { error_code: :organization_url_fetch_disabled }
+    end
+  end
+end

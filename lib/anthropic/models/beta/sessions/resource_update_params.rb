@@ -24,7 +24,7 @@ module Anthropic
           #   resources support token rotation.
           #
           #   @return [String]
-          required :authorization_token, String
+          required :authorization_token, String, sensitive: true
 
           # @!attribute betas
           #   This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this

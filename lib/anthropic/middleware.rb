@@ -235,8 +235,8 @@ module Anthropic
     end
 
     # @return [Boolean] whether the SDK would retry this status under its
-    #   default policy — parity with the Python SDK's `Response.is_retryable`.
-    #   Useful for middleware that wants to match the SDK's own retry decision.
+    #   default policy. Useful for middleware that wants to match the SDK's own
+    #   retry decision.
     def retryable?
       Anthropic::Internal::Transport::BaseClient.should_retry?(@status, headers: @headers)
     end
@@ -372,8 +372,7 @@ module Anthropic
   # A middleware is any object that responds to `#call(request, nxt)` and
   # returns an {Anthropic::APIResponse}. `nxt` is itself a `#call(request)`-able
   # that invokes the rest of the chain and, ultimately, a single HTTP attempt.
-  # The chain runs **per attempt, inside the SDK's retry loop** — the same
-  # placement as Go, TypeScript, Java, and Python.
+  # The chain runs **per attempt, inside the SDK's retry loop**.
   #
   # Register middleware at the client level via `Anthropic::Client.new(middleware: [...])`,
   # or per request via `request_options: {middleware: [...]}`. Request-level

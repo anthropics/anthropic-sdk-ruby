@@ -10,7 +10,7 @@ module Anthropic
           #   authentication.
           #
           #   @return [String]
-          required :client_secret, String
+          required :client_secret, String, sensitive: true
 
           # @!attribute type
           #

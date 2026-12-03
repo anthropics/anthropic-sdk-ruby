@@ -115,6 +115,7 @@ TEST_PATHS=(
 	test/anthropic/resources/beta/organization/analytics/apps_test.rb
 	test/anthropic/resources/beta/organization/analytics/apps/chat_test.rb
 	test/anthropic/resources/beta/organization/analytics/apps/chat/projects_test.rb
+	test/anthropic/resources/beta/organization/analytics/projects_test.rb
 	test/anthropic/resources/beta/organization/analytics/connectors_test.rb
 	test/anthropic/resources/beta/organization/analytics/plugins_test.rb
 	test/anthropic/resources/beta/organization/analytics/skills_test.rb

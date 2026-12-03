@@ -4,7 +4,7 @@ require_relative "../../test_helper"
 
 class Anthropic::Test::Resources::Organization::InvitesTest < Anthropic::Test::ResourceTest
   def test_create_required_params
-    response = @anthropic.organization.invites.create(email: "user@emaildomain.com", role: :user)
+    response = @anthropic.organization.invites.create(email: "user@example.com", role: :user)
 
     assert_pattern do
       response => Anthropic::Organization::OrganizationInvite

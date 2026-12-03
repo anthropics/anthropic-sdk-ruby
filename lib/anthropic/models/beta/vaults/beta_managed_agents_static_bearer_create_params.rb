@@ -10,13 +10,13 @@ module Anthropic
           #   personal access token.
           #
           #   @return [String]
-          required :token, String
+          required :token, String, sensitive: true
 
           # @!attribute mcp_server_url
           #   URL of the MCP server this credential authenticates against.
           #
           #   @return [String]
-          required :mcp_server_url, String
+          required :mcp_server_url, String, sensitive: true
 
           # @!attribute type
           #

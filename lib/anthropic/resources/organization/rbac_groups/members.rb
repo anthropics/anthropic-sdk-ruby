@@ -44,8 +44,7 @@ module Anthropic
           end
 
           # Add a User to an RBAC Group. Membership of groups provisioned by an identity
-          # provider (source type `"scim"`) cannot be modified via the API while an
-          # organization in the tenant uses SCIM provisioning.
+          # provider (source type `"scim"`) cannot be modified via the API.
           #
           # The RBAC Groups API is available to Claude Enterprise organizations only.
           #
@@ -80,8 +79,7 @@ module Anthropic
           end
 
           # Remove a User from an RBAC Group. Membership of groups provisioned by an
-          # identity provider (source type `"scim"`) cannot be modified via the API while an
-          # organization in the tenant uses SCIM provisioning.
+          # identity provider (source type `"scim"`) cannot be modified via the API.
           #
           # The RBAC Groups API is available to Claude Enterprise organizations only.
           #

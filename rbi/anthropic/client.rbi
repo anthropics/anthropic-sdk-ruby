@@ -88,11 +88,11 @@ module Anthropic
         proxy: T.nilable(T.any(String, URI::Generic)),
         max_retries: Integer,
         timeout: T.nilable(Float),
+        middleware: T.nilable(Anthropic::Middleware::EntryOrArray),
         open_telemetry:
           T.nilable(T.any(T::Boolean, Anthropic::Internal::AnyHash)),
         initial_retry_delay: Float,
-        max_retry_delay: Float,
-        middleware: T.nilable(Anthropic::Middleware::EntryOrArray)
+        max_retry_delay: Float
       ).returns(T.attached_class)
     end
     def self.new(
@@ -127,6 +127,10 @@ module Anthropic
       # Request timeout in seconds. Defaults to
       # `Anthropic::Client::DEFAULT_TIMEOUT_IN_SECONDS` when `nil`.
       timeout: nil,
+      # Middleware that runs around each attempt of a request: a `#call(req, nxt)`
+      # callable that returns an `Anthropic::APIResponse`, or an array of them,
+      # outermost first. See {Anthropic::Middleware}.
+      middleware: nil,
       # OpenTelemetry tracing of this client's API calls. Each call emits a span when
       # the application has registered a tracer provider with the OpenTelemetry API.
       # `true` and `false` are short for `{traces: true}` and `{traces: false}`. Keys
@@ -154,11 +158,7 @@ module Anthropic
       #     `anthropic.content.truncated`. Defaults to 0.75 MB.
       open_telemetry: nil,
       initial_retry_delay: Anthropic::Client::DEFAULT_INITIAL_RETRY_DELAY,
-      max_retry_delay: Anthropic::Client::DEFAULT_MAX_RETRY_DELAY,
-      # Per-attempt HTTP around-middleware. Each entry is a
-      # `#call(req, nxt) -> Anthropic::APIResponse` callable. See
-      # {Anthropic::Middleware}.
-      middleware: nil
+      max_retry_delay: Anthropic::Client::DEFAULT_MAX_RETRY_DELAY
     )
     end
   end

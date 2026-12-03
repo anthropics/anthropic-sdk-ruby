@@ -24,6 +24,13 @@ module Anthropic
 
           sig do
             returns(
+              Anthropic::Resources::Beta::Organization::Analytics::Projects
+            )
+          end
+          attr_reader :projects
+
+          sig do
+            returns(
               Anthropic::Resources::Beta::Organization::Analytics::Connectors
             )
           end

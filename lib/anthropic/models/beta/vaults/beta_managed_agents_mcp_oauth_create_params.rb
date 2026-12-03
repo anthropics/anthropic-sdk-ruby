@@ -9,13 +9,13 @@ module Anthropic
           #   The OAuth access token to send to the MCP server.
           #
           #   @return [String]
-          required :access_token, String
+          required :access_token, String, sensitive: true
 
           # @!attribute mcp_server_url
           #   URL of the MCP server this credential authenticates against.
           #
           #   @return [String]
-          required :mcp_server_url, String
+          required :mcp_server_url, String, sensitive: true
 
           # @!attribute type
           #

@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+set -e
+
+cd -- "$(dirname -- "$0")/.."
+
+# fails if `Gemfile.lock` doesn't match the `Gemfile` and gemspec, as a frozen `bundle install` would, but installs nothing
+export BUNDLE_FROZEN=true
+
+exec -- ruby -r bundler -e '
+  begin
+    Bundler.definition.ensure_equivalent_gemfile_and_lockfile
+  rescue Bundler::BundlerError => e
+    abort(e.message)
+  end
+'

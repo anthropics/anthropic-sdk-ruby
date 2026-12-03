@@ -55,18 +55,23 @@ module Anthropic
       end
 
       def require_https!(url, field:)
+        may_hold_password = url.to_s.include?("@")
+        got = may_hold_password ? "the URL is left out because it may hold a password" : "got '#{url}'"
+
         begin
           uri = URI.parse(url.to_s)
-        rescue URI::InvalidURIError
+        rescue URI::InvalidURIError => e
+          # The parse error quotes the URL too.
           raise Anthropic::Errors::ConfigurationError,
-                "#{field} is not a valid URL (got '#{url}')"
+                "#{field} is not a valid URL (#{got})",
+                cause: may_hold_password ? nil : e
         end
 
         return if uri.scheme == "https"
         return if uri.scheme == "http" && %w[localhost 127.0.0.1 ::1].include?(uri.hostname)
 
         raise Anthropic::Errors::ConfigurationError,
-              "#{field} must use https (got '#{url}'); the token-exchange endpoint " \
+              "#{field} must use https (#{got}); the token-exchange endpoint " \
               "carries secret material and cannot be used over cleartext HTTP."
       end
     end

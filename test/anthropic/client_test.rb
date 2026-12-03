@@ -369,6 +369,218 @@ class AnthropicTest < Minitest::Test
     assert_requested(:any, /./, headers: {"x-stainless-timeout" => "7.0"})
   end
 
+  def test_connection_error_message
+    wrap = lambda do |outer, inner|
+      raise outer, cause: inner
+    rescue StandardError
+      outer
+    end
+    cases = {
+      SocketError.new("reset") => "reset",
+      wrap.call(IOError.new("closed"), EOFError.new("eof")) => "eof",
+      wrap.call(IOError.new("closed"), KeyError.new("fake")) => "KeyError",
+      StandardError.new("fake") => "StandardError",
+      Errno::EPIPE.new => Errno::EPIPE.new.message,
+      IOError.new("closed") => "closed",
+      OpenSSL::SSL::SSLError.new("tls") => "tls",
+      Net::ProtocolError.new("code") => "code",
+      Net::HTTPBadResponse.new("line") => "line",
+      Net::HTTPHeaderSyntaxError.new("name") => "name"
+    }
+    anthropic =
+      Anthropic::Client.new(base_url: "http://localhost", api_key: "my-anthropic-api-key", max_retries: 0)
+
+    cases.each do |cause, reason|
+      stub_request(:any, /./).to_raise(cause)
+
+      e = assert_raises(Anthropic::Errors::APIConnectionError) do
+        anthropic.messages.create(
+          max_tokens: 1024,
+          messages: [{content: "Hello, world", role: :user}],
+          model: Anthropic::Model::CLAUDE_OPUS_5_5
+        )
+      end
+
+      assert_equal("Connection to localhost failed: #{reason}", e.message)
+      assert_same(cause, e.cause)
+    end
+  end
+
+  def test_connection_error_message_without_a_host
+    anthropic = Anthropic::Client.new(base_url: "http://", api_key: "my-anthropic-api-key", max_retries: 0)
+
+    e = assert_raises(Anthropic::Errors::APIConnectionError) do
+      anthropic.messages.create(
+        max_tokens: 1024,
+        messages: [{content: "Hello, world", role: :user}],
+        model: Anthropic::Model::CLAUDE_OPUS_5_5
+      )
+    end
+
+    assert_equal("Connection failed: ArgumentError", e.message)
+  end
+
+  def test_timeout_error_message
+    cases = {
+      ["http://localhost", 0.5] => "Request to localhost timed out after 0.5s",
+      ["http://localhost:81", 600] => "Request to localhost:81 timed out after 600s",
+      ["https://localhost:443", 1] => "Request to localhost:443 timed out after 1s",
+      ["http://user:password@localhost", 1] => "Request to localhost timed out after 1s",
+      ["http://[::1]:81", 1] => "Request to [::1]:81 timed out after 1s"
+    }
+
+    cases.each do |(base_url, timeout), message|
+      stub_request(:any, /./).to_timeout
+      anthropic =
+        Anthropic::Client.new(
+          base_url: base_url,
+          api_key: "my-anthropic-api-key",
+          timeout: timeout,
+          max_retries: 0
+        )
+
+      e = assert_raises(Anthropic::Errors::APITimeoutError) do
+        anthropic.messages.create(
+          max_tokens: 1024,
+          messages: [{content: "Hello, world", role: :user}],
+          model: Anthropic::Model::CLAUDE_OPUS_5_5
+        )
+      end
+
+      assert_equal(message, e.message)
+    end
+  end
+
+  def test_connection_error_omits_what_the_caller_sent
+    anthropic =
+      Anthropic::Client.new(base_url: "http://localhost", api_key: "my-anthropic-api-key", max_retries: 0)
+    requests = [
+      {headers: {"x-secret" => "fake-head\nfake-tail"}},
+      {headers: {"content-type" => "text/plain"}, body: {secret: "fake-body"}}
+    ]
+
+    requests.each do |request|
+      e = assert_raises(Anthropic::Errors::APIConnectionError) do
+        anthropic.request(method: :post, path: "path", **request)
+      end
+
+      [e.message, e.inspect].each { refute_includes(_1, "fake") }
+    end
+  end
+
+  def test_connection_error_message_for_an_unreadable_request_body
+    stub_request(:any, /./)
+    anthropic =
+      Anthropic::Client.new(base_url: "http://localhost", api_key: "my-anthropic-api-key", max_retries: 0)
+    request = {method: :post, path: "path", headers: {"content-type" => "multipart/form-data"}}
+    cases = {
+      Pathname("missing") => Errno::ENOENT,
+      File.open(__FILE__).tap(&:close) => IOError
+    }
+
+    cases.each do |file, cause|
+      e = assert_raises(Anthropic::Errors::APIConnectionError) do
+        anthropic.request(**request, body: {file: file})
+      end
+
+      assert_equal("Connection error.", e.message)
+      assert_instance_of(cause, e.cause)
+    end
+  end
+
+  def test_refused_connection
+    socket = Socket.new(:INET, :STREAM)
+    socket.bind(Addrinfo.tcp("127.0.0.1", 0))
+    port = socket.local_address.ip_port
+    WebMock.disable!
+    anthropic =
+      Anthropic::Client.new(
+        base_url: "http://127.0.0.1:#{port}",
+        api_key: "my-anthropic-api-key",
+        max_retries: 0
+      )
+
+    e = assert_raises(Anthropic::Errors::APIConnectionError) do
+      anthropic.messages.create(
+        max_tokens: 1024,
+        messages: [{content: "Hello, world", role: :user}],
+        model: Anthropic::Model::CLAUDE_OPUS_5_5
+      )
+    end
+
+    assert_match(/\AConnection to 127\.0\.0\.1:#{port} failed: Connection refused/, e.message)
+    assert_includes(e.backtrace_locations.map(&:base_label), __method__.to_s)
+  ensure
+    WebMock.enable!
+    socket&.close
+  end
+
+  def test_connection_lost_while_reading_the_body
+    server = TCPServer.new("127.0.0.1", 0)
+    port = server.addr[1]
+    thread =
+      Thread.new do
+        socket = server.accept
+        socket.readpartial(4096)
+        socket.write("HTTP/1.1 200 OK\r\ncontent-type: application/json\r\ntransfer-encoding: chunked\r\n\r\n5\r\n{")
+        socket.close_write
+        socket.read
+        socket.close
+      end
+    WebMock.disable!
+    anthropic =
+      Anthropic::Client.new(
+        base_url: "http://127.0.0.1:#{port}",
+        api_key: "my-anthropic-api-key",
+        max_retries: 0
+      )
+
+    e = assert_raises(Anthropic::Errors::APIConnectionError) do
+      anthropic.messages.create(
+        max_tokens: 1024,
+        messages: [{content: "Hello, world", role: :user}],
+        model: Anthropic::Model::CLAUDE_OPUS_5_5
+      )
+    end
+
+    assert_equal("Connection to 127.0.0.1:#{port} failed: end of file reached", e.message)
+    assert_includes(e.backtrace_locations.map(&:base_label), __method__.to_s)
+  ensure
+    WebMock.enable!
+    thread&.join
+    server&.close
+  end
+
+  def test_connection_lost_while_sending_the_request_body
+    server = TCPServer.new("127.0.0.1", 0)
+    port = server.addr[1]
+    thread =
+      Thread.new do
+        socket = server.accept
+        socket.readpartial(4096)
+        socket.close
+      end
+    WebMock.disable!
+    anthropic =
+      Anthropic::Client.new(
+        base_url: "http://127.0.0.1:#{port}",
+        api_key: "my-anthropic-api-key",
+        max_retries: 0
+      )
+    request = {method: :post, path: "path", headers: {"content-type" => "multipart/form-data"}}
+    larger_than_the_socket_buffers = StringIO.new("a" * (2**24))
+
+    e = assert_raises(Anthropic::Errors::APIConnectionError) do
+      anthropic.request(**request, body: {file: larger_than_the_socket_buffers})
+    end
+
+    assert_match(/\AConnection to 127\.0\.0\.1:#{port} failed: /, e.message)
+  ensure
+    WebMock.enable!
+    thread&.join
+    server&.close
+  end
+
   def test_non_json_error_body
     ["length limit exceeded", ""].each do |body|
       stub_request(:post, "http://localhost/v1/messages").to_return(
@@ -388,7 +600,7 @@ class AnthropicTest < Minitest::Test
       end
       assert_equal(413, e.status)
       assert_equal(body, e.body)
-      assert_includes(e.message, body.inspect)
+      assert_equal("413 #{body.empty? ? 'status code (no body)' : body} (path: #{e.url.path})", e.message)
     end
   end
 
@@ -521,6 +733,20 @@ class AnthropicTest < Minitest::Test
       refute_includes(headers, "content-type")
       assert_nil(_1.body)
     end
+  end
+
+  def test_error_event_in_a_stream_has_the_url_that_was_sent
+    stub_request(:get, "http://localhost/foo").to_return(status: 307, headers: {"location" => "/redirected"})
+    stub_request(:get, "http://localhost/redirected").to_return(
+      headers: {"content-type" => "text/event-stream"},
+      body: "event: error\ndata: {}\n\n"
+    )
+    client = Anthropic::Client.new(base_url: "http://localhost", api_key: "my-anthropic-api-key")
+    stream = client.request(method: :get, path: "foo", stream: Anthropic::Internal::Stream)
+
+    e = assert_raises(Anthropic::Errors::APIStatusError) { stream.to_a }
+
+    assert_equal("http://localhost/redirected", e.url.to_s)
   end
 
   def test_client_redirect_auth_keep_same_origin

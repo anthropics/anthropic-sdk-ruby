@@ -890,6 +890,12 @@ module Anthropic
   OrganizationTypeNotSupportedErrorDetails =
     Anthropic::Models::OrganizationTypeNotSupportedErrorDetails
 
+  OrganizationURLFetchDisabledError =
+    Anthropic::Models::OrganizationURLFetchDisabledError
+
+  OrganizationURLFetchDisabledErrorDetails =
+    Anthropic::Models::OrganizationURLFetchDisabledErrorDetails
+
   OrgMemberLimitExceededError = Anthropic::Models::OrgMemberLimitExceededError
 
   OrgMemberLimitExceededErrorDetails =

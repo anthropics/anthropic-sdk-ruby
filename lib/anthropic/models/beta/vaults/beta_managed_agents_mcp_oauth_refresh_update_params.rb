@@ -9,7 +9,7 @@ module Anthropic
           #   The new OAuth refresh token to replace the stored one.
           #
           #   @return [String, nil]
-          optional :refresh_token, String, nil?: true
+          optional :refresh_token, String, nil?: true, sensitive: true
 
           # @!attribute scope
           #   The new OAuth scope for refresh requests. Send an empty string to clear the

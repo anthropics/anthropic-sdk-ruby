@@ -353,6 +353,12 @@ class Anthropic::Test::BaseModelTest < Minitest::Test
     optional :b, M6
   end
 
+  class M7 < Anthropic::Internal::Type::BaseModel
+    optional :a, Integer, nil?: true, sensitive: true
+    optional :b, union: -> { M7 }, sensitive: true
+    optional :c, Anthropic::Internal::Type::ArrayOf[M7]
+  end
+
   def test_coerce
     cases = {
       [M1, {}] => [{yes: 1, no: 1}, {}],
@@ -486,6 +492,26 @@ class Anthropic::Test::BaseModelTest < Minitest::Test
       m1 => {a: [{a: []}]}
       m2 => {b: {a: [{a: []}]}}
       m4 => {b: {a: [{a: []}]}}
+    end
+  end
+
+  def test_sensitive_fields_are_hidden_only_when_printed
+    cases = {
+      {} => {},
+      {a: 1} => {a: "REDACTED"},
+      {a: nil} => {a: "REDACTED"},
+      {a: "one"} => {a: "REDACTED"},
+      {b: {a: 1}} => {b: "REDACTED"},
+      {c: [{a: 1}]} => {c: [{a: "REDACTED"}]}
+    }
+
+    cases.each do |data, printed|
+      model = M7.new(data)
+
+      assert_equal(printed.to_s, model.to_s)
+      assert_equal("#<#{M7}:0x#{model.object_id.to_s(16)} #{printed}>", model.inspect)
+      assert_equal(data, model.deep_to_h)
+      assert_equal(data.to_json, model.to_json)
     end
   end
 end

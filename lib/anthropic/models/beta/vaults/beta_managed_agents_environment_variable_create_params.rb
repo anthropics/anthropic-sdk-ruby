@@ -22,7 +22,7 @@ module Anthropic
           #   never returned in responses.
           #
           #   @return [String]
-          required :secret_value, String
+          required :secret_value, String, sensitive: true
 
           # @!attribute type
           #

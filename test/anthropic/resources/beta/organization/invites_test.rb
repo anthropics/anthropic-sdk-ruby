@@ -6,7 +6,7 @@ class Anthropic::Test::Resources::Beta::Organization::InvitesTest < Anthropic::T
   def test_create_required_params
     response =
       @anthropic.beta.organization.invites.create(
-        email: "user@emaildomain.com",
+        email: "user@example.com",
         role: :user,
         request_options: {extra_query: {beta: "true"}}
       )

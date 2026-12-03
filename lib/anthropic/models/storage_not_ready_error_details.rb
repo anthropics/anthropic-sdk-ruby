@@ -10,7 +10,7 @@ module Anthropic
 
       # @!method initialize(error_code: :storage_not_ready)
       #   This workspace isn't ready yet: it's still being connected to its storage. Try
-      #   again in a few minutes.
+      #   again in a minute.
       #
       #   @param error_code [Symbol, :storage_not_ready]
     end

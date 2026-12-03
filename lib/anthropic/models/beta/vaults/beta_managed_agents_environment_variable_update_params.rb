@@ -29,7 +29,7 @@ module Anthropic
           #   The new secret value to replace the stored one.
           #
           #   @return [String, nil]
-          optional :secret_value, String, nil?: true
+          optional :secret_value, String, nil?: true, sensitive: true
 
           # @!method initialize(injection_location: nil, networking: nil, secret_value: nil, type: :environment_variable)
           #   Parameters for updating an environment variable credential. `secret_name` is

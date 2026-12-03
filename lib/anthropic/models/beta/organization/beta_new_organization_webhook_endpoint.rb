@@ -50,7 +50,7 @@ module Anthropic
           #   signing secret.
           #
           #   @return [String]
-          required :signing_secret, String
+          required :signing_secret, String, sensitive: true
 
           # @!attribute state
           #   Whether deliveries are sent to the endpoint.

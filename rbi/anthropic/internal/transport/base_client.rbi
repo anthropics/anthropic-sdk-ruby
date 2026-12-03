@@ -193,6 +193,7 @@ module Anthropic
             max_retry_delay: Float,
             open_telemetry:
               T.nilable(T.any(T::Boolean, Anthropic::Internal::AnyHash)),
+            middleware: T.nilable(Anthropic::Middleware::EntryOrArray),
             headers:
               T::Hash[
                 String,
@@ -205,7 +206,6 @@ module Anthropic
                 )
               ],
             idempotency_header: T.nilable(String),
-            middleware: T.nilable(Anthropic::Middleware::EntryOrArray),
             requester:
               T.nilable(Anthropic::Internal::Transport::PooledNetRequester)
           ).returns(T.attached_class)
@@ -218,9 +218,9 @@ module Anthropic
           initial_retry_delay: 0.0,
           max_retry_delay: 0.0,
           open_telemetry: nil,
+          middleware: nil,
           headers: {},
           idempotency_header: nil,
-          middleware: nil,
           requester: nil
         )
         end
@@ -228,6 +228,33 @@ module Anthropic
         # @api private
         sig { overridable.returns(T::Hash[String, String]) }
         private def auth_headers
+        end
+
+        # @api private
+        #
+        # The innermost middleware, inside the client's and the request's. A client for
+        # another platform overrides it to adapt and authenticate each attempt. It must
+        # not change the request it gets, which later attempts reuse.
+        sig { overridable.returns(T.nilable(Anthropic::Middleware::Entry)) }
+        private def provider_middleware
+        end
+
+        # @api private
+        #
+        # Whether to retry after a response with this status and these headers.
+        sig do
+          overridable
+            .params(status: Integer, headers: T::Hash[String, String])
+            .returns(T::Boolean)
+        end
+        def retry_request?(status, headers:)
+        end
+
+        # @api private
+        #
+        # Whether `err`, or an error in its `cause` chain, is one that the client retries.
+        sig { params(err: Exception).returns(T::Boolean) }
+        private def retryable_error?(err)
         end
 
         # @api private
@@ -299,20 +326,6 @@ module Anthropic
         end
 
         # @api private
-        sig { overridable.returns(T.nilable(Anthropic::Middleware::Entry)) }
-        private def provider_middleware
-        end
-
-        # @api private
-        sig do
-          params(status: Integer, headers: T::Hash[String, String]).returns(
-            T::Boolean
-          )
-        end
-        def retry_request?(status, headers:)
-        end
-
-        # @api private
         sig do
           params(
             request: Anthropic::Internal::Transport::BaseClient::RequestInput,
@@ -325,7 +338,8 @@ module Anthropic
               Integer,
               T.nilable(Net::HTTPResponse),
               T::Hash[String, String],
-              T::Enumerable[String]
+              T::Enumerable[String],
+              URI::Generic
             ]
           )
         end

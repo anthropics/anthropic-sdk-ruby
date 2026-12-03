@@ -23,6 +23,7 @@ module Anthropic
             Anthropic::CompactionToolChangesMismatchErrorDetails,
             Anthropic::ImageDimensionsTooLargeErrorDetails,
             Anthropic::OrganizationOnHoldErrorDetails,
+            Anthropic::OrganizationURLFetchDisabledErrorDetails,
             Anthropic::RequestBodyEncodingInvalidErrorDetails,
             Anthropic::RequestBodyEncodingUnsupportedErrorDetails,
             Anthropic::ThreadAlreadyContinuedErrorDetails,
@@ -229,6 +230,11 @@ module Anthropic
         ORGANIZATION_ON_HOLD =
           T.let(
             :organization_on_hold,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        ORGANIZATION_URL_FETCH_DISABLED =
+          T.let(
+            :organization_url_fetch_disabled,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         REQUEST_BODY_ENCODING_INVALID =

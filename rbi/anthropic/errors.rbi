@@ -7,11 +7,6 @@ module Anthropic
       attr_accessor :cause
     end
 
-    # Raise from a middleware to opt a middleware-origin failure into the SDK's
-    # retry loop. Retry classification walks `Exception#cause`.
-    class RetryableError < Anthropic::Errors::Error
-    end
-
     class ConversionError < Anthropic::Errors::Error
       sig { returns(T.nilable(StandardError)) }
       def cause
@@ -29,6 +24,12 @@ module Anthropic
       end
       def self.new(on:, method:, target:, value:, cause: nil)
       end
+    end
+
+    # Raise it from a middleware to have the client retry the request. An error that
+    # has one in its `cause` chain is retried too, so a middleware can wrap it in an
+    # error class of its own.
+    class RetryableError < Anthropic::Errors::Error
     end
 
     class APIError < Anthropic::Errors::Error

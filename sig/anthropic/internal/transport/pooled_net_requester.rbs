@@ -10,7 +10,8 @@ module Anthropic
             url: URI::Generic,
             headers: ::Hash[String, String],
             body: top,
-            deadline: Float
+            deadline: Float,
+            timeout: Float
           }
 
         KEEP_ALIVE_TIMEOUT: 30
