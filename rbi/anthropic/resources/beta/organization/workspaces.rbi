@@ -191,6 +191,7 @@ module Anthropic
               include_archived: T::Boolean,
               include_default: T::Boolean,
               limit: Integer,
+              user_profile_ids: T::Array[String],
               betas:
                 T::Array[T.any(Anthropic::AnthropicBeta::OrSymbol, String)],
               request_options: Anthropic::RequestOptions::OrHash
@@ -221,6 +222,10 @@ module Anthropic
             #
             # Defaults to `20`. Ranges from `1` to `1000`.
             limit: nil,
+            # Query param: Only the Workspaces with one of these user profiles (`uprof_...`)
+            # attached. At most 10 IDs. `before_id` isn't accepted with this filter; page
+            # forward with `after_id`.
+            user_profile_ids: nil,
             # Header param: Optional. Send `efs-2026-10-01` in this header to use this
             # endpoint's beta features: additional parameters, accepted values and response
             # fields.
