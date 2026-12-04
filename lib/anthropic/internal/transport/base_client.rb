@@ -192,7 +192,11 @@ module Anthropic
           def reap_connection!(status, stream:)
             case status
             in (..199) | (300..499)
-              stream&.each { next }
+              begin
+                stream&.each { next }
+              rescue Anthropic::Errors::APIConnectionError
+                # Nothing needs the rest of this body, so it does not matter that it was cut off.
+              end
             in Anthropic::Errors::APIConnectionError | (500..)
               Anthropic::Internal::Util.close_fused!(stream)
             else
@@ -694,6 +698,9 @@ module Anthropic
           in (400..) if retry_count >= max_retries || !retry_request?(status, headers: headers)
             decoded = Kernel.then do
               Anthropic::Internal::Util.decode_content(headers, stream: stream, suppress_error: true)
+            rescue Anthropic::Errors::APIConnectionError => e
+              # The body was cut off, but the status arrived.
+              raise if e.is_a?(Anthropic::Errors::APITimeoutError)
             ensure
               self.class.reap_connection!(status, stream: stream)
             end

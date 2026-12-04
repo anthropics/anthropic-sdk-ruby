@@ -456,9 +456,9 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
 
   WHOLE = "HTTP/1.1 200 OK\r\ncontent-type: application/json\r\ncontent-length: 14\r\n\r\n{\"id\":\"thing\"}"
 
-  def dropped(*headers, content_type: "application/json")
+  def dropped(*headers, content_type: "application/json", status: "200 OK")
     [
-      "HTTP/1.1 200 OK",
+      "HTTP/1.1 #{status}",
       "content-type: #{content_type}",
       "transfer-encoding: chunked",
       *headers,
@@ -489,6 +489,21 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
         client.request(method: :get, path: "things", options: {max_retries: 2})
       end
       assert_equal(3, requests.length)
+    end
+  end
+
+  def test_error_with_a_body_dropped_midway_keeps_its_status
+    serve(dropped(status: "400 Bad Request"), WHOLE) do |client, requests|
+      error = assert_raises(Anthropic::Errors::APIStatusError) { client.request(method: :get, path: "things") }
+      assert_equal(400, error.status)
+      assert_equal(1, requests.length)
+    end
+  end
+
+  def test_retryable_error_with_a_body_dropped_midway_is_retried
+    serve(dropped(status: "429 Too Many Requests"), WHOLE) do |client, requests|
+      assert_equal({id: "thing"}, client.request(method: :get, path: "things"))
+      assert_equal(2, requests.length)
     end
   end
 
