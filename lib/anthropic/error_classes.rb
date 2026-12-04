@@ -90,6 +90,7 @@ module Anthropic
         [400, "settings_history_limit_exceeded"] => Anthropic::Models::Beta::Organization::ClaudeCode::BetaSettingsHistoryLimitExceededError,
         [400, "slack_channel_set_up_settings_refused"] => Anthropic::Models::Beta::Organization::BetaSlackChannelSetUpSettingsRefusedError,
         [400, "storage_attach_limit_reached"] => Anthropic::Models::Beta::Organization::BetaStorageAttachLimitReachedError,
+        [400, "storage_capacity_reached"] => Anthropic::Models::Beta::Organization::BetaStorageCapacityReachedError,
         [400, "storage_not_approved"] => Anthropic::Models::BetaStorageNotApprovedError,
         [400, "storage_not_attachable"] => Anthropic::Models::Beta::Organization::BetaStorageNotAttachableError,
         [400, "storage_profile_mismatch"] => Anthropic::Models::Organization::StorageProfileMismatchError,

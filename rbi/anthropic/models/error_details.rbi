@@ -115,6 +115,7 @@ module Anthropic
             Anthropic::Beta::Organization::BetaExternalStorageNotAvailableErrorDetails,
             Anthropic::Beta::BetaHumanReviewNotAvailableErrorDetails,
             Anthropic::Beta::Organization::BetaHumanReviewOnWithExternalStorageErrorDetails,
+            Anthropic::Beta::Organization::BetaStorageCapacityReachedErrorDetails,
             Anthropic::Beta::Organization::BetaStorageNotAttachableErrorDetails,
             Anthropic::Beta::Organization::BetaTranscriptsStorageRequiredErrorDetails,
             Anthropic::Beta::Organization::BetaStorageAttachLimitReachedErrorDetails,
@@ -687,6 +688,11 @@ module Anthropic
         HUMAN_REVIEW_ON_WITH_EXTERNAL_STORAGE =
           T.let(
             :human_review_on_with_external_storage,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        STORAGE_CAPACITY_REACHED =
+          T.let(
+            :storage_capacity_reached,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         STORAGE_NOT_ATTACHABLE =

@@ -108,6 +108,7 @@ module Anthropic
       | Anthropic::Beta::Organization::BetaExternalStorageNotAvailableErrorDetails
       | Anthropic::Beta::BetaHumanReviewNotAvailableErrorDetails
       | Anthropic::Beta::Organization::BetaHumanReviewOnWithExternalStorageErrorDetails
+      | Anthropic::Beta::Organization::BetaStorageCapacityReachedErrorDetails
       | Anthropic::Beta::Organization::BetaStorageNotAttachableErrorDetails
       | Anthropic::Beta::Organization::BetaTranscriptsStorageRequiredErrorDetails
       | Anthropic::Beta::Organization::BetaStorageAttachLimitReachedErrorDetails
@@ -252,6 +253,7 @@ module Anthropic
         | :external_storage_not_available
         | :human_review_not_available
         | :human_review_on_with_external_storage
+        | :storage_capacity_reached
         | :storage_not_attachable
         | :transcripts_storage_required
         | :storage_attach_limit_reached
@@ -395,6 +397,7 @@ module Anthropic
         EXTERNAL_STORAGE_NOT_AVAILABLE: :external_storage_not_available
         HUMAN_REVIEW_NOT_AVAILABLE: :human_review_not_available
         HUMAN_REVIEW_ON_WITH_EXTERNAL_STORAGE: :human_review_on_with_external_storage
+        STORAGE_CAPACITY_REACHED: :storage_capacity_reached
         STORAGE_NOT_ATTACHABLE: :storage_not_attachable
         TRANSCRIPTS_STORAGE_REQUIRED: :transcripts_storage_required
         STORAGE_ATTACH_LIMIT_REACHED: :storage_attach_limit_reached
@@ -818,6 +821,10 @@ module Anthropic
           error_code: :human_review_on_with_external_storage
           | "human_review_on_with_external_storage"
         ) -> Anthropic::Beta::Organization::BetaHumanReviewOnWithExternalStorageErrorDetails
+        | (
+          error_code: :storage_capacity_reached | "storage_capacity_reached",
+          field: String
+        ) -> Anthropic::Beta::Organization::BetaStorageCapacityReachedErrorDetails
         | (
           error_code: :storage_not_attachable | "storage_not_attachable",
           field: String
