@@ -215,7 +215,7 @@ module Anthropic
       # The Workspace's storage and its user profile don't match: the Workspace and its storage must have the same user profile, or both have none.
       variant :storage_profile_mismatch, -> { Anthropic::Organization::StorageProfileMismatchErrorDetails }
 
-      # Deleting a user profile removed it from the Workspace, and a user profile can't be attached to that Workspace again. Create a new Workspace for the user profile.
+      # An earlier delete of a user profile removed it from the Workspace, and a user profile can't be attached to that Workspace again. Create a new Workspace for the user profile.
       variant :user_profile_cleared, -> { Anthropic::Organization::UserProfileClearedErrorDetails }
 
       # Some of the request's changes may have been saved and others not. Send the same request again to finish it; changes already saved aren't repeated.
