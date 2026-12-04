@@ -47,6 +47,9 @@ module Anthropic
             )
           end
           check_can_compact!(params) if @pending_compaction || @compaction_phase == :in_flight
+          # As in `#initialize`. The runner's own array stays the same object, which tells `#run_loop`
+          # that the messages were not replaced.
+          params[:messages] &&= params[:messages].dup unless params[:messages].equal?(current_messages)
 
           @params = params
         end
@@ -753,6 +756,8 @@ module Anthropic
           @thread = thread
           @given_count = thread&.messages.to_a.length
           @params = params.to_h
+          # The runner appends each turn to its messages, which must not change the caller's array.
+          @params[:messages] &&= @params[:messages].dup
           reject_compaction_param!(@params)
           @finished = false
           @max_iterations = max_iterations
