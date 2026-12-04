@@ -380,4 +380,29 @@ class Anthropic::Test::InputSchemaTest < Minitest::Test
       end
     end
   end
+
+  class SharedSchema
+    include Anthropic::Helpers::InputSchema::JsonSchemaConverter
+
+    def to_json_schema_inner(**)
+      name = {allOf: [{"$ref": "#/$defs/name"}, {description: "dog"}]}
+      {
+        type: "object",
+        description: "pets",
+        required: %w[a b],
+        additionalProperties: false,
+        properties: {a: name, b: name},
+        "$defs": {"name" => {type: "string", minLength: 3}}
+      }
+    end
+  end
+
+  def test_a_schema_at_two_places_is_conformed_once
+    schema = Anthropic::Helpers::InputSchema::JsonSchemaConverter.to_json_schema(SharedSchema.new)
+
+    assert_equal(
+      "dog\nPlease also conform to these set of constraints: minLength=3",
+      schema.dig(:properties, :b, :allOf).last.fetch(:description)
+    )
+  end
 end
