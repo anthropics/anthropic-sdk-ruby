@@ -4,6 +4,4 @@ set -Eeuo pipefail
 
 cd -- "$(dirname -- "$0")/.."
 
-find . -maxdepth 1 -type f -name "*.gem" -delete
-bash ./bin/build-gem
-gem push *.gem
+gem push --host "${RUBYGEMS_HOST:-https://rubygems.org}" packed/*.gem
