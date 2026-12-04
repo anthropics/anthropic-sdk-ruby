@@ -989,6 +989,26 @@ class AnthropicBetaRefusalFallbackMiddlewareTest < Minitest::Test
     refute(@bodies[1]["messages"].any? { _1["role"] == "assistant" })
   end
 
+  {
+    into_replayed_block: {"content" => "SUMMARY", "encrypted_content" => "ENC"},
+    without_encrypted_content: {"content" => "SUMMARY"}
+  }.each do |name, values|
+    define_method(:"test_streaming_folds_compaction_delta_#{name}") do
+      refusal = refusal_stream("primary-model", token: "tok-1", partial_text: "x", has_prefill_claim: true)
+      refusal.sub!('{"type":"text","text":""}', '{"type":"compaction","content":null}')
+      refusal.sub!('{"type":"text_delta","text":"x"}', JSON.generate({type: "compaction_delta", **values}))
+      stub_streams(refusal, accept_stream("fallback-model", text: "rest"))
+      client = make_client([{model: "fallback-model"}])
+
+      client.beta.messages.stream_raw(
+        **PARAMS,
+        request_options: {fallback_state: Anthropic::BetaFallbackState.new}
+      ).to_a
+
+      assert_equal([{"type" => "compaction", **values}], @bodies[1]["messages"].last["content"])
+    end
+  end
+
   def test_streaming_chains_through_multiple_refusals
     stub_streams(
       refusal_stream("primary-model", token: "tok-1"),
