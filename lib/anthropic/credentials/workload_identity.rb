@@ -79,6 +79,7 @@ module Anthropic
         @service_account_id = service_account_id
         @workspace_id = workspace_id
         @bound_base_url = nil
+        @requester = Anthropic::Internal::Transport::PooledNetRequester.new
       end
 
       # Sets the API +base_url+ the token exchange POSTs to.
@@ -104,6 +105,7 @@ module Anthropic
       # @param force_refresh [Boolean] ignored; this provider has no cache to bypass
       # @return [AccessToken] the exchanged access token with expiry
       # @raise [WorkloadIdentityError] if the exchange fails
+      # @raise [Anthropic::Errors::APIConnectionError] if the connection drops
       def call(force_refresh: false) # rubocop:disable Lint/UnusedMethodArgument
         jwt = @identity_token_provider.call
 
@@ -126,13 +128,6 @@ module Anthropic
       # @return [AccessToken] the exchanged access token
       # @raise [WorkloadIdentityError] on exchange failure
       def perform_exchange(jwt)
-        uri = URI("#{base_url}#{TOKEN_ENDPOINT}")
-
-        http = Net::HTTP.new(uri.host, uri.port)
-        http.use_ssl = uri.scheme == "https"
-        http.open_timeout = TOKEN_EXCHANGE_TIMEOUT
-        http.read_timeout = TOKEN_EXCHANGE_TIMEOUT
-
         body = {
           "grant_type" => GRANT_TYPE_JWT_BEARER,
           "assertion" => jwt,
@@ -142,20 +137,24 @@ module Anthropic
         body["service_account_id"] = @service_account_id if @service_account_id
         body["workspace_id"] = @workspace_id if @workspace_id
 
-        request = Net::HTTP::Post.new(uri.path)
-        request["Content-Type"] = "application/json"
-        request["anthropic-beta"] = "#{OAUTH_API_BETA_HEADER},#{FEDERATION_BETA_HEADER}"
-        request["User-Agent"] = "anthropic-ruby/#{Anthropic::VERSION}"
-        request.body = JSON.generate(body)
+        status, response, chunks = @requester.execute(
+          method: :post,
+          url: URI("#{base_url}#{TOKEN_ENDPOINT}"),
+          headers: {
+            "content-type" => "application/json",
+            "anthropic-beta" => "#{OAUTH_API_BETA_HEADER},#{FEDERATION_BETA_HEADER}",
+            "user-agent" => "anthropic-ruby/#{Anthropic::VERSION}",
+            # The next exchange is too far off to reuse the connection.
+            "connection" => "close"
+          },
+          body: JSON.generate(body),
+          deadline: Anthropic::Internal::Util.monotonic_secs + TOKEN_EXCHANGE_TIMEOUT,
+          timeout: TOKEN_EXCHANGE_TIMEOUT
+        )
+        handle_error_response(status, chunks, response["request-id"]) unless response.is_a?(Net::HTTPSuccess)
 
-        response = http.request(request)
-        request_id = response["request-id"]
-
-        unless response.is_a?(Net::HTTPSuccess)
-          handle_error_response(response, request_id)
-        end
-
-        data = JSON.parse(response.body, symbolize_names: true)
+        text = chunks.to_a.join
+        data = JSON.parse(text, symbolize_names: true)
         token, expires_in =
           case data
           in {access_token: String => token, expires_in: (Integer | String) => expires_in}
@@ -171,25 +170,29 @@ module Anthropic
       rescue JSON::ParserError
         raise WorkloadIdentityError.new(
           "Token endpoint returned non-JSON response",
-          body: response&.body&.slice(0, 256)
+          body: text.slice(0, 256)
         )
       end
 
-      # @param response [Net::HTTPResponse] the error response
+      # @param status [Integer] the status of the error response
+      # @param chunks [Enumerable<String>] its body
       # @param request_id [String, nil] the request ID header value
       # @raise [WorkloadIdentityError] always raises
-      def handle_error_response(response, request_id)
+      def handle_error_response(status, chunks, request_id)
         body = begin
-          data = JSON.parse(response.body, symbolize_names: true)
-          data.slice(:error, :error_description, :error_uri)
+          text = chunks.to_a.join
+          JSON.parse(text, symbolize_names: true).slice(:error, :error_description, :error_uri)
         rescue JSON::ParserError
-          response.body&.slice(0, 256)
+          text.slice(0, 256)
+        rescue Anthropic::Errors::APIConnectionError
+          # The body was cut off, but the status arrived.
+          nil
         end
 
-        message = "Token exchange failed (HTTP #{response.code}): #{body}"
+        message = "Token exchange failed (HTTP #{status}): #{body}"
         # An ambiguous 401 is usually a federation-rule misconfiguration.
         # Surface the fix in the error rather than making the user dig through docs.
-        if response.code.to_i == 401
+        if status == 401
           hint_parts = ["Ensure your federation rule matches your identity token"]
           if @workspace_id.nil?
             hint_parts << "If your federation rule is scoped to multiple workspaces, set the " \
@@ -203,7 +206,7 @@ module Anthropic
 
         raise WorkloadIdentityError.new(
           message,
-          status_code: response.code.to_i,
+          status_code: status,
           body: body,
           request_id: request_id
         )

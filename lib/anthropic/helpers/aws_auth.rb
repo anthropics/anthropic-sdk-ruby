@@ -201,7 +201,13 @@ module Anthropic
         # The propagator is read per request: the application may register it after it makes the client.
         unsigned = %w[traceparent tracestate baggage] | Anthropic::Internal::Tracing.trace_header_names(nil)
         signable = headers.reject { |name, _| unsigned.include?(name.to_s.downcase) }
-        signed = @signer.sign_request(http_method: req.method, url: req.url, body: body, headers: signable)
+        signed =
+          Anthropic::Credentials::ConnectionErrors.wrap(req.url) do
+            @signer.sign_request(http_method: req.method, url: req.url, body: body, headers: signable)
+          rescue Seahorse::Client::NetworkingError, Aws::Errors::NoSuchEndpointError => e
+            # The AWS SDK raises these after it has left the `rescue` of the error they wrap, so they have no `cause`.
+            raise e, cause: e.original_error
+          end
         headers = Anthropic::Internal::Util.normalized_headers(headers, signed.headers)
         headers.delete("connection")
         req.with(headers: headers, body: body)
