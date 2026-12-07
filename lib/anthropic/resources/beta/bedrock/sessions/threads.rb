@@ -29,7 +29,11 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Bedrock::Sessions::BedrockThreadRetrieveParams
             def retrieve(thread_id, params)
-              parsed, options = Anthropic::Beta::Bedrock::Sessions::BedrockThreadRetrieveParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Bedrock::Sessions::BedrockThreadRetrieveParams.dump_request(
+                  params,
+                  :thread_id
+                )
               session_id =
                 parsed.delete(:session_id) do
                   raise ArgumentError.new("missing required path argument #{_1}")
@@ -73,7 +77,8 @@ module Anthropic
             # @see Anthropic::Models::Beta::Bedrock::Sessions::BedrockThreadListParams
             def list(session_id, params = {})
               query_params = [:limit, :page]
-              parsed, options = Anthropic::Beta::Bedrock::Sessions::BedrockThreadListParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Bedrock::Sessions::BedrockThreadListParams.dump_request(params, :session_id)
               query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true", bedrock: "true"},
@@ -111,7 +116,11 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Bedrock::Sessions::BedrockThreadArchiveParams
             def archive(thread_id, params)
-              parsed, options = Anthropic::Beta::Bedrock::Sessions::BedrockThreadArchiveParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Bedrock::Sessions::BedrockThreadArchiveParams.dump_request(
+                  params,
+                  :thread_id
+                )
               session_id =
                 parsed.delete(:session_id) do
                   raise ArgumentError.new("missing required path argument #{_1}")

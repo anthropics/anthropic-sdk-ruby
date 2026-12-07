@@ -39,7 +39,10 @@ module Anthropic
               # @see Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::RBACGroupRetrieveParams
               def retrieve(rbac_group_id, params = {})
                 parsed, options =
-                  Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::RBACGroupRetrieveParams.dump_request(params)
+                  Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::RBACGroupRetrieveParams.dump_request(
+                    params,
+                    :rbac_group_id
+                  )
                 @client.request(
                   qualifiers: {beta: "true"},
                   span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_CLAUDE_CODE_MANAGED_SETTINGS_RBAC_GROUPS_RETRIEVE,
@@ -151,7 +154,10 @@ module Anthropic
               # @see Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::RBACGroupDeleteParams
               def delete(rbac_group_id, params = {})
                 parsed, options =
-                  Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::RBACGroupDeleteParams.dump_request(params)
+                  Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::RBACGroupDeleteParams.dump_request(
+                    params,
+                    :rbac_group_id
+                  )
                 @client.request(
                   qualifiers: {beta: "true"},
                   span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_CLAUDE_CODE_MANAGED_SETTINGS_RBAC_GROUPS_DELETE,
@@ -219,7 +225,10 @@ module Anthropic
               # @see Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::RBACGroupSetParams
               def set(rbac_group_id, params)
                 parsed, options =
-                  Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::RBACGroupSetParams.dump_request(params)
+                  Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::RBACGroupSetParams.dump_request(
+                    params,
+                    :rbac_group_id
+                  )
                 header_params = {betas: "anthropic-beta"}
                 @client.request(
                   qualifiers: {beta: "true"},

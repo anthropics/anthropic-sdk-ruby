@@ -93,7 +93,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::ExternalKeyUpdateParams
           def update(external_key_id, params = {})
-            parsed, options = Anthropic::Beta::Organization::ExternalKeyUpdateParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::ExternalKeyUpdateParams.dump_request(params, :external_key_id)
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_EXTERNAL_KEYS_UPDATE,

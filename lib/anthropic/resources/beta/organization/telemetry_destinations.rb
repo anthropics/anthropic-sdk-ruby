@@ -79,7 +79,11 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::TelemetryDestinationRetrieveParams
           def retrieve(destination_id, params = {})
-            parsed, options = Anthropic::Beta::Organization::TelemetryDestinationRetrieveParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::TelemetryDestinationRetrieveParams.dump_request(
+                params,
+                :destination_id
+              )
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_TELEMETRY_DESTINATIONS_RETRIEVE,
@@ -137,7 +141,11 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::TelemetryDestinationUpdateParams
           def update(destination_id, params = {})
-            parsed, options = Anthropic::Beta::Organization::TelemetryDestinationUpdateParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::TelemetryDestinationUpdateParams.dump_request(
+                params,
+                :destination_id
+              )
             header_params = {betas: "anthropic-beta"}
             @client.request(
               qualifiers: {beta: "true"},
@@ -224,7 +232,11 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::TelemetryDestinationDeleteParams
           def delete(destination_id, params = {})
-            parsed, options = Anthropic::Beta::Organization::TelemetryDestinationDeleteParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::TelemetryDestinationDeleteParams.dump_request(
+                params,
+                :destination_id
+              )
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_TELEMETRY_DESTINATIONS_DELETE,
@@ -263,7 +275,11 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::TelemetryDestinationTestParams
           def test_(destination_id, params = {})
-            parsed, options = Anthropic::Beta::Organization::TelemetryDestinationTestParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::TelemetryDestinationTestParams.dump_request(
+                params,
+                :destination_id
+              )
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_TELEMETRY_DESTINATIONS_TEST,

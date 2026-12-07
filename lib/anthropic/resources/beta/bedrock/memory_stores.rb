@@ -69,7 +69,11 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Bedrock::BedrockMemoryStoreRetrieveParams
           def retrieve(memory_store_id, params = {})
-            parsed, options = Anthropic::Beta::Bedrock::BedrockMemoryStoreRetrieveParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Bedrock::BedrockMemoryStoreRetrieveParams.dump_request(
+                params,
+                :memory_store_id
+              )
             @client.request(
               qualifiers: {beta: "true", bedrock: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::MEMORY_STORES_RETRIEVE,
@@ -107,7 +111,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Bedrock::BedrockMemoryStoreUpdateParams
           def update(memory_store_id, params = {})
-            parsed, options = Anthropic::Beta::Bedrock::BedrockMemoryStoreUpdateParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Bedrock::BedrockMemoryStoreUpdateParams.dump_request(params, :memory_store_id)
             header_params = {betas: "anthropic-beta"}
             @client.request(
               qualifiers: {beta: "true", bedrock: "true"},
@@ -197,7 +202,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Bedrock::BedrockMemoryStoreDeleteParams
           def delete(memory_store_id, params = {})
-            parsed, options = Anthropic::Beta::Bedrock::BedrockMemoryStoreDeleteParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Bedrock::BedrockMemoryStoreDeleteParams.dump_request(params, :memory_store_id)
             @client.request(
               qualifiers: {beta: "true", bedrock: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::MEMORY_STORES_DELETE,
@@ -229,7 +235,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Bedrock::BedrockMemoryStoreArchiveParams
           def archive(memory_store_id, params = {})
-            parsed, options = Anthropic::Beta::Bedrock::BedrockMemoryStoreArchiveParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Bedrock::BedrockMemoryStoreArchiveParams.dump_request(params, :memory_store_id)
             @client.request(
               qualifiers: {beta: "true", bedrock: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::MEMORY_STORES_ARCHIVE,

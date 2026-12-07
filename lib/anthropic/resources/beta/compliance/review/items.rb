@@ -41,7 +41,10 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Compliance::Review::ItemRetrieveParams
             def retrieve(item_id, params = {})
-              parsed, options = Anthropic::Beta::Compliance::Review::ItemRetrieveParams.dump_request(params)
+              parsed, options = Anthropic::Beta::Compliance::Review::ItemRetrieveParams.dump_request(
+                params,
+                :item_id
+              )
               @client.request(
                 qualifiers: {beta: "true"},
                 span_name: Anthropic::Internal::Tracing::SpanName::COMPLIANCE_REVIEW_ITEMS_RETRIEVE,

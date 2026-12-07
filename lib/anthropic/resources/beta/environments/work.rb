@@ -36,7 +36,7 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Environments::WorkRetrieveParams
           def retrieve(work_id, params)
-            parsed, options = Anthropic::Beta::Environments::WorkRetrieveParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Environments::WorkRetrieveParams.dump_request(params, :work_id)
             environment_id =
               parsed.delete(:environment_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
@@ -91,7 +91,7 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Environments::WorkUpdateParams
           def update(work_id, params)
-            parsed, options = Anthropic::Beta::Environments::WorkUpdateParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Environments::WorkUpdateParams.dump_request(params, :work_id)
             environment_id =
               parsed.delete(:environment_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
@@ -140,7 +140,10 @@ module Anthropic
           # @see Anthropic::Models::Beta::Environments::WorkListParams
           def list(environment_id, params = {})
             query_params = [:limit, :page]
-            parsed, options = Anthropic::Beta::Environments::WorkListParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Environments::WorkListParams.dump_request(
+              params,
+              :environment_id
+            )
             query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},
@@ -180,7 +183,7 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Environments::WorkAckParams
           def ack(work_id, params)
-            parsed, options = Anthropic::Beta::Environments::WorkAckParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Environments::WorkAckParams.dump_request(params, :work_id)
             environment_id =
               parsed.delete(:environment_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
@@ -232,12 +235,15 @@ module Anthropic
           # @see Anthropic::Models::Beta::Environments::WorkHeartbeatParams
           def heartbeat(work_id, params)
             query_params = [:desired_ttl_seconds, :expected_last_heartbeat]
-            parsed, options = Anthropic::Beta::Environments::WorkHeartbeatParams.dump_request(params)
-            query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
+            parsed, options = Anthropic::Beta::Environments::WorkHeartbeatParams.dump_request(
+              params,
+              :work_id
+            )
             environment_id =
               parsed.delete(:environment_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
               end
+            query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ENVIRONMENTS_WORK_HEARTBEAT,
@@ -285,7 +291,10 @@ module Anthropic
           # @see Anthropic::Models::Beta::Environments::WorkPollParams
           def poll(environment_id, params = {})
             query_params = [:block_ms, :reclaim_older_than_ms]
-            parsed, options = Anthropic::Beta::Environments::WorkPollParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Environments::WorkPollParams.dump_request(
+              params,
+              :environment_id
+            )
             query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},
@@ -327,7 +336,10 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Environments::WorkStatsParams
           def stats(environment_id, params = {})
-            parsed, options = Anthropic::Beta::Environments::WorkStatsParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Environments::WorkStatsParams.dump_request(
+              params,
+              :environment_id
+            )
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ENVIRONMENTS_WORK_STATS,
@@ -367,7 +379,7 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Environments::WorkStopParams
           def stop(work_id, params)
-            parsed, options = Anthropic::Beta::Environments::WorkStopParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Environments::WorkStopParams.dump_request(params, :work_id)
             environment_id =
               parsed.delete(:environment_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")

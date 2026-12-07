@@ -29,7 +29,10 @@ module Anthropic
               # @see Anthropic::Models::Beta::UserProfiles::Providers::Google::DataControlRetrieveParams
               def retrieve(user_profile_id, params = {})
                 parsed, options =
-                  Anthropic::Beta::UserProfiles::Providers::Google::DataControlRetrieveParams.dump_request(params)
+                  Anthropic::Beta::UserProfiles::Providers::Google::DataControlRetrieveParams.dump_request(
+                    params,
+                    :user_profile_id
+                  )
                 @client.request(
                   qualifiers: {beta: "true"},
                   span_name: Anthropic::Internal::Tracing::SpanName::USER_PROFILES_PROVIDERS_GOOGLE_DATA_CONTROLS_RETRIEVE,
@@ -75,7 +78,10 @@ module Anthropic
               # @see Anthropic::Models::Beta::UserProfiles::Providers::Google::DataControlUpdateParams
               def update(user_profile_id, params = {})
                 parsed, options =
-                  Anthropic::Beta::UserProfiles::Providers::Google::DataControlUpdateParams.dump_request(params)
+                  Anthropic::Beta::UserProfiles::Providers::Google::DataControlUpdateParams.dump_request(
+                    params,
+                    :user_profile_id
+                  )
                 header_params = {betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"}
                 @client.request(
                   qualifiers: {beta: "true"},

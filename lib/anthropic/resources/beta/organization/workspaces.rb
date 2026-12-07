@@ -99,7 +99,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::WorkspaceRetrieveParams
           def retrieve(workspace_id, params = {})
-            parsed, options = Anthropic::Beta::Organization::WorkspaceRetrieveParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::WorkspaceRetrieveParams.dump_request(params, :workspace_id)
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_WORKSPACES_RETRIEVE,
@@ -171,7 +172,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::WorkspaceUpdateParams
           def update(workspace_id, params = {})
-            parsed, options = Anthropic::Beta::Organization::WorkspaceUpdateParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::WorkspaceUpdateParams.dump_request(params, :workspace_id)
             header_params = {betas: "anthropic-beta"}
             @client.request(
               qualifiers: {beta: "true"},
@@ -256,7 +258,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::WorkspaceArchiveParams
           def archive(workspace_id, params = {})
-            parsed, options = Anthropic::Beta::Organization::WorkspaceArchiveParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::WorkspaceArchiveParams.dump_request(params, :workspace_id)
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_WORKSPACES_ARCHIVE,

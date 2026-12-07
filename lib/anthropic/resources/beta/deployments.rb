@@ -76,7 +76,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::DeploymentRetrieveParams
         def retrieve(deployment_id, params = {})
-          parsed, options = Anthropic::Beta::DeploymentRetrieveParams.dump_request(params)
+          parsed, options = Anthropic::Beta::DeploymentRetrieveParams.dump_request(params, :deployment_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::DEPLOYMENTS_RETRIEVE,
@@ -129,7 +129,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::DeploymentUpdateParams
         def update(deployment_id, params = {})
-          parsed, options = Anthropic::Beta::DeploymentUpdateParams.dump_request(params)
+          parsed, options = Anthropic::Beta::DeploymentUpdateParams.dump_request(params, :deployment_id)
           header_params = {betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"}
           @client.request(
             qualifiers: {beta: "true"},
@@ -224,7 +224,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::DeploymentArchiveParams
         def archive(deployment_id, params = {})
-          parsed, options = Anthropic::Beta::DeploymentArchiveParams.dump_request(params)
+          parsed, options = Anthropic::Beta::DeploymentArchiveParams.dump_request(params, :deployment_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::DEPLOYMENTS_ARCHIVE,
@@ -257,7 +257,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::DeploymentPauseParams
         def pause(deployment_id, params = {})
-          parsed, options = Anthropic::Beta::DeploymentPauseParams.dump_request(params)
+          parsed, options = Anthropic::Beta::DeploymentPauseParams.dump_request(params, :deployment_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::DEPLOYMENTS_PAUSE,
@@ -290,7 +290,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::DeploymentRunParams
         def run(deployment_id, params = {})
-          parsed, options = Anthropic::Beta::DeploymentRunParams.dump_request(params)
+          parsed, options = Anthropic::Beta::DeploymentRunParams.dump_request(params, :deployment_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::DEPLOYMENTS_RUN,
@@ -323,7 +323,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::DeploymentUnpauseParams
         def unpause(deployment_id, params = {})
-          parsed, options = Anthropic::Beta::DeploymentUnpauseParams.dump_request(params)
+          parsed, options = Anthropic::Beta::DeploymentUnpauseParams.dump_request(params, :deployment_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::DEPLOYMENTS_UNPAUSE,

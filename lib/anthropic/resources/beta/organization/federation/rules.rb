@@ -100,7 +100,11 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Organization::Federation::RuleRetrieveParams
             def retrieve(federation_rule_id, params = {})
-              parsed, options = Anthropic::Beta::Organization::Federation::RuleRetrieveParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::Federation::RuleRetrieveParams.dump_request(
+                  params,
+                  :federation_rule_id
+                )
               @client.request(
                 qualifiers: {beta: "true"},
                 span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_FEDERATION_RULES_RETRIEVE,
@@ -172,7 +176,11 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Organization::Federation::RuleUpdateParams
             def update(federation_rule_id, params = {})
-              parsed, options = Anthropic::Beta::Organization::Federation::RuleUpdateParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::Federation::RuleUpdateParams.dump_request(
+                  params,
+                  :federation_rule_id
+                )
               header_params = {betas: "anthropic-beta"}
               @client.request(
                 qualifiers: {beta: "true"},
@@ -262,7 +270,11 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Organization::Federation::RuleArchiveParams
             def archive(federation_rule_id, params = {})
-              parsed, options = Anthropic::Beta::Organization::Federation::RuleArchiveParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::Federation::RuleArchiveParams.dump_request(
+                  params,
+                  :federation_rule_id
+                )
               @client.request(
                 qualifiers: {beta: "true"},
                 span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_FEDERATION_RULES_ARCHIVE,

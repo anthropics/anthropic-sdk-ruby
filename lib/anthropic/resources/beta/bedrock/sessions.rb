@@ -88,7 +88,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Bedrock::BedrockSessionRetrieveParams
           def retrieve(session_id, params = {})
-            parsed, options = Anthropic::Beta::Bedrock::BedrockSessionRetrieveParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Bedrock::BedrockSessionRetrieveParams.dump_request(params, :session_id)
             @client.request(
               qualifiers: {beta: "true", bedrock: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::SESSIONS_RETRIEVE,
@@ -127,7 +128,10 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Bedrock::BedrockSessionUpdateParams
           def update(session_id, params = {})
-            parsed, options = Anthropic::Beta::Bedrock::BedrockSessionUpdateParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Bedrock::BedrockSessionUpdateParams.dump_request(
+              params,
+              :session_id
+            )
             header_params = {betas: "anthropic-beta"}
             @client.request(
               qualifiers: {beta: "true", bedrock: "true"},
@@ -253,7 +257,10 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Bedrock::BedrockSessionDeleteParams
           def delete(session_id, params = {})
-            parsed, options = Anthropic::Beta::Bedrock::BedrockSessionDeleteParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Bedrock::BedrockSessionDeleteParams.dump_request(
+              params,
+              :session_id
+            )
             @client.request(
               qualifiers: {beta: "true", bedrock: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::SESSIONS_DELETE,
@@ -285,7 +292,10 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Bedrock::BedrockSessionArchiveParams
           def archive(session_id, params = {})
-            parsed, options = Anthropic::Beta::Bedrock::BedrockSessionArchiveParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Bedrock::BedrockSessionArchiveParams.dump_request(
+              params,
+              :session_id
+            )
             @client.request(
               qualifiers: {beta: "true", bedrock: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::SESSIONS_ARCHIVE,

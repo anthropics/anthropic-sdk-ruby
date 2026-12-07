@@ -34,7 +34,10 @@ module Anthropic
             # @see Anthropic::Models::Beta::Organization::Workspaces::ServiceAccountRetrieveParams
             def retrieve(service_account_id, params)
               parsed, options =
-                Anthropic::Beta::Organization::Workspaces::ServiceAccountRetrieveParams.dump_request(params)
+                Anthropic::Beta::Organization::Workspaces::ServiceAccountRetrieveParams.dump_request(
+                  params,
+                  :service_account_id
+                )
               workspace_id =
                 parsed.delete(:workspace_id) do
                   raise ArgumentError.new("missing required path argument #{_1}")
@@ -91,7 +94,10 @@ module Anthropic
             # @see Anthropic::Models::Beta::Organization::Workspaces::ServiceAccountUpdateParams
             def update(service_account_id, params)
               parsed, options =
-                Anthropic::Beta::Organization::Workspaces::ServiceAccountUpdateParams.dump_request(params)
+                Anthropic::Beta::Organization::Workspaces::ServiceAccountUpdateParams.dump_request(
+                  params,
+                  :service_account_id
+                )
               workspace_id =
                 parsed.delete(:workspace_id) do
                   raise ArgumentError.new("missing required path argument #{_1}")
@@ -149,7 +155,10 @@ module Anthropic
             def list(workspace_id, params = {})
               query_params = [:limit, :page]
               parsed, options =
-                Anthropic::Beta::Organization::Workspaces::ServiceAccountListParams.dump_request(params)
+                Anthropic::Beta::Organization::Workspaces::ServiceAccountListParams.dump_request(
+                  params,
+                  :workspace_id
+                )
               query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true"},
@@ -200,7 +209,11 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Organization::Workspaces::ServiceAccountAddParams
             def add(workspace_id, params)
-              parsed, options = Anthropic::Beta::Organization::Workspaces::ServiceAccountAddParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::Workspaces::ServiceAccountAddParams.dump_request(
+                  params,
+                  :workspace_id
+                )
               header_params = {betas: "anthropic-beta"}
               @client.request(
                 qualifiers: {beta: "true"},
@@ -247,7 +260,10 @@ module Anthropic
             # @see Anthropic::Models::Beta::Organization::Workspaces::ServiceAccountRemoveParams
             def remove(service_account_id, params)
               parsed, options =
-                Anthropic::Beta::Organization::Workspaces::ServiceAccountRemoveParams.dump_request(params)
+                Anthropic::Beta::Organization::Workspaces::ServiceAccountRemoveParams.dump_request(
+                  params,
+                  :service_account_id
+                )
               workspace_id =
                 parsed.delete(:workspace_id) do
                   raise ArgumentError.new("missing required path argument #{_1}")

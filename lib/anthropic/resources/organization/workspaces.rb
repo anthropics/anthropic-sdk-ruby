@@ -121,7 +121,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Organization::WorkspaceUpdateParams
         def update(workspace_id, params = {})
-          parsed, options = Anthropic::Organization::WorkspaceUpdateParams.dump_request(params)
+          parsed, options = Anthropic::Organization::WorkspaceUpdateParams.dump_request(params, :workspace_id)
           @client.request(
             span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_WORKSPACES_UPDATE,
             span_attributes: {"anthropic.organization.workspace.id" => workspace_id},

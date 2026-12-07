@@ -46,7 +46,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Organization::UserUpdateParams
         def update(user_id, params)
-          parsed, options = Anthropic::Organization::UserUpdateParams.dump_request(params)
+          parsed, options = Anthropic::Organization::UserUpdateParams.dump_request(params, :user_id)
           @client.request(
             span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_USERS_UPDATE,
             span_attributes: {"anthropic.organization.user.id" => user_id},

@@ -82,7 +82,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::WebhookRetrieveParams
           def retrieve(webhook_endpoint_id, params = {})
-            parsed, options = Anthropic::Beta::Organization::WebhookRetrieveParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::WebhookRetrieveParams.dump_request(params, :webhook_endpoint_id)
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_WEBHOOKS_RETRIEVE,
@@ -130,7 +131,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::WebhookUpdateParams
           def update(webhook_endpoint_id, params = {})
-            parsed, options = Anthropic::Beta::Organization::WebhookUpdateParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::WebhookUpdateParams.dump_request(params, :webhook_endpoint_id)
             header_params = {betas: "anthropic-beta"}
             @client.request(
               qualifiers: {beta: "true"},
@@ -224,7 +226,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::WebhookDeleteParams
           def delete(webhook_endpoint_id, params = {})
-            parsed, options = Anthropic::Beta::Organization::WebhookDeleteParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::WebhookDeleteParams.dump_request(params, :webhook_endpoint_id)
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_WEBHOOKS_DELETE,
@@ -267,7 +270,10 @@ module Anthropic
           # @see Anthropic::Models::Beta::Organization::WebhookRegenerateSigningSecretParams
           def regenerate_signing_secret(webhook_endpoint_id, params = {})
             parsed, options =
-              Anthropic::Beta::Organization::WebhookRegenerateSigningSecretParams.dump_request(params)
+              Anthropic::Beta::Organization::WebhookRegenerateSigningSecretParams.dump_request(
+                params,
+                :webhook_endpoint_id
+              )
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_WEBHOOKS_REGENERATE_SIGNING_SECRET,

@@ -87,7 +87,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::UserProfileRetrieveParams
         def retrieve(user_profile_id, params = {})
-          parsed, options = Anthropic::Beta::UserProfileRetrieveParams.dump_request(params)
+          parsed, options = Anthropic::Beta::UserProfileRetrieveParams.dump_request(params, :user_profile_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::USER_PROFILES_RETRIEVE,
@@ -135,7 +135,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::UserProfileUpdateParams
         def update(user_profile_id, params = {})
-          parsed, options = Anthropic::Beta::UserProfileUpdateParams.dump_request(params)
+          parsed, options = Anthropic::Beta::UserProfileUpdateParams.dump_request(params, :user_profile_id)
           header_params = {betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"}
           @client.request(
             qualifiers: {beta: "true"},
@@ -226,7 +226,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::UserProfileDeleteParams
         def delete(user_profile_id, params = {})
-          parsed, options = Anthropic::Beta::UserProfileDeleteParams.dump_request(params)
+          parsed, options = Anthropic::Beta::UserProfileDeleteParams.dump_request(params, :user_profile_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::USER_PROFILES_DELETE,
@@ -265,7 +265,8 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::UserProfileCreateEnrollmentURLParams
         def create_enrollment_url(user_profile_id, params = {})
-          parsed, options = Anthropic::Beta::UserProfileCreateEnrollmentURLParams.dump_request(params)
+          parsed, options =
+            Anthropic::Beta::UserProfileCreateEnrollmentURLParams.dump_request(params, :user_profile_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::USER_PROFILES_CREATE_ENROLLMENT_URL,

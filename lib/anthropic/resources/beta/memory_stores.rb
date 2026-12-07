@@ -68,7 +68,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::MemoryStoreRetrieveParams
         def retrieve(memory_store_id, params = {})
-          parsed, options = Anthropic::Beta::MemoryStoreRetrieveParams.dump_request(params)
+          parsed, options = Anthropic::Beta::MemoryStoreRetrieveParams.dump_request(params, :memory_store_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::MEMORY_STORES_RETRIEVE,
@@ -107,7 +107,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::MemoryStoreUpdateParams
         def update(memory_store_id, params = {})
-          parsed, options = Anthropic::Beta::MemoryStoreUpdateParams.dump_request(params)
+          parsed, options = Anthropic::Beta::MemoryStoreUpdateParams.dump_request(params, :memory_store_id)
           header_params = {betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"}
           @client.request(
             qualifiers: {beta: "true"},
@@ -190,7 +190,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::MemoryStoreDeleteParams
         def delete(memory_store_id, params = {})
-          parsed, options = Anthropic::Beta::MemoryStoreDeleteParams.dump_request(params)
+          parsed, options = Anthropic::Beta::MemoryStoreDeleteParams.dump_request(params, :memory_store_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::MEMORY_STORES_DELETE,
@@ -223,7 +223,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::MemoryStoreArchiveParams
         def archive(memory_store_id, params = {})
-          parsed, options = Anthropic::Beta::MemoryStoreArchiveParams.dump_request(params)
+          parsed, options = Anthropic::Beta::MemoryStoreArchiveParams.dump_request(params, :memory_store_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::MEMORY_STORES_ARCHIVE,

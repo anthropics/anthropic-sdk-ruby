@@ -51,7 +51,7 @@ module Anthropic
                 :page,
                 :types
               ]
-            parsed, options = Anthropic::Beta::Sessions::EventListParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Sessions::EventListParams.dump_request(params, :session_id)
             query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},
@@ -107,7 +107,7 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Sessions::EventSendParams
           def send_(session_id, params)
-            parsed, options = Anthropic::Beta::Sessions::EventSendParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Sessions::EventSendParams.dump_request(params, :session_id)
             header_params = {betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"}
             @client.request(
               qualifiers: {beta: "true"},
@@ -145,7 +145,7 @@ module Anthropic
           # @see Anthropic::Models::Beta::Sessions::EventStreamParams
           def stream_events(session_id, params = {})
             query_params = [:event_deltas]
-            parsed, options = Anthropic::Beta::Sessions::EventStreamParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Sessions::EventStreamParams.dump_request(params, :session_id)
             query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},

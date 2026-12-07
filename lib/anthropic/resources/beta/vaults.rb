@@ -63,7 +63,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::VaultRetrieveParams
         def retrieve(vault_id, params = {})
-          parsed, options = Anthropic::Beta::VaultRetrieveParams.dump_request(params)
+          parsed, options = Anthropic::Beta::VaultRetrieveParams.dump_request(params, :vault_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::VAULTS_RETRIEVE,
@@ -100,7 +100,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::VaultUpdateParams
         def update(vault_id, params = {})
-          parsed, options = Anthropic::Beta::VaultUpdateParams.dump_request(params)
+          parsed, options = Anthropic::Beta::VaultUpdateParams.dump_request(params, :vault_id)
           header_params = {betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"}
           @client.request(
             qualifiers: {beta: "true"},
@@ -179,7 +179,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::VaultDeleteParams
         def delete(vault_id, params = {})
-          parsed, options = Anthropic::Beta::VaultDeleteParams.dump_request(params)
+          parsed, options = Anthropic::Beta::VaultDeleteParams.dump_request(params, :vault_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::VAULTS_DELETE,
@@ -212,7 +212,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::VaultArchiveParams
         def archive(vault_id, params = {})
-          parsed, options = Anthropic::Beta::VaultArchiveParams.dump_request(params)
+          parsed, options = Anthropic::Beta::VaultArchiveParams.dump_request(params, :vault_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::VAULTS_ARCHIVE,

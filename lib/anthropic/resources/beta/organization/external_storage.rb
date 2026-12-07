@@ -73,7 +73,11 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::ExternalStorageRetrieveParams
           def retrieve(external_storage_id, params = {})
-            parsed, options = Anthropic::Beta::Organization::ExternalStorageRetrieveParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::ExternalStorageRetrieveParams.dump_request(
+                params,
+                :external_storage_id
+              )
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_EXTERNAL_STORAGE_RETRIEVE,
@@ -110,7 +114,11 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::ExternalStorageUpdateParams
           def update(external_storage_id, params)
-            parsed, options = Anthropic::Beta::Organization::ExternalStorageUpdateParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::ExternalStorageUpdateParams.dump_request(
+                params,
+                :external_storage_id
+              )
             header_params = {betas: "anthropic-beta"}
             @client.request(
               qualifiers: {beta: "true"},
@@ -194,7 +202,11 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::ExternalStorageDeleteParams
           def delete(external_storage_id, params = {})
-            parsed, options = Anthropic::Beta::Organization::ExternalStorageDeleteParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::ExternalStorageDeleteParams.dump_request(
+                params,
+                :external_storage_id
+              )
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_EXTERNAL_STORAGE_DELETE,
@@ -236,7 +248,11 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::ExternalStorageActivateParams
           def activate(external_storage_id, params = {})
-            parsed, options = Anthropic::Beta::Organization::ExternalStorageActivateParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::ExternalStorageActivateParams.dump_request(
+                params,
+                :external_storage_id
+              )
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_EXTERNAL_STORAGE_ACTIVATE,

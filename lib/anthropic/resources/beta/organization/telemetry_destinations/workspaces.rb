@@ -37,7 +37,10 @@ module Anthropic
             def list(destination_id, params = {})
               query_params = [:limit, :page]
               parsed, options =
-                Anthropic::Beta::Organization::TelemetryDestinations::WorkspaceListParams.dump_request(params)
+                Anthropic::Beta::Organization::TelemetryDestinations::WorkspaceListParams.dump_request(
+                  params,
+                  :destination_id
+                )
               query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true"},
@@ -89,7 +92,10 @@ module Anthropic
             # @see Anthropic::Models::Beta::Organization::TelemetryDestinations::WorkspaceAddParams
             def add(workspace_id, params)
               parsed, options =
-                Anthropic::Beta::Organization::TelemetryDestinations::WorkspaceAddParams.dump_request(params)
+                Anthropic::Beta::Organization::TelemetryDestinations::WorkspaceAddParams.dump_request(
+                  params,
+                  :workspace_id
+                )
               destination_id =
                 parsed.delete(:destination_id) do
                   raise ArgumentError.new("missing required path argument #{_1}")
@@ -145,7 +151,10 @@ module Anthropic
             # @see Anthropic::Models::Beta::Organization::TelemetryDestinations::WorkspaceRemoveParams
             def remove(workspace_id, params)
               parsed, options =
-                Anthropic::Beta::Organization::TelemetryDestinations::WorkspaceRemoveParams.dump_request(params)
+                Anthropic::Beta::Organization::TelemetryDestinations::WorkspaceRemoveParams.dump_request(
+                  params,
+                  :workspace_id
+                )
               destination_id =
                 parsed.delete(:destination_id) do
                   raise ArgumentError.new("missing required path argument #{_1}")

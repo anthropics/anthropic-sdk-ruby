@@ -20,11 +20,11 @@ module Anthropic
         module Converter
           # @api private
           sig do
-            params(params: T.anything).returns(
+            params(params: T.anything, omit: Symbol).returns(
               [T.anything, Anthropic::Internal::AnyHash]
             )
           end
-          def dump_request(params)
+          def dump_request(params, *omit)
           end
         end
       end

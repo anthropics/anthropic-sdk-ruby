@@ -103,7 +103,10 @@ module Anthropic
             # @see Anthropic::Models::Beta::Organization::SpendLimits::IncreaseRequestApproveParams
             def approve(spend_limit_increase_request_id, params)
               parsed, options =
-                Anthropic::Beta::Organization::SpendLimits::IncreaseRequestApproveParams.dump_request(params)
+                Anthropic::Beta::Organization::SpendLimits::IncreaseRequestApproveParams.dump_request(
+                  params,
+                  :spend_limit_increase_request_id
+                )
               @client.request(
                 qualifiers: {beta: "true"},
                 span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_SPEND_LIMITS_INCREASE_REQUESTS_APPROVE,
@@ -140,7 +143,10 @@ module Anthropic
             # @see Anthropic::Models::Beta::Organization::SpendLimits::IncreaseRequestDenyParams
             def deny(spend_limit_increase_request_id, params = {})
               parsed, options =
-                Anthropic::Beta::Organization::SpendLimits::IncreaseRequestDenyParams.dump_request(params)
+                Anthropic::Beta::Organization::SpendLimits::IncreaseRequestDenyParams.dump_request(
+                  params,
+                  :spend_limit_increase_request_id
+                )
               @client.request(
                 qualifiers: {beta: "true"},
                 span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_SPEND_LIMITS_INCREASE_REQUESTS_DENY,

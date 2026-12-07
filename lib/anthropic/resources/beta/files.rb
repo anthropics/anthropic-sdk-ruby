@@ -79,7 +79,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::FileDeleteParams
         def delete(file_id, params = {})
-          parsed, options = Anthropic::Beta::FileDeleteParams.dump_request(params)
+          parsed, options = Anthropic::Beta::FileDeleteParams.dump_request(params, :file_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::FILES_DELETE,
@@ -119,7 +119,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::FileDownloadParams
         def download(file_id, params = {})
-          parsed, options = Anthropic::Beta::FileDownloadParams.dump_request(params)
+          parsed, options = Anthropic::Beta::FileDownloadParams.dump_request(params, :file_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::FILES_DOWNLOAD,
@@ -160,7 +160,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::FileRetrieveMetadataParams
         def retrieve_metadata(file_id, params = {})
-          parsed, options = Anthropic::Beta::FileRetrieveMetadataParams.dump_request(params)
+          parsed, options = Anthropic::Beta::FileRetrieveMetadataParams.dump_request(params, :file_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::FILES_RETRIEVE_METADATA,

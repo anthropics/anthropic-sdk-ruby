@@ -29,7 +29,11 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::UserProfiles::EligibilityListRetrieveParams
           def retrieve(eligibility_list_id, params = {})
-            parsed, options = Anthropic::Beta::UserProfiles::EligibilityListRetrieveParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::UserProfiles::EligibilityListRetrieveParams.dump_request(
+                params,
+                :eligibility_list_id
+              )
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::USER_PROFILES_ELIGIBILITY_LISTS_RETRIEVE,
@@ -120,7 +124,11 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::UserProfiles::EligibilityListDownloadParams
           def download(eligibility_list_id, params = {})
-            parsed, options = Anthropic::Beta::UserProfiles::EligibilityListDownloadParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::UserProfiles::EligibilityListDownloadParams.dump_request(
+                params,
+                :eligibility_list_id
+              )
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::USER_PROFILES_ELIGIBILITY_LISTS_DOWNLOAD,

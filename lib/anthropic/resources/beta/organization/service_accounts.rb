@@ -79,7 +79,11 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::ServiceAccountRetrieveParams
           def retrieve(service_account_id, params = {})
-            parsed, options = Anthropic::Beta::Organization::ServiceAccountRetrieveParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::ServiceAccountRetrieveParams.dump_request(
+                params,
+                :service_account_id
+              )
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_SERVICE_ACCOUNTS_RETRIEVE,
@@ -127,7 +131,11 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::ServiceAccountUpdateParams
           def update(service_account_id, params = {})
-            parsed, options = Anthropic::Beta::Organization::ServiceAccountUpdateParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::ServiceAccountUpdateParams.dump_request(
+                params,
+                :service_account_id
+              )
             header_params = {betas: "anthropic-beta"}
             @client.request(
               qualifiers: {beta: "true"},
@@ -215,7 +223,11 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::ServiceAccountArchiveParams
           def archive(service_account_id, params = {})
-            parsed, options = Anthropic::Beta::Organization::ServiceAccountArchiveParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::ServiceAccountArchiveParams.dump_request(
+                params,
+                :service_account_id
+              )
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_SERVICE_ACCOUNTS_ARCHIVE,

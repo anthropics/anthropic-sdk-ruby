@@ -30,12 +30,16 @@ module Anthropic
           # @see Anthropic::Models::Beta::MemoryStores::MemoryVersionRetrieveParams
           def retrieve(memory_version_id, params)
             query_params = [:view]
-            parsed, options = Anthropic::Beta::MemoryStores::MemoryVersionRetrieveParams.dump_request(params)
-            query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
+            parsed, options =
+              Anthropic::Beta::MemoryStores::MemoryVersionRetrieveParams.dump_request(
+                params,
+                :memory_version_id
+              )
             memory_store_id =
               parsed.delete(:memory_store_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
               end
+            query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::MEMORY_STORES_MEMORY_VERSIONS_RETRIEVE,
@@ -110,7 +114,8 @@ module Anthropic
                 :session_id,
                 :view
               ]
-            parsed, options = Anthropic::Beta::MemoryStores::MemoryVersionListParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::MemoryStores::MemoryVersionListParams.dump_request(params, :memory_store_id)
             query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},
@@ -167,7 +172,11 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::MemoryStores::MemoryVersionRedactParams
           def redact(memory_version_id, params)
-            parsed, options = Anthropic::Beta::MemoryStores::MemoryVersionRedactParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::MemoryStores::MemoryVersionRedactParams.dump_request(
+                params,
+                :memory_version_id
+              )
             memory_store_id =
               parsed.delete(:memory_store_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")

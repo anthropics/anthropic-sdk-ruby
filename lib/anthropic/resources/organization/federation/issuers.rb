@@ -128,7 +128,11 @@ module Anthropic
           #
           # @see Anthropic::Models::Organization::Federation::IssuerUpdateParams
           def update(federation_issuer_id, params = {})
-            parsed, options = Anthropic::Organization::Federation::IssuerUpdateParams.dump_request(params)
+            parsed, options =
+              Anthropic::Organization::Federation::IssuerUpdateParams.dump_request(
+                params,
+                :federation_issuer_id
+              )
             @client.request(
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_FEDERATION_ISSUERS_UPDATE,
               span_attributes: {"anthropic.organization.federation_issuer.id" => federation_issuer_id},

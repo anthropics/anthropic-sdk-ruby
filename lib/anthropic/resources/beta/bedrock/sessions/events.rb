@@ -51,7 +51,8 @@ module Anthropic
                   :page,
                   :types
                 ]
-              parsed, options = Anthropic::Beta::Bedrock::Sessions::BedrockEventListParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Bedrock::Sessions::BedrockEventListParams.dump_request(params, :session_id)
               query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true", bedrock: "true"},
@@ -111,7 +112,8 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Bedrock::Sessions::BedrockEventSendParams
             def send_(session_id, params)
-              parsed, options = Anthropic::Beta::Bedrock::Sessions::BedrockEventSendParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Bedrock::Sessions::BedrockEventSendParams.dump_request(params, :session_id)
               header_params = {betas: "anthropic-beta"}
               @client.request(
                 qualifiers: {beta: "true", bedrock: "true"},
@@ -148,7 +150,8 @@ module Anthropic
             # @see Anthropic::Models::Beta::Bedrock::Sessions::BedrockEventStreamParams
             def stream_events(session_id, params = {})
               query_params = [:event_deltas]
-              parsed, options = Anthropic::Beta::Bedrock::Sessions::BedrockEventStreamParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Bedrock::Sessions::BedrockEventStreamParams.dump_request(params, :session_id)
               query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true", bedrock: "true"},

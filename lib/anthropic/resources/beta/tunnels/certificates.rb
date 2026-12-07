@@ -33,7 +33,10 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Tunnels::CertificateCreateParams
           def create(tunnel_id, params)
-            parsed, options = Anthropic::Beta::Tunnels::CertificateCreateParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Tunnels::CertificateCreateParams.dump_request(
+              params,
+              :tunnel_id
+            )
             header_params = {betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"}
             @client.request(
               qualifiers: {beta: "true"},
@@ -76,7 +79,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Tunnels::CertificateRetrieveParams
           def retrieve(certificate_id, params)
-            parsed, options = Anthropic::Beta::Tunnels::CertificateRetrieveParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Tunnels::CertificateRetrieveParams.dump_request(params, :certificate_id)
             tunnel_id =
               parsed.delete(:tunnel_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
@@ -129,7 +133,7 @@ module Anthropic
           # @see Anthropic::Models::Beta::Tunnels::CertificateListParams
           def list(tunnel_id, params = {})
             query_params = [:include_archived, :limit, :page]
-            parsed, options = Anthropic::Beta::Tunnels::CertificateListParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Tunnels::CertificateListParams.dump_request(params, :tunnel_id)
             query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},
@@ -179,7 +183,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Tunnels::CertificateArchiveParams
           def archive(certificate_id, params)
-            parsed, options = Anthropic::Beta::Tunnels::CertificateArchiveParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Tunnels::CertificateArchiveParams.dump_request(params, :certificate_id)
             tunnel_id =
               parsed.delete(:tunnel_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")

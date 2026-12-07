@@ -84,7 +84,11 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Organization::Federation::IssuerRetrieveParams
             def retrieve(federation_issuer_id, params = {})
-              parsed, options = Anthropic::Beta::Organization::Federation::IssuerRetrieveParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::Federation::IssuerRetrieveParams.dump_request(
+                  params,
+                  :federation_issuer_id
+                )
               @client.request(
                 qualifiers: {beta: "true"},
                 span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_FEDERATION_ISSUERS_RETRIEVE,
@@ -141,7 +145,11 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Organization::Federation::IssuerUpdateParams
             def update(federation_issuer_id, params = {})
-              parsed, options = Anthropic::Beta::Organization::Federation::IssuerUpdateParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::Federation::IssuerUpdateParams.dump_request(
+                  params,
+                  :federation_issuer_id
+                )
               header_params = {betas: "anthropic-beta"}
               @client.request(
                 qualifiers: {beta: "true"},
@@ -226,7 +234,11 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Organization::Federation::IssuerArchiveParams
             def archive(federation_issuer_id, params = {})
-              parsed, options = Anthropic::Beta::Organization::Federation::IssuerArchiveParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::Federation::IssuerArchiveParams.dump_request(
+                  params,
+                  :federation_issuer_id
+                )
               @client.request(
                 qualifiers: {beta: "true"},
                 span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_FEDERATION_ISSUERS_ARCHIVE,

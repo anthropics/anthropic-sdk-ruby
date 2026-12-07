@@ -112,7 +112,8 @@ module Anthropic
         #
         # @see Anthropic::Models::Organization::ServiceAccountUpdateParams
         def update(service_account_id, params = {})
-          parsed, options = Anthropic::Organization::ServiceAccountUpdateParams.dump_request(params)
+          parsed, options =
+            Anthropic::Organization::ServiceAccountUpdateParams.dump_request(params, :service_account_id)
           @client.request(
             span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_SERVICE_ACCOUNTS_UPDATE,
             span_attributes: {"anthropic.organization.service_account.id" => service_account_id},

@@ -37,7 +37,10 @@ module Anthropic
               # @see Anthropic::Models::Beta::Organization::ClaudeTag::Bundles::TargetCreateParams
               def create(bundle_id, params)
                 parsed, options =
-                  Anthropic::Beta::Organization::ClaudeTag::Bundles::TargetCreateParams.dump_request(params)
+                  Anthropic::Beta::Organization::ClaudeTag::Bundles::TargetCreateParams.dump_request(
+                    params,
+                    :bundle_id
+                  )
                 @client.request(
                   qualifiers: {beta: "true"},
                   span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_CLAUDE_TAG_BUNDLES_TARGETS_CREATE,
@@ -82,7 +85,9 @@ module Anthropic
               # @see Anthropic::Models::Beta::Organization::ClaudeTag::Bundles::TargetRetrieveParams
               def retrieve(target_id, params)
                 parsed, options =
-                  Anthropic::Beta::Organization::ClaudeTag::Bundles::TargetRetrieveParams.dump_request(params)
+                  Anthropic::Beta::Organization::ClaudeTag::Bundles::TargetRetrieveParams.dump_request(
+                    params, :target_id
+                  )
                 bundle_id =
                   parsed.delete(:bundle_id) do
                     raise ArgumentError.new("missing required path argument #{_1}")
@@ -137,7 +142,10 @@ module Anthropic
               def list(bundle_id, params = {})
                 query_params = [:limit, :page]
                 parsed, options =
-                  Anthropic::Beta::Organization::ClaudeTag::Bundles::TargetListParams.dump_request(params)
+                  Anthropic::Beta::Organization::ClaudeTag::Bundles::TargetListParams.dump_request(
+                    params,
+                    :bundle_id
+                  )
                 query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
                 @client.request(
                   qualifiers: {beta: "true"},
@@ -185,7 +193,10 @@ module Anthropic
               # @see Anthropic::Models::Beta::Organization::ClaudeTag::Bundles::TargetDeleteParams
               def delete(target_id, params)
                 parsed, options =
-                  Anthropic::Beta::Organization::ClaudeTag::Bundles::TargetDeleteParams.dump_request(params)
+                  Anthropic::Beta::Organization::ClaudeTag::Bundles::TargetDeleteParams.dump_request(
+                    params,
+                    :target_id
+                  )
                 bundle_id =
                   parsed.delete(:bundle_id) do
                     raise ArgumentError.new("missing required path argument #{_1}")

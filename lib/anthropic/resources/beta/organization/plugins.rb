@@ -130,7 +130,10 @@ module Anthropic
           # @see Anthropic::Models::Beta::Organization::PluginRetrieveParams
           def retrieve(plugin_id, params = {})
             query_params = [:organization_id]
-            parsed, options = Anthropic::Beta::Organization::PluginRetrieveParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Organization::PluginRetrieveParams.dump_request(
+              params,
+              :plugin_id
+            )
             query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},
@@ -209,7 +212,10 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::PluginUpdateParams
           def update(plugin_id, params)
-            parsed, options = Anthropic::Beta::Organization::PluginUpdateParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Organization::PluginUpdateParams.dump_request(
+              params,
+              :plugin_id
+            )
             header_params = {betas: "anthropic-beta"}
             @client.request(
               qualifiers: {beta: "true"},
@@ -366,7 +372,10 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::PluginDeleteParams
           def delete(plugin_id, params = {})
-            parsed, options = Anthropic::Beta::Organization::PluginDeleteParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Organization::PluginDeleteParams.dump_request(
+              params,
+              :plugin_id
+            )
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_PLUGINS_DELETE,

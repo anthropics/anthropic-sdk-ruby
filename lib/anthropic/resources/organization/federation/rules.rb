@@ -155,7 +155,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Organization::Federation::RuleUpdateParams
           def update(federation_rule_id, params = {})
-            parsed, options = Anthropic::Organization::Federation::RuleUpdateParams.dump_request(params)
+            parsed, options =
+              Anthropic::Organization::Federation::RuleUpdateParams.dump_request(params, :federation_rule_id)
             @client.request(
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_FEDERATION_RULES_UPDATE,
               span_attributes: {"anthropic.organization.federation_rule.id" => federation_rule_id},
