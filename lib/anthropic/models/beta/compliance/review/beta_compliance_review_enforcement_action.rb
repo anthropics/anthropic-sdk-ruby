@@ -7,8 +7,8 @@ module Anthropic
         module Review
           class BetaComplianceReviewEnforcementAction < Anthropic::Internal::Type::BaseModel
             # @!attribute type
-            #   The kind of action. New values can appear, so accept a value that you don't
-            #   know.
+            #   The kind of action. `request_blocked` means that the API refused a message that
+            #   the case lists. New values can appear, so accept a value that you don't know.
             #
             #   @return [String]
             required :type, String
@@ -20,7 +20,7 @@ module Anthropic
             #   {Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewEnforcementAction}
             #   for more details.
             #
-            #   @param type [String] The kind of action. New values can appear, so accept a value that you don't know
+            #   @param type [String] The kind of action. `request_blocked` means that the API refused a message that
           end
         end
       end

@@ -14,16 +14,16 @@ module Anthropic
                 )
               end
 
-            # The kind of action. New values can appear, so accept a value that you don't
-            # know.
+            # The kind of action. `request_blocked` means that the API refused a message that
+            # the case lists. New values can appear, so accept a value that you don't know.
             sig { returns(String) }
             attr_accessor :type
 
             # An action that Anthropic took on the flagged traffic.
             sig { params(type: String).returns(T.attached_class) }
             def self.new(
-              # The kind of action. New values can appear, so accept a value that you don't
-              # know.
+              # The kind of action. `request_blocked` means that the API refused a message that
+              # the case lists. New values can appear, so accept a value that you don't know.
               type:
             )
             end
