@@ -1,5 +1,68 @@
 # Changelog
 
+## [2.18.0](https://github.com/anthropics/anthropic-sdk-ruby/compare/v2.17.0...v2.18.0) (2026-12-07)
+
+### Features
+
+* **api:** add plugin_id to organization skills analytics
+* **api:** add policy attestations and eligibility lists to beta user profiles
+
+  The beta user profiles resource no longer sends a beta value by default and has the same fields as the generally available resource, plus policy_attestations. It keeps the enrollment URL method.
+
+  Added: policy_attestations, eligibility list methods (list, retrieve, download), programs, enforcement_status, enforcement_actions and a filter on enforcement status when listing.
+
+  Removed: trust_grants and its type, external_id and external_user_onboarded_at. Use programs, external_user_details.reference_id and external_user_details.onboarded_at.
+
+  To read or write policy_attestations, pass the beta value platform-efs-attestation-2026-11-05. Each value is an object, or null to withdraw it. The eligibility list methods send that beta value themselves. Passing user-profiles-2026-08-18 or user-profiles-2026-09-04 returns that older format, which these types do not describe.
+
+* **api:** add storage_capacity_reached error code on workspaces
+* **api:** add typed errors for the eligibility list methods
+* **api:** add user_profile_ids filter to list workspaces
+
+
+### Bug Fixes
+
+* **api:** mark more credentials and credential-bearing URLs as sensitive
+
+  Covers webhook endpoint URLs and signing secrets, the organization tunnel token, the self-hosted work secret, the Messages MCP server URL and token, and user profile URLs.
+
+* **client:** keep an error's status when its body is cut off
+
+  An API error whose body was cut off by a dropped connection could raise `APIConnectionError`. It now raises the error for its status, such as `BadRequestError`, and is retried as that status says.
+
+* **client:** raise APIConnectionError when a connection drops during a credentials request
+
+  This covers the workload identity token exchange, the Google token request of the Vertex and Google Cloud clients, and the AWS credentials refresh of the AWS and Bedrock clients. Code that rescues the `Net::HTTP`, Google or AWS error of a dropped credentials request should rescue `APIConnectionError` (`APITimeoutError` for a timeout) instead. The original error is its `cause`.
+
+  The Google and AWS clients now retry such a request like any other connection error, and an early token refresh that is dropped keeps using the cached token while it is still valid. The 30 second timeout of the token exchange now covers the whole request, not each read.
+
+* **client:** send path parameters only in the path
+* **helpers:** fold compaction_delta into the replayed compaction block
+* **pagination:** auto-paging continues past an empty page while last_id is set
+* **tools:** copy the caller's messages array in the tool runner
+
+  The array you pass as `messages` no longer gains the run's tool calls and results. Read them from `runner.params[:messages]`.
+
+
+### Performance Improvements
+
+* **schema:** convert model classes and tools to JSON schemas faster
+* **tracing:** stop deep-copying the JSON schema of a structured-output request on every call
+
+
+### Chores
+
+* **docs:** clarify that a service account's roles limit its org:admin token
+* **docs:** clarify when a user profile can be deleted
+* **docs:** correct the availability note on the project usage endpoint
+* **docs:** reword Claude Code managed settings descriptions
+* **docs:** update telemetry destination descriptions
+
+
+### Documentation
+
+* **api:** say which user a compliance review item's actor names
+
 ## [2.17.0](https://github.com/anthropics/anthropic-sdk-ruby/compare/v2.16.0...v2.17.0) (2026-12-03)
 
 ### Features
