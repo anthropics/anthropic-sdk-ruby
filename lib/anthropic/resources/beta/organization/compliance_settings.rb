@@ -49,12 +49,11 @@ module Anthropic
           # enabled.
           #
           # A request that sets `state` to its current value succeeds and leaves the
-          # resource unchanged. A `disabled` request stays in effect until a later `enabled`
-          # request or the organization's next provisioning action that enables Access
-          # Transparency: enabling Access Transparency also enables the Compliance API,
-          # which serves its activity events, so such provisioning (including re-runs)
-          # re-enables the Compliance API even after a `disabled` request. Automated
-          # provisioning never disables compliance settings.
+          # resource unchanged. Automated provisioning never disables compliance settings.
+          #
+          # A `disabled` request that would turn the Compliance API off can be refused with
+          # a 400 error (`error_code` `compliance_api_in_use`) if the organization has a
+          # feature that requires it. The error message says which feature.
           #
           # Some parameter documentations has been truncated, see
           # {Anthropic::Models::Beta::Organization::ComplianceSettingUpdateParams} for more
@@ -68,6 +67,7 @@ module Anthropic
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
+          # @raise [Anthropic::Models::Organization::ComplianceAPIInUseError]
           # @raise [Anthropic::Models::SandboxEgressRestrictedError]
           #
           # @return [Anthropic::Models::Beta::Organization::BetaComplianceSettings]

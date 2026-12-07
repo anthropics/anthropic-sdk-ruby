@@ -71,6 +71,7 @@ module Anthropic
       | Anthropic::ChangeOutcomeUnknownErrorDetails
       | Anthropic::Organization::StorageAttachedDuringArchiveErrorDetails
       | Anthropic::Organization::WorkspaceMemberLimitExceededErrorDetails
+      | Anthropic::Organization::ComplianceAPIInUseErrorDetails
       | Anthropic::OrganizationTypeNotSupportedErrorDetails
       | Anthropic::ParentOrganizationRequiredErrorDetails
       | Anthropic::RBACRoleNotFoundErrorDetails
@@ -219,6 +220,7 @@ module Anthropic
         | :change_outcome_unknown
         | :storage_attached_during_archive
         | :workspace_member_limit_exceeded
+        | :compliance_api_in_use
         | :organization_type_not_supported
         | :parent_organization_required
         | :rbac_role_not_found
@@ -366,6 +368,7 @@ module Anthropic
         CHANGE_OUTCOME_UNKNOWN: :change_outcome_unknown
         STORAGE_ATTACHED_DURING_ARCHIVE: :storage_attached_during_archive
         WORKSPACE_MEMBER_LIMIT_EXCEEDED: :workspace_member_limit_exceeded
+        COMPLIANCE_API_IN_USE: :compliance_api_in_use
         ORGANIZATION_TYPE_NOT_SUPPORTED: :organization_type_not_supported
         PARENT_ORGANIZATION_REQUIRED: :parent_organization_required
         RBAC_ROLE_NOT_FOUND: :rbac_role_not_found
@@ -698,6 +701,9 @@ module Anthropic
           error_code: :workspace_member_limit_exceeded
           | "workspace_member_limit_exceeded"
         ) -> Anthropic::Organization::WorkspaceMemberLimitExceededErrorDetails
+        | (
+          error_code: :compliance_api_in_use | "compliance_api_in_use"
+        ) -> Anthropic::Organization::ComplianceAPIInUseErrorDetails
         | (
           error_code: :organization_type_not_supported
           | "organization_type_not_supported"

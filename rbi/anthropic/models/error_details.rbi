@@ -78,6 +78,7 @@ module Anthropic
             Anthropic::ChangeOutcomeUnknownErrorDetails,
             Anthropic::Organization::StorageAttachedDuringArchiveErrorDetails,
             Anthropic::Organization::WorkspaceMemberLimitExceededErrorDetails,
+            Anthropic::Organization::ComplianceAPIInUseErrorDetails,
             Anthropic::OrganizationTypeNotSupportedErrorDetails,
             Anthropic::ParentOrganizationRequiredErrorDetails,
             Anthropic::RBACRoleNotFoundErrorDetails,
@@ -506,6 +507,11 @@ module Anthropic
         WORKSPACE_MEMBER_LIMIT_EXCEEDED =
           T.let(
             :workspace_member_limit_exceeded,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        COMPLIANCE_API_IN_USE =
+          T.let(
+            :compliance_api_in_use,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         ORGANIZATION_TYPE_NOT_SUPPORTED =

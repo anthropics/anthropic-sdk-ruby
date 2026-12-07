@@ -47,6 +47,7 @@ module Anthropic
         [400, "compaction_signature_invalid"] => Anthropic::Models::CompactionSignatureInvalidError,
         [400, "compaction_too_many_tool_references"] => Anthropic::Models::CompactionTooManyToolReferencesError,
         [400, "compaction_tool_changes_mismatch"] => Anthropic::Models::CompactionToolChangesMismatchError,
+        [400, "compliance_api_in_use"] => Anthropic::Models::Organization::ComplianceAPIInUseError,
         [400, "email_domain_not_allowed"] => Anthropic::Models::Organization::EmailDomainNotAllowedError,
         [400, "environment_archived"] => Anthropic::Models::Beta::BetaEnvironmentArchivedError,
         [400, "external_key_in_workspace_policy"] => Anthropic::Models::Organization::ExternalKeyInWorkspacePolicyError,
