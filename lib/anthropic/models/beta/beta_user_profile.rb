@@ -11,11 +11,50 @@ module Anthropic
         #   @return [String]
         required :id, String
 
+        # @!attribute access_type
+        #   How the platform uses the API for this entity: `application` (default) or
+        #   `passthrough`. Absent under the legacy `user-profiles-2026-03-24` beta header.
+        #
+        #   @return [Symbol, Anthropic::Models::Beta::BetaUserProfile::AccessType]
+        required :access_type, enum: -> { Anthropic::Beta::BetaUserProfile::AccessType }
+
         # @!attribute created_at
         #   When this user profile was created, in RFC 3339 format.
         #
         #   @return [Time]
         required :created_at, Time
+
+        # @!attribute enforcement_actions
+        #   The enforcement actions open on this profile; empty when none is open. Absent
+        #   under the `user-profiles-2026-09-04` and earlier beta headers.
+        #
+        #   @return [Array<Anthropic::Models::Beta::BetaUserProfileEnforcementActionRestriction, Anthropic::Models::Beta::BetaUserProfileEnforcementActionBan>]
+        required :enforcement_actions,
+                 -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaUserProfileEnforcementAction] }
+
+        # @!attribute enforcement_status
+        #   Anthropic's enforcement status of this profile, from its open enforcement
+        #   actions and any identity check under review, by the first rule that applies:
+        #   `banned` while any open action is a `ban`; `pending` while a restriction that an
+        #   identity check can clear is open, the end user has submitted that check,
+        #   Anthropic's review of it has not ended, and no open action's `reason` is
+        #   `account_compromise`; `restricted` while any action is open; `unrestricted`
+        #   while none is. Absent under the `user-profiles-2026-09-04` and earlier beta
+        #   headers.
+        #
+        #   @return [Symbol, Anthropic::Models::Beta::BetaUserProfileEnforcementStatus]
+        required :enforcement_status, enum: -> { Anthropic::Beta::BetaUserProfileEnforcementStatus }
+
+        # @!attribute external_user_details
+        #   Details about the entity this profile represents, as the platform states them;
+        #   not verified by Anthropic. Every field is present, `null` until the platform
+        #   supplies a value. Absent under the legacy `user-profiles-2026-03-24` and
+        #   `user-profiles-2026-08-18` beta headers, which serve `reference_id` as the
+        #   top-level `external_id` and, under `user-profiles-2026-08-18`, `onboarded_at` as
+        #   `external_user_onboarded_at`.
+        #
+        #   @return [Anthropic::Models::Beta::BetaUserProfileExternalUserDetails]
+        required :external_user_details, -> { Anthropic::Beta::BetaUserProfileExternalUserDetails }
 
         # @!attribute metadata
         #   Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up
@@ -33,13 +72,24 @@ module Anthropic
         #   @return [String, nil]
         required :name, String, nil?: true
 
-        # @!attribute trust_grants
-        #   Trust grants for this profile, keyed by grant name. Key omitted when no grant is
-        #   active or in flight.
+        # @!attribute policy_attestations
+        #   Policy attestations recorded on this profile, keyed by attestation key (for
+        #   example `efs_edc_20261119`). Each value says how the platform established the
+        #   attestation. Send the `platform-efs-attestation-2026-11-05` beta header to read
+        #   these; without that header this can be `{}` whatever the profile holds.
         #
-        #   @return [Hash{Symbol=>Anthropic::Models::Beta::BetaUserProfileTrustGrant}]
-        required :trust_grants,
-                 -> { Anthropic::Internal::Type::HashOf[Anthropic::Beta::BetaUserProfileTrustGrant] }
+        #   @return [Hash{Symbol=>Anthropic::Models::Beta::BetaUserProfilePolicyAttestationListMatch, Anthropic::Models::Beta::BetaUserProfilePolicyAttestationDefinition, Anthropic::Models::Beta::BetaUserProfilePolicyAttestationUnspecified}]
+        required :policy_attestations,
+                 -> { Anthropic::Internal::Type::HashOf[union: Anthropic::Beta::BetaUserProfilePolicyAttestation] }
+
+        # @!attribute programs
+        #   The profile's standing in each Anthropic program, such as the Cyber Verification
+        #   Program. Present when the request sends no user-profiles beta header; absent
+        #   under the `user-profiles-2026-09-04` and earlier beta headers, which serve
+        #   `trust_grants` instead.
+        #
+        #   @return [Anthropic::Models::Beta::BetaUserProfilePrograms]
+        required :programs, -> { Anthropic::Beta::BetaUserProfilePrograms }
 
         # @!attribute type
         #   Object type. Always `user_profile`.
@@ -56,44 +106,7 @@ module Anthropic
         #   @return [Time]
         required :updated_at, Time
 
-        # @!attribute access_type
-        #   How the platform uses the API for this entity: `application` (default) or
-        #   `passthrough`. Absent under the legacy `user-profiles-2026-03-24` beta header.
-        #
-        #   @return [Symbol, Anthropic::Models::Beta::BetaUserProfile::AccessType, nil]
-        optional :access_type, enum: -> { Anthropic::Beta::BetaUserProfile::AccessType }
-
-        # @!attribute external_id
-        #   Platform's own identifier for this user. Not enforced unique. Legacy field,
-        #   present only under the `user-profiles-2026-03-24` and `user-profiles-2026-08-18`
-        #   beta headers; without one of them, the value is
-        #   `external_user_details.reference_id`.
-        #
-        #   @return [String, nil]
-        optional :external_id, String, nil?: true
-
-        # @!attribute external_user_details
-        #   Details about the entity this profile represents, as the platform states them;
-        #   not verified by Anthropic. Every field is present, `null` until the platform
-        #   supplies a value. Absent under the legacy `user-profiles-2026-03-24` and
-        #   `user-profiles-2026-08-18` beta headers, which serve `reference_id` as the
-        #   top-level `external_id` and, under `user-profiles-2026-08-18`, `onboarded_at` as
-        #   `external_user_onboarded_at`.
-        #
-        #   @return [Anthropic::Models::Beta::BetaUserProfileExternalUserDetails, nil]
-        optional :external_user_details, -> { Anthropic::Beta::BetaUserProfileExternalUserDetails }
-
-        # @!attribute external_user_onboarded_at
-        #   When the entity this profile represents opened its account with the platform, as
-        #   stated by the platform, in RFC 3339 format (UTC). `null` until the platform
-        #   supplies one. Legacy field, present only under the `user-profiles-2026-08-18`
-        #   beta header; without a legacy header, the value is
-        #   `external_user_details.onboarded_at`.
-        #
-        #   @return [Time, nil]
-        optional :external_user_onboarded_at, Time, nil?: true
-
-        # @!method initialize(id:, created_at:, metadata:, name:, trust_grants:, updated_at:, access_type: nil, external_id: nil, external_user_details: nil, external_user_onboarded_at: nil, type: :user_profile)
+        # @!method initialize(id:, access_type:, created_at:, enforcement_actions:, enforcement_status:, external_user_details:, metadata:, name:, policy_attestations:, programs:, updated_at:, type: :user_profile)
         #   A record of an entity that the platform serves through the API, such as an
         #   end-user of the platform's product or a company that the platform resells Claude
         #   access to.
@@ -107,23 +120,25 @@ module Anthropic
         #
         #   @param id [String] Unique identifier for this user profile, prefixed `uprof_`.
         #
+        #   @param access_type [Symbol, Anthropic::Models::Beta::BetaUserProfile::AccessType] How the platform uses the API for this entity: `application` (default) or
+        #
         #   @param created_at [Time] When this user profile was created, in RFC 3339 format.
+        #
+        #   @param enforcement_actions [Array<Anthropic::Models::Beta::BetaUserProfileEnforcementActionRestriction, Anthropic::Models::Beta::BetaUserProfileEnforcementActionBan>] The enforcement actions open on this profile; empty when none is open. Absent un
+        #
+        #   @param enforcement_status [Symbol, Anthropic::Models::Beta::BetaUserProfileEnforcementStatus] Anthropic's enforcement status of this profile, from its open enforcement action
+        #
+        #   @param external_user_details [Anthropic::Models::Beta::BetaUserProfileExternalUserDetails] Details about the entity this profile represents, as the platform states them; n
         #
         #   @param metadata [Hash{Symbol=>String}] Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up t
         #
         #   @param name [String, nil] Real-world name of the entity this profile represents (company or individual). F
         #
-        #   @param trust_grants [Hash{Symbol=>Anthropic::Models::Beta::BetaUserProfileTrustGrant}] Trust grants for this profile, keyed by grant name. Key omitted when no grant is
+        #   @param policy_attestations [Hash{Symbol=>Anthropic::Models::Beta::BetaUserProfilePolicyAttestationListMatch, Anthropic::Models::Beta::BetaUserProfilePolicyAttestationDefinition, Anthropic::Models::Beta::BetaUserProfilePolicyAttestationUnspecified}] Policy attestations recorded on this profile, keyed by attestation key (for exam
+        #
+        #   @param programs [Anthropic::Models::Beta::BetaUserProfilePrograms] The profile's standing in each Anthropic program, such as the Cyber Verification
         #
         #   @param updated_at [Time] When this user profile was last modified, in RFC 3339 format. It normally also u
-        #
-        #   @param access_type [Symbol, Anthropic::Models::Beta::BetaUserProfile::AccessType] How the platform uses the API for this entity: `application` (default) or
-        #
-        #   @param external_id [String, nil] Platform's own identifier for this user. Not enforced unique. Legacy field, pres
-        #
-        #   @param external_user_details [Anthropic::Models::Beta::BetaUserProfileExternalUserDetails] Details about the entity this profile represents, as the platform states them; n
-        #
-        #   @param external_user_onboarded_at [Time, nil] When the entity this profile represents opened its account with the platform, as
         #
         #   @param type [Symbol, :user_profile] Object type. Always `user_profile`.
 

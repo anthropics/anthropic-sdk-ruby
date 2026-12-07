@@ -29,7 +29,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::ModelRetrieveParams
         def retrieve(model_id, params = {})
-          parsed, options = Anthropic::Beta::ModelRetrieveParams.dump_request(params)
+          parsed, options = Anthropic::Beta::ModelRetrieveParams.dump_request(params, :model_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::MODELS_RETRIEVE,

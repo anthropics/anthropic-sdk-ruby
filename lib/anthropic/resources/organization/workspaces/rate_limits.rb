@@ -36,7 +36,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Organization::Workspaces::RateLimitUpdateParams
           def update(rate_limit_id, params)
-            parsed, options = Anthropic::Organization::Workspaces::RateLimitUpdateParams.dump_request(params)
+            parsed, options =
+              Anthropic::Organization::Workspaces::RateLimitUpdateParams.dump_request(params, :rate_limit_id)
             workspace_id =
               parsed.delete(:workspace_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
@@ -89,7 +90,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Organization::Workspaces::RateLimitListParams
           def list(workspace_id, params = {})
-            parsed, options = Anthropic::Organization::Workspaces::RateLimitListParams.dump_request(params)
+            parsed, options =
+              Anthropic::Organization::Workspaces::RateLimitListParams.dump_request(params, :workspace_id)
             query = Anthropic::Internal::Util.encode_query_params(parsed)
             @client.request(
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_WORKSPACES_RATE_LIMITS_LIST,

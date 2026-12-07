@@ -12,7 +12,7 @@ module Anthropic
             # is empty. The list includes archived workspaces.
             #
             # See the
-            # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-workspaces-for-a-destination)
+            # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination)
             # to learn more about choosing the workspaces of a destination.
             sig do
               params(
@@ -56,7 +56,7 @@ module Anthropic
             # `workspaces`.
             #
             # See the
-            # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-workspaces-for-a-destination)
+            # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination)
             # to learn more about choosing the workspaces of a destination.
             sig do
               params(
@@ -90,7 +90,7 @@ module Anthropic
             # `workspaces.type` is `all` doesn't have a list, so the API returns 400.
             #
             # See the
-            # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-workspaces-for-a-destination)
+            # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination)
             # to learn more about choosing the workspaces of a destination.
             sig do
               params(

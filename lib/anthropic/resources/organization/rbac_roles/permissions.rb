@@ -31,7 +31,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Organization::RBACRoles::PermissionListParams
           def list(rbac_role_id, params = {})
-            parsed, options = Anthropic::Organization::RBACRoles::PermissionListParams.dump_request(params)
+            parsed, options =
+              Anthropic::Organization::RBACRoles::PermissionListParams.dump_request(params, :rbac_role_id)
             query = Anthropic::Internal::Util.encode_query_params(parsed)
             @client.request(
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_RBAC_ROLES_PERMISSIONS_LIST,

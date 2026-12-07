@@ -5,7 +5,7 @@ module Anthropic
     module Beta
       module Compliance
         module Review
-          # Who sent a message.
+          # Who a message is attributed to.
           module BetaComplianceReviewActor
             extend Anthropic::Internal::Type::Union
 

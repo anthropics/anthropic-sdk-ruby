@@ -756,6 +756,9 @@ module Anthropic
           block["thinking"] = (block["thinking"] || +"") << delta["thinking"]
         when "signature_delta"
           block["signature"] = delta["signature"]
+        when "compaction_delta"
+          # a single delta carries the block's final values
+          %w[content encrypted_content].each { block[_1] = delta[_1] if delta.key?(_1) }
         end
       end
 

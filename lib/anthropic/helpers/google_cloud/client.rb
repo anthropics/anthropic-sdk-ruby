@@ -281,7 +281,7 @@ module Anthropic
               if @token_provider
                 headers.merge("authorization" => "Bearer #{@token_provider.call}")
               else
-                @authorization.apply(headers)
+                Anthropic::Credentials::ConnectionErrors.wrap(req.url) { @authorization.apply(headers) }
               end
           end
 

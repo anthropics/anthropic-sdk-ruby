@@ -14,8 +14,8 @@ module Anthropic
             required :id, String
 
             # @!attribute actor
-            #   For a message, who sent it. Null when no sender was recorded. New types can
-            #   appear, so accept a type that you don't know.
+            #   For a message, who it is attributed to. Null when no sender was recorded. New
+            #   types can appear, so accept a type that you don't know.
             #
             #   @return [Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewUserActor, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewAPIActor, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewServiceAccountActor, nil]
             required :actor,
@@ -87,7 +87,7 @@ module Anthropic
             #
             #   @param id [String] The ID of the item. For a message, its own ID, such as `msg_...`.
             #
-            #   @param actor [Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewUserActor, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewAPIActor, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewServiceAccountActor, nil] For a message, who sent it. Null when no sender was recorded. New types can appe
+            #   @param actor [Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewUserActor, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewAPIActor, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewServiceAccountActor, nil] For a message, who it is attributed to. Null when no sender was recorded. New ty
             #
             #   @param content_expires_at [Time] Read the item, and save any copy you need, by this time. The item can stop being
             #

@@ -263,6 +263,11 @@ module Anthropic
           :"google-managed-data-controls-2026-09-01",
           Anthropic::AnthropicBeta::TaggedSymbol
         )
+      PLATFORM_EFS_ATTESTATION_2026_11_05 =
+        T.let(
+          :"platform-efs-attestation-2026-11-05",
+          Anthropic::AnthropicBeta::TaggedSymbol
+        )
       USER_PROFILES_BILLING_2026_10_01 =
         T.let(
           :"user-profiles-billing-2026-10-01",

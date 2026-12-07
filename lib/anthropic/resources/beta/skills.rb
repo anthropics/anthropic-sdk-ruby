@@ -77,7 +77,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::SkillRetrieveParams
         def retrieve(skill_id, params = {})
-          parsed, options = Anthropic::Beta::SkillRetrieveParams.dump_request(params)
+          parsed, options = Anthropic::Beta::SkillRetrieveParams.dump_request(params, :skill_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::SKILLS_RETRIEVE,
@@ -160,7 +160,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::SkillDeleteParams
         def delete(skill_id, params = {})
-          parsed, options = Anthropic::Beta::SkillDeleteParams.dump_request(params)
+          parsed, options = Anthropic::Beta::SkillDeleteParams.dump_request(params, :skill_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::SKILLS_DELETE,

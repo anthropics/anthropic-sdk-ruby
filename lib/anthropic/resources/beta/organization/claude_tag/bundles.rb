@@ -33,7 +33,11 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Organization::ClaudeTag::BundleRetrieveParams
             def retrieve(bundle_id, params = {})
-              parsed, options = Anthropic::Beta::Organization::ClaudeTag::BundleRetrieveParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::ClaudeTag::BundleRetrieveParams.dump_request(
+                  params,
+                  :bundle_id
+                )
               @client.request(
                 qualifiers: {beta: "true"},
                 span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_CLAUDE_TAG_BUNDLES_RETRIEVE,
@@ -82,7 +86,8 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Organization::ClaudeTag::BundleUpdateParams
             def update(bundle_id, params = {})
-              parsed, options = Anthropic::Beta::Organization::ClaudeTag::BundleUpdateParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::ClaudeTag::BundleUpdateParams.dump_request(params, :bundle_id)
               header_params = {betas: "anthropic-beta"}
               @client.request(
                 qualifiers: {beta: "true"},

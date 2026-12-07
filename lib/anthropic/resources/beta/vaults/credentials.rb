@@ -30,7 +30,7 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Vaults::CredentialCreateParams
           def create(vault_id, params)
-            parsed, options = Anthropic::Beta::Vaults::CredentialCreateParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Vaults::CredentialCreateParams.dump_request(params, :vault_id)
             header_params = {betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"}
             @client.request(
               qualifiers: {beta: "true"},
@@ -68,7 +68,10 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Vaults::CredentialRetrieveParams
           def retrieve(credential_id, params)
-            parsed, options = Anthropic::Beta::Vaults::CredentialRetrieveParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Vaults::CredentialRetrieveParams.dump_request(
+              params,
+              :credential_id
+            )
             vault_id =
               parsed.delete(:vault_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
@@ -116,7 +119,10 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Vaults::CredentialUpdateParams
           def update(credential_id, params)
-            parsed, options = Anthropic::Beta::Vaults::CredentialUpdateParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Vaults::CredentialUpdateParams.dump_request(
+              params,
+              :credential_id
+            )
             vault_id =
               parsed.delete(:vault_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
@@ -165,7 +171,7 @@ module Anthropic
           # @see Anthropic::Models::Beta::Vaults::CredentialListParams
           def list(vault_id, params = {})
             query_params = [:include_archived, :limit, :page]
-            parsed, options = Anthropic::Beta::Vaults::CredentialListParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Vaults::CredentialListParams.dump_request(params, :vault_id)
             query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},
@@ -207,7 +213,10 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Vaults::CredentialDeleteParams
           def delete(credential_id, params)
-            parsed, options = Anthropic::Beta::Vaults::CredentialDeleteParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Vaults::CredentialDeleteParams.dump_request(
+              params,
+              :credential_id
+            )
             vault_id =
               parsed.delete(:vault_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
@@ -249,7 +258,10 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Vaults::CredentialArchiveParams
           def archive(credential_id, params)
-            parsed, options = Anthropic::Beta::Vaults::CredentialArchiveParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Vaults::CredentialArchiveParams.dump_request(
+              params,
+              :credential_id
+            )
             vault_id =
               parsed.delete(:vault_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
@@ -292,7 +304,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Vaults::CredentialMCPOAuthValidateParams
           def mcp_oauth_validate(credential_id, params)
-            parsed, options = Anthropic::Beta::Vaults::CredentialMCPOAuthValidateParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Vaults::CredentialMCPOAuthValidateParams.dump_request(params, :credential_id)
             vault_id =
               parsed.delete(:vault_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")

@@ -21,7 +21,7 @@ module Anthropic
             sig { returns(Symbol) }
             attr_accessor :type
 
-            # An API key.
+            # An API key, when the message is attributed to no user or service account.
             sig do
               params(api_key_id: String, type: Symbol).returns(T.attached_class)
             end

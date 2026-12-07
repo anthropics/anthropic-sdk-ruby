@@ -26,7 +26,10 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Compliance::Review::CaseRetrieveParams
             def retrieve(case_id, params = {})
-              parsed, options = Anthropic::Beta::Compliance::Review::CaseRetrieveParams.dump_request(params)
+              parsed, options = Anthropic::Beta::Compliance::Review::CaseRetrieveParams.dump_request(
+                params,
+                :case_id
+              )
               @client.request(
                 qualifiers: {beta: "true"},
                 span_name: Anthropic::Internal::Tracing::SpanName::COMPLIANCE_REVIEW_CASES_RETRIEVE,
@@ -190,7 +193,10 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Compliance::Review::CaseRespondParams
             def respond(case_id, params)
-              parsed, options = Anthropic::Beta::Compliance::Review::CaseRespondParams.dump_request(params)
+              parsed, options = Anthropic::Beta::Compliance::Review::CaseRespondParams.dump_request(
+                params,
+                :case_id
+              )
               header_params = {betas: "anthropic-beta"}
               @client.request(
                 qualifiers: {beta: "true"},

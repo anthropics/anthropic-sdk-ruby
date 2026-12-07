@@ -1,0 +1,17 @@
+module Anthropic
+  module Models
+    class BetaUserProfilePolicyAttestationDefinition = Beta::BetaUserProfilePolicyAttestationDefinition
+
+    module Beta
+      type beta_user_profile_policy_attestation_definition = { type: :policy }
+
+      class BetaUserProfilePolicyAttestationDefinition < Anthropic::Internal::Type::BaseModel
+        attr_accessor type: :policy
+
+        def initialize: (?type: :policy) -> void
+
+        def to_hash: -> { type: :policy }
+      end
+    end
+  end
+end

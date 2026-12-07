@@ -1,0 +1,29 @@
+module Anthropic
+  module Models
+    class BetaUserProfileEfsProgram = Beta::BetaUserProfileEfsProgram
+
+    module Beta
+      type beta_user_profile_efs_program =
+        {
+          features: ::Hash[Symbol, Anthropic::Beta::BetaUserProfileEfsFeature],
+          status: Anthropic::Models::Beta::beta_user_profile_program_status
+        }
+
+      class BetaUserProfileEfsProgram < Anthropic::Internal::Type::BaseModel
+        attr_accessor features: ::Hash[Symbol, Anthropic::Beta::BetaUserProfileEfsFeature]
+
+        attr_accessor status: Anthropic::Models::Beta::beta_user_profile_program_status
+
+        def initialize: (
+          features: ::Hash[Symbol, Anthropic::Beta::BetaUserProfileEfsFeature],
+          status: Anthropic::Models::Beta::beta_user_profile_program_status
+        ) -> void
+
+        def to_hash: -> {
+          features: ::Hash[Symbol, Anthropic::Beta::BetaUserProfileEfsFeature],
+          status: Anthropic::Models::Beta::beta_user_profile_program_status
+        }
+      end
+    end
+  end
+end

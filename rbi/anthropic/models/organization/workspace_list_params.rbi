@@ -63,6 +63,15 @@ module Anthropic
         sig { params(limit: Integer).void }
         attr_writer :limit
 
+        # Only the Workspaces with one of these user profiles (`uprof_...`) attached. At
+        # most 10 IDs. `before_id` isn't accepted with this filter; page forward with
+        # `after_id`.
+        sig { returns(T.nilable(T::Array[String])) }
+        attr_reader :user_profile_ids
+
+        sig { params(user_profile_ids: T::Array[String]).void }
+        attr_writer :user_profile_ids
+
         sig do
           params(
             after_id: String,
@@ -71,6 +80,7 @@ module Anthropic
             include_archived: T::Boolean,
             include_default: T::Boolean,
             limit: Integer,
+            user_profile_ids: T::Array[String],
             request_options: Anthropic::RequestOptions::OrHash
           ).returns(T.attached_class)
         end
@@ -93,6 +103,10 @@ module Anthropic
           #
           # Defaults to `20`. Ranges from `1` to `1000`.
           limit: nil,
+          # Only the Workspaces with one of these user profiles (`uprof_...`) attached. At
+          # most 10 IDs. `before_id` isn't accepted with this filter; page forward with
+          # `after_id`.
+          user_profile_ids: nil,
           request_options: {}
         )
         end
@@ -106,6 +120,7 @@ module Anthropic
               include_archived: T::Boolean,
               include_default: T::Boolean,
               limit: Integer,
+              user_profile_ids: T::Array[String],
               request_options: Anthropic::RequestOptions
             }
           )

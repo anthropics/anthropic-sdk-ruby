@@ -73,7 +73,7 @@ module Anthropic
       #
       # @see Anthropic::Models::UserProfileRetrieveParams
       def retrieve(user_profile_id, params = {})
-        parsed, options = Anthropic::UserProfileRetrieveParams.dump_request(params)
+        parsed, options = Anthropic::UserProfileRetrieveParams.dump_request(params, :user_profile_id)
         @client.request(
           span_name: Anthropic::Internal::Tracing::SpanName::USER_PROFILES_RETRIEVE,
           span_attributes: {"anthropic.user_profile.id" => user_profile_id},
@@ -116,7 +116,7 @@ module Anthropic
       #
       # @see Anthropic::Models::UserProfileUpdateParams
       def update(user_profile_id, params = {})
-        parsed, options = Anthropic::UserProfileUpdateParams.dump_request(params)
+        parsed, options = Anthropic::UserProfileUpdateParams.dump_request(params, :user_profile_id)
         header_params = {workspace_id: "anthropic-workspace-id"}
         @client.request(
           span_name: Anthropic::Internal::Tracing::SpanName::USER_PROFILES_UPDATE,
@@ -198,7 +198,7 @@ module Anthropic
       #
       # @see Anthropic::Models::UserProfileDeleteParams
       def delete(user_profile_id, params = {})
-        parsed, options = Anthropic::UserProfileDeleteParams.dump_request(params)
+        parsed, options = Anthropic::UserProfileDeleteParams.dump_request(params, :user_profile_id)
         @client.request(
           span_name: Anthropic::Internal::Tracing::SpanName::USER_PROFILES_DELETE,
           span_attributes: {"anthropic.user_profile.id" => user_profile_id},

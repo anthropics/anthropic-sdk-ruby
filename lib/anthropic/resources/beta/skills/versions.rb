@@ -32,7 +32,7 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Skills::VersionCreateParams
           def create(skill_id, params)
-            parsed, options = Anthropic::Beta::Skills::VersionCreateParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Skills::VersionCreateParams.dump_request(params, :skill_id)
             header_params = {betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"}
             @client.request(
               qualifiers: {beta: "true"},
@@ -78,7 +78,7 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Skills::VersionRetrieveParams
           def retrieve(version, params)
-            parsed, options = Anthropic::Beta::Skills::VersionRetrieveParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Skills::VersionRetrieveParams.dump_request(params, :version)
             skill_id =
               parsed.delete(:skill_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
@@ -123,7 +123,7 @@ module Anthropic
           # @see Anthropic::Models::Beta::Skills::VersionListParams
           def list(skill_id, params = {})
             query_params = [:limit, :page]
-            parsed, options = Anthropic::Beta::Skills::VersionListParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Skills::VersionListParams.dump_request(params, :skill_id)
             query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},
@@ -168,7 +168,7 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Skills::VersionDeleteParams
           def delete(version, params)
-            parsed, options = Anthropic::Beta::Skills::VersionDeleteParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Skills::VersionDeleteParams.dump_request(params, :version)
             skill_id =
               parsed.delete(:skill_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
@@ -207,7 +207,7 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Skills::VersionDownloadParams
           def download(version, params)
-            parsed, options = Anthropic::Beta::Skills::VersionDownloadParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Skills::VersionDownloadParams.dump_request(params, :version)
             skill_id =
               parsed.delete(:skill_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")

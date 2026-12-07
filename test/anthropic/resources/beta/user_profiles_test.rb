@@ -13,16 +13,17 @@ class Anthropic::Test::Resources::Beta::UserProfilesTest < Anthropic::Test::Reso
     assert_pattern do
       response => {
         id: String,
+        access_type: Anthropic::Beta::BetaUserProfile::AccessType,
         created_at: Time,
+        enforcement_actions: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaUserProfileEnforcementAction]),
+        enforcement_status: Anthropic::Beta::BetaUserProfileEnforcementStatus,
+        external_user_details: Anthropic::Beta::BetaUserProfileExternalUserDetails,
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
         name: String | nil,
-        trust_grants: ^(Anthropic::Internal::Type::HashOf[Anthropic::Beta::BetaUserProfileTrustGrant]),
+        policy_attestations: ^(Anthropic::Internal::Type::HashOf[union: Anthropic::Beta::BetaUserProfilePolicyAttestation]),
+        programs: Anthropic::Beta::BetaUserProfilePrograms,
         type: Symbol,
-        updated_at: Time,
-        access_type: Anthropic::Beta::BetaUserProfile::AccessType | nil,
-        external_id: String | nil,
-        external_user_details: Anthropic::Beta::BetaUserProfileExternalUserDetails | nil,
-        external_user_onboarded_at: Time | nil
+        updated_at: Time
       }
     end
   end
@@ -41,16 +42,17 @@ class Anthropic::Test::Resources::Beta::UserProfilesTest < Anthropic::Test::Reso
     assert_pattern do
       response => {
         id: String,
+        access_type: Anthropic::Beta::BetaUserProfile::AccessType,
         created_at: Time,
+        enforcement_actions: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaUserProfileEnforcementAction]),
+        enforcement_status: Anthropic::Beta::BetaUserProfileEnforcementStatus,
+        external_user_details: Anthropic::Beta::BetaUserProfileExternalUserDetails,
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
         name: String | nil,
-        trust_grants: ^(Anthropic::Internal::Type::HashOf[Anthropic::Beta::BetaUserProfileTrustGrant]),
+        policy_attestations: ^(Anthropic::Internal::Type::HashOf[union: Anthropic::Beta::BetaUserProfilePolicyAttestation]),
+        programs: Anthropic::Beta::BetaUserProfilePrograms,
         type: Symbol,
-        updated_at: Time,
-        access_type: Anthropic::Beta::BetaUserProfile::AccessType | nil,
-        external_id: String | nil,
-        external_user_details: Anthropic::Beta::BetaUserProfileExternalUserDetails | nil,
-        external_user_onboarded_at: Time | nil
+        updated_at: Time
       }
     end
   end
@@ -69,16 +71,17 @@ class Anthropic::Test::Resources::Beta::UserProfilesTest < Anthropic::Test::Reso
     assert_pattern do
       response => {
         id: String,
+        access_type: Anthropic::Beta::BetaUserProfile::AccessType,
         created_at: Time,
+        enforcement_actions: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaUserProfileEnforcementAction]),
+        enforcement_status: Anthropic::Beta::BetaUserProfileEnforcementStatus,
+        external_user_details: Anthropic::Beta::BetaUserProfileExternalUserDetails,
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
         name: String | nil,
-        trust_grants: ^(Anthropic::Internal::Type::HashOf[Anthropic::Beta::BetaUserProfileTrustGrant]),
+        policy_attestations: ^(Anthropic::Internal::Type::HashOf[union: Anthropic::Beta::BetaUserProfilePolicyAttestation]),
+        programs: Anthropic::Beta::BetaUserProfilePrograms,
         type: Symbol,
-        updated_at: Time,
-        access_type: Anthropic::Beta::BetaUserProfile::AccessType | nil,
-        external_id: String | nil,
-        external_user_details: Anthropic::Beta::BetaUserProfileExternalUserDetails | nil,
-        external_user_onboarded_at: Time | nil
+        updated_at: Time
       }
     end
   end
@@ -100,16 +103,17 @@ class Anthropic::Test::Resources::Beta::UserProfilesTest < Anthropic::Test::Reso
     assert_pattern do
       row => {
         id: String,
+        access_type: Anthropic::Beta::BetaUserProfile::AccessType,
         created_at: Time,
+        enforcement_actions: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaUserProfileEnforcementAction]),
+        enforcement_status: Anthropic::Beta::BetaUserProfileEnforcementStatus,
+        external_user_details: Anthropic::Beta::BetaUserProfileExternalUserDetails,
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
         name: String | nil,
-        trust_grants: ^(Anthropic::Internal::Type::HashOf[Anthropic::Beta::BetaUserProfileTrustGrant]),
+        policy_attestations: ^(Anthropic::Internal::Type::HashOf[union: Anthropic::Beta::BetaUserProfilePolicyAttestation]),
+        programs: Anthropic::Beta::BetaUserProfilePrograms,
         type: Symbol,
-        updated_at: Time,
-        access_type: Anthropic::Beta::BetaUserProfile::AccessType | nil,
-        external_id: String | nil,
-        external_user_details: Anthropic::Beta::BetaUserProfileExternalUserDetails | nil,
-        external_user_onboarded_at: Time | nil
+        updated_at: Time
       }
     end
   end

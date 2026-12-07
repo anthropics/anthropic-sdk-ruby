@@ -60,7 +60,7 @@ module Anthropic
           #   The HTTPS URL that deliveries are sent to.
           #
           #   @return [String]
-          required :url, String
+          required :url, String, sensitive: true
 
           # @!method initialize(id:, created_at:, description:, disabled_reason:, enabled_events:, name:, state:, updated_at:, url:)
           #   A webhook endpoint that belongs to the organization rather than to one of its

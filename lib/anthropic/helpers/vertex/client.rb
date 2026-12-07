@@ -248,7 +248,9 @@ module Anthropic
           # `req.headers` may be the deep-frozen hash a middleware saw, and
           # googleauth's `#apply` does `clone` (which preserves frozen) then
           # `[]=` — so it must be handed a fresh, mutable copy.
-          req.with(headers: authorization.apply({**req.headers}))
+          Anthropic::Credentials::ConnectionErrors.wrap(req.url) do
+            req.with(headers: authorization.apply({**req.headers}))
+          end
         end
 
         # @api private

@@ -886,6 +886,65 @@ class Anthropic::Test::GoogleCloudClientTest < Minitest::Test
     Thread.current.thread_variable_set(:mock_sleep, nil)
   end
 
+  def refresh_credentials
+    Google::Auth::UserRefreshCredentials.new(
+      client_id: "client-id",
+      client_secret: "client-secret",
+      refresh_token: "refresh-token",
+      scope: [Anthropic::GoogleCloudClient::SCOPE]
+    )
+  end
+
+  def test_dropped_token_request_raises_connection_error
+    Thread.current.thread_variable_set(:mock_sleep, [])
+    client = make_client(google_credentials: refresh_credentials, max_retries: 0)
+
+    stub_request(:post, "https://oauth2.googleapis.com/token").to_raise(Errno::ECONNRESET)
+    error = assert_raises(Anthropic::Errors::APIConnectionError) do
+      client.messages.create(max_tokens: 1, messages: [{content: "hi", role: :user}], model: :m)
+    end
+    assert_instance_of(Anthropic::Errors::APIConnectionError, error)
+    assert_kind_of(Signet::AuthorizationError, error.cause)
+
+    stub_request(:post, "https://oauth2.googleapis.com/token").to_timeout
+    assert_raises(Anthropic::Errors::APITimeoutError) do
+      client.messages.create(max_tokens: 1, messages: [{content: "hi", role: :user}], model: :m)
+    end
+  ensure
+    Thread.current.thread_variable_set(:mock_sleep, nil)
+  end
+
+  def test_dropped_token_request_is_retried
+    Thread.current.thread_variable_set(:mock_sleep, [])
+    url = "#{derived_base_url}/v1/messages"
+    stub_request(:post, url).to_return_json(status: 200, body: {})
+
+    auth_calls = 0
+    creds = Object.new
+    creds.define_singleton_method(:apply) do |h|
+      raise Errno::ECONNRESET if (auth_calls += 1) == 1
+      h.merge("authorization" => "Bearer tok")
+    end
+
+    client = make_client(google_credentials: creds, max_retries: 1)
+    client.messages.create(max_tokens: 1, messages: [{content: "hi", role: :user}], model: :m)
+
+    assert_equal(2, auth_calls)
+    assert_requested(:post, url, times: 1)
+  ensure
+    Thread.current.thread_variable_set(:mock_sleep, nil)
+  end
+
+  def test_refused_token_request_keeps_its_error
+    stub_request(:post, "https://oauth2.googleapis.com/token")
+      .to_return_json(status: 401, body: {error: "invalid_client"})
+
+    client = make_client(google_credentials: refresh_credentials, max_retries: 0)
+    assert_raises(Signet::AuthorizationError) do
+      client.messages.create(max_tokens: 1, messages: [{content: "hi", role: :user}], model: :m)
+    end
+  end
+
   def test_cross_origin_redirect_does_not_reapply_auth
     src = "#{derived_base_url}/v1/messages"
     target = "https://other.example.com/redirected"

@@ -33,8 +33,8 @@ module Anthropic
                        union: -> { Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupStatus }
 
               # @!attribute settings
-              #   The group's settings document, or `null` if the stored document is damaged and
-              #   can no longer be read. Replacing it fixes this.
+              #   The group's settings document, or `null` if it can no longer be read. Replacing
+              #   it fixes this.
               #
               #   @return [Hash{Symbol=>Object}, nil]
               required :settings,
@@ -66,7 +66,7 @@ module Anthropic
               #
               #   @param rbac_group_status [Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupStatusActive, Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupStatusDeleted, Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupStatusUnknown] Whether the group is still one of the organization's RBAC Groups. Its `type` is
               #
-              #   @param settings [Hash{Symbol=>Object}, nil] The group's settings document, or `null` if the stored document is damaged and c
+              #   @param settings [Hash{Symbol=>Object}, nil] The group's settings document, or `null` if it can no longer be read. Replacing
               #
               #   @param updated_at [Time] When this group's settings or its position in the order last changed, in RFC 333
               #

@@ -14,6 +14,7 @@ module Anthropic
             estimated_overage_spend: String?,
             invocation_count: Integer?,
             office_metrics: Anthropic::Beta::Organization::BetaAnalyticsSkillOfficeMetrics,
+            plugin_id: String?,
             share_status: Anthropic::Models::Beta::Organization::BetaAnalyticsSkillActivity::share_status?,
             skill_display_name: String?,
             skill_name: String,
@@ -45,6 +46,8 @@ module Anthropic
 
           attr_accessor office_metrics: Anthropic::Beta::Organization::BetaAnalyticsSkillOfficeMetrics
 
+          attr_accessor plugin_id: String?
+
           attr_accessor share_status: Anthropic::Models::Beta::Organization::BetaAnalyticsSkillActivity::share_status?
 
           attr_accessor skill_display_name: String?
@@ -72,6 +75,7 @@ module Anthropic
             estimated_overage_spend: String?,
             invocation_count: Integer?,
             office_metrics: Anthropic::Beta::Organization::BetaAnalyticsSkillOfficeMetrics,
+            plugin_id: String?,
             share_status: Anthropic::Models::Beta::Organization::BetaAnalyticsSkillActivity::share_status?,
             skill_display_name: String?,
             skill_name: String,
@@ -93,6 +97,7 @@ module Anthropic
             estimated_overage_spend: String?,
             invocation_count: Integer?,
             office_metrics: Anthropic::Beta::Organization::BetaAnalyticsSkillOfficeMetrics,
+            plugin_id: String?,
             share_status: Anthropic::Models::Beta::Organization::BetaAnalyticsSkillActivity::share_status?,
             skill_display_name: String?,
             skill_name: String,

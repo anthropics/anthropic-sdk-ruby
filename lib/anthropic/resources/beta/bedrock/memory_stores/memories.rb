@@ -32,7 +32,11 @@ module Anthropic
             def create(memory_store_id, params)
               query_params = [:view]
               header_params = {betas: "anthropic-beta"}
-              parsed, options = Anthropic::Beta::Bedrock::MemoryStores::BedrockMemoryCreateParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Bedrock::MemoryStores::BedrockMemoryCreateParams.dump_request(
+                  params,
+                  :memory_store_id
+                )
               query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true", bedrock: "true"},
@@ -75,12 +79,15 @@ module Anthropic
             def retrieve(memory_id, params)
               query_params = [:view]
               parsed, options =
-                Anthropic::Beta::Bedrock::MemoryStores::BedrockMemoryRetrieveParams.dump_request(params)
-              query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
+                Anthropic::Beta::Bedrock::MemoryStores::BedrockMemoryRetrieveParams.dump_request(
+                  params,
+                  :memory_id
+                )
               memory_store_id =
                 parsed.delete(:memory_store_id) do
                   raise ArgumentError.new("missing required path argument #{_1}")
                 end
+              query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true", bedrock: "true"},
                 span_name: Anthropic::Internal::Tracing::SpanName::MEMORY_STORES_MEMORIES_RETRIEVE,
@@ -129,12 +136,16 @@ module Anthropic
             def update(memory_id, params)
               query_params = [:view]
               header_params = {betas: "anthropic-beta"}
-              parsed, options = Anthropic::Beta::Bedrock::MemoryStores::BedrockMemoryUpdateParams.dump_request(params)
-              query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
+              parsed, options =
+                Anthropic::Beta::Bedrock::MemoryStores::BedrockMemoryUpdateParams.dump_request(
+                  params,
+                  :memory_id
+                )
               memory_store_id =
                 parsed.delete(:memory_store_id) do
                   raise ArgumentError.new("missing required path argument #{_1}")
                 end
+              query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true", bedrock: "true"},
                 span_name: Anthropic::Internal::Tracing::SpanName::MEMORY_STORES_MEMORIES_UPDATE,
@@ -183,7 +194,11 @@ module Anthropic
             # @see Anthropic::Models::Beta::Bedrock::MemoryStores::BedrockMemoryListParams
             def list(memory_store_id, params = {})
               query_params = [:depth, :limit, :page, :path_prefix, :view]
-              parsed, options = Anthropic::Beta::Bedrock::MemoryStores::BedrockMemoryListParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Bedrock::MemoryStores::BedrockMemoryListParams.dump_request(
+                  params,
+                  :memory_store_id
+                )
               query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true", bedrock: "true"},
@@ -225,12 +240,16 @@ module Anthropic
             # @see Anthropic::Models::Beta::Bedrock::MemoryStores::BedrockMemoryDeleteParams
             def delete(memory_id, params)
               query_params = [:expected_content_sha256]
-              parsed, options = Anthropic::Beta::Bedrock::MemoryStores::BedrockMemoryDeleteParams.dump_request(params)
-              query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
+              parsed, options =
+                Anthropic::Beta::Bedrock::MemoryStores::BedrockMemoryDeleteParams.dump_request(
+                  params,
+                  :memory_id
+                )
               memory_store_id =
                 parsed.delete(:memory_store_id) do
                   raise ArgumentError.new("missing required path argument #{_1}")
                 end
+              query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true", bedrock: "true"},
                 span_name: Anthropic::Internal::Tracing::SpanName::MEMORY_STORES_MEMORIES_DELETE,

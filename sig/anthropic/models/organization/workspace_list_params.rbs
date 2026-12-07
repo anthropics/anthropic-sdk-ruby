@@ -8,7 +8,8 @@ module Anthropic
           ids: ::Array[String],
           include_archived: bool,
           include_default: bool,
-          limit: Integer
+          limit: Integer,
+          user_profile_ids: ::Array[String]
         }
         & Anthropic::Internal::Type::request_parameters
 
@@ -40,6 +41,10 @@ module Anthropic
 
         def limit=: (Integer) -> Integer
 
+        attr_reader user_profile_ids: ::Array[String]?
+
+        def user_profile_ids=: (::Array[String]) -> ::Array[String]
+
         def initialize: (
           ?after_id: String,
           ?before_id: String,
@@ -47,6 +52,7 @@ module Anthropic
           ?include_archived: bool,
           ?include_default: bool,
           ?limit: Integer,
+          ?user_profile_ids: ::Array[String],
           ?request_options: Anthropic::request_opts
         ) -> void
 
@@ -57,6 +63,7 @@ module Anthropic
           include_archived: bool,
           include_default: bool,
           limit: Integer,
+          user_profile_ids: ::Array[String],
           request_options: Anthropic::RequestOptions
         }
       end

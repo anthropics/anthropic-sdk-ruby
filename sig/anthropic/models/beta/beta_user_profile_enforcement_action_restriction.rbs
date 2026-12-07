@@ -1,0 +1,49 @@
+module Anthropic
+  module Models
+    class BetaUserProfileEnforcementActionRestriction = Beta::BetaUserProfileEnforcementActionRestriction
+
+    module Beta
+      type beta_user_profile_enforcement_action_restriction =
+        {
+          id: String,
+          action: Anthropic::Models::Beta::beta_user_profile_enforcement_action_next_step?,
+          expires_at: Time?,
+          opened_at: Time,
+          reason: Anthropic::Models::Beta::beta_user_profile_enforcement_action_reason,
+          type: :restriction
+        }
+
+      class BetaUserProfileEnforcementActionRestriction < Anthropic::Internal::Type::BaseModel
+        attr_accessor id: String
+
+        attr_accessor action: Anthropic::Models::Beta::beta_user_profile_enforcement_action_next_step?
+
+        attr_accessor expires_at: Time?
+
+        attr_accessor opened_at: Time
+
+        attr_accessor reason: Anthropic::Models::Beta::beta_user_profile_enforcement_action_reason
+
+        attr_accessor type: :restriction
+
+        def initialize: (
+          id: String,
+          action: Anthropic::Models::Beta::beta_user_profile_enforcement_action_next_step?,
+          expires_at: Time?,
+          opened_at: Time,
+          reason: Anthropic::Models::Beta::beta_user_profile_enforcement_action_reason,
+          ?type: :restriction
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          action: Anthropic::Models::Beta::beta_user_profile_enforcement_action_next_step?,
+          expires_at: Time?,
+          opened_at: Time,
+          reason: Anthropic::Models::Beta::beta_user_profile_enforcement_action_reason,
+          type: :restriction
+        }
+      end
+    end
+  end
+end

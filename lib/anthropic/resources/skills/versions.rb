@@ -29,7 +29,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Skills::VersionCreateParams
         def create(skill_id, params)
-          parsed, options = Anthropic::Skills::VersionCreateParams.dump_request(params)
+          parsed, options = Anthropic::Skills::VersionCreateParams.dump_request(params, :skill_id)
           header_params = {workspace_id: "anthropic-workspace-id"}
           @client.request(
             span_name: Anthropic::Internal::Tracing::SpanName::SKILLS_VERSIONS_CREATE,
@@ -72,7 +72,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Skills::VersionRetrieveParams
         def retrieve(version, params)
-          parsed, options = Anthropic::Skills::VersionRetrieveParams.dump_request(params)
+          parsed, options = Anthropic::Skills::VersionRetrieveParams.dump_request(params, :version)
           skill_id =
             parsed.delete(:skill_id) do
               raise ArgumentError.new("missing required path argument #{_1}")
@@ -114,7 +114,7 @@ module Anthropic
         # @see Anthropic::Models::Skills::VersionListParams
         def list(skill_id, params = {})
           query_params = [:limit, :page]
-          parsed, options = Anthropic::Skills::VersionListParams.dump_request(params)
+          parsed, options = Anthropic::Skills::VersionListParams.dump_request(params, :skill_id)
           query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
           @client.request(
             span_name: Anthropic::Internal::Tracing::SpanName::SKILLS_VERSIONS_LIST,
@@ -153,7 +153,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Skills::VersionDeleteParams
         def delete(version, params)
-          parsed, options = Anthropic::Skills::VersionDeleteParams.dump_request(params)
+          parsed, options = Anthropic::Skills::VersionDeleteParams.dump_request(params, :version)
           skill_id =
             parsed.delete(:skill_id) do
               raise ArgumentError.new("missing required path argument #{_1}")

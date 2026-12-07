@@ -83,7 +83,8 @@ module Anthropic
             # Body param: ID of a user profile to attach to the Workspace. Every inference
             # request through the Workspace must then name this user profile; the API rejects
             # a request that names none or a different one. The user profile can't be replaced
-            # or removed later; only deleting the user profile clears it.
+            # or removed later, and it can't be deleted until every Workspace that has it is
+            # archived.
             user_profile_id: nil,
             # Header param: Optional header to specify the beta version(s) you want to use.
             betas: nil,
@@ -168,9 +169,10 @@ module Anthropic
             # Body param: ID of a user profile to attach to the Workspace. Every inference
             # request through the Workspace must then name this user profile; the API rejects
             # a request that names none or a different one. Once set, it can't be replaced or
-            # removed (sending the same ID again changes nothing); only deleting the user
-            # profile clears it. It can't be set on a Workspace whose External Key isn't bound
-            # to this user profile. The default Workspace can't have a user profile.
+            # removed (sending the same ID again changes nothing), and the user profile can't
+            # be deleted until every Workspace that has it is archived. It can't be set on a
+            # Workspace whose External Key isn't bound to this user profile. The default
+            # Workspace can't have a user profile.
             user_profile_id: nil,
             # Header param: Optional. Send `efs-2026-10-01` in this header to use this
             # endpoint's beta features: additional parameters, accepted values and response
@@ -189,6 +191,7 @@ module Anthropic
               include_archived: T::Boolean,
               include_default: T::Boolean,
               limit: Integer,
+              user_profile_ids: T::Array[String],
               betas:
                 T::Array[T.any(Anthropic::AnthropicBeta::OrSymbol, String)],
               request_options: Anthropic::RequestOptions::OrHash
@@ -219,6 +222,10 @@ module Anthropic
             #
             # Defaults to `20`. Ranges from `1` to `1000`.
             limit: nil,
+            # Query param: Only the Workspaces with one of these user profiles (`uprof_...`)
+            # attached. At most 10 IDs. `before_id` isn't accepted with this filter; page
+            # forward with `after_id`.
+            user_profile_ids: nil,
             # Header param: Optional. Send `efs-2026-10-01` in this header to use this
             # endpoint's beta features: additional parameters, accepted values and response
             # fields.

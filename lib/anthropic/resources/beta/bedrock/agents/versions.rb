@@ -29,7 +29,8 @@ module Anthropic
             # @see Anthropic::Models::Beta::Bedrock::Agents::BedrockVersionListParams
             def list(agent_id, params = {})
               query_params = [:limit, :page]
-              parsed, options = Anthropic::Beta::Bedrock::Agents::BedrockVersionListParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Bedrock::Agents::BedrockVersionListParams.dump_request(params, :agent_id)
               query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true", bedrock: "true"},

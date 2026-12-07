@@ -27,7 +27,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Organization::RBACGroups::MemberListParams
           def list(rbac_group_id, params = {})
-            parsed, options = Anthropic::Organization::RBACGroups::MemberListParams.dump_request(params)
+            parsed, options =
+              Anthropic::Organization::RBACGroups::MemberListParams.dump_request(params, :rbac_group_id)
             query = Anthropic::Internal::Util.encode_query_params(parsed)
             @client.request(
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_RBAC_GROUPS_MEMBERS_LIST,
@@ -64,7 +65,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Organization::RBACGroups::MemberAddParams
           def add(rbac_group_id, params)
-            parsed, options = Anthropic::Organization::RBACGroups::MemberAddParams.dump_request(params)
+            parsed, options =
+              Anthropic::Organization::RBACGroups::MemberAddParams.dump_request(params, :rbac_group_id)
             @client.request(
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_RBAC_GROUPS_MEMBERS_ADD,
               span_attributes: {"anthropic.organization.rbac_group.id" => rbac_group_id},
@@ -99,7 +101,10 @@ module Anthropic
           #
           # @see Anthropic::Models::Organization::RBACGroups::MemberRemoveParams
           def remove(user_id, params)
-            parsed, options = Anthropic::Organization::RBACGroups::MemberRemoveParams.dump_request(params)
+            parsed, options = Anthropic::Organization::RBACGroups::MemberRemoveParams.dump_request(
+              params,
+              :user_id
+            )
             rbac_group_id =
               parsed.delete(:rbac_group_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")

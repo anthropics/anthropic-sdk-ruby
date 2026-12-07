@@ -50,7 +50,10 @@ module Anthropic
             def list(plugin_id, params = {})
               query_params = [:limit, :organization_id, :page, :target_type]
               parsed, options =
-                Anthropic::Beta::Organization::Plugins::InstallationSettingListParams.dump_request(params)
+                Anthropic::Beta::Organization::Plugins::InstallationSettingListParams.dump_request(
+                  params,
+                  :plugin_id
+                )
               query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true"},
@@ -117,7 +120,10 @@ module Anthropic
             # @see Anthropic::Models::Beta::Organization::Plugins::InstallationSettingRemoveParams
             def remove(target, params)
               parsed, options =
-                Anthropic::Beta::Organization::Plugins::InstallationSettingRemoveParams.dump_request(params)
+                Anthropic::Beta::Organization::Plugins::InstallationSettingRemoveParams.dump_request(
+                  params,
+                  :target
+                )
               plugin_id =
                 parsed.delete(:plugin_id) do
                   raise ArgumentError.new("missing required path argument #{_1}")
@@ -184,7 +190,10 @@ module Anthropic
             # @see Anthropic::Models::Beta::Organization::Plugins::InstallationSettingSetParams
             def set(target, params)
               parsed, options =
-                Anthropic::Beta::Organization::Plugins::InstallationSettingSetParams.dump_request(params)
+                Anthropic::Beta::Organization::Plugins::InstallationSettingSetParams.dump_request(
+                  params,
+                  :target
+                )
               plugin_id =
                 parsed.delete(:plugin_id) do
                   raise ArgumentError.new("missing required path argument #{_1}")

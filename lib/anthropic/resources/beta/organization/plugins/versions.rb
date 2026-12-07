@@ -63,7 +63,8 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Organization::Plugins::VersionCreateParams
             def create(plugin_id, params)
-              parsed, options = Anthropic::Beta::Organization::Plugins::VersionCreateParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::Plugins::VersionCreateParams.dump_request(params, :plugin_id)
               header_params = {betas: "anthropic-beta"}
               @client.request(
                 qualifiers: {beta: "true"},
@@ -119,12 +120,13 @@ module Anthropic
             # @see Anthropic::Models::Beta::Organization::Plugins::VersionRetrieveParams
             def retrieve(version, params)
               query_params = [:organization_id]
-              parsed, options = Anthropic::Beta::Organization::Plugins::VersionRetrieveParams.dump_request(params)
-              query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
+              parsed, options =
+                Anthropic::Beta::Organization::Plugins::VersionRetrieveParams.dump_request(params, :version)
               plugin_id =
                 parsed.delete(:plugin_id) do
                   raise ArgumentError.new("missing required path argument #{_1}")
                 end
+              query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true"},
                 span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_PLUGINS_VERSIONS_RETRIEVE,
@@ -182,7 +184,8 @@ module Anthropic
             # @see Anthropic::Models::Beta::Organization::Plugins::VersionListParams
             def list(plugin_id, params = {})
               query_params = [:limit, :organization_id, :page]
-              parsed, options = Anthropic::Beta::Organization::Plugins::VersionListParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::Plugins::VersionListParams.dump_request(params, :plugin_id)
               query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true"},
@@ -257,12 +260,13 @@ module Anthropic
             # @see Anthropic::Models::Beta::Organization::Plugins::VersionDownloadParams
             def download(version, params)
               query_params = [:organization_id]
-              parsed, options = Anthropic::Beta::Organization::Plugins::VersionDownloadParams.dump_request(params)
-              query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
+              parsed, options =
+                Anthropic::Beta::Organization::Plugins::VersionDownloadParams.dump_request(params, :version)
               plugin_id =
                 parsed.delete(:plugin_id) do
                   raise ArgumentError.new("missing required path argument #{_1}")
                 end
+              query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true"},
                 span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_PLUGINS_VERSIONS_DOWNLOAD,

@@ -33,12 +33,15 @@ module Anthropic
               def list(thread_id, params)
                 query_params = [:limit, :page]
                 parsed, options =
-                  Anthropic::Beta::Bedrock::Sessions::Threads::BedrockEventListParams.dump_request(params)
-                query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
+                  Anthropic::Beta::Bedrock::Sessions::Threads::BedrockEventListParams.dump_request(
+                    params,
+                    :thread_id
+                  )
                 session_id =
                   parsed.delete(:session_id) do
                     raise ArgumentError.new("missing required path argument #{_1}")
                   end
+                query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
                 @client.request(
                   qualifiers: {beta: "true", bedrock: "true"},
                   span_name: Anthropic::Internal::Tracing::SpanName::SESSIONS_THREADS_EVENTS_LIST,
@@ -82,12 +85,15 @@ module Anthropic
               def stream_events(thread_id, params)
                 query_params = [:event_deltas]
                 parsed, options =
-                  Anthropic::Beta::Bedrock::Sessions::Threads::BedrockEventStreamParams.dump_request(params)
-                query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
+                  Anthropic::Beta::Bedrock::Sessions::Threads::BedrockEventStreamParams.dump_request(
+                    params,
+                    :thread_id
+                  )
                 session_id =
                   parsed.delete(:session_id) do
                     raise ArgumentError.new("missing required path argument #{_1}")
                   end
+                query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
                 @client.request(
                   qualifiers: {beta: "true", bedrock: "true"},
                   span_name: Anthropic::Internal::Tracing::SpanName::SESSIONS_THREADS_EVENTS_STREAM,

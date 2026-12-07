@@ -23,7 +23,10 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::DeploymentRunRetrieveParams
         def retrieve(deployment_run_id, params = {})
-          parsed, options = Anthropic::Beta::DeploymentRunRetrieveParams.dump_request(params)
+          parsed, options = Anthropic::Beta::DeploymentRunRetrieveParams.dump_request(
+            params,
+            :deployment_run_id
+          )
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::DEPLOYMENT_RUNS_RETRIEVE,

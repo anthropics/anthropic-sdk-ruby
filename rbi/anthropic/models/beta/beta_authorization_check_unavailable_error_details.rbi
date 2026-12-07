@@ -19,7 +19,8 @@ module Anthropic
         attr_accessor :error_code
 
         # One of the organization's approvals from Anthropic could not be read right now,
-        # so nothing was done. Retry after the `Retry-After` delay.
+        # so nothing was done. Retry, after the `Retry-After` delay if the response gives
+        # one.
         sig { params(error_code: Symbol).returns(T.attached_class) }
         def self.new(error_code: :authorization_check_unavailable)
         end

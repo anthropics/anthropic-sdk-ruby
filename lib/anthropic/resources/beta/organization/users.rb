@@ -48,7 +48,7 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::UserUpdateParams
           def update(user_id, params)
-            parsed, options = Anthropic::Beta::Organization::UserUpdateParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Organization::UserUpdateParams.dump_request(params, :user_id)
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_USERS_UPDATE,
@@ -180,7 +180,7 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::UserSignOutParams
           def sign_out(user_id, params = {})
-            parsed, options = Anthropic::Beta::Organization::UserSignOutParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Organization::UserSignOutParams.dump_request(params, :user_id)
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_USERS_SIGN_OUT,

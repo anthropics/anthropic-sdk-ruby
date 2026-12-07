@@ -438,6 +438,8 @@ end
 
 Get the current parameter of the runner. You can inspect `#params` to see what was the previous request parameter that resulted in the current response.
 
+`runner.params[:messages]` holds the conversation so far, tool calls and results included. The runner copies the `messages` array you create it with or assign with `runner.params = …`, so your own array stays as it was.
+
 And by modifying `#params`, you can customize the next request parameters as well.
 
 ```ruby

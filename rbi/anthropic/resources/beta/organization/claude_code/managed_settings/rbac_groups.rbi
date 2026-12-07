@@ -155,8 +155,8 @@ module Anthropic
                 # Path param: The RBAC Group's ID, prefixed `rbac_group_`.
                 rbac_group_id,
                 # Body param: The whole settings document, a JSON object of Claude Code managed
-                # settings. It replaces any stored document. At most 1 MiB as the server stores
-                # it, which can be larger than the request body.
+                # settings. It replaces any stored document. At most 1 MiB, measured as compact
+                # JSON with non-ASCII characters written as Unicode escapes.
                 settings:,
                 # Header param: This endpoint is in beta: requests must send
                 # `ce-claude-code-managed-settings-2026-10-06` in this header.

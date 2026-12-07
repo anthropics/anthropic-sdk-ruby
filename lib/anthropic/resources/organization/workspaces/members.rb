@@ -19,7 +19,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Organization::Workspaces::MemberRetrieveParams
           def retrieve(user_id, params)
-            parsed, options = Anthropic::Organization::Workspaces::MemberRetrieveParams.dump_request(params)
+            parsed, options =
+              Anthropic::Organization::Workspaces::MemberRetrieveParams.dump_request(params, :user_id)
             workspace_id =
               parsed.delete(:workspace_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
@@ -57,7 +58,10 @@ module Anthropic
           #
           # @see Anthropic::Models::Organization::Workspaces::MemberUpdateParams
           def update(user_id, params)
-            parsed, options = Anthropic::Organization::Workspaces::MemberUpdateParams.dump_request(params)
+            parsed, options = Anthropic::Organization::Workspaces::MemberUpdateParams.dump_request(
+              params,
+              :user_id
+            )
             workspace_id =
               parsed.delete(:workspace_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
@@ -99,7 +103,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Organization::Workspaces::MemberListParams
           def list(workspace_id, params = {})
-            parsed, options = Anthropic::Organization::Workspaces::MemberListParams.dump_request(params)
+            parsed, options =
+              Anthropic::Organization::Workspaces::MemberListParams.dump_request(params, :workspace_id)
             query = Anthropic::Internal::Util.encode_query_params(parsed)
             @client.request(
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_WORKSPACES_MEMBERS_LIST,
@@ -134,7 +139,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Organization::Workspaces::MemberAddParams
           def add(workspace_id, params)
-            parsed, options = Anthropic::Organization::Workspaces::MemberAddParams.dump_request(params)
+            parsed, options =
+              Anthropic::Organization::Workspaces::MemberAddParams.dump_request(params, :workspace_id)
             @client.request(
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_WORKSPACES_MEMBERS_ADD,
               span_attributes: {"anthropic.organization.workspace.id" => workspace_id},
@@ -164,7 +170,10 @@ module Anthropic
           #
           # @see Anthropic::Models::Organization::Workspaces::MemberRemoveParams
           def remove(user_id, params)
-            parsed, options = Anthropic::Organization::Workspaces::MemberRemoveParams.dump_request(params)
+            parsed, options = Anthropic::Organization::Workspaces::MemberRemoveParams.dump_request(
+              params,
+              :user_id
+            )
             workspace_id =
               parsed.delete(:workspace_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")

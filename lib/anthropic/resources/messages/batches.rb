@@ -79,7 +79,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Messages::BatchRetrieveParams
         def retrieve(message_batch_id, params = {})
-          parsed, options = Anthropic::Messages::BatchRetrieveParams.dump_request(params)
+          parsed, options = Anthropic::Messages::BatchRetrieveParams.dump_request(params, :message_batch_id)
           @client.request(
             span_name: Anthropic::Internal::Tracing::SpanName::MESSAGES_BATCHES_RETRIEVE,
             span_attributes: {"anthropic.message.batch.id" => message_batch_id},
@@ -163,7 +163,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Messages::BatchDeleteParams
         def delete(message_batch_id, params = {})
-          parsed, options = Anthropic::Messages::BatchDeleteParams.dump_request(params)
+          parsed, options = Anthropic::Messages::BatchDeleteParams.dump_request(params, :message_batch_id)
           @client.request(
             span_name: Anthropic::Internal::Tracing::SpanName::MESSAGES_BATCHES_DELETE,
             span_attributes: {"anthropic.message.batch.id" => message_batch_id},
@@ -207,7 +207,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Messages::BatchCancelParams
         def cancel(message_batch_id, params = {})
-          parsed, options = Anthropic::Messages::BatchCancelParams.dump_request(params)
+          parsed, options = Anthropic::Messages::BatchCancelParams.dump_request(params, :message_batch_id)
           @client.request(
             span_name: Anthropic::Internal::Tracing::SpanName::MESSAGES_BATCHES_CANCEL,
             span_attributes: {"anthropic.message.batch.id" => message_batch_id},
@@ -248,7 +248,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Messages::BatchResultsParams
         def results_streaming(message_batch_id, params = {})
-          parsed, options = Anthropic::Messages::BatchResultsParams.dump_request(params)
+          parsed, options = Anthropic::Messages::BatchResultsParams.dump_request(params, :message_batch_id)
           @client.request(
             span_name: Anthropic::Internal::Tracing::SpanName::MESSAGES_BATCHES_RESULTS,
             span_attributes: {"anthropic.message.batch.id" => message_batch_id},

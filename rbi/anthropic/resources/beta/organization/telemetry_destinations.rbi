@@ -18,7 +18,7 @@ module Anthropic
           # destinations, including disabled ones.
           #
           # See the
-          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#add-a-destination)
+          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#add-a-destination)
           # to learn more about adding a destination.
           sig do
             params(
@@ -81,7 +81,7 @@ module Anthropic
           # Read a destination's configuration, state, and most recent delivery results.
           #
           # See the
-          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#delivery-and-health)
+          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health)
           # to learn how the API delivers spans and when it disables a destination.
           sig do
             params(
@@ -114,7 +114,7 @@ module Anthropic
           # update.
           #
           # See the
-          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#delivery-and-health)
+          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health)
           # to learn more about changing a destination.
           sig do
             params(
@@ -198,7 +198,7 @@ module Anthropic
           # cover given workspaces.
           #
           # See the
-          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#set-up-api-tracing)
+          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api)
           # to learn more about destinations.
           sig do
             params(
@@ -244,7 +244,7 @@ module Anthropic
           # destination can't be read, listed, or restored.
           #
           # See the
-          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#delivery-and-health)
+          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health)
           # to learn more about managing a destination.
           sig do
             params(

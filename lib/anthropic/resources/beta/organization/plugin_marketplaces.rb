@@ -37,7 +37,11 @@ module Anthropic
           # @see Anthropic::Models::Beta::Organization::PluginMarketplaceRetrieveParams
           def retrieve(marketplace_id, params = {})
             query_params = [:organization_id]
-            parsed, options = Anthropic::Beta::Organization::PluginMarketplaceRetrieveParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::PluginMarketplaceRetrieveParams.dump_request(
+                params,
+                :marketplace_id
+              )
             query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},
@@ -90,7 +94,11 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::PluginMarketplaceUpdateParams
           def update(marketplace_id, params)
-            parsed, options = Anthropic::Beta::Organization::PluginMarketplaceUpdateParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::PluginMarketplaceUpdateParams.dump_request(
+                params,
+                :marketplace_id
+              )
             header_params = {betas: "anthropic-beta"}
             @client.request(
               qualifiers: {beta: "true"},

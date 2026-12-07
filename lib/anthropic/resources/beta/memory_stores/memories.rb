@@ -32,7 +32,8 @@ module Anthropic
           def create(memory_store_id, params)
             query_params = [:view]
             header_params = {betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"}
-            parsed, options = Anthropic::Beta::MemoryStores::MemoryCreateParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::MemoryStores::MemoryCreateParams.dump_request(params, :memory_store_id)
             query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},
@@ -75,12 +76,15 @@ module Anthropic
           # @see Anthropic::Models::Beta::MemoryStores::MemoryRetrieveParams
           def retrieve(memory_id, params)
             query_params = [:view]
-            parsed, options = Anthropic::Beta::MemoryStores::MemoryRetrieveParams.dump_request(params)
-            query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
+            parsed, options = Anthropic::Beta::MemoryStores::MemoryRetrieveParams.dump_request(
+              params,
+              :memory_id
+            )
             memory_store_id =
               parsed.delete(:memory_store_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
               end
+            query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::MEMORY_STORES_MEMORIES_RETRIEVE,
@@ -133,12 +137,15 @@ module Anthropic
           def update(memory_id, params)
             query_params = [:view]
             header_params = {betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"}
-            parsed, options = Anthropic::Beta::MemoryStores::MemoryUpdateParams.dump_request(params)
-            query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
+            parsed, options = Anthropic::Beta::MemoryStores::MemoryUpdateParams.dump_request(
+              params,
+              :memory_id
+            )
             memory_store_id =
               parsed.delete(:memory_store_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
               end
+            query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::MEMORY_STORES_MEMORIES_UPDATE,
@@ -188,7 +195,10 @@ module Anthropic
           # @see Anthropic::Models::Beta::MemoryStores::MemoryListParams
           def list(memory_store_id, params = {})
             query_params = [:depth, :limit, :page, :path_prefix, :view]
-            parsed, options = Anthropic::Beta::MemoryStores::MemoryListParams.dump_request(params)
+            parsed, options = Anthropic::Beta::MemoryStores::MemoryListParams.dump_request(
+              params,
+              :memory_store_id
+            )
             query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},
@@ -234,12 +244,15 @@ module Anthropic
           # @see Anthropic::Models::Beta::MemoryStores::MemoryDeleteParams
           def delete(memory_id, params)
             query_params = [:expected_content_sha256]
-            parsed, options = Anthropic::Beta::MemoryStores::MemoryDeleteParams.dump_request(params)
-            query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
+            parsed, options = Anthropic::Beta::MemoryStores::MemoryDeleteParams.dump_request(
+              params,
+              :memory_id
+            )
             memory_store_id =
               parsed.delete(:memory_store_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
               end
+            query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::MEMORY_STORES_MEMORIES_DELETE,

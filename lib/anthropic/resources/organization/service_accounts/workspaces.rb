@@ -38,7 +38,11 @@ module Anthropic
           #
           # @see Anthropic::Models::Organization::ServiceAccounts::WorkspaceListParams
           def list(service_account_id, params = {})
-            parsed, options = Anthropic::Organization::ServiceAccounts::WorkspaceListParams.dump_request(params)
+            parsed, options =
+              Anthropic::Organization::ServiceAccounts::WorkspaceListParams.dump_request(
+                params,
+                :service_account_id
+              )
             query = Anthropic::Internal::Util.encode_query_params(parsed)
             @client.request(
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_SERVICE_ACCOUNTS_WORKSPACES_LIST,
@@ -83,7 +87,11 @@ module Anthropic
           #
           # @see Anthropic::Models::Organization::ServiceAccounts::WorkspaceAddParams
           def add(service_account_id, params)
-            parsed, options = Anthropic::Organization::ServiceAccounts::WorkspaceAddParams.dump_request(params)
+            parsed, options =
+              Anthropic::Organization::ServiceAccounts::WorkspaceAddParams.dump_request(
+                params,
+                :service_account_id
+              )
             @client.request(
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_SERVICE_ACCOUNTS_WORKSPACES_ADD,
               span_attributes: {"anthropic.organization.service_account.id" => service_account_id},
@@ -126,7 +134,11 @@ module Anthropic
           #
           # @see Anthropic::Models::Organization::ServiceAccounts::WorkspaceRemoveParams
           def remove(workspace_id, params)
-            parsed, options = Anthropic::Organization::ServiceAccounts::WorkspaceRemoveParams.dump_request(params)
+            parsed, options =
+              Anthropic::Organization::ServiceAccounts::WorkspaceRemoveParams.dump_request(
+                params,
+                :workspace_id
+              )
             service_account_id =
               parsed.delete(:service_account_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")

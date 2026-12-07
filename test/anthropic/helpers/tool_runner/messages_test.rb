@@ -769,6 +769,50 @@ class Anthropic::Test::Helpers::ToolRunner::MessagesTest < Minitest::Test
     )
   end
 
+  def test_runners_created_from_the_same_params_do_not_share_messages
+    bodies = stub_responses_capturing_bodies(
+      calculator_tool_use_response(id: "msg_1", tool_id: "tool_1"),
+      text_response(id: "msg_2", text: "10 + 5 = 15"),
+      calculator_tool_use_response(id: "msg_3", tool_id: "tool_2"),
+      text_response(id: "msg_4", text: "10 + 5 = 15")
+    )
+    params = {**basic_params, thread: false}
+
+    runners = Array.new(2) { @client.beta.messages.tool_runner(params) }
+    runners.each { |runner| runner.each_message { _1 } }
+
+    assert_equal([1, 3, 1, 3], bodies.map { _1[:messages].length })
+    assert_equal(basic_params[:messages], params[:messages])
+    assert_equal([3, 3], runners.map { _1.params[:messages].length })
+  end
+
+  def test_frozen_messages_are_accepted
+    stub_responses(
+      calculator_tool_use_response(id: "msg_1", tool_id: "tool_1"),
+      text_response(id: "msg_2", text: "10 + 5 = 15")
+    )
+
+    messages = collect_messages({**basic_params, messages: basic_params[:messages].freeze})
+
+    assert_equal(%w[msg_1 msg_2], messages.map(&:id))
+  end
+
+  def test_messages_assigned_to_params_are_not_appended_to
+    bodies = stub_responses_capturing_bodies(
+      calculator_tool_use_response(id: "msg_1", tool_id: "tool_1"),
+      text_response(id: "msg_2", text: "10 + 5 = 15")
+    )
+    messages = basic_params[:messages]
+
+    runner = @client.beta.messages.tool_runner({**basic_params, thread: false, messages: []})
+    runner.params = {**runner.params, messages:}
+    runner.each_message { _1 }
+
+    assert_equal([1, 3], bodies.map { _1[:messages].length })
+    assert_equal(basic_params[:messages], messages)
+    assert_equal(3, runner.params[:messages].length)
+  end
+
   SERVER_CONTAINER = {id: "cntr_server", expires_at: "2025-01-01T00:00:00Z"}.freeze
 
   def container_hop_bodies(params, container: SERVER_CONTAINER)

@@ -49,6 +49,7 @@ module Anthropic
           # @raise [Anthropic::Models::Beta::Organization::BetaInvalidStorageARNError]
           # @raise [Anthropic::Models::Organization::KeyProfileMismatchError]
           # @raise [Anthropic::Models::Beta::BetaOrganizationNotEligibleError]
+          # @raise [Anthropic::Models::Beta::Organization::BetaStorageCapacityReachedError]
           # @raise [Anthropic::Models::Beta::Organization::BetaStorageNotAttachableError]
           # @raise [Anthropic::Models::Organization::StorageProfileMismatchError]
           # @raise [Anthropic::Models::Beta::Organization::BetaStorageVerificationFailedError]
@@ -98,7 +99,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::WorkspaceRetrieveParams
           def retrieve(workspace_id, params = {})
-            parsed, options = Anthropic::Beta::Organization::WorkspaceRetrieveParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::WorkspaceRetrieveParams.dump_request(params, :workspace_id)
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_WORKSPACES_RETRIEVE,
@@ -150,6 +152,7 @@ module Anthropic
           # @raise [Anthropic::Models::Organization::KeyProfileMismatchError]
           # @raise [Anthropic::Models::Beta::BetaOrganizationNotEligibleError]
           # @raise [Anthropic::Models::Beta::Organization::BetaStorageAttachLimitReachedError]
+          # @raise [Anthropic::Models::Beta::Organization::BetaStorageCapacityReachedError]
           # @raise [Anthropic::Models::Beta::Organization::BetaStorageNotAttachableError]
           # @raise [Anthropic::Models::Organization::StorageProfileMismatchError]
           # @raise [Anthropic::Models::Beta::Organization::BetaStorageProfileStillRequiredError]
@@ -169,7 +172,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::WorkspaceUpdateParams
           def update(workspace_id, params = {})
-            parsed, options = Anthropic::Beta::Organization::WorkspaceUpdateParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::WorkspaceUpdateParams.dump_request(params, :workspace_id)
             header_params = {betas: "anthropic-beta"}
             @client.request(
               qualifiers: {beta: "true"},
@@ -190,7 +194,7 @@ module Anthropic
           # Some parameter documentations has been truncated, see
           # {Anthropic::Models::Beta::Organization::WorkspaceListParams} for more details.
           #
-          # @overload list(after_id: nil, before_id: nil, ids: nil, include_archived: nil, include_default: nil, limit: nil, betas: nil, request_options: {})
+          # @overload list(after_id: nil, before_id: nil, ids: nil, include_archived: nil, include_default: nil, limit: nil, user_profile_ids: nil, betas: nil, request_options: {})
           #
           # @param after_id [String] Query param: ID of the object to use as a cursor for pagination. When provided,
           #
@@ -204,6 +208,8 @@ module Anthropic
           #
           # @param limit [Integer] Query param: Number of items to return per page.
           #
+          # @param user_profile_ids [Array<String>] Query param: Only the Workspaces with one of these user profiles (`uprof_...`) a
+          #
           # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional. Send `efs-2026-10-01` in this header to use this endpoin
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
@@ -212,14 +218,15 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::WorkspaceListParams
           def list(params = {})
-            query_params = [:after_id, :before_id, :ids, :include_archived, :include_default, :limit]
+            query_params =
+              [:after_id, :before_id, :ids, :include_archived, :include_default, :limit, :user_profile_ids]
             parsed, options = Anthropic::Beta::Organization::WorkspaceListParams.dump_request(params)
             query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_WORKSPACES_LIST,
               span_route: "/v1/organizations/workspaces",
-              span_query: %w[after_id before_id ids include_archived include_default limit],
+              span_query: %w[after_id before_id ids include_archived include_default limit user_profile_ids],
               method: :get,
               path: "v1/organizations/workspaces",
               query: query,
@@ -251,7 +258,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::WorkspaceArchiveParams
           def archive(workspace_id, params = {})
-            parsed, options = Anthropic::Beta::Organization::WorkspaceArchiveParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::WorkspaceArchiveParams.dump_request(params, :workspace_id)
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_WORKSPACES_ARCHIVE,

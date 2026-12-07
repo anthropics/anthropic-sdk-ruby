@@ -17,15 +17,6 @@ module Anthropic
         #   @return [Symbol, Anthropic::Models::Beta::UserProfileCreateParams::AccessType, nil]
         optional :access_type, enum: -> { Anthropic::Beta::UserProfileCreateParams::AccessType }
 
-        # @!attribute external_id
-        #   Platform's own identifier for this user. Not enforced unique. Maximum 255
-        #   characters. Legacy field, accepted only under the `user-profiles-2026-03-24` and
-        #   `user-profiles-2026-08-18` beta headers; without one of them, send
-        #   `external_user_details.reference_id`.
-        #
-        #   @return [String, nil]
-        optional :external_id, String, nil?: true
-
         # @!attribute external_user_details
         #   Details about the entity this profile represents, as the platform states them.
         #   Every field is optional. Not accepted under the legacy
@@ -35,17 +26,6 @@ module Anthropic
         #
         #   @return [Anthropic::Models::Beta::BetaUserProfileExternalUserDetailsParams, nil]
         optional :external_user_details, -> { Anthropic::Beta::BetaUserProfileExternalUserDetailsParams }
-
-        # @!attribute external_user_onboarded_at
-        #   When the entity this profile represents opened its account with the platform, in
-        #   RFC 3339 format: for an `application` profile, when the end-user signed up; for
-        #   a `passthrough` profile, when the company became the platform's customer. Must
-        #   be a complete timestamp no more than 1 minute in the future. Optional. Legacy
-        #   field, accepted only under the `user-profiles-2026-08-18` beta header; without a
-        #   legacy header, send `external_user_details.onboarded_at`.
-        #
-        #   @return [Time, nil]
-        optional :external_user_onboarded_at, Time
 
         # @!attribute metadata
         #   Free-form key-value data to attach to this user profile. Maximum 16 keys, with
@@ -64,6 +44,18 @@ module Anthropic
         #   @return [String, nil]
         optional :name, String, nil?: true
 
+        # @!attribute policy_attestations
+        #   Policy attestations to record on the new profile, keyed by attestation key (for
+        #   example `efs_edc_20261119`). Each value says how the platform established the
+        #   attestation. A key sent with `null` records nothing. Keys must be attestation
+        #   keys that Anthropic has published; any other key is rejected. Needs the
+        #   `platform-efs-attestation-2026-11-05` beta header, and only platforms that
+        #   Anthropic has approved for this can send it.
+        #
+        #   @return [Hash{Symbol=>Anthropic::Models::Beta::BetaUserProfilePolicyAttestationListMatch, Anthropic::Models::Beta::BetaUserProfilePolicyAttestationDefinition, nil}, nil]
+        optional :policy_attestations,
+                 -> { Anthropic::Internal::Type::HashOf[union: Anthropic::Beta::BetaUserProfilePolicyAttestationParams, nil?: true] }
+
         # @!attribute betas
         #   Optional header to specify the beta version(s) you want to use.
         #
@@ -81,21 +73,19 @@ module Anthropic
         #   @return [String, nil]
         optional :workspace_id, String
 
-        # @!method initialize(access_type: nil, external_id: nil, external_user_details: nil, external_user_onboarded_at: nil, metadata: nil, name: nil, betas: nil, workspace_id: nil, request_options: {})
+        # @!method initialize(access_type: nil, external_user_details: nil, metadata: nil, name: nil, policy_attestations: nil, betas: nil, workspace_id: nil, request_options: {})
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::UserProfileCreateParams} for more details.
         #
         #   @param access_type [Symbol, Anthropic::Models::Beta::UserProfileCreateParams::AccessType] How the platform uses the API for this entity. `application` (default): the prof
         #
-        #   @param external_id [String, nil] Platform's own identifier for this user. Not enforced unique. Maximum 255 charac
-        #
         #   @param external_user_details [Anthropic::Models::Beta::BetaUserProfileExternalUserDetailsParams] Details about the entity this profile represents, as the platform states them. E
-        #
-        #   @param external_user_onboarded_at [Time] When the entity this profile represents opened its account with the platform, in
         #
         #   @param metadata [Hash{Symbol=>String}] Free-form key-value data to attach to this user profile. Maximum 16 keys, with k
         #
         #   @param name [String, nil] Optional for all profiles. Real-world name of the entity this profile represents
+        #
+        #   @param policy_attestations [Hash{Symbol=>Anthropic::Models::Beta::BetaUserProfilePolicyAttestationListMatch, Anthropic::Models::Beta::BetaUserProfilePolicyAttestationDefinition, nil}] Policy attestations to record on the new profile, keyed by attestation key (for
         #
         #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
         #

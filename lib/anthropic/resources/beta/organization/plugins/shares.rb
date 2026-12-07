@@ -50,7 +50,8 @@ module Anthropic
             # @see Anthropic::Models::Beta::Organization::Plugins::ShareListParams
             def list(plugin_id, params = {})
               query_params = [:limit, :organization_id, :page, :target_type]
-              parsed, options = Anthropic::Beta::Organization::Plugins::ShareListParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::Plugins::ShareListParams.dump_request(params, :plugin_id)
               query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true"},

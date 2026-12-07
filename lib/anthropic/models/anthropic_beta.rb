@@ -127,6 +127,8 @@ module Anthropic
 
       variant const: -> { Anthropic::Models::AnthropicBeta::GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01 }
 
+      variant const: -> { Anthropic::Models::AnthropicBeta::PLATFORM_EFS_ATTESTATION_2026_11_05 }
+
       variant const: -> { Anthropic::Models::AnthropicBeta::USER_PROFILES_BILLING_2026_10_01 }
 
       variant String
@@ -213,6 +215,7 @@ module Anthropic
       CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06 = :"ce-claude-code-managed-settings-2026-10-06"
       EFS_2026_10_01 = :"efs-2026-10-01"
       GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01 = :"google-managed-data-controls-2026-09-01"
+      PLATFORM_EFS_ATTESTATION_2026_11_05 = :"platform-efs-attestation-2026-11-05"
       USER_PROFILES_BILLING_2026_10_01 = :"user-profiles-billing-2026-10-01"
 
       # @!endgroup

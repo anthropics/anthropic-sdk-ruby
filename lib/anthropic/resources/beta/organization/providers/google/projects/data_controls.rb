@@ -30,7 +30,10 @@ module Anthropic
                 # @see Anthropic::Models::Beta::Organization::Providers::Google::Projects::DataControlRetrieveParams
                 def retrieve(project_number, params = {})
                   parsed, options =
-                    Anthropic::Beta::Organization::Providers::Google::Projects::DataControlRetrieveParams.dump_request(params)
+                    Anthropic::Beta::Organization::Providers::Google::Projects::DataControlRetrieveParams.dump_request(
+                      params,
+                      :project_number
+                    )
                   @client.request(
                     qualifiers: {beta: "true"},
                     span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_PROVIDERS_GOOGLE_PROJECTS_DATA_CONTROLS_RETRIEVE,
@@ -93,7 +96,10 @@ module Anthropic
                 # @see Anthropic::Models::Beta::Organization::Providers::Google::Projects::DataControlUpdateParams
                 def update(project_number, params = {})
                   parsed, options =
-                    Anthropic::Beta::Organization::Providers::Google::Projects::DataControlUpdateParams.dump_request(params)
+                    Anthropic::Beta::Organization::Providers::Google::Projects::DataControlUpdateParams.dump_request(
+                      params,
+                      :project_number
+                    )
                   header_params = {betas: "anthropic-beta"}
                   @client.request(
                     qualifiers: {beta: "true"},

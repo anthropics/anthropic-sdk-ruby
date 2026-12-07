@@ -28,7 +28,7 @@ module Anthropic
           # a delivery has succeeded since this failure.
           #
           # See the
-          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#delivery-errors)
+          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-errors)
           # to learn the likely cause of each error.
           sig { returns(T.nilable(String)) }
           attr_accessor :last_error
@@ -51,7 +51,7 @@ module Anthropic
           # latest deliveries.
           #
           # See the
-          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#delivery-and-health)
+          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health)
           # to learn how the API delivers spans and when it disables a destination.
           sig do
             params(
@@ -76,7 +76,7 @@ module Anthropic
             # a delivery has succeeded since this failure.
             #
             # See the
-            # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#delivery-errors)
+            # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-errors)
             # to learn the likely cause of each error.
             last_error:,
             # Time of the failure that `last_error` describes. Changes together with

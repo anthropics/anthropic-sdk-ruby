@@ -73,7 +73,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::TunnelRetrieveParams
         def retrieve(tunnel_id, params = {})
-          parsed, options = Anthropic::Beta::TunnelRetrieveParams.dump_request(params)
+          parsed, options = Anthropic::Beta::TunnelRetrieveParams.dump_request(params, :tunnel_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::TUNNELS_RETRIEVE,
@@ -164,7 +164,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::TunnelArchiveParams
         def archive(tunnel_id, params = {})
-          parsed, options = Anthropic::Beta::TunnelArchiveParams.dump_request(params)
+          parsed, options = Anthropic::Beta::TunnelArchiveParams.dump_request(params, :tunnel_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::TUNNELS_ARCHIVE,
@@ -205,7 +205,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::TunnelRevealTokenParams
         def reveal_token(tunnel_id, params = {})
-          parsed, options = Anthropic::Beta::TunnelRevealTokenParams.dump_request(params)
+          parsed, options = Anthropic::Beta::TunnelRevealTokenParams.dump_request(params, :tunnel_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::TUNNELS_REVEAL_TOKEN,
@@ -247,7 +247,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::TunnelRotateTokenParams
         def rotate_token(tunnel_id, params = {})
-          parsed, options = Anthropic::Beta::TunnelRotateTokenParams.dump_request(params)
+          parsed, options = Anthropic::Beta::TunnelRotateTokenParams.dump_request(params, :tunnel_id)
           header_params = {betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"}
           @client.request(
             qualifiers: {beta: "true"},

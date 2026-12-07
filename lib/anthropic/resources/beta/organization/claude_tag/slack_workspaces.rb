@@ -39,7 +39,10 @@ module Anthropic
             def retrieve(id, params = {})
               query_params = [:include_inherited]
               parsed, options =
-                Anthropic::Beta::Organization::ClaudeTag::SlackWorkspaceRetrieveParams.dump_request(params)
+                Anthropic::Beta::Organization::ClaudeTag::SlackWorkspaceRetrieveParams.dump_request(
+                  params,
+                  :id
+                )
               query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true"},
@@ -90,7 +93,7 @@ module Anthropic
             # @see Anthropic::Models::Beta::Organization::ClaudeTag::SlackWorkspaceUpdateParams
             def update(id, params)
               parsed, options =
-                Anthropic::Beta::Organization::ClaudeTag::SlackWorkspaceUpdateParams.dump_request(params)
+                Anthropic::Beta::Organization::ClaudeTag::SlackWorkspaceUpdateParams.dump_request(params, :id)
               header_params = {betas: "anthropic-beta"}
               @client.request(
                 qualifiers: {beta: "true"},

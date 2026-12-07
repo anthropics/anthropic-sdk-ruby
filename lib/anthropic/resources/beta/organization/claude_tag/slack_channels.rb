@@ -97,7 +97,7 @@ module Anthropic
             def retrieve(id, params = {})
               query_params = [:include_inherited]
               parsed, options =
-                Anthropic::Beta::Organization::ClaudeTag::SlackChannelRetrieveParams.dump_request(params)
+                Anthropic::Beta::Organization::ClaudeTag::SlackChannelRetrieveParams.dump_request(params, :id)
               query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true"},
@@ -148,7 +148,8 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Organization::ClaudeTag::SlackChannelUpdateParams
             def update(id, params)
-              parsed, options = Anthropic::Beta::Organization::ClaudeTag::SlackChannelUpdateParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::ClaudeTag::SlackChannelUpdateParams.dump_request(params, :id)
               header_params = {betas: "anthropic-beta"}
               @client.request(
                 qualifiers: {beta: "true"},
@@ -265,7 +266,8 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Organization::ClaudeTag::SlackChannelDeleteParams
             def delete(id, params = {})
-              parsed, options = Anthropic::Beta::Organization::ClaudeTag::SlackChannelDeleteParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::ClaudeTag::SlackChannelDeleteParams.dump_request(params, :id)
               @client.request(
                 qualifiers: {beta: "true"},
                 span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_CLAUDE_TAG_SLACK_CHANNELS_DELETE,

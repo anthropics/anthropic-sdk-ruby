@@ -81,7 +81,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::SessionRetrieveParams
         def retrieve(session_id, params = {})
-          parsed, options = Anthropic::Beta::SessionRetrieveParams.dump_request(params)
+          parsed, options = Anthropic::Beta::SessionRetrieveParams.dump_request(params, :session_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::SESSIONS_RETRIEVE,
@@ -124,7 +124,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::SessionUpdateParams
         def update(session_id, params = {})
-          parsed, options = Anthropic::Beta::SessionUpdateParams.dump_request(params)
+          parsed, options = Anthropic::Beta::SessionUpdateParams.dump_request(params, :session_id)
           header_params = {betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"}
           @client.request(
             qualifiers: {beta: "true"},
@@ -257,7 +257,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::SessionDeleteParams
         def delete(session_id, params = {})
-          parsed, options = Anthropic::Beta::SessionDeleteParams.dump_request(params)
+          parsed, options = Anthropic::Beta::SessionDeleteParams.dump_request(params, :session_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::SESSIONS_DELETE,
@@ -290,7 +290,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::SessionArchiveParams
         def archive(session_id, params = {})
-          parsed, options = Anthropic::Beta::SessionArchiveParams.dump_request(params)
+          parsed, options = Anthropic::Beta::SessionArchiveParams.dump_request(params, :session_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::SESSIONS_ARCHIVE,

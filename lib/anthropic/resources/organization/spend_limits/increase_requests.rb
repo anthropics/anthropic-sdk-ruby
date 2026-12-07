@@ -95,7 +95,11 @@ module Anthropic
           #
           # @see Anthropic::Models::Organization::SpendLimits::IncreaseRequestApproveParams
           def approve(spend_limit_increase_request_id, params)
-            parsed, options = Anthropic::Organization::SpendLimits::IncreaseRequestApproveParams.dump_request(params)
+            parsed, options =
+              Anthropic::Organization::SpendLimits::IncreaseRequestApproveParams.dump_request(
+                params,
+                :spend_limit_increase_request_id
+              )
             @client.request(
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_SPEND_LIMITS_INCREASE_REQUESTS_APPROVE,
               span_attributes: {"anthropic.organization.spend_limit_increase_request.id" => spend_limit_increase_request_id},
@@ -130,7 +134,11 @@ module Anthropic
           #
           # @see Anthropic::Models::Organization::SpendLimits::IncreaseRequestDenyParams
           def deny(spend_limit_increase_request_id, params = {})
-            parsed, options = Anthropic::Organization::SpendLimits::IncreaseRequestDenyParams.dump_request(params)
+            parsed, options =
+              Anthropic::Organization::SpendLimits::IncreaseRequestDenyParams.dump_request(
+                params,
+                :spend_limit_increase_request_id
+              )
             @client.request(
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_SPEND_LIMITS_INCREASE_REQUESTS_DENY,
               span_attributes: {"anthropic.organization.spend_limit_increase_request.id" => spend_limit_increase_request_id},

@@ -22,8 +22,8 @@ module Anthropic
           #   The full URL that the API posts traces to, exactly as registered, or `null` if
           #   the destination doesn't have one.
           #
-          #   When it is `null`, the API posts traces to `endpoint_url` with `/v1/traces`
-          #   appended.
+          #   When it is `null`, the API posts traces to the destination's `endpoint_url` with
+          #   `/v1/traces` appended.
           #
           #   @return [String, nil]
           required :endpoint_url, String, nil?: true

@@ -20,7 +20,7 @@ module Anthropic
           #   The HTTPS URL that deliveries are sent to.
           #
           #   @return [String]
-          required :url, String
+          required :url, String, sensitive: true
 
           # @!attribute description
           #   Notes about the endpoint.

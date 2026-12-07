@@ -12,7 +12,7 @@ module Anthropic
             # is empty. The list includes archived workspaces.
             #
             # See the
-            # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-workspaces-for-a-destination)
+            # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination)
             # to learn more about choosing the workspaces of a destination.
             #
             # Some parameter documentations has been truncated, see
@@ -37,7 +37,10 @@ module Anthropic
             def list(destination_id, params = {})
               query_params = [:limit, :page]
               parsed, options =
-                Anthropic::Beta::Organization::TelemetryDestinations::WorkspaceListParams.dump_request(params)
+                Anthropic::Beta::Organization::TelemetryDestinations::WorkspaceListParams.dump_request(
+                  params,
+                  :destination_id
+                )
               query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true"},
@@ -67,7 +70,7 @@ module Anthropic
             # `workspaces`.
             #
             # See the
-            # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-workspaces-for-a-destination)
+            # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination)
             # to learn more about choosing the workspaces of a destination.
             #
             # Some parameter documentations has been truncated, see
@@ -89,7 +92,10 @@ module Anthropic
             # @see Anthropic::Models::Beta::Organization::TelemetryDestinations::WorkspaceAddParams
             def add(workspace_id, params)
               parsed, options =
-                Anthropic::Beta::Organization::TelemetryDestinations::WorkspaceAddParams.dump_request(params)
+                Anthropic::Beta::Organization::TelemetryDestinations::WorkspaceAddParams.dump_request(
+                  params,
+                  :workspace_id
+                )
               destination_id =
                 parsed.delete(:destination_id) do
                   raise ArgumentError.new("missing required path argument #{_1}")
@@ -123,7 +129,7 @@ module Anthropic
             # `workspaces.type` is `all` doesn't have a list, so the API returns 400.
             #
             # See the
-            # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-workspaces-for-a-destination)
+            # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination)
             # to learn more about choosing the workspaces of a destination.
             #
             # Some parameter documentations has been truncated, see
@@ -145,7 +151,10 @@ module Anthropic
             # @see Anthropic::Models::Beta::Organization::TelemetryDestinations::WorkspaceRemoveParams
             def remove(workspace_id, params)
               parsed, options =
-                Anthropic::Beta::Organization::TelemetryDestinations::WorkspaceRemoveParams.dump_request(params)
+                Anthropic::Beta::Organization::TelemetryDestinations::WorkspaceRemoveParams.dump_request(
+                  params,
+                  :workspace_id
+                )
               destination_id =
                 parsed.delete(:destination_id) do
                   raise ArgumentError.new("missing required path argument #{_1}")

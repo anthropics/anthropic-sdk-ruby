@@ -76,7 +76,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::EnvironmentRetrieveParams
         def retrieve(environment_id, params = {})
-          parsed, options = Anthropic::Beta::EnvironmentRetrieveParams.dump_request(params)
+          parsed, options = Anthropic::Beta::EnvironmentRetrieveParams.dump_request(params, :environment_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::ENVIRONMENTS_RETRIEVE,
@@ -125,7 +125,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::EnvironmentUpdateParams
         def update(environment_id, params = {})
-          parsed, options = Anthropic::Beta::EnvironmentUpdateParams.dump_request(params)
+          parsed, options = Anthropic::Beta::EnvironmentUpdateParams.dump_request(params, :environment_id)
           header_params = {betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"}
           @client.request(
             qualifiers: {beta: "true"},
@@ -210,7 +210,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::EnvironmentDeleteParams
         def delete(environment_id, params = {})
-          parsed, options = Anthropic::Beta::EnvironmentDeleteParams.dump_request(params)
+          parsed, options = Anthropic::Beta::EnvironmentDeleteParams.dump_request(params, :environment_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::ENVIRONMENTS_DELETE,
@@ -247,7 +247,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::EnvironmentArchiveParams
         def archive(environment_id, params = {})
-          parsed, options = Anthropic::Beta::EnvironmentArchiveParams.dump_request(params)
+          parsed, options = Anthropic::Beta::EnvironmentArchiveParams.dump_request(params, :environment_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::ENVIRONMENTS_ARCHIVE,

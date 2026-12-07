@@ -132,6 +132,25 @@ module Anthropic
           #   @return [Anthropic::Models::Beta::Organization::BetaAnalyticsSkillOfficeMetrics]
           required :office_metrics, -> { Anthropic::Beta::Organization::BetaAnalyticsSkillOfficeMetrics }
 
+          # @!attribute plugin_id
+          #   ID of the plugin recorded as having delivered the skill (for example
+          #   `plugin_01JyHfbRkZvD1gW7oTqXc3Ne`): the `id` that the Plugins API
+          #   (`/v1/organizations/plugins`) returns for that plugin, so that a skill's usage
+          #   can be matched to its plugin. The value is the same on every `group_by[]` and
+          #   `filter[]` cut of the skill. In date-range rollup mode
+          #   (`starting_date`/`ending_date`) it is the one ID recorded in the range, or null
+          #   if more than one was. Null when `skill_name` is a name rather than an opaque
+          #   skill id, when no plugin is recorded as having delivered the skill, for skills
+          #   from plugins that Anthropic publishes, and when plugin IDs are not enabled for
+          #   this organization. One skill's usage can be split between a row keyed by its id
+          #   and a row keyed by its name, so a sum by `plugin_id` can under-count a plugin's
+          #   use. The plugin may since have been deleted, so a lookup of the ID can
+          #   return 404. This is not the `plugin_id` of
+          #   `/v1/organizations/analytics/plugins`, which is a `name@marketplace` identifier.
+          #
+          #   @return [String, nil]
+          required :plugin_id, String, nil?: true
+
           # @!attribute share_status
           #   Skill share status (claude.ai only): one of `private`, `organization`, or
           #   `public`. Null for skills used only in Claude Code or Office (no per-skill
@@ -216,7 +235,7 @@ module Anthropic
           #   @return [String, nil]
           optional :user_id, String, nil?: true
 
-          # @!method initialize(attributed_list_price:, chat_metrics:, claude_code_metrics:, cowork_metrics:, currency:, distinct_user_count:, enable_count:, estimated_overage_spend:, invocation_count:, office_metrics:, share_status:, skill_display_name:, skill_name:, chat_cowork_unified_metrics: nil, product: nil, rbac_group_id: nil, rbac_group_name: nil, user_id: nil)
+          # @!method initialize(attributed_list_price:, chat_metrics:, claude_code_metrics:, cowork_metrics:, currency:, distinct_user_count:, enable_count:, estimated_overage_spend:, invocation_count:, office_metrics:, plugin_id:, share_status:, skill_display_name:, skill_name:, chat_cowork_unified_metrics: nil, product: nil, rbac_group_id: nil, rbac_group_name: nil, user_id: nil)
           #   Per-skill activity data for a given day.
           #
           #   Some parameter documentations has been truncated, see
@@ -242,6 +261,8 @@ module Anthropic
           #   @param invocation_count [Integer, nil] Total number of times this skill was invoked on the requested day (the skill ana
           #
           #   @param office_metrics [Anthropic::Models::Beta::Organization::BetaAnalyticsSkillOfficeMetrics] Office Agent activity metrics for a single skill on a given day, broken out by O
+          #
+          #   @param plugin_id [String, nil] ID of the plugin recorded as having delivered the skill (for example
           #
           #   @param share_status [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsSkillActivity::ShareStatus, nil] Skill share status (claude.ai only): one of `private`, `organization`, or
           #

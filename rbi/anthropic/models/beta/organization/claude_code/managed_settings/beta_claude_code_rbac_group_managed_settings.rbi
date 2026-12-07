@@ -36,8 +36,8 @@ module Anthropic
               end
               attr_accessor :rbac_group_status
 
-              # The group's settings document, or `null` if the stored document is damaged and
-              # can no longer be read. Replacing it fixes this.
+              # The group's settings document, or `null` if it can no longer be read. Replacing
+              # it fixes this.
               sig { returns(T.nilable(T::Hash[Symbol, T.anything])) }
               attr_accessor :settings
 
@@ -78,8 +78,8 @@ module Anthropic
                 # checked right now. A deleted group's settings stay in `rbac_group_order` but
                 # match no member.
                 rbac_group_status:,
-                # The group's settings document, or `null` if the stored document is damaged and
-                # can no longer be read. Replacing it fixes this.
+                # The group's settings document, or `null` if it can no longer be read. Replacing
+                # it fixes this.
                 settings:,
                 # When this group's settings or its position in the order last changed, in RFC
                 # 3339 format. Its position changes whenever the number of groups ahead of it

@@ -86,12 +86,14 @@ module Anthropic
             Anthropic::Beta::BetaEnvironmentUpdateDisabledErrorDetails,
             Anthropic::Beta::Environments::BetaHeartbeatPreconditionFailedErrorDetails,
             Anthropic::Beta::BetaInvalidMetadataErrorDetails,
+            Anthropic::Beta::BetaAuthorizationCheckUnavailableErrorDetails,
+            Anthropic::Beta::UserProfiles::BetaEligibilityListNotFoundErrorDetails,
+            Anthropic::Beta::UserProfiles::BetaEligibilityListFileRetiredErrorDetails,
             Anthropic::Beta::Organization::BetaGrantRequiredErrorDetails,
             Anthropic::Beta::BetaOrganizationNotEligibleErrorDetails,
             Anthropic::Beta::Organization::BetaProviderNotAllowedErrorDetails,
             Anthropic::Beta::Organization::BetaUnsupportedRegionErrorDetails,
             Anthropic::Beta::Organization::BetaStorageAlreadyRegisteredErrorDetails,
-            Anthropic::Beta::BetaAuthorizationCheckUnavailableErrorDetails,
             Anthropic::Beta::Organization::BetaInvalidStorageARNErrorDetails,
             Anthropic::Beta::Organization::BetaExternalStorageInUseErrorDetails,
             Anthropic::Beta::Organization::BetaExternalStorageInWorkspacePolicyErrorDetails,
@@ -115,6 +117,7 @@ module Anthropic
             Anthropic::Beta::Organization::BetaExternalStorageNotAvailableErrorDetails,
             Anthropic::Beta::BetaHumanReviewNotAvailableErrorDetails,
             Anthropic::Beta::Organization::BetaHumanReviewOnWithExternalStorageErrorDetails,
+            Anthropic::Beta::Organization::BetaStorageCapacityReachedErrorDetails,
             Anthropic::Beta::Organization::BetaStorageNotAttachableErrorDetails,
             Anthropic::Beta::Organization::BetaTranscriptsStorageRequiredErrorDetails,
             Anthropic::Beta::Organization::BetaStorageAttachLimitReachedErrorDetails,
@@ -544,6 +547,21 @@ module Anthropic
             :invalid_metadata,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
+        AUTHORIZATION_CHECK_UNAVAILABLE =
+          T.let(
+            :authorization_check_unavailable,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        ELIGIBILITY_LIST_NOT_FOUND =
+          T.let(
+            :eligibility_list_not_found,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        ELIGIBILITY_LIST_FILE_RETIRED =
+          T.let(
+            :eligibility_list_file_retired,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
         GRANT_REQUIRED =
           T.let(
             :grant_required,
@@ -567,11 +585,6 @@ module Anthropic
         STORAGE_ALREADY_REGISTERED =
           T.let(
             :storage_already_registered,
-            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
-          )
-        AUTHORIZATION_CHECK_UNAVAILABLE =
-          T.let(
-            :authorization_check_unavailable,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         INVALID_STORAGE_ARN =
@@ -687,6 +700,11 @@ module Anthropic
         HUMAN_REVIEW_ON_WITH_EXTERNAL_STORAGE =
           T.let(
             :human_review_on_with_external_storage,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        STORAGE_CAPACITY_REACHED =
+          T.let(
+            :storage_capacity_reached,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         STORAGE_NOT_ATTACHABLE =

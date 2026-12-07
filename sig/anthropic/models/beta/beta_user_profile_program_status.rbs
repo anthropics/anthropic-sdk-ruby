@@ -1,0 +1,24 @@
+module Anthropic
+  module Models
+    module BetaUserProfileProgramStatus = Beta::BetaUserProfileProgramStatus
+
+    module Beta
+      type beta_user_profile_program_status = :active | :pending | :rejected
+
+      module BetaUserProfileProgramStatus
+        extend Anthropic::Internal::Type::Enum
+
+        # The profile is in the program.
+        ACTIVE: :active
+
+        # The profile is not in the program yet, and something is still awaited.
+        PENDING: :pending
+
+        # The profile is not in the program and nothing is awaited: Anthropic has declined, or has withdrawn an earlier approval.
+        REJECTED: :rejected
+
+        def self?.values: -> ::Array[Anthropic::Models::Beta::beta_user_profile_program_status]
+      end
+    end
+  end
+end

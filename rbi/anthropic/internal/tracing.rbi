@@ -364,6 +364,12 @@ module Anthropic
         SKILLS_VERSIONS_DOWNLOAD = "anthropic.skills.versions.download"
         USER_PROFILES_CREATE_ENROLLMENT_URL =
           "anthropic.user_profiles.create_enrollment_url"
+        USER_PROFILES_ELIGIBILITY_LISTS_RETRIEVE =
+          "anthropic.user_profiles.eligibility_lists.retrieve"
+        USER_PROFILES_ELIGIBILITY_LISTS_LIST =
+          "anthropic.user_profiles.eligibility_lists.list"
+        USER_PROFILES_ELIGIBILITY_LISTS_DOWNLOAD =
+          "anthropic.user_profiles.eligibility_lists.download"
         USER_PROFILES_PROVIDERS_GOOGLE_DATA_CONTROLS_RETRIEVE =
           "anthropic.user_profiles.providers.google.data_controls.retrieve"
         USER_PROFILES_PROVIDERS_GOOGLE_DATA_CONTROLS_UPDATE =

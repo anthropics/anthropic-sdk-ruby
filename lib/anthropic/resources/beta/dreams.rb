@@ -80,7 +80,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::DreamRetrieveParams
         def retrieve(dream_id, params = {})
-          parsed, options = Anthropic::Beta::DreamRetrieveParams.dump_request(params)
+          parsed, options = Anthropic::Beta::DreamRetrieveParams.dump_request(params, :dream_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::DREAMS_RETRIEVE,
@@ -178,7 +178,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::DreamArchiveParams
         def archive(dream_id, params = {})
-          parsed, options = Anthropic::Beta::DreamArchiveParams.dump_request(params)
+          parsed, options = Anthropic::Beta::DreamArchiveParams.dump_request(params, :dream_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::DREAMS_ARCHIVE,
@@ -220,7 +220,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::DreamCancelParams
         def cancel(dream_id, params = {})
-          parsed, options = Anthropic::Beta::DreamCancelParams.dump_request(params)
+          parsed, options = Anthropic::Beta::DreamCancelParams.dump_request(params, :dream_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::DREAMS_CANCEL,

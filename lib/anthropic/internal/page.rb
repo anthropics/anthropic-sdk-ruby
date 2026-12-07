@@ -32,7 +32,7 @@ module Anthropic
       def next_page?
         return false if has_more == false
 
-        !data.to_a.empty? && (@req.dig(:query, :before_id) ? !first_id.to_s.empty? : !last_id.to_s.empty?)
+        (@req.dig(:query, :before_id) ? !first_id.to_s.empty? : !last_id.to_s.empty?)
       end
 
       # @raise [Anthropic::Errors::APIError]

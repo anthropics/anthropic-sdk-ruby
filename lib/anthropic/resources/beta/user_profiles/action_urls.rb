@@ -30,7 +30,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::UserProfiles::ActionURLCreateParams
           def create(user_profile_id, params)
-            parsed, options = Anthropic::Beta::UserProfiles::ActionURLCreateParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::UserProfiles::ActionURLCreateParams.dump_request(params, :user_profile_id)
             header_params = {betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"}
             @client.request(
               qualifiers: {beta: "true"},
@@ -42,7 +43,7 @@ module Anthropic
               headers: parsed.slice(*header_params.keys).transform_keys(header_params),
               body: parsed.except(*header_params.keys),
               model: Anthropic::Beta::UserProfiles::BetaUserProfileActionURL,
-              options: {extra_headers: {"anthropic-beta" => "user-profiles-2026-08-18"}, **options}
+              options: options
             )
           end
 

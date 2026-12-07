@@ -9,9 +9,9 @@ module Anthropic
             # @see Anthropic::Resources::Beta::Organization::ClaudeCode::ManagedSettings::RBACGroupDefault#retrieve
             class BetaClaudeCodeRBACGroupDefaultManagedSettings < Anthropic::Internal::Type::BaseModel
               # @!attribute settings
-              #   The default settings document, or `null` if none are set or the stored document
-              #   is damaged and can no longer be read. To tell these apart, `updated_at` is
-              #   `null` only when none are set. Replacing a damaged document fixes this.
+              #   The default settings document, or `null` if none are set or the document can no
+              #   longer be read. To tell these apart, `updated_at` is `null` only when none are
+              #   set. An unreadable document stays `null` until it is replaced.
               #
               #   @return [Hash{Symbol=>Object}, nil]
               required :settings,
@@ -36,7 +36,7 @@ module Anthropic
               #   {Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupDefaultManagedSettings}
               #   for more details.
               #
-              #   @param settings [Hash{Symbol=>Object}, nil] The default settings document, or `null` if none are set or the stored document
+              #   @param settings [Hash{Symbol=>Object}, nil] The default settings document, or `null` if none are set or the document can no
               #
               #   @param updated_at [Time, nil] When the default settings last changed, in RFC 3339 format, or `null` if none ar
               #

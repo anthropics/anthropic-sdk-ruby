@@ -87,7 +87,10 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Messages::BatchRetrieveParams
           def retrieve(message_batch_id, params = {})
-            parsed, options = Anthropic::Beta::Messages::BatchRetrieveParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Messages::BatchRetrieveParams.dump_request(
+              params,
+              :message_batch_id
+            )
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::MESSAGES_BATCHES_RETRIEVE,
@@ -180,7 +183,10 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Messages::BatchDeleteParams
           def delete(message_batch_id, params = {})
-            parsed, options = Anthropic::Beta::Messages::BatchDeleteParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Messages::BatchDeleteParams.dump_request(
+              params,
+              :message_batch_id
+            )
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::MESSAGES_BATCHES_DELETE,
@@ -227,7 +233,10 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Messages::BatchCancelParams
           def cancel(message_batch_id, params = {})
-            parsed, options = Anthropic::Beta::Messages::BatchCancelParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Messages::BatchCancelParams.dump_request(
+              params,
+              :message_batch_id
+            )
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::MESSAGES_BATCHES_CANCEL,
@@ -271,7 +280,10 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Messages::BatchResultsParams
           def results_streaming(message_batch_id, params = {})
-            parsed, options = Anthropic::Beta::Messages::BatchResultsParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Messages::BatchResultsParams.dump_request(
+              params,
+              :message_batch_id
+            )
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::MESSAGES_BATCHES_RESULTS,

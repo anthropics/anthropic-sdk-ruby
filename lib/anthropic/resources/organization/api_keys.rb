@@ -48,7 +48,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Organization::APIKeyUpdateParams
         def update(api_key_id, params = {})
-          parsed, options = Anthropic::Organization::APIKeyUpdateParams.dump_request(params)
+          parsed, options = Anthropic::Organization::APIKeyUpdateParams.dump_request(params, :api_key_id)
           @client.request(
             span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_API_KEYS_UPDATE,
             span_attributes: {"anthropic.organization.api_key.id" => api_key_id},

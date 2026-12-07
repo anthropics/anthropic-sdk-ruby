@@ -14,7 +14,7 @@ module Anthropic
           # destinations, including disabled ones.
           #
           # See the
-          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#add-a-destination)
+          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#add-a-destination)
           # to learn more about adding a destination.
           #
           # Some parameter documentations has been truncated, see
@@ -60,7 +60,7 @@ module Anthropic
           # Read a destination's configuration, state, and most recent delivery results.
           #
           # See the
-          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#delivery-and-health)
+          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health)
           # to learn how the API delivers spans and when it disables a destination.
           #
           # Some parameter documentations has been truncated, see
@@ -79,7 +79,11 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::TelemetryDestinationRetrieveParams
           def retrieve(destination_id, params = {})
-            parsed, options = Anthropic::Beta::Organization::TelemetryDestinationRetrieveParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::TelemetryDestinationRetrieveParams.dump_request(
+                params,
+                :destination_id
+              )
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_TELEMETRY_DESTINATIONS_RETRIEVE,
@@ -106,7 +110,7 @@ module Anthropic
           # update.
           #
           # See the
-          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#delivery-and-health)
+          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health)
           # to learn more about changing a destination.
           #
           # Some parameter documentations has been truncated, see
@@ -137,7 +141,11 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::TelemetryDestinationUpdateParams
           def update(destination_id, params = {})
-            parsed, options = Anthropic::Beta::Organization::TelemetryDestinationUpdateParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::TelemetryDestinationUpdateParams.dump_request(
+                params,
+                :destination_id
+              )
             header_params = {betas: "anthropic-beta"}
             @client.request(
               qualifiers: {beta: "true"},
@@ -157,7 +165,7 @@ module Anthropic
           # cover given workspaces.
           #
           # See the
-          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#set-up-api-tracing)
+          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api)
           # to learn more about destinations.
           #
           # Some parameter documentations has been truncated, see
@@ -205,7 +213,7 @@ module Anthropic
           # destination can't be read, listed, or restored.
           #
           # See the
-          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#delivery-and-health)
+          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health)
           # to learn more about managing a destination.
           #
           # Some parameter documentations has been truncated, see
@@ -224,7 +232,11 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::TelemetryDestinationDeleteParams
           def delete(destination_id, params = {})
-            parsed, options = Anthropic::Beta::Organization::TelemetryDestinationDeleteParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::TelemetryDestinationDeleteParams.dump_request(
+                params,
+                :destination_id
+              )
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_TELEMETRY_DESTINATIONS_DELETE,
@@ -263,7 +275,11 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::TelemetryDestinationTestParams
           def test_(destination_id, params = {})
-            parsed, options = Anthropic::Beta::Organization::TelemetryDestinationTestParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::TelemetryDestinationTestParams.dump_request(
+                params,
+                :destination_id
+              )
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_TELEMETRY_DESTINATIONS_TEST,

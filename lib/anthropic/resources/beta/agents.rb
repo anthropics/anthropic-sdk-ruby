@@ -82,7 +82,7 @@ module Anthropic
         # @see Anthropic::Models::Beta::AgentRetrieveParams
         def retrieve(agent_id, params = {})
           query_params = [:version]
-          parsed, options = Anthropic::Beta::AgentRetrieveParams.dump_request(params)
+          parsed, options = Anthropic::Beta::AgentRetrieveParams.dump_request(params, :agent_id)
           query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
           @client.request(
             qualifiers: {beta: "true"},
@@ -143,7 +143,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::AgentUpdateParams
         def update(agent_id, params = {})
-          parsed, options = Anthropic::Beta::AgentUpdateParams.dump_request(params)
+          parsed, options = Anthropic::Beta::AgentUpdateParams.dump_request(params, :agent_id)
           header_params = {betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"}
           @client.request(
             qualifiers: {beta: "true"},
@@ -226,7 +226,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::AgentArchiveParams
         def archive(agent_id, params = {})
-          parsed, options = Anthropic::Beta::AgentArchiveParams.dump_request(params)
+          parsed, options = Anthropic::Beta::AgentArchiveParams.dump_request(params, :agent_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::AGENTS_ARCHIVE,

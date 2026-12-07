@@ -11,7 +11,7 @@ module Anthropic
           #   response returns it.
           #
           #   @return [String]
-          required :signing_secret, String
+          required :signing_secret, String, sensitive: true
 
           # @!method initialize(signing_secret:)
           #   An organization webhook endpoint's new signing secret.

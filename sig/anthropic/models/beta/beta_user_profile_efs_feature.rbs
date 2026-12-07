@@ -1,0 +1,33 @@
+module Anthropic
+  module Models
+    class BetaUserProfileEfsFeature = Beta::BetaUserProfileEfsFeature
+
+    module Beta
+      type beta_user_profile_efs_feature =
+        { status: Anthropic::Models::Beta::BetaUserProfileEfsFeature::status }
+
+      class BetaUserProfileEfsFeature < Anthropic::Internal::Type::BaseModel
+        attr_accessor status: Anthropic::Models::Beta::BetaUserProfileEfsFeature::status
+
+        def initialize: (
+          status: Anthropic::Models::Beta::BetaUserProfileEfsFeature::status
+        ) -> void
+
+        def to_hash: -> {
+          status: Anthropic::Models::Beta::BetaUserProfileEfsFeature::status
+        }
+
+        type status = :active | :inactive
+
+        module Status
+          extend Anthropic::Internal::Type::Enum
+
+          ACTIVE: :active
+          INACTIVE: :inactive
+
+          def self?.values: -> ::Array[Anthropic::Models::Beta::BetaUserProfileEfsFeature::status]
+        end
+      end
+    end
+  end
+end

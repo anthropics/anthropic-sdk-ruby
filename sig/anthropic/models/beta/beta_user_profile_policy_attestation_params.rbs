@@ -1,0 +1,42 @@
+module Anthropic
+  module Models
+    module BetaUserProfilePolicyAttestationParams = Beta::BetaUserProfilePolicyAttestationParams
+
+    module Beta
+      type beta_user_profile_policy_attestation_params =
+        Anthropic::Beta::BetaUserProfilePolicyAttestationListMatch
+        | Anthropic::Beta::BetaUserProfilePolicyAttestationDefinition
+
+      module BetaUserProfilePolicyAttestationParams
+        extend Anthropic::Internal::Type::Union
+
+        type type_ = :list | :policy
+
+        module Type
+          extend Anthropic::Internal::Type::Enum
+
+          LIST: :list
+          POLICY: :policy
+
+          def self?.values: -> ::Array[Anthropic::Models::Beta::BetaUserProfilePolicyAttestationParams::type_]
+        end
+
+        def self?.variants: -> ::Array[Anthropic::Models::Beta::beta_user_profile_policy_attestation_params]
+
+        def self.new:
+          (
+            type: :list | "list",
+            eligibility_list_id: String
+          ) -> Anthropic::Beta::BetaUserProfilePolicyAttestationListMatch
+          | (
+            type: :policy | "policy"
+          ) -> Anthropic::Beta::BetaUserProfilePolicyAttestationDefinition
+          | (
+            type: Anthropic::Models::Beta::BetaUserProfilePolicyAttestationParams::type_
+            | String,
+            ?eligibility_list_id: String
+          ) -> Anthropic::Models::Beta::beta_user_profile_policy_attestation_params
+      end
+    end
+  end
+end
