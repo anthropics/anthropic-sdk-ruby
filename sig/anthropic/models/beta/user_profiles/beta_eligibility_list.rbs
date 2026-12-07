@@ -1,0 +1,44 @@
+module Anthropic
+  module Models
+    module Beta
+      module UserProfiles
+        type beta_eligibility_list =
+          {
+            id: String,
+            created_at: Time,
+            file: Anthropic::Beta::UserProfiles::BetaEligibilityListFile,
+            policy: String,
+            type: :eligibility_list
+          }
+
+        class BetaEligibilityList < Anthropic::Internal::Type::BaseModel
+          attr_accessor id: String
+
+          attr_accessor created_at: Time
+
+          attr_accessor file: Anthropic::Beta::UserProfiles::BetaEligibilityListFile
+
+          attr_accessor policy: String
+
+          attr_accessor type: :eligibility_list
+
+          def initialize: (
+            id: String,
+            created_at: Time,
+            file: Anthropic::Beta::UserProfiles::BetaEligibilityListFile,
+            policy: String,
+            ?type: :eligibility_list
+          ) -> void
+
+          def to_hash: -> {
+            id: String,
+            created_at: Time,
+            file: Anthropic::Beta::UserProfiles::BetaEligibilityListFile,
+            policy: String,
+            type: :eligibility_list
+          }
+        end
+      end
+    end
+  end
+end

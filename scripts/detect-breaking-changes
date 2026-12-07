@@ -76,6 +76,7 @@ TEST_PATHS=(
 	test/anthropic/resources/beta/webhooks_test.rb
 	test/anthropic/resources/beta/user_profiles_test.rb
 	test/anthropic/resources/beta/user_profiles/action_urls_test.rb
+	test/anthropic/resources/beta/user_profiles/eligibility_lists_test.rb
 	test/anthropic/resources/beta/user_profiles/providers_test.rb
 	test/anthropic/resources/beta/user_profiles/providers/google_test.rb
 	test/anthropic/resources/beta/user_profiles/providers/google/data_controls_test.rb

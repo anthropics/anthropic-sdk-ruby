@@ -6,75 +6,72 @@ module Anthropic
       type beta_user_profile =
         {
           id: String,
+          access_type: Anthropic::Models::Beta::BetaUserProfile::access_type,
           created_at: Time,
+          enforcement_actions: ::Array[Anthropic::Models::Beta::beta_user_profile_enforcement_action],
+          enforcement_status: Anthropic::Models::Beta::beta_user_profile_enforcement_status,
+          external_user_details: Anthropic::Beta::BetaUserProfileExternalUserDetails,
           metadata: ::Hash[Symbol, String],
           name: String?,
-          trust_grants: ::Hash[Symbol, Anthropic::Beta::BetaUserProfileTrustGrant],
+          policy_attestations: ::Hash[Symbol, Anthropic::Models::Beta::beta_user_profile_policy_attestation],
+          programs: Anthropic::Beta::BetaUserProfilePrograms,
           type: :user_profile,
-          updated_at: Time,
-          access_type: Anthropic::Models::Beta::BetaUserProfile::access_type,
-          external_id: String?,
-          external_user_details: Anthropic::Beta::BetaUserProfileExternalUserDetails,
-          external_user_onboarded_at: Time?
+          updated_at: Time
         }
 
       class BetaUserProfile < Anthropic::Internal::Type::BaseModel
         attr_accessor id: String
 
+        attr_accessor access_type: Anthropic::Models::Beta::BetaUserProfile::access_type
+
         attr_accessor created_at: Time
+
+        attr_accessor enforcement_actions: ::Array[Anthropic::Models::Beta::beta_user_profile_enforcement_action]
+
+        attr_accessor enforcement_status: Anthropic::Models::Beta::beta_user_profile_enforcement_status
+
+        attr_accessor external_user_details: Anthropic::Beta::BetaUserProfileExternalUserDetails
 
         attr_accessor metadata: ::Hash[Symbol, String]
 
         attr_accessor name: String?
 
-        attr_accessor trust_grants: ::Hash[Symbol, Anthropic::Beta::BetaUserProfileTrustGrant]
+        attr_accessor policy_attestations: ::Hash[Symbol, Anthropic::Models::Beta::beta_user_profile_policy_attestation]
+
+        attr_accessor programs: Anthropic::Beta::BetaUserProfilePrograms
 
         attr_accessor type: :user_profile
 
         attr_accessor updated_at: Time
 
-        attr_reader access_type: Anthropic::Models::Beta::BetaUserProfile::access_type?
-
-        def access_type=: (
-          Anthropic::Models::Beta::BetaUserProfile::access_type
-        ) -> Anthropic::Models::Beta::BetaUserProfile::access_type
-
-        attr_accessor external_id: String?
-
-        attr_reader external_user_details: Anthropic::Beta::BetaUserProfileExternalUserDetails?
-
-        def external_user_details=: (
-          Anthropic::Beta::BetaUserProfileExternalUserDetails
-        ) -> Anthropic::Beta::BetaUserProfileExternalUserDetails
-
-        attr_accessor external_user_onboarded_at: Time?
-
         def initialize: (
           id: String,
+          access_type: Anthropic::Models::Beta::BetaUserProfile::access_type,
           created_at: Time,
+          enforcement_actions: ::Array[Anthropic::Models::Beta::beta_user_profile_enforcement_action],
+          enforcement_status: Anthropic::Models::Beta::beta_user_profile_enforcement_status,
+          external_user_details: Anthropic::Beta::BetaUserProfileExternalUserDetails,
           metadata: ::Hash[Symbol, String],
           name: String?,
-          trust_grants: ::Hash[Symbol, Anthropic::Beta::BetaUserProfileTrustGrant],
+          policy_attestations: ::Hash[Symbol, Anthropic::Models::Beta::beta_user_profile_policy_attestation],
+          programs: Anthropic::Beta::BetaUserProfilePrograms,
           updated_at: Time,
-          ?access_type: Anthropic::Models::Beta::BetaUserProfile::access_type,
-          ?external_id: String?,
-          ?external_user_details: Anthropic::Beta::BetaUserProfileExternalUserDetails,
-          ?external_user_onboarded_at: Time?,
           ?type: :user_profile
         ) -> void
 
         def to_hash: -> {
           id: String,
+          access_type: Anthropic::Models::Beta::BetaUserProfile::access_type,
           created_at: Time,
+          enforcement_actions: ::Array[Anthropic::Models::Beta::beta_user_profile_enforcement_action],
+          enforcement_status: Anthropic::Models::Beta::beta_user_profile_enforcement_status,
+          external_user_details: Anthropic::Beta::BetaUserProfileExternalUserDetails,
           metadata: ::Hash[Symbol, String],
           name: String?,
-          trust_grants: ::Hash[Symbol, Anthropic::Beta::BetaUserProfileTrustGrant],
+          policy_attestations: ::Hash[Symbol, Anthropic::Models::Beta::beta_user_profile_policy_attestation],
+          programs: Anthropic::Beta::BetaUserProfilePrograms,
           type: :user_profile,
-          updated_at: Time,
-          access_type: Anthropic::Models::Beta::BetaUserProfile::access_type,
-          external_id: String?,
-          external_user_details: Anthropic::Beta::BetaUserProfileExternalUserDetails,
-          external_user_onboarded_at: Time?
+          updated_at: Time
         }
 
         type access_type = :application | :passthrough

@@ -36,13 +36,6 @@ module Anthropic
         end
         attr_writer :access_type
 
-        # Platform's own identifier for this user. Not enforced unique. Maximum 255
-        # characters. Legacy field, accepted only under the `user-profiles-2026-03-24` and
-        # `user-profiles-2026-08-18` beta headers; without one of them, send
-        # `external_user_details.reference_id`.
-        sig { returns(T.nilable(String)) }
-        attr_accessor :external_id
-
         # Details about the entity this profile represents, as the platform states them.
         # Every field is optional. Not accepted under the legacy
         # `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers, which
@@ -63,18 +56,6 @@ module Anthropic
         end
         attr_writer :external_user_details
 
-        # When the entity this profile represents opened its account with the platform, in
-        # RFC 3339 format: for an `application` profile, when the end-user signed up; for
-        # a `passthrough` profile, when the company became the platform's customer. Must
-        # be a complete timestamp no more than 1 minute in the future. Optional. Legacy
-        # field, accepted only under the `user-profiles-2026-08-18` beta header; without a
-        # legacy header, send `external_user_details.onboarded_at`.
-        sig { returns(T.nilable(Time)) }
-        attr_reader :external_user_onboarded_at
-
-        sig { params(external_user_onboarded_at: Time).void }
-        attr_writer :external_user_onboarded_at
-
         # Free-form key-value data to attach to this user profile. Maximum 16 keys, with
         # keys up to 64 characters and values up to 512 characters. Values must be
         # non-empty strings.
@@ -90,6 +71,45 @@ module Anthropic
         # characters.
         sig { returns(T.nilable(String)) }
         attr_accessor :name
+
+        # Policy attestations to record on the new profile, keyed by attestation key (for
+        # example `efs_edc_20261119`). Each value says how the platform established the
+        # attestation. A key sent with `null` records nothing. Keys must be attestation
+        # keys that Anthropic has published; any other key is rejected. Needs the
+        # `platform-efs-attestation-2026-11-05` beta header, and only platforms that
+        # Anthropic has approved for this can send it.
+        sig do
+          returns(
+            T.nilable(
+              T::Hash[
+                Symbol,
+                T.nilable(
+                  T.any(
+                    Anthropic::Beta::BetaUserProfilePolicyAttestationListMatch,
+                    Anthropic::Beta::BetaUserProfilePolicyAttestationDefinition
+                  )
+                )
+              ]
+            )
+          )
+        end
+        attr_reader :policy_attestations
+
+        sig do
+          params(
+            policy_attestations:
+              T::Hash[
+                Symbol,
+                T.nilable(
+                  T.any(
+                    Anthropic::Beta::BetaUserProfilePolicyAttestationListMatch::OrHash,
+                    Anthropic::Beta::BetaUserProfilePolicyAttestationDefinition::OrHash
+                  )
+                )
+              ]
+          ).void
+        end
+        attr_writer :policy_attestations
 
         # Optional header to specify the beta version(s) you want to use.
         sig do
@@ -124,12 +144,20 @@ module Anthropic
           params(
             access_type:
               Anthropic::Beta::UserProfileCreateParams::AccessType::OrSymbol,
-            external_id: T.nilable(String),
             external_user_details:
               Anthropic::Beta::BetaUserProfileExternalUserDetailsParams::OrHash,
-            external_user_onboarded_at: Time,
             metadata: T::Hash[Symbol, String],
             name: T.nilable(String),
+            policy_attestations:
+              T::Hash[
+                Symbol,
+                T.nilable(
+                  T.any(
+                    Anthropic::Beta::BetaUserProfilePolicyAttestationListMatch::OrHash,
+                    Anthropic::Beta::BetaUserProfilePolicyAttestationDefinition::OrHash
+                  )
+                )
+              ],
             betas: T::Array[T.any(Anthropic::AnthropicBeta::OrSymbol, String)],
             workspace_id: String,
             request_options: Anthropic::RequestOptions::OrHash
@@ -141,24 +169,12 @@ module Anthropic
           # `passthrough`: the profile identifies a company the platform resells Claude
           # access to.
           access_type: nil,
-          # Platform's own identifier for this user. Not enforced unique. Maximum 255
-          # characters. Legacy field, accepted only under the `user-profiles-2026-03-24` and
-          # `user-profiles-2026-08-18` beta headers; without one of them, send
-          # `external_user_details.reference_id`.
-          external_id: nil,
           # Details about the entity this profile represents, as the platform states them.
           # Every field is optional. Not accepted under the legacy
           # `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers, which
           # take the top-level `external_id` (and, under `user-profiles-2026-08-18`,
           # `external_user_onboarded_at`) instead.
           external_user_details: nil,
-          # When the entity this profile represents opened its account with the platform, in
-          # RFC 3339 format: for an `application` profile, when the end-user signed up; for
-          # a `passthrough` profile, when the company became the platform's customer. Must
-          # be a complete timestamp no more than 1 minute in the future. Optional. Legacy
-          # field, accepted only under the `user-profiles-2026-08-18` beta header; without a
-          # legacy header, send `external_user_details.onboarded_at`.
-          external_user_onboarded_at: nil,
           # Free-form key-value data to attach to this user profile. Maximum 16 keys, with
           # keys up to 64 characters and values up to 512 characters. Values must be
           # non-empty strings.
@@ -168,6 +184,13 @@ module Anthropic
           # (`access_type` `passthrough`), that company's name where known. Maximum 255
           # characters.
           name: nil,
+          # Policy attestations to record on the new profile, keyed by attestation key (for
+          # example `efs_edc_20261119`). Each value says how the platform established the
+          # attestation. A key sent with `null` records nothing. Keys must be attestation
+          # keys that Anthropic has published; any other key is rejected. Needs the
+          # `platform-efs-attestation-2026-11-05` beta header, and only platforms that
+          # Anthropic has approved for this can send it.
+          policy_attestations: nil,
           # Optional header to specify the beta version(s) you want to use.
           betas: nil,
           # Optional header to select the Workspace for this request. The value is a
@@ -186,12 +209,20 @@ module Anthropic
             {
               access_type:
                 Anthropic::Beta::UserProfileCreateParams::AccessType::OrSymbol,
-              external_id: T.nilable(String),
               external_user_details:
                 Anthropic::Beta::BetaUserProfileExternalUserDetailsParams,
-              external_user_onboarded_at: Time,
               metadata: T::Hash[Symbol, String],
               name: T.nilable(String),
+              policy_attestations:
+                T::Hash[
+                  Symbol,
+                  T.nilable(
+                    T.any(
+                      Anthropic::Beta::BetaUserProfilePolicyAttestationListMatch,
+                      Anthropic::Beta::BetaUserProfilePolicyAttestationDefinition
+                    )
+                  )
+                ],
               betas:
                 T::Array[T.any(Anthropic::AnthropicBeta::OrSymbol, String)],
               workspace_id: String,

@@ -5,11 +5,10 @@ module Anthropic
         {
           user_profile_id: String,
           access_type: Anthropic::Models::Beta::UserProfileUpdateParams::access_type?,
-          external_id: String?,
           external_user_details: Anthropic::Beta::BetaUserProfileExternalUserDetailsParams,
-          external_user_onboarded_at: Time,
           metadata: ::Hash[Symbol, String],
           name: String?,
+          policy_attestations: ::Hash[Symbol, Anthropic::Models::Beta::beta_user_profile_policy_attestation_params?],
           betas: ::Array[Anthropic::Models::anthropic_beta],
           workspace_id: String
         }
@@ -23,23 +22,23 @@ module Anthropic
 
         attr_accessor access_type: Anthropic::Models::Beta::UserProfileUpdateParams::access_type?
 
-        attr_accessor external_id: String?
-
         attr_reader external_user_details: Anthropic::Beta::BetaUserProfileExternalUserDetailsParams?
 
         def external_user_details=: (
           Anthropic::Beta::BetaUserProfileExternalUserDetailsParams
         ) -> Anthropic::Beta::BetaUserProfileExternalUserDetailsParams
 
-        attr_reader external_user_onboarded_at: Time?
-
-        def external_user_onboarded_at=: (Time) -> Time
-
         attr_reader metadata: ::Hash[Symbol, String]?
 
         def metadata=: (::Hash[Symbol, String]) -> ::Hash[Symbol, String]
 
         attr_accessor name: String?
+
+        attr_reader policy_attestations: ::Hash[Symbol, Anthropic::Models::Beta::beta_user_profile_policy_attestation_params?]?
+
+        def policy_attestations=: (
+          ::Hash[Symbol, Anthropic::Models::Beta::beta_user_profile_policy_attestation_params?]
+        ) -> ::Hash[Symbol, Anthropic::Models::Beta::beta_user_profile_policy_attestation_params?]
 
         attr_reader betas: ::Array[Anthropic::Models::anthropic_beta]?
 
@@ -54,11 +53,10 @@ module Anthropic
         def initialize: (
           user_profile_id: String,
           ?access_type: Anthropic::Models::Beta::UserProfileUpdateParams::access_type?,
-          ?external_id: String?,
           ?external_user_details: Anthropic::Beta::BetaUserProfileExternalUserDetailsParams,
-          ?external_user_onboarded_at: Time,
           ?metadata: ::Hash[Symbol, String],
           ?name: String?,
+          ?policy_attestations: ::Hash[Symbol, Anthropic::Models::Beta::beta_user_profile_policy_attestation_params?],
           ?betas: ::Array[Anthropic::Models::anthropic_beta],
           ?workspace_id: String,
           ?request_options: Anthropic::request_opts
@@ -67,11 +65,10 @@ module Anthropic
         def to_hash: -> {
           user_profile_id: String,
           access_type: Anthropic::Models::Beta::UserProfileUpdateParams::access_type?,
-          external_id: String?,
           external_user_details: Anthropic::Beta::BetaUserProfileExternalUserDetailsParams,
-          external_user_onboarded_at: Time,
           metadata: ::Hash[Symbol, String],
           name: String?,
+          policy_attestations: ::Hash[Symbol, Anthropic::Models::Beta::beta_user_profile_policy_attestation_params?],
           betas: ::Array[Anthropic::Models::anthropic_beta],
           workspace_id: String,
           request_options: Anthropic::RequestOptions

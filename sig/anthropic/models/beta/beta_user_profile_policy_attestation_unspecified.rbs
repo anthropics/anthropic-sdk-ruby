@@ -1,0 +1,18 @@
+module Anthropic
+  module Models
+    class BetaUserProfilePolicyAttestationUnspecified = Beta::BetaUserProfilePolicyAttestationUnspecified
+
+    module Beta
+      type beta_user_profile_policy_attestation_unspecified =
+        { type: :unspecified }
+
+      class BetaUserProfilePolicyAttestationUnspecified < Anthropic::Internal::Type::BaseModel
+        attr_accessor type: :unspecified
+
+        def initialize: (?type: :unspecified) -> void
+
+        def to_hash: -> { type: :unspecified }
+      end
+    end
+  end
+end

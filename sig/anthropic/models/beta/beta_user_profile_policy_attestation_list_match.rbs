@@ -1,0 +1,20 @@
+module Anthropic
+  module Models
+    class BetaUserProfilePolicyAttestationListMatch = Beta::BetaUserProfilePolicyAttestationListMatch
+
+    module Beta
+      type beta_user_profile_policy_attestation_list_match =
+        { eligibility_list_id: String, type: :list }
+
+      class BetaUserProfilePolicyAttestationListMatch < Anthropic::Internal::Type::BaseModel
+        attr_accessor eligibility_list_id: String
+
+        attr_accessor type: :list
+
+        def initialize: (eligibility_list_id: String, ?type: :list) -> void
+
+        def to_hash: -> { eligibility_list_id: String, type: :list }
+      end
+    end
+  end
+end

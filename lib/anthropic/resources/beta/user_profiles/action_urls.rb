@@ -42,7 +42,7 @@ module Anthropic
               headers: parsed.slice(*header_params.keys).transform_keys(header_params),
               body: parsed.except(*header_params.keys),
               model: Anthropic::Beta::UserProfiles::BetaUserProfileActionURL,
-              options: {extra_headers: {"anthropic-beta" => "user-profiles-2026-08-18"}, **options}
+              options: options
             )
           end
 

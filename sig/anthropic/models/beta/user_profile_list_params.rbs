@@ -3,6 +3,7 @@ module Anthropic
     module Beta
       type user_profile_list_params =
         {
+          enforcement_status: ::Array[Anthropic::Models::Beta::beta_user_profile_enforcement_status],
           limit: Integer,
           order: Anthropic::Models::Beta::UserProfileListParams::order,
           order_by: Anthropic::Models::Beta::UserProfileListParams::order_by,
@@ -15,6 +16,12 @@ module Anthropic
       class UserProfileListParams < Anthropic::Internal::Type::BaseModel
         extend Anthropic::Internal::Type::RequestParameters::Converter
         include Anthropic::Internal::Type::RequestParameters
+
+        attr_reader enforcement_status: ::Array[Anthropic::Models::Beta::beta_user_profile_enforcement_status]?
+
+        def enforcement_status=: (
+          ::Array[Anthropic::Models::Beta::beta_user_profile_enforcement_status]
+        ) -> ::Array[Anthropic::Models::Beta::beta_user_profile_enforcement_status]
 
         attr_reader limit: Integer?
 
@@ -47,6 +54,7 @@ module Anthropic
         def workspace_id=: (String) -> String
 
         def initialize: (
+          ?enforcement_status: ::Array[Anthropic::Models::Beta::beta_user_profile_enforcement_status],
           ?limit: Integer,
           ?order: Anthropic::Models::Beta::UserProfileListParams::order,
           ?order_by: Anthropic::Models::Beta::UserProfileListParams::order_by,
@@ -57,6 +65,7 @@ module Anthropic
         ) -> void
 
         def to_hash: -> {
+          enforcement_status: ::Array[Anthropic::Models::Beta::beta_user_profile_enforcement_status],
           limit: Integer,
           order: Anthropic::Models::Beta::UserProfileListParams::order,
           order_by: Anthropic::Models::Beta::UserProfileListParams::order_by,
