@@ -19,8 +19,8 @@ module Anthropic
           sig { returns(String) }
           attr_accessor :skill_name
 
-          # One of the Plugin's skills has the name of an organization skill. `skill_name`
-          # is that name.
+          # One of the Plugin's skills has the name of an organization skill that this API
+          # does not list. `skill_name` is that name.
           sig do
             params(skill_name: String, error_code: Symbol).returns(
               T.attached_class

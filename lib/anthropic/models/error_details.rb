@@ -409,7 +409,7 @@ module Anthropic
       # The marketplace already holds this name. `plugin_id` is the Plugin that holds it, and can be absent.
       variant :plugin_name_taken, -> { Anthropic::Beta::Organization::BetaPluginNameTakenErrorDetails }
 
-      # One of the Plugin's skills has the name of an organization skill. `skill_name` is that name.
+      # One of the Plugin's skills has the name of an organization skill that this API does not list. `skill_name` is that name.
       variant :skill_name_taken, -> { Anthropic::Beta::Organization::BetaSkillNameTakenErrorDetails }
 
       # The Plugin version was stored but is not yet usable in claude.ai. `plugin_id` and `plugin_version_id` identify what was stored.

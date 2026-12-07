@@ -4,8 +4,8 @@ module Anthropic
   module Models
     module Beta
       module Organization
-        # One of the Plugin's skills has the name of an organization skill. `skill_name`
-        # is that name.
+        # One of the Plugin's skills has the name of an organization skill that this API
+        # does not list. `skill_name` is that name.
         class BetaSkillNameTakenError < Anthropic::Errors::ConflictError
           sig { returns(Symbol) }
           def error_code
