@@ -79,12 +79,14 @@ module Anthropic
       | Anthropic::Beta::BetaEnvironmentUpdateDisabledErrorDetails
       | Anthropic::Beta::Environments::BetaHeartbeatPreconditionFailedErrorDetails
       | Anthropic::Beta::BetaInvalidMetadataErrorDetails
+      | Anthropic::Beta::BetaAuthorizationCheckUnavailableErrorDetails
+      | Anthropic::Beta::UserProfiles::BetaEligibilityListNotFoundErrorDetails
+      | Anthropic::Beta::UserProfiles::BetaEligibilityListFileRetiredErrorDetails
       | Anthropic::Beta::Organization::BetaGrantRequiredErrorDetails
       | Anthropic::Beta::BetaOrganizationNotEligibleErrorDetails
       | Anthropic::Beta::Organization::BetaProviderNotAllowedErrorDetails
       | Anthropic::Beta::Organization::BetaUnsupportedRegionErrorDetails
       | Anthropic::Beta::Organization::BetaStorageAlreadyRegisteredErrorDetails
-      | Anthropic::Beta::BetaAuthorizationCheckUnavailableErrorDetails
       | Anthropic::Beta::Organization::BetaInvalidStorageARNErrorDetails
       | Anthropic::Beta::Organization::BetaExternalStorageInUseErrorDetails
       | Anthropic::Beta::Organization::BetaExternalStorageInWorkspacePolicyErrorDetails
@@ -224,12 +226,14 @@ module Anthropic
         | :environment_update_disabled
         | :heartbeat_precondition_failed
         | :invalid_metadata
+        | :authorization_check_unavailable
+        | :eligibility_list_not_found
+        | :eligibility_list_file_retired
         | :grant_required
         | :organization_not_eligible
         | :provider_not_allowed
         | :unsupported_region
         | :storage_already_registered
-        | :authorization_check_unavailable
         | :invalid_storage_arn
         | :external_storage_in_use
         | :external_storage_in_workspace_policy
@@ -368,12 +372,14 @@ module Anthropic
         ENVIRONMENT_UPDATE_DISABLED: :environment_update_disabled
         HEARTBEAT_PRECONDITION_FAILED: :heartbeat_precondition_failed
         INVALID_METADATA: :invalid_metadata
+        AUTHORIZATION_CHECK_UNAVAILABLE: :authorization_check_unavailable
+        ELIGIBILITY_LIST_NOT_FOUND: :eligibility_list_not_found
+        ELIGIBILITY_LIST_FILE_RETIRED: :eligibility_list_file_retired
         GRANT_REQUIRED: :grant_required
         ORGANIZATION_NOT_ELIGIBLE: :organization_not_eligible
         PROVIDER_NOT_ALLOWED: :provider_not_allowed
         UNSUPPORTED_REGION: :unsupported_region
         STORAGE_ALREADY_REGISTERED: :storage_already_registered
-        AUTHORIZATION_CHECK_UNAVAILABLE: :authorization_check_unavailable
         INVALID_STORAGE_ARN: :invalid_storage_arn
         EXTERNAL_STORAGE_IN_USE: :external_storage_in_use
         EXTERNAL_STORAGE_IN_WORKSPACE_POLICY: :external_storage_in_workspace_policy
@@ -720,6 +726,17 @@ module Anthropic
           error_code: :invalid_metadata | "invalid_metadata"
         ) -> Anthropic::Beta::BetaInvalidMetadataErrorDetails
         | (
+          error_code: :authorization_check_unavailable
+          | "authorization_check_unavailable"
+        ) -> Anthropic::Beta::BetaAuthorizationCheckUnavailableErrorDetails
+        | (
+          error_code: :eligibility_list_not_found | "eligibility_list_not_found"
+        ) -> Anthropic::Beta::UserProfiles::BetaEligibilityListNotFoundErrorDetails
+        | (
+          error_code: :eligibility_list_file_retired
+          | "eligibility_list_file_retired"
+        ) -> Anthropic::Beta::UserProfiles::BetaEligibilityListFileRetiredErrorDetails
+        | (
           error_code: :grant_required | "grant_required"
         ) -> Anthropic::Beta::Organization::BetaGrantRequiredErrorDetails
         | (
@@ -734,10 +751,6 @@ module Anthropic
         | (
           error_code: :storage_already_registered | "storage_already_registered"
         ) -> Anthropic::Beta::Organization::BetaStorageAlreadyRegisteredErrorDetails
-        | (
-          error_code: :authorization_check_unavailable
-          | "authorization_check_unavailable"
-        ) -> Anthropic::Beta::BetaAuthorizationCheckUnavailableErrorDetails
         | (
           error_code: :invalid_storage_arn | "invalid_storage_arn"
         ) -> Anthropic::Beta::Organization::BetaInvalidStorageARNErrorDetails

@@ -86,12 +86,14 @@ module Anthropic
             Anthropic::Beta::BetaEnvironmentUpdateDisabledErrorDetails,
             Anthropic::Beta::Environments::BetaHeartbeatPreconditionFailedErrorDetails,
             Anthropic::Beta::BetaInvalidMetadataErrorDetails,
+            Anthropic::Beta::BetaAuthorizationCheckUnavailableErrorDetails,
+            Anthropic::Beta::UserProfiles::BetaEligibilityListNotFoundErrorDetails,
+            Anthropic::Beta::UserProfiles::BetaEligibilityListFileRetiredErrorDetails,
             Anthropic::Beta::Organization::BetaGrantRequiredErrorDetails,
             Anthropic::Beta::BetaOrganizationNotEligibleErrorDetails,
             Anthropic::Beta::Organization::BetaProviderNotAllowedErrorDetails,
             Anthropic::Beta::Organization::BetaUnsupportedRegionErrorDetails,
             Anthropic::Beta::Organization::BetaStorageAlreadyRegisteredErrorDetails,
-            Anthropic::Beta::BetaAuthorizationCheckUnavailableErrorDetails,
             Anthropic::Beta::Organization::BetaInvalidStorageARNErrorDetails,
             Anthropic::Beta::Organization::BetaExternalStorageInUseErrorDetails,
             Anthropic::Beta::Organization::BetaExternalStorageInWorkspacePolicyErrorDetails,
@@ -545,6 +547,21 @@ module Anthropic
             :invalid_metadata,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
+        AUTHORIZATION_CHECK_UNAVAILABLE =
+          T.let(
+            :authorization_check_unavailable,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        ELIGIBILITY_LIST_NOT_FOUND =
+          T.let(
+            :eligibility_list_not_found,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        ELIGIBILITY_LIST_FILE_RETIRED =
+          T.let(
+            :eligibility_list_file_retired,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
         GRANT_REQUIRED =
           T.let(
             :grant_required,
@@ -568,11 +585,6 @@ module Anthropic
         STORAGE_ALREADY_REGISTERED =
           T.let(
             :storage_already_registered,
-            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
-          )
-        AUTHORIZATION_CHECK_UNAVAILABLE =
-          T.let(
-            :authorization_check_unavailable,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         INVALID_STORAGE_ARN =

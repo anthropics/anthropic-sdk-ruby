@@ -22,6 +22,9 @@ module Anthropic
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
+          # @raise [Anthropic::Models::Beta::UserProfiles::BetaEligibilityListNotFoundError]
+          # @raise [Anthropic::Models::Beta::BetaAuthorizationCheckUnavailableError]
+          #
           # @return [Anthropic::Models::Beta::UserProfiles::BetaEligibilityList]
           #
           # @see Anthropic::Models::Beta::UserProfiles::EligibilityListRetrieveParams
@@ -62,6 +65,8 @@ module Anthropic
           # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
+          #
+          # @raise [Anthropic::Models::Beta::BetaAuthorizationCheckUnavailableError]
           #
           # @return [Anthropic::Internal::PageCursor<Anthropic::Models::Beta::UserProfiles::BetaEligibilityList>]
           #
@@ -106,6 +111,10 @@ module Anthropic
           # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
+          #
+          # @raise [Anthropic::Models::Beta::UserProfiles::BetaEligibilityListFileRetiredError]
+          # @raise [Anthropic::Models::Beta::UserProfiles::BetaEligibilityListNotFoundError]
+          # @raise [Anthropic::Models::Beta::BetaAuthorizationCheckUnavailableError]
           #
           # @return [StringIO]
           #
