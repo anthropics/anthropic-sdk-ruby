@@ -63,6 +63,7 @@ module Anthropic
         [400, "human_review_not_available"] => Anthropic::Models::Beta::BetaHumanReviewNotAvailableError,
         [400, "human_review_on_with_external_storage"] => Anthropic::Models::Beta::Organization::BetaHumanReviewOnWithExternalStorageError,
         [400, "image_dimensions_too_large"] => Anthropic::Models::ImageDimensionsTooLargeError,
+        [400, "inference_geo_required"] => Anthropic::Models::InferenceGeoRequiredError,
         [400, "invalid_config_type_change"] => Anthropic::Models::Beta::BetaInvalidConfigTypeChangeError,
         [400, "invalid_metadata"] => Anthropic::Models::Beta::BetaInvalidMetadataError,
         [400, "invalid_storage_arn"] => Anthropic::Models::Beta::Organization::BetaInvalidStorageARNError,

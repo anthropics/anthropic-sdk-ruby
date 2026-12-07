@@ -811,6 +811,11 @@ module Anthropic
 
   ImageTransformationsParam = Anthropic::Models::ImageTransformationsParam
 
+  InferenceGeoRequiredError = Anthropic::Models::InferenceGeoRequiredError
+
+  InferenceGeoRequiredErrorDetails =
+    Anthropic::Models::InferenceGeoRequiredErrorDetails
+
   InputJSONDelta = Anthropic::Models::InputJSONDelta
 
   InvalidRequestError = Anthropic::Models::InvalidRequestError

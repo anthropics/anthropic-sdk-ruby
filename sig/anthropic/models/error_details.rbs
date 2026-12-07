@@ -15,6 +15,7 @@ module Anthropic
       | Anthropic::CompactionTooManyToolReferencesErrorDetails
       | Anthropic::CompactionToolChangesMismatchErrorDetails
       | Anthropic::ImageDimensionsTooLargeErrorDetails
+      | Anthropic::InferenceGeoRequiredErrorDetails
       | Anthropic::OrganizationOnHoldErrorDetails
       | Anthropic::OrganizationURLFetchDisabledErrorDetails
       | Anthropic::RequestBodyEncodingInvalidErrorDetails
@@ -162,6 +163,7 @@ module Anthropic
         | :compaction_too_many_tool_references
         | :compaction_tool_changes_mismatch
         | :image_dimensions_too_large
+        | :inference_geo_required
         | :organization_on_hold
         | :organization_url_fetch_disabled
         | :request_body_encoding_invalid
@@ -308,6 +310,7 @@ module Anthropic
         COMPACTION_TOO_MANY_TOOL_REFERENCES: :compaction_too_many_tool_references
         COMPACTION_TOOL_CHANGES_MISMATCH: :compaction_tool_changes_mismatch
         IMAGE_DIMENSIONS_TOO_LARGE: :image_dimensions_too_large
+        INFERENCE_GEO_REQUIRED: :inference_geo_required
         ORGANIZATION_ON_HOLD: :organization_on_hold
         ORGANIZATION_URL_FETCH_DISABLED: :organization_url_fetch_disabled
         REQUEST_BODY_ENCODING_INVALID: :request_body_encoding_invalid
@@ -496,6 +499,9 @@ module Anthropic
           max_side_length_pixels: Integer,
           paths: ::Array[String]
         ) -> Anthropic::ImageDimensionsTooLargeErrorDetails
+        | (
+          error_code: :inference_geo_required | "inference_geo_required"
+        ) -> Anthropic::InferenceGeoRequiredErrorDetails
         | (
           error_code: :organization_on_hold | "organization_on_hold",
           ?appeal_url: String?

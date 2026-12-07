@@ -22,6 +22,7 @@ module Anthropic
             Anthropic::CompactionTooManyToolReferencesErrorDetails,
             Anthropic::CompactionToolChangesMismatchErrorDetails,
             Anthropic::ImageDimensionsTooLargeErrorDetails,
+            Anthropic::InferenceGeoRequiredErrorDetails,
             Anthropic::OrganizationOnHoldErrorDetails,
             Anthropic::OrganizationURLFetchDisabledErrorDetails,
             Anthropic::RequestBodyEncodingInvalidErrorDetails,
@@ -228,6 +229,11 @@ module Anthropic
         IMAGE_DIMENSIONS_TOO_LARGE =
           T.let(
             :image_dimensions_too_large,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        INFERENCE_GEO_REQUIRED =
+          T.let(
+            :inference_geo_required,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         ORGANIZATION_ON_HOLD =

@@ -705,6 +705,10 @@ module Anthropic
 
   class ImageTransformationsParam = Anthropic::Models::ImageTransformationsParam
 
+  class InferenceGeoRequiredError = Anthropic::Models::InferenceGeoRequiredError
+
+  class InferenceGeoRequiredErrorDetails = Anthropic::Models::InferenceGeoRequiredErrorDetails
+
   class InputJSONDelta = Anthropic::Models::InputJSONDelta
 
   class InvalidRequestError = Anthropic::Models::InvalidRequestError
