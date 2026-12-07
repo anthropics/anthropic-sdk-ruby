@@ -29,8 +29,8 @@ module Anthropic
           # The full URL that the API posts traces to, exactly as registered, or `null` if
           # the destination doesn't have one.
           #
-          # When it is `null`, the API posts traces to `endpoint_url` with `/v1/traces`
-          # appended.
+          # When it is `null`, the API posts traces to the destination's `endpoint_url` with
+          # `/v1/traces` appended.
           sig { returns(T.nilable(String)) }
           attr_accessor :endpoint_url
 
@@ -63,8 +63,8 @@ module Anthropic
             # The full URL that the API posts traces to, exactly as registered, or `null` if
             # the destination doesn't have one.
             #
-            # When it is `null`, the API posts traces to `endpoint_url` with `/v1/traces`
-            # appended.
+            # When it is `null`, the API posts traces to the destination's `endpoint_url` with
+            # `/v1/traces` appended.
             endpoint_url:,
             # The most bytes of content that one exported span can contain, or `null` if only
             # the API's maximum applies.
