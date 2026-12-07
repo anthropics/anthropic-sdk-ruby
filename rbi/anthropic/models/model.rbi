@@ -68,10 +68,6 @@ module Anthropic
       CLAUDE_OPUS_4_7 =
         T.let(:"claude-opus-4-7", Anthropic::Model::TaggedSymbol)
 
-      # New class of intelligence, strongest in coding and cybersecurity
-      CLAUDE_MYTHOS_PREVIEW =
-        T.let(:"claude-mythos-preview", Anthropic::Model::TaggedSymbol)
-
       # Powerful intelligence for long-running agents and coding
       CLAUDE_OPUS_4_6 =
         T.let(:"claude-opus-4-6", Anthropic::Model::TaggedSymbol)
