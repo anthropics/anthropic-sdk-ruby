@@ -268,7 +268,7 @@ module Anthropic
           body: parsed.except(*header_params.keys),
           stream: Anthropic::Internal::Stream,
           model: Anthropic::RawMessageStreamEvent,
-          options: {timeout: (@client.timeout_overridden? ? @client.timeout : 600), **options}
+          options: options
         )
       end
 

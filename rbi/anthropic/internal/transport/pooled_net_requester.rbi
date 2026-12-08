@@ -15,7 +15,8 @@ module Anthropic
               headers: T::Hash[String, String],
               body: T.anything,
               deadline: Float,
-              timeout: Float
+              timeout: Float,
+              stream: T.nilable(T::Hash[Symbol, T.anything])
             }
           end
 
@@ -47,8 +48,14 @@ module Anthropic
           end
 
           # @api private
-          sig { params(conn: Net::HTTP, deadline: Float).void }
-          def calibrate_socket_timeout(conn, deadline)
+          sig do
+            params(
+              conn: Net::HTTP,
+              deadline: T.nilable(Float),
+              idle_timeout: T.nilable(Float)
+            ).void
+          end
+          def calibrate_socket_timeout(conn, deadline, idle_timeout = nil)
           end
 
           # @api private

@@ -11,7 +11,8 @@ module Anthropic
             headers: ::Hash[String, String],
             body: top,
             deadline: Float,
-            timeout: Float
+            timeout: Float,
+            stream: ::Hash[Symbol, top]?
           }
 
         KEEP_ALIVE_TIMEOUT: 30
@@ -26,7 +27,11 @@ module Anthropic
 
         def self.parse_proxy: ((String | URI::Generic)? proxy) -> URI::Generic?
 
-        def self.calibrate_socket_timeout: (top conn, Float deadline) -> void
+        def self.calibrate_socket_timeout: (
+          top conn,
+          Float? deadline,
+          ?Float? idle_timeout
+        ) -> void
 
         def self.build_request: (
           Anthropic::Internal::Transport::PooledNetRequester::request request
