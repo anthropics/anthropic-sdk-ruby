@@ -65,6 +65,25 @@ class Anthropic::Test::PooledNetRequesterTest < Minitest::Test
     end
   end
 
+  def test_new_socket_has_tcp_keep_alive
+    server = TCPServer.new("127.0.0.1", 0)
+    url = URI("http://127.0.0.1:#{server.addr[1]}/")
+    http = Anthropic::Internal::Transport::PooledNetRequester.connect(cert_store: nil, url: url)
+    idle = RUBY_PLATFORM.include?("darwin") ? :KEEPALIVE : :KEEPIDLE
+
+    # `net/http` connects and reconnects through this method. WebMock replaces `start`, but not this.
+    http.send(:connect)
+    socket = http.instance_variable_get(:@socket).io
+
+    assert(socket.getsockopt(:SOCKET, :KEEPALIVE).bool)
+    assert_equal(60, socket.getsockopt(:TCP, idle).int)
+    assert_equal(60, socket.getsockopt(:TCP, :KEEPINTVL).int)
+    assert_equal(5, socket.getsockopt(:TCP, :KEEPCNT).int)
+  ensure
+    socket&.close
+    server&.close
+  end
+
   def test_whole_body
     serve("HTTP/1.1 200 OK\r\ncontent-type: application/json\r\ncontent-length: 7\r\n\r\n{\"a\":1}") do |url|
       status, _, body = execute(url)

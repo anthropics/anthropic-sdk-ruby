@@ -48,6 +48,22 @@ module Anthropic
                 )
               end
 
+            # Without TCP keep-alive, a NAT can drop a connection that stays silent until the response is ready.
+            # `net/http` has no option for it, but calls this hook after every connect, its own reconnects included.
+            conn.define_singleton_method(:on_connect) do
+              super()
+              socket = @socket.io.to_io
+              socket.setsockopt(::Socket::SOL_SOCKET, ::Socket::SO_KEEPALIVE, true)
+              # `TCP_KEEPALIVE` is macOS's name for `TCP_KEEPIDLE`.
+              {TCP_KEEPIDLE: 60, TCP_KEEPALIVE: 60, TCP_KEEPINTVL: 60, TCP_KEEPCNT: 5}.each do |name, value|
+                next unless ::Socket.const_defined?(name)
+
+                socket.setsockopt(::Socket::IPPROTO_TCP, ::Socket.const_get(name), value)
+              rescue SocketError, SystemCallError
+                # A platform can define an option and still reject it.
+              end
+            end
+
             conn.tap do
               _1.use_ssl = %w[https wss].include?(url.scheme)
               _1.max_retries = 0
