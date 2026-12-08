@@ -75,6 +75,17 @@ module Anthropic
   BetaCMEKNotApprovedErrorDetails =
     Anthropic::Models::BetaCMEKNotApprovedErrorDetails
 
+  BetaCMEKNotRuledOutError = Anthropic::Models::BetaCMEKNotRuledOutError
+
+  BetaCMEKNotRuledOutErrorDetails =
+    Anthropic::Models::BetaCMEKNotRuledOutErrorDetails
+
+  BetaCMEKOperationUnsupportedError =
+    Anthropic::Models::BetaCMEKOperationUnsupportedError
+
+  BetaCMEKOperationUnsupportedErrorDetails =
+    Anthropic::Models::BetaCMEKOperationUnsupportedErrorDetails
+
   BetaCurrency = Anthropic::Models::BetaCurrency
 
   BetaError = Anthropic::Models::BetaError
@@ -144,6 +155,12 @@ module Anthropic
 
   BetaRegionNotSupportedErrorDetails =
     Anthropic::Models::BetaRegionNotSupportedErrorDetails
+
+  BetaRemoteSessionsNotEnabledError =
+    Anthropic::Models::BetaRemoteSessionsNotEnabledError
+
+  BetaRemoteSessionsNotEnabledErrorDetails =
+    Anthropic::Models::BetaRemoteSessionsNotEnabledErrorDetails
 
   BetaRequestBodyTimeoutError = Anthropic::Models::BetaRequestBodyTimeoutError
 

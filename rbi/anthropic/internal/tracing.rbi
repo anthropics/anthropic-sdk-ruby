@@ -557,6 +557,14 @@ module Anthropic
           "anthropic.organization.claude_tag.bundles.update"
         ORGANIZATION_CLAUDE_TAG_BUNDLES_LIST =
           "anthropic.organization.claude_tag.bundles.list"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_PLUGINS_RETRIEVE =
+          "anthropic.organization.claude_tag.bundles.plugins.retrieve"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_PLUGINS_UPDATE =
+          "anthropic.organization.claude_tag.bundles.plugins.update"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_REPOSITORIES_RETRIEVE =
+          "anthropic.organization.claude_tag.bundles.repositories.retrieve"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_REPOSITORIES_UPDATE =
+          "anthropic.organization.claude_tag.bundles.repositories.update"
         ORGANIZATION_CLAUDE_TAG_BUNDLES_TARGETS_CREATE =
           "anthropic.organization.claude_tag.bundles.targets.create"
         ORGANIZATION_CLAUDE_TAG_BUNDLES_TARGETS_RETRIEVE =

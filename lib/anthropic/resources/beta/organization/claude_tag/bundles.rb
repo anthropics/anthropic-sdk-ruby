@@ -6,11 +6,17 @@ module Anthropic
       class Organization
         class ClaudeTag
           class Bundles
+            # @return [Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Plugins]
+            attr_reader :plugins
+
+            # @return [Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Repositories]
+            attr_reader :repositories
+
             # @return [Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Targets]
             attr_reader :targets
 
-            # Get one Bundle. What the Bundle grants (connectors, repositories and
-            # credentials) is never returned.
+            # Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and
+            # Get Bundle Repositories return its Plugins and repositories.
             #
             # Some parameter documentations has been truncated, see
             # {Anthropic::Models::Beta::Organization::ClaudeTag::BundleRetrieveParams} for
@@ -158,6 +164,9 @@ module Anthropic
             # @param client [Anthropic::Client]
             def initialize(client:)
               @client = client
+              @plugins = Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Plugins.new(client: client)
+              @repositories =
+                Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Repositories.new(client: client)
               @targets = Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Targets.new(client: client)
             end
           end

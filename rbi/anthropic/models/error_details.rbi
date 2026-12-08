@@ -164,7 +164,16 @@ module Anthropic
             Anthropic::Beta::Organization::BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails,
             Anthropic::Beta::Organization::BetaSlackChannelSetUpSettingsConflictErrorDetails,
             Anthropic::Beta::Organization::BetaBundleAttachmentNotSupportedErrorDetails,
-            Anthropic::Beta::Organization::BetaBundleOnCallErrorDetails
+            Anthropic::Beta::Organization::BetaBundleOnCallErrorDetails,
+            Anthropic::BetaCMEKNotRuledOutErrorDetails,
+            Anthropic::BetaCMEKOperationUnsupportedErrorDetails,
+            Anthropic::Beta::Organization::BetaPluginLimitExceededErrorDetails,
+            Anthropic::Beta::Organization::BetaPluginNotAvailableErrorDetails,
+            Anthropic::BetaRemoteSessionsNotEnabledErrorDetails,
+            Anthropic::Beta::Organization::BetaRepositoryLimitExceededErrorDetails,
+            Anthropic::Beta::Organization::BetaRepositoryNotAvailableErrorDetails,
+            Anthropic::Beta::Organization::BetaRepositoryReadOnlyErrorDetails,
+            Anthropic::Beta::Organization::BetaRepositoryRenamedErrorDetails
           )
         end
 
@@ -951,6 +960,51 @@ module Anthropic
             :bundle_on_call,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
+        CMEK_NOT_RULED_OUT =
+          T.let(
+            :cmek_not_ruled_out,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        CMEK_OPERATION_UNSUPPORTED =
+          T.let(
+            :cmek_operation_unsupported,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        PLUGIN_LIMIT_EXCEEDED =
+          T.let(
+            :plugin_limit_exceeded,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        PLUGIN_NOT_AVAILABLE =
+          T.let(
+            :plugin_not_available,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        REMOTE_SESSIONS_NOT_ENABLED =
+          T.let(
+            :remote_sessions_not_enabled,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        REPOSITORY_LIMIT_EXCEEDED =
+          T.let(
+            :repository_limit_exceeded,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        REPOSITORY_NOT_AVAILABLE =
+          T.let(
+            :repository_not_available,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        REPOSITORY_READ_ONLY =
+          T.let(
+            :repository_read_only,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        REPOSITORY_RENAMED =
+          T.let(
+            :repository_renamed,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
 
         sig do
           override.returns(
@@ -996,7 +1050,10 @@ module Anthropic
           plugin_version_id: String,
           setup:
             Anthropic::Beta::Organization::BetaConnectorRequiresSetupErrorDetails::Setup::OrSymbol,
-          slack_channel_id: String
+          slack_channel_id: String,
+          plugin_ids: T::Array[String],
+          repositories: T::Array[String],
+          current_names: T::Hash[Symbol, String]
         ).returns(Anthropic::ErrorDetails::Variants)
       end
       def self.new(
@@ -1033,7 +1090,14 @@ module Anthropic
         # claude.ai.
         setup: nil,
         # The identifier of the channel the request set up, starting with `slch_`.
-        slack_channel_id: nil
+        slack_channel_id: nil,
+        # Each identifier of the request that names no Plugin available to the
+        # organization, in the order sent.
+        plugin_ids: nil,
+        # Each such entry as sent, in the order sent.
+        repositories: nil,
+        # Each such entry as sent, mapped to the repository's current entry.
+        current_names: nil
       )
       end
     end

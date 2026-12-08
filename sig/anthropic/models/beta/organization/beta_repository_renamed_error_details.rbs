@@ -1,0 +1,29 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_repository_renamed_error_details =
+          {
+            current_names: ::Hash[Symbol, String],
+            error_code: :repository_renamed
+          }
+
+        class BetaRepositoryRenamedErrorDetails < Anthropic::Internal::Type::BaseModel
+          attr_accessor current_names: ::Hash[Symbol, String]
+
+          attr_accessor error_code: :repository_renamed
+
+          def initialize: (
+            current_names: ::Hash[Symbol, String],
+            ?error_code: :repository_renamed
+          ) -> void
+
+          def to_hash: -> {
+            current_names: ::Hash[Symbol, String],
+            error_code: :repository_renamed
+          }
+        end
+      end
+    end
+  end
+end

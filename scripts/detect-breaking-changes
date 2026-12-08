@@ -156,6 +156,8 @@ TEST_PATHS=(
 	test/anthropic/resources/beta/organization/claude_tag/slack_channels_test.rb
 	test/anthropic/resources/beta/organization/claude_tag/slack_workspaces_test.rb
 	test/anthropic/resources/beta/organization/claude_tag/bundles_test.rb
+	test/anthropic/resources/beta/organization/claude_tag/bundles/plugins_test.rb
+	test/anthropic/resources/beta/organization/claude_tag/bundles/repositories_test.rb
 	test/anthropic/resources/beta/organization/claude_tag/bundles/targets_test.rb
 	test/anthropic/resources/beta/bedrock_test.rb
 	test/anthropic/resources/beta/bedrock/agents_test.rb

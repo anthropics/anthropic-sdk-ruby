@@ -43,8 +43,8 @@ module Anthropic
             attr_accessor :updated_at
 
             # A named set of access that Claude can use in a Slack channel or a Slack
-            # workspace: connectors, repositories and credentials. Created and edited in
-            # claude.ai; Update Bundle also changes its instructions.
+            # workspace: connectors, Plugins, repositories and credentials. Created and edited
+            # in claude.ai; this API also changes its instructions, Plugins and repositories.
             sig do
               params(
                 id: String,
