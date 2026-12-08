@@ -22,11 +22,12 @@ module Anthropic
             sig { returns(Time) }
             attr_accessor :created_at
 
-            # The action that Anthropic took before it sent the case. Null when it took none.
+            # The action that Anthropic took before it sent the case. Null when none of this
+            # field's types applied to the case at that time.
             sig do
               returns(
                 T.nilable(
-                  Anthropic::Beta::Compliance::Review::BetaComplianceReviewEnforcementAction
+                  Anthropic::Beta::Compliance::Review::BetaComplianceReviewRefusalAction
                 )
               )
             end
@@ -36,7 +37,7 @@ module Anthropic
               params(
                 enforcement_action:
                   T.nilable(
-                    Anthropic::Beta::Compliance::Review::BetaComplianceReviewEnforcementAction::OrHash
+                    Anthropic::Beta::Compliance::Review::BetaComplianceReviewRefusalAction::OrHash
                   )
               ).void
             end
@@ -100,7 +101,7 @@ module Anthropic
                 created_at: Time,
                 enforcement_action:
                   T.nilable(
-                    Anthropic::Beta::Compliance::Review::BetaComplianceReviewEnforcementAction::OrHash
+                    Anthropic::Beta::Compliance::Review::BetaComplianceReviewRefusalAction::OrHash
                   ),
                 organization_id: String,
                 policy_categories:
@@ -126,7 +127,8 @@ module Anthropic
               id:,
               # When Anthropic sent the case. The time you have to respond starts here.
               created_at:,
-              # The action that Anthropic took before it sent the case. Null when it took none.
+              # The action that Anthropic took before it sent the case. Null when none of this
+              # field's types applied to the case at that time.
               enforcement_action:,
               # The UUID of the organization that sent the flagged messages, which the case
               # belongs to.
@@ -157,7 +159,7 @@ module Anthropic
                   created_at: Time,
                   enforcement_action:
                     T.nilable(
-                      Anthropic::Beta::Compliance::Review::BetaComplianceReviewEnforcementAction
+                      Anthropic::Beta::Compliance::Review::BetaComplianceReviewRefusalAction
                     ),
                   organization_id: String,
                   policy_categories:

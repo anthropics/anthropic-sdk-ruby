@@ -20,11 +20,12 @@ module Anthropic
             required :created_at, Time
 
             # @!attribute enforcement_action
-            #   The action that Anthropic took before it sent the case. Null when it took none.
+            #   The action that Anthropic took before it sent the case. Null when none of this
+            #   field's types applied to the case at that time.
             #
-            #   @return [Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewEnforcementAction, nil]
+            #   @return [Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewRefusalAction, nil]
             required :enforcement_action,
-                     -> { Anthropic::Beta::Compliance::Review::BetaComplianceReviewEnforcementAction },
+                     -> { Anthropic::Beta::Compliance::Review::BetaComplianceReviewRefusalAction },
                      nil?: true
 
             # @!attribute organization_id
@@ -89,7 +90,7 @@ module Anthropic
             #
             #   @param created_at [Time] When Anthropic sent the case. The time you have to respond starts here.
             #
-            #   @param enforcement_action [Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewEnforcementAction, nil] The action that Anthropic took before it sent the case. Null when it took none.
+            #   @param enforcement_action [Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewRefusalAction, nil] The action that Anthropic took before it sent the case. Null when none of this f
             #
             #   @param organization_id [String] The UUID of the organization that sent the flagged messages, which the case belo
             #
