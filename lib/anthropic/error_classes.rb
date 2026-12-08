@@ -27,6 +27,7 @@ module Anthropic
         [400, "already_member"] => Anthropic::Models::Organization::AlreadyMemberError,
         [400, "approval_required"] => Anthropic::Models::Beta::BetaApprovalRequiredError,
         [400, "available_tools_limit_exceeded"] => Anthropic::Models::AvailableToolsLimitExceededError,
+        [400, "baa_confirmation_required"] => Anthropic::Models::Organization::BAAConfirmationRequiredError,
         [400, "bundle_attachment_not_supported"] => Anthropic::Models::Beta::Organization::BetaBundleAttachmentNotSupportedError,
         [400, "bundle_on_call"] => Anthropic::Models::Beta::Organization::BetaBundleOnCallError,
         [400, "cannot_invite_emails_with_unverified_domains"] => Anthropic::Models::Organization::CannotInviteEmailsWithUnverifiedDomainsError,

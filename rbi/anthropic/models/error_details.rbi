@@ -75,6 +75,7 @@ module Anthropic
             Anthropic::Organization::WorkspacePolicyViolationErrorDetails,
             Anthropic::Organization::ExternalKeyChangedErrorDetails,
             Anthropic::Organization::WorkspaceCreatedIncompleteErrorDetails,
+            Anthropic::Organization::BAAConfirmationRequiredErrorDetails,
             Anthropic::Organization::StorageProfileMismatchErrorDetails,
             Anthropic::Organization::UserProfileClearedErrorDetails,
             Anthropic::ChangeOutcomeUnknownErrorDetails,
@@ -494,6 +495,11 @@ module Anthropic
         WORKSPACE_CREATED_INCOMPLETE =
           T.let(
             :workspace_created_incomplete,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        BAA_CONFIRMATION_REQUIRED =
+          T.let(
+            :baa_confirmation_required,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         STORAGE_PROFILE_MISMATCH =
