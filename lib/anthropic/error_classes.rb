@@ -70,6 +70,8 @@ module Anthropic
         [400, "invalid_storage_arn"] => Anthropic::Models::Beta::Organization::BetaInvalidStorageARNError,
         [400, "invite_already_exists"] => Anthropic::Models::Organization::InviteAlreadyExistsError,
         [400, "key_profile_mismatch"] => Anthropic::Models::Organization::KeyProfileMismatchError,
+        [400, "media_download_failed"] => Anthropic::Models::MediaDownloadFailedError,
+        [400, "media_processing_failed"] => Anthropic::Models::MediaProcessingFailedError,
         [400, "org_api_key_limit_exceeded"] => Anthropic::Models::Organization::OrgAPIKeyLimitExceededError,
         [400, "org_member_limit_exceeded"] => Anthropic::Models::OrgMemberLimitExceededError,
         [400, "organization_not_eligible"] => Anthropic::Models::Beta::BetaOrganizationNotEligibleError,

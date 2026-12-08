@@ -23,6 +23,8 @@ module Anthropic
             Anthropic::CompactionToolChangesMismatchErrorDetails,
             Anthropic::ImageDimensionsTooLargeErrorDetails,
             Anthropic::InferenceGeoRequiredErrorDetails,
+            Anthropic::MediaDownloadFailedErrorDetails,
+            Anthropic::MediaProcessingFailedErrorDetails,
             Anthropic::OrganizationOnHoldErrorDetails,
             Anthropic::OrganizationURLFetchDisabledErrorDetails,
             Anthropic::RequestBodyEncodingInvalidErrorDetails,
@@ -235,6 +237,16 @@ module Anthropic
         INFERENCE_GEO_REQUIRED =
           T.let(
             :inference_geo_required,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        MEDIA_DOWNLOAD_FAILED =
+          T.let(
+            :media_download_failed,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        MEDIA_PROCESSING_FAILED =
+          T.let(
+            :media_processing_failed,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         ORGANIZATION_ON_HOLD =

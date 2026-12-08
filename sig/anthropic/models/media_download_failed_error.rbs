@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class MediaDownloadFailedError < Anthropic::Errors::BadRequestError
+      def error_code: -> :media_download_failed
+
+      def details: -> Anthropic::MediaDownloadFailedErrorDetails
+    end
+  end
+end

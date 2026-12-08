@@ -725,6 +725,14 @@ module Anthropic
 
   class LinkedOrganizationSpendLimitReachedErrorDetails = Anthropic::Models::LinkedOrganizationSpendLimitReachedErrorDetails
 
+  class MediaDownloadFailedError = Anthropic::Models::MediaDownloadFailedError
+
+  class MediaDownloadFailedErrorDetails = Anthropic::Models::MediaDownloadFailedErrorDetails
+
+  class MediaProcessingFailedError = Anthropic::Models::MediaProcessingFailedError
+
+  class MediaProcessingFailedErrorDetails = Anthropic::Models::MediaProcessingFailedErrorDetails
+
   class MemoryTool20250818 = Anthropic::Models::MemoryTool20250818
 
   class Message = Anthropic::Models::Message

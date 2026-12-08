@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class MediaProcessingFailedError < Anthropic::Errors::BadRequestError
+      def error_code: -> :media_processing_failed
+
+      def details: -> Anthropic::MediaProcessingFailedErrorDetails
+    end
+  end
+end
