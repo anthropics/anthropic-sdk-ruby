@@ -14,8 +14,9 @@ module Anthropic
       sig { returns(Symbol) }
       attr_accessor :error_code
 
-      # This workspace isn't ready yet: it's still being connected to its storage. Try
-      # again in a minute.
+      # This workspace's storage isn't ready. Try again in a minute. If it still isn't
+      # ready after 10 minutes, check its status under Storage destinations in the
+      # Claude Console, then contact your Anthropic account team.
       sig { params(error_code: Symbol).returns(T.attached_class) }
       def self.new(error_code: :storage_not_ready)
       end
