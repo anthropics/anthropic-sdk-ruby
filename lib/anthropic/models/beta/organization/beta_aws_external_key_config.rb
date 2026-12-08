@@ -24,9 +24,9 @@ module Anthropic
           optional :region, String, nil?: true
 
           # @!attribute role_arn
-          #   @deprecated
+          #   @deprecated Leave this field out.
           #
-          #   IAM role ARN. Deprecated; this field is ignored.
+          #   IAM role ARN. This field is ignored.
           #
           #   @return [String, nil]
           optional :role_arn, String, nil?: true
@@ -40,7 +40,7 @@ module Anthropic
           #
           #   @param region [String, nil] AWS region. Derived from `kms_arn` if omitted.
           #
-          #   @param role_arn [String, nil] IAM role ARN. Deprecated; this field is ignored.
+          #   @param role_arn [String, nil] IAM role ARN. This field is ignored.
           #
           #   @param type [Symbol, :aws]
         end

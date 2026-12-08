@@ -195,11 +195,9 @@ module Anthropic
         end
         attr_writer :output_config
 
-        # Deprecated: Use `output_config.format` instead. See
+        # A schema to specify Claude's output format in responses. `output_config.format`
+        # replaces this parameter. See
         # [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
-        #
-        # A schema to specify Claude's output format in responses. This parameter will be
-        # removed in a future release.
         sig { returns(T.nilable(Anthropic::Beta::BetaJSONOutputFormat)) }
         attr_reader :output_format
 
@@ -695,11 +693,9 @@ module Anthropic
           mcp_servers: nil,
           # Configuration options for the model's output, such as the output format.
           output_config: nil,
-          # Deprecated: Use `output_config.format` instead. See
+          # A schema to specify Claude's output format in responses. `output_config.format`
+          # replaces this parameter. See
           # [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
-          #
-          # A schema to specify Claude's output format in responses. This parameter will be
-          # removed in a future release.
           output_format: nil,
           # The inference speed mode for this request. `"fast"` enables high
           # output-tokens-per-second inference.

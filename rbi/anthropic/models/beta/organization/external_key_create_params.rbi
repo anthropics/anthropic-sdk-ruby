@@ -200,7 +200,7 @@ module Anthropic
               kms_arn: nil,
               # AWS region. Derived from `kms_arn` if omitted.
               region: nil,
-              # IAM role ARN. Deprecated; this field is ignored.
+              # IAM role ARN. This field is ignored.
               role_arn: nil,
               # Full resource name of the Cloud KMS key.
               key_name: nil,

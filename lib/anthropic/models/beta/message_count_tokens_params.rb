@@ -144,13 +144,12 @@ module Anthropic
         optional :output_config, -> { Anthropic::Beta::BetaOutputConfig }
 
         # @!attribute output_format
-        #   @deprecated
+        #   @deprecated Use `output_config.format` instead. This parameter will be removed in a future
+        #   release.
         #
-        #   Deprecated: Use `output_config.format` instead. See
+        #   A schema to specify Claude's output format in responses. `output_config.format`
+        #   replaces this parameter. See
         #   [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
-        #
-        #   A schema to specify Claude's output format in responses. This parameter will be
-        #   removed in a future release.
         #
         #   @return [Anthropic::Models::Beta::BetaJSONOutputFormat, nil]
         optional :output_format, -> { Anthropic::Beta::BetaJSONOutputFormat }, nil?: true
@@ -326,7 +325,7 @@ module Anthropic
         #
         #   @param output_config [Anthropic::Models::Beta::BetaOutputConfig] Configuration options for the model's output, such as the output format.
         #
-        #   @param output_format [Anthropic::Models::Beta::BetaJSONOutputFormat, nil] Deprecated: Use `output_config.format` instead. See [structured outputs](https:/
+        #   @param output_format [Anthropic::Models::Beta::BetaJSONOutputFormat, nil] A schema to specify Claude's output format in responses. `output_config.format`
         #
         #   @param speed [Symbol, Anthropic::Models::Beta::MessageCountTokensParams::Speed, nil] The inference speed mode for this request. `"fast"` enables high output-tokens-p
         #

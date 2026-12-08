@@ -97,7 +97,7 @@ module Anthropic
             #
             #   @option args [String, nil] :region AWS region. Derived from `kms_arn` if omitted.
             #
-            #   @option args [String, nil] :role_arn IAM role ARN. Deprecated; this field is ignored.
+            #   @option args [String, nil] :role_arn IAM role ARN. This field is ignored.
             #
             #   @option args [String] :key_name Full resource name of the Cloud KMS key.
             #
