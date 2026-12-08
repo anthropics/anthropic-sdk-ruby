@@ -36,7 +36,11 @@ module Anthropic
         required :distinct_conversation_count, Integer, nil?: true
 
         # @!attribute distinct_files_uploaded_count
-        #   Number of distinct files uploaded. Approximate (HLL, typical error <2%) in
+        #   Number of distinct files linked to the user. This includes files they upload and
+        #   images Claude's tools return while it works, but usually not files Claude
+        #   delivers to them in Chat. An image or PDF uploaded to a chat while code
+        #   execution and file creation is on often counts as two files. Long text pasted
+        #   into Chat usually counts as one file. Approximate (HLL, typical error <2%) in
         #   date-range mode. Null on aggregated rows where a distinct count cannot be
         #   computed.
         #
@@ -107,7 +111,7 @@ module Anthropic
         #
         #   @param distinct_conversation_count [Integer, nil] Number of distinct conversations the user participated in. Approximate (HLL, typ
         #
-        #   @param distinct_files_uploaded_count [Integer, nil] Number of distinct files uploaded. Approximate (HLL, typical error <2%) in date-
+        #   @param distinct_files_uploaded_count [Integer, nil] Number of distinct files linked to the user. This includes files they upload and
         #
         #   @param distinct_projects_created_count [Integer] Number of distinct projects created. Exact in date-range mode: a creation belong
         #
