@@ -256,6 +256,11 @@ module Anthropic
           :"ce-claude-code-managed-settings-2026-10-06",
           Anthropic::AnthropicBeta::TaggedSymbol
         )
+      CE_CONNECTORS_2026_09_16 =
+        T.let(
+          :"ce-connectors-2026-09-16",
+          Anthropic::AnthropicBeta::TaggedSymbol
+        )
       EFS_2026_10_01 =
         T.let(:"efs-2026-10-01", Anthropic::AnthropicBeta::TaggedSymbol)
       GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01 =

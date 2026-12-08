@@ -55,6 +55,15 @@ module Anthropic
         # @return [Anthropic::Resources::Beta::Organization::PluginMarketplaces]
         attr_reader :plugin_marketplaces
 
+        # @return [Anthropic::Resources::Beta::Organization::Connectors]
+        attr_reader :connectors
+
+        # @return [Anthropic::Resources::Beta::Organization::ConnectorRequests]
+        attr_reader :connector_requests
+
+        # @return [Anthropic::Resources::Beta::Organization::ConnectorRequestBlocks]
+        attr_reader :connector_request_blocks
+
         # @return [Anthropic::Resources::Beta::Organization::TelemetryDestinations]
         attr_reader :telemetry_destinations
 
@@ -111,6 +120,10 @@ module Anthropic
           @rbac_roles = Anthropic::Resources::Beta::Organization::RBACRoles.new(client: client)
           @plugins = Anthropic::Resources::Beta::Organization::Plugins.new(client: client)
           @plugin_marketplaces = Anthropic::Resources::Beta::Organization::PluginMarketplaces.new(client: client)
+          @connectors = Anthropic::Resources::Beta::Organization::Connectors.new(client: client)
+          @connector_requests = Anthropic::Resources::Beta::Organization::ConnectorRequests.new(client: client)
+          @connector_request_blocks =
+            Anthropic::Resources::Beta::Organization::ConnectorRequestBlocks.new(client: client)
           @telemetry_destinations =
             Anthropic::Resources::Beta::Organization::TelemetryDestinations.new(client: client)
           @webhooks = Anthropic::Resources::Beta::Organization::Webhooks.new(client: client)

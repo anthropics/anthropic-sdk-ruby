@@ -131,6 +131,16 @@ module Anthropic
       | Anthropic::Beta::Organization::BetaRegistrationPendingErrorDetails
       | Anthropic::Beta::Organization::BetaScanFailedErrorDetails
       | Anthropic::Beta::Organization::BetaScanPendingErrorDetails
+      | Anthropic::Beta::Organization::BetaTooManyConnectorsErrorDetails
+      | Anthropic::Beta::Organization::BetaTooManyConnectorRequestsErrorDetails
+      | Anthropic::Beta::Organization::BetaConnectorPreviouslyRemovedErrorDetails
+      | Anthropic::Beta::Organization::BetaConnectorRequestDeniedErrorDetails
+      | Anthropic::Beta::Organization::BetaConnectorRequiresSetupErrorDetails
+      | Anthropic::Beta::Organization::BetaConnectorUnavailableErrorDetails
+      | Anthropic::Beta::BetaLegalAttestationRequiredErrorDetails
+      | Anthropic::Beta::Organization::BetaBlockNotRemovedErrorDetails
+      | Anthropic::Beta::Organization::BetaConnectorRequestApprovedErrorDetails
+      | Anthropic::Beta::Organization::BetaBlockNotRecordedErrorDetails
       | Anthropic::BetaRequestBodyTimeoutErrorDetails
       | Anthropic::Beta::Organization::ClaudeCode::BetaSettingsDocumentLimitExceededErrorDetails
       | Anthropic::Beta::Organization::ClaudeCode::BetaSettingsHistoryLimitExceededErrorDetails
@@ -283,6 +293,16 @@ module Anthropic
         | :registration_pending
         | :scan_failed
         | :scan_pending
+        | :too_many_connectors
+        | :too_many_connector_requests
+        | :connector_previously_removed
+        | :connector_request_denied
+        | :connector_requires_setup
+        | :connector_unavailable
+        | :legal_attestation_required
+        | :block_not_removed
+        | :connector_request_approved
+        | :block_not_recorded
         | :request_body_timeout
         | :settings_document_limit_exceeded
         | :settings_history_limit_exceeded
@@ -434,6 +454,16 @@ module Anthropic
         REGISTRATION_PENDING: :registration_pending
         SCAN_FAILED: :scan_failed
         SCAN_PENDING: :scan_pending
+        TOO_MANY_CONNECTORS: :too_many_connectors
+        TOO_MANY_CONNECTOR_REQUESTS: :too_many_connector_requests
+        CONNECTOR_PREVIOUSLY_REMOVED: :connector_previously_removed
+        CONNECTOR_REQUEST_DENIED: :connector_request_denied
+        CONNECTOR_REQUIRES_SETUP: :connector_requires_setup
+        CONNECTOR_UNAVAILABLE: :connector_unavailable
+        LEGAL_ATTESTATION_REQUIRED: :legal_attestation_required
+        BLOCK_NOT_REMOVED: :block_not_removed
+        CONNECTOR_REQUEST_APPROVED: :connector_request_approved
+        BLOCK_NOT_RECORDED: :block_not_recorded
         REQUEST_BODY_TIMEOUT: :request_body_timeout
         SETTINGS_DOCUMENT_LIMIT_EXCEEDED: :settings_document_limit_exceeded
         SETTINGS_HISTORY_LIMIT_EXCEEDED: :settings_history_limit_exceeded
@@ -931,6 +961,39 @@ module Anthropic
           plugin_version_id: String
         ) -> Anthropic::Beta::Organization::BetaScanPendingErrorDetails
         | (
+          error_code: :too_many_connectors | "too_many_connectors"
+        ) -> Anthropic::Beta::Organization::BetaTooManyConnectorsErrorDetails
+        | (
+          error_code: :too_many_connector_requests
+          | "too_many_connector_requests"
+        ) -> Anthropic::Beta::Organization::BetaTooManyConnectorRequestsErrorDetails
+        | (
+          error_code: :connector_previously_removed
+          | "connector_previously_removed"
+        ) -> Anthropic::Beta::Organization::BetaConnectorPreviouslyRemovedErrorDetails
+        | (
+          error_code: :connector_request_denied | "connector_request_denied"
+        ) -> Anthropic::Beta::Organization::BetaConnectorRequestDeniedErrorDetails
+        | (
+          error_code: :connector_requires_setup | "connector_requires_setup",
+          setup: Anthropic::Models::Beta::Organization::BetaConnectorRequiresSetupErrorDetails::setup
+        ) -> Anthropic::Beta::Organization::BetaConnectorRequiresSetupErrorDetails
+        | (
+          error_code: :connector_unavailable | "connector_unavailable"
+        ) -> Anthropic::Beta::Organization::BetaConnectorUnavailableErrorDetails
+        | (
+          error_code: :legal_attestation_required | "legal_attestation_required"
+        ) -> Anthropic::Beta::BetaLegalAttestationRequiredErrorDetails
+        | (
+          error_code: :block_not_removed | "block_not_removed"
+        ) -> Anthropic::Beta::Organization::BetaBlockNotRemovedErrorDetails
+        | (
+          error_code: :connector_request_approved | "connector_request_approved"
+        ) -> Anthropic::Beta::Organization::BetaConnectorRequestApprovedErrorDetails
+        | (
+          error_code: :block_not_recorded | "block_not_recorded"
+        ) -> Anthropic::Beta::Organization::BetaBlockNotRecordedErrorDetails
+        | (
           error_code: :request_body_timeout | "request_body_timeout"
         ) -> Anthropic::BetaRequestBodyTimeoutErrorDetails
         | (
@@ -1011,6 +1074,7 @@ module Anthropic
           ?plugin_id: String? | String,
           ?skill_name: String,
           ?plugin_version_id: String,
+          ?setup: Anthropic::Models::Beta::Organization::BetaConnectorRequiresSetupErrorDetails::setup,
           ?slack_channel_id: String
         ) -> Anthropic::Models::error_details
     end

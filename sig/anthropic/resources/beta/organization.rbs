@@ -36,6 +36,12 @@ module Anthropic
 
         attr_reader plugin_marketplaces: Anthropic::Resources::Beta::Organization::PluginMarketplaces
 
+        attr_reader connectors: Anthropic::Resources::Beta::Organization::Connectors
+
+        attr_reader connector_requests: Anthropic::Resources::Beta::Organization::ConnectorRequests
+
+        attr_reader connector_request_blocks: Anthropic::Resources::Beta::Organization::ConnectorRequestBlocks
+
         attr_reader telemetry_destinations: Anthropic::Resources::Beta::Organization::TelemetryDestinations
 
         attr_reader webhooks: Anthropic::Resources::Beta::Organization::Webhooks

@@ -1,0 +1,69 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_connector_request =
+          {
+            blocked: bool,
+            connector_id: String?,
+            created_at: Time,
+            directory_connector: Anthropic::Beta::Organization::BetaDirectoryConnector,
+            latest_requested_at: Time,
+            resolution_id: String?,
+            resolved_at: Time?,
+            resolved_by: Anthropic::Models::Beta::Organization::beta_connector_request_resolved_by?,
+            status: Anthropic::Models::Beta::Organization::beta_connector_request_status,
+            type: :connector_request
+          }
+
+        class BetaConnectorRequest < Anthropic::Internal::Type::BaseModel
+          attr_accessor blocked: bool
+
+          attr_accessor connector_id: String?
+
+          attr_accessor created_at: Time
+
+          attr_accessor directory_connector: Anthropic::Beta::Organization::BetaDirectoryConnector
+
+          attr_accessor latest_requested_at: Time
+
+          attr_accessor resolution_id: String?
+
+          attr_accessor resolved_at: Time?
+
+          attr_accessor resolved_by: Anthropic::Models::Beta::Organization::beta_connector_request_resolved_by?
+
+          attr_accessor status: Anthropic::Models::Beta::Organization::beta_connector_request_status
+
+          attr_accessor type: :connector_request
+
+          def initialize: (
+            blocked: bool,
+            connector_id: String?,
+            created_at: Time,
+            directory_connector: Anthropic::Beta::Organization::BetaDirectoryConnector,
+            latest_requested_at: Time,
+            resolution_id: String?,
+            resolved_at: Time?,
+            resolved_by: Anthropic::Models::Beta::Organization::beta_connector_request_resolved_by?,
+            status: Anthropic::Models::Beta::Organization::beta_connector_request_status,
+            ?type: :connector_request
+          ) -> void
+
+          def to_hash: -> {
+            blocked: bool,
+            connector_id: String?,
+            created_at: Time,
+            directory_connector: Anthropic::Beta::Organization::BetaDirectoryConnector,
+            latest_requested_at: Time,
+            resolution_id: String?,
+            resolved_at: Time?,
+            resolved_by: Anthropic::Models::Beta::Organization::beta_connector_request_resolved_by?,
+            status: Anthropic::Models::Beta::Organization::beta_connector_request_status,
+            type: :connector_request
+          }
+        end
+      end
+    end
+  end
+end

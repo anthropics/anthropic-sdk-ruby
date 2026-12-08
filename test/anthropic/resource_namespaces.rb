@@ -80,6 +80,12 @@ module Anthropic
             end
           end
 
+          module ConnectorRequests
+          end
+
+          module Connectors
+          end
+
           module Federation
             module Rules
             end
@@ -157,6 +163,12 @@ module Anthropic
         end
       end
 
+      module ConnectorRequests
+      end
+
+      module Connectors
+      end
+
       module Environments
       end
 
@@ -195,6 +207,12 @@ module Anthropic
         module ClaudeTag
           module Bundles
           end
+        end
+
+        module ConnectorRequests
+        end
+
+        module Connectors
         end
 
         module Federation

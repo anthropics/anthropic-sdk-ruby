@@ -139,6 +139,11 @@ TEST_PATHS=(
 	test/anthropic/resources/beta/organization/plugins/installation_settings_test.rb
 	test/anthropic/resources/beta/organization/plugins/shares_test.rb
 	test/anthropic/resources/beta/organization/plugin_marketplaces_test.rb
+	test/anthropic/resources/beta/organization/connectors_test.rb
+	test/anthropic/resources/beta/organization/connectors/rbac_roles_test.rb
+	test/anthropic/resources/beta/organization/connector_requests_test.rb
+	test/anthropic/resources/beta/organization/connector_requests/requesters_test.rb
+	test/anthropic/resources/beta/organization/connector_request_blocks_test.rb
 	test/anthropic/resources/beta/organization/telemetry_destinations_test.rb
 	test/anthropic/resources/beta/organization/telemetry_destinations/workspaces_test.rb
 	test/anthropic/resources/beta/organization/webhooks_test.rb

@@ -138,6 +138,16 @@ module Anthropic
             Anthropic::Beta::Organization::BetaRegistrationPendingErrorDetails,
             Anthropic::Beta::Organization::BetaScanFailedErrorDetails,
             Anthropic::Beta::Organization::BetaScanPendingErrorDetails,
+            Anthropic::Beta::Organization::BetaTooManyConnectorsErrorDetails,
+            Anthropic::Beta::Organization::BetaTooManyConnectorRequestsErrorDetails,
+            Anthropic::Beta::Organization::BetaConnectorPreviouslyRemovedErrorDetails,
+            Anthropic::Beta::Organization::BetaConnectorRequestDeniedErrorDetails,
+            Anthropic::Beta::Organization::BetaConnectorRequiresSetupErrorDetails,
+            Anthropic::Beta::Organization::BetaConnectorUnavailableErrorDetails,
+            Anthropic::Beta::BetaLegalAttestationRequiredErrorDetails,
+            Anthropic::Beta::Organization::BetaBlockNotRemovedErrorDetails,
+            Anthropic::Beta::Organization::BetaConnectorRequestApprovedErrorDetails,
+            Anthropic::Beta::Organization::BetaBlockNotRecordedErrorDetails,
             Anthropic::BetaRequestBodyTimeoutErrorDetails,
             Anthropic::Beta::Organization::ClaudeCode::BetaSettingsDocumentLimitExceededErrorDetails,
             Anthropic::Beta::Organization::ClaudeCode::BetaSettingsHistoryLimitExceededErrorDetails,
@@ -806,6 +816,56 @@ module Anthropic
           T.let(:scan_failed, Anthropic::ErrorDetails::ErrorCode::TaggedSymbol)
         SCAN_PENDING =
           T.let(:scan_pending, Anthropic::ErrorDetails::ErrorCode::TaggedSymbol)
+        TOO_MANY_CONNECTORS =
+          T.let(
+            :too_many_connectors,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        TOO_MANY_CONNECTOR_REQUESTS =
+          T.let(
+            :too_many_connector_requests,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        CONNECTOR_PREVIOUSLY_REMOVED =
+          T.let(
+            :connector_previously_removed,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        CONNECTOR_REQUEST_DENIED =
+          T.let(
+            :connector_request_denied,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        CONNECTOR_REQUIRES_SETUP =
+          T.let(
+            :connector_requires_setup,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        CONNECTOR_UNAVAILABLE =
+          T.let(
+            :connector_unavailable,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        LEGAL_ATTESTATION_REQUIRED =
+          T.let(
+            :legal_attestation_required,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        BLOCK_NOT_REMOVED =
+          T.let(
+            :block_not_removed,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        CONNECTOR_REQUEST_APPROVED =
+          T.let(
+            :connector_request_approved,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        BLOCK_NOT_RECORDED =
+          T.let(
+            :block_not_recorded,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
         REQUEST_BODY_TIMEOUT =
           T.let(
             :request_body_timeout,
@@ -934,6 +994,8 @@ module Anthropic
           plugin_id: T.any(T.nilable(String), String),
           skill_name: String,
           plugin_version_id: String,
+          setup:
+            Anthropic::Beta::Organization::BetaConnectorRequiresSetupErrorDetails::Setup::OrSymbol,
           slack_channel_id: String
         ).returns(Anthropic::ErrorDetails::Variants)
       end
@@ -962,6 +1024,14 @@ module Anthropic
         plugin_id: nil,
         skill_name: nil,
         plugin_version_id: nil,
+        # The input the connector needs: `url_choice`, a choice of URL;
+        # `organization_url`, an organization-specific URL; `oauth_client`, the
+        # organization's own OAuth client; `install_settings`, a choice of sign-in method
+        # or other install settings; `publisher_confirmation`, an owner's confirmation of
+        # its unverified publisher; `owner_account`, a signed-in owner's account. Values
+        # may be added, and any value means that an owner must enable the connector in
+        # claude.ai.
+        setup: nil,
         # The identifier of the channel the request set up, starting with `slch_`.
         slack_channel_id: nil
       )

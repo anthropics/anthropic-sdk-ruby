@@ -63,6 +63,21 @@ module Anthropic
         end
         attr_reader :plugin_marketplaces
 
+        sig { returns(Anthropic::Resources::Beta::Organization::Connectors) }
+        attr_reader :connectors
+
+        sig do
+          returns(Anthropic::Resources::Beta::Organization::ConnectorRequests)
+        end
+        attr_reader :connector_requests
+
+        sig do
+          returns(
+            Anthropic::Resources::Beta::Organization::ConnectorRequestBlocks
+          )
+        end
+        attr_reader :connector_request_blocks
+
         sig do
           returns(
             Anthropic::Resources::Beta::Organization::TelemetryDestinations

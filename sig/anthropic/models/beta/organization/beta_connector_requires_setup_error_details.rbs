@@ -1,0 +1,50 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_connector_requires_setup_error_details =
+          {
+            error_code: :connector_requires_setup,
+            setup: Anthropic::Models::Beta::Organization::BetaConnectorRequiresSetupErrorDetails::setup
+          }
+
+        class BetaConnectorRequiresSetupErrorDetails < Anthropic::Internal::Type::BaseModel
+          attr_accessor error_code: :connector_requires_setup
+
+          attr_accessor setup: Anthropic::Models::Beta::Organization::BetaConnectorRequiresSetupErrorDetails::setup
+
+          def initialize: (
+            setup: Anthropic::Models::Beta::Organization::BetaConnectorRequiresSetupErrorDetails::setup,
+            ?error_code: :connector_requires_setup
+          ) -> void
+
+          def to_hash: -> {
+            error_code: :connector_requires_setup,
+            setup: Anthropic::Models::Beta::Organization::BetaConnectorRequiresSetupErrorDetails::setup
+          }
+
+          type setup =
+            :install_settings
+            | :oauth_client
+            | :organization_url
+            | :owner_account
+            | :publisher_confirmation
+            | :url_choice
+
+          module Setup
+            extend Anthropic::Internal::Type::Enum
+
+            INSTALL_SETTINGS: :install_settings
+            OAUTH_CLIENT: :oauth_client
+            ORGANIZATION_URL: :organization_url
+            OWNER_ACCOUNT: :owner_account
+            PUBLISHER_CONFIRMATION: :publisher_confirmation
+            URL_CHOICE: :url_choice
+
+            def self?.values: -> ::Array[Anthropic::Models::Beta::Organization::BetaConnectorRequiresSetupErrorDetails::setup]
+          end
+        end
+      end
+    end
+  end
+end

@@ -1,0 +1,13 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        class BetaBlockNotRemovedError < Anthropic::Errors::ServiceUnavailableError
+          def error_code: -> :block_not_removed
+
+          def details: -> Anthropic::Beta::Organization::BetaBlockNotRemovedErrorDetails
+        end
+      end
+    end
+  end
+end
