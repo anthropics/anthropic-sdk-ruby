@@ -33,7 +33,7 @@ module Anthropic
             #
             # @param order [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsOrder, nil] Sort direction: `asc` or `desc`. Defaults to `asc` for the endpoint's sort colum
             #
-            # @param order_by [String, nil] Sort field. Restricted to the endpoint's sort column plus its rankable metrics (
+            # @param order_by [String, nil] Sort field. Supported on this endpoint: `project_id`, `attributed_list_price`,
             #
             # @param page [String, nil] Opaque cursor from a previous response's `next_page` field.
             #

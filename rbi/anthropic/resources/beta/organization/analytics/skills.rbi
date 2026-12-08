@@ -81,9 +81,11 @@ module Anthropic
               # to `order_by`, or to the endpoint's default sort field when `order_by` is
               # omitted.
               order: nil,
-              # Sort field. Restricted to the endpoint's sort column plus its rankable metrics
-              # (metrics default to descending; a few metrics rank in date-range mode only, per
-              # the endpoint's documented orderable set).
+              # Sort field. Supported on this endpoint: `skill_name`, `attributed_list_price`,
+              # `distinct_user_count`, `estimated_overage_spend`, `invocation_count`. An
+              # unsupported value returns 400. The default is `skill_name`. Sending it, or
+              # `order` without `order_by`, returns 400 if the request also has `group_by[]` or
+              # a filter on `product`, `rbac_group_id`, or `user_id`.
               order_by: nil,
               # Opaque cursor from a previous response's `next_page` field.
               page: nil,
