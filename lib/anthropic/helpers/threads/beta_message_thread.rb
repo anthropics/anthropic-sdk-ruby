@@ -26,8 +26,8 @@ module Anthropic
         end
         # The next turn continues from `previous_message_id` and sends what follows the recorded
         # messages. `created_with` is the `system` and `tools` that the API keeps for the thread.
-        # `after_not_found` is that of the `Create` the thread began with, until a `continue` succeeds.
-        Continue = Data.define(:previous_message_id, :created_with, :after_not_found)
+        # `replayed_with` is the `wire` that an `after_not_found` `Create` sent, `nil` after any other turn.
+        Continue = Data.define(:previous_message_id, :created_with, :replayed_with)
         # Every turn sends the whole history and no `thread`.
         Unthreaded = Data.define
 
@@ -53,9 +53,12 @@ module Anthropic
           def wire = JSON.parse(param.to_json)
         end
 
-        # One request of a turn: the params for `create`, its `system_` and `tools` as given and as
-        # sent, and the classes that its reply parses into.
-        Request = Data.define(:params, :create_only, :created_with, :tools, :models)
+        # One request of a turn: the params for `create`, the turn's fields as the API would receive
+        # them, its `system_` and `tools` as given and as sent, and the classes that its reply parses into.
+        Request = Data.define(:params, :fields, :create_only, :created_with, :tools, :models) do
+          # @return [Hash{String=>Object}] two turns have the same fields exactly when these are equal
+          def wire = JSON.parse(fields.to_json)
+        end
 
         private_constant :THREADS_BETA,
                          :NOT_FOUND_ERROR_CODE,
@@ -269,7 +272,7 @@ module Anthropic
             @anchor = Continue.new(
               previous_message_id: reply.id,
               created_with: request.created_with,
-              after_not_found: @anchor.is_a?(Create) && @anchor.after_not_found
+              replayed_with: (request.wire if @anchor.is_a?(Create) && @anchor.after_not_found)
             )
             # What the turn that created the thread sent is the thread's from then on.
             @fields = {**@fields.except(:system_, :tools), **request.create_only}
@@ -402,7 +405,7 @@ module Anthropic
             begin
               return [request, yield(request.params)]
             rescue Anthropic::Errors::APIStatusError => e
-              raise unless recovers_from?(e)
+              raise unless recovers_from?(e, request)
             end
           end
         end
@@ -432,7 +435,7 @@ module Anthropic
           helpers = StainlessHelperHeader.merged_value(headers, StainlessHelperHeader::MESSAGE_THREAD)
           params[:request_options] = {**options, extra_headers: {**headers, StainlessHelperHeader::HEADER => helpers}}
 
-          Request.new(params:, create_only:, created_with:, tools:, models:)
+          Request.new(params:, fields: wire, create_only:, created_with:, tools:, models:)
         end
 
         # The messages that were sent and answered: those up to the last reply that a turn received.
@@ -548,12 +551,14 @@ module Anthropic
 
         # Whether the turn should be sent again because the API rejected its `thread` in a way the
         # thread has now adjusted for.
-        def recovers_from?(error)
+        def recovers_from?(error, request)
           code = Anthropic::Internal::Util.dig(error.body, [:error, :details, :error_code])
           unsupported = code == UNSUPPORTED_REQUEST_ERROR_CODE
           not_found = code == NOT_FOUND_ERROR_CODE
           # The API may be unable to store a conversation whose new thread it does not hold either.
-          unsupported ||= not_found && @anchor.is_a?(Continue) && @anchor.after_not_found
+          # A turn with other fields than the new thread began with does not show that.
+          replayed_with = @anchor.replayed_with if not_found && @anchor.is_a?(Continue)
+          unsupported ||= !replayed_with.nil? && replayed_with == request.wire
 
           case @anchor
           in Create | Continue if unsupported && @unsupported_request_behavior == :continue_unthreaded
