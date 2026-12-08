@@ -708,6 +708,10 @@ module Anthropic
 
   DocumentBlockParam = Anthropic::Models::DocumentBlockParam
 
+  DocumentTextLimitExceededError = Anthropic::Models::DocumentTextLimitExceededError
+
+  DocumentTextLimitExceededErrorDetails = Anthropic::Models::DocumentTextLimitExceededErrorDetails
+
   EffortCapability = Anthropic::Models::EffortCapability
 
   EncryptedCodeExecutionResultBlock = Anthropic::Models::EncryptedCodeExecutionResultBlock
@@ -921,6 +925,11 @@ module Anthropic
 
   RequestBodyTooLargeAfterDecodingErrorDetails =
     Anthropic::Models::RequestBodyTooLargeAfterDecodingErrorDetails
+
+  RequestJSONValuesLimitExceededError = Anthropic::Models::RequestJSONValuesLimitExceededError
+
+  RequestJSONValuesLimitExceededErrorDetails =
+    Anthropic::Models::RequestJSONValuesLimitExceededErrorDetails
 
   SandboxEgressRestrictedError = Anthropic::Models::SandboxEgressRestrictedError
 

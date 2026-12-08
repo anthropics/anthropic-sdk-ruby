@@ -22,6 +22,7 @@ module Anthropic
       | Anthropic::OrganizationURLFetchDisabledErrorDetails
       | Anthropic::RequestBodyEncodingInvalidErrorDetails
       | Anthropic::RequestBodyEncodingUnsupportedErrorDetails
+      | Anthropic::RequestJSONValuesLimitExceededErrorDetails
       | Anthropic::ThreadAlreadyContinuedErrorDetails
       | Anthropic::ThreadContinueInFlightErrorDetails
       | Anthropic::ThreadFingerprintMismatchErrorDetails
@@ -42,6 +43,7 @@ module Anthropic
       | Anthropic::CMEKKeyUnreachableErrorDetails
       | Anthropic::StorageNotReadyErrorDetails
       | Anthropic::CompactionUnavailableErrorDetails
+      | Anthropic::DocumentTextLimitExceededErrorDetails
       | Anthropic::WorkspaceHumanReviewDisabledErrorDetails
       | Anthropic::StorageQuotaExceededErrorDetails
       | Anthropic::FileNotDownloadableErrorDetails
@@ -193,6 +195,7 @@ module Anthropic
         | :organization_url_fetch_disabled
         | :request_body_encoding_invalid
         | :request_body_encoding_unsupported
+        | :request_json_values_limit_exceeded
         | :thread_already_continued
         | :thread_continue_in_flight
         | :thread_fingerprint_mismatch
@@ -213,6 +216,7 @@ module Anthropic
         | :cmek_key_unreachable
         | :storage_not_ready
         | :compaction_unavailable
+        | :document_text_limit_exceeded
         | :workspace_human_review_disabled
         | :storage_quota_exceeded
         | :file_not_downloadable
@@ -363,6 +367,7 @@ module Anthropic
         ORGANIZATION_URL_FETCH_DISABLED: :organization_url_fetch_disabled
         REQUEST_BODY_ENCODING_INVALID: :request_body_encoding_invalid
         REQUEST_BODY_ENCODING_UNSUPPORTED: :request_body_encoding_unsupported
+        REQUEST_JSON_VALUES_LIMIT_EXCEEDED: :request_json_values_limit_exceeded
         THREAD_ALREADY_CONTINUED: :thread_already_continued
         THREAD_CONTINUE_IN_FLIGHT: :thread_continue_in_flight
         THREAD_FINGERPRINT_MISMATCH: :thread_fingerprint_mismatch
@@ -383,6 +388,7 @@ module Anthropic
         CMEK_KEY_UNREACHABLE: :cmek_key_unreachable
         STORAGE_NOT_READY: :storage_not_ready
         COMPACTION_UNAVAILABLE: :compaction_unavailable
+        DOCUMENT_TEXT_LIMIT_EXCEEDED: :document_text_limit_exceeded
         WORKSPACE_HUMAN_REVIEW_DISABLED: :workspace_human_review_disabled
         STORAGE_QUOTA_EXCEEDED: :storage_quota_exceeded
         FILE_NOT_DOWNLOADABLE: :file_not_downloadable
@@ -596,6 +602,10 @@ module Anthropic
           | "request_body_encoding_unsupported"
         ) -> Anthropic::RequestBodyEncodingUnsupportedErrorDetails
         | (
+          error_code: :request_json_values_limit_exceeded
+          | "request_json_values_limit_exceeded"
+        ) -> Anthropic::RequestJSONValuesLimitExceededErrorDetails
+        | (
           error_code: :thread_already_continued | "thread_already_continued"
         ) -> Anthropic::ThreadAlreadyContinuedErrorDetails
         | (
@@ -665,6 +675,10 @@ module Anthropic
         | (
           error_code: :compaction_unavailable | "compaction_unavailable"
         ) -> Anthropic::CompactionUnavailableErrorDetails
+        | (
+          error_code: :document_text_limit_exceeded
+          | "document_text_limit_exceeded"
+        ) -> Anthropic::DocumentTextLimitExceededErrorDetails
         | (
           error_code: :workspace_human_review_disabled
           | "workspace_human_review_disabled"

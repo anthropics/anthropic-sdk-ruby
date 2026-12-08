@@ -29,6 +29,7 @@ module Anthropic
             Anthropic::OrganizationURLFetchDisabledErrorDetails,
             Anthropic::RequestBodyEncodingInvalidErrorDetails,
             Anthropic::RequestBodyEncodingUnsupportedErrorDetails,
+            Anthropic::RequestJSONValuesLimitExceededErrorDetails,
             Anthropic::ThreadAlreadyContinuedErrorDetails,
             Anthropic::ThreadContinueInFlightErrorDetails,
             Anthropic::ThreadFingerprintMismatchErrorDetails,
@@ -49,6 +50,7 @@ module Anthropic
             Anthropic::CMEKKeyUnreachableErrorDetails,
             Anthropic::StorageNotReadyErrorDetails,
             Anthropic::CompactionUnavailableErrorDetails,
+            Anthropic::DocumentTextLimitExceededErrorDetails,
             Anthropic::WorkspaceHumanReviewDisabledErrorDetails,
             Anthropic::StorageQuotaExceededErrorDetails,
             Anthropic::FileNotDownloadableErrorDetails,
@@ -289,6 +291,11 @@ module Anthropic
             :request_body_encoding_unsupported,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
+        REQUEST_JSON_VALUES_LIMIT_EXCEEDED =
+          T.let(
+            :request_json_values_limit_exceeded,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
         THREAD_ALREADY_CONTINUED =
           T.let(
             :thread_already_continued,
@@ -387,6 +394,11 @@ module Anthropic
         COMPACTION_UNAVAILABLE =
           T.let(
             :compaction_unavailable,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        DOCUMENT_TEXT_LIMIT_EXCEEDED =
+          T.let(
+            :document_text_limit_exceeded,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         WORKSPACE_HUMAN_REVIEW_DISABLED =
