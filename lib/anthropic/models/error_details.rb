@@ -224,7 +224,7 @@ module Anthropic
       # Some of the request's changes may have been saved and others not. Send the same request again to finish it; changes already saved aren't repeated.
       variant :change_outcome_unknown, -> { Anthropic::ChangeOutcomeUnknownErrorDetails }
 
-      # The Workspace was archived, but External Storage was attached to it during the archive and is still attached. To detach it, archive the Workspace again as a caller with the `org:external-storage:use` permission.
+      # The Workspace was archived, but External Storage was attached to it during the archive and is still attached. To detach it, archive the Workspace again as a caller with the `data-controls:external-storage:attach` permission.
       variant :storage_attached_during_archive,
               -> { Anthropic::Organization::StorageAttachedDuringArchiveErrorDetails }
 
