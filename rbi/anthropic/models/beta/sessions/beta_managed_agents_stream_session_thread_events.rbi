@@ -396,7 +396,12 @@ module Anthropic
                     Anthropic::Beta::Sessions::BetaManagedAgentsRepositoryForbiddenErrorObject::OrHash,
                     Anthropic::Beta::Sessions::BetaManagedAgentsRepositoryNotFoundErrorObject::OrHash,
                     Anthropic::Beta::Sessions::BetaManagedAgentsRepositoryCheckoutErrorObject::OrHash,
-                    Anthropic::Beta::Sessions::BetaManagedAgentsRepositoryCloneErrorObject::OrHash
+                    Anthropic::Beta::Sessions::BetaManagedAgentsRepositoryCloneErrorObject::OrHash,
+                    Anthropic::Beta::Sessions::BetaManagedAgentsMediaDownloadFailedErrorObject::OrHash,
+                    Anthropic::Beta::Sessions::BetaManagedAgentsMediaProcessingFailedErrorObject::OrHash,
+                    Anthropic::Beta::Sessions::BetaManagedAgentsImageDimensionsTooLargeErrorObject::OrHash,
+                    Anthropic::Beta::Sessions::BetaManagedAgentsFileNotFoundErrorObject::OrHash,
+                    Anthropic::Beta::Sessions::BetaManagedAgentsMediaRejectedErrorObject::OrHash
                   ),
                   T.any(
                     Anthropic::Beta::Sessions::BetaManagedAgentsTimeoutWorkflowRunErrorObject::OrHash,
