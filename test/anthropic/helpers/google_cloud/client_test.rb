@@ -659,6 +659,140 @@ class Anthropic::Test::GoogleCloudClientTest < Minitest::Test
     end
   end
 
+  def test_compliance_review_routes_use_organization_base
+    url = "#{organization_base_url}/v1/compliance/review"
+    stub_request(:any, /./).to_return_json(status: 200, body: {})
+
+    review = make_client.beta.compliance.review
+    calls = [
+      [:get, "#{url}/cases", -> { review.cases.list }],
+      [:get, "#{url}/cases/rvc_test", -> { review.cases.retrieve("rvc_test") }],
+      [
+        :post,
+        "#{url}/cases/rvc_test/respond",
+        -> {
+          review.cases.respond("rvc_test", determination: :no_violation)
+        }
+      ],
+      [:get, "#{url}/notices", -> { review.notices.list }],
+      [:get, "#{url}/items/item_test", -> { review.items.retrieve("item_test") }]
+    ]
+    calls.each { _1.last.call }
+
+    assert_requested(:any, /./, times: calls.length)
+    calls.each do |method, requested_url, _|
+      assert_requested(method, requested_url) do |req|
+        assert_equal("Bearer gcp-token", req.headers["Authorization"])
+      end
+    end
+  end
+
+  def test_compliance_review_routes_need_no_workspace_id
+    url = "#{organization_base_url}/v1/compliance/review/cases"
+    stub_request(:get, url).to_return_json(status: 200, body: {data: []})
+
+    client = Anthropic::GoogleCloudClient.new(
+      project: "test-proj", location: "us-central1", google_credentials: fake_credentials
+    )
+    client.beta.compliance.review.cases.list
+
+    assert_requested(:any, /./, times: 1)
+    assert_requested(:get, url) do |req|
+      assert_equal("Bearer gcp-token", req.headers["Authorization"])
+    end
+  end
+
+  def test_compliance_path_outside_review_uses_organization_base
+    paths = %w[v1/compliance/activities v1/compliance/review v1/compliance/reviews/x]
+    stub_request(:get, /./).to_return_json(status: 200, body: {})
+
+    client = make_client
+    paths.each { client.request(method: :get, path: _1) }
+
+    assert_requested(:any, /./, times: paths.length)
+    paths.each do |path|
+      assert_requested(:get, "#{organization_base_url}/#{path}") do |req|
+        assert_equal("Bearer gcp-token", req.headers["Authorization"])
+      end
+    end
+  end
+
+  def test_path_sharing_the_compliance_prefix_keeps_workspace_base
+    paths = %w[v1/compliance v1/compliances/x]
+    stub_request(:get, /./).to_return_json(status: 200, body: {})
+
+    client = make_client
+    paths.each { client.request(method: :get, path: _1) }
+
+    assert_requested(:any, /./, times: paths.length)
+    paths.each do |path|
+      assert_requested(:get, "#{derived_base_url}/#{path}") do |req|
+        assert_equal("Bearer gcp-token", req.headers["Authorization"])
+      end
+    end
+  end
+
+  ORGANIZATION_ROUTE_FAMILIES = %w[compliance organizations user_profiles].freeze
+
+  WORKSPACE_ROUTE_FAMILIES = %w[
+    agents
+    deployment_runs
+    deployments
+    dreams
+    environments
+    files
+    memory_stores
+    messages
+    models
+    sessions
+    skills
+    tunnels
+    vaults
+  ].freeze
+
+  def generated_paths_by_route_family
+    Dir[File.expand_path("../../../../lib/anthropic/resources/**/*.rb", __dir__)]
+      .flat_map { File.read(_1, encoding: "UTF-8").scan(%r{"(v1/[^"?]+)}).flatten }
+      .map { _1.gsub(/%\d+\$s/, "id") }
+      .uniq
+      .group_by { _1.split("/").fetch(1) }
+  end
+
+  def test_every_generated_route_family_is_listed_under_an_endpoint
+    families = generated_paths_by_route_family.keys
+
+    assert_operator(families.length, :>=, 10)
+    assert_includes(families, "messages")
+    assert_includes(families, "compliance")
+    assert_empty(
+      families - ORGANIZATION_ROUTE_FAMILIES - WORKSPACE_ROUTE_FAMILIES,
+      "Decide whether Google Cloud serves each of these route families at the organization " \
+      "endpoint or the workspace endpoint. For the organization endpoint, add the family to " \
+      "ORGANIZATION_PATH_PATTERN in lib/anthropic/helpers/google_cloud/client.rb and to " \
+      "ORGANIZATION_ROUTE_FAMILIES in this file. Otherwise add it to WORKSPACE_ROUTE_FAMILIES"
+    )
+  end
+
+  def test_generated_paths_use_the_base_their_route_family_is_listed_under
+    stub_request(:get, /./).to_return_json(status: 200, body: {})
+    paths = generated_paths_by_route_family
+    client = make_client
+
+    {
+      organization_base_url => ORGANIZATION_ROUTE_FAMILIES,
+      derived_base_url => WORKSPACE_ROUTE_FAMILIES
+    }.each do |base, families|
+      paths.slice(*families).values.flatten.each do |path|
+        client.request(method: :get, path: path)
+
+        assert_requested(:get, "#{base}/#{path}") do |req|
+          assert_equal("Bearer gcp-token", req.headers["Authorization"])
+        end
+        reset_executed_requests!
+      end
+    end
+  end
+
   def test_explicit_base_url_takes_every_route
     stub_request(:get, "http://localhost/v1/organizations/workspaces")
       .to_return_json(status: 200, body: {data: [], has_more: false})
