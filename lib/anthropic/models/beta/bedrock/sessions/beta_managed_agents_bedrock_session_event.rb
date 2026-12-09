@@ -39,7 +39,7 @@ module Anthropic
             # A mid-conversation system message event. Carries system-role content that is appended to the session as a `role: "system"` turn.
             variant :"system.message", -> { Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSystemMessageEvent }
 
-            # Event emitted when the agent calls a custom tool. The session goes idle until the client sends a `user.custom_tool_result` event with the result. The client can send it as soon as this event arrives, without waiting for `session.status_idle`.
+            # Event emitted when the agent calls a custom tool. When `evaluated_permission` is present, act on it as soon as this event arrives, without waiting for `session.status_idle`: on `allow`, run the tool and send `user.custom_tool_result`; on `ask`, send `user.tool_confirmation`; on `deny`, do not run the tool. The session stays `running` while it has other work to do, so an idle event for this call can come much later, or never. When `evaluated_permission` is absent, no decision is shown and the server may have refused the call: run it only once a `session.status_idle` lists its id in `stop_reason.event_ids`, even if that takes a long time or never happens. In either case, the server can close a call before the client answers it, for example at an interrupt: a result for this event's id that the client did not send then appears on the thread that made the call. The call is then over: do not start the tool, stop it if it is running, and send nothing more for this id.
             variant :"agent.custom_tool_use",
                     -> { Anthropic::Beta::Sessions::BetaManagedAgentsAgentCustomToolUseEvent }
 
@@ -226,11 +226,11 @@ module Anthropic
             #
             #   @option args [Symbol, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserToolConfirmationEvent::Result, String] :result The confirmation result: 'allow' or 'deny'.
             #
-            #   @option args [String] :tool_use_id The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result corresp
+            #   @option args [String] :tool_use_id The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use`
             #
             #   @option args [String] :deny_message Message providing context for a 'deny' decision.
             #
-            #   @option args [String] :custom_tool_use_id The id of the `agent.custom_tool_use` event this result corresponds to. It is al
+            #   @option args [String] :custom_tool_use_id The id of the `agent.custom_tool_use` event this result corresponds to. A
             #
             #   @option args [Boolean, Boolean, nil] :is_error Whether the tool execution resulted in an error.
             #
@@ -246,11 +246,11 @@ module Anthropic
             #
             #   @option args [String] :name Name of the custom tool being called.
             #
-            #   @option args [String] :mcp_server_name Name of the MCP server providing the tool.
-            #
-            #   @option args [Symbol, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentEvaluatedPermission] :evaluated_permission The evaluated permission policy for this tool invocation.
+            #   @option args [Symbol, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentEvaluatedPermission] :evaluated_permission The server's permission decision for this call. allow: the call waits for the cl
             #
             #   @option args [Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAllow, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAsk, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAuto] :evaluation Which resolved permission_policy produced evaluated_permission: always_allow, al
+            #
+            #   @option args [String] :mcp_server_name Name of the MCP server providing the tool.
             #
             #   @option args [String] :mcp_tool_use_id The id of the `agent.mcp_tool_use` event this result corresponds to.
             #

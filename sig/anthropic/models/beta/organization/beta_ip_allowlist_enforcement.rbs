@@ -1,0 +1,42 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_ip_allowlist_enforcement =
+          Anthropic::Beta::Organization::BetaIPAllowlistEnforcementEnabled
+          | Anthropic::Beta::Organization::BetaIPAllowlistEnforcementDisabled
+
+        module BetaIPAllowlistEnforcement
+          extend Anthropic::Internal::Type::Union
+
+          type type_ = :enabled | :disabled
+
+          module Type
+            extend Anthropic::Internal::Type::Enum
+
+            ENABLED: :enabled
+            DISABLED: :disabled
+
+            def self?.values: -> ::Array[Anthropic::Models::Beta::Organization::BetaIPAllowlistEnforcement::type_]
+          end
+
+          def self?.variants: -> ::Array[Anthropic::Models::Beta::Organization::beta_ip_allowlist_enforcement]
+
+          def self.new:
+            (
+              type: :enabled | "enabled",
+              admin_access: Anthropic::Models::Beta::Organization::beta_ip_allowlist_admin_access
+            ) -> Anthropic::Beta::Organization::BetaIPAllowlistEnforcementEnabled
+            | (
+              type: :disabled | "disabled"
+            ) -> Anthropic::Beta::Organization::BetaIPAllowlistEnforcementDisabled
+            | (
+              type: Anthropic::Models::Beta::Organization::BetaIPAllowlistEnforcement::type_
+              | String,
+              ?admin_access: Anthropic::Models::Beta::Organization::beta_ip_allowlist_admin_access
+            ) -> Anthropic::Models::Beta::Organization::beta_ip_allowlist_enforcement
+        end
+      end
+    end
+  end
+end

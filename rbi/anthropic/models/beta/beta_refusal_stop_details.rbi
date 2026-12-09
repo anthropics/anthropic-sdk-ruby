@@ -223,6 +223,13 @@ module Anthropic
               Anthropic::Beta::BetaRefusalStopDetails::Category::TaggedSymbol
             )
 
+          # The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
+          CRYPTANALYSIS =
+            T.let(
+              :cryptanalysis,
+              Anthropic::Beta::BetaRefusalStopDetails::Category::TaggedSymbol
+            )
+
           sig do
             override.returns(
               T::Array[

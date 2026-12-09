@@ -132,6 +132,8 @@ class Anthropic::Test::Resources::Beta::Bedrock::Sessions::Threads::EventsTest <
         input: ^(Anthropic::Internal::Type::HashOf[Anthropic::Internal::Type::Unknown]),
         name: String,
         processed_at: Time,
+        evaluated_permission: Anthropic::Beta::Sessions::BetaManagedAgentsAgentEvaluatedPermission | nil,
+        evaluation: Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluation | nil,
         session_thread_id: String | nil
       }
       in {

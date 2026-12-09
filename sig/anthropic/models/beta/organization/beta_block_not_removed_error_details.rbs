@@ -1,0 +1,18 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_block_not_removed_error_details =
+          { error_code: :block_not_removed }
+
+        class BetaBlockNotRemovedErrorDetails < Anthropic::Internal::Type::BaseModel
+          attr_accessor error_code: :block_not_removed
+
+          def initialize: (?error_code: :block_not_removed) -> void
+
+          def to_hash: -> { error_code: :block_not_removed }
+        end
+      end
+    end
+  end
+end

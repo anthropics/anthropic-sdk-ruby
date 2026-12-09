@@ -37,6 +37,9 @@ module Anthropic
         # @return [Anthropic::Resources::Beta::Organization::ComplianceSettings]
         attr_reader :compliance_settings
 
+        # @return [Anthropic::Resources::Beta::Organization::IPAllowlist]
+        attr_reader :ip_allowlist
+
         # @return [Anthropic::Resources::Beta::Organization::Analytics]
         attr_reader :analytics
 
@@ -54,6 +57,15 @@ module Anthropic
 
         # @return [Anthropic::Resources::Beta::Organization::PluginMarketplaces]
         attr_reader :plugin_marketplaces
+
+        # @return [Anthropic::Resources::Beta::Organization::Connectors]
+        attr_reader :connectors
+
+        # @return [Anthropic::Resources::Beta::Organization::ConnectorRequests]
+        attr_reader :connector_requests
+
+        # @return [Anthropic::Resources::Beta::Organization::ConnectorRequestBlocks]
+        attr_reader :connector_request_blocks
 
         # @return [Anthropic::Resources::Beta::Organization::TelemetryDestinations]
         attr_reader :telemetry_destinations
@@ -105,12 +117,17 @@ module Anthropic
           @workspaces = Anthropic::Resources::Beta::Organization::Workspaces.new(client: client)
           @rate_limits = Anthropic::Resources::Beta::Organization::RateLimits.new(client: client)
           @compliance_settings = Anthropic::Resources::Beta::Organization::ComplianceSettings.new(client: client)
+          @ip_allowlist = Anthropic::Resources::Beta::Organization::IPAllowlist.new(client: client)
           @analytics = Anthropic::Resources::Beta::Organization::Analytics.new(client: client)
           @spend_limits = Anthropic::Resources::Beta::Organization::SpendLimits.new(client: client)
           @rbac_groups = Anthropic::Resources::Beta::Organization::RBACGroups.new(client: client)
           @rbac_roles = Anthropic::Resources::Beta::Organization::RBACRoles.new(client: client)
           @plugins = Anthropic::Resources::Beta::Organization::Plugins.new(client: client)
           @plugin_marketplaces = Anthropic::Resources::Beta::Organization::PluginMarketplaces.new(client: client)
+          @connectors = Anthropic::Resources::Beta::Organization::Connectors.new(client: client)
+          @connector_requests = Anthropic::Resources::Beta::Organization::ConnectorRequests.new(client: client)
+          @connector_request_blocks =
+            Anthropic::Resources::Beta::Organization::ConnectorRequestBlocks.new(client: client)
           @telemetry_destinations =
             Anthropic::Resources::Beta::Organization::TelemetryDestinations.new(client: client)
           @webhooks = Anthropic::Resources::Beta::Organization::Webhooks.new(client: client)

@@ -8,13 +8,27 @@ module Anthropic
           class Bundles
             sig do
               returns(
+                Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Plugins
+              )
+            end
+            attr_reader :plugins
+
+            sig do
+              returns(
+                Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Repositories
+              )
+            end
+            attr_reader :repositories
+
+            sig do
+              returns(
                 Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Targets
               )
             end
             attr_reader :targets
 
-            # Get one Bundle. What the Bundle grants (connectors, repositories and
-            # credentials) is never returned.
+            # Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and
+            # Get Bundle Repositories return its Plugins and repositories.
             sig do
               params(
                 bundle_id: String,

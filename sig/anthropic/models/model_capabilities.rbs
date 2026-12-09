@@ -2,6 +2,7 @@ module Anthropic
   module Models
     type model_capabilities =
       {
+        async_tools: Anthropic::CapabilitySupport,
         batch: Anthropic::CapabilitySupport,
         citations: Anthropic::CapabilitySupport,
         code_execution: Anthropic::CapabilitySupport,
@@ -15,6 +16,8 @@ module Anthropic
       }
 
     class ModelCapabilities < Anthropic::Internal::Type::BaseModel
+      attr_accessor async_tools: Anthropic::CapabilitySupport
+
       attr_accessor batch: Anthropic::CapabilitySupport
 
       attr_accessor citations: Anthropic::CapabilitySupport
@@ -36,6 +39,7 @@ module Anthropic
       attr_accessor thinking: Anthropic::ThinkingCapability
 
       def initialize: (
+        async_tools: Anthropic::CapabilitySupport,
         batch: Anthropic::CapabilitySupport,
         citations: Anthropic::CapabilitySupport,
         code_execution: Anthropic::CapabilitySupport,
@@ -49,6 +53,7 @@ module Anthropic
       ) -> void
 
       def to_hash: -> {
+        async_tools: Anthropic::CapabilitySupport,
         batch: Anthropic::CapabilitySupport,
         citations: Anthropic::CapabilitySupport,
         code_execution: Anthropic::CapabilitySupport,

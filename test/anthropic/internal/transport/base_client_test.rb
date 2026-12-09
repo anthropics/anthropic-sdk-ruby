@@ -435,7 +435,7 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
 
   # Answers one connection with each of `responses` and closes it. WebMock reads a whole body before the client gets
   # the response, so a body that stops midway needs a real server.
-  def serve(*responses)
+  def serve(*responses, klass: Anthropic::Client, **opts)
     WebMock.disable!
     server = TCPServer.new("127.0.0.1", 0)
     requests = []
@@ -443,11 +443,11 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
       responses.each do |response|
         socket = server.accept
         requests << socket.readpartial(65_536)
-        socket.write(response)
+        response.is_a?(Proc) ? response.call(socket) : socket.write(response)
         socket.close
       end
     end
-    yield(client(base_url: "http://127.0.0.1:#{server.addr[1]}", timeout: 5.0), requests)
+    yield(client(klass, base_url: "http://127.0.0.1:#{server.addr[1]}", timeout: 5.0, **opts), requests)
   ensure
     thread&.kill
     server&.close
@@ -551,18 +551,93 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
     assert_equal({id: "thing"}, post(client(middleware: middleware)))
   end
 
-  def test_stream_dropped_midway_is_not_retried
-    stream_class = Class.new do
-      attr_reader :stream
+  class RawStream
+    attr_reader :stream
 
-      def initialize(stream:, **) = @stream = stream
+    def initialize(stream:, **) = @stream = stream
+  end
+
+  def open_stream(client, **options)
+    client.request(method: :get, path: "things", stream: RawStream, options: options).stream
+  end
+
+  def test_stream_dropped_midway_is_not_retried
+    serve(dropped(content_type: "text/event-stream"), WHOLE) do |client, requests|
+      stream = open_stream(client)
+
+      assert_raises(Anthropic::Errors::APIConnectionError) { stream.to_a }
+      assert_equal(1, requests.length)
+    end
+  end
+
+  # Opens a stream, then waits for each of `pauses` before it sends an event.
+  def stream_events(*pauses)
+    lambda do |socket|
+      socket.write("HTTP/1.1 200 OK\r\ncontent-type: text/event-stream\r\ntransfer-encoding: chunked\r\n\r\n")
+      pauses.each do |pause|
+        sleep(pause)
+        socket.write("9\r\ndata: a\n\n\r\n")
+      end
+      socket.write("0\r\n\r\n")
+    end
+  end
+
+  def test_default_timeout_ends_once_a_stream_opens
+    klass = client_class { const_set(:DEFAULT_TIMEOUT_IN_SECONDS, 0.5) }
+
+    serve(stream_events(0.3, 0.3, 0.3), klass: klass, timeout: nil) do |client|
+      assert_equal(3, open_stream(client).count)
+    end
+  end
+
+  def test_timeout_that_the_caller_set_limits_the_whole_stream
+    [[{timeout: 0.5}, {}], [{timeout: nil}, {timeout: 0.5}]].each do |opts, options|
+      serve(stream_events(0.3, 0.3, 0.3), **opts) do |client|
+        stream = open_stream(client, **options)
+
+        assert_raises(Anthropic::Errors::APITimeoutError) { stream.to_a }
+      end
+    end
+  end
+
+  def test_stream_idle_timeout_ends_a_silent_stream
+    [
+      [[0, 4], {stream_idle_timeout: 0.1}, {}],
+      [[4], {}, {stream_idle_timeout: 0.1}]
+    ].each do |pauses, opts, options|
+      serve(stream_events(*pauses), **opts) do |client, requests|
+        stream = open_stream(client, **options)
+
+        assert_raises(Anthropic::Errors::APITimeoutError) { stream.to_a }
+        assert_equal(1, requests.length)
+      end
+    end
+  end
+
+  def test_nil_stream_idle_timeout_is_no_limit
+    serve(stream_events(0.3), stream_idle_timeout: 0.1) do |client|
+      assert_equal(1, open_stream(client, stream_idle_timeout: nil).count)
+    end
+  end
+
+  def test_stream_idle_timeout_does_not_run_while_the_caller_handles_an_event
+    serve(stream_events(0, 0), stream_idle_timeout: 0.2) do |client|
+      # `sleep` does not wait in this thread.
+      assert_equal(2, open_stream(client).map { IO.select(nil, nil, nil, 0.4) }.length)
+    end
+  end
+
+  def test_stream_idle_timeout_does_not_limit_the_next_call_on_the_connection
+    two_responses = lambda do |socket|
+      stream_events(0).call(socket)
+      socket.readpartial(65_536)
+      sleep(0.5)
+      socket.write(WHOLE)
     end
 
-    serve(dropped(content_type: "text/event-stream"), WHOLE) do |client, requests|
-      result = client.request(method: :get, path: "things", stream: stream_class)
-
-      assert_raises(Anthropic::Errors::APIConnectionError) { result.stream.to_a }
-      assert_equal(1, requests.length)
+    serve(two_responses, stream_idle_timeout: 0.2) do |client|
+      assert_equal(1, open_stream(client).count)
+      assert_equal({id: "thing"}, client.request(method: :get, path: "things"))
     end
   end
 

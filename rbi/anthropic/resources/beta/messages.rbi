@@ -400,7 +400,8 @@ module Anthropic
                   Anthropic::Beta::BetaAdvisorTool20260301::OrHash,
                   Anthropic::Beta::BetaToolSearchToolBm25_20251119::OrHash,
                   Anthropic::Beta::BetaToolSearchToolRegex20251119::OrHash,
-                  Anthropic::Beta::BetaMCPToolset::OrHash
+                  Anthropic::Beta::BetaMCPToolset::OrHash,
+                  Anthropic::Beta::BetaWaitTool20261101::OrHash
                 )
               ],
             betas: T::Array[T.any(Anthropic::AnthropicBeta::OrSymbol, String)],
@@ -562,7 +563,8 @@ module Anthropic
                   Anthropic::Beta::BetaAdvisorTool20260301::OrHash,
                   Anthropic::Beta::BetaToolSearchToolBm25_20251119::OrHash,
                   Anthropic::Beta::BetaToolSearchToolRegex20251119::OrHash,
-                  Anthropic::Beta::BetaMCPToolset::OrHash
+                  Anthropic::Beta::BetaMCPToolset::OrHash,
+                  Anthropic::Beta::BetaWaitTool20261101::OrHash
                 )
               ],
             betas: T::Array[T.any(Anthropic::AnthropicBeta::OrSymbol, String)],
@@ -739,11 +741,9 @@ module Anthropic
           # Body param: Configuration options for the model's output, such as the output
           # format.
           output_config: nil,
-          # Body param: Deprecated: Use `output_config.format` instead. See
+          # Body param: A schema to specify Claude's output format in responses.
+          # `output_config.format` replaces this parameter. See
           # [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
-          #
-          # A schema to specify Claude's output format in responses. This parameter will be
-          # removed in a future release.
           output_format: nil,
           # Body param: Determines whether to use priority capacity (if available) or
           # standard capacity for this request.
@@ -1009,7 +1009,8 @@ module Anthropic
                   Anthropic::Beta::BetaAdvisorTool20260301::OrHash,
                   Anthropic::Beta::BetaToolSearchToolBm25_20251119::OrHash,
                   Anthropic::Beta::BetaToolSearchToolRegex20251119::OrHash,
-                  Anthropic::Beta::BetaMCPToolset::OrHash
+                  Anthropic::Beta::BetaMCPToolset::OrHash,
+                  Anthropic::Beta::BetaWaitTool20261101::OrHash
                 )
               ],
             betas: T::Array[T.any(Anthropic::AnthropicBeta::OrSymbol, String)],
@@ -1191,11 +1192,9 @@ module Anthropic
           # Body param: Configuration options for the model's output, such as the output
           # format.
           output_config: nil,
-          # Body param: Deprecated: Use `output_config.format` instead. See
+          # Body param: A schema to specify Claude's output format in responses.
+          # `output_config.format` replaces this parameter. See
           # [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
-          #
-          # A schema to specify Claude's output format in responses. This parameter will be
-          # removed in a future release.
           output_format: nil,
           # Body param: Determines whether to use priority capacity (if available) or
           # standard capacity for this request.
@@ -1428,7 +1427,8 @@ module Anthropic
                   Anthropic::Beta::BetaAdvisorTool20260301::OrHash,
                   Anthropic::Beta::BetaToolSearchToolBm25_20251119::OrHash,
                   Anthropic::Beta::BetaToolSearchToolRegex20251119::OrHash,
-                  Anthropic::Beta::BetaMCPToolset::OrHash
+                  Anthropic::Beta::BetaMCPToolset::OrHash,
+                  Anthropic::Beta::BetaWaitTool20261101::OrHash
                 )
               ],
             betas: T::Array[T.any(Anthropic::AnthropicBeta::OrSymbol, String)],
@@ -1541,11 +1541,9 @@ module Anthropic
           # Body param: Configuration options for the model's output, such as the output
           # format.
           output_config: nil,
-          # Body param: Deprecated: Use `output_config.format` instead. See
+          # Body param: A schema to specify Claude's output format in responses.
+          # `output_config.format` replaces this parameter. See
           # [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
-          #
-          # A schema to specify Claude's output format in responses. This parameter will be
-          # removed in a future release.
           output_format: nil,
           # Body param: The inference speed mode for this request. `"fast"` enables high
           # output-tokens-per-second inference.
@@ -1777,7 +1775,8 @@ module Anthropic
                   Anthropic::Beta::BetaAdvisorTool20260301::OrHash,
                   Anthropic::Beta::BetaToolSearchToolBm25_20251119::OrHash,
                   Anthropic::Beta::BetaToolSearchToolRegex20251119::OrHash,
-                  Anthropic::Beta::BetaMCPToolset::OrHash
+                  Anthropic::Beta::BetaMCPToolset::OrHash,
+                  Anthropic::Beta::BetaWaitTool20261101::OrHash
                 )
               ],
             betas: T::Array[T.any(Anthropic::AnthropicBeta::OrSymbol, String)],
@@ -1953,11 +1952,9 @@ module Anthropic
           # Body param: Configuration options for the model's output, such as the output
           # format.
           output_config: nil,
-          # Body param: Deprecated: Use `output_config.format` instead. See
+          # Body param: A schema to specify Claude's output format in responses.
+          # `output_config.format` replaces this parameter. See
           # [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
-          #
-          # A schema to specify Claude's output format in responses. This parameter will be
-          # removed in a future release.
           output_format: nil,
           # Body param: Determines whether to use priority capacity (if available) or
           # standard capacity for this request.

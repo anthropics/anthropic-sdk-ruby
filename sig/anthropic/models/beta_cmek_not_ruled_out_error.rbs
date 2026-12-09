@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class BetaCMEKNotRuledOutError < Anthropic::Errors::BadRequestError
+      def error_code: -> :cmek_not_ruled_out
+
+      def details: -> Anthropic::BetaCMEKNotRuledOutErrorDetails
+    end
+  end
+end

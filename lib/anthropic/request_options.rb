@@ -59,6 +59,13 @@ module Anthropic
     #   @return [Hash{Symbol=>String}, nil]
     optional :open_telemetry, Anthropic::Internal::Type::HashOf[String]
 
+    # @!attribute stream_idle_timeout
+    #   The longest that a stream may go without receiving data, in seconds. `nil` means
+    #   no limit.
+    #
+    #   @return [Float, nil]
+    optional :stream_idle_timeout, Float
+
     # @!attribute middleware
     #   Middleware for this request: a `#call(req, nxt)` callable or an array of them.
     #   It runs inside the client's middleware. See {Anthropic::Middleware}.
@@ -73,7 +80,8 @@ module Anthropic
     optional :max_retries, Integer
 
     # @!attribute timeout
-    #   Request timeout in seconds.
+    #   Request timeout in seconds. It limits a streaming call until the end of the
+    #   stream.
     #
     #   @return [Float, nil]
     optional :timeout, Float

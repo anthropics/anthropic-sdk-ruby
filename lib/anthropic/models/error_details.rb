@@ -50,6 +50,15 @@ module Anthropic
       # The longest side of one or more images in the request exceeds the image size limit. Scale each image in `paths` so that neither side exceeds `max_side_length_pixels`, or remove it, then retry.
       variant :image_dimensions_too_large, -> { Anthropic::ImageDimensionsTooLargeErrorDetails }
 
+      # The request sets no `inference_geo`, and its workspace has no default inference geo that the request can use. Set `inference_geo` on the request, or set the workspace's default.
+      variant :inference_geo_required, -> { Anthropic::InferenceGeoRequiredErrorDetails }
+
+      # One or more images or documents in the request could not be downloaded from their URLs, and trying again is not expected to help. Fix the URL of each block in `paths`, send its content another way, or remove it, then retry.
+      variant :media_download_failed, -> { Anthropic::MediaDownloadFailedErrorDetails }
+
+      # The content of one or more images or documents in the request is corrupt, is not the kind of file that the block takes, or cannot be rendered. Replace or remove each block in `paths`, then retry. Token counting stops at the first PDF that fails, and then lists only that block.
+      variant :media_processing_failed, -> { Anthropic::MediaProcessingFailedErrorDetails }
+
       # Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
       variant :organization_on_hold, -> { Anthropic::OrganizationOnHoldErrorDetails }
 
@@ -61,6 +70,9 @@ module Anthropic
 
       # The request's `Content-Encoding` is not supported.
       variant :request_body_encoding_unsupported, -> { Anthropic::RequestBodyEncodingUnsupportedErrorDetails }
+
+      # The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
+      variant :request_json_values_limit_exceeded, -> { Anthropic::RequestJSONValuesLimitExceededErrorDetails }
 
       # The response that `previous_message_id` names has already been continued, and each response can be continued only once. Continue from the Thread's most recent response `id`.
       variant :thread_already_continued, -> { Anthropic::ThreadAlreadyContinuedErrorDetails }
@@ -91,6 +103,9 @@ module Anthropic
       variant :linked_organization_spend_limit_reached,
               -> { Anthropic::LinkedOrganizationSpendLimitReachedErrorDetails }
 
+      # The organization can only send requests that are billed to a customer through Linked billing. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
+      variant :linked_billing_required, -> { Anthropic::LinkedBillingRequiredErrorDetails }
+
       # The customer that the request's user profile represents has not authorized the caller to bill them, or the authorization that the request's credential uses has ended. The response does not say which applies.
       variant :user_profile_billing_not_authorized,
               -> { Anthropic::UserProfileBillingNotAuthorizedErrorDetails }
@@ -120,11 +135,14 @@ module Anthropic
       # The workspace's customer-managed encryption key could not be reached. Retry the request; if this continues, check that the key is available in your key management service, or contact Anthropic support.
       variant :cmek_key_unreachable, -> { Anthropic::CMEKKeyUnreachableErrorDetails }
 
-      # This workspace isn't ready yet: it's still being connected to its storage. Try again in a minute.
+      # This workspace's storage isn't ready. Try again in a minute. If it still isn't ready after 10 minutes, check its status under Storage destinations in the Claude Console, then contact your Anthropic account team.
       variant :storage_not_ready, -> { Anthropic::StorageNotReadyErrorDetails }
 
       # The compaction could not be completed for a transient server reason. Retry the request.
       variant :compaction_unavailable, -> { Anthropic::CompactionUnavailableErrorDetails }
+
+      # The request's PDFs hold too much text, or its cited documents and web search results could be split into too many sentences. Send less text.
+      variant :document_text_limit_exceeded, -> { Anthropic::DocumentTextLimitExceededErrorDetails }
 
       # The request's Workspace has Human Review turned off, and this operation is not available there. Use a Workspace with Human Review on.
       variant :workspace_human_review_disabled, -> { Anthropic::WorkspaceHumanReviewDisabledErrorDetails }
@@ -212,6 +230,9 @@ module Anthropic
       variant :workspace_created_incomplete,
               -> { Anthropic::Organization::WorkspaceCreatedIncompleteErrorDetails }
 
+      # The organization has a Business Associate Agreement (BAA), which does not cover Enterprise Frontier Safeguards, so the request changed nothing. Make the change in the Claude Console and confirm that no protected health information (PHI) will be sent to the Workspace.
+      variant :baa_confirmation_required, -> { Anthropic::Organization::BAAConfirmationRequiredErrorDetails }
+
       # The Workspace's storage and its user profile don't match: the Workspace and its storage must have the same user profile, or both have none.
       variant :storage_profile_mismatch, -> { Anthropic::Organization::StorageProfileMismatchErrorDetails }
 
@@ -221,13 +242,16 @@ module Anthropic
       # Some of the request's changes may have been saved and others not. Send the same request again to finish it; changes already saved aren't repeated.
       variant :change_outcome_unknown, -> { Anthropic::ChangeOutcomeUnknownErrorDetails }
 
-      # The Workspace was archived, but External Storage was attached to it during the archive and is still attached. To detach it, archive the Workspace again as a caller with the `org:external-storage:use` permission.
+      # The Workspace was archived, but External Storage was attached to it during the archive and is still attached. To detach it, archive the Workspace again as a caller with the `data-controls:external-storage:attach` permission.
       variant :storage_attached_during_archive,
               -> { Anthropic::Organization::StorageAttachedDuringArchiveErrorDetails }
 
       # The workspace has reached the member limit that Anthropic set for it.
       variant :workspace_member_limit_exceeded,
               -> { Anthropic::Organization::WorkspaceMemberLimitExceededErrorDetails }
+
+      # The Compliance API can't be disabled because the organization has a feature that requires it. The error message says which feature. For help, contact Anthropic support.
+      variant :compliance_api_in_use, -> { Anthropic::Organization::ComplianceAPIInUseErrorDetails }
 
       # The endpoint does not support the organization's type. Each endpoint's description says which organization types it supports.
       variant :organization_type_not_supported, -> { Anthropic::OrganizationTypeNotSupportedErrorDetails }
@@ -393,6 +417,44 @@ module Anthropic
       variant :workspace_changed_concurrently,
               -> { Anthropic::Beta::Organization::BetaWorkspaceChangedConcurrentlyErrorDetails }
 
+      # The organization's IP allowlist is enforced, and the request came from an address outside it or from an unknown address.
+      variant :ip_not_in_allowed_range, -> { Anthropic::BetaIPNotInAllowedRangeErrorDetails }
+
+      # The list cannot be empty while it is enforced. Add a range, or turn enforcement off first.
+      variant :ip_allowlist_cannot_remove_last_range,
+              -> { Anthropic::Beta::Organization::BetaIPAllowlistCannotRemoveLastRangeErrorDetails }
+
+      # Two elements of `ip_ranges` are the same network.
+      variant :ip_allowlist_duplicate_range,
+              -> { Anthropic::Beta::Organization::BetaIPAllowlistDuplicateRangeErrorDetails }
+
+      # A range the request adds is broader than the API accepts.
+      variant :ip_allowlist_range_too_broad,
+              -> { Anthropic::Beta::Organization::BetaIPAllowlistRangeTooBroadErrorDetails }
+
+      # The request adds and removes more ranges than one request can. Make the change over several requests.
+      variant :ip_allowlist_too_many_changes,
+              -> { Anthropic::Beta::Organization::BetaIPAllowlistTooManyChangesErrorDetails }
+
+      # The list would grow past the most ranges it can hold.
+      variant :ip_allowlist_too_many_ranges,
+              -> { Anthropic::Beta::Organization::BetaIPAllowlistTooManyRangesErrorDetails }
+
+      # The list is enforced, and the new list leaves out the address the request came from.
+      variant :ip_allowlist_would_lock_out,
+              -> { Anthropic::Beta::Organization::BetaIPAllowlistWouldLockOutErrorDetails }
+
+      # Anthropic sets this organization's IP allowlist, so only Anthropic support can change it.
+      variant :ip_allowlist_changes_disabled,
+              -> { Anthropic::Beta::Organization::BetaIPAllowlistChangesDisabledErrorDetails }
+
+      # Other changes to the organization were in progress, so nothing was saved. Repeat the request.
+      variant :ip_allowlist_busy, -> { Anthropic::Beta::Organization::BetaIPAllowlistBusyErrorDetails }
+
+      # The list has changed since `ip_ranges_version` was read, so nothing was saved. Read the list again.
+      variant :ip_allowlist_version_mismatch,
+              -> { Anthropic::Beta::Organization::BetaIPAllowlistVersionMismatchErrorDetails }
+
       # The requested page of the report has more usage than one page can hold. Send a lower `limit` and page through the rest.
       variant :report_page_too_large, -> { Anthropic::Beta::BetaReportPageTooLargeErrorDetails }
 
@@ -409,7 +471,7 @@ module Anthropic
       # The marketplace already holds this name. `plugin_id` is the Plugin that holds it, and can be absent.
       variant :plugin_name_taken, -> { Anthropic::Beta::Organization::BetaPluginNameTakenErrorDetails }
 
-      # One of the Plugin's skills has the name of an organization skill. `skill_name` is that name.
+      # One of the Plugin's skills has the name of an organization skill that this API does not list. `skill_name` is that name.
       variant :skill_name_taken, -> { Anthropic::Beta::Organization::BetaSkillNameTakenErrorDetails }
 
       # The Plugin version was stored but is not yet usable in claude.ai. `plugin_id` and `plugin_version_id` identify what was stored.
@@ -420,6 +482,41 @@ module Anthropic
 
       # The content scan of the version in `plugin_version_id` is still running. Retry once the scan finishes.
       variant :scan_pending, -> { Anthropic::Beta::Organization::BetaScanPendingErrorDetails }
+
+      # The organization has more connectors than this endpoint can list or, with the `enabled` filter, more connector tool restrictions than it can filter by, and retrying will not help. The message says whether listing without `enabled` will.
+      variant :too_many_connectors, -> { Anthropic::Beta::Organization::BetaTooManyConnectorsErrorDetails }
+
+      # There are more connector requests than this endpoint can read in one call, and retrying will not help. The message says which filter, if any, narrows the call.
+      variant :too_many_connector_requests,
+              -> { Anthropic::Beta::Organization::BetaTooManyConnectorRequestsErrorDetails }
+
+      # The organization enabled this connector earlier and has since removed it, and only an owner in claude.ai can enable it again, which approves the Connector Request.
+      variant :connector_previously_removed,
+              -> { Anthropic::Beta::Organization::BetaConnectorPreviouslyRemovedErrorDetails }
+
+      # The Connector Request was denied and no member is waiting on it, so it cannot be approved. Enable the connector in claude.ai's settings, or remove any Connector Request Block and approve after a member asks again.
+      variant :connector_request_denied,
+              -> { Anthropic::Beta::Organization::BetaConnectorRequestDeniedErrorDetails }
+
+      # Enabling the connector needs input that only claude.ai's settings can take, so it cannot be enabled through this API. An owner who enables it in claude.ai approves the Connector Request.
+      variant :connector_requires_setup,
+              -> { Anthropic::Beta::Organization::BetaConnectorRequiresSetupErrorDetails }
+
+      # The connector cannot be enabled for the organization, through this API or in claude.ai: for example, the connector directory no longer lists it or does not offer it to the organization. Deny the Connector Request so that the members waiting on it are answered.
+      variant :connector_unavailable, -> { Anthropic::Beta::Organization::BetaConnectorUnavailableErrorDetails }
+
+      # The organization must accept legal terms each time it enables a connector, which only a signed-in owner can do, so the connector cannot be enabled through this API. An owner who enables it in claude.ai approves the Connector Request.
+      variant :legal_attestation_required, -> { Anthropic::Beta::BetaLegalAttestationRequiredErrorDetails }
+
+      # The connector was enabled and the Connector Request approved, but its Connector Request Block could not be removed. Repeat the request, or delete the block, to finish.
+      variant :block_not_removed, -> { Anthropic::Beta::Organization::BetaBlockNotRemovedErrorDetails }
+
+      # The Connector Request is already approved and no member is waiting on it, so it cannot be denied. Set a Connector Request Block if members should not be able to ask for the connector again.
+      variant :connector_request_approved,
+              -> { Anthropic::Beta::Organization::BetaConnectorRequestApprovedErrorDetails }
+
+      # The members waiting on the connector were denied, but the Connector Request Block could not be recorded. Repeat the request to finish.
+      variant :block_not_recorded, -> { Anthropic::Beta::Organization::BetaBlockNotRecordedErrorDetails }
 
       # The request body did not finish arriving in time, so nothing was done. Send a smaller body, or send it over a faster connection.
       variant :request_body_timeout, -> { Anthropic::BetaRequestBodyTimeoutErrorDetails }
@@ -477,12 +574,41 @@ module Anthropic
       variant :slack_channel_set_up_settings_conflict,
               -> { Anthropic::Beta::Organization::BetaSlackChannelSetUpSettingsConflictErrorDetails }
 
-      # The Bundle has an attachment this API does not support editing, so its instructions can be changed only in claude.ai.
+      # The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
       variant :bundle_attachment_not_supported,
               -> { Anthropic::Beta::Organization::BetaBundleAttachmentNotSupportedErrorDetails }
 
-      # This Bundle's instructions are managed in claude.ai and can't be changed through the API.
+      # This Bundle is managed in claude.ai and can't be changed through the API.
       variant :bundle_on_call, -> { Anthropic::Beta::Organization::BetaBundleOnCallErrorDetails }
+
+      # The request is not supported for an organization that may use customer-managed encryption keys.
+      variant :cmek_not_ruled_out, -> { Anthropic::BetaCMEKNotRuledOutErrorDetails }
+
+      # The request is not supported for an organization that uses customer-managed encryption keys.
+      variant :cmek_operation_unsupported, -> { Anthropic::BetaCMEKOperationUnsupportedErrorDetails }
+
+      # The update adds an entry, and the list would hold more distinct entries than the limit.
+      variant :plugin_limit_exceeded, -> { Anthropic::Beta::Organization::BetaPluginLimitExceededErrorDetails }
+
+      # The update adds a Plugin that is not available to the organization.
+      variant :plugin_not_available, -> { Anthropic::Beta::Organization::BetaPluginNotAvailableErrorDetails }
+
+      # Remote sessions are not enabled for the organization.
+      variant :remote_sessions_not_enabled, -> { Anthropic::BetaRemoteSessionsNotEnabledErrorDetails }
+
+      # The update adds an entry, and the request or the Bundle would hold more than the limit.
+      variant :repository_limit_exceeded,
+              -> { Anthropic::Beta::Organization::BetaRepositoryLimitExceededErrorDetails }
+
+      # An added entry names nothing available to the organization.
+      variant :repository_not_available,
+              -> { Anthropic::Beta::Organization::BetaRepositoryNotAvailableErrorDetails }
+
+      # An added entry would raise read-only access that the Bundle grants. Read-only access is changed in claude.ai.
+      variant :repository_read_only, -> { Anthropic::Beta::Organization::BetaRepositoryReadOnlyErrorDetails }
+
+      # An added entry is a former name of a repository that is available to the organization.
+      variant :repository_renamed, -> { Anthropic::Beta::Organization::BetaRepositoryRenamedErrorDetails }
 
       module ErrorCode
         extend Anthropic::Internal::Type::Enum
@@ -501,10 +627,14 @@ module Anthropic
         COMPACTION_TOO_MANY_TOOL_REFERENCES = :compaction_too_many_tool_references
         COMPACTION_TOOL_CHANGES_MISMATCH = :compaction_tool_changes_mismatch
         IMAGE_DIMENSIONS_TOO_LARGE = :image_dimensions_too_large
+        INFERENCE_GEO_REQUIRED = :inference_geo_required
+        MEDIA_DOWNLOAD_FAILED = :media_download_failed
+        MEDIA_PROCESSING_FAILED = :media_processing_failed
         ORGANIZATION_ON_HOLD = :organization_on_hold
         ORGANIZATION_URL_FETCH_DISABLED = :organization_url_fetch_disabled
         REQUEST_BODY_ENCODING_INVALID = :request_body_encoding_invalid
         REQUEST_BODY_ENCODING_UNSUPPORTED = :request_body_encoding_unsupported
+        REQUEST_JSON_VALUES_LIMIT_EXCEEDED = :request_json_values_limit_exceeded
         THREAD_ALREADY_CONTINUED = :thread_already_continued
         THREAD_CONTINUE_IN_FLIGHT = :thread_continue_in_flight
         THREAD_FINGERPRINT_MISMATCH = :thread_fingerprint_mismatch
@@ -514,6 +644,7 @@ module Anthropic
         USER_PROFILE_REQUIRED = :user_profile_required
         LINKED_ORGANIZATION_BILLING_UNAVAILABLE = :linked_organization_billing_unavailable
         LINKED_ORGANIZATION_SPEND_LIMIT_REACHED = :linked_organization_spend_limit_reached
+        LINKED_BILLING_REQUIRED = :linked_billing_required
         USER_PROFILE_BILLING_NOT_AUTHORIZED = :user_profile_billing_not_authorized
         USER_PROFILE_NOT_BILLABLE = :user_profile_not_billable
         THREAD_NOT_FOUND = :thread_not_found
@@ -525,6 +656,7 @@ module Anthropic
         CMEK_KEY_UNREACHABLE = :cmek_key_unreachable
         STORAGE_NOT_READY = :storage_not_ready
         COMPACTION_UNAVAILABLE = :compaction_unavailable
+        DOCUMENT_TEXT_LIMIT_EXCEEDED = :document_text_limit_exceeded
         WORKSPACE_HUMAN_REVIEW_DISABLED = :workspace_human_review_disabled
         STORAGE_QUOTA_EXCEEDED = :storage_quota_exceeded
         FILE_NOT_DOWNLOADABLE = :file_not_downloadable
@@ -551,11 +683,13 @@ module Anthropic
         WORKSPACE_POLICY_VIOLATION = :workspace_policy_violation
         EXTERNAL_KEY_CHANGED = :external_key_changed
         WORKSPACE_CREATED_INCOMPLETE = :workspace_created_incomplete
+        BAA_CONFIRMATION_REQUIRED = :baa_confirmation_required
         STORAGE_PROFILE_MISMATCH = :storage_profile_mismatch
         USER_PROFILE_CLEARED = :user_profile_cleared
         CHANGE_OUTCOME_UNKNOWN = :change_outcome_unknown
         STORAGE_ATTACHED_DURING_ARCHIVE = :storage_attached_during_archive
         WORKSPACE_MEMBER_LIMIT_EXCEEDED = :workspace_member_limit_exceeded
+        COMPLIANCE_API_IN_USE = :compliance_api_in_use
         ORGANIZATION_TYPE_NOT_SUPPORTED = :organization_type_not_supported
         PARENT_ORGANIZATION_REQUIRED = :parent_organization_required
         RBAC_ROLE_NOT_FOUND = :rbac_role_not_found
@@ -603,6 +737,16 @@ module Anthropic
         STORAGE_PROFILE_STILL_REQUIRED = :storage_profile_still_required
         STORAGE_CHANGED_CONCURRENTLY = :storage_changed_concurrently
         WORKSPACE_CHANGED_CONCURRENTLY = :workspace_changed_concurrently
+        IP_NOT_IN_ALLOWED_RANGE = :ip_not_in_allowed_range
+        IP_ALLOWLIST_CANNOT_REMOVE_LAST_RANGE = :ip_allowlist_cannot_remove_last_range
+        IP_ALLOWLIST_DUPLICATE_RANGE = :ip_allowlist_duplicate_range
+        IP_ALLOWLIST_RANGE_TOO_BROAD = :ip_allowlist_range_too_broad
+        IP_ALLOWLIST_TOO_MANY_CHANGES = :ip_allowlist_too_many_changes
+        IP_ALLOWLIST_TOO_MANY_RANGES = :ip_allowlist_too_many_ranges
+        IP_ALLOWLIST_WOULD_LOCK_OUT = :ip_allowlist_would_lock_out
+        IP_ALLOWLIST_CHANGES_DISABLED = :ip_allowlist_changes_disabled
+        IP_ALLOWLIST_BUSY = :ip_allowlist_busy
+        IP_ALLOWLIST_VERSION_MISMATCH = :ip_allowlist_version_mismatch
         REPORT_PAGE_TOO_LARGE = :report_page_too_large
         TOO_MANY_REPORT_GROUPS = :too_many_report_groups
         SPEND_LIMITS_ADMIN_API_WRITES_NOT_ENABLED = :spend_limits_admin_api_writes_not_enabled
@@ -612,6 +756,16 @@ module Anthropic
         REGISTRATION_PENDING = :registration_pending
         SCAN_FAILED = :scan_failed
         SCAN_PENDING = :scan_pending
+        TOO_MANY_CONNECTORS = :too_many_connectors
+        TOO_MANY_CONNECTOR_REQUESTS = :too_many_connector_requests
+        CONNECTOR_PREVIOUSLY_REMOVED = :connector_previously_removed
+        CONNECTOR_REQUEST_DENIED = :connector_request_denied
+        CONNECTOR_REQUIRES_SETUP = :connector_requires_setup
+        CONNECTOR_UNAVAILABLE = :connector_unavailable
+        LEGAL_ATTESTATION_REQUIRED = :legal_attestation_required
+        BLOCK_NOT_REMOVED = :block_not_removed
+        CONNECTOR_REQUEST_APPROVED = :connector_request_approved
+        BLOCK_NOT_RECORDED = :block_not_recorded
         REQUEST_BODY_TIMEOUT = :request_body_timeout
         SETTINGS_DOCUMENT_LIMIT_EXCEEDED = :settings_document_limit_exceeded
         SETTINGS_HISTORY_LIMIT_EXCEEDED = :settings_history_limit_exceeded
@@ -629,13 +783,22 @@ module Anthropic
         SLACK_CHANNEL_SET_UP_SETTINGS_CONFLICT = :slack_channel_set_up_settings_conflict
         BUNDLE_ATTACHMENT_NOT_SUPPORTED = :bundle_attachment_not_supported
         BUNDLE_ON_CALL = :bundle_on_call
+        CMEK_NOT_RULED_OUT = :cmek_not_ruled_out
+        CMEK_OPERATION_UNSUPPORTED = :cmek_operation_unsupported
+        PLUGIN_LIMIT_EXCEEDED = :plugin_limit_exceeded
+        PLUGIN_NOT_AVAILABLE = :plugin_not_available
+        REMOTE_SESSIONS_NOT_ENABLED = :remote_sessions_not_enabled
+        REPOSITORY_LIMIT_EXCEEDED = :repository_limit_exceeded
+        REPOSITORY_NOT_AVAILABLE = :repository_not_available
+        REPOSITORY_READ_ONLY = :repository_read_only
+        REPOSITORY_RENAMED = :repository_renamed
 
         # @!method self.values
         #   @return [Array<Symbol>]
       end
 
       # @!method self.variants
-      #   @return [Array(Anthropic::Models::AvailableToolsLimitExceededErrorDetails, Anthropic::Models::ClaudeCodeKeyCreatorNotMemberErrorDetails, Anthropic::Models::ClaudeCodeVersionTooOldErrorDetails, Anthropic::Models::CMEKKeyDisabledErrorDetails, Anthropic::Models::CMEKKeyNetworkBlockedErrorDetails, Anthropic::Models::CompactionBlockAmbiguousErrorDetails, Anthropic::Models::CompactionBlockMisplacedErrorDetails, Anthropic::Models::CompactionContentMismatchErrorDetails, Anthropic::Models::CompactionIncompleteTurnErrorDetails, Anthropic::Models::CompactionNothingToSummarizeErrorDetails, Anthropic::Models::CompactionSignatureInvalidErrorDetails, Anthropic::Models::CompactionTooManyToolReferencesErrorDetails, Anthropic::Models::CompactionToolChangesMismatchErrorDetails, Anthropic::Models::ImageDimensionsTooLargeErrorDetails, Anthropic::Models::OrganizationOnHoldErrorDetails, Anthropic::Models::OrganizationURLFetchDisabledErrorDetails, Anthropic::Models::RequestBodyEncodingInvalidErrorDetails, Anthropic::Models::RequestBodyEncodingUnsupportedErrorDetails, Anthropic::Models::ThreadAlreadyContinuedErrorDetails, Anthropic::Models::ThreadContinueInFlightErrorDetails, Anthropic::Models::ThreadFingerprintMismatchErrorDetails, Anthropic::Models::ThreadUnsupportedRequestErrorDetails, Anthropic::Models::ToolNameConflictErrorDetails, Anthropic::Models::ToolReferenceUnresolvedErrorDetails, Anthropic::Models::UserProfileRequiredErrorDetails, Anthropic::Models::LinkedOrganizationBillingUnavailableErrorDetails, Anthropic::Models::LinkedOrganizationSpendLimitReachedErrorDetails, Anthropic::Models::UserProfileBillingNotAuthorizedErrorDetails, Anthropic::Models::UserProfileNotBillableErrorDetails, Anthropic::Models::ThreadNotFoundErrorDetails, Anthropic::Models::SkillReadBlockedUndecryptableErrorDetails, Anthropic::Models::RequestBodyTooLargeAfterDecodingErrorDetails, Anthropic::Models::ContractSpendLimitReachedErrorDetails, Anthropic::Models::EnforcedSpendLimitReachedErrorDetails, Anthropic::Models::RampLimitExceededErrorDetails, Anthropic::Models::CMEKKeyUnreachableErrorDetails, Anthropic::Models::StorageNotReadyErrorDetails, Anthropic::Models::CompactionUnavailableErrorDetails, Anthropic::Models::WorkspaceHumanReviewDisabledErrorDetails, Anthropic::Models::StorageQuotaExceededErrorDetails, Anthropic::Models::FileNotDownloadableErrorDetails, Anthropic::Models::FileExpiredErrorDetails, Anthropic::Models::CMEKContextUnavailableErrorDetails, Anthropic::Models::Organization::OrgAPIKeyLimitExceededErrorDetails, Anthropic::Models::Organization::WorkspaceAPIKeyLimitExceededErrorDetails, Anthropic::Models::APIKeyRequesterUnconfirmedErrorDetails, Anthropic::Models::SandboxEgressRestrictedErrorDetails, Anthropic::Models::UserProfileNotFoundErrorDetails, Anthropic::Models::Organization::ExternalKeyInWorkspacePolicyErrorDetails, Anthropic::Models::Organization::AlreadyMemberErrorDetails, Anthropic::Models::Organization::CannotInviteEmailsWithUnverifiedDomainsErrorDetails, Anthropic::Models::Organization::EmailDomainNotAllowedErrorDetails, Anthropic::Models::Organization::InviteAlreadyExistsErrorDetails, Anthropic::Models::OrgMemberLimitExceededErrorDetails, Anthropic::Models::Organization::RBACGroupGrantsOwnerAccessErrorDetails, Anthropic::Models::Organization::RBACGroupOwnerAccessUnconfirmedErrorDetails, Anthropic::Models::Organization::CannotRemoveLastMemberErrorDetails, Anthropic::Models::ConcurrentMembershipChangeErrorDetails, Anthropic::Models::Organization::ExternalKeyValidationFailedErrorDetails, Anthropic::Models::Organization::ExternalKeyValidationTimedOutErrorDetails, Anthropic::Models::Organization::KeyProfileMismatchErrorDetails, Anthropic::Models::Organization::WorkspacePolicyViolationErrorDetails, Anthropic::Models::Organization::ExternalKeyChangedErrorDetails, Anthropic::Models::Organization::WorkspaceCreatedIncompleteErrorDetails, Anthropic::Models::Organization::StorageProfileMismatchErrorDetails, Anthropic::Models::Organization::UserProfileClearedErrorDetails, Anthropic::Models::ChangeOutcomeUnknownErrorDetails, Anthropic::Models::Organization::StorageAttachedDuringArchiveErrorDetails, Anthropic::Models::Organization::WorkspaceMemberLimitExceededErrorDetails, Anthropic::Models::OrganizationTypeNotSupportedErrorDetails, Anthropic::Models::ParentOrganizationRequiredErrorDetails, Anthropic::Models::RBACRoleNotFoundErrorDetails, Anthropic::Models::Beta::BetaEnvironmentCreateDisabledErrorDetails, Anthropic::Models::Beta::BetaEnvironmentArchivedErrorDetails, Anthropic::Models::Beta::BetaInvalidConfigTypeChangeErrorDetails, Anthropic::Models::Beta::BetaEnvironmentUpdateDisabledErrorDetails, Anthropic::Models::Beta::Environments::BetaHeartbeatPreconditionFailedErrorDetails, Anthropic::Models::Beta::BetaInvalidMetadataErrorDetails, Anthropic::Models::Beta::BetaAuthorizationCheckUnavailableErrorDetails, Anthropic::Models::Beta::UserProfiles::BetaEligibilityListNotFoundErrorDetails, Anthropic::Models::Beta::UserProfiles::BetaEligibilityListFileRetiredErrorDetails, Anthropic::Models::Beta::Organization::BetaGrantRequiredErrorDetails, Anthropic::Models::Beta::BetaOrganizationNotEligibleErrorDetails, Anthropic::Models::Beta::Organization::BetaProviderNotAllowedErrorDetails, Anthropic::Models::Beta::Organization::BetaUnsupportedRegionErrorDetails, Anthropic::Models::Beta::Organization::BetaStorageAlreadyRegisteredErrorDetails, Anthropic::Models::Beta::Organization::BetaInvalidStorageARNErrorDetails, Anthropic::Models::Beta::Organization::BetaExternalStorageInUseErrorDetails, Anthropic::Models::Beta::Organization::BetaExternalStorageInWorkspacePolicyErrorDetails, Anthropic::Models::Beta::Organization::BetaStorageVerificationFailedErrorDetails, Anthropic::Models::BetaCMEKNotApprovedErrorDetails, Anthropic::Models::BetaExternalKeyNotFoundErrorDetails, Anthropic::Models::BetaExternalKeyProviderMismatchErrorDetails, Anthropic::Models::BetaGCPProjectNotVerifiedErrorDetails, Anthropic::Models::BetaRegionNotSupportedErrorDetails, Anthropic::Models::BetaStorageNotApprovedErrorDetails, Anthropic::Models::BetaGCPProjectControlledByAnotherOrganizationErrorDetails, Anthropic::Models::BetaStorageInUseErrorDetails, Anthropic::Models::Beta::Organization::BetaCannotSignOutPrimaryOwnerErrorDetails, Anthropic::Models::Beta::Organization::BetaCannotSignOutSelfErrorDetails, Anthropic::Models::BetaOrganizationNotEnrolledInBetaErrorDetails, Anthropic::Models::Beta::Organization::BetaCannotSignOutManagedMemberErrorDetails, Anthropic::Models::Beta::Organization::BetaCannotSignOutMembershipAdminErrorDetails, Anthropic::Models::Beta::Organization::BetaCannotSignOutOwnerErrorDetails, Anthropic::Models::Beta::Organization::BetaCannotSignOutPrivilegedMemberErrorDetails, Anthropic::Models::Beta::BetaApprovalRequiredErrorDetails, Anthropic::Models::Beta::Organization::BetaExternalStorageNotAvailableErrorDetails, Anthropic::Models::Beta::BetaHumanReviewNotAvailableErrorDetails, Anthropic::Models::Beta::Organization::BetaHumanReviewOnWithExternalStorageErrorDetails, Anthropic::Models::Beta::Organization::BetaStorageCapacityReachedErrorDetails, Anthropic::Models::Beta::Organization::BetaStorageNotAttachableErrorDetails, Anthropic::Models::Beta::Organization::BetaTranscriptsStorageRequiredErrorDetails, Anthropic::Models::Beta::Organization::BetaStorageAttachLimitReachedErrorDetails, Anthropic::Models::Beta::Organization::BetaStorageProfileStillRequiredErrorDetails, Anthropic::Models::Beta::Organization::BetaStorageChangedConcurrentlyErrorDetails, Anthropic::Models::Beta::Organization::BetaWorkspaceChangedConcurrentlyErrorDetails, Anthropic::Models::Beta::BetaReportPageTooLargeErrorDetails, Anthropic::Models::Beta::BetaTooManyReportGroupsErrorDetails, Anthropic::Models::Beta::Organization::BetaSpendLimitsAdminAPIWritesNotEnabledErrorDetails, Anthropic::Models::BetaUnsupportedCharsetErrorDetails, Anthropic::Models::Beta::Organization::BetaPluginNameTakenErrorDetails, Anthropic::Models::Beta::Organization::BetaSkillNameTakenErrorDetails, Anthropic::Models::Beta::Organization::BetaRegistrationPendingErrorDetails, Anthropic::Models::Beta::Organization::BetaScanFailedErrorDetails, Anthropic::Models::Beta::Organization::BetaScanPendingErrorDetails, Anthropic::Models::BetaRequestBodyTimeoutErrorDetails, Anthropic::Models::Beta::Organization::ClaudeCode::BetaSettingsDocumentLimitExceededErrorDetails, Anthropic::Models::Beta::Organization::ClaudeCode::BetaSettingsHistoryLimitExceededErrorDetails, Anthropic::Models::Beta::Organization::ClaudeCode::BetaCMEKFeatureUnsupportedErrorDetails, Anthropic::Models::Beta::Organization::ClaudeCode::BetaRBACGroupManagedSettingsNotFoundErrorDetails, Anthropic::Models::Beta::Organization::ClaudeCode::BetaRBACGroupOrderLimitExceededErrorDetails, Anthropic::Models::Beta::Organization::BetaRBACGroupNotFoundErrorDetails, Anthropic::Models::Beta::Organization::BetaSlackChannelSetUpSettingsRefusedErrorDetails, Anthropic::Models::Beta::Organization::BetaAPIKeyScopeMissingErrorDetails, Anthropic::Models::Beta::Organization::BetaClaudeTagWritesNotEnabledErrorDetails, Anthropic::Models::Beta::Organization::BetaComplianceConfigurationRestrictedErrorDetails, Anthropic::Models::Beta::Organization::BetaOrganizationLevelScopedAPIKeyRequiredErrorDetails, Anthropic::Models::Beta::BetaEnvironmentNotFoundErrorDetails, Anthropic::Models::Beta::Organization::BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails, Anthropic::Models::Beta::Organization::BetaSlackChannelSetUpSettingsConflictErrorDetails, Anthropic::Models::Beta::Organization::BetaBundleAttachmentNotSupportedErrorDetails, Anthropic::Models::Beta::Organization::BetaBundleOnCallErrorDetails)]
+      #   @return [Array(Anthropic::Models::AvailableToolsLimitExceededErrorDetails, Anthropic::Models::ClaudeCodeKeyCreatorNotMemberErrorDetails, Anthropic::Models::ClaudeCodeVersionTooOldErrorDetails, Anthropic::Models::CMEKKeyDisabledErrorDetails, Anthropic::Models::CMEKKeyNetworkBlockedErrorDetails, Anthropic::Models::CompactionBlockAmbiguousErrorDetails, Anthropic::Models::CompactionBlockMisplacedErrorDetails, Anthropic::Models::CompactionContentMismatchErrorDetails, Anthropic::Models::CompactionIncompleteTurnErrorDetails, Anthropic::Models::CompactionNothingToSummarizeErrorDetails, Anthropic::Models::CompactionSignatureInvalidErrorDetails, Anthropic::Models::CompactionTooManyToolReferencesErrorDetails, Anthropic::Models::CompactionToolChangesMismatchErrorDetails, Anthropic::Models::ImageDimensionsTooLargeErrorDetails, Anthropic::Models::InferenceGeoRequiredErrorDetails, Anthropic::Models::MediaDownloadFailedErrorDetails, Anthropic::Models::MediaProcessingFailedErrorDetails, Anthropic::Models::OrganizationOnHoldErrorDetails, Anthropic::Models::OrganizationURLFetchDisabledErrorDetails, Anthropic::Models::RequestBodyEncodingInvalidErrorDetails, Anthropic::Models::RequestBodyEncodingUnsupportedErrorDetails, Anthropic::Models::RequestJSONValuesLimitExceededErrorDetails, Anthropic::Models::ThreadAlreadyContinuedErrorDetails, Anthropic::Models::ThreadContinueInFlightErrorDetails, Anthropic::Models::ThreadFingerprintMismatchErrorDetails, Anthropic::Models::ThreadUnsupportedRequestErrorDetails, Anthropic::Models::ToolNameConflictErrorDetails, Anthropic::Models::ToolReferenceUnresolvedErrorDetails, Anthropic::Models::UserProfileRequiredErrorDetails, Anthropic::Models::LinkedOrganizationBillingUnavailableErrorDetails, Anthropic::Models::LinkedOrganizationSpendLimitReachedErrorDetails, Anthropic::Models::LinkedBillingRequiredErrorDetails, Anthropic::Models::UserProfileBillingNotAuthorizedErrorDetails, Anthropic::Models::UserProfileNotBillableErrorDetails, Anthropic::Models::ThreadNotFoundErrorDetails, Anthropic::Models::SkillReadBlockedUndecryptableErrorDetails, Anthropic::Models::RequestBodyTooLargeAfterDecodingErrorDetails, Anthropic::Models::ContractSpendLimitReachedErrorDetails, Anthropic::Models::EnforcedSpendLimitReachedErrorDetails, Anthropic::Models::RampLimitExceededErrorDetails, Anthropic::Models::CMEKKeyUnreachableErrorDetails, Anthropic::Models::StorageNotReadyErrorDetails, Anthropic::Models::CompactionUnavailableErrorDetails, Anthropic::Models::DocumentTextLimitExceededErrorDetails, Anthropic::Models::WorkspaceHumanReviewDisabledErrorDetails, Anthropic::Models::StorageQuotaExceededErrorDetails, Anthropic::Models::FileNotDownloadableErrorDetails, Anthropic::Models::FileExpiredErrorDetails, Anthropic::Models::CMEKContextUnavailableErrorDetails, Anthropic::Models::Organization::OrgAPIKeyLimitExceededErrorDetails, Anthropic::Models::Organization::WorkspaceAPIKeyLimitExceededErrorDetails, Anthropic::Models::APIKeyRequesterUnconfirmedErrorDetails, Anthropic::Models::SandboxEgressRestrictedErrorDetails, Anthropic::Models::UserProfileNotFoundErrorDetails, Anthropic::Models::Organization::ExternalKeyInWorkspacePolicyErrorDetails, Anthropic::Models::Organization::AlreadyMemberErrorDetails, Anthropic::Models::Organization::CannotInviteEmailsWithUnverifiedDomainsErrorDetails, Anthropic::Models::Organization::EmailDomainNotAllowedErrorDetails, Anthropic::Models::Organization::InviteAlreadyExistsErrorDetails, Anthropic::Models::OrgMemberLimitExceededErrorDetails, Anthropic::Models::Organization::RBACGroupGrantsOwnerAccessErrorDetails, Anthropic::Models::Organization::RBACGroupOwnerAccessUnconfirmedErrorDetails, Anthropic::Models::Organization::CannotRemoveLastMemberErrorDetails, Anthropic::Models::ConcurrentMembershipChangeErrorDetails, Anthropic::Models::Organization::ExternalKeyValidationFailedErrorDetails, Anthropic::Models::Organization::ExternalKeyValidationTimedOutErrorDetails, Anthropic::Models::Organization::KeyProfileMismatchErrorDetails, Anthropic::Models::Organization::WorkspacePolicyViolationErrorDetails, Anthropic::Models::Organization::ExternalKeyChangedErrorDetails, Anthropic::Models::Organization::WorkspaceCreatedIncompleteErrorDetails, Anthropic::Models::Organization::BAAConfirmationRequiredErrorDetails, Anthropic::Models::Organization::StorageProfileMismatchErrorDetails, Anthropic::Models::Organization::UserProfileClearedErrorDetails, Anthropic::Models::ChangeOutcomeUnknownErrorDetails, Anthropic::Models::Organization::StorageAttachedDuringArchiveErrorDetails, Anthropic::Models::Organization::WorkspaceMemberLimitExceededErrorDetails, Anthropic::Models::Organization::ComplianceAPIInUseErrorDetails, Anthropic::Models::OrganizationTypeNotSupportedErrorDetails, Anthropic::Models::ParentOrganizationRequiredErrorDetails, Anthropic::Models::RBACRoleNotFoundErrorDetails, Anthropic::Models::Beta::BetaEnvironmentCreateDisabledErrorDetails, Anthropic::Models::Beta::BetaEnvironmentArchivedErrorDetails, Anthropic::Models::Beta::BetaInvalidConfigTypeChangeErrorDetails, Anthropic::Models::Beta::BetaEnvironmentUpdateDisabledErrorDetails, Anthropic::Models::Beta::Environments::BetaHeartbeatPreconditionFailedErrorDetails, Anthropic::Models::Beta::BetaInvalidMetadataErrorDetails, Anthropic::Models::Beta::BetaAuthorizationCheckUnavailableErrorDetails, Anthropic::Models::Beta::UserProfiles::BetaEligibilityListNotFoundErrorDetails, Anthropic::Models::Beta::UserProfiles::BetaEligibilityListFileRetiredErrorDetails, Anthropic::Models::Beta::Organization::BetaGrantRequiredErrorDetails, Anthropic::Models::Beta::BetaOrganizationNotEligibleErrorDetails, Anthropic::Models::Beta::Organization::BetaProviderNotAllowedErrorDetails, Anthropic::Models::Beta::Organization::BetaUnsupportedRegionErrorDetails, Anthropic::Models::Beta::Organization::BetaStorageAlreadyRegisteredErrorDetails, Anthropic::Models::Beta::Organization::BetaInvalidStorageARNErrorDetails, Anthropic::Models::Beta::Organization::BetaExternalStorageInUseErrorDetails, Anthropic::Models::Beta::Organization::BetaExternalStorageInWorkspacePolicyErrorDetails, Anthropic::Models::Beta::Organization::BetaStorageVerificationFailedErrorDetails, Anthropic::Models::BetaCMEKNotApprovedErrorDetails, Anthropic::Models::BetaExternalKeyNotFoundErrorDetails, Anthropic::Models::BetaExternalKeyProviderMismatchErrorDetails, Anthropic::Models::BetaGCPProjectNotVerifiedErrorDetails, Anthropic::Models::BetaRegionNotSupportedErrorDetails, Anthropic::Models::BetaStorageNotApprovedErrorDetails, Anthropic::Models::BetaGCPProjectControlledByAnotherOrganizationErrorDetails, Anthropic::Models::BetaStorageInUseErrorDetails, Anthropic::Models::Beta::Organization::BetaCannotSignOutPrimaryOwnerErrorDetails, Anthropic::Models::Beta::Organization::BetaCannotSignOutSelfErrorDetails, Anthropic::Models::BetaOrganizationNotEnrolledInBetaErrorDetails, Anthropic::Models::Beta::Organization::BetaCannotSignOutManagedMemberErrorDetails, Anthropic::Models::Beta::Organization::BetaCannotSignOutMembershipAdminErrorDetails, Anthropic::Models::Beta::Organization::BetaCannotSignOutOwnerErrorDetails, Anthropic::Models::Beta::Organization::BetaCannotSignOutPrivilegedMemberErrorDetails, Anthropic::Models::Beta::BetaApprovalRequiredErrorDetails, Anthropic::Models::Beta::Organization::BetaExternalStorageNotAvailableErrorDetails, Anthropic::Models::Beta::BetaHumanReviewNotAvailableErrorDetails, Anthropic::Models::Beta::Organization::BetaHumanReviewOnWithExternalStorageErrorDetails, Anthropic::Models::Beta::Organization::BetaStorageCapacityReachedErrorDetails, Anthropic::Models::Beta::Organization::BetaStorageNotAttachableErrorDetails, Anthropic::Models::Beta::Organization::BetaTranscriptsStorageRequiredErrorDetails, Anthropic::Models::Beta::Organization::BetaStorageAttachLimitReachedErrorDetails, Anthropic::Models::Beta::Organization::BetaStorageProfileStillRequiredErrorDetails, Anthropic::Models::Beta::Organization::BetaStorageChangedConcurrentlyErrorDetails, Anthropic::Models::Beta::Organization::BetaWorkspaceChangedConcurrentlyErrorDetails, Anthropic::Models::BetaIPNotInAllowedRangeErrorDetails, Anthropic::Models::Beta::Organization::BetaIPAllowlistCannotRemoveLastRangeErrorDetails, Anthropic::Models::Beta::Organization::BetaIPAllowlistDuplicateRangeErrorDetails, Anthropic::Models::Beta::Organization::BetaIPAllowlistRangeTooBroadErrorDetails, Anthropic::Models::Beta::Organization::BetaIPAllowlistTooManyChangesErrorDetails, Anthropic::Models::Beta::Organization::BetaIPAllowlistTooManyRangesErrorDetails, Anthropic::Models::Beta::Organization::BetaIPAllowlistWouldLockOutErrorDetails, Anthropic::Models::Beta::Organization::BetaIPAllowlistChangesDisabledErrorDetails, Anthropic::Models::Beta::Organization::BetaIPAllowlistBusyErrorDetails, Anthropic::Models::Beta::Organization::BetaIPAllowlistVersionMismatchErrorDetails, Anthropic::Models::Beta::BetaReportPageTooLargeErrorDetails, Anthropic::Models::Beta::BetaTooManyReportGroupsErrorDetails, Anthropic::Models::Beta::Organization::BetaSpendLimitsAdminAPIWritesNotEnabledErrorDetails, Anthropic::Models::BetaUnsupportedCharsetErrorDetails, Anthropic::Models::Beta::Organization::BetaPluginNameTakenErrorDetails, Anthropic::Models::Beta::Organization::BetaSkillNameTakenErrorDetails, Anthropic::Models::Beta::Organization::BetaRegistrationPendingErrorDetails, Anthropic::Models::Beta::Organization::BetaScanFailedErrorDetails, Anthropic::Models::Beta::Organization::BetaScanPendingErrorDetails, Anthropic::Models::Beta::Organization::BetaTooManyConnectorsErrorDetails, Anthropic::Models::Beta::Organization::BetaTooManyConnectorRequestsErrorDetails, Anthropic::Models::Beta::Organization::BetaConnectorPreviouslyRemovedErrorDetails, Anthropic::Models::Beta::Organization::BetaConnectorRequestDeniedErrorDetails, Anthropic::Models::Beta::Organization::BetaConnectorRequiresSetupErrorDetails, Anthropic::Models::Beta::Organization::BetaConnectorUnavailableErrorDetails, Anthropic::Models::Beta::BetaLegalAttestationRequiredErrorDetails, Anthropic::Models::Beta::Organization::BetaBlockNotRemovedErrorDetails, Anthropic::Models::Beta::Organization::BetaConnectorRequestApprovedErrorDetails, Anthropic::Models::Beta::Organization::BetaBlockNotRecordedErrorDetails, Anthropic::Models::BetaRequestBodyTimeoutErrorDetails, Anthropic::Models::Beta::Organization::ClaudeCode::BetaSettingsDocumentLimitExceededErrorDetails, Anthropic::Models::Beta::Organization::ClaudeCode::BetaSettingsHistoryLimitExceededErrorDetails, Anthropic::Models::Beta::Organization::ClaudeCode::BetaCMEKFeatureUnsupportedErrorDetails, Anthropic::Models::Beta::Organization::ClaudeCode::BetaRBACGroupManagedSettingsNotFoundErrorDetails, Anthropic::Models::Beta::Organization::ClaudeCode::BetaRBACGroupOrderLimitExceededErrorDetails, Anthropic::Models::Beta::Organization::BetaRBACGroupNotFoundErrorDetails, Anthropic::Models::Beta::Organization::BetaSlackChannelSetUpSettingsRefusedErrorDetails, Anthropic::Models::Beta::Organization::BetaAPIKeyScopeMissingErrorDetails, Anthropic::Models::Beta::Organization::BetaClaudeTagWritesNotEnabledErrorDetails, Anthropic::Models::Beta::Organization::BetaComplianceConfigurationRestrictedErrorDetails, Anthropic::Models::Beta::Organization::BetaOrganizationLevelScopedAPIKeyRequiredErrorDetails, Anthropic::Models::Beta::BetaEnvironmentNotFoundErrorDetails, Anthropic::Models::Beta::Organization::BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails, Anthropic::Models::Beta::Organization::BetaSlackChannelSetUpSettingsConflictErrorDetails, Anthropic::Models::Beta::Organization::BetaBundleAttachmentNotSupportedErrorDetails, Anthropic::Models::Beta::Organization::BetaBundleOnCallErrorDetails, Anthropic::Models::BetaCMEKNotRuledOutErrorDetails, Anthropic::Models::BetaCMEKOperationUnsupportedErrorDetails, Anthropic::Models::Beta::Organization::BetaPluginLimitExceededErrorDetails, Anthropic::Models::Beta::Organization::BetaPluginNotAvailableErrorDetails, Anthropic::Models::BetaRemoteSessionsNotEnabledErrorDetails, Anthropic::Models::Beta::Organization::BetaRepositoryLimitExceededErrorDetails, Anthropic::Models::Beta::Organization::BetaRepositoryNotAvailableErrorDetails, Anthropic::Models::Beta::Organization::BetaRepositoryReadOnlyErrorDetails, Anthropic::Models::Beta::Organization::BetaRepositoryRenamedErrorDetails)]
 
       # Creates a new instance of the variant class whose `error_code` matches the given
       # value, passing the remaining arguments to its constructor.
@@ -663,16 +826,38 @@ module Anthropic
       #
       #   @option args [Array<Anthropic::Models::Beta::Organization::BetaExternalStorageFailedCheck>] :failed_checks One entry for each check that failed.
       #
+      #   @option args [String] :ip_range The network, normalized.
+      #
+      #   @option args [Integer] :min_prefix_length The shortest prefix accepted for the range's IP version.
+      #
+      #   @option args [Integer] :added The number of ranges the request adds.
+      #
+      #   @option args [Integer] :max_changes The most changes one request can make.
+      #
+      #   @option args [Integer] :removed The number of ranges the request removes.
+      #
+      #   @option args [Integer] :max_ranges The most ranges the list can hold.
+      #
+      #   @option args [String] :current_ip The address the request came from.
+      #
       #   @option args [String, nil, String] :plugin_id
       #
       #   @option args [String] :skill_name
       #
       #   @option args [String] :plugin_version_id
       #
+      #   @option args [Symbol, Anthropic::Models::Beta::Organization::BetaConnectorRequiresSetupErrorDetails::Setup] :setup The input the connector needs: `url_choice`, a choice of URL; `organization_url`
+      #
       #   @option args [String] :slack_channel_id The identifier of the channel the request set up, starting with `slch_`.
       #
+      #   @option args [Array<String>] :plugin_ids Each identifier of the request that names no Plugin available to the organizatio
+      #
+      #   @option args [Array<String>] :repositories Each such entry as sent, in the order sent.
+      #
+      #   @option args [Hash{Symbol=>String}] :current_names Each such entry as sent, mapped to the repository's current entry.
+      #
       # @raise [ArgumentError]
-      # @return [Anthropic::Models::AvailableToolsLimitExceededErrorDetails, Anthropic::Models::ClaudeCodeKeyCreatorNotMemberErrorDetails, Anthropic::Models::ClaudeCodeVersionTooOldErrorDetails, Anthropic::Models::CMEKKeyDisabledErrorDetails, Anthropic::Models::CMEKKeyNetworkBlockedErrorDetails, Anthropic::Models::CompactionBlockAmbiguousErrorDetails, Anthropic::Models::CompactionBlockMisplacedErrorDetails, Anthropic::Models::CompactionContentMismatchErrorDetails, Anthropic::Models::CompactionIncompleteTurnErrorDetails, Anthropic::Models::CompactionNothingToSummarizeErrorDetails, Anthropic::Models::CompactionSignatureInvalidErrorDetails, Anthropic::Models::CompactionTooManyToolReferencesErrorDetails, Anthropic::Models::CompactionToolChangesMismatchErrorDetails, Anthropic::Models::ImageDimensionsTooLargeErrorDetails, Anthropic::Models::OrganizationOnHoldErrorDetails, Anthropic::Models::OrganizationURLFetchDisabledErrorDetails, Anthropic::Models::RequestBodyEncodingInvalidErrorDetails, Anthropic::Models::RequestBodyEncodingUnsupportedErrorDetails, Anthropic::Models::ThreadAlreadyContinuedErrorDetails, Anthropic::Models::ThreadContinueInFlightErrorDetails, Anthropic::Models::ThreadFingerprintMismatchErrorDetails, Anthropic::Models::ThreadUnsupportedRequestErrorDetails, Anthropic::Models::ToolNameConflictErrorDetails, Anthropic::Models::ToolReferenceUnresolvedErrorDetails, Anthropic::Models::UserProfileRequiredErrorDetails, Anthropic::Models::LinkedOrganizationBillingUnavailableErrorDetails, Anthropic::Models::LinkedOrganizationSpendLimitReachedErrorDetails, Anthropic::Models::UserProfileBillingNotAuthorizedErrorDetails, Anthropic::Models::UserProfileNotBillableErrorDetails, Anthropic::Models::ThreadNotFoundErrorDetails, Anthropic::Models::SkillReadBlockedUndecryptableErrorDetails, Anthropic::Models::RequestBodyTooLargeAfterDecodingErrorDetails, Anthropic::Models::ContractSpendLimitReachedErrorDetails, Anthropic::Models::EnforcedSpendLimitReachedErrorDetails, Anthropic::Models::RampLimitExceededErrorDetails, Anthropic::Models::CMEKKeyUnreachableErrorDetails, Anthropic::Models::StorageNotReadyErrorDetails, Anthropic::Models::CompactionUnavailableErrorDetails, Anthropic::Models::WorkspaceHumanReviewDisabledErrorDetails, Anthropic::Models::StorageQuotaExceededErrorDetails, Anthropic::Models::FileNotDownloadableErrorDetails, Anthropic::Models::FileExpiredErrorDetails, Anthropic::Models::CMEKContextUnavailableErrorDetails, Anthropic::Models::Organization::OrgAPIKeyLimitExceededErrorDetails, Anthropic::Models::Organization::WorkspaceAPIKeyLimitExceededErrorDetails, Anthropic::Models::APIKeyRequesterUnconfirmedErrorDetails, Anthropic::Models::SandboxEgressRestrictedErrorDetails, Anthropic::Models::UserProfileNotFoundErrorDetails, Anthropic::Models::Organization::ExternalKeyInWorkspacePolicyErrorDetails, Anthropic::Models::Organization::AlreadyMemberErrorDetails, Anthropic::Models::Organization::CannotInviteEmailsWithUnverifiedDomainsErrorDetails, Anthropic::Models::Organization::EmailDomainNotAllowedErrorDetails, Anthropic::Models::Organization::InviteAlreadyExistsErrorDetails, Anthropic::Models::OrgMemberLimitExceededErrorDetails, Anthropic::Models::Organization::RBACGroupGrantsOwnerAccessErrorDetails, Anthropic::Models::Organization::RBACGroupOwnerAccessUnconfirmedErrorDetails, Anthropic::Models::Organization::CannotRemoveLastMemberErrorDetails, Anthropic::Models::ConcurrentMembershipChangeErrorDetails, Anthropic::Models::Organization::ExternalKeyValidationFailedErrorDetails, Anthropic::Models::Organization::ExternalKeyValidationTimedOutErrorDetails, Anthropic::Models::Organization::KeyProfileMismatchErrorDetails, Anthropic::Models::Organization::WorkspacePolicyViolationErrorDetails, Anthropic::Models::Organization::ExternalKeyChangedErrorDetails, Anthropic::Models::Organization::WorkspaceCreatedIncompleteErrorDetails, Anthropic::Models::Organization::StorageProfileMismatchErrorDetails, Anthropic::Models::Organization::UserProfileClearedErrorDetails, Anthropic::Models::ChangeOutcomeUnknownErrorDetails, Anthropic::Models::Organization::StorageAttachedDuringArchiveErrorDetails, Anthropic::Models::Organization::WorkspaceMemberLimitExceededErrorDetails, Anthropic::Models::OrganizationTypeNotSupportedErrorDetails, Anthropic::Models::ParentOrganizationRequiredErrorDetails, Anthropic::Models::RBACRoleNotFoundErrorDetails, Anthropic::Models::Beta::BetaEnvironmentCreateDisabledErrorDetails, Anthropic::Models::Beta::BetaEnvironmentArchivedErrorDetails, Anthropic::Models::Beta::BetaInvalidConfigTypeChangeErrorDetails, Anthropic::Models::Beta::BetaEnvironmentUpdateDisabledErrorDetails, Anthropic::Models::Beta::Environments::BetaHeartbeatPreconditionFailedErrorDetails, Anthropic::Models::Beta::BetaInvalidMetadataErrorDetails, Anthropic::Models::Beta::BetaAuthorizationCheckUnavailableErrorDetails, Anthropic::Models::Beta::UserProfiles::BetaEligibilityListNotFoundErrorDetails, Anthropic::Models::Beta::UserProfiles::BetaEligibilityListFileRetiredErrorDetails, Anthropic::Models::Beta::Organization::BetaGrantRequiredErrorDetails, Anthropic::Models::Beta::BetaOrganizationNotEligibleErrorDetails, Anthropic::Models::Beta::Organization::BetaProviderNotAllowedErrorDetails, Anthropic::Models::Beta::Organization::BetaUnsupportedRegionErrorDetails, Anthropic::Models::Beta::Organization::BetaStorageAlreadyRegisteredErrorDetails, Anthropic::Models::Beta::Organization::BetaInvalidStorageARNErrorDetails, Anthropic::Models::Beta::Organization::BetaExternalStorageInUseErrorDetails, Anthropic::Models::Beta::Organization::BetaExternalStorageInWorkspacePolicyErrorDetails, Anthropic::Models::Beta::Organization::BetaStorageVerificationFailedErrorDetails, Anthropic::Models::BetaCMEKNotApprovedErrorDetails, Anthropic::Models::BetaExternalKeyNotFoundErrorDetails, Anthropic::Models::BetaExternalKeyProviderMismatchErrorDetails, Anthropic::Models::BetaGCPProjectNotVerifiedErrorDetails, Anthropic::Models::BetaRegionNotSupportedErrorDetails, Anthropic::Models::BetaStorageNotApprovedErrorDetails, Anthropic::Models::BetaGCPProjectControlledByAnotherOrganizationErrorDetails, Anthropic::Models::BetaStorageInUseErrorDetails, Anthropic::Models::Beta::Organization::BetaCannotSignOutPrimaryOwnerErrorDetails, Anthropic::Models::Beta::Organization::BetaCannotSignOutSelfErrorDetails, Anthropic::Models::BetaOrganizationNotEnrolledInBetaErrorDetails, Anthropic::Models::Beta::Organization::BetaCannotSignOutManagedMemberErrorDetails, Anthropic::Models::Beta::Organization::BetaCannotSignOutMembershipAdminErrorDetails, Anthropic::Models::Beta::Organization::BetaCannotSignOutOwnerErrorDetails, Anthropic::Models::Beta::Organization::BetaCannotSignOutPrivilegedMemberErrorDetails, Anthropic::Models::Beta::BetaApprovalRequiredErrorDetails, Anthropic::Models::Beta::Organization::BetaExternalStorageNotAvailableErrorDetails, Anthropic::Models::Beta::BetaHumanReviewNotAvailableErrorDetails, Anthropic::Models::Beta::Organization::BetaHumanReviewOnWithExternalStorageErrorDetails, Anthropic::Models::Beta::Organization::BetaStorageCapacityReachedErrorDetails, Anthropic::Models::Beta::Organization::BetaStorageNotAttachableErrorDetails, Anthropic::Models::Beta::Organization::BetaTranscriptsStorageRequiredErrorDetails, Anthropic::Models::Beta::Organization::BetaStorageAttachLimitReachedErrorDetails, Anthropic::Models::Beta::Organization::BetaStorageProfileStillRequiredErrorDetails, Anthropic::Models::Beta::Organization::BetaStorageChangedConcurrentlyErrorDetails, Anthropic::Models::Beta::Organization::BetaWorkspaceChangedConcurrentlyErrorDetails, Anthropic::Models::Beta::BetaReportPageTooLargeErrorDetails, Anthropic::Models::Beta::BetaTooManyReportGroupsErrorDetails, Anthropic::Models::Beta::Organization::BetaSpendLimitsAdminAPIWritesNotEnabledErrorDetails, Anthropic::Models::BetaUnsupportedCharsetErrorDetails, Anthropic::Models::Beta::Organization::BetaPluginNameTakenErrorDetails, Anthropic::Models::Beta::Organization::BetaSkillNameTakenErrorDetails, Anthropic::Models::Beta::Organization::BetaRegistrationPendingErrorDetails, Anthropic::Models::Beta::Organization::BetaScanFailedErrorDetails, Anthropic::Models::Beta::Organization::BetaScanPendingErrorDetails, Anthropic::Models::BetaRequestBodyTimeoutErrorDetails, Anthropic::Models::Beta::Organization::ClaudeCode::BetaSettingsDocumentLimitExceededErrorDetails, Anthropic::Models::Beta::Organization::ClaudeCode::BetaSettingsHistoryLimitExceededErrorDetails, Anthropic::Models::Beta::Organization::ClaudeCode::BetaCMEKFeatureUnsupportedErrorDetails, Anthropic::Models::Beta::Organization::ClaudeCode::BetaRBACGroupManagedSettingsNotFoundErrorDetails, Anthropic::Models::Beta::Organization::ClaudeCode::BetaRBACGroupOrderLimitExceededErrorDetails, Anthropic::Models::Beta::Organization::BetaRBACGroupNotFoundErrorDetails, Anthropic::Models::Beta::Organization::BetaSlackChannelSetUpSettingsRefusedErrorDetails, Anthropic::Models::Beta::Organization::BetaAPIKeyScopeMissingErrorDetails, Anthropic::Models::Beta::Organization::BetaClaudeTagWritesNotEnabledErrorDetails, Anthropic::Models::Beta::Organization::BetaComplianceConfigurationRestrictedErrorDetails, Anthropic::Models::Beta::Organization::BetaOrganizationLevelScopedAPIKeyRequiredErrorDetails, Anthropic::Models::Beta::BetaEnvironmentNotFoundErrorDetails, Anthropic::Models::Beta::Organization::BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails, Anthropic::Models::Beta::Organization::BetaSlackChannelSetUpSettingsConflictErrorDetails, Anthropic::Models::Beta::Organization::BetaBundleAttachmentNotSupportedErrorDetails, Anthropic::Models::Beta::Organization::BetaBundleOnCallErrorDetails]
+      # @return [Anthropic::Models::AvailableToolsLimitExceededErrorDetails, Anthropic::Models::ClaudeCodeKeyCreatorNotMemberErrorDetails, Anthropic::Models::ClaudeCodeVersionTooOldErrorDetails, Anthropic::Models::CMEKKeyDisabledErrorDetails, Anthropic::Models::CMEKKeyNetworkBlockedErrorDetails, Anthropic::Models::CompactionBlockAmbiguousErrorDetails, Anthropic::Models::CompactionBlockMisplacedErrorDetails, Anthropic::Models::CompactionContentMismatchErrorDetails, Anthropic::Models::CompactionIncompleteTurnErrorDetails, Anthropic::Models::CompactionNothingToSummarizeErrorDetails, Anthropic::Models::CompactionSignatureInvalidErrorDetails, Anthropic::Models::CompactionTooManyToolReferencesErrorDetails, Anthropic::Models::CompactionToolChangesMismatchErrorDetails, Anthropic::Models::ImageDimensionsTooLargeErrorDetails, Anthropic::Models::InferenceGeoRequiredErrorDetails, Anthropic::Models::MediaDownloadFailedErrorDetails, Anthropic::Models::MediaProcessingFailedErrorDetails, Anthropic::Models::OrganizationOnHoldErrorDetails, Anthropic::Models::OrganizationURLFetchDisabledErrorDetails, Anthropic::Models::RequestBodyEncodingInvalidErrorDetails, Anthropic::Models::RequestBodyEncodingUnsupportedErrorDetails, Anthropic::Models::RequestJSONValuesLimitExceededErrorDetails, Anthropic::Models::ThreadAlreadyContinuedErrorDetails, Anthropic::Models::ThreadContinueInFlightErrorDetails, Anthropic::Models::ThreadFingerprintMismatchErrorDetails, Anthropic::Models::ThreadUnsupportedRequestErrorDetails, Anthropic::Models::ToolNameConflictErrorDetails, Anthropic::Models::ToolReferenceUnresolvedErrorDetails, Anthropic::Models::UserProfileRequiredErrorDetails, Anthropic::Models::LinkedOrganizationBillingUnavailableErrorDetails, Anthropic::Models::LinkedOrganizationSpendLimitReachedErrorDetails, Anthropic::Models::LinkedBillingRequiredErrorDetails, Anthropic::Models::UserProfileBillingNotAuthorizedErrorDetails, Anthropic::Models::UserProfileNotBillableErrorDetails, Anthropic::Models::ThreadNotFoundErrorDetails, Anthropic::Models::SkillReadBlockedUndecryptableErrorDetails, Anthropic::Models::RequestBodyTooLargeAfterDecodingErrorDetails, Anthropic::Models::ContractSpendLimitReachedErrorDetails, Anthropic::Models::EnforcedSpendLimitReachedErrorDetails, Anthropic::Models::RampLimitExceededErrorDetails, Anthropic::Models::CMEKKeyUnreachableErrorDetails, Anthropic::Models::StorageNotReadyErrorDetails, Anthropic::Models::CompactionUnavailableErrorDetails, Anthropic::Models::DocumentTextLimitExceededErrorDetails, Anthropic::Models::WorkspaceHumanReviewDisabledErrorDetails, Anthropic::Models::StorageQuotaExceededErrorDetails, Anthropic::Models::FileNotDownloadableErrorDetails, Anthropic::Models::FileExpiredErrorDetails, Anthropic::Models::CMEKContextUnavailableErrorDetails, Anthropic::Models::Organization::OrgAPIKeyLimitExceededErrorDetails, Anthropic::Models::Organization::WorkspaceAPIKeyLimitExceededErrorDetails, Anthropic::Models::APIKeyRequesterUnconfirmedErrorDetails, Anthropic::Models::SandboxEgressRestrictedErrorDetails, Anthropic::Models::UserProfileNotFoundErrorDetails, Anthropic::Models::Organization::ExternalKeyInWorkspacePolicyErrorDetails, Anthropic::Models::Organization::AlreadyMemberErrorDetails, Anthropic::Models::Organization::CannotInviteEmailsWithUnverifiedDomainsErrorDetails, Anthropic::Models::Organization::EmailDomainNotAllowedErrorDetails, Anthropic::Models::Organization::InviteAlreadyExistsErrorDetails, Anthropic::Models::OrgMemberLimitExceededErrorDetails, Anthropic::Models::Organization::RBACGroupGrantsOwnerAccessErrorDetails, Anthropic::Models::Organization::RBACGroupOwnerAccessUnconfirmedErrorDetails, Anthropic::Models::Organization::CannotRemoveLastMemberErrorDetails, Anthropic::Models::ConcurrentMembershipChangeErrorDetails, Anthropic::Models::Organization::ExternalKeyValidationFailedErrorDetails, Anthropic::Models::Organization::ExternalKeyValidationTimedOutErrorDetails, Anthropic::Models::Organization::KeyProfileMismatchErrorDetails, Anthropic::Models::Organization::WorkspacePolicyViolationErrorDetails, Anthropic::Models::Organization::ExternalKeyChangedErrorDetails, Anthropic::Models::Organization::WorkspaceCreatedIncompleteErrorDetails, Anthropic::Models::Organization::BAAConfirmationRequiredErrorDetails, Anthropic::Models::Organization::StorageProfileMismatchErrorDetails, Anthropic::Models::Organization::UserProfileClearedErrorDetails, Anthropic::Models::ChangeOutcomeUnknownErrorDetails, Anthropic::Models::Organization::StorageAttachedDuringArchiveErrorDetails, Anthropic::Models::Organization::WorkspaceMemberLimitExceededErrorDetails, Anthropic::Models::Organization::ComplianceAPIInUseErrorDetails, Anthropic::Models::OrganizationTypeNotSupportedErrorDetails, Anthropic::Models::ParentOrganizationRequiredErrorDetails, Anthropic::Models::RBACRoleNotFoundErrorDetails, Anthropic::Models::Beta::BetaEnvironmentCreateDisabledErrorDetails, Anthropic::Models::Beta::BetaEnvironmentArchivedErrorDetails, Anthropic::Models::Beta::BetaInvalidConfigTypeChangeErrorDetails, Anthropic::Models::Beta::BetaEnvironmentUpdateDisabledErrorDetails, Anthropic::Models::Beta::Environments::BetaHeartbeatPreconditionFailedErrorDetails, Anthropic::Models::Beta::BetaInvalidMetadataErrorDetails, Anthropic::Models::Beta::BetaAuthorizationCheckUnavailableErrorDetails, Anthropic::Models::Beta::UserProfiles::BetaEligibilityListNotFoundErrorDetails, Anthropic::Models::Beta::UserProfiles::BetaEligibilityListFileRetiredErrorDetails, Anthropic::Models::Beta::Organization::BetaGrantRequiredErrorDetails, Anthropic::Models::Beta::BetaOrganizationNotEligibleErrorDetails, Anthropic::Models::Beta::Organization::BetaProviderNotAllowedErrorDetails, Anthropic::Models::Beta::Organization::BetaUnsupportedRegionErrorDetails, Anthropic::Models::Beta::Organization::BetaStorageAlreadyRegisteredErrorDetails, Anthropic::Models::Beta::Organization::BetaInvalidStorageARNErrorDetails, Anthropic::Models::Beta::Organization::BetaExternalStorageInUseErrorDetails, Anthropic::Models::Beta::Organization::BetaExternalStorageInWorkspacePolicyErrorDetails, Anthropic::Models::Beta::Organization::BetaStorageVerificationFailedErrorDetails, Anthropic::Models::BetaCMEKNotApprovedErrorDetails, Anthropic::Models::BetaExternalKeyNotFoundErrorDetails, Anthropic::Models::BetaExternalKeyProviderMismatchErrorDetails, Anthropic::Models::BetaGCPProjectNotVerifiedErrorDetails, Anthropic::Models::BetaRegionNotSupportedErrorDetails, Anthropic::Models::BetaStorageNotApprovedErrorDetails, Anthropic::Models::BetaGCPProjectControlledByAnotherOrganizationErrorDetails, Anthropic::Models::BetaStorageInUseErrorDetails, Anthropic::Models::Beta::Organization::BetaCannotSignOutPrimaryOwnerErrorDetails, Anthropic::Models::Beta::Organization::BetaCannotSignOutSelfErrorDetails, Anthropic::Models::BetaOrganizationNotEnrolledInBetaErrorDetails, Anthropic::Models::Beta::Organization::BetaCannotSignOutManagedMemberErrorDetails, Anthropic::Models::Beta::Organization::BetaCannotSignOutMembershipAdminErrorDetails, Anthropic::Models::Beta::Organization::BetaCannotSignOutOwnerErrorDetails, Anthropic::Models::Beta::Organization::BetaCannotSignOutPrivilegedMemberErrorDetails, Anthropic::Models::Beta::BetaApprovalRequiredErrorDetails, Anthropic::Models::Beta::Organization::BetaExternalStorageNotAvailableErrorDetails, Anthropic::Models::Beta::BetaHumanReviewNotAvailableErrorDetails, Anthropic::Models::Beta::Organization::BetaHumanReviewOnWithExternalStorageErrorDetails, Anthropic::Models::Beta::Organization::BetaStorageCapacityReachedErrorDetails, Anthropic::Models::Beta::Organization::BetaStorageNotAttachableErrorDetails, Anthropic::Models::Beta::Organization::BetaTranscriptsStorageRequiredErrorDetails, Anthropic::Models::Beta::Organization::BetaStorageAttachLimitReachedErrorDetails, Anthropic::Models::Beta::Organization::BetaStorageProfileStillRequiredErrorDetails, Anthropic::Models::Beta::Organization::BetaStorageChangedConcurrentlyErrorDetails, Anthropic::Models::Beta::Organization::BetaWorkspaceChangedConcurrentlyErrorDetails, Anthropic::Models::BetaIPNotInAllowedRangeErrorDetails, Anthropic::Models::Beta::Organization::BetaIPAllowlistCannotRemoveLastRangeErrorDetails, Anthropic::Models::Beta::Organization::BetaIPAllowlistDuplicateRangeErrorDetails, Anthropic::Models::Beta::Organization::BetaIPAllowlistRangeTooBroadErrorDetails, Anthropic::Models::Beta::Organization::BetaIPAllowlistTooManyChangesErrorDetails, Anthropic::Models::Beta::Organization::BetaIPAllowlistTooManyRangesErrorDetails, Anthropic::Models::Beta::Organization::BetaIPAllowlistWouldLockOutErrorDetails, Anthropic::Models::Beta::Organization::BetaIPAllowlistChangesDisabledErrorDetails, Anthropic::Models::Beta::Organization::BetaIPAllowlistBusyErrorDetails, Anthropic::Models::Beta::Organization::BetaIPAllowlistVersionMismatchErrorDetails, Anthropic::Models::Beta::BetaReportPageTooLargeErrorDetails, Anthropic::Models::Beta::BetaTooManyReportGroupsErrorDetails, Anthropic::Models::Beta::Organization::BetaSpendLimitsAdminAPIWritesNotEnabledErrorDetails, Anthropic::Models::BetaUnsupportedCharsetErrorDetails, Anthropic::Models::Beta::Organization::BetaPluginNameTakenErrorDetails, Anthropic::Models::Beta::Organization::BetaSkillNameTakenErrorDetails, Anthropic::Models::Beta::Organization::BetaRegistrationPendingErrorDetails, Anthropic::Models::Beta::Organization::BetaScanFailedErrorDetails, Anthropic::Models::Beta::Organization::BetaScanPendingErrorDetails, Anthropic::Models::Beta::Organization::BetaTooManyConnectorsErrorDetails, Anthropic::Models::Beta::Organization::BetaTooManyConnectorRequestsErrorDetails, Anthropic::Models::Beta::Organization::BetaConnectorPreviouslyRemovedErrorDetails, Anthropic::Models::Beta::Organization::BetaConnectorRequestDeniedErrorDetails, Anthropic::Models::Beta::Organization::BetaConnectorRequiresSetupErrorDetails, Anthropic::Models::Beta::Organization::BetaConnectorUnavailableErrorDetails, Anthropic::Models::Beta::BetaLegalAttestationRequiredErrorDetails, Anthropic::Models::Beta::Organization::BetaBlockNotRemovedErrorDetails, Anthropic::Models::Beta::Organization::BetaConnectorRequestApprovedErrorDetails, Anthropic::Models::Beta::Organization::BetaBlockNotRecordedErrorDetails, Anthropic::Models::BetaRequestBodyTimeoutErrorDetails, Anthropic::Models::Beta::Organization::ClaudeCode::BetaSettingsDocumentLimitExceededErrorDetails, Anthropic::Models::Beta::Organization::ClaudeCode::BetaSettingsHistoryLimitExceededErrorDetails, Anthropic::Models::Beta::Organization::ClaudeCode::BetaCMEKFeatureUnsupportedErrorDetails, Anthropic::Models::Beta::Organization::ClaudeCode::BetaRBACGroupManagedSettingsNotFoundErrorDetails, Anthropic::Models::Beta::Organization::ClaudeCode::BetaRBACGroupOrderLimitExceededErrorDetails, Anthropic::Models::Beta::Organization::BetaRBACGroupNotFoundErrorDetails, Anthropic::Models::Beta::Organization::BetaSlackChannelSetUpSettingsRefusedErrorDetails, Anthropic::Models::Beta::Organization::BetaAPIKeyScopeMissingErrorDetails, Anthropic::Models::Beta::Organization::BetaClaudeTagWritesNotEnabledErrorDetails, Anthropic::Models::Beta::Organization::BetaComplianceConfigurationRestrictedErrorDetails, Anthropic::Models::Beta::Organization::BetaOrganizationLevelScopedAPIKeyRequiredErrorDetails, Anthropic::Models::Beta::BetaEnvironmentNotFoundErrorDetails, Anthropic::Models::Beta::Organization::BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails, Anthropic::Models::Beta::Organization::BetaSlackChannelSetUpSettingsConflictErrorDetails, Anthropic::Models::Beta::Organization::BetaBundleAttachmentNotSupportedErrorDetails, Anthropic::Models::Beta::Organization::BetaBundleOnCallErrorDetails, Anthropic::Models::BetaCMEKNotRuledOutErrorDetails, Anthropic::Models::BetaCMEKOperationUnsupportedErrorDetails, Anthropic::Models::Beta::Organization::BetaPluginLimitExceededErrorDetails, Anthropic::Models::Beta::Organization::BetaPluginNotAvailableErrorDetails, Anthropic::Models::BetaRemoteSessionsNotEnabledErrorDetails, Anthropic::Models::Beta::Organization::BetaRepositoryLimitExceededErrorDetails, Anthropic::Models::Beta::Organization::BetaRepositoryNotAvailableErrorDetails, Anthropic::Models::Beta::Organization::BetaRepositoryReadOnlyErrorDetails, Anthropic::Models::Beta::Organization::BetaRepositoryRenamedErrorDetails]
       def self.new(error_code:, **args)
         case error_code.to_sym
         when :available_tools_limit_exceeded
@@ -703,6 +888,12 @@ module Anthropic
           Anthropic::CompactionToolChangesMismatchErrorDetails.new(**args)
         when :image_dimensions_too_large
           Anthropic::ImageDimensionsTooLargeErrorDetails.new(**args)
+        when :inference_geo_required
+          Anthropic::InferenceGeoRequiredErrorDetails.new(**args)
+        when :media_download_failed
+          Anthropic::MediaDownloadFailedErrorDetails.new(**args)
+        when :media_processing_failed
+          Anthropic::MediaProcessingFailedErrorDetails.new(**args)
         when :organization_on_hold
           Anthropic::OrganizationOnHoldErrorDetails.new(**args)
         when :organization_url_fetch_disabled
@@ -711,6 +902,8 @@ module Anthropic
           Anthropic::RequestBodyEncodingInvalidErrorDetails.new(**args)
         when :request_body_encoding_unsupported
           Anthropic::RequestBodyEncodingUnsupportedErrorDetails.new(**args)
+        when :request_json_values_limit_exceeded
+          Anthropic::RequestJSONValuesLimitExceededErrorDetails.new(**args)
         when :thread_already_continued
           Anthropic::ThreadAlreadyContinuedErrorDetails.new(**args)
         when :thread_continue_in_flight
@@ -729,6 +922,8 @@ module Anthropic
           Anthropic::LinkedOrganizationBillingUnavailableErrorDetails.new(**args)
         when :linked_organization_spend_limit_reached
           Anthropic::LinkedOrganizationSpendLimitReachedErrorDetails.new(**args)
+        when :linked_billing_required
+          Anthropic::LinkedBillingRequiredErrorDetails.new(**args)
         when :user_profile_billing_not_authorized
           Anthropic::UserProfileBillingNotAuthorizedErrorDetails.new(**args)
         when :user_profile_not_billable
@@ -751,6 +946,8 @@ module Anthropic
           Anthropic::StorageNotReadyErrorDetails.new(**args)
         when :compaction_unavailable
           Anthropic::CompactionUnavailableErrorDetails.new(**args)
+        when :document_text_limit_exceeded
+          Anthropic::DocumentTextLimitExceededErrorDetails.new(**args)
         when :workspace_human_review_disabled
           Anthropic::WorkspaceHumanReviewDisabledErrorDetails.new(**args)
         when :storage_quota_exceeded
@@ -803,6 +1000,8 @@ module Anthropic
           Anthropic::Organization::ExternalKeyChangedErrorDetails.new(**args)
         when :workspace_created_incomplete
           Anthropic::Organization::WorkspaceCreatedIncompleteErrorDetails.new(**args)
+        when :baa_confirmation_required
+          Anthropic::Organization::BAAConfirmationRequiredErrorDetails.new(**args)
         when :storage_profile_mismatch
           Anthropic::Organization::StorageProfileMismatchErrorDetails.new(**args)
         when :user_profile_cleared
@@ -813,6 +1012,8 @@ module Anthropic
           Anthropic::Organization::StorageAttachedDuringArchiveErrorDetails.new(**args)
         when :workspace_member_limit_exceeded
           Anthropic::Organization::WorkspaceMemberLimitExceededErrorDetails.new(**args)
+        when :compliance_api_in_use
+          Anthropic::Organization::ComplianceAPIInUseErrorDetails.new(**args)
         when :organization_type_not_supported
           Anthropic::OrganizationTypeNotSupportedErrorDetails.new(**args)
         when :parent_organization_required
@@ -907,6 +1108,26 @@ module Anthropic
           Anthropic::Beta::Organization::BetaStorageChangedConcurrentlyErrorDetails.new(**args)
         when :workspace_changed_concurrently
           Anthropic::Beta::Organization::BetaWorkspaceChangedConcurrentlyErrorDetails.new(**args)
+        when :ip_not_in_allowed_range
+          Anthropic::BetaIPNotInAllowedRangeErrorDetails.new(**args)
+        when :ip_allowlist_cannot_remove_last_range
+          Anthropic::Beta::Organization::BetaIPAllowlistCannotRemoveLastRangeErrorDetails.new(**args)
+        when :ip_allowlist_duplicate_range
+          Anthropic::Beta::Organization::BetaIPAllowlistDuplicateRangeErrorDetails.new(**args)
+        when :ip_allowlist_range_too_broad
+          Anthropic::Beta::Organization::BetaIPAllowlistRangeTooBroadErrorDetails.new(**args)
+        when :ip_allowlist_too_many_changes
+          Anthropic::Beta::Organization::BetaIPAllowlistTooManyChangesErrorDetails.new(**args)
+        when :ip_allowlist_too_many_ranges
+          Anthropic::Beta::Organization::BetaIPAllowlistTooManyRangesErrorDetails.new(**args)
+        when :ip_allowlist_would_lock_out
+          Anthropic::Beta::Organization::BetaIPAllowlistWouldLockOutErrorDetails.new(**args)
+        when :ip_allowlist_changes_disabled
+          Anthropic::Beta::Organization::BetaIPAllowlistChangesDisabledErrorDetails.new(**args)
+        when :ip_allowlist_busy
+          Anthropic::Beta::Organization::BetaIPAllowlistBusyErrorDetails.new(**args)
+        when :ip_allowlist_version_mismatch
+          Anthropic::Beta::Organization::BetaIPAllowlistVersionMismatchErrorDetails.new(**args)
         when :report_page_too_large
           Anthropic::Beta::BetaReportPageTooLargeErrorDetails.new(**args)
         when :too_many_report_groups
@@ -925,6 +1146,26 @@ module Anthropic
           Anthropic::Beta::Organization::BetaScanFailedErrorDetails.new(**args)
         when :scan_pending
           Anthropic::Beta::Organization::BetaScanPendingErrorDetails.new(**args)
+        when :too_many_connectors
+          Anthropic::Beta::Organization::BetaTooManyConnectorsErrorDetails.new(**args)
+        when :too_many_connector_requests
+          Anthropic::Beta::Organization::BetaTooManyConnectorRequestsErrorDetails.new(**args)
+        when :connector_previously_removed
+          Anthropic::Beta::Organization::BetaConnectorPreviouslyRemovedErrorDetails.new(**args)
+        when :connector_request_denied
+          Anthropic::Beta::Organization::BetaConnectorRequestDeniedErrorDetails.new(**args)
+        when :connector_requires_setup
+          Anthropic::Beta::Organization::BetaConnectorRequiresSetupErrorDetails.new(**args)
+        when :connector_unavailable
+          Anthropic::Beta::Organization::BetaConnectorUnavailableErrorDetails.new(**args)
+        when :legal_attestation_required
+          Anthropic::Beta::BetaLegalAttestationRequiredErrorDetails.new(**args)
+        when :block_not_removed
+          Anthropic::Beta::Organization::BetaBlockNotRemovedErrorDetails.new(**args)
+        when :connector_request_approved
+          Anthropic::Beta::Organization::BetaConnectorRequestApprovedErrorDetails.new(**args)
+        when :block_not_recorded
+          Anthropic::Beta::Organization::BetaBlockNotRecordedErrorDetails.new(**args)
         when :request_body_timeout
           Anthropic::BetaRequestBodyTimeoutErrorDetails.new(**args)
         when :settings_document_limit_exceeded
@@ -959,6 +1200,24 @@ module Anthropic
           Anthropic::Beta::Organization::BetaBundleAttachmentNotSupportedErrorDetails.new(**args)
         when :bundle_on_call
           Anthropic::Beta::Organization::BetaBundleOnCallErrorDetails.new(**args)
+        when :cmek_not_ruled_out
+          Anthropic::BetaCMEKNotRuledOutErrorDetails.new(**args)
+        when :cmek_operation_unsupported
+          Anthropic::BetaCMEKOperationUnsupportedErrorDetails.new(**args)
+        when :plugin_limit_exceeded
+          Anthropic::Beta::Organization::BetaPluginLimitExceededErrorDetails.new(**args)
+        when :plugin_not_available
+          Anthropic::Beta::Organization::BetaPluginNotAvailableErrorDetails.new(**args)
+        when :remote_sessions_not_enabled
+          Anthropic::BetaRemoteSessionsNotEnabledErrorDetails.new(**args)
+        when :repository_limit_exceeded
+          Anthropic::Beta::Organization::BetaRepositoryLimitExceededErrorDetails.new(**args)
+        when :repository_not_available
+          Anthropic::Beta::Organization::BetaRepositoryNotAvailableErrorDetails.new(**args)
+        when :repository_read_only
+          Anthropic::Beta::Organization::BetaRepositoryReadOnlyErrorDetails.new(**args)
+        when :repository_renamed
+          Anthropic::Beta::Organization::BetaRepositoryRenamedErrorDetails.new(**args)
         else
           raise ArgumentError, "unknown error_code: #{error_code}"
         end

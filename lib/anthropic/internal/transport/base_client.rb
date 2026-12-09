@@ -237,6 +237,7 @@ module Anthropic
         # @param base_url [String]
         # @param proxy [String, URI::Generic, nil]
         # @param timeout [Float]
+        # @param stream_idle_timeout [Float, nil]
         # @param max_retries [Integer]
         # @param initial_retry_delay [Float]
         # @param max_retry_delay [Float]
@@ -249,6 +250,7 @@ module Anthropic
           base_url:,
           proxy: nil,
           timeout: 0.0,
+          stream_idle_timeout: nil,
           max_retries: 0,
           initial_retry_delay: 0.0,
           max_retry_delay: 0.0,
@@ -273,6 +275,7 @@ module Anthropic
           @base_url = Anthropic::Internal::Util.unparse_uri(@base_url_components)
           @idempotency_header = idempotency_header&.to_s&.downcase
           @timeout = timeout
+          @stream_idle_timeout = stream_idle_timeout
           @max_retries = max_retries
           @initial_retry_delay = initial_retry_delay
           @max_retry_delay = max_retry_delay
@@ -420,6 +423,8 @@ module Anthropic
         #   @option opts [Object, nil] :extra_body
         #
         #   @option opts [Hash{Symbol=>String}, nil] :open_telemetry
+        #
+        #   @option opts [Float, nil] :stream_idle_timeout
         #
         #   @option opts [Array<#call>, #call, nil] :middleware
         #
@@ -583,6 +588,12 @@ module Anthropic
 
           url, max_retries, timeout = request.fetch_values(:url, :max_retries, :timeout)
           request_middleware = request.fetch(:middleware, [])
+          options = request.fetch(:options, {})
+          stream_limits = request[:stream] && {
+            # A default timeout only limits the wait for a stream to open.
+            timeout_set: options.key?(:timeout) || timeout_overridden?,
+            idle_timeout: options.fetch(:stream_idle_timeout, @stream_idle_timeout)
+          }
 
           # `request` is reused by later attempts, so user middleware gets frozen copies of its members. Only
           # `headers` change between attempts, so the other copies are kept. `metadata` is shared on purpose.
@@ -626,7 +637,8 @@ module Anthropic
               headers: r.headers.merge(enc_headers.slice("content-type")),
               body: encoded,
               deadline: Anthropic::Internal::Util.monotonic_secs + timeout,
-              timeout: timeout
+              timeout: timeout,
+              stream: stream_limits
             }
             http_status, raw, body = @requester.execute(input)
             attempt_bodies << body
@@ -787,6 +799,8 @@ module Anthropic
         #   @option options [Object, nil] :extra_body
         #
         #   @option options [Hash{Symbol=>String}, nil] :open_telemetry
+        #
+        #   @option options [Float, nil] :stream_idle_timeout
         #
         #   @option options [Array<#call>, #call, nil] :middleware
         #

@@ -48,6 +48,22 @@ module Anthropic
                 )
               end
 
+            # Without TCP keep-alive, a NAT can drop a connection that stays silent until the response is ready.
+            # `net/http` has no option for it, but calls this hook after every connect, its own reconnects included.
+            conn.define_singleton_method(:on_connect) do
+              super()
+              socket = @socket.io.to_io
+              socket.setsockopt(::Socket::SOL_SOCKET, ::Socket::SO_KEEPALIVE, true)
+              # `TCP_KEEPALIVE` is macOS's name for `TCP_KEEPIDLE`.
+              {TCP_KEEPIDLE: 60, TCP_KEEPALIVE: 60, TCP_KEEPINTVL: 60, TCP_KEEPCNT: 5}.each do |name, value|
+                next unless ::Socket.const_defined?(name)
+
+                socket.setsockopt(::Socket::IPPROTO_TCP, ::Socket.const_get(name), value)
+              rescue SocketError, SystemCallError
+                # A platform can define an option and still reject it.
+              end
+            end
+
             conn.tap do
               _1.use_ssl = %w[https wss].include?(url.scheme)
               _1.max_retries = 0
@@ -90,9 +106,10 @@ module Anthropic
           # @api private
           #
           # @param conn [Net::HTTP]
-          # @param deadline [Float]
-          def calibrate_socket_timeout(conn, deadline)
-            timeout = deadline - Anthropic::Internal::Util.monotonic_secs
+          # @param deadline [Float, nil]
+          # @param idle_timeout [Float, nil]
+          def calibrate_socket_timeout(conn, deadline, idle_timeout = nil)
+            timeout = [deadline&.-(Anthropic::Internal::Util.monotonic_secs), idle_timeout].compact.min
             conn.open_timeout = conn.read_timeout = conn.write_timeout = conn.continue_timeout = timeout
           end
 
@@ -176,12 +193,15 @@ module Anthropic
         #
         #   @option request [Float] :timeout
         #
+        #   @option request [Hash{Symbol=>Object}, nil] :stream
+        #
         # @return [Array(Integer, Net::HTTPResponse, Enumerable<String>)]
         def execute(request)
           url, deadline, timeout = request.fetch_values(:url, :deadline, :timeout)
           host = "#{url.host}#{":#{url.port}" unless url.port == url.default_port}"
 
           req = nil
+          idle_timeout = nil
           finished = false
           context = OpenTelemetry::Context.current
 
@@ -215,11 +235,16 @@ module Anthropic
 
                       # A body shorter than its content-length is a dropped connection, not a whole body.
                       rsp.ignore_eof = false if rsp.is_a?(Net::HTTPSuccess)
+                      if rsp.is_a?(Net::HTTPSuccess) && (stream = request[:stream])
+                        timeout_set, idle_timeout = stream.fetch_values(:timeout_set, :idle_timeout)
+                        deadline = nil unless timeout_set
+                        self.class.calibrate_socket_timeout(conn, deadline, idle_timeout)
+                      end
                       rsp.read_body do |bytes|
                         y << bytes.force_encoding(Encoding::BINARY)
                         ::Kernel.throw(:jump) if finished
 
-                        self.class.calibrate_socket_timeout(conn, deadline)
+                        self.class.calibrate_socket_timeout(conn, deadline, idle_timeout)
                       end
                       eof = true
                     end
@@ -234,7 +259,9 @@ module Anthropic
               end
             end
           rescue Timeout::Error
-            message = "Request to #{host} timed out after #{timeout.to_s.delete_suffix('.0')}s"
+            idle = idle_timeout && (deadline.nil? || Anthropic::Internal::Util.monotonic_secs < deadline)
+            limit = (idle ? idle_timeout : timeout).to_s.delete_suffix(".0")
+            message = "Request to #{host} timed out after #{limit}s#{' without receiving data' if idle}"
             raise Anthropic::Errors::APITimeoutError.new(url: url, request: req, message: message)
           rescue StandardError => e
             if req&.body_stream&.failed?
@@ -302,7 +329,8 @@ module Anthropic
               headers: T::Hash[String, String],
               body: T.anything,
               deadline: Float,
-              timeout: Float
+              timeout: Float,
+              stream: T.nilable(T::Hash[Symbol, T.anything])
             }
           end
         end

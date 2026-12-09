@@ -26,7 +26,7 @@ module Anthropic
         # served from a base with no workspace in it.
         ORGANIZATION_URL_TEMPLATE = "#{LOCATION_URL_TEMPLATE}/claudeOrganization/invoke".freeze
 
-        ORGANIZATION_PATH_PATTERN = %r{\A/v1/(?:organizations/|user_profiles(?:/|\z))}
+        ORGANIZATION_PATH_PATTERN = %r{\A/v1/(?:organizations/|compliance/|user_profiles(?:/|\z))}
 
         private_constant :LOCATION_URL_TEMPLATE, :ORGANIZATION_PATH_PATTERN
 
@@ -63,8 +63,8 @@ module Anthropic
         # @param workspace_id [String, nil] Defaults to
         #   `ENV["ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID"]`. Required when the base
         #   URL is derived, except for organization-level routes
-        #   (`/v1/organizations/` and `/v1/user_profiles`), which need no
-        #   workspace ID.
+        #   (`/v1/organizations/`, `/v1/compliance/` and `/v1/user_profiles`),
+        #   which need no workspace ID.
         #
         # @param base_url [String, nil] Override the gateway base URL for every
         #   route. Defaults to `ENV["ANTHROPIC_GOOGLE_CLOUD_BASE_URL"]`, otherwise

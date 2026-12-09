@@ -14,7 +14,6 @@ module Anthropic
       | :"claude-opus-5"
       | :"claude-opus-4-8"
       | :"claude-opus-4-7"
-      | :"claude-mythos-preview"
       | :"claude-opus-4-6"
       | :"claude-sonnet-4-6"
       | :"claude-haiku-4-5"
@@ -66,9 +65,6 @@ module Anthropic
 
       # Powerful intelligence for long-running agents and coding
       CLAUDE_OPUS_4_7: :"claude-opus-4-7"
-
-      # New class of intelligence, strongest in coding and cybersecurity
-      CLAUDE_MYTHOS_PREVIEW: :"claude-mythos-preview"
 
       # Powerful intelligence for long-running agents and coding
       CLAUDE_OPUS_4_6: :"claude-opus-4-6"

@@ -13,9 +13,9 @@ module Anthropic
             required :id, String
 
             # @!attribute custom_tool_use_id
-            #   The id of the `agent.custom_tool_use` event this result corresponds to. It is
-            #   also listed in the last `session.status_idle` event's `stop_reason.event_ids`
-            #   field.
+            #   The id of the `agent.custom_tool_use` event this result corresponds to. A
+            #   `session.status_idle` event's `stop_reason.event_ids` field can also list the
+            #   id, but that event can come much later, or never.
             #
             #   @return [String]
             required :custom_tool_use_id, String
@@ -70,7 +70,7 @@ module Anthropic
             #
             #   @param id [String] Unique identifier for this event.
             #
-            #   @param custom_tool_use_id [String] The id of the `agent.custom_tool_use` event this result corresponds to. It is al
+            #   @param custom_tool_use_id [String] The id of the `agent.custom_tool_use` event this result corresponds to. A
             #
             #   @param sent_by [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, nil] The caller that sent this event. Null when no sender was recorded.
             #

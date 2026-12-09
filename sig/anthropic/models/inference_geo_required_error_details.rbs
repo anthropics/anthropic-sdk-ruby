@@ -1,0 +1,14 @@
+module Anthropic
+  module Models
+    type inference_geo_required_error_details =
+      { error_code: :inference_geo_required }
+
+    class InferenceGeoRequiredErrorDetails < Anthropic::Internal::Type::BaseModel
+      attr_accessor error_code: :inference_geo_required
+
+      def initialize: (?error_code: :inference_geo_required) -> void
+
+      def to_hash: -> { error_code: :inference_geo_required }
+    end
+  end
+end

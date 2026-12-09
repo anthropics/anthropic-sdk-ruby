@@ -1,0 +1,11 @@
+module Anthropic
+  module Models
+    module Beta
+      class BetaLegalAttestationRequiredError < Anthropic::Errors::BadRequestError
+        def error_code: -> :legal_attestation_required
+
+        def details: -> Anthropic::Beta::BetaLegalAttestationRequiredErrorDetails
+      end
+    end
+  end
+end

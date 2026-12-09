@@ -117,6 +117,7 @@ module Anthropic
           ?cache_control: Anthropic::CacheControlEphemeral?,
           ?content: Anthropic::Models::ToolResultBlockParam::content,
           ?is_error: bool,
+          ?status: Anthropic::Models::ToolResultBlockParam::status,
           ?toolset_name: String?
         ) -> Anthropic::ToolResultBlockParam
         | (
@@ -206,6 +207,7 @@ module Anthropic
           ?toolset_name: String?,
           ?tool_use_id: String,
           ?is_error: bool,
+          ?status: Anthropic::Models::ToolResultBlockParam::status,
           ?file_id: String
         ) -> Anthropic::Models::content_block_param
     end

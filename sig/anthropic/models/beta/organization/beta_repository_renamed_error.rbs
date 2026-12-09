@@ -1,0 +1,13 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        class BetaRepositoryRenamedError < Anthropic::Errors::BadRequestError
+          def error_code: -> :repository_renamed
+
+          def details: -> Anthropic::Beta::Organization::BetaRepositoryRenamedErrorDetails
+        end
+      end
+    end
+  end
+end

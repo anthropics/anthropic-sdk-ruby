@@ -1,0 +1,13 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        class BetaConnectorRequestApprovedError < Anthropic::Errors::BadRequestError
+          def error_code: -> :connector_request_approved
+
+          def details: -> Anthropic::Beta::Organization::BetaConnectorRequestApprovedErrorDetails
+        end
+      end
+    end
+  end
+end

@@ -11,8 +11,7 @@ module Anthropic
           required :error_code, const: :bundle_on_call
 
           # @!method initialize(error_code: :bundle_on_call)
-          #   This Bundle's instructions are managed in claude.ai and can't be changed through
-          #   the API.
+          #   This Bundle is managed in claude.ai and can't be changed through the API.
           #
           #   @param error_code [Symbol, :bundle_on_call]
         end

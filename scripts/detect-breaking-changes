@@ -110,6 +110,7 @@ TEST_PATHS=(
 	test/anthropic/resources/beta/organization/workspaces/service_accounts_test.rb
 	test/anthropic/resources/beta/organization/rate_limits_test.rb
 	test/anthropic/resources/beta/organization/compliance_settings_test.rb
+	test/anthropic/resources/beta/organization/ip_allowlist_test.rb
 	test/anthropic/resources/beta/organization/analytics_test.rb
 	test/anthropic/resources/beta/organization/analytics/summaries_test.rb
 	test/anthropic/resources/beta/organization/analytics/users_test.rb
@@ -139,6 +140,11 @@ TEST_PATHS=(
 	test/anthropic/resources/beta/organization/plugins/installation_settings_test.rb
 	test/anthropic/resources/beta/organization/plugins/shares_test.rb
 	test/anthropic/resources/beta/organization/plugin_marketplaces_test.rb
+	test/anthropic/resources/beta/organization/connectors_test.rb
+	test/anthropic/resources/beta/organization/connectors/rbac_roles_test.rb
+	test/anthropic/resources/beta/organization/connector_requests_test.rb
+	test/anthropic/resources/beta/organization/connector_requests/requesters_test.rb
+	test/anthropic/resources/beta/organization/connector_request_blocks_test.rb
 	test/anthropic/resources/beta/organization/telemetry_destinations_test.rb
 	test/anthropic/resources/beta/organization/telemetry_destinations/workspaces_test.rb
 	test/anthropic/resources/beta/organization/webhooks_test.rb
@@ -151,6 +157,8 @@ TEST_PATHS=(
 	test/anthropic/resources/beta/organization/claude_tag/slack_channels_test.rb
 	test/anthropic/resources/beta/organization/claude_tag/slack_workspaces_test.rb
 	test/anthropic/resources/beta/organization/claude_tag/bundles_test.rb
+	test/anthropic/resources/beta/organization/claude_tag/bundles/plugins_test.rb
+	test/anthropic/resources/beta/organization/claude_tag/bundles/repositories_test.rb
 	test/anthropic/resources/beta/organization/claude_tag/bundles/targets_test.rb
 	test/anthropic/resources/beta/bedrock_test.rb
 	test/anthropic/resources/beta/bedrock/agents_test.rb

@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class InferenceGeoRequiredError < Anthropic::Errors::BadRequestError
+      def error_code: -> :inference_geo_required
+
+      def details: -> Anthropic::InferenceGeoRequiredErrorDetails
+    end
+  end
+end

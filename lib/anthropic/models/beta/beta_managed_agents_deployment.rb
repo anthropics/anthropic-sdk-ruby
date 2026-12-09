@@ -23,6 +23,13 @@ module Anthropic
         #   @return [Time, nil]
         required :archived_at, Time, nil?: true
 
+        # @!attribute async_tools
+        #   Whether the agent can keep working and respond to messages while its tool calls
+        #   run. Applies to each session created from this deployment.
+        #
+        #   @return [Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsEnabled, Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsDisabled]
+        required :async_tools, union: -> { Anthropic::Beta::BetaManagedAgentsSessionAsyncTools }
+
         # @!attribute created_at
         #   Time the deployment was created.
         #
@@ -117,7 +124,7 @@ module Anthropic
         #   @return [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit, nil]
         optional :budget, -> { Anthropic::Beta::BetaManagedAgentsBudgetLimit }, nil?: true
 
-        # @!method initialize(id:, agent:, archived_at:, created_at:, description:, environment_id:, initial_events:, metadata:, name:, paused_reason:, resources:, schedule:, status:, updated_at:, vault_ids:, budget: nil, type: :deployment)
+        # @!method initialize(id:, agent:, archived_at:, async_tools:, created_at:, description:, environment_id:, initial_events:, metadata:, name:, paused_reason:, resources:, schedule:, status:, updated_at:, vault_ids:, budget: nil, type: :deployment)
         #   A deployment is a configured instance of an agent — it binds the agent to
         #   everything needed to run it autonomously: an environment, credentials, initial
         #   events, and an optional schedule.
@@ -130,6 +137,8 @@ module Anthropic
         #   @param agent [Anthropic::Models::Beta::BetaManagedAgentsAgentReference] Reference to the agent this deployment runs, resolved to a concrete version.
         #
         #   @param archived_at [Time, nil] Time the deployment was archived. Null if not archived.
+        #
+        #   @param async_tools [Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsEnabled, Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsDisabled] Whether the agent can keep working and respond to messages while its tool calls
         #
         #   @param created_at [Time] Time the deployment was created.
         #

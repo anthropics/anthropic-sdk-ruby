@@ -42,6 +42,33 @@ module Anthropic
         end
         attr_writer :agent
 
+        # Whether the agent in future sessions can keep working and respond to messages
+        # while its tool calls run. With `enabled`, the request gets a 400 if a model that
+        # the agent can use does not support async tools. Omit to preserve; cannot be
+        # null. Applies from the next run.
+        sig do
+          returns(
+            T.nilable(
+              T.any(
+                Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsEnabledParams,
+                Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsDisabledParams
+              )
+            )
+          )
+        end
+        attr_reader :async_tools
+
+        sig do
+          params(
+            async_tools:
+              T.any(
+                Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsEnabledParams::OrHash,
+                Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsDisabledParams::OrHash
+              )
+          ).void
+        end
+        attr_writer :async_tools
+
         # Spend ceiling for future sessions. Full replacement. Omit to preserve; send null
         # to clear (sessions created afterwards are uncapped). The deployment agent's
         # model must have a public list price, or the request is rejected; a multiagent
@@ -192,6 +219,11 @@ module Anthropic
                 Anthropic::Beta::BetaManagedAgentsAgentParams::OrHash,
                 String
               ),
+            async_tools:
+              T.any(
+                Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsEnabledParams::OrHash,
+                Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsDisabledParams::OrHash
+              ),
             budget:
               T.nilable(Anthropic::Beta::BetaManagedAgentsBudgetLimit::OrHash),
             description: T.nilable(String),
@@ -233,6 +265,11 @@ module Anthropic
           # version, or an `agent` object with both id and version specified. Omit to
           # preserve. Cannot be cleared.
           agent: nil,
+          # Whether the agent in future sessions can keep working and respond to messages
+          # while its tool calls run. With `enabled`, the request gets a 400 if a model that
+          # the agent can use does not support async tools. Omit to preserve; cannot be
+          # null. Applies from the next run.
+          async_tools: nil,
           # Spend ceiling for future sessions. Full replacement. Omit to preserve; send null
           # to clear (sessions created afterwards are uncapped). The deployment agent's
           # model must have a public list price, or the request is rejected; a multiagent
@@ -281,6 +318,11 @@ module Anthropic
               deployment_id: String,
               agent:
                 T.any(Anthropic::Beta::BetaManagedAgentsAgentParams, String),
+              async_tools:
+                T.any(
+                  Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsEnabledParams,
+                  Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsDisabledParams
+                ),
               budget: T.nilable(Anthropic::Beta::BetaManagedAgentsBudgetLimit),
               description: T.nilable(String),
               environment_id: String,

@@ -106,6 +106,7 @@ module Anthropic
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
+        # @raise [Anthropic::Models::Organization::BAAConfirmationRequiredError]
         # @raise [Anthropic::Models::Organization::ExternalKeyValidationFailedError]
         # @raise [Anthropic::Models::Organization::ExternalKeyValidationTimedOutError]
         # @raise [Anthropic::Models::Organization::KeyProfileMismatchError]

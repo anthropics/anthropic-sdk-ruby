@@ -1,0 +1,38 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        module ClaudeTag
+          module Bundles
+            type beta_claude_tag_bundle_repositories =
+              {
+                bundle_id: String,
+                repositories: ::Array[String],
+                type: :bundle_repositories
+              }
+
+            class BetaClaudeTagBundleRepositories < Anthropic::Internal::Type::BaseModel
+              attr_accessor bundle_id: String
+
+              attr_accessor repositories: ::Array[String]
+
+              attr_accessor type: :bundle_repositories
+
+              def initialize: (
+                bundle_id: String,
+                repositories: ::Array[String],
+                ?type: :bundle_repositories
+              ) -> void
+
+              def to_hash: -> {
+                bundle_id: String,
+                repositories: ::Array[String],
+                type: :bundle_repositories
+              }
+            end
+          end
+        end
+      end
+    end
+  end
+end

@@ -16,8 +16,8 @@ module Anthropic
           sig { returns(Symbol) }
           attr_accessor :error_code
 
-          # The Bundle has an attachment this API does not support editing, so its
-          # instructions can be changed only in claude.ai.
+          # The Bundle has an attachment this API does not support editing, so the Bundle
+          # can be changed only in claude.ai.
           sig { params(error_code: Symbol).returns(T.attached_class) }
           def self.new(error_code: :bundle_attachment_not_supported)
           end

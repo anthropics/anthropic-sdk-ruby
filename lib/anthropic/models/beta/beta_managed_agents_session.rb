@@ -23,6 +23,13 @@ module Anthropic
         #   @return [Time, nil]
         required :archived_at, Time, nil?: true
 
+        # @!attribute async_tools
+        #   Whether the agent can keep working and respond to messages while its tool calls
+        #   run.
+        #
+        #   @return [Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsEnabled, Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsDisabled]
+        required :async_tools, union: -> { Anthropic::Beta::BetaManagedAgentsSessionAsyncTools }
+
         # @!attribute budget
         #   The session's enforced spend ceiling, or null when no budget is set.
         #
@@ -106,7 +113,7 @@ module Anthropic
         #   @return [String, nil]
         optional :deployment_id, String, nil?: true
 
-        # @!method initialize(id:, agent:, archived_at:, budget:, created_at:, environment_id:, metadata:, outcome_evaluations:, resources:, stats:, status:, title:, updated_at:, usage:, vault_ids:, deployment_id: nil, type: :session)
+        # @!method initialize(id:, agent:, archived_at:, async_tools:, budget:, created_at:, environment_id:, metadata:, outcome_evaluations:, resources:, stats:, status:, title:, updated_at:, usage:, vault_ids:, deployment_id: nil, type: :session)
         #   A Managed Agents `session`.
         #
         #   Some parameter documentations has been truncated, see
@@ -117,6 +124,8 @@ module Anthropic
         #   @param agent [Anthropic::Models::Beta::BetaManagedAgentsSessionAgent] Resolved `agent` definition for a `session`. Snapshot of the `agent` at
         #
         #   @param archived_at [Time, nil] When the session was archived. Null if not archived.
+        #
+        #   @param async_tools [Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsEnabled, Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsDisabled] Whether the agent can keep working and respond to messages while its tool calls
         #
         #   @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit, nil] The session's enforced spend ceiling, or null when no budget is set.
         #

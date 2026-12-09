@@ -25,7 +25,7 @@ module Anthropic
           sig { returns(T.nilable(String)) }
           attr_accessor :region
 
-          # IAM role ARN. Deprecated; this field is ignored.
+          # IAM role ARN. This field is ignored.
           sig { returns(T.nilable(String)) }
           attr_accessor :role_arn
 
@@ -43,7 +43,7 @@ module Anthropic
             kms_arn:,
             # AWS region. Derived from `kms_arn` if omitted.
             region: nil,
-            # IAM role ARN. Deprecated; this field is ignored.
+            # IAM role ARN. This field is ignored.
             role_arn: nil,
             type: :aws
           )

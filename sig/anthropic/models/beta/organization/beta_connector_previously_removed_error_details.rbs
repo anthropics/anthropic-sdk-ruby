@@ -1,0 +1,18 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_connector_previously_removed_error_details =
+          { error_code: :connector_previously_removed }
+
+        class BetaConnectorPreviouslyRemovedErrorDetails < Anthropic::Internal::Type::BaseModel
+          attr_accessor error_code: :connector_previously_removed
+
+          def initialize: (?error_code: :connector_previously_removed) -> void
+
+          def to_hash: -> { error_code: :connector_previously_removed }
+        end
+      end
+    end
+  end
+end

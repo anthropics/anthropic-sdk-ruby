@@ -763,6 +763,190 @@ class Anthropic::Test::Helpers::Threads::BetaMessageThreadTest < Minitest::Test
     end
   end
 
+  def not_found = api_error(404, code: "thread_not_found", type: "not_found_error")
+
+  def sent_fields = bodies.map { _1.except(:messages, :thread, :stream) }
+
+  def test_thread_not_found_right_after_a_replay_with_other_fields_replays_again
+    cases = {
+      "updated" => lambda do |thread, _|
+        thread.send_message(user("b"))
+        thread.update(max_tokens: 32)
+        thread.send_message(user("c"))
+      end,
+      "removed" => lambda do |thread, _|
+        thread.send_message(user("b"))
+        thread.update(metadata: nil)
+        thread.send_message(user("c"))
+      end,
+      "edited in place" => lambda do |thread, metadata|
+        thread.send_message(user("b"))
+        metadata[:user_id] = "other"
+        thread.send_message(user("c"))
+      end,
+      "given to the replayed turn only" => lambda do |thread, _|
+        thread.send_message(user("b"), max_tokens: 32)
+        thread.send_message(user("c"))
+      end,
+      "given to the next turn only" => lambda do |thread, _|
+        thread.send_message(user("b"))
+        thread.send_message(user("c"), max_tokens: 32)
+      end
+    }
+    cases.each do |name, turns|
+      start_over
+      serve(reply("msg_1"), not_found, reply("msg_2"), not_found, reply("msg_3"))
+      metadata = {user_id: "one"}
+      thread = new_thread(unsupported_request_behavior: :continue_unthreaded, metadata: metadata)
+      thread.send_message(user("a"))
+
+      turns.call(thread, metadata)
+
+      assert_equal(
+        [
+          {type: "create"},
+          continue_from("msg_1"),
+          {type: "create"},
+          continue_from("msg_2"),
+          {type: "create"}
+        ],
+        bodies.map { _1[:thread] },
+        name
+      )
+      refute_equal(sent_fields[2], sent_fields[3], name)
+      assert_equal("msg_3", thread.previous_message_id, name)
+    end
+  end
+
+  def test_thread_not_found_right_after_a_replay_with_the_same_fields_stops_threading
+    typed = Anthropic::Beta::BetaMetadata.new(user_id: "one")
+    cases = {
+      "updated to the same value" => [->(thread) { thread.update(max_tokens: 16) }, {}],
+      "updated to a model of the same value" => [->(thread) { thread.update(metadata: typed) }, {}],
+      "updated with nothing" => [:update.to_proc, {}],
+      "appended to" => [->(thread) { thread.append(user("more")) }, {}],
+      "given the same value" => [->(_) {}, {max_tokens: 16}],
+      "given no request options" => [->(_) {}, {request_options: {}}]
+    }
+    cases.each do |name, (prepare, overrides)|
+      start_over
+      serve(reply("msg_1"), not_found, reply("msg_2"), not_found, reply("msg_3"))
+      thread = new_thread(unsupported_request_behavior: :continue_unthreaded, metadata: {user_id: "one"})
+      %w[a b].each { thread.send_message(user(_1)) }
+
+      prepare.call(thread)
+      thread.send_message(user("c"), **overrides)
+
+      assert_equal([{type: "create"}, continue_from("msg_2"), nil], bodies.last(3).map { _1[:thread] }, name)
+      assert_equal([sent_fields[2]] * 2, sent_fields.last(2), name)
+    end
+  end
+
+  def test_thread_not_found_right_after_a_replay_with_other_request_options_stops_threading
+    options = {extra_headers: {"X-One" => "1"}}
+    turns = [
+      lambda do |thread|
+        thread.update(request_options: options)
+        thread.send_message(user("c"))
+      end,
+      ->(thread) { thread.send_message(user("c"), request_options: options) }
+    ]
+    turns.each do |turn|
+      start_over
+      serve(reply("msg_1"), not_found, reply("msg_2"), not_found, reply("msg_3"))
+      thread = new_thread(unsupported_request_behavior: :continue_unthreaded)
+      %w[a b].each { thread.send_message(user(_1)) }
+
+      turn.call(thread)
+
+      assert_equal([{type: "create"}, continue_from("msg_2"), nil], bodies.last(3).map { _1[:thread] })
+      assert_equal([nil, "1", "1"], @requests.last(3).map { _1[:headers]["X-One"] })
+    end
+  end
+
+  def test_thread_not_found_stops_threading_once_the_fields_stay_the_same
+    serve(
+      reply("msg_1"),
+      not_found,
+      reply("msg_2"),
+      not_found,
+      reply("msg_3"),
+      not_found,
+      reply("msg_4")
+    )
+    thread = new_thread(unsupported_request_behavior: :continue_unthreaded)
+    %w[a b].each { thread.send_message(user(_1)) }
+
+    thread.update(max_tokens: 32)
+    %w[c d].each { thread.send_message(user(_1)) }
+
+    assert_equal(
+      [{type: "create"}, continue_from("msg_2"), {type: "create"}, continue_from("msg_3"), nil],
+      bodies.drop(2).map { _1[:thread] }
+    )
+    assert_equal([16, 32, 32, 32, 32], bodies.drop(2).map { _1[:max_tokens] })
+  end
+
+  def test_thread_not_found_is_compared_with_the_turn_that_created_the_new_thread
+    serve(
+      reply("msg_1"),
+      not_found,
+      api_error(500, type: "api_error"),
+      reply("msg_2"),
+      not_found,
+      reply("msg_3")
+    )
+    thread = new_thread(unsupported_request_behavior: :continue_unthreaded)
+    thread.send_message(user("a"))
+
+    assert_raises(Anthropic::Errors::InternalServerError) { thread.send_message(user("b"), max_tokens: 32) }
+    %w[b c].each { thread.send_message(user(_1)) }
+
+    assert_equal(
+      [{type: "create"}, {type: "create"}, continue_from("msg_2"), nil],
+      bodies.drop(2).map { _1[:thread] }
+    )
+    assert_equal([32, 16, 16, 16], bodies.drop(2).map { _1[:max_tokens] })
+  end
+
+  def test_update_while_the_replay_streams_counts_for_the_next_turn
+    serve(reply("msg_1"), not_found, streamed("msg_2"), not_found, reply("msg_3"))
+    thread = new_thread(unsupported_request_behavior: :continue_unthreaded)
+    thread.send_message(user("a"))
+
+    stream = thread.stream(user("b"))
+    thread.update(max_tokens: 32)
+    stream.until_done
+    thread.send_message(user("c"))
+
+    assert_equal(
+      [[{type: "create"}, 16], [continue_from("msg_2"), 32], [{type: "create"}, 32]],
+      bodies.drop(2).map { _1.values_at(:thread, :max_tokens) }
+    )
+  end
+
+  def test_container_first_adopted_from_the_replay_costs_one_more_replay
+    container = {id: "cont_1", expires_at: "2026-01-01T00:00:00Z"}
+    serve(
+      reply("msg_1"),
+      not_found,
+      reply("msg_2", container: container),
+      not_found,
+      reply("msg_3", container: container),
+      not_found,
+      reply("msg_4")
+    )
+    thread = new_thread(unsupported_request_behavior: :continue_unthreaded)
+
+    %w[a b c d].each { thread.send_message(user(_1)) }
+
+    assert_equal(
+      [{type: "create"}, continue_from("msg_2"), {type: "create"}, continue_from("msg_3"), nil],
+      bodies.drop(2).map { _1[:thread] }
+    )
+    assert_equal([nil, *["cont_1"] * 4], bodies.drop(2).map { _1[:container] })
+  end
+
   def test_unfinished_turn_resumes_with_no_messages
     %w[pause_turn compaction].each do |stop_reason|
       start_over

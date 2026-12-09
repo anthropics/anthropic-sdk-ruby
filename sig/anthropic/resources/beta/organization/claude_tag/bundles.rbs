@@ -4,6 +4,10 @@ module Anthropic
       class Organization
         class ClaudeTag
           class Bundles
+            attr_reader plugins: Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Plugins
+
+            attr_reader repositories: Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Repositories
+
             attr_reader targets: Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Targets
 
             def retrieve: (

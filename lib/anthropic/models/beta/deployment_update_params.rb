@@ -22,6 +22,15 @@ module Anthropic
         #   @return [Anthropic::Models::Beta::BetaManagedAgentsAgentParams, String, nil]
         optional :agent, union: -> { Anthropic::Beta::DeploymentUpdateParams::Agent }
 
+        # @!attribute async_tools
+        #   Whether the agent in future sessions can keep working and respond to messages
+        #   while its tool calls run. With `enabled`, the request gets a 400 if a model that
+        #   the agent can use does not support async tools. Omit to preserve; cannot be
+        #   null. Applies from the next run.
+        #
+        #   @return [Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsEnabledParams, Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsDisabledParams, nil]
+        optional :async_tools, union: -> { Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsParams }
+
         # @!attribute budget
         #   Spend ceiling for future sessions. Full replacement. Omit to preserve; send null
         #   to clear (sessions created afterwards are uncapped). The deployment agent's
@@ -109,13 +118,15 @@ module Anthropic
         #   @return [String, nil]
         optional :workspace_id, String
 
-        # @!method initialize(deployment_id:, agent: nil, budget: nil, description: nil, environment_id: nil, initial_events: nil, metadata: nil, name: nil, resources: nil, schedule: nil, vault_ids: nil, betas: nil, workspace_id: nil, request_options: {})
+        # @!method initialize(deployment_id:, agent: nil, async_tools: nil, budget: nil, description: nil, environment_id: nil, initial_events: nil, metadata: nil, name: nil, resources: nil, schedule: nil, vault_ids: nil, betas: nil, workspace_id: nil, request_options: {})
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::DeploymentUpdateParams} for more details.
         #
         #   @param deployment_id [String] Unique identifier of the deployment to update.
         #
         #   @param agent [Anthropic::Models::Beta::BetaManagedAgentsAgentParams, String] Agent to deploy. Accepts the `agent` ID string, which re-pins to the latest vers
+        #
+        #   @param async_tools [Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsEnabledParams, Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsDisabledParams] Whether the agent in future sessions can keep working and respond to messages wh
         #
         #   @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit, nil] Spend ceiling for future sessions. Full replacement. Omit to preserve; send null
         #

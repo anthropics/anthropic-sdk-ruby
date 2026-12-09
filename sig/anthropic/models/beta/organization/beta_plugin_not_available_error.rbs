@@ -1,0 +1,13 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        class BetaPluginNotAvailableError < Anthropic::Errors::BadRequestError
+          def error_code: -> :plugin_not_available
+
+          def details: -> Anthropic::Beta::Organization::BetaPluginNotAvailableErrorDetails
+        end
+      end
+    end
+  end
+end

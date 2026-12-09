@@ -1,0 +1,26 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_ip_allowlist_would_lock_out_error_details =
+          { current_ip: String, error_code: :ip_allowlist_would_lock_out }
+
+        class BetaIPAllowlistWouldLockOutErrorDetails < Anthropic::Internal::Type::BaseModel
+          attr_accessor current_ip: String
+
+          attr_accessor error_code: :ip_allowlist_would_lock_out
+
+          def initialize: (
+            current_ip: String,
+            ?error_code: :ip_allowlist_would_lock_out
+          ) -> void
+
+          def to_hash: -> {
+            current_ip: String,
+            error_code: :ip_allowlist_would_lock_out
+          }
+        end
+      end
+    end
+  end
+end

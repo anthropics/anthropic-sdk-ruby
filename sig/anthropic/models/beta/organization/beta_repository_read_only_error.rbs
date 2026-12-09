@@ -1,0 +1,13 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        class BetaRepositoryReadOnlyError < Anthropic::Errors::BadRequestError
+          def error_code: -> :repository_read_only
+
+          def details: -> Anthropic::Beta::Organization::BetaRepositoryReadOnlyErrorDetails
+        end
+      end
+    end
+  end
+end

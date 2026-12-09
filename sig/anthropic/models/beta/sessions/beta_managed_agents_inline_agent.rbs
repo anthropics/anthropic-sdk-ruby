@@ -135,7 +135,8 @@ module Anthropic
                 type: :custom | "custom",
                 description: String,
                 input_schema: Anthropic::Beta::BetaManagedAgentsCustomToolInputSchema,
-                name: String
+                name: String,
+                ?permission_policy: Anthropic::Models::Beta::BetaManagedAgentsCustomTool::permission_policy
               ) -> Anthropic::Beta::BetaManagedAgentsCustomTool
               | (
                 type: Anthropic::Models::Beta::Sessions::BetaManagedAgentsInlineAgent::Tool::type_
@@ -147,7 +148,8 @@ module Anthropic
                 ?mcp_server_name: String,
                 ?description: String,
                 ?input_schema: Anthropic::Beta::BetaManagedAgentsCustomToolInputSchema,
-                ?name: String
+                ?name: String,
+                ?permission_policy: Anthropic::Models::Beta::BetaManagedAgentsCustomTool::permission_policy
               ) -> Anthropic::Models::Beta::Sessions::BetaManagedAgentsInlineAgent::tool
           end
         end

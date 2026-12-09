@@ -9,6 +9,7 @@ module Anthropic
       extra_headers: ::Hash[String, String?]?,
       extra_body: top?,
       open_telemetry: { conversation_id: String? }?,
+      stream_idle_timeout: Float?,
       middleware: Anthropic::Middleware::entry_or_array?,
       max_retries: Integer?,
       timeout: Float?,
@@ -27,6 +28,8 @@ module Anthropic
     attr_accessor extra_body: top?
 
     attr_accessor open_telemetry: { conversation_id: String? }?
+
+    attr_accessor stream_idle_timeout: Float?
 
     attr_accessor middleware: Anthropic::Middleware::entry_or_array?
 

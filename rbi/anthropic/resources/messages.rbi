@@ -76,7 +76,8 @@ module Anthropic
                 Anthropic::WebSearchTool20260318::OrHash,
                 Anthropic::WebFetchTool20260318::OrHash,
                 Anthropic::ToolSearchToolBm25_20251119::OrHash,
-                Anthropic::ToolSearchToolRegex20251119::OrHash
+                Anthropic::ToolSearchToolRegex20251119::OrHash,
+                Anthropic::WaitTool20261101::OrHash
               )
             ],
           user_profile_id: String,
@@ -402,7 +403,8 @@ module Anthropic
                 Anthropic::WebSearchTool20260318::OrHash,
                 Anthropic::WebFetchTool20260318::OrHash,
                 Anthropic::ToolSearchToolBm25_20251119::OrHash,
-                Anthropic::ToolSearchToolRegex20251119::OrHash
+                Anthropic::ToolSearchToolRegex20251119::OrHash,
+                Anthropic::WaitTool20261101::OrHash
               )
             ],
           user_profile_id: String,
@@ -723,7 +725,8 @@ module Anthropic
                 Anthropic::WebSearchTool20260318::OrHash,
                 Anthropic::WebFetchTool20260318::OrHash,
                 Anthropic::ToolSearchToolBm25_20251119::OrHash,
-                Anthropic::ToolSearchToolRegex20251119::OrHash
+                Anthropic::ToolSearchToolRegex20251119::OrHash,
+                Anthropic::WaitTool20261101::OrHash
               )
             ],
           user_profile_id: String,
@@ -995,7 +998,8 @@ module Anthropic
                 Anthropic::WebSearchTool20260318::OrHash,
                 Anthropic::WebFetchTool20260318::OrHash,
                 Anthropic::ToolSearchToolBm25_20251119::OrHash,
-                Anthropic::ToolSearchToolRegex20251119::OrHash
+                Anthropic::ToolSearchToolRegex20251119::OrHash,
+                Anthropic::WaitTool20261101::OrHash
               )
             ],
           user_profile_id: String,

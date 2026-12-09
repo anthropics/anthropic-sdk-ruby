@@ -45,6 +45,11 @@ module Anthropic
     sig { returns(T.nilable({ conversation_id: T.nilable(String) })) }
     attr_accessor :open_telemetry
 
+    # The longest that a stream may go without receiving data, in seconds. `nil` means
+    # no limit.
+    sig { returns(T.nilable(Float)) }
+    attr_accessor :stream_idle_timeout
+
     # Middleware for this request: a `#call(req, nxt)` callable or an array of them.
     # It runs inside the client's middleware. See {Anthropic::Middleware}.
     sig { returns(T.nilable(Anthropic::Middleware::EntryOrArray)) }
@@ -54,7 +59,8 @@ module Anthropic
     sig { returns(T.nilable(Integer)) }
     attr_accessor :max_retries
 
-    # Request timeout in seconds.
+    # Request timeout in seconds. It limits a streaming call until the end of the
+    # stream.
     sig { returns(T.nilable(Float)) }
     attr_accessor :timeout
 

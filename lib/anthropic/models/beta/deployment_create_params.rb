@@ -37,6 +37,15 @@ module Anthropic
         #   @return [String]
         required :name, String
 
+        # @!attribute async_tools
+        #   Whether the agent can keep working and respond to messages while its tool calls
+        #   run. Applies to each session created from this deployment. With `enabled`, the
+        #   request gets a 400 if a model that the agent can use does not support async
+        #   tools. Defaults to `{"type": "disabled"}`.
+        #
+        #   @return [Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsEnabledParams, Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsDisabledParams, nil]
+        optional :async_tools, union: -> { Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsParams }
+
         # @!attribute budget
         #   Enforced spend ceiling stamped onto each session created from this deployment,
         #   copied at session-creation time. Omit to leave sessions uncapped. The deployment
@@ -100,7 +109,7 @@ module Anthropic
         #   @return [String, nil]
         optional :workspace_id, String
 
-        # @!method initialize(agent:, environment_id:, initial_events:, name:, budget: nil, description: nil, metadata: nil, resources: nil, schedule: nil, vault_ids: nil, betas: nil, workspace_id: nil, request_options: {})
+        # @!method initialize(agent:, environment_id:, initial_events:, name:, async_tools: nil, budget: nil, description: nil, metadata: nil, resources: nil, schedule: nil, vault_ids: nil, betas: nil, workspace_id: nil, request_options: {})
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::DeploymentCreateParams} for more details.
         #
@@ -111,6 +120,8 @@ module Anthropic
         #   @param initial_events [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserMessageEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams>] Events to send to each session immediately after creation. At least 1, maximum 5
         #
         #   @param name [String] Human-readable name for the deployment.
+        #
+        #   @param async_tools [Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsEnabledParams, Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsDisabledParams] Whether the agent can keep working and respond to messages while its tool calls
         #
         #   @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit, nil] Enforced spend ceiling stamped onto each session created from this deployment, c
         #

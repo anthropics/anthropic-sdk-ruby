@@ -1,0 +1,19 @@
+module Anthropic
+  module Models
+    module Beta
+      module Compliance
+        module Review
+          type beta_compliance_review_refusal_action = { type: :refusal }
+
+          class BetaComplianceReviewRefusalAction < Anthropic::Internal::Type::BaseModel
+            attr_accessor type: :refusal
+
+            def initialize: (?type: :refusal) -> void
+
+            def to_hash: -> { type: :refusal }
+          end
+        end
+      end
+    end
+  end
+end

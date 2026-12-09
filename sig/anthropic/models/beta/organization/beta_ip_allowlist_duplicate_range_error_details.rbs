@@ -1,0 +1,26 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_ip_allowlist_duplicate_range_error_details =
+          { error_code: :ip_allowlist_duplicate_range, ip_range: String }
+
+        class BetaIPAllowlistDuplicateRangeErrorDetails < Anthropic::Internal::Type::BaseModel
+          attr_accessor error_code: :ip_allowlist_duplicate_range
+
+          attr_accessor ip_range: String
+
+          def initialize: (
+            ip_range: String,
+            ?error_code: :ip_allowlist_duplicate_range
+          ) -> void
+
+          def to_hash: -> {
+            error_code: :ip_allowlist_duplicate_range,
+            ip_range: String
+          }
+        end
+      end
+    end
+  end
+end

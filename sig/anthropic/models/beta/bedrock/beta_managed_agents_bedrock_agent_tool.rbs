@@ -46,7 +46,8 @@ module Anthropic
               type: :custom | "custom",
               description: String,
               input_schema: Anthropic::Beta::BetaManagedAgentsCustomToolInputSchema,
-              name: String
+              name: String,
+              ?permission_policy: Anthropic::Models::Beta::BetaManagedAgentsCustomTool::permission_policy
             ) -> Anthropic::Beta::BetaManagedAgentsCustomTool
             | (
               type: :memory_toolset_20261030 | "memory_toolset_20261030",
@@ -64,7 +65,8 @@ module Anthropic
               ?mcp_server_name: String,
               ?description: String,
               ?input_schema: Anthropic::Beta::BetaManagedAgentsCustomToolInputSchema,
-              ?name: String
+              ?name: String,
+              ?permission_policy: Anthropic::Models::Beta::BetaManagedAgentsCustomTool::permission_policy
             ) -> Anthropic::Models::Beta::Bedrock::beta_managed_agents_bedrock_agent_tool
         end
       end

@@ -21,6 +21,14 @@ module Anthropic
         #   @return [String]
         required :environment_id, String
 
+        # @!attribute async_tools
+        #   Whether the agent can keep working and respond to messages while its tool calls
+        #   run. Defaults to disabled. Supported on select models; with `enabled`, session
+        #   creation fails with an error if the model does not support async tools.
+        #
+        #   @return [Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsEnabledParams, Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsDisabledParams, nil]
+        optional :async_tools, union: -> { Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsParams }
+
         # @!attribute budget
         #   Enforced spend ceiling for the session. Omit to create an uncapped session.
         #   Every model the session can run — the agent's model and each callable agent's
@@ -82,13 +90,15 @@ module Anthropic
         #   @return [String, nil]
         optional :workspace_id, String
 
-        # @!method initialize(agent:, environment_id:, budget: nil, initial_events: nil, metadata: nil, resources: nil, title: nil, vault_ids: nil, betas: nil, workspace_id: nil, request_options: {})
+        # @!method initialize(agent:, environment_id:, async_tools: nil, budget: nil, initial_events: nil, metadata: nil, resources: nil, title: nil, vault_ids: nil, betas: nil, workspace_id: nil, request_options: {})
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::SessionCreateParams} for more details.
         #
         #   @param agent [Anthropic::Models::Beta::BetaManagedAgentsAgentParams, Anthropic::Models::Beta::BetaManagedAgentsAgentWithOverridesParams, String] Agent identifier. Accepts the `agent` ID string, which pins the latest version f
         #
         #   @param environment_id [String] ID of the `environment` defining the container configuration for this session.
+        #
+        #   @param async_tools [Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsEnabledParams, Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsDisabledParams] Whether the agent can keep working and respond to messages while its tool calls
         #
         #   @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit] Enforced spend ceiling for the session. Omit to create an uncapped session. Ever
         #

@@ -54,7 +54,7 @@ module Anthropic
       #
       # @param tool_choice [Anthropic::Models::ToolChoiceAuto, Anthropic::Models::ToolChoiceAny, Anthropic::Models::ToolChoiceTool, Anthropic::Models::ToolChoiceNone] Body param: How the model should use the provided tools. The model can use a spe
       #
-      # @param tools [Array<Anthropic::Models::Tool, Anthropic::Models::ToolBash20250124, Anthropic::Models::CodeExecutionTool20250522, Anthropic::Models::CodeExecutionTool20250825, Anthropic::Models::CodeExecutionTool20260120, Anthropic::Models::CodeExecutionTool20260521, Anthropic::Models::BrowserToolset20260801, Anthropic::Models::MemoryTool20250818, Anthropic::Models::ComputerToolset20260801, Anthropic::Models::ToolTextEditor20250124, Anthropic::Models::ToolTextEditor20250429, Anthropic::Models::ToolTextEditor20250728, Anthropic::Models::WebSearchTool20250305, Anthropic::Models::WebFetchTool20250910, Anthropic::Models::WebSearchTool20260209, Anthropic::Models::WebFetchTool20260209, Anthropic::Models::WebFetchTool20260309, Anthropic::Models::WebSearchTool20260318, Anthropic::Models::WebFetchTool20260318, Anthropic::Models::ToolSearchToolBm25_20251119, Anthropic::Models::ToolSearchToolRegex20251119>] Body param: Definitions of tools that the model may use.
+      # @param tools [Array<Anthropic::Models::Tool, Anthropic::Models::ToolBash20250124, Anthropic::Models::CodeExecutionTool20250522, Anthropic::Models::CodeExecutionTool20250825, Anthropic::Models::CodeExecutionTool20260120, Anthropic::Models::CodeExecutionTool20260521, Anthropic::Models::BrowserToolset20260801, Anthropic::Models::MemoryTool20250818, Anthropic::Models::ComputerToolset20260801, Anthropic::Models::ToolTextEditor20250124, Anthropic::Models::ToolTextEditor20250429, Anthropic::Models::ToolTextEditor20250728, Anthropic::Models::WebSearchTool20250305, Anthropic::Models::WebFetchTool20250910, Anthropic::Models::WebSearchTool20260209, Anthropic::Models::WebFetchTool20260209, Anthropic::Models::WebFetchTool20260309, Anthropic::Models::WebSearchTool20260318, Anthropic::Models::WebFetchTool20260318, Anthropic::Models::ToolSearchToolBm25_20251119, Anthropic::Models::ToolSearchToolRegex20251119, Anthropic::Models::WaitTool20261101>] Body param: Definitions of tools that the model may use.
       #
       # @param user_profile_id [String] Header param: The user profile ID to attribute this request to. Use when acting
       #
@@ -76,10 +76,14 @@ module Anthropic
       # @raise [Anthropic::Models::CompactionTooManyToolReferencesError]
       # @raise [Anthropic::Models::CompactionToolChangesMismatchError]
       # @raise [Anthropic::Models::ImageDimensionsTooLargeError]
+      # @raise [Anthropic::Models::InferenceGeoRequiredError]
+      # @raise [Anthropic::Models::MediaDownloadFailedError]
+      # @raise [Anthropic::Models::MediaProcessingFailedError]
       # @raise [Anthropic::Models::OrganizationOnHoldError]
       # @raise [Anthropic::Models::OrganizationURLFetchDisabledError]
       # @raise [Anthropic::Models::RequestBodyEncodingInvalidError]
       # @raise [Anthropic::Models::RequestBodyEncodingUnsupportedError]
+      # @raise [Anthropic::Models::RequestJSONValuesLimitExceededError]
       # @raise [Anthropic::Models::ThreadAlreadyContinuedError]
       # @raise [Anthropic::Models::ThreadContinueInFlightError]
       # @raise [Anthropic::Models::ThreadFingerprintMismatchError]
@@ -89,6 +93,7 @@ module Anthropic
       # @raise [Anthropic::Models::UserProfileRequiredError]
       # @raise [Anthropic::Models::LinkedOrganizationBillingUnavailableError]
       # @raise [Anthropic::Models::LinkedOrganizationSpendLimitReachedError]
+      # @raise [Anthropic::Models::LinkedBillingRequiredError]
       # @raise [Anthropic::Models::UserProfileBillingNotAuthorizedError]
       # @raise [Anthropic::Models::UserProfileNotBillableError]
       # @raise [Anthropic::Models::ThreadNotFoundError]
@@ -189,7 +194,7 @@ module Anthropic
       #
       # @param tool_choice [Anthropic::Models::ToolChoiceAuto, Anthropic::Models::ToolChoiceAny, Anthropic::Models::ToolChoiceTool, Anthropic::Models::ToolChoiceNone] Body param: How the model should use the provided tools. The model can use a spe
       #
-      # @param tools [Array<Anthropic::Models::Tool, Anthropic::Models::ToolBash20250124, Anthropic::Models::CodeExecutionTool20250522, Anthropic::Models::CodeExecutionTool20250825, Anthropic::Models::CodeExecutionTool20260120, Anthropic::Models::CodeExecutionTool20260521, Anthropic::Models::BrowserToolset20260801, Anthropic::Models::MemoryTool20250818, Anthropic::Models::ComputerToolset20260801, Anthropic::Models::ToolTextEditor20250124, Anthropic::Models::ToolTextEditor20250429, Anthropic::Models::ToolTextEditor20250728, Anthropic::Models::WebSearchTool20250305, Anthropic::Models::WebFetchTool20250910, Anthropic::Models::WebSearchTool20260209, Anthropic::Models::WebFetchTool20260209, Anthropic::Models::WebFetchTool20260309, Anthropic::Models::WebSearchTool20260318, Anthropic::Models::WebFetchTool20260318, Anthropic::Models::ToolSearchToolBm25_20251119, Anthropic::Models::ToolSearchToolRegex20251119>] Body param: Definitions of tools that the model may use.
+      # @param tools [Array<Anthropic::Models::Tool, Anthropic::Models::ToolBash20250124, Anthropic::Models::CodeExecutionTool20250522, Anthropic::Models::CodeExecutionTool20250825, Anthropic::Models::CodeExecutionTool20260120, Anthropic::Models::CodeExecutionTool20260521, Anthropic::Models::BrowserToolset20260801, Anthropic::Models::MemoryTool20250818, Anthropic::Models::ComputerToolset20260801, Anthropic::Models::ToolTextEditor20250124, Anthropic::Models::ToolTextEditor20250429, Anthropic::Models::ToolTextEditor20250728, Anthropic::Models::WebSearchTool20250305, Anthropic::Models::WebFetchTool20250910, Anthropic::Models::WebSearchTool20260209, Anthropic::Models::WebFetchTool20260209, Anthropic::Models::WebFetchTool20260309, Anthropic::Models::WebSearchTool20260318, Anthropic::Models::WebFetchTool20260318, Anthropic::Models::ToolSearchToolBm25_20251119, Anthropic::Models::ToolSearchToolRegex20251119, Anthropic::Models::WaitTool20261101>] Body param: Definitions of tools that the model may use.
       #
       # @param user_profile_id [String] Header param: The user profile ID to attribute this request to. Use when acting
       #
@@ -211,10 +216,14 @@ module Anthropic
       # @raise [Anthropic::Models::CompactionTooManyToolReferencesError]
       # @raise [Anthropic::Models::CompactionToolChangesMismatchError]
       # @raise [Anthropic::Models::ImageDimensionsTooLargeError]
+      # @raise [Anthropic::Models::InferenceGeoRequiredError]
+      # @raise [Anthropic::Models::MediaDownloadFailedError]
+      # @raise [Anthropic::Models::MediaProcessingFailedError]
       # @raise [Anthropic::Models::OrganizationOnHoldError]
       # @raise [Anthropic::Models::OrganizationURLFetchDisabledError]
       # @raise [Anthropic::Models::RequestBodyEncodingInvalidError]
       # @raise [Anthropic::Models::RequestBodyEncodingUnsupportedError]
+      # @raise [Anthropic::Models::RequestJSONValuesLimitExceededError]
       # @raise [Anthropic::Models::ThreadAlreadyContinuedError]
       # @raise [Anthropic::Models::ThreadContinueInFlightError]
       # @raise [Anthropic::Models::ThreadFingerprintMismatchError]
@@ -224,6 +233,7 @@ module Anthropic
       # @raise [Anthropic::Models::UserProfileRequiredError]
       # @raise [Anthropic::Models::LinkedOrganizationBillingUnavailableError]
       # @raise [Anthropic::Models::LinkedOrganizationSpendLimitReachedError]
+      # @raise [Anthropic::Models::LinkedBillingRequiredError]
       # @raise [Anthropic::Models::UserProfileBillingNotAuthorizedError]
       # @raise [Anthropic::Models::UserProfileNotBillableError]
       # @raise [Anthropic::Models::ThreadNotFoundError]
@@ -262,7 +272,7 @@ module Anthropic
           body: parsed.except(*header_params.keys),
           stream: Anthropic::Internal::Stream,
           model: Anthropic::RawMessageStreamEvent,
-          options: {timeout: (@client.timeout_overridden? ? @client.timeout : 600), **options}
+          options: options
         )
       end
 
@@ -295,7 +305,7 @@ module Anthropic
       #
       # @param tool_choice [Anthropic::Models::ToolChoiceAuto, Anthropic::Models::ToolChoiceAny, Anthropic::Models::ToolChoiceTool, Anthropic::Models::ToolChoiceNone] Body param: How the model should use the provided tools. The model can use a spe
       #
-      # @param tools [Array<Anthropic::Models::Tool, Anthropic::Models::ToolBash20250124, Anthropic::Models::CodeExecutionTool20250522, Anthropic::Models::CodeExecutionTool20250825, Anthropic::Models::CodeExecutionTool20260120, Anthropic::Models::CodeExecutionTool20260521, Anthropic::Models::BrowserToolset20260801, Anthropic::Models::MemoryTool20250818, Anthropic::Models::ComputerToolset20260801, Anthropic::Models::ToolTextEditor20250124, Anthropic::Models::ToolTextEditor20250429, Anthropic::Models::ToolTextEditor20250728, Anthropic::Models::WebSearchTool20250305, Anthropic::Models::WebFetchTool20250910, Anthropic::Models::WebSearchTool20260209, Anthropic::Models::WebFetchTool20260209, Anthropic::Models::WebFetchTool20260309, Anthropic::Models::WebSearchTool20260318, Anthropic::Models::WebFetchTool20260318, Anthropic::Models::ToolSearchToolBm25_20251119, Anthropic::Models::ToolSearchToolRegex20251119>] Body param: Definitions of tools that the model may use.
+      # @param tools [Array<Anthropic::Models::Tool, Anthropic::Models::ToolBash20250124, Anthropic::Models::CodeExecutionTool20250522, Anthropic::Models::CodeExecutionTool20250825, Anthropic::Models::CodeExecutionTool20260120, Anthropic::Models::CodeExecutionTool20260521, Anthropic::Models::BrowserToolset20260801, Anthropic::Models::MemoryTool20250818, Anthropic::Models::ComputerToolset20260801, Anthropic::Models::ToolTextEditor20250124, Anthropic::Models::ToolTextEditor20250429, Anthropic::Models::ToolTextEditor20250728, Anthropic::Models::WebSearchTool20250305, Anthropic::Models::WebFetchTool20250910, Anthropic::Models::WebSearchTool20260209, Anthropic::Models::WebFetchTool20260209, Anthropic::Models::WebFetchTool20260309, Anthropic::Models::WebSearchTool20260318, Anthropic::Models::WebFetchTool20260318, Anthropic::Models::ToolSearchToolBm25_20251119, Anthropic::Models::ToolSearchToolRegex20251119, Anthropic::Models::WaitTool20261101>] Body param: Definitions of tools that the model may use.
       #
       # @param user_profile_id [String] Header param: The user profile ID to attribute this request to. Use when acting
       #
@@ -311,10 +321,13 @@ module Anthropic
       # @raise [Anthropic::Models::CompactionNothingToSummarizeError]
       # @raise [Anthropic::Models::CompactionSignatureInvalidError]
       # @raise [Anthropic::Models::CompactionToolChangesMismatchError]
+      # @raise [Anthropic::Models::DocumentTextLimitExceededError]
+      # @raise [Anthropic::Models::MediaProcessingFailedError]
       # @raise [Anthropic::Models::OrganizationOnHoldError]
       # @raise [Anthropic::Models::OrganizationURLFetchDisabledError]
       # @raise [Anthropic::Models::RequestBodyEncodingInvalidError]
       # @raise [Anthropic::Models::RequestBodyEncodingUnsupportedError]
+      # @raise [Anthropic::Models::RequestJSONValuesLimitExceededError]
       # @raise [Anthropic::Models::ToolNameConflictError]
       # @raise [Anthropic::Models::ToolReferenceUnresolvedError]
       # @raise [Anthropic::Models::RequestBodyTooLargeAfterDecodingError]
@@ -378,7 +391,7 @@ module Anthropic
       #
       # @param tool_choice [Anthropic::Models::ToolChoiceAuto, Anthropic::Models::ToolChoiceAny, Anthropic::Models::ToolChoiceTool, Anthropic::Models::ToolChoiceNone] Body param: How the model should use the provided tools. The model can use a spe
       #
-      # @param tools [Array<Anthropic::Models::Tool, Anthropic::Models::ToolBash20250124, Anthropic::Models::CodeExecutionTool20250522, Anthropic::Models::CodeExecutionTool20250825, Anthropic::Models::CodeExecutionTool20260120, Anthropic::Models::CodeExecutionTool20260521, Anthropic::Models::BrowserToolset20260801, Anthropic::Models::MemoryTool20250818, Anthropic::Models::ComputerToolset20260801, Anthropic::Models::ToolTextEditor20250124, Anthropic::Models::ToolTextEditor20250429, Anthropic::Models::ToolTextEditor20250728, Anthropic::Models::WebSearchTool20250305, Anthropic::Models::WebFetchTool20250910, Anthropic::Models::WebSearchTool20260209, Anthropic::Models::WebFetchTool20260209, Anthropic::Models::WebFetchTool20260309, Anthropic::Models::WebSearchTool20260318, Anthropic::Models::WebFetchTool20260318, Anthropic::Models::ToolSearchToolBm25_20251119, Anthropic::Models::ToolSearchToolRegex20251119>] Body param: Definitions of tools that the model may use.
+      # @param tools [Array<Anthropic::Models::Tool, Anthropic::Models::ToolBash20250124, Anthropic::Models::CodeExecutionTool20250522, Anthropic::Models::CodeExecutionTool20250825, Anthropic::Models::CodeExecutionTool20260120, Anthropic::Models::CodeExecutionTool20260521, Anthropic::Models::BrowserToolset20260801, Anthropic::Models::MemoryTool20250818, Anthropic::Models::ComputerToolset20260801, Anthropic::Models::ToolTextEditor20250124, Anthropic::Models::ToolTextEditor20250429, Anthropic::Models::ToolTextEditor20250728, Anthropic::Models::WebSearchTool20250305, Anthropic::Models::WebFetchTool20250910, Anthropic::Models::WebSearchTool20260209, Anthropic::Models::WebFetchTool20260209, Anthropic::Models::WebFetchTool20260309, Anthropic::Models::WebSearchTool20260318, Anthropic::Models::WebFetchTool20260318, Anthropic::Models::ToolSearchToolBm25_20251119, Anthropic::Models::ToolSearchToolRegex20251119, Anthropic::Models::WaitTool20261101>] Body param: Definitions of tools that the model may use.
       #
       # @param user_profile_id [String] Header param: The user profile ID to attribute this request to. Use when acting
       #
@@ -400,10 +413,14 @@ module Anthropic
       # @raise [Anthropic::Models::CompactionTooManyToolReferencesError]
       # @raise [Anthropic::Models::CompactionToolChangesMismatchError]
       # @raise [Anthropic::Models::ImageDimensionsTooLargeError]
+      # @raise [Anthropic::Models::InferenceGeoRequiredError]
+      # @raise [Anthropic::Models::MediaDownloadFailedError]
+      # @raise [Anthropic::Models::MediaProcessingFailedError]
       # @raise [Anthropic::Models::OrganizationOnHoldError]
       # @raise [Anthropic::Models::OrganizationURLFetchDisabledError]
       # @raise [Anthropic::Models::RequestBodyEncodingInvalidError]
       # @raise [Anthropic::Models::RequestBodyEncodingUnsupportedError]
+      # @raise [Anthropic::Models::RequestJSONValuesLimitExceededError]
       # @raise [Anthropic::Models::ThreadAlreadyContinuedError]
       # @raise [Anthropic::Models::ThreadContinueInFlightError]
       # @raise [Anthropic::Models::ThreadFingerprintMismatchError]
@@ -413,6 +430,7 @@ module Anthropic
       # @raise [Anthropic::Models::UserProfileRequiredError]
       # @raise [Anthropic::Models::LinkedOrganizationBillingUnavailableError]
       # @raise [Anthropic::Models::LinkedOrganizationSpendLimitReachedError]
+      # @raise [Anthropic::Models::LinkedBillingRequiredError]
       # @raise [Anthropic::Models::UserProfileBillingNotAuthorizedError]
       # @raise [Anthropic::Models::UserProfileNotBillableError]
       # @raise [Anthropic::Models::ThreadNotFoundError]

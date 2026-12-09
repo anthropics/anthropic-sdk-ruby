@@ -1,0 +1,28 @@
+module Anthropic
+  module Resources
+    class Beta
+      class Organization
+        class ClaudeTag
+          class Bundles
+            class Plugins
+              def retrieve: (
+                String bundle_id,
+                ?betas: ::Array[Anthropic::Models::anthropic_beta],
+                ?request_options: Anthropic::request_opts
+              ) -> Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagBundlePlugins
+
+              def update: (
+                String bundle_id,
+                ?plugin_ids: ::Array[String]?,
+                ?betas: ::Array[Anthropic::Models::anthropic_beta],
+                ?request_options: Anthropic::request_opts
+              ) -> Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagBundlePlugins
+
+              def initialize: (client: Anthropic::Client) -> void
+            end
+          end
+        end
+      end
+    end
+  end
+end

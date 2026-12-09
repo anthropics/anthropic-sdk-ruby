@@ -7,7 +7,7 @@ module Anthropic
             {
               id: String,
               created_at: Time,
-              enforcement_action: Anthropic::Beta::Compliance::Review::BetaComplianceReviewEnforcementAction?,
+              enforcement_action: Anthropic::Beta::Compliance::Review::BetaComplianceReviewRefusalAction?,
               organization_id: String,
               policy_categories: ::Array[Anthropic::Models::Beta::Compliance::Review::beta_compliance_review_policy_category],
               status: Anthropic::Models::Beta::Compliance::Review::beta_compliance_review_case_status,
@@ -22,7 +22,7 @@ module Anthropic
 
             attr_accessor created_at: Time
 
-            attr_accessor enforcement_action: Anthropic::Beta::Compliance::Review::BetaComplianceReviewEnforcementAction?
+            attr_accessor enforcement_action: Anthropic::Beta::Compliance::Review::BetaComplianceReviewRefusalAction?
 
             attr_accessor organization_id: String
 
@@ -41,7 +41,7 @@ module Anthropic
             def initialize: (
               id: String,
               created_at: Time,
-              enforcement_action: Anthropic::Beta::Compliance::Review::BetaComplianceReviewEnforcementAction?,
+              enforcement_action: Anthropic::Beta::Compliance::Review::BetaComplianceReviewRefusalAction?,
               organization_id: String,
               policy_categories: ::Array[Anthropic::Models::Beta::Compliance::Review::beta_compliance_review_policy_category],
               status: Anthropic::Models::Beta::Compliance::Review::beta_compliance_review_case_status,
@@ -54,7 +54,7 @@ module Anthropic
             def to_hash: -> {
               id: String,
               created_at: Time,
-              enforcement_action: Anthropic::Beta::Compliance::Review::BetaComplianceReviewEnforcementAction?,
+              enforcement_action: Anthropic::Beta::Compliance::Review::BetaComplianceReviewRefusalAction?,
               organization_id: String,
               policy_categories: ::Array[Anthropic::Models::Beta::Compliance::Review::beta_compliance_review_policy_category],
               status: Anthropic::Models::Beta::Compliance::Review::beta_compliance_review_case_status,

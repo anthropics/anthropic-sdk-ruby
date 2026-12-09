@@ -270,6 +270,63 @@ class Anthropic::Test::Helpers::ToolRunner::ThreadsTest < Minitest::Test
     assert_equal([true, true], bodies.last(2).map { _1.key?(:tools) })
   end
 
+  def test_thread_gone_right_after_a_replay_with_other_params_replays_again
+    not_found = api_error(404, "thread_not_found")
+    changes = [
+      ->(runner) { runner.params = {**runner.params, max_tokens: 32} },
+      ->(runner) { runner.params[:max_tokens] = 32 }
+    ]
+    changes.product([false, true]).each do |change, streaming|
+      start_over
+      calls = %w[msg_1 msg_2 msg_3].map { streaming ? sse(*tool_events(_1)) : call_tool(_1) }
+      last = streaming ? sse(*text_events("msg_4")) : text("msg_4")
+      serve(calls[0], not_found, calls[1], not_found, calls[2], last)
+      runner = new_runner
+      handle = ->(reply) { change.call(runner) if reply.id == "msg_2" }
+
+      streaming ? runner.each_streaming { handle.call(_1.accumulated_message) } : runner.each_message(&handle)
+
+      assert_equal(
+        [
+          {type: "create"},
+          continue_from("msg_1"),
+          {type: "create"},
+          continue_from("msg_2"),
+          {type: "create"},
+          continue_from("msg_3")
+        ],
+        threads
+      )
+      assert_equal([16, 16, 16, 32, 32, 32], bodies.map { _1[:max_tokens] })
+    end
+  end
+
+  def test_thread_gone_right_after_a_replay_with_the_same_params_continues_unthreaded
+    not_found = api_error(404, "thread_not_found")
+    options = {extra_headers: {"X-One" => "1"}}
+    changes = {
+      ->(runner) { runner.feed_messages(user("more")) } => [user_wire("more")],
+      ->(runner) { runner.params[:messages] << user("more") } => [user_wire("more")],
+      ->(runner) { runner.add_tools(Lookup.new) } => [TOOL_ADDITION],
+      ->(runner) { runner.remove_tools(@adder) } => [TOOL_REMOVAL],
+      ->(runner) { runner.params = {**runner.params, max_tokens: 16} } => [],
+      ->(runner) { runner.params = {**runner.params, request_options: options} } => []
+    }
+    changes.each do |change, added|
+      start_over
+      serve(call_tool("msg_1"), not_found, call_tool("msg_2"), not_found, text("msg_3"))
+      runner = new_runner
+      2.times { runner.next_message }
+
+      change.call(runner)
+      runner.next_message
+
+      assert_equal([{type: "create"}, continue_from("msg_2"), nil], threads.last(3))
+      assert_equal([result_wire("msg_2"), *added], bodies[3][:messages])
+    end
+    assert_equal([nil, "1", "1"], @requests.last(3).map { _1[:headers]["X-One"] })
+  end
+
   def test_unsupported_request_continues_unthreaded
     serve(api_error(400, "thread_unsupported_request"), call_tool("msg_1"), text("msg_2"))
 

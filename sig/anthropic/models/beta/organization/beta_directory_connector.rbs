@@ -1,0 +1,49 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_directory_connector =
+          {
+            id: String,
+            description: String?,
+            directory_url: String?,
+            name: String?,
+            type: :directory_connector,
+            url: String?
+          }
+
+        class BetaDirectoryConnector < Anthropic::Internal::Type::BaseModel
+          attr_accessor id: String
+
+          attr_accessor description: String?
+
+          attr_accessor directory_url: String?
+
+          attr_accessor name: String?
+
+          attr_accessor type: :directory_connector
+
+          attr_accessor url: String?
+
+          def initialize: (
+            id: String,
+            description: String?,
+            directory_url: String?,
+            name: String?,
+            url: String?,
+            ?type: :directory_connector
+          ) -> void
+
+          def to_hash: -> {
+            id: String,
+            description: String?,
+            directory_url: String?,
+            name: String?,
+            type: :directory_connector,
+            url: String?
+          }
+        end
+      end
+    end
+  end
+end

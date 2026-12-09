@@ -190,7 +190,9 @@ module Anthropic
             def self.new(
               type:,
               # The ids of events the agent is blocked on. Resolving fewer than all re-emits
-              # `session.status_idle` with the remainder.
+              # `session.status_idle` with the remainder. If the session has `async_tools`
+              # enabled, it can go to `running` first, and the next idle event can list other
+              # ids. Several idle events can list the same id, so execute each call only once.
               event_ids: nil
             )
             end

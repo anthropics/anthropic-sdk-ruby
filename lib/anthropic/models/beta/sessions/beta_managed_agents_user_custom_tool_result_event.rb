@@ -12,10 +12,11 @@ module Anthropic
           required :id, String
 
           # @!attribute custom_tool_use_id
-          #   The id of the `agent.custom_tool_use` event this result corresponds to. It is
-          #   also listed in the last `session.status_idle`
+          #   The id of the `agent.custom_tool_use` event this result corresponds to. A
+          #   `session.status_idle`
           #   [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids)
-          #   `stop_reason.event_ids` field.
+          #   `stop_reason.event_ids` field can also list the id, but that event can come much
+          #   later, or never.
           #
           #   @return [String]
           required :custom_tool_use_id, String
@@ -60,7 +61,7 @@ module Anthropic
           #
           #   @param id [String] Unique identifier for this event.
           #
-          #   @param custom_tool_use_id [String] The id of the `agent.custom_tool_use` event this result corresponds to. It is al
+          #   @param custom_tool_use_id [String] The id of the `agent.custom_tool_use` event this result corresponds to. A
           #
           #   @param content [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsImageBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsDocumentBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSearchResultBlock>] The result content returned by the tool.
           #

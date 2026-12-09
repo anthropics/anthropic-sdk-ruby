@@ -1,0 +1,18 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_repository_limit_exceeded_error_details =
+          { error_code: :repository_limit_exceeded }
+
+        class BetaRepositoryLimitExceededErrorDetails < Anthropic::Internal::Type::BaseModel
+          attr_accessor error_code: :repository_limit_exceeded
+
+          def initialize: (?error_code: :repository_limit_exceeded) -> void
+
+          def to_hash: -> { error_code: :repository_limit_exceeded }
+        end
+      end
+    end
+  end
+end

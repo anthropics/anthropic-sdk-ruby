@@ -16,8 +16,7 @@ module Anthropic
           sig { returns(Symbol) }
           attr_accessor :error_code
 
-          # This Bundle's instructions are managed in claude.ai and can't be changed through
-          # the API.
+          # This Bundle is managed in claude.ai and can't be changed through the API.
           sig { params(error_code: Symbol).returns(T.attached_class) }
           def self.new(error_code: :bundle_on_call)
           end

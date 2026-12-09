@@ -1,0 +1,18 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_ip_allowlist_admin_access_listed_addresses_only =
+          { type: :listed_addresses_only }
+
+        class BetaIPAllowlistAdminAccessListedAddressesOnly < Anthropic::Internal::Type::BaseModel
+          attr_accessor type: :listed_addresses_only
+
+          def initialize: (?type: :listed_addresses_only) -> void
+
+          def to_hash: -> { type: :listed_addresses_only }
+        end
+      end
+    end
+  end
+end

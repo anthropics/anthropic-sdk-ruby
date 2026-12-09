@@ -27,7 +27,10 @@ module Anthropic
           #   The turn stopped because the context was compacted the maximum number of times
           #   in a row without the model producing a message or a tool call, not because a
           #   request failed. The thread goes idle with `stop_reason: retries_exhausted` (a
-          #   child thread then terminates); the next `user.message` starts a new turn.
+          #   child thread then terminates); the next `user.message` starts a new turn. If the
+          #   session has `async_tools` enabled, the thread can stay `running` first. It can
+          #   also go idle with `requires_action`, without terminating, if a tool call still
+          #   waits on the client.
           #
           #   @param message [String] Human-readable error description.
           #
@@ -46,7 +49,7 @@ module Anthropic
             # The server is retrying automatically. Client should wait; the same error type may fire again as retrying, then once as exhausted when the retry budget runs out.
             variant :retrying, -> { Anthropic::Beta::Sessions::BetaManagedAgentsRetryStatusRetrying }
 
-            # This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            # This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
             variant :exhausted, -> { Anthropic::Beta::Sessions::BetaManagedAgentsRetryStatusExhausted }
 
             # The session encountered a terminal error and will transition to `terminated` state.

@@ -1,0 +1,13 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        class BetaConnectorUnavailableError < Anthropic::Errors::BadRequestError
+          def error_code: -> :connector_unavailable
+
+          def details: -> Anthropic::Beta::Organization::BetaConnectorUnavailableErrorDetails
+        end
+      end
+    end
+  end
+end

@@ -18,7 +18,7 @@ class Anthropic::Test::Resources::Beta::Compliance::Review::CasesTest < Anthropi
       response => {
         id: String,
         created_at: Time,
-        enforcement_action: Anthropic::Beta::Compliance::Review::BetaComplianceReviewEnforcementAction | nil,
+        enforcement_action: Anthropic::Beta::Compliance::Review::BetaComplianceReviewRefusalAction | nil,
         organization_id: String,
         policy_categories: ^(Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Compliance::Review::BetaComplianceReviewPolicyCategory]),
         status: Anthropic::Beta::Compliance::Review::BetaComplianceReviewCaseStatus,
@@ -48,7 +48,7 @@ class Anthropic::Test::Resources::Beta::Compliance::Review::CasesTest < Anthropi
       row => {
         id: String,
         created_at: Time,
-        enforcement_action: Anthropic::Beta::Compliance::Review::BetaComplianceReviewEnforcementAction | nil,
+        enforcement_action: Anthropic::Beta::Compliance::Review::BetaComplianceReviewRefusalAction | nil,
         organization_id: String,
         policy_categories: ^(Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Compliance::Review::BetaComplianceReviewPolicyCategory]),
         status: Anthropic::Beta::Compliance::Review::BetaComplianceReviewCaseStatus,
@@ -76,7 +76,7 @@ class Anthropic::Test::Resources::Beta::Compliance::Review::CasesTest < Anthropi
       response => {
         id: String,
         created_at: Time,
-        enforcement_action: Anthropic::Beta::Compliance::Review::BetaComplianceReviewEnforcementAction | nil,
+        enforcement_action: Anthropic::Beta::Compliance::Review::BetaComplianceReviewRefusalAction | nil,
         organization_id: String,
         policy_categories: ^(Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Compliance::Review::BetaComplianceReviewPolicyCategory]),
         status: Anthropic::Beta::Compliance::Review::BetaComplianceReviewCaseStatus,

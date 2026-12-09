@@ -15,10 +15,14 @@ module Anthropic
       | Anthropic::CompactionTooManyToolReferencesErrorDetails
       | Anthropic::CompactionToolChangesMismatchErrorDetails
       | Anthropic::ImageDimensionsTooLargeErrorDetails
+      | Anthropic::InferenceGeoRequiredErrorDetails
+      | Anthropic::MediaDownloadFailedErrorDetails
+      | Anthropic::MediaProcessingFailedErrorDetails
       | Anthropic::OrganizationOnHoldErrorDetails
       | Anthropic::OrganizationURLFetchDisabledErrorDetails
       | Anthropic::RequestBodyEncodingInvalidErrorDetails
       | Anthropic::RequestBodyEncodingUnsupportedErrorDetails
+      | Anthropic::RequestJSONValuesLimitExceededErrorDetails
       | Anthropic::ThreadAlreadyContinuedErrorDetails
       | Anthropic::ThreadContinueInFlightErrorDetails
       | Anthropic::ThreadFingerprintMismatchErrorDetails
@@ -28,6 +32,7 @@ module Anthropic
       | Anthropic::UserProfileRequiredErrorDetails
       | Anthropic::LinkedOrganizationBillingUnavailableErrorDetails
       | Anthropic::LinkedOrganizationSpendLimitReachedErrorDetails
+      | Anthropic::LinkedBillingRequiredErrorDetails
       | Anthropic::UserProfileBillingNotAuthorizedErrorDetails
       | Anthropic::UserProfileNotBillableErrorDetails
       | Anthropic::ThreadNotFoundErrorDetails
@@ -39,6 +44,7 @@ module Anthropic
       | Anthropic::CMEKKeyUnreachableErrorDetails
       | Anthropic::StorageNotReadyErrorDetails
       | Anthropic::CompactionUnavailableErrorDetails
+      | Anthropic::DocumentTextLimitExceededErrorDetails
       | Anthropic::WorkspaceHumanReviewDisabledErrorDetails
       | Anthropic::StorageQuotaExceededErrorDetails
       | Anthropic::FileNotDownloadableErrorDetails
@@ -65,11 +71,13 @@ module Anthropic
       | Anthropic::Organization::WorkspacePolicyViolationErrorDetails
       | Anthropic::Organization::ExternalKeyChangedErrorDetails
       | Anthropic::Organization::WorkspaceCreatedIncompleteErrorDetails
+      | Anthropic::Organization::BAAConfirmationRequiredErrorDetails
       | Anthropic::Organization::StorageProfileMismatchErrorDetails
       | Anthropic::Organization::UserProfileClearedErrorDetails
       | Anthropic::ChangeOutcomeUnknownErrorDetails
       | Anthropic::Organization::StorageAttachedDuringArchiveErrorDetails
       | Anthropic::Organization::WorkspaceMemberLimitExceededErrorDetails
+      | Anthropic::Organization::ComplianceAPIInUseErrorDetails
       | Anthropic::OrganizationTypeNotSupportedErrorDetails
       | Anthropic::ParentOrganizationRequiredErrorDetails
       | Anthropic::RBACRoleNotFoundErrorDetails
@@ -117,6 +125,16 @@ module Anthropic
       | Anthropic::Beta::Organization::BetaStorageProfileStillRequiredErrorDetails
       | Anthropic::Beta::Organization::BetaStorageChangedConcurrentlyErrorDetails
       | Anthropic::Beta::Organization::BetaWorkspaceChangedConcurrentlyErrorDetails
+      | Anthropic::BetaIPNotInAllowedRangeErrorDetails
+      | Anthropic::Beta::Organization::BetaIPAllowlistCannotRemoveLastRangeErrorDetails
+      | Anthropic::Beta::Organization::BetaIPAllowlistDuplicateRangeErrorDetails
+      | Anthropic::Beta::Organization::BetaIPAllowlistRangeTooBroadErrorDetails
+      | Anthropic::Beta::Organization::BetaIPAllowlistTooManyChangesErrorDetails
+      | Anthropic::Beta::Organization::BetaIPAllowlistTooManyRangesErrorDetails
+      | Anthropic::Beta::Organization::BetaIPAllowlistWouldLockOutErrorDetails
+      | Anthropic::Beta::Organization::BetaIPAllowlistChangesDisabledErrorDetails
+      | Anthropic::Beta::Organization::BetaIPAllowlistBusyErrorDetails
+      | Anthropic::Beta::Organization::BetaIPAllowlistVersionMismatchErrorDetails
       | Anthropic::Beta::BetaReportPageTooLargeErrorDetails
       | Anthropic::Beta::BetaTooManyReportGroupsErrorDetails
       | Anthropic::Beta::Organization::BetaSpendLimitsAdminAPIWritesNotEnabledErrorDetails
@@ -126,6 +144,16 @@ module Anthropic
       | Anthropic::Beta::Organization::BetaRegistrationPendingErrorDetails
       | Anthropic::Beta::Organization::BetaScanFailedErrorDetails
       | Anthropic::Beta::Organization::BetaScanPendingErrorDetails
+      | Anthropic::Beta::Organization::BetaTooManyConnectorsErrorDetails
+      | Anthropic::Beta::Organization::BetaTooManyConnectorRequestsErrorDetails
+      | Anthropic::Beta::Organization::BetaConnectorPreviouslyRemovedErrorDetails
+      | Anthropic::Beta::Organization::BetaConnectorRequestDeniedErrorDetails
+      | Anthropic::Beta::Organization::BetaConnectorRequiresSetupErrorDetails
+      | Anthropic::Beta::Organization::BetaConnectorUnavailableErrorDetails
+      | Anthropic::Beta::BetaLegalAttestationRequiredErrorDetails
+      | Anthropic::Beta::Organization::BetaBlockNotRemovedErrorDetails
+      | Anthropic::Beta::Organization::BetaConnectorRequestApprovedErrorDetails
+      | Anthropic::Beta::Organization::BetaBlockNotRecordedErrorDetails
       | Anthropic::BetaRequestBodyTimeoutErrorDetails
       | Anthropic::Beta::Organization::ClaudeCode::BetaSettingsDocumentLimitExceededErrorDetails
       | Anthropic::Beta::Organization::ClaudeCode::BetaSettingsHistoryLimitExceededErrorDetails
@@ -143,6 +171,15 @@ module Anthropic
       | Anthropic::Beta::Organization::BetaSlackChannelSetUpSettingsConflictErrorDetails
       | Anthropic::Beta::Organization::BetaBundleAttachmentNotSupportedErrorDetails
       | Anthropic::Beta::Organization::BetaBundleOnCallErrorDetails
+      | Anthropic::BetaCMEKNotRuledOutErrorDetails
+      | Anthropic::BetaCMEKOperationUnsupportedErrorDetails
+      | Anthropic::Beta::Organization::BetaPluginLimitExceededErrorDetails
+      | Anthropic::Beta::Organization::BetaPluginNotAvailableErrorDetails
+      | Anthropic::BetaRemoteSessionsNotEnabledErrorDetails
+      | Anthropic::Beta::Organization::BetaRepositoryLimitExceededErrorDetails
+      | Anthropic::Beta::Organization::BetaRepositoryNotAvailableErrorDetails
+      | Anthropic::Beta::Organization::BetaRepositoryReadOnlyErrorDetails
+      | Anthropic::Beta::Organization::BetaRepositoryRenamedErrorDetails
 
     module ErrorDetails
       extend Anthropic::Internal::Type::Union
@@ -162,10 +199,14 @@ module Anthropic
         | :compaction_too_many_tool_references
         | :compaction_tool_changes_mismatch
         | :image_dimensions_too_large
+        | :inference_geo_required
+        | :media_download_failed
+        | :media_processing_failed
         | :organization_on_hold
         | :organization_url_fetch_disabled
         | :request_body_encoding_invalid
         | :request_body_encoding_unsupported
+        | :request_json_values_limit_exceeded
         | :thread_already_continued
         | :thread_continue_in_flight
         | :thread_fingerprint_mismatch
@@ -175,6 +216,7 @@ module Anthropic
         | :user_profile_required
         | :linked_organization_billing_unavailable
         | :linked_organization_spend_limit_reached
+        | :linked_billing_required
         | :user_profile_billing_not_authorized
         | :user_profile_not_billable
         | :thread_not_found
@@ -186,6 +228,7 @@ module Anthropic
         | :cmek_key_unreachable
         | :storage_not_ready
         | :compaction_unavailable
+        | :document_text_limit_exceeded
         | :workspace_human_review_disabled
         | :storage_quota_exceeded
         | :file_not_downloadable
@@ -212,11 +255,13 @@ module Anthropic
         | :workspace_policy_violation
         | :external_key_changed
         | :workspace_created_incomplete
+        | :baa_confirmation_required
         | :storage_profile_mismatch
         | :user_profile_cleared
         | :change_outcome_unknown
         | :storage_attached_during_archive
         | :workspace_member_limit_exceeded
+        | :compliance_api_in_use
         | :organization_type_not_supported
         | :parent_organization_required
         | :rbac_role_not_found
@@ -264,6 +309,16 @@ module Anthropic
         | :storage_profile_still_required
         | :storage_changed_concurrently
         | :workspace_changed_concurrently
+        | :ip_not_in_allowed_range
+        | :ip_allowlist_cannot_remove_last_range
+        | :ip_allowlist_duplicate_range
+        | :ip_allowlist_range_too_broad
+        | :ip_allowlist_too_many_changes
+        | :ip_allowlist_too_many_ranges
+        | :ip_allowlist_would_lock_out
+        | :ip_allowlist_changes_disabled
+        | :ip_allowlist_busy
+        | :ip_allowlist_version_mismatch
         | :report_page_too_large
         | :too_many_report_groups
         | :spend_limits_admin_api_writes_not_enabled
@@ -273,6 +328,16 @@ module Anthropic
         | :registration_pending
         | :scan_failed
         | :scan_pending
+        | :too_many_connectors
+        | :too_many_connector_requests
+        | :connector_previously_removed
+        | :connector_request_denied
+        | :connector_requires_setup
+        | :connector_unavailable
+        | :legal_attestation_required
+        | :block_not_removed
+        | :connector_request_approved
+        | :block_not_recorded
         | :request_body_timeout
         | :settings_document_limit_exceeded
         | :settings_history_limit_exceeded
@@ -290,6 +355,15 @@ module Anthropic
         | :slack_channel_set_up_settings_conflict
         | :bundle_attachment_not_supported
         | :bundle_on_call
+        | :cmek_not_ruled_out
+        | :cmek_operation_unsupported
+        | :plugin_limit_exceeded
+        | :plugin_not_available
+        | :remote_sessions_not_enabled
+        | :repository_limit_exceeded
+        | :repository_not_available
+        | :repository_read_only
+        | :repository_renamed
 
       module ErrorCode
         extend Anthropic::Internal::Type::Enum
@@ -308,10 +382,14 @@ module Anthropic
         COMPACTION_TOO_MANY_TOOL_REFERENCES: :compaction_too_many_tool_references
         COMPACTION_TOOL_CHANGES_MISMATCH: :compaction_tool_changes_mismatch
         IMAGE_DIMENSIONS_TOO_LARGE: :image_dimensions_too_large
+        INFERENCE_GEO_REQUIRED: :inference_geo_required
+        MEDIA_DOWNLOAD_FAILED: :media_download_failed
+        MEDIA_PROCESSING_FAILED: :media_processing_failed
         ORGANIZATION_ON_HOLD: :organization_on_hold
         ORGANIZATION_URL_FETCH_DISABLED: :organization_url_fetch_disabled
         REQUEST_BODY_ENCODING_INVALID: :request_body_encoding_invalid
         REQUEST_BODY_ENCODING_UNSUPPORTED: :request_body_encoding_unsupported
+        REQUEST_JSON_VALUES_LIMIT_EXCEEDED: :request_json_values_limit_exceeded
         THREAD_ALREADY_CONTINUED: :thread_already_continued
         THREAD_CONTINUE_IN_FLIGHT: :thread_continue_in_flight
         THREAD_FINGERPRINT_MISMATCH: :thread_fingerprint_mismatch
@@ -321,6 +399,7 @@ module Anthropic
         USER_PROFILE_REQUIRED: :user_profile_required
         LINKED_ORGANIZATION_BILLING_UNAVAILABLE: :linked_organization_billing_unavailable
         LINKED_ORGANIZATION_SPEND_LIMIT_REACHED: :linked_organization_spend_limit_reached
+        LINKED_BILLING_REQUIRED: :linked_billing_required
         USER_PROFILE_BILLING_NOT_AUTHORIZED: :user_profile_billing_not_authorized
         USER_PROFILE_NOT_BILLABLE: :user_profile_not_billable
         THREAD_NOT_FOUND: :thread_not_found
@@ -332,6 +411,7 @@ module Anthropic
         CMEK_KEY_UNREACHABLE: :cmek_key_unreachable
         STORAGE_NOT_READY: :storage_not_ready
         COMPACTION_UNAVAILABLE: :compaction_unavailable
+        DOCUMENT_TEXT_LIMIT_EXCEEDED: :document_text_limit_exceeded
         WORKSPACE_HUMAN_REVIEW_DISABLED: :workspace_human_review_disabled
         STORAGE_QUOTA_EXCEEDED: :storage_quota_exceeded
         FILE_NOT_DOWNLOADABLE: :file_not_downloadable
@@ -358,11 +438,13 @@ module Anthropic
         WORKSPACE_POLICY_VIOLATION: :workspace_policy_violation
         EXTERNAL_KEY_CHANGED: :external_key_changed
         WORKSPACE_CREATED_INCOMPLETE: :workspace_created_incomplete
+        BAA_CONFIRMATION_REQUIRED: :baa_confirmation_required
         STORAGE_PROFILE_MISMATCH: :storage_profile_mismatch
         USER_PROFILE_CLEARED: :user_profile_cleared
         CHANGE_OUTCOME_UNKNOWN: :change_outcome_unknown
         STORAGE_ATTACHED_DURING_ARCHIVE: :storage_attached_during_archive
         WORKSPACE_MEMBER_LIMIT_EXCEEDED: :workspace_member_limit_exceeded
+        COMPLIANCE_API_IN_USE: :compliance_api_in_use
         ORGANIZATION_TYPE_NOT_SUPPORTED: :organization_type_not_supported
         PARENT_ORGANIZATION_REQUIRED: :parent_organization_required
         RBAC_ROLE_NOT_FOUND: :rbac_role_not_found
@@ -410,6 +492,16 @@ module Anthropic
         STORAGE_PROFILE_STILL_REQUIRED: :storage_profile_still_required
         STORAGE_CHANGED_CONCURRENTLY: :storage_changed_concurrently
         WORKSPACE_CHANGED_CONCURRENTLY: :workspace_changed_concurrently
+        IP_NOT_IN_ALLOWED_RANGE: :ip_not_in_allowed_range
+        IP_ALLOWLIST_CANNOT_REMOVE_LAST_RANGE: :ip_allowlist_cannot_remove_last_range
+        IP_ALLOWLIST_DUPLICATE_RANGE: :ip_allowlist_duplicate_range
+        IP_ALLOWLIST_RANGE_TOO_BROAD: :ip_allowlist_range_too_broad
+        IP_ALLOWLIST_TOO_MANY_CHANGES: :ip_allowlist_too_many_changes
+        IP_ALLOWLIST_TOO_MANY_RANGES: :ip_allowlist_too_many_ranges
+        IP_ALLOWLIST_WOULD_LOCK_OUT: :ip_allowlist_would_lock_out
+        IP_ALLOWLIST_CHANGES_DISABLED: :ip_allowlist_changes_disabled
+        IP_ALLOWLIST_BUSY: :ip_allowlist_busy
+        IP_ALLOWLIST_VERSION_MISMATCH: :ip_allowlist_version_mismatch
         REPORT_PAGE_TOO_LARGE: :report_page_too_large
         TOO_MANY_REPORT_GROUPS: :too_many_report_groups
         SPEND_LIMITS_ADMIN_API_WRITES_NOT_ENABLED: :spend_limits_admin_api_writes_not_enabled
@@ -419,6 +511,16 @@ module Anthropic
         REGISTRATION_PENDING: :registration_pending
         SCAN_FAILED: :scan_failed
         SCAN_PENDING: :scan_pending
+        TOO_MANY_CONNECTORS: :too_many_connectors
+        TOO_MANY_CONNECTOR_REQUESTS: :too_many_connector_requests
+        CONNECTOR_PREVIOUSLY_REMOVED: :connector_previously_removed
+        CONNECTOR_REQUEST_DENIED: :connector_request_denied
+        CONNECTOR_REQUIRES_SETUP: :connector_requires_setup
+        CONNECTOR_UNAVAILABLE: :connector_unavailable
+        LEGAL_ATTESTATION_REQUIRED: :legal_attestation_required
+        BLOCK_NOT_REMOVED: :block_not_removed
+        CONNECTOR_REQUEST_APPROVED: :connector_request_approved
+        BLOCK_NOT_RECORDED: :block_not_recorded
         REQUEST_BODY_TIMEOUT: :request_body_timeout
         SETTINGS_DOCUMENT_LIMIT_EXCEEDED: :settings_document_limit_exceeded
         SETTINGS_HISTORY_LIMIT_EXCEEDED: :settings_history_limit_exceeded
@@ -436,6 +538,15 @@ module Anthropic
         SLACK_CHANNEL_SET_UP_SETTINGS_CONFLICT: :slack_channel_set_up_settings_conflict
         BUNDLE_ATTACHMENT_NOT_SUPPORTED: :bundle_attachment_not_supported
         BUNDLE_ON_CALL: :bundle_on_call
+        CMEK_NOT_RULED_OUT: :cmek_not_ruled_out
+        CMEK_OPERATION_UNSUPPORTED: :cmek_operation_unsupported
+        PLUGIN_LIMIT_EXCEEDED: :plugin_limit_exceeded
+        PLUGIN_NOT_AVAILABLE: :plugin_not_available
+        REMOTE_SESSIONS_NOT_ENABLED: :remote_sessions_not_enabled
+        REPOSITORY_LIMIT_EXCEEDED: :repository_limit_exceeded
+        REPOSITORY_NOT_AVAILABLE: :repository_not_available
+        REPOSITORY_READ_ONLY: :repository_read_only
+        REPOSITORY_RENAMED: :repository_renamed
 
         def self?.values: -> ::Array[Anthropic::Models::ErrorDetails::error_code]
       end
@@ -497,6 +608,17 @@ module Anthropic
           paths: ::Array[String]
         ) -> Anthropic::ImageDimensionsTooLargeErrorDetails
         | (
+          error_code: :inference_geo_required | "inference_geo_required"
+        ) -> Anthropic::InferenceGeoRequiredErrorDetails
+        | (
+          error_code: :media_download_failed | "media_download_failed",
+          paths: ::Array[String]
+        ) -> Anthropic::MediaDownloadFailedErrorDetails
+        | (
+          error_code: :media_processing_failed | "media_processing_failed",
+          paths: ::Array[String]
+        ) -> Anthropic::MediaProcessingFailedErrorDetails
+        | (
           error_code: :organization_on_hold | "organization_on_hold",
           ?appeal_url: String?
         ) -> Anthropic::OrganizationOnHoldErrorDetails
@@ -512,6 +634,10 @@ module Anthropic
           error_code: :request_body_encoding_unsupported
           | "request_body_encoding_unsupported"
         ) -> Anthropic::RequestBodyEncodingUnsupportedErrorDetails
+        | (
+          error_code: :request_json_values_limit_exceeded
+          | "request_json_values_limit_exceeded"
+        ) -> Anthropic::RequestJSONValuesLimitExceededErrorDetails
         | (
           error_code: :thread_already_continued | "thread_already_continued"
         ) -> Anthropic::ThreadAlreadyContinuedErrorDetails
@@ -544,6 +670,9 @@ module Anthropic
           error_code: :linked_organization_spend_limit_reached
           | "linked_organization_spend_limit_reached"
         ) -> Anthropic::LinkedOrganizationSpendLimitReachedErrorDetails
+        | (
+          error_code: :linked_billing_required | "linked_billing_required"
+        ) -> Anthropic::LinkedBillingRequiredErrorDetails
         | (
           error_code: :user_profile_billing_not_authorized
           | "user_profile_billing_not_authorized"
@@ -582,6 +711,10 @@ module Anthropic
         | (
           error_code: :compaction_unavailable | "compaction_unavailable"
         ) -> Anthropic::CompactionUnavailableErrorDetails
+        | (
+          error_code: :document_text_limit_exceeded
+          | "document_text_limit_exceeded"
+        ) -> Anthropic::DocumentTextLimitExceededErrorDetails
         | (
           error_code: :workspace_human_review_disabled
           | "workspace_human_review_disabled"
@@ -675,6 +808,9 @@ module Anthropic
           workspace_id: String
         ) -> Anthropic::Organization::WorkspaceCreatedIncompleteErrorDetails
         | (
+          error_code: :baa_confirmation_required | "baa_confirmation_required"
+        ) -> Anthropic::Organization::BAAConfirmationRequiredErrorDetails
+        | (
           error_code: :storage_profile_mismatch | "storage_profile_mismatch",
           field: String
         ) -> Anthropic::Organization::StorageProfileMismatchErrorDetails
@@ -692,6 +828,9 @@ module Anthropic
           error_code: :workspace_member_limit_exceeded
           | "workspace_member_limit_exceeded"
         ) -> Anthropic::Organization::WorkspaceMemberLimitExceededErrorDetails
+        | (
+          error_code: :compliance_api_in_use | "compliance_api_in_use"
+        ) -> Anthropic::Organization::ComplianceAPIInUseErrorDetails
         | (
           error_code: :organization_type_not_supported
           | "organization_type_not_supported"
@@ -865,6 +1004,52 @@ module Anthropic
           field: Anthropic::Models::Beta::Organization::beta_workspace_changed_concurrently_field
         ) -> Anthropic::Beta::Organization::BetaWorkspaceChangedConcurrentlyErrorDetails
         | (
+          error_code: :ip_not_in_allowed_range | "ip_not_in_allowed_range"
+        ) -> Anthropic::BetaIPNotInAllowedRangeErrorDetails
+        | (
+          error_code: :ip_allowlist_cannot_remove_last_range
+          | "ip_allowlist_cannot_remove_last_range"
+        ) -> Anthropic::Beta::Organization::BetaIPAllowlistCannotRemoveLastRangeErrorDetails
+        | (
+          error_code: :ip_allowlist_duplicate_range
+          | "ip_allowlist_duplicate_range",
+          ip_range: String
+        ) -> Anthropic::Beta::Organization::BetaIPAllowlistDuplicateRangeErrorDetails
+        | (
+          error_code: :ip_allowlist_range_too_broad
+          | "ip_allowlist_range_too_broad",
+          ip_range: String,
+          min_prefix_length: Integer
+        ) -> Anthropic::Beta::Organization::BetaIPAllowlistRangeTooBroadErrorDetails
+        | (
+          error_code: :ip_allowlist_too_many_changes
+          | "ip_allowlist_too_many_changes",
+          added: Integer,
+          max_changes: Integer,
+          removed: Integer
+        ) -> Anthropic::Beta::Organization::BetaIPAllowlistTooManyChangesErrorDetails
+        | (
+          error_code: :ip_allowlist_too_many_ranges
+          | "ip_allowlist_too_many_ranges",
+          max_ranges: Integer
+        ) -> Anthropic::Beta::Organization::BetaIPAllowlistTooManyRangesErrorDetails
+        | (
+          error_code: :ip_allowlist_would_lock_out
+          | "ip_allowlist_would_lock_out",
+          current_ip: String
+        ) -> Anthropic::Beta::Organization::BetaIPAllowlistWouldLockOutErrorDetails
+        | (
+          error_code: :ip_allowlist_changes_disabled
+          | "ip_allowlist_changes_disabled"
+        ) -> Anthropic::Beta::Organization::BetaIPAllowlistChangesDisabledErrorDetails
+        | (
+          error_code: :ip_allowlist_busy | "ip_allowlist_busy"
+        ) -> Anthropic::Beta::Organization::BetaIPAllowlistBusyErrorDetails
+        | (
+          error_code: :ip_allowlist_version_mismatch
+          | "ip_allowlist_version_mismatch"
+        ) -> Anthropic::Beta::Organization::BetaIPAllowlistVersionMismatchErrorDetails
+        | (
           error_code: :report_page_too_large | "report_page_too_large"
         ) -> Anthropic::Beta::BetaReportPageTooLargeErrorDetails
         | (
@@ -898,6 +1083,39 @@ module Anthropic
           error_code: :scan_pending | "scan_pending",
           plugin_version_id: String
         ) -> Anthropic::Beta::Organization::BetaScanPendingErrorDetails
+        | (
+          error_code: :too_many_connectors | "too_many_connectors"
+        ) -> Anthropic::Beta::Organization::BetaTooManyConnectorsErrorDetails
+        | (
+          error_code: :too_many_connector_requests
+          | "too_many_connector_requests"
+        ) -> Anthropic::Beta::Organization::BetaTooManyConnectorRequestsErrorDetails
+        | (
+          error_code: :connector_previously_removed
+          | "connector_previously_removed"
+        ) -> Anthropic::Beta::Organization::BetaConnectorPreviouslyRemovedErrorDetails
+        | (
+          error_code: :connector_request_denied | "connector_request_denied"
+        ) -> Anthropic::Beta::Organization::BetaConnectorRequestDeniedErrorDetails
+        | (
+          error_code: :connector_requires_setup | "connector_requires_setup",
+          setup: Anthropic::Models::Beta::Organization::BetaConnectorRequiresSetupErrorDetails::setup
+        ) -> Anthropic::Beta::Organization::BetaConnectorRequiresSetupErrorDetails
+        | (
+          error_code: :connector_unavailable | "connector_unavailable"
+        ) -> Anthropic::Beta::Organization::BetaConnectorUnavailableErrorDetails
+        | (
+          error_code: :legal_attestation_required | "legal_attestation_required"
+        ) -> Anthropic::Beta::BetaLegalAttestationRequiredErrorDetails
+        | (
+          error_code: :block_not_removed | "block_not_removed"
+        ) -> Anthropic::Beta::Organization::BetaBlockNotRemovedErrorDetails
+        | (
+          error_code: :connector_request_approved | "connector_request_approved"
+        ) -> Anthropic::Beta::Organization::BetaConnectorRequestApprovedErrorDetails
+        | (
+          error_code: :block_not_recorded | "block_not_recorded"
+        ) -> Anthropic::Beta::Organization::BetaBlockNotRecordedErrorDetails
         | (
           error_code: :request_body_timeout | "request_body_timeout"
         ) -> Anthropic::BetaRequestBodyTimeoutErrorDetails
@@ -964,6 +1182,38 @@ module Anthropic
           error_code: :bundle_on_call | "bundle_on_call"
         ) -> Anthropic::Beta::Organization::BetaBundleOnCallErrorDetails
         | (
+          error_code: :cmek_not_ruled_out | "cmek_not_ruled_out"
+        ) -> Anthropic::BetaCMEKNotRuledOutErrorDetails
+        | (
+          error_code: :cmek_operation_unsupported | "cmek_operation_unsupported"
+        ) -> Anthropic::BetaCMEKOperationUnsupportedErrorDetails
+        | (
+          error_code: :plugin_limit_exceeded | "plugin_limit_exceeded"
+        ) -> Anthropic::Beta::Organization::BetaPluginLimitExceededErrorDetails
+        | (
+          error_code: :plugin_not_available | "plugin_not_available",
+          plugin_ids: ::Array[String]
+        ) -> Anthropic::Beta::Organization::BetaPluginNotAvailableErrorDetails
+        | (
+          error_code: :remote_sessions_not_enabled
+          | "remote_sessions_not_enabled"
+        ) -> Anthropic::BetaRemoteSessionsNotEnabledErrorDetails
+        | (
+          error_code: :repository_limit_exceeded | "repository_limit_exceeded"
+        ) -> Anthropic::Beta::Organization::BetaRepositoryLimitExceededErrorDetails
+        | (
+          error_code: :repository_not_available | "repository_not_available",
+          repositories: ::Array[String]
+        ) -> Anthropic::Beta::Organization::BetaRepositoryNotAvailableErrorDetails
+        | (
+          error_code: :repository_read_only | "repository_read_only",
+          repositories: ::Array[String]
+        ) -> Anthropic::Beta::Organization::BetaRepositoryReadOnlyErrorDetails
+        | (
+          error_code: :repository_renamed | "repository_renamed",
+          current_names: ::Hash[Symbol, String]
+        ) -> Anthropic::Beta::Organization::BetaRepositoryRenamedErrorDetails
+        | (
           error_code: Anthropic::Models::ErrorDetails::error_code | String,
           ?max_side_length_pixels: Integer,
           ?paths: ::Array[String],
@@ -976,10 +1226,21 @@ module Anthropic
           ?workspace_id: String,
           ?current_state: Anthropic::Beta::Environments::BetaWorkLeaseState,
           ?failed_checks: ::Array[Anthropic::Beta::Organization::BetaExternalStorageFailedCheck],
+          ?ip_range: String,
+          ?min_prefix_length: Integer,
+          ?added: Integer,
+          ?max_changes: Integer,
+          ?removed: Integer,
+          ?max_ranges: Integer,
+          ?current_ip: String,
           ?plugin_id: String? | String,
           ?skill_name: String,
           ?plugin_version_id: String,
-          ?slack_channel_id: String
+          ?setup: Anthropic::Models::Beta::Organization::BetaConnectorRequiresSetupErrorDetails::setup,
+          ?slack_channel_id: String,
+          ?plugin_ids: ::Array[String],
+          ?repositories: ::Array[String],
+          ?current_names: ::Hash[Symbol, String]
         ) -> Anthropic::Models::error_details
     end
   end

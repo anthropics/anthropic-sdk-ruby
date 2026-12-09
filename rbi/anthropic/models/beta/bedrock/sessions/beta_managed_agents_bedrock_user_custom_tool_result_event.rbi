@@ -18,9 +18,9 @@ module Anthropic
             sig { returns(String) }
             attr_accessor :id
 
-            # The id of the `agent.custom_tool_use` event this result corresponds to. It is
-            # also listed in the last `session.status_idle` event's `stop_reason.event_ids`
-            # field.
+            # The id of the `agent.custom_tool_use` event this result corresponds to. A
+            # `session.status_idle` event's `stop_reason.event_ids` field can also list the
+            # id, but that event can come much later, or never.
             sig { returns(String) }
             attr_accessor :custom_tool_use_id
 
@@ -116,9 +116,9 @@ module Anthropic
             def self.new(
               # Unique identifier for this event.
               id:,
-              # The id of the `agent.custom_tool_use` event this result corresponds to. It is
-              # also listed in the last `session.status_idle` event's `stop_reason.event_ids`
-              # field.
+              # The id of the `agent.custom_tool_use` event this result corresponds to. A
+              # `session.status_idle` event's `stop_reason.event_ids` field can also list the
+              # id, but that event can come much later, or never.
               custom_tool_use_id:,
               # The caller that sent this event. Null when no sender was recorded.
               sent_by:,

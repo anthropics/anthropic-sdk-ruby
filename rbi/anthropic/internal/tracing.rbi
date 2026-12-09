@@ -416,6 +416,10 @@ module Anthropic
         ORGANIZATION_PROVIDERS_GOOGLE_PROJECTS_DATA_CONTROLS_UPDATE =
           "anthropic.organization.providers.google.projects.data_controls.update"
         ORGANIZATION_USERS_SIGN_OUT = "anthropic.organization.users.sign_out"
+        ORGANIZATION_IP_ALLOWLIST_RETRIEVE =
+          "anthropic.organization.ip_allowlist.retrieve"
+        ORGANIZATION_IP_ALLOWLIST_UPDATE =
+          "anthropic.organization.ip_allowlist.update"
         ORGANIZATION_ANALYTICS_PROJECTS_LIST =
           "anthropic.organization.analytics.projects.list"
         ORGANIZATION_ANALYTICS_USAGE_LIST =
@@ -470,6 +474,29 @@ module Anthropic
           "anthropic.organization.plugin_marketplaces.validate_archive"
         ORGANIZATION_PLUGIN_MARKETPLACES_VALIDATE_REPOSITORY =
           "anthropic.organization.plugin_marketplaces.validate_repository"
+        ORGANIZATION_CONNECTORS_RETRIEVE =
+          "anthropic.organization.connectors.retrieve"
+        ORGANIZATION_CONNECTORS_LIST = "anthropic.organization.connectors.list"
+        ORGANIZATION_CONNECTORS_RBAC_ROLES_LIST =
+          "anthropic.organization.connectors.rbac_roles.list"
+        ORGANIZATION_CONNECTOR_REQUESTS_RETRIEVE =
+          "anthropic.organization.connector_requests.retrieve"
+        ORGANIZATION_CONNECTOR_REQUESTS_LIST =
+          "anthropic.organization.connector_requests.list"
+        ORGANIZATION_CONNECTOR_REQUESTS_APPROVE =
+          "anthropic.organization.connector_requests.approve"
+        ORGANIZATION_CONNECTOR_REQUESTS_DENY =
+          "anthropic.organization.connector_requests.deny"
+        ORGANIZATION_CONNECTOR_REQUESTS_REQUESTERS_LIST =
+          "anthropic.organization.connector_requests.requesters.list"
+        ORGANIZATION_CONNECTOR_REQUEST_BLOCKS_RETRIEVE =
+          "anthropic.organization.connector_request_blocks.retrieve"
+        ORGANIZATION_CONNECTOR_REQUEST_BLOCKS_LIST =
+          "anthropic.organization.connector_request_blocks.list"
+        ORGANIZATION_CONNECTOR_REQUEST_BLOCKS_DELETE =
+          "anthropic.organization.connector_request_blocks.delete"
+        ORGANIZATION_CONNECTOR_REQUEST_BLOCKS_SET =
+          "anthropic.organization.connector_request_blocks.set"
         ORGANIZATION_TELEMETRY_DESTINATIONS_CREATE =
           "anthropic.organization.telemetry_destinations.create"
         ORGANIZATION_TELEMETRY_DESTINATIONS_RETRIEVE =
@@ -534,6 +561,14 @@ module Anthropic
           "anthropic.organization.claude_tag.bundles.update"
         ORGANIZATION_CLAUDE_TAG_BUNDLES_LIST =
           "anthropic.organization.claude_tag.bundles.list"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_PLUGINS_RETRIEVE =
+          "anthropic.organization.claude_tag.bundles.plugins.retrieve"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_PLUGINS_UPDATE =
+          "anthropic.organization.claude_tag.bundles.plugins.update"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_REPOSITORIES_RETRIEVE =
+          "anthropic.organization.claude_tag.bundles.repositories.retrieve"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_REPOSITORIES_UPDATE =
+          "anthropic.organization.claude_tag.bundles.repositories.update"
         ORGANIZATION_CLAUDE_TAG_BUNDLES_TARGETS_CREATE =
           "anthropic.organization.claude_tag.bundles.targets.create"
         ORGANIZATION_CLAUDE_TAG_BUNDLES_TARGETS_RETRIEVE =

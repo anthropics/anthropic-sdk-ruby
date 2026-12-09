@@ -22,8 +22,8 @@ module Anthropic
           # @!method initialize(reason_code:, type: :deny)
           #   The server judged the invocation high-risk, or reached no judgement and did not
           #   hold it for client approval (for example, because the organization is out of
-          #   credits or has reached a spend limit); it does not execute and a synthetic error
-          #   tool result is appended.
+          #   credits or has reached a spend limit): it is not executed, and an error tool
+          #   result is appended in its place.
           #
           #   Some parameter documentations has been truncated, see
           #   {Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentAutoEvaluatedPermissionDeny}

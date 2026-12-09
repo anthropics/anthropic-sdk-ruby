@@ -22,10 +22,14 @@ module Anthropic
             Anthropic::CompactionTooManyToolReferencesErrorDetails,
             Anthropic::CompactionToolChangesMismatchErrorDetails,
             Anthropic::ImageDimensionsTooLargeErrorDetails,
+            Anthropic::InferenceGeoRequiredErrorDetails,
+            Anthropic::MediaDownloadFailedErrorDetails,
+            Anthropic::MediaProcessingFailedErrorDetails,
             Anthropic::OrganizationOnHoldErrorDetails,
             Anthropic::OrganizationURLFetchDisabledErrorDetails,
             Anthropic::RequestBodyEncodingInvalidErrorDetails,
             Anthropic::RequestBodyEncodingUnsupportedErrorDetails,
+            Anthropic::RequestJSONValuesLimitExceededErrorDetails,
             Anthropic::ThreadAlreadyContinuedErrorDetails,
             Anthropic::ThreadContinueInFlightErrorDetails,
             Anthropic::ThreadFingerprintMismatchErrorDetails,
@@ -35,6 +39,7 @@ module Anthropic
             Anthropic::UserProfileRequiredErrorDetails,
             Anthropic::LinkedOrganizationBillingUnavailableErrorDetails,
             Anthropic::LinkedOrganizationSpendLimitReachedErrorDetails,
+            Anthropic::LinkedBillingRequiredErrorDetails,
             Anthropic::UserProfileBillingNotAuthorizedErrorDetails,
             Anthropic::UserProfileNotBillableErrorDetails,
             Anthropic::ThreadNotFoundErrorDetails,
@@ -46,6 +51,7 @@ module Anthropic
             Anthropic::CMEKKeyUnreachableErrorDetails,
             Anthropic::StorageNotReadyErrorDetails,
             Anthropic::CompactionUnavailableErrorDetails,
+            Anthropic::DocumentTextLimitExceededErrorDetails,
             Anthropic::WorkspaceHumanReviewDisabledErrorDetails,
             Anthropic::StorageQuotaExceededErrorDetails,
             Anthropic::FileNotDownloadableErrorDetails,
@@ -72,11 +78,13 @@ module Anthropic
             Anthropic::Organization::WorkspacePolicyViolationErrorDetails,
             Anthropic::Organization::ExternalKeyChangedErrorDetails,
             Anthropic::Organization::WorkspaceCreatedIncompleteErrorDetails,
+            Anthropic::Organization::BAAConfirmationRequiredErrorDetails,
             Anthropic::Organization::StorageProfileMismatchErrorDetails,
             Anthropic::Organization::UserProfileClearedErrorDetails,
             Anthropic::ChangeOutcomeUnknownErrorDetails,
             Anthropic::Organization::StorageAttachedDuringArchiveErrorDetails,
             Anthropic::Organization::WorkspaceMemberLimitExceededErrorDetails,
+            Anthropic::Organization::ComplianceAPIInUseErrorDetails,
             Anthropic::OrganizationTypeNotSupportedErrorDetails,
             Anthropic::ParentOrganizationRequiredErrorDetails,
             Anthropic::RBACRoleNotFoundErrorDetails,
@@ -124,6 +132,16 @@ module Anthropic
             Anthropic::Beta::Organization::BetaStorageProfileStillRequiredErrorDetails,
             Anthropic::Beta::Organization::BetaStorageChangedConcurrentlyErrorDetails,
             Anthropic::Beta::Organization::BetaWorkspaceChangedConcurrentlyErrorDetails,
+            Anthropic::BetaIPNotInAllowedRangeErrorDetails,
+            Anthropic::Beta::Organization::BetaIPAllowlistCannotRemoveLastRangeErrorDetails,
+            Anthropic::Beta::Organization::BetaIPAllowlistDuplicateRangeErrorDetails,
+            Anthropic::Beta::Organization::BetaIPAllowlistRangeTooBroadErrorDetails,
+            Anthropic::Beta::Organization::BetaIPAllowlistTooManyChangesErrorDetails,
+            Anthropic::Beta::Organization::BetaIPAllowlistTooManyRangesErrorDetails,
+            Anthropic::Beta::Organization::BetaIPAllowlistWouldLockOutErrorDetails,
+            Anthropic::Beta::Organization::BetaIPAllowlistChangesDisabledErrorDetails,
+            Anthropic::Beta::Organization::BetaIPAllowlistBusyErrorDetails,
+            Anthropic::Beta::Organization::BetaIPAllowlistVersionMismatchErrorDetails,
             Anthropic::Beta::BetaReportPageTooLargeErrorDetails,
             Anthropic::Beta::BetaTooManyReportGroupsErrorDetails,
             Anthropic::Beta::Organization::BetaSpendLimitsAdminAPIWritesNotEnabledErrorDetails,
@@ -133,6 +151,16 @@ module Anthropic
             Anthropic::Beta::Organization::BetaRegistrationPendingErrorDetails,
             Anthropic::Beta::Organization::BetaScanFailedErrorDetails,
             Anthropic::Beta::Organization::BetaScanPendingErrorDetails,
+            Anthropic::Beta::Organization::BetaTooManyConnectorsErrorDetails,
+            Anthropic::Beta::Organization::BetaTooManyConnectorRequestsErrorDetails,
+            Anthropic::Beta::Organization::BetaConnectorPreviouslyRemovedErrorDetails,
+            Anthropic::Beta::Organization::BetaConnectorRequestDeniedErrorDetails,
+            Anthropic::Beta::Organization::BetaConnectorRequiresSetupErrorDetails,
+            Anthropic::Beta::Organization::BetaConnectorUnavailableErrorDetails,
+            Anthropic::Beta::BetaLegalAttestationRequiredErrorDetails,
+            Anthropic::Beta::Organization::BetaBlockNotRemovedErrorDetails,
+            Anthropic::Beta::Organization::BetaConnectorRequestApprovedErrorDetails,
+            Anthropic::Beta::Organization::BetaBlockNotRecordedErrorDetails,
             Anthropic::BetaRequestBodyTimeoutErrorDetails,
             Anthropic::Beta::Organization::ClaudeCode::BetaSettingsDocumentLimitExceededErrorDetails,
             Anthropic::Beta::Organization::ClaudeCode::BetaSettingsHistoryLimitExceededErrorDetails,
@@ -149,7 +177,16 @@ module Anthropic
             Anthropic::Beta::Organization::BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails,
             Anthropic::Beta::Organization::BetaSlackChannelSetUpSettingsConflictErrorDetails,
             Anthropic::Beta::Organization::BetaBundleAttachmentNotSupportedErrorDetails,
-            Anthropic::Beta::Organization::BetaBundleOnCallErrorDetails
+            Anthropic::Beta::Organization::BetaBundleOnCallErrorDetails,
+            Anthropic::BetaCMEKNotRuledOutErrorDetails,
+            Anthropic::BetaCMEKOperationUnsupportedErrorDetails,
+            Anthropic::Beta::Organization::BetaPluginLimitExceededErrorDetails,
+            Anthropic::Beta::Organization::BetaPluginNotAvailableErrorDetails,
+            Anthropic::BetaRemoteSessionsNotEnabledErrorDetails,
+            Anthropic::Beta::Organization::BetaRepositoryLimitExceededErrorDetails,
+            Anthropic::Beta::Organization::BetaRepositoryNotAvailableErrorDetails,
+            Anthropic::Beta::Organization::BetaRepositoryReadOnlyErrorDetails,
+            Anthropic::Beta::Organization::BetaRepositoryRenamedErrorDetails
           )
         end
 
@@ -230,6 +267,21 @@ module Anthropic
             :image_dimensions_too_large,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
+        INFERENCE_GEO_REQUIRED =
+          T.let(
+            :inference_geo_required,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        MEDIA_DOWNLOAD_FAILED =
+          T.let(
+            :media_download_failed,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        MEDIA_PROCESSING_FAILED =
+          T.let(
+            :media_processing_failed,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
         ORGANIZATION_ON_HOLD =
           T.let(
             :organization_on_hold,
@@ -248,6 +300,11 @@ module Anthropic
         REQUEST_BODY_ENCODING_UNSUPPORTED =
           T.let(
             :request_body_encoding_unsupported,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        REQUEST_JSON_VALUES_LIMIT_EXCEEDED =
+          T.let(
+            :request_json_values_limit_exceeded,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         THREAD_ALREADY_CONTINUED =
@@ -293,6 +350,11 @@ module Anthropic
         LINKED_ORGANIZATION_SPEND_LIMIT_REACHED =
           T.let(
             :linked_organization_spend_limit_reached,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        LINKED_BILLING_REQUIRED =
+          T.let(
+            :linked_billing_required,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         USER_PROFILE_BILLING_NOT_AUTHORIZED =
@@ -348,6 +410,11 @@ module Anthropic
         COMPACTION_UNAVAILABLE =
           T.let(
             :compaction_unavailable,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        DOCUMENT_TEXT_LIMIT_EXCEEDED =
+          T.let(
+            :document_text_limit_exceeded,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         WORKSPACE_HUMAN_REVIEW_DISABLED =
@@ -477,6 +544,11 @@ module Anthropic
             :workspace_created_incomplete,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
+        BAA_CONFIRMATION_REQUIRED =
+          T.let(
+            :baa_confirmation_required,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
         STORAGE_PROFILE_MISMATCH =
           T.let(
             :storage_profile_mismatch,
@@ -500,6 +572,11 @@ module Anthropic
         WORKSPACE_MEMBER_LIMIT_EXCEEDED =
           T.let(
             :workspace_member_limit_exceeded,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        COMPLIANCE_API_IN_USE =
+          T.let(
+            :compliance_api_in_use,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         ORGANIZATION_TYPE_NOT_SUPPORTED =
@@ -737,6 +814,56 @@ module Anthropic
             :workspace_changed_concurrently,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
+        IP_NOT_IN_ALLOWED_RANGE =
+          T.let(
+            :ip_not_in_allowed_range,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        IP_ALLOWLIST_CANNOT_REMOVE_LAST_RANGE =
+          T.let(
+            :ip_allowlist_cannot_remove_last_range,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        IP_ALLOWLIST_DUPLICATE_RANGE =
+          T.let(
+            :ip_allowlist_duplicate_range,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        IP_ALLOWLIST_RANGE_TOO_BROAD =
+          T.let(
+            :ip_allowlist_range_too_broad,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        IP_ALLOWLIST_TOO_MANY_CHANGES =
+          T.let(
+            :ip_allowlist_too_many_changes,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        IP_ALLOWLIST_TOO_MANY_RANGES =
+          T.let(
+            :ip_allowlist_too_many_ranges,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        IP_ALLOWLIST_WOULD_LOCK_OUT =
+          T.let(
+            :ip_allowlist_would_lock_out,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        IP_ALLOWLIST_CHANGES_DISABLED =
+          T.let(
+            :ip_allowlist_changes_disabled,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        IP_ALLOWLIST_BUSY =
+          T.let(
+            :ip_allowlist_busy,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        IP_ALLOWLIST_VERSION_MISMATCH =
+          T.let(
+            :ip_allowlist_version_mismatch,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
         REPORT_PAGE_TOO_LARGE =
           T.let(
             :report_page_too_large,
@@ -776,6 +903,56 @@ module Anthropic
           T.let(:scan_failed, Anthropic::ErrorDetails::ErrorCode::TaggedSymbol)
         SCAN_PENDING =
           T.let(:scan_pending, Anthropic::ErrorDetails::ErrorCode::TaggedSymbol)
+        TOO_MANY_CONNECTORS =
+          T.let(
+            :too_many_connectors,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        TOO_MANY_CONNECTOR_REQUESTS =
+          T.let(
+            :too_many_connector_requests,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        CONNECTOR_PREVIOUSLY_REMOVED =
+          T.let(
+            :connector_previously_removed,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        CONNECTOR_REQUEST_DENIED =
+          T.let(
+            :connector_request_denied,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        CONNECTOR_REQUIRES_SETUP =
+          T.let(
+            :connector_requires_setup,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        CONNECTOR_UNAVAILABLE =
+          T.let(
+            :connector_unavailable,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        LEGAL_ATTESTATION_REQUIRED =
+          T.let(
+            :legal_attestation_required,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        BLOCK_NOT_REMOVED =
+          T.let(
+            :block_not_removed,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        CONNECTOR_REQUEST_APPROVED =
+          T.let(
+            :connector_request_approved,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        BLOCK_NOT_RECORDED =
+          T.let(
+            :block_not_recorded,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
         REQUEST_BODY_TIMEOUT =
           T.let(
             :request_body_timeout,
@@ -861,6 +1038,51 @@ module Anthropic
             :bundle_on_call,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
+        CMEK_NOT_RULED_OUT =
+          T.let(
+            :cmek_not_ruled_out,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        CMEK_OPERATION_UNSUPPORTED =
+          T.let(
+            :cmek_operation_unsupported,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        PLUGIN_LIMIT_EXCEEDED =
+          T.let(
+            :plugin_limit_exceeded,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        PLUGIN_NOT_AVAILABLE =
+          T.let(
+            :plugin_not_available,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        REMOTE_SESSIONS_NOT_ENABLED =
+          T.let(
+            :remote_sessions_not_enabled,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        REPOSITORY_LIMIT_EXCEEDED =
+          T.let(
+            :repository_limit_exceeded,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        REPOSITORY_NOT_AVAILABLE =
+          T.let(
+            :repository_not_available,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        REPOSITORY_READ_ONLY =
+          T.let(
+            :repository_read_only,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        REPOSITORY_RENAMED =
+          T.let(
+            :repository_renamed,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
 
         sig do
           override.returns(
@@ -901,10 +1123,22 @@ module Anthropic
             T::Array[
               Anthropic::Beta::Organization::BetaExternalStorageFailedCheck::OrHash
             ],
+          ip_range: String,
+          min_prefix_length: Integer,
+          added: Integer,
+          max_changes: Integer,
+          removed: Integer,
+          max_ranges: Integer,
+          current_ip: String,
           plugin_id: T.any(T.nilable(String), String),
           skill_name: String,
           plugin_version_id: String,
-          slack_channel_id: String
+          setup:
+            Anthropic::Beta::Organization::BetaConnectorRequiresSetupErrorDetails::Setup::OrSymbol,
+          slack_channel_id: String,
+          plugin_ids: T::Array[String],
+          repositories: T::Array[String],
+          current_names: T::Hash[Symbol, String]
         ).returns(Anthropic::ErrorDetails::Variants)
       end
       def self.new(
@@ -929,11 +1163,40 @@ module Anthropic
         current_state: nil,
         # One entry for each check that failed.
         failed_checks: nil,
+        # The network, normalized.
+        ip_range: nil,
+        # The shortest prefix accepted for the range's IP version.
+        min_prefix_length: nil,
+        # The number of ranges the request adds.
+        added: nil,
+        # The most changes one request can make.
+        max_changes: nil,
+        # The number of ranges the request removes.
+        removed: nil,
+        # The most ranges the list can hold.
+        max_ranges: nil,
+        # The address the request came from.
+        current_ip: nil,
         plugin_id: nil,
         skill_name: nil,
         plugin_version_id: nil,
+        # The input the connector needs: `url_choice`, a choice of URL;
+        # `organization_url`, an organization-specific URL; `oauth_client`, the
+        # organization's own OAuth client; `install_settings`, a choice of sign-in method
+        # or other install settings; `publisher_confirmation`, an owner's confirmation of
+        # its unverified publisher; `owner_account`, a signed-in owner's account. Values
+        # may be added, and any value means that an owner must enable the connector in
+        # claude.ai.
+        setup: nil,
         # The identifier of the channel the request set up, starting with `slch_`.
-        slack_channel_id: nil
+        slack_channel_id: nil,
+        # Each identifier of the request that names no Plugin available to the
+        # organization, in the order sent.
+        plugin_ids: nil,
+        # Each such entry as sent, in the order sent.
+        repositories: nil,
+        # Each such entry as sent, mapped to the repository's current entry.
+        current_names: nil
       )
       end
     end

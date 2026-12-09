@@ -1,0 +1,13 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        class BetaConnectorRequiresSetupError < Anthropic::Errors::BadRequestError
+          def error_code: -> :connector_requires_setup
+
+          def details: -> Anthropic::Beta::Organization::BetaConnectorRequiresSetupErrorDetails
+        end
+      end
+    end
+  end
+end
