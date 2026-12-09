@@ -45,6 +45,7 @@ module Anthropic
                   qualifiers: {beta: "true"},
                   span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_CLAUDE_TAG_BUNDLES_TARGETS_CREATE,
                   span_attributes: {"anthropic.organization.claude_tag.bundle.id" => bundle_id},
+                  span_created_id: "anthropic.organization.claude_tag.bundle.target.id",
                   span_route: "/v1/organizations/claude_tag/bundles/{bundle_id}/targets",
                   method: :post,
                   path: ["v1/organizations/claude_tag/bundles/%1$s/targets", bundle_id],
