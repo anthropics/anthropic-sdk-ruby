@@ -73,6 +73,9 @@ module Anthropic
         # @return [Anthropic::Resources::Beta::Organization::Webhooks]
         attr_reader :webhooks
 
+        # @return [Anthropic::Resources::Beta::Organization::Apps]
+        attr_reader :apps
+
         # @return [Anthropic::Resources::Beta::Organization::ClaudeCode]
         attr_reader :claude_code
 
@@ -131,6 +134,7 @@ module Anthropic
           @telemetry_destinations =
             Anthropic::Resources::Beta::Organization::TelemetryDestinations.new(client: client)
           @webhooks = Anthropic::Resources::Beta::Organization::Webhooks.new(client: client)
+          @apps = Anthropic::Resources::Beta::Organization::Apps.new(client: client)
           @claude_code = Anthropic::Resources::Beta::Organization::ClaudeCode.new(client: client)
           @claude_tag = Anthropic::Resources::Beta::Organization::ClaudeTag.new(client: client)
         end

@@ -161,6 +161,14 @@ module Anthropic
             Anthropic::Beta::Organization::BetaBlockNotRemovedErrorDetails,
             Anthropic::Beta::Organization::BetaConnectorRequestApprovedErrorDetails,
             Anthropic::Beta::Organization::BetaBlockNotRecordedErrorDetails,
+            Anthropic::Beta::Organization::Apps::BetaTagKeyNotListErrorDetails,
+            Anthropic::Beta::BetaInvalidTagValueErrorDetails,
+            Anthropic::Beta::Organization::Apps::BetaTagKeyArchivedErrorDetails,
+            Anthropic::Beta::Organization::Apps::BetaTooManyListedTagValuesErrorDetails,
+            Anthropic::Beta::Organization::Apps::BetaTagValueArchivedErrorDetails,
+            Anthropic::Beta::Organization::Apps::BetaTagValueNotOnListErrorDetails,
+            Anthropic::Beta::Organization::Apps::BetaTooManyUnlistedTagValuesErrorDetails,
+            Anthropic::Beta::Organization::Apps::BetaUnknownTagKeyErrorDetails,
             Anthropic::BetaRequestBodyTimeoutErrorDetails,
             Anthropic::Beta::Organization::ClaudeCode::BetaSettingsDocumentLimitExceededErrorDetails,
             Anthropic::Beta::Organization::ClaudeCode::BetaSettingsHistoryLimitExceededErrorDetails,
@@ -951,6 +959,46 @@ module Anthropic
         BLOCK_NOT_RECORDED =
           T.let(
             :block_not_recorded,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        TAG_KEY_NOT_LIST =
+          T.let(
+            :tag_key_not_list,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        INVALID_TAG_VALUE =
+          T.let(
+            :invalid_tag_value,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        TAG_KEY_ARCHIVED =
+          T.let(
+            :tag_key_archived,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        TOO_MANY_LISTED_TAG_VALUES =
+          T.let(
+            :too_many_listed_tag_values,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        TAG_VALUE_ARCHIVED =
+          T.let(
+            :tag_value_archived,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        TAG_VALUE_NOT_ON_LIST =
+          T.let(
+            :tag_value_not_on_list,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        TOO_MANY_UNLISTED_TAG_VALUES =
+          T.let(
+            :too_many_unlisted_tag_values,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        UNKNOWN_TAG_KEY =
+          T.let(
+            :unknown_tag_key,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         REQUEST_BODY_TIMEOUT =

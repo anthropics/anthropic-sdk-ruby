@@ -1,0 +1,15 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        module Apps
+          class BetaTooManyUnlistedTagValuesError < Anthropic::Errors::BadRequestError
+            def error_code: -> :too_many_unlisted_tag_values
+
+            def details: -> Anthropic::Beta::Organization::Apps::BetaTooManyUnlistedTagValuesErrorDetails
+          end
+        end
+      end
+    end
+  end
+end

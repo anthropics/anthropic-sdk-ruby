@@ -1,0 +1,38 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        module Apps
+          module Projects
+            type beta_project_tags =
+              {
+                claude_project_id: String,
+                tags: ::Hash[Symbol, String],
+                type: :project_tags
+              }
+
+            class BetaProjectTags < Anthropic::Internal::Type::BaseModel
+              attr_accessor claude_project_id: String
+
+              attr_accessor tags: ::Hash[Symbol, String]
+
+              attr_accessor type: :project_tags
+
+              def initialize: (
+                claude_project_id: String,
+                tags: ::Hash[Symbol, String],
+                ?type: :project_tags
+              ) -> void
+
+              def to_hash: -> {
+                claude_project_id: String,
+                tags: ::Hash[Symbol, String],
+                type: :project_tags
+              }
+            end
+          end
+        end
+      end
+    end
+  end
+end

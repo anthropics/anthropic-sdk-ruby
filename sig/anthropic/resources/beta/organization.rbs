@@ -48,6 +48,8 @@ module Anthropic
 
         attr_reader webhooks: Anthropic::Resources::Beta::Organization::Webhooks
 
+        attr_reader apps: Anthropic::Resources::Beta::Organization::Apps
+
         attr_reader claude_code: Anthropic::Resources::Beta::Organization::ClaudeCode
 
         attr_reader claude_tag: Anthropic::Resources::Beta::Organization::ClaudeTag

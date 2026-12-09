@@ -127,6 +127,8 @@ module Anthropic
 
       variant const: -> { Anthropic::Models::AnthropicBeta::CE_CONNECTORS_2026_09_16 }
 
+      variant const: -> { Anthropic::Models::AnthropicBeta::CE_PROJECT_TAGS_2026_10_09 }
+
       variant const: -> { Anthropic::Models::AnthropicBeta::EFS_2026_10_01 }
 
       variant const: -> { Anthropic::Models::AnthropicBeta::GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01 }
@@ -219,6 +221,7 @@ module Anthropic
       ADMIN_IP_ALLOWLIST_2026_10_22 = :"admin-ip-allowlist-2026-10-22"
       CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06 = :"ce-claude-code-managed-settings-2026-10-06"
       CE_CONNECTORS_2026_09_16 = :"ce-connectors-2026-09-16"
+      CE_PROJECT_TAGS_2026_10_09 = :"ce-project-tags-2026-10-09"
       EFS_2026_10_01 = :"efs-2026-10-01"
       GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01 = :"google-managed-data-controls-2026-09-01"
       PLATFORM_EFS_ATTESTATION_2026_11_05 = :"platform-efs-attestation-2026-11-05"

@@ -148,6 +148,11 @@ TEST_PATHS=(
 	test/anthropic/resources/beta/organization/telemetry_destinations_test.rb
 	test/anthropic/resources/beta/organization/telemetry_destinations/workspaces_test.rb
 	test/anthropic/resources/beta/organization/webhooks_test.rb
+	test/anthropic/resources/beta/organization/apps_test.rb
+	test/anthropic/resources/beta/organization/apps/project_tag_keys_test.rb
+	test/anthropic/resources/beta/organization/apps/project_tag_keys/values_test.rb
+	test/anthropic/resources/beta/organization/apps/projects_test.rb
+	test/anthropic/resources/beta/organization/apps/projects/tags_test.rb
 	test/anthropic/resources/beta/organization/claude_code_test.rb
 	test/anthropic/resources/beta/organization/claude_code/managed_settings_test.rb
 	test/anthropic/resources/beta/organization/claude_code/managed_settings/configuration_test.rb

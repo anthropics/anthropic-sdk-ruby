@@ -154,6 +154,14 @@ module Anthropic
       | Anthropic::Beta::Organization::BetaBlockNotRemovedErrorDetails
       | Anthropic::Beta::Organization::BetaConnectorRequestApprovedErrorDetails
       | Anthropic::Beta::Organization::BetaBlockNotRecordedErrorDetails
+      | Anthropic::Beta::Organization::Apps::BetaTagKeyNotListErrorDetails
+      | Anthropic::Beta::BetaInvalidTagValueErrorDetails
+      | Anthropic::Beta::Organization::Apps::BetaTagKeyArchivedErrorDetails
+      | Anthropic::Beta::Organization::Apps::BetaTooManyListedTagValuesErrorDetails
+      | Anthropic::Beta::Organization::Apps::BetaTagValueArchivedErrorDetails
+      | Anthropic::Beta::Organization::Apps::BetaTagValueNotOnListErrorDetails
+      | Anthropic::Beta::Organization::Apps::BetaTooManyUnlistedTagValuesErrorDetails
+      | Anthropic::Beta::Organization::Apps::BetaUnknownTagKeyErrorDetails
       | Anthropic::BetaRequestBodyTimeoutErrorDetails
       | Anthropic::Beta::Organization::ClaudeCode::BetaSettingsDocumentLimitExceededErrorDetails
       | Anthropic::Beta::Organization::ClaudeCode::BetaSettingsHistoryLimitExceededErrorDetails
@@ -338,6 +346,14 @@ module Anthropic
         | :block_not_removed
         | :connector_request_approved
         | :block_not_recorded
+        | :tag_key_not_list
+        | :invalid_tag_value
+        | :tag_key_archived
+        | :too_many_listed_tag_values
+        | :tag_value_archived
+        | :tag_value_not_on_list
+        | :too_many_unlisted_tag_values
+        | :unknown_tag_key
         | :request_body_timeout
         | :settings_document_limit_exceeded
         | :settings_history_limit_exceeded
@@ -521,6 +537,14 @@ module Anthropic
         BLOCK_NOT_REMOVED: :block_not_removed
         CONNECTOR_REQUEST_APPROVED: :connector_request_approved
         BLOCK_NOT_RECORDED: :block_not_recorded
+        TAG_KEY_NOT_LIST: :tag_key_not_list
+        INVALID_TAG_VALUE: :invalid_tag_value
+        TAG_KEY_ARCHIVED: :tag_key_archived
+        TOO_MANY_LISTED_TAG_VALUES: :too_many_listed_tag_values
+        TAG_VALUE_ARCHIVED: :tag_value_archived
+        TAG_VALUE_NOT_ON_LIST: :tag_value_not_on_list
+        TOO_MANY_UNLISTED_TAG_VALUES: :too_many_unlisted_tag_values
+        UNKNOWN_TAG_KEY: :unknown_tag_key
         REQUEST_BODY_TIMEOUT: :request_body_timeout
         SETTINGS_DOCUMENT_LIMIT_EXCEEDED: :settings_document_limit_exceeded
         SETTINGS_HISTORY_LIMIT_EXCEEDED: :settings_history_limit_exceeded
@@ -1116,6 +1140,31 @@ module Anthropic
         | (
           error_code: :block_not_recorded | "block_not_recorded"
         ) -> Anthropic::Beta::Organization::BetaBlockNotRecordedErrorDetails
+        | (
+          error_code: :tag_key_not_list | "tag_key_not_list"
+        ) -> Anthropic::Beta::Organization::Apps::BetaTagKeyNotListErrorDetails
+        | (
+          error_code: :invalid_tag_value | "invalid_tag_value"
+        ) -> Anthropic::Beta::BetaInvalidTagValueErrorDetails
+        | (
+          error_code: :tag_key_archived | "tag_key_archived"
+        ) -> Anthropic::Beta::Organization::Apps::BetaTagKeyArchivedErrorDetails
+        | (
+          error_code: :too_many_listed_tag_values | "too_many_listed_tag_values"
+        ) -> Anthropic::Beta::Organization::Apps::BetaTooManyListedTagValuesErrorDetails
+        | (
+          error_code: :tag_value_archived | "tag_value_archived"
+        ) -> Anthropic::Beta::Organization::Apps::BetaTagValueArchivedErrorDetails
+        | (
+          error_code: :tag_value_not_on_list | "tag_value_not_on_list"
+        ) -> Anthropic::Beta::Organization::Apps::BetaTagValueNotOnListErrorDetails
+        | (
+          error_code: :too_many_unlisted_tag_values
+          | "too_many_unlisted_tag_values"
+        ) -> Anthropic::Beta::Organization::Apps::BetaTooManyUnlistedTagValuesErrorDetails
+        | (
+          error_code: :unknown_tag_key | "unknown_tag_key"
+        ) -> Anthropic::Beta::Organization::Apps::BetaUnknownTagKeyErrorDetails
         | (
           error_code: :request_body_timeout | "request_body_timeout"
         ) -> Anthropic::BetaRequestBodyTimeoutErrorDetails

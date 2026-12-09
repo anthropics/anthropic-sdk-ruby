@@ -1,0 +1,15 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        module Apps
+          class BetaUnknownTagKeyError < Anthropic::Errors::BadRequestError
+            def error_code: -> :unknown_tag_key
+
+            def details: -> Anthropic::Beta::Organization::Apps::BetaUnknownTagKeyErrorDetails
+          end
+        end
+      end
+    end
+  end
+end
