@@ -149,6 +149,7 @@ module Anthropic
         [403, "compliance_configuration_restricted"] => Anthropic::Models::Beta::Organization::BetaComplianceConfigurationRestrictedError,
         [403, "environment_create_disabled"] => Anthropic::Models::Beta::BetaEnvironmentCreateDisabledError,
         [403, "environment_update_disabled"] => Anthropic::Models::Beta::BetaEnvironmentUpdateDisabledError,
+        [403, "linked_billing_required"] => Anthropic::Models::LinkedBillingRequiredError,
         [403, "organization_level_scoped_api_key_required"] => Anthropic::Models::Beta::Organization::BetaOrganizationLevelScopedAPIKeyRequiredError,
         [403, "remote_sessions_not_enabled"] => Anthropic::Models::BetaRemoteSessionsNotEnabledError,
         [403, "sandbox_egress_restricted"] => Anthropic::Models::SandboxEgressRestrictedError,

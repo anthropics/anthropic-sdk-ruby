@@ -778,6 +778,10 @@ module Anthropic
 
   JSONOutputFormat = Anthropic::Models::JSONOutputFormat
 
+  LinkedBillingRequiredError = Anthropic::Models::LinkedBillingRequiredError
+
+  LinkedBillingRequiredErrorDetails = Anthropic::Models::LinkedBillingRequiredErrorDetails
+
   LinkedOrganizationBillingUnavailableError = Anthropic::Models::LinkedOrganizationBillingUnavailableError
 
   LinkedOrganizationBillingUnavailableErrorDetails =

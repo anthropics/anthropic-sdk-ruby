@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class LinkedBillingRequiredError < Anthropic::Errors::PermissionDeniedError
+      def error_code: -> :linked_billing_required
+
+      def details: -> Anthropic::LinkedBillingRequiredErrorDetails
+    end
+  end
+end

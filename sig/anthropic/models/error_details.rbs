@@ -32,6 +32,7 @@ module Anthropic
       | Anthropic::UserProfileRequiredErrorDetails
       | Anthropic::LinkedOrganizationBillingUnavailableErrorDetails
       | Anthropic::LinkedOrganizationSpendLimitReachedErrorDetails
+      | Anthropic::LinkedBillingRequiredErrorDetails
       | Anthropic::UserProfileBillingNotAuthorizedErrorDetails
       | Anthropic::UserProfileNotBillableErrorDetails
       | Anthropic::ThreadNotFoundErrorDetails
@@ -205,6 +206,7 @@ module Anthropic
         | :user_profile_required
         | :linked_organization_billing_unavailable
         | :linked_organization_spend_limit_reached
+        | :linked_billing_required
         | :user_profile_billing_not_authorized
         | :user_profile_not_billable
         | :thread_not_found
@@ -377,6 +379,7 @@ module Anthropic
         USER_PROFILE_REQUIRED: :user_profile_required
         LINKED_ORGANIZATION_BILLING_UNAVAILABLE: :linked_organization_billing_unavailable
         LINKED_ORGANIZATION_SPEND_LIMIT_REACHED: :linked_organization_spend_limit_reached
+        LINKED_BILLING_REQUIRED: :linked_billing_required
         USER_PROFILE_BILLING_NOT_AUTHORIZED: :user_profile_billing_not_authorized
         USER_PROFILE_NOT_BILLABLE: :user_profile_not_billable
         THREAD_NOT_FOUND: :thread_not_found
@@ -637,6 +640,9 @@ module Anthropic
           error_code: :linked_organization_spend_limit_reached
           | "linked_organization_spend_limit_reached"
         ) -> Anthropic::LinkedOrganizationSpendLimitReachedErrorDetails
+        | (
+          error_code: :linked_billing_required | "linked_billing_required"
+        ) -> Anthropic::LinkedBillingRequiredErrorDetails
         | (
           error_code: :user_profile_billing_not_authorized
           | "user_profile_billing_not_authorized"

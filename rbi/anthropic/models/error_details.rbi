@@ -39,6 +39,7 @@ module Anthropic
             Anthropic::UserProfileRequiredErrorDetails,
             Anthropic::LinkedOrganizationBillingUnavailableErrorDetails,
             Anthropic::LinkedOrganizationSpendLimitReachedErrorDetails,
+            Anthropic::LinkedBillingRequiredErrorDetails,
             Anthropic::UserProfileBillingNotAuthorizedErrorDetails,
             Anthropic::UserProfileNotBillableErrorDetails,
             Anthropic::ThreadNotFoundErrorDetails,
@@ -339,6 +340,11 @@ module Anthropic
         LINKED_ORGANIZATION_SPEND_LIMIT_REACHED =
           T.let(
             :linked_organization_spend_limit_reached,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        LINKED_BILLING_REQUIRED =
+          T.let(
+            :linked_billing_required,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         USER_PROFILE_BILLING_NOT_AUTHORIZED =
