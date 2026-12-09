@@ -30,9 +30,10 @@ module Anthropic
                      nil?: true
 
             # @!attribute tool_use_id
-            #   The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result
-            #   corresponds to, which can be found in the last `session.status_idle` event's
-            #   `stop_reason.event_ids` field.
+            #   The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use`
+            #   event this confirmation answers. That event has `evaluated_permission` `ask`. A
+            #   `session.status_idle` event's `stop_reason.event_ids` field can also list the
+            #   id, but that event can come much later, or never.
             #
             #   @return [String]
             required :tool_use_id, String
@@ -75,7 +76,7 @@ module Anthropic
             #
             #   @param sent_by [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, nil] The caller that sent this event. Null when no sender was recorded.
             #
-            #   @param tool_use_id [String] The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result corresp
+            #   @param tool_use_id [String] The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use`
             #
             #   @param deny_message [String] Message providing context for a 'deny' decision.
             #

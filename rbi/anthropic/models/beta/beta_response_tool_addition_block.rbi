@@ -167,7 +167,8 @@ module Anthropic
                   Anthropic::Beta::BetaAdvisorTool20260301::OrHash,
                   Anthropic::Beta::BetaToolSearchToolBm25_20251119::OrHash,
                   Anthropic::Beta::BetaToolSearchToolRegex20251119::OrHash,
-                  Anthropic::Beta::BetaMCPToolset::OrHash
+                  Anthropic::Beta::BetaMCPToolset::OrHash,
+                  Anthropic::Beta::BetaWaitTool20261101::OrHash
                 )
             ).returns(
               Anthropic::Beta::BetaResponseToolAdditionBlock::Tool::Variants

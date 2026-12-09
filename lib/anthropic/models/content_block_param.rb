@@ -123,6 +123,8 @@ module Anthropic
       #
       #   @option args [Boolean] :is_error
       #
+      #   @option args [Symbol, Anthropic::Models::ToolResultBlockParam::Status] :status The state of the tool call after this result. `running` keeps the call open, so
+      #
       #   @option args [String] :file_id
       #
       # @raise [ArgumentError]

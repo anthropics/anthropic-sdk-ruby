@@ -47,6 +47,33 @@ module Anthropic
         sig { returns(String) }
         attr_accessor :name
 
+        # Whether the agent can keep working and respond to messages while its tool calls
+        # run. Applies to each session created from this deployment. With `enabled`, the
+        # request gets a 400 if a model that the agent can use does not support async
+        # tools. Defaults to `{"type": "disabled"}`.
+        sig do
+          returns(
+            T.nilable(
+              T.any(
+                Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsEnabledParams,
+                Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsDisabledParams
+              )
+            )
+          )
+        end
+        attr_reader :async_tools
+
+        sig do
+          params(
+            async_tools:
+              T.any(
+                Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsEnabledParams::OrHash,
+                Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsDisabledParams::OrHash
+              )
+          ).void
+        end
+        attr_writer :async_tools
+
         # Enforced spend ceiling stamped onto each session created from this deployment,
         # copied at session-creation time. Omit to leave sessions uncapped. The deployment
         # agent's model must have a public list price, or the request is rejected; a
@@ -180,6 +207,11 @@ module Anthropic
                 )
               ],
             name: String,
+            async_tools:
+              T.any(
+                Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsEnabledParams::OrHash,
+                Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsDisabledParams::OrHash
+              ),
             budget:
               T.nilable(Anthropic::Beta::BetaManagedAgentsBudgetLimit::OrHash),
             description: T.nilable(String),
@@ -215,6 +247,11 @@ module Anthropic
           initial_events:,
           # Human-readable name for the deployment.
           name:,
+          # Whether the agent can keep working and respond to messages while its tool calls
+          # run. Applies to each session created from this deployment. With `enabled`, the
+          # request gets a 400 if a model that the agent can use does not support async
+          # tools. Defaults to `{"type": "disabled"}`.
+          async_tools: nil,
           # Enforced spend ceiling stamped onto each session created from this deployment,
           # copied at session-creation time. Omit to leave sessions uncapped. The deployment
           # agent's model must have a public list price, or the request is rejected; a
@@ -264,6 +301,11 @@ module Anthropic
                   )
                 ],
               name: String,
+              async_tools:
+                T.any(
+                  Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsEnabledParams,
+                  Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsDisabledParams
+                ),
               budget: T.nilable(Anthropic::Beta::BetaManagedAgentsBudgetLimit),
               description: T.nilable(String),
               metadata: T::Hash[Symbol, String],

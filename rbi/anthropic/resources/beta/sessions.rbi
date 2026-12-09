@@ -23,6 +23,11 @@ module Anthropic
                 String
               ),
             environment_id: String,
+            async_tools:
+              T.any(
+                Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsEnabledParams::OrHash,
+                Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsDisabledParams::OrHash
+              ),
             budget: Anthropic::Beta::BetaManagedAgentsBudgetLimit::OrHash,
             initial_events:
               T::Array[
@@ -55,6 +60,11 @@ module Anthropic
           # Body param: ID of the `environment` defining the container configuration for
           # this session.
           environment_id:,
+          # Body param: Whether the agent can keep working and respond to messages while its
+          # tool calls run. Defaults to disabled. Supported on select models; with
+          # `enabled`, session creation fails with an error if the model does not support
+          # async tools.
+          async_tools: nil,
           # Body param: Enforced spend ceiling for the session. Omit to create an uncapped
           # session. Every model the session can run — the agent's model and each callable
           # agent's model — must have a public list price, or the request is rejected with

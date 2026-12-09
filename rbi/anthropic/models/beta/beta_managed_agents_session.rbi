@@ -33,6 +33,13 @@ module Anthropic
         sig { returns(T.nilable(Time)) }
         attr_accessor :archived_at
 
+        # Whether the agent can keep working and respond to messages while its tool calls
+        # run.
+        sig do
+          returns(Anthropic::Beta::BetaManagedAgentsSessionAsyncTools::Variants)
+        end
+        attr_accessor :async_tools
+
         # The session's enforced spend ceiling, or null when no budget is set.
         sig do
           returns(T.nilable(Anthropic::Beta::BetaManagedAgentsBudgetLimit))
@@ -132,6 +139,11 @@ module Anthropic
             id: String,
             agent: Anthropic::Beta::BetaManagedAgentsSessionAgent::OrHash,
             archived_at: T.nilable(Time),
+            async_tools:
+              T.any(
+                Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsEnabled::OrHash,
+                Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsDisabled::OrHash
+              ),
             budget:
               T.nilable(Anthropic::Beta::BetaManagedAgentsBudgetLimit::OrHash),
             created_at: Time,
@@ -166,6 +178,9 @@ module Anthropic
           agent:,
           # When the session was archived. Null if not archived.
           archived_at:,
+          # Whether the agent can keep working and respond to messages while its tool calls
+          # run.
+          async_tools:,
           # The session's enforced spend ceiling, or null when no budget is set.
           budget:,
           # A timestamp in RFC 3339 format
@@ -200,6 +215,8 @@ module Anthropic
               id: String,
               agent: Anthropic::Beta::BetaManagedAgentsSessionAgent,
               archived_at: T.nilable(Time),
+              async_tools:
+                Anthropic::Beta::BetaManagedAgentsSessionAsyncTools::Variants,
               budget: T.nilable(Anthropic::Beta::BetaManagedAgentsBudgetLimit),
               created_at: Time,
               environment_id: String,

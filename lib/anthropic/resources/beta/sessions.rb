@@ -18,11 +18,13 @@ module Anthropic
         # Some parameter documentations has been truncated, see
         # {Anthropic::Models::Beta::SessionCreateParams} for more details.
         #
-        # @overload create(agent:, environment_id:, budget: nil, initial_events: nil, metadata: nil, resources: nil, title: nil, vault_ids: nil, betas: nil, workspace_id: nil, request_options: {})
+        # @overload create(agent:, environment_id:, async_tools: nil, budget: nil, initial_events: nil, metadata: nil, resources: nil, title: nil, vault_ids: nil, betas: nil, workspace_id: nil, request_options: {})
         #
         # @param agent [Anthropic::Models::Beta::BetaManagedAgentsAgentParams, Anthropic::Models::Beta::BetaManagedAgentsAgentWithOverridesParams, String] Body param: Agent identifier. Accepts the `agent` ID string, which pins the late
         #
         # @param environment_id [String] Body param: ID of the `environment` defining the container configuration for thi
+        #
+        # @param async_tools [Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsEnabledParams, Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsDisabledParams] Body param: Whether the agent can keep working and respond to messages while its
         #
         # @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit] Body param: Enforced spend ceiling for the session. Omit to create an uncapped s
         #

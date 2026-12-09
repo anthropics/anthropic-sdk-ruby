@@ -789,7 +789,8 @@ module Anthropic
                         Anthropic::Beta::BetaAdvisorTool20260301,
                         Anthropic::Beta::BetaToolSearchToolBm25_20251119,
                         Anthropic::Beta::BetaToolSearchToolRegex20251119,
-                        Anthropic::Beta::BetaMCPToolset
+                        Anthropic::Beta::BetaMCPToolset,
+                        Anthropic::Beta::BetaWaitTool20261101
                       )
                     ]
                   )
@@ -829,7 +830,8 @@ module Anthropic
                         Anthropic::Beta::BetaAdvisorTool20260301::OrHash,
                         Anthropic::Beta::BetaToolSearchToolBm25_20251119::OrHash,
                         Anthropic::Beta::BetaToolSearchToolRegex20251119::OrHash,
-                        Anthropic::Beta::BetaMCPToolset::OrHash
+                        Anthropic::Beta::BetaMCPToolset::OrHash,
+                        Anthropic::Beta::BetaWaitTool20261101::OrHash
                       )
                     ]
                 ).void
@@ -958,7 +960,8 @@ module Anthropic
                         Anthropic::Beta::BetaAdvisorTool20260301::OrHash,
                         Anthropic::Beta::BetaToolSearchToolBm25_20251119::OrHash,
                         Anthropic::Beta::BetaToolSearchToolRegex20251119::OrHash,
-                        Anthropic::Beta::BetaMCPToolset::OrHash
+                        Anthropic::Beta::BetaMCPToolset::OrHash,
+                        Anthropic::Beta::BetaWaitTool20261101::OrHash
                       )
                     ]
                 ).returns(T.attached_class)
@@ -1385,7 +1388,8 @@ module Anthropic
                           Anthropic::Beta::BetaAdvisorTool20260301,
                           Anthropic::Beta::BetaToolSearchToolBm25_20251119,
                           Anthropic::Beta::BetaToolSearchToolRegex20251119,
-                          Anthropic::Beta::BetaMCPToolset
+                          Anthropic::Beta::BetaMCPToolset,
+                          Anthropic::Beta::BetaWaitTool20261101
                         )
                       ]
                   }

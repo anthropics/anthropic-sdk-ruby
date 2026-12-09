@@ -80,7 +80,7 @@ module Anthropic
             # The agent completed its turn naturally and is ready for the next user message.
             variant :end_turn, -> { Anthropic::Beta::Sessions::BetaManagedAgentsSessionEndTurn }
 
-            # The agent is idle waiting on one or more blocking user-input events (tool confirmation, custom tool result, etc.). Resolving all of them transitions the session back to running.
+            # The agent is idle waiting on one or more blocking user-input events (tool confirmation, custom tool result, etc.). Resolving all of them transitions the session back to running. If the session has `async_tools` enabled, it can also go back to running after some of them are resolved, after an accepted `user.message`, or with no input from the client.
             variant :requires_action, -> { Anthropic::Beta::Sessions::BetaManagedAgentsSessionRequiresAction }
 
             # The turn ended because repeated errors exhausted the retry budget or an error escalated to `retry_status: 'exhausted'`.

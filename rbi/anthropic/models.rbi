@@ -1342,6 +1342,8 @@ module Anthropic
 
   UserProfileUpdateParams = Anthropic::Models::UserProfileUpdateParams
 
+  WaitTool20261101 = Anthropic::Models::WaitTool20261101
+
   WebFetchBlock = Anthropic::Models::WebFetchBlock
 
   WebFetchBlockParam = Anthropic::Models::WebFetchBlockParam

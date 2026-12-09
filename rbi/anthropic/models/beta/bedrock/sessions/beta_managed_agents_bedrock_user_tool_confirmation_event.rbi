@@ -36,9 +36,10 @@ module Anthropic
             end
             attr_accessor :sent_by
 
-            # The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result
-            # corresponds to, which can be found in the last `session.status_idle` event's
-            # `stop_reason.event_ids` field.
+            # The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use`
+            # event this confirmation answers. That event has `evaluated_permission` `ask`. A
+            # `session.status_idle` event's `stop_reason.event_ids` field can also list the
+            # id, but that event can come much later, or never.
             sig { returns(String) }
             attr_accessor :tool_use_id
 
@@ -95,9 +96,10 @@ module Anthropic
               result:,
               # The caller that sent this event. Null when no sender was recorded.
               sent_by:,
-              # The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result
-              # corresponds to, which can be found in the last `session.status_idle` event's
-              # `stop_reason.event_ids` field.
+              # The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use`
+              # event this confirmation answers. That event has `evaluated_permission` `ask`. A
+              # `session.status_idle` event's `stop_reason.event_ids` field can also list the
+              # id, but that event can come much later, or never.
               tool_use_id:,
               # Message providing context for a 'deny' decision.
               deny_message: nil,

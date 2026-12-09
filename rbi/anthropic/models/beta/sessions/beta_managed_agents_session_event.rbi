@@ -353,7 +353,6 @@ module Anthropic
               is_error: T.nilable(T::Boolean),
               input: T::Hash[Symbol, T.anything],
               name: String,
-              mcp_server_name: String,
               evaluated_permission:
                 Anthropic::Beta::Sessions::BetaManagedAgentsAgentEvaluatedPermission::OrSymbol,
               evaluation:
@@ -362,6 +361,7 @@ module Anthropic
                   Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAsk::OrHash,
                   Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAuto::OrHash
                 ),
+              mcp_server_name: String,
               mcp_tool_use_id: String,
               from_session_thread_id: String,
               from_agent_name: T.nilable(String),
@@ -466,18 +466,21 @@ module Anthropic
             session_thread_id: nil,
             # The confirmation result: 'allow' or 'deny'.
             result: nil,
-            # The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result
-            # corresponds to, which can be found in the last `session.status_idle`
+            # The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use`
+            # event this confirmation answers. That event has `evaluated_permission` `ask`. A
+            # `session.status_idle`
             # [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids)
-            # `stop_reason.event_ids` field.
+            # `stop_reason.event_ids` field can also list the id, but that event can come much
+            # later, or never.
             tool_use_id: nil,
             # Optional message providing context for a 'deny' decision. Only allowed when
             # result is 'deny'.
             deny_message: nil,
-            # The id of the `agent.custom_tool_use` event this result corresponds to. It is
-            # also listed in the last `session.status_idle`
+            # The id of the `agent.custom_tool_use` event this result corresponds to. A
+            # `session.status_idle`
             # [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids)
-            # `stop_reason.event_ids` field.
+            # `stop_reason.event_ids` field can also list the id, but that event can come much
+            # later, or never.
             custom_tool_use_id: nil,
             # Whether the tool execution resulted in an error.
             is_error: nil,
@@ -485,18 +488,26 @@ module Anthropic
             input: nil,
             # Name of the custom tool being called.
             name: nil,
-            # Name of the MCP server providing the tool.
-            mcp_server_name: nil,
-            # The evaluated permission policy for this tool invocation.
+            # The server's permission decision for this call. allow: the call waits for the
+            # client to run the tool and send `user.custom_tool_result`. ask: the call waits
+            # for a `user.tool_confirmation` naming this event's id; if the client allows the
+            # call, it then runs the tool and sends `user.custom_tool_result` for the same id,
+            # and no new `agent.custom_tool_use` event comes for it. deny: the call is not for
+            # the client to run; the server closes it with an error result itself, and any
+            # result the client sends for this id has no effect. Can be absent, for example on
+            # events recorded before custom tools carried a permission policy. An absent value
+            # is not a decision, and the server may have refused the call: run such a call
+            # only once a `session.status_idle` lists its id in `stop_reason.event_ids`. If
+            # `evaluated_permission` is present, do not wait for an idle event.
             evaluated_permission: nil,
             # Which resolved permission_policy produced evaluated_permission: always_allow,
-            # always_ask, or auto (with the server's per-invocation judgement). Absent only
-            # when the server refused the call before any policy applied (for example, the
-            # named tool is not enabled in the session); such a refusal has
-            # evaluated_permission deny. An event recorded before this field existed reads as
-            # the arm its evaluated_permission implies (always_allow for allow, always_ask for
-            # ask).
+            # always_ask, or auto (with the server's per-invocation judgement). Absent when
+            # evaluated_permission is absent, and when the server refused the call before any
+            # policy applied (for example, the tool was removed from the session); such a
+            # refusal has evaluated_permission deny.
             evaluation: nil,
+            # Name of the MCP server providing the tool.
+            mcp_server_name: nil,
             # The id of the `agent.mcp_tool_use` event this result corresponds to.
             mcp_tool_use_id: nil,
             # Public `sthr_` ID of the thread that sent the message.

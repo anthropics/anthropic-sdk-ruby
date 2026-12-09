@@ -1,0 +1,17 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsSessionAsyncToolsEnabled = Beta::BetaManagedAgentsSessionAsyncToolsEnabled
+
+    module Beta
+      type beta_managed_agents_session_async_tools_enabled = { type: :enabled }
+
+      class BetaManagedAgentsSessionAsyncToolsEnabled < Anthropic::Internal::Type::BaseModel
+        attr_accessor type: :enabled
+
+        def initialize: (?type: :enabled) -> void
+
+        def to_hash: -> { type: :enabled }
+      end
+    end
+  end
+end

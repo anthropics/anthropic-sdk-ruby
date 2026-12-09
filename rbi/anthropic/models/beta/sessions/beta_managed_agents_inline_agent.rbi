@@ -317,7 +317,13 @@ module Anthropic
                 description: String,
                 input_schema:
                   Anthropic::Beta::BetaManagedAgentsCustomToolInputSchema::OrHash,
-                name: String
+                name: String,
+                permission_policy:
+                  T.any(
+                    Anthropic::Beta::BetaManagedAgentsAlwaysAllowPolicy::OrHash,
+                    Anthropic::Beta::BetaManagedAgentsAlwaysAskPolicy::OrHash,
+                    Anthropic::Beta::BetaManagedAgentsAutoPolicy::OrHash
+                  )
               ).returns(
                 Anthropic::Beta::Sessions::BetaManagedAgentsInlineAgent::Tool::Variants
               )
@@ -331,7 +337,10 @@ module Anthropic
               description: nil,
               # JSON Schema for custom tool input parameters.
               input_schema: nil,
-              name: nil
+              name: nil,
+              # Permission policy for this tool. Can be absent when none was set, which means
+              # always_allow.
+              permission_policy: nil
             )
             end
           end

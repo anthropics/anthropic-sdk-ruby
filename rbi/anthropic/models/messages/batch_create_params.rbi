@@ -577,7 +577,8 @@ module Anthropic
                       Anthropic::WebSearchTool20260318,
                       Anthropic::WebFetchTool20260318,
                       Anthropic::ToolSearchToolBm25_20251119,
-                      Anthropic::ToolSearchToolRegex20251119
+                      Anthropic::ToolSearchToolRegex20251119,
+                      Anthropic::WaitTool20261101
                     )
                   ]
                 )
@@ -610,7 +611,8 @@ module Anthropic
                       Anthropic::WebSearchTool20260318::OrHash,
                       Anthropic::WebFetchTool20260318::OrHash,
                       Anthropic::ToolSearchToolBm25_20251119::OrHash,
-                      Anthropic::ToolSearchToolRegex20251119::OrHash
+                      Anthropic::ToolSearchToolRegex20251119::OrHash,
+                      Anthropic::WaitTool20261101::OrHash
                     )
                   ]
               ).void
@@ -689,7 +691,8 @@ module Anthropic
                       Anthropic::WebSearchTool20260318::OrHash,
                       Anthropic::WebFetchTool20260318::OrHash,
                       Anthropic::ToolSearchToolBm25_20251119::OrHash,
-                      Anthropic::ToolSearchToolRegex20251119::OrHash
+                      Anthropic::ToolSearchToolRegex20251119::OrHash,
+                      Anthropic::WaitTool20261101::OrHash
                     )
                   ]
               ).returns(T.attached_class)
@@ -1002,7 +1005,8 @@ module Anthropic
                         Anthropic::WebSearchTool20260318,
                         Anthropic::WebFetchTool20260318,
                         Anthropic::ToolSearchToolBm25_20251119,
-                        Anthropic::ToolSearchToolRegex20251119
+                        Anthropic::ToolSearchToolRegex20251119,
+                        Anthropic::WaitTool20261101
                       )
                     ]
                 }

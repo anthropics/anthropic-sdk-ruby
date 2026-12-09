@@ -1,0 +1,41 @@
+module Anthropic
+  module Models
+    class BetaWaitTool20261101 = Beta::BetaWaitTool20261101
+
+    module Beta
+      type beta_wait_tool20261101 =
+        {
+          name: :wait,
+          type: :wait_20261101,
+          cache_control: Anthropic::Beta::BetaCacheControlEphemeral?,
+          max_wait_seconds: Integer
+        }
+
+      class BetaWaitTool20261101 < Anthropic::Internal::Type::BaseModel
+        attr_accessor name: :wait
+
+        attr_accessor type: :wait_20261101
+
+        attr_accessor cache_control: Anthropic::Beta::BetaCacheControlEphemeral?
+
+        attr_reader max_wait_seconds: Integer?
+
+        def max_wait_seconds=: (Integer) -> Integer
+
+        def initialize: (
+          ?cache_control: Anthropic::Beta::BetaCacheControlEphemeral?,
+          ?max_wait_seconds: Integer,
+          ?name: :wait,
+          ?type: :wait_20261101
+        ) -> void
+
+        def to_hash: -> {
+          name: :wait,
+          type: :wait_20261101,
+          cache_control: Anthropic::Beta::BetaCacheControlEphemeral?,
+          max_wait_seconds: Integer
+        }
+      end
+    end
+  end
+end

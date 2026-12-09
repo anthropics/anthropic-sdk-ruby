@@ -193,6 +193,8 @@ module Anthropic
         #
         #   @option args [Boolean] :is_error
         #
+        #   @option args [Symbol, Anthropic::Models::Beta::BetaToolResultBlockParam::Status] :status The state of the tool call after this result. `running` keeps the call open, so
+        #
         #   @option args [String] :server_name The name of the MCP server
         #
         #   @option args [String] :file_id

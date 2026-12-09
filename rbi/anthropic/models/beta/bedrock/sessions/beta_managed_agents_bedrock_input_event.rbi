@@ -158,15 +158,16 @@ module Anthropic
               session_thread_id: nil,
               # The confirmation result: 'allow' or 'deny'.
               result: nil,
-              # The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result
-              # corresponds to, which can be found in the last `session.status_idle` event's
-              # `stop_reason.event_ids` field.
+              # The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use`
+              # event this confirmation answers. That event has `evaluated_permission` `ask`. A
+              # `session.status_idle` event's `stop_reason.event_ids` field can also list the
+              # id, but that event can come much later, or never.
               tool_use_id: nil,
               # Message providing context for a 'deny' decision.
               deny_message: nil,
-              # The id of the `agent.custom_tool_use` event this result corresponds to. It is
-              # also listed in the last `session.status_idle` event's `stop_reason.event_ids`
-              # field.
+              # The id of the `agent.custom_tool_use` event this result corresponds to. A
+              # `session.status_idle` event's `stop_reason.event_ids` field can also list the
+              # id, but that event can come much later, or never.
               custom_tool_use_id: nil,
               # Whether the tool execution resulted in an error.
               is_error: nil,

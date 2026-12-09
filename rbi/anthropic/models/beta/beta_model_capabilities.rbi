@@ -14,6 +14,20 @@ module Anthropic
             )
           end
 
+        # Whether the model accepts async tools: the `wait_20261101` tool, a `tool_result`
+        # whose `status` is `running`, and later results for the same tool call. When
+        # `supported` is false, a request that uses any of them gets a 400 from this
+        # model.
+        sig { returns(Anthropic::Beta::BetaCapabilitySupport) }
+        attr_reader :async_tools
+
+        sig do
+          params(
+            async_tools: Anthropic::Beta::BetaCapabilitySupport::OrHash
+          ).void
+        end
+        attr_writer :async_tools
+
         # Whether the model supports the Batch API.
         sig { returns(Anthropic::Beta::BetaCapabilitySupport) }
         attr_reader :batch
@@ -137,6 +151,7 @@ module Anthropic
         # Model capability information.
         sig do
           params(
+            async_tools: Anthropic::Beta::BetaCapabilitySupport::OrHash,
             batch: Anthropic::Beta::BetaCapabilitySupport::OrHash,
             citations: Anthropic::Beta::BetaCapabilitySupport::OrHash,
             code_execution: Anthropic::Beta::BetaCapabilitySupport::OrHash,
@@ -153,6 +168,11 @@ module Anthropic
           ).returns(T.attached_class)
         end
         def self.new(
+          # Whether the model accepts async tools: the `wait_20261101` tool, a `tool_result`
+          # whose `status` is `running`, and later results for the same tool call. When
+          # `supported` is false, a request that uses any of them gets a 400 from this
+          # model.
+          async_tools:,
           # Whether the model supports the Batch API.
           batch:,
           # Whether the model supports citation generation.
@@ -188,6 +208,7 @@ module Anthropic
         sig do
           override.returns(
             {
+              async_tools: Anthropic::Beta::BetaCapabilitySupport,
               batch: Anthropic::Beta::BetaCapabilitySupport,
               citations: Anthropic::Beta::BetaCapabilitySupport,
               code_execution: Anthropic::Beta::BetaCapabilitySupport,
