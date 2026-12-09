@@ -103,7 +103,7 @@ module Anthropic
       variant :linked_organization_spend_limit_reached,
               -> { Anthropic::LinkedOrganizationSpendLimitReachedErrorDetails }
 
-      # The organization can only send requests that are billed to a customer through Linked billing. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
+      # The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
       variant :linked_billing_required, -> { Anthropic::LinkedBillingRequiredErrorDetails }
 
       # The customer that the request's user profile represents has not authorized the caller to bill them, or the authorization that the request's credential uses has ended. The response does not say which applies.
