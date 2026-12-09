@@ -251,6 +251,11 @@ module Anthropic
           :"ce-user-management-2026-07-13",
           Anthropic::AnthropicBeta::TaggedSymbol
         )
+      ADMIN_IP_ALLOWLIST_2026_10_22 =
+        T.let(
+          :"admin-ip-allowlist-2026-10-22",
+          Anthropic::AnthropicBeta::TaggedSymbol
+        )
       CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06 =
         T.let(
           :"ce-claude-code-managed-settings-2026-10-06",

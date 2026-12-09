@@ -99,6 +99,10 @@ module Anthropic
 
   class BetaInvalidRequestErrorObject = Anthropic::Models::BetaInvalidRequestErrorObject
 
+  class BetaIPNotInAllowedRangeError = Anthropic::Models::BetaIPNotInAllowedRangeError
+
+  class BetaIPNotInAllowedRangeErrorDetails = Anthropic::Models::BetaIPNotInAllowedRangeErrorDetails
+
   class BetaMonetaryAmount = Anthropic::Models::BetaMonetaryAmount
 
   class BetaNotFoundError = Anthropic::Models::BetaNotFoundError

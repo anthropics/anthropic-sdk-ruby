@@ -43,6 +43,9 @@ module Anthropic
         end
         attr_reader :compliance_settings
 
+        sig { returns(Anthropic::Resources::Beta::Organization::IPAllowlist) }
+        attr_reader :ip_allowlist
+
         sig { returns(Anthropic::Resources::Beta::Organization::Analytics) }
         attr_reader :analytics
 

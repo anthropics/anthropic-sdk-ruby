@@ -125,6 +125,16 @@ module Anthropic
       | Anthropic::Beta::Organization::BetaStorageProfileStillRequiredErrorDetails
       | Anthropic::Beta::Organization::BetaStorageChangedConcurrentlyErrorDetails
       | Anthropic::Beta::Organization::BetaWorkspaceChangedConcurrentlyErrorDetails
+      | Anthropic::BetaIPNotInAllowedRangeErrorDetails
+      | Anthropic::Beta::Organization::BetaIPAllowlistCannotRemoveLastRangeErrorDetails
+      | Anthropic::Beta::Organization::BetaIPAllowlistDuplicateRangeErrorDetails
+      | Anthropic::Beta::Organization::BetaIPAllowlistRangeTooBroadErrorDetails
+      | Anthropic::Beta::Organization::BetaIPAllowlistTooManyChangesErrorDetails
+      | Anthropic::Beta::Organization::BetaIPAllowlistTooManyRangesErrorDetails
+      | Anthropic::Beta::Organization::BetaIPAllowlistWouldLockOutErrorDetails
+      | Anthropic::Beta::Organization::BetaIPAllowlistChangesDisabledErrorDetails
+      | Anthropic::Beta::Organization::BetaIPAllowlistBusyErrorDetails
+      | Anthropic::Beta::Organization::BetaIPAllowlistVersionMismatchErrorDetails
       | Anthropic::Beta::BetaReportPageTooLargeErrorDetails
       | Anthropic::Beta::BetaTooManyReportGroupsErrorDetails
       | Anthropic::Beta::Organization::BetaSpendLimitsAdminAPIWritesNotEnabledErrorDetails
@@ -299,6 +309,16 @@ module Anthropic
         | :storage_profile_still_required
         | :storage_changed_concurrently
         | :workspace_changed_concurrently
+        | :ip_not_in_allowed_range
+        | :ip_allowlist_cannot_remove_last_range
+        | :ip_allowlist_duplicate_range
+        | :ip_allowlist_range_too_broad
+        | :ip_allowlist_too_many_changes
+        | :ip_allowlist_too_many_ranges
+        | :ip_allowlist_would_lock_out
+        | :ip_allowlist_changes_disabled
+        | :ip_allowlist_busy
+        | :ip_allowlist_version_mismatch
         | :report_page_too_large
         | :too_many_report_groups
         | :spend_limits_admin_api_writes_not_enabled
@@ -472,6 +492,16 @@ module Anthropic
         STORAGE_PROFILE_STILL_REQUIRED: :storage_profile_still_required
         STORAGE_CHANGED_CONCURRENTLY: :storage_changed_concurrently
         WORKSPACE_CHANGED_CONCURRENTLY: :workspace_changed_concurrently
+        IP_NOT_IN_ALLOWED_RANGE: :ip_not_in_allowed_range
+        IP_ALLOWLIST_CANNOT_REMOVE_LAST_RANGE: :ip_allowlist_cannot_remove_last_range
+        IP_ALLOWLIST_DUPLICATE_RANGE: :ip_allowlist_duplicate_range
+        IP_ALLOWLIST_RANGE_TOO_BROAD: :ip_allowlist_range_too_broad
+        IP_ALLOWLIST_TOO_MANY_CHANGES: :ip_allowlist_too_many_changes
+        IP_ALLOWLIST_TOO_MANY_RANGES: :ip_allowlist_too_many_ranges
+        IP_ALLOWLIST_WOULD_LOCK_OUT: :ip_allowlist_would_lock_out
+        IP_ALLOWLIST_CHANGES_DISABLED: :ip_allowlist_changes_disabled
+        IP_ALLOWLIST_BUSY: :ip_allowlist_busy
+        IP_ALLOWLIST_VERSION_MISMATCH: :ip_allowlist_version_mismatch
         REPORT_PAGE_TOO_LARGE: :report_page_too_large
         TOO_MANY_REPORT_GROUPS: :too_many_report_groups
         SPEND_LIMITS_ADMIN_API_WRITES_NOT_ENABLED: :spend_limits_admin_api_writes_not_enabled
@@ -974,6 +1004,52 @@ module Anthropic
           field: Anthropic::Models::Beta::Organization::beta_workspace_changed_concurrently_field
         ) -> Anthropic::Beta::Organization::BetaWorkspaceChangedConcurrentlyErrorDetails
         | (
+          error_code: :ip_not_in_allowed_range | "ip_not_in_allowed_range"
+        ) -> Anthropic::BetaIPNotInAllowedRangeErrorDetails
+        | (
+          error_code: :ip_allowlist_cannot_remove_last_range
+          | "ip_allowlist_cannot_remove_last_range"
+        ) -> Anthropic::Beta::Organization::BetaIPAllowlistCannotRemoveLastRangeErrorDetails
+        | (
+          error_code: :ip_allowlist_duplicate_range
+          | "ip_allowlist_duplicate_range",
+          ip_range: String
+        ) -> Anthropic::Beta::Organization::BetaIPAllowlistDuplicateRangeErrorDetails
+        | (
+          error_code: :ip_allowlist_range_too_broad
+          | "ip_allowlist_range_too_broad",
+          ip_range: String,
+          min_prefix_length: Integer
+        ) -> Anthropic::Beta::Organization::BetaIPAllowlistRangeTooBroadErrorDetails
+        | (
+          error_code: :ip_allowlist_too_many_changes
+          | "ip_allowlist_too_many_changes",
+          added: Integer,
+          max_changes: Integer,
+          removed: Integer
+        ) -> Anthropic::Beta::Organization::BetaIPAllowlistTooManyChangesErrorDetails
+        | (
+          error_code: :ip_allowlist_too_many_ranges
+          | "ip_allowlist_too_many_ranges",
+          max_ranges: Integer
+        ) -> Anthropic::Beta::Organization::BetaIPAllowlistTooManyRangesErrorDetails
+        | (
+          error_code: :ip_allowlist_would_lock_out
+          | "ip_allowlist_would_lock_out",
+          current_ip: String
+        ) -> Anthropic::Beta::Organization::BetaIPAllowlistWouldLockOutErrorDetails
+        | (
+          error_code: :ip_allowlist_changes_disabled
+          | "ip_allowlist_changes_disabled"
+        ) -> Anthropic::Beta::Organization::BetaIPAllowlistChangesDisabledErrorDetails
+        | (
+          error_code: :ip_allowlist_busy | "ip_allowlist_busy"
+        ) -> Anthropic::Beta::Organization::BetaIPAllowlistBusyErrorDetails
+        | (
+          error_code: :ip_allowlist_version_mismatch
+          | "ip_allowlist_version_mismatch"
+        ) -> Anthropic::Beta::Organization::BetaIPAllowlistVersionMismatchErrorDetails
+        | (
           error_code: :report_page_too_large | "report_page_too_large"
         ) -> Anthropic::Beta::BetaReportPageTooLargeErrorDetails
         | (
@@ -1150,6 +1226,13 @@ module Anthropic
           ?workspace_id: String,
           ?current_state: Anthropic::Beta::Environments::BetaWorkLeaseState,
           ?failed_checks: ::Array[Anthropic::Beta::Organization::BetaExternalStorageFailedCheck],
+          ?ip_range: String,
+          ?min_prefix_length: Integer,
+          ?added: Integer,
+          ?max_changes: Integer,
+          ?removed: Integer,
+          ?max_ranges: Integer,
+          ?current_ip: String,
           ?plugin_id: String? | String,
           ?skill_name: String,
           ?plugin_version_id: String,

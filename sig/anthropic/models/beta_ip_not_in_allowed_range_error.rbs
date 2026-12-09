@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class BetaIPNotInAllowedRangeError < Anthropic::Errors::PermissionDeniedError
+      def error_code: -> :ip_not_in_allowed_range
+
+      def details: -> Anthropic::BetaIPNotInAllowedRangeErrorDetails
+    end
+  end
+end

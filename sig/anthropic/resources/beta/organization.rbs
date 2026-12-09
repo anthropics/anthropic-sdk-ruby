@@ -24,6 +24,8 @@ module Anthropic
 
         attr_reader compliance_settings: Anthropic::Resources::Beta::Organization::ComplianceSettings
 
+        attr_reader ip_allowlist: Anthropic::Resources::Beta::Organization::IPAllowlist
+
         attr_reader analytics: Anthropic::Resources::Beta::Organization::Analytics
 
         attr_reader spend_limits: Anthropic::Resources::Beta::Organization::SpendLimits

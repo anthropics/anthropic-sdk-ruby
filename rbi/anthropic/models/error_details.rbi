@@ -132,6 +132,16 @@ module Anthropic
             Anthropic::Beta::Organization::BetaStorageProfileStillRequiredErrorDetails,
             Anthropic::Beta::Organization::BetaStorageChangedConcurrentlyErrorDetails,
             Anthropic::Beta::Organization::BetaWorkspaceChangedConcurrentlyErrorDetails,
+            Anthropic::BetaIPNotInAllowedRangeErrorDetails,
+            Anthropic::Beta::Organization::BetaIPAllowlistCannotRemoveLastRangeErrorDetails,
+            Anthropic::Beta::Organization::BetaIPAllowlistDuplicateRangeErrorDetails,
+            Anthropic::Beta::Organization::BetaIPAllowlistRangeTooBroadErrorDetails,
+            Anthropic::Beta::Organization::BetaIPAllowlistTooManyChangesErrorDetails,
+            Anthropic::Beta::Organization::BetaIPAllowlistTooManyRangesErrorDetails,
+            Anthropic::Beta::Organization::BetaIPAllowlistWouldLockOutErrorDetails,
+            Anthropic::Beta::Organization::BetaIPAllowlistChangesDisabledErrorDetails,
+            Anthropic::Beta::Organization::BetaIPAllowlistBusyErrorDetails,
+            Anthropic::Beta::Organization::BetaIPAllowlistVersionMismatchErrorDetails,
             Anthropic::Beta::BetaReportPageTooLargeErrorDetails,
             Anthropic::Beta::BetaTooManyReportGroupsErrorDetails,
             Anthropic::Beta::Organization::BetaSpendLimitsAdminAPIWritesNotEnabledErrorDetails,
@@ -804,6 +814,56 @@ module Anthropic
             :workspace_changed_concurrently,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
+        IP_NOT_IN_ALLOWED_RANGE =
+          T.let(
+            :ip_not_in_allowed_range,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        IP_ALLOWLIST_CANNOT_REMOVE_LAST_RANGE =
+          T.let(
+            :ip_allowlist_cannot_remove_last_range,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        IP_ALLOWLIST_DUPLICATE_RANGE =
+          T.let(
+            :ip_allowlist_duplicate_range,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        IP_ALLOWLIST_RANGE_TOO_BROAD =
+          T.let(
+            :ip_allowlist_range_too_broad,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        IP_ALLOWLIST_TOO_MANY_CHANGES =
+          T.let(
+            :ip_allowlist_too_many_changes,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        IP_ALLOWLIST_TOO_MANY_RANGES =
+          T.let(
+            :ip_allowlist_too_many_ranges,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        IP_ALLOWLIST_WOULD_LOCK_OUT =
+          T.let(
+            :ip_allowlist_would_lock_out,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        IP_ALLOWLIST_CHANGES_DISABLED =
+          T.let(
+            :ip_allowlist_changes_disabled,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        IP_ALLOWLIST_BUSY =
+          T.let(
+            :ip_allowlist_busy,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        IP_ALLOWLIST_VERSION_MISMATCH =
+          T.let(
+            :ip_allowlist_version_mismatch,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
         REPORT_PAGE_TOO_LARGE =
           T.let(
             :report_page_too_large,
@@ -1063,6 +1123,13 @@ module Anthropic
             T::Array[
               Anthropic::Beta::Organization::BetaExternalStorageFailedCheck::OrHash
             ],
+          ip_range: String,
+          min_prefix_length: Integer,
+          added: Integer,
+          max_changes: Integer,
+          removed: Integer,
+          max_ranges: Integer,
+          current_ip: String,
           plugin_id: T.any(T.nilable(String), String),
           skill_name: String,
           plugin_version_id: String,
@@ -1096,6 +1163,20 @@ module Anthropic
         current_state: nil,
         # One entry for each check that failed.
         failed_checks: nil,
+        # The network, normalized.
+        ip_range: nil,
+        # The shortest prefix accepted for the range's IP version.
+        min_prefix_length: nil,
+        # The number of ranges the request adds.
+        added: nil,
+        # The most changes one request can make.
+        max_changes: nil,
+        # The number of ranges the request removes.
+        removed: nil,
+        # The most ranges the list can hold.
+        max_ranges: nil,
+        # The address the request came from.
+        current_ip: nil,
         plugin_id: nil,
         skill_name: nil,
         plugin_version_id: nil,

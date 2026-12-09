@@ -1,0 +1,13 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        class BetaIPAllowlistBusyError < Anthropic::Errors::ConflictError
+          def error_code: -> :ip_allowlist_busy
+
+          def details: -> Anthropic::Beta::Organization::BetaIPAllowlistBusyErrorDetails
+        end
+      end
+    end
+  end
+end

@@ -1,0 +1,39 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_ip_allowlist =
+          {
+            enforcement: Anthropic::Models::Beta::Organization::beta_ip_allowlist_enforcement,
+            ip_ranges: ::Array[String],
+            ip_ranges_version: String,
+            type: :ip_allowlist
+          }
+
+        class BetaIPAllowlist < Anthropic::Internal::Type::BaseModel
+          attr_accessor enforcement: Anthropic::Models::Beta::Organization::beta_ip_allowlist_enforcement
+
+          attr_accessor ip_ranges: ::Array[String]
+
+          attr_accessor ip_ranges_version: String
+
+          attr_accessor type: :ip_allowlist
+
+          def initialize: (
+            enforcement: Anthropic::Models::Beta::Organization::beta_ip_allowlist_enforcement,
+            ip_ranges: ::Array[String],
+            ip_ranges_version: String,
+            ?type: :ip_allowlist
+          ) -> void
+
+          def to_hash: -> {
+            enforcement: Anthropic::Models::Beta::Organization::beta_ip_allowlist_enforcement,
+            ip_ranges: ::Array[String],
+            ip_ranges_version: String,
+            type: :ip_allowlist
+          }
+        end
+      end
+    end
+  end
+end

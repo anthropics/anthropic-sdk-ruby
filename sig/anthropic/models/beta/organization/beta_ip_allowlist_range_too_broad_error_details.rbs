@@ -1,0 +1,34 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_ip_allowlist_range_too_broad_error_details =
+          {
+            error_code: :ip_allowlist_range_too_broad,
+            ip_range: String,
+            min_prefix_length: Integer
+          }
+
+        class BetaIPAllowlistRangeTooBroadErrorDetails < Anthropic::Internal::Type::BaseModel
+          attr_accessor error_code: :ip_allowlist_range_too_broad
+
+          attr_accessor ip_range: String
+
+          attr_accessor min_prefix_length: Integer
+
+          def initialize: (
+            ip_range: String,
+            min_prefix_length: Integer,
+            ?error_code: :ip_allowlist_range_too_broad
+          ) -> void
+
+          def to_hash: -> {
+            error_code: :ip_allowlist_range_too_broad,
+            ip_range: String,
+            min_prefix_length: Integer
+          }
+        end
+      end
+    end
+  end
+end

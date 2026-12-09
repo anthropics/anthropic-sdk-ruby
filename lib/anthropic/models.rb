@@ -142,6 +142,10 @@ module Anthropic
 
   BetaInvalidRequestErrorObject = Anthropic::Models::BetaInvalidRequestErrorObject
 
+  BetaIPNotInAllowedRangeError = Anthropic::Models::BetaIPNotInAllowedRangeError
+
+  BetaIPNotInAllowedRangeErrorDetails = Anthropic::Models::BetaIPNotInAllowedRangeErrorDetails
+
   BetaMonetaryAmount = Anthropic::Models::BetaMonetaryAmount
 
   BetaNotFoundError = Anthropic::Models::BetaNotFoundError

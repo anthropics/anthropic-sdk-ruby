@@ -37,6 +37,9 @@ module Anthropic
         # @return [Anthropic::Resources::Beta::Organization::ComplianceSettings]
         attr_reader :compliance_settings
 
+        # @return [Anthropic::Resources::Beta::Organization::IPAllowlist]
+        attr_reader :ip_allowlist
+
         # @return [Anthropic::Resources::Beta::Organization::Analytics]
         attr_reader :analytics
 
@@ -114,6 +117,7 @@ module Anthropic
           @workspaces = Anthropic::Resources::Beta::Organization::Workspaces.new(client: client)
           @rate_limits = Anthropic::Resources::Beta::Organization::RateLimits.new(client: client)
           @compliance_settings = Anthropic::Resources::Beta::Organization::ComplianceSettings.new(client: client)
+          @ip_allowlist = Anthropic::Resources::Beta::Organization::IPAllowlist.new(client: client)
           @analytics = Anthropic::Resources::Beta::Organization::Analytics.new(client: client)
           @spend_limits = Anthropic::Resources::Beta::Organization::SpendLimits.new(client: client)
           @rbac_groups = Anthropic::Resources::Beta::Organization::RBACGroups.new(client: client)

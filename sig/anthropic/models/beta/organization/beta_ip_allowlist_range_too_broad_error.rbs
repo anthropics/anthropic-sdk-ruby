@@ -1,0 +1,13 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        class BetaIPAllowlistRangeTooBroadError < Anthropic::Errors::BadRequestError
+          def error_code: -> :ip_allowlist_range_too_broad
+
+          def details: -> Anthropic::Beta::Organization::BetaIPAllowlistRangeTooBroadErrorDetails
+        end
+      end
+    end
+  end
+end

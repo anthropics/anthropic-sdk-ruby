@@ -1,0 +1,17 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_ip_allowlist_enforcement_disabled = { type: :disabled }
+
+        class BetaIPAllowlistEnforcementDisabled < Anthropic::Internal::Type::BaseModel
+          attr_accessor type: :disabled
+
+          def initialize: (?type: :disabled) -> void
+
+          def to_hash: -> { type: :disabled }
+        end
+      end
+    end
+  end
+end

@@ -1,0 +1,40 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_ip_allowlist_admin_access =
+          Anthropic::Beta::Organization::BetaIPAllowlistAdminAccessAnyAddress
+          | Anthropic::Beta::Organization::BetaIPAllowlistAdminAccessListedAddressesOnly
+
+        module BetaIPAllowlistAdminAccess
+          extend Anthropic::Internal::Type::Union
+
+          type type_ = :any_address | :listed_addresses_only
+
+          module Type
+            extend Anthropic::Internal::Type::Enum
+
+            ANY_ADDRESS: :any_address
+            LISTED_ADDRESSES_ONLY: :listed_addresses_only
+
+            def self?.values: -> ::Array[Anthropic::Models::Beta::Organization::BetaIPAllowlistAdminAccess::type_]
+          end
+
+          def self?.variants: -> ::Array[Anthropic::Models::Beta::Organization::beta_ip_allowlist_admin_access]
+
+          def self.new:
+            (
+              type: :any_address | "any_address"
+            ) -> Anthropic::Beta::Organization::BetaIPAllowlistAdminAccessAnyAddress
+            | (
+              type: :listed_addresses_only | "listed_addresses_only"
+            ) -> Anthropic::Beta::Organization::BetaIPAllowlistAdminAccessListedAddressesOnly
+            | (
+              type: Anthropic::Models::Beta::Organization::BetaIPAllowlistAdminAccess::type_
+              | String
+            ) -> Anthropic::Models::Beta::Organization::beta_ip_allowlist_admin_access
+        end
+      end
+    end
+  end
+end

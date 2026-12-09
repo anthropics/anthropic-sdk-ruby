@@ -121,6 +121,8 @@ module Anthropic
 
       variant const: -> { Anthropic::Models::AnthropicBeta::CE_USER_MANAGEMENT_2026_07_13 }
 
+      variant const: -> { Anthropic::Models::AnthropicBeta::ADMIN_IP_ALLOWLIST_2026_10_22 }
+
       variant const: -> { Anthropic::Models::AnthropicBeta::CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06 }
 
       variant const: -> { Anthropic::Models::AnthropicBeta::CE_CONNECTORS_2026_09_16 }
@@ -214,6 +216,7 @@ module Anthropic
       CACHE_DIAGNOSIS_2026_04_07 = :"cache-diagnosis-2026-04-07"
       # @deprecated This value is no longer needed. Remove it from your requests.
       CE_USER_MANAGEMENT_2026_07_13 = :"ce-user-management-2026-07-13"
+      ADMIN_IP_ALLOWLIST_2026_10_22 = :"admin-ip-allowlist-2026-10-22"
       CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06 = :"ce-claude-code-managed-settings-2026-10-06"
       CE_CONNECTORS_2026_09_16 = :"ce-connectors-2026-09-16"
       EFS_2026_10_01 = :"efs-2026-10-01"

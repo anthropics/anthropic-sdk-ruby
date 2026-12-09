@@ -1,0 +1,13 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        class BetaIPAllowlistTooManyChangesError < Anthropic::Errors::BadRequestError
+          def error_code: -> :ip_allowlist_too_many_changes
+
+          def details: -> Anthropic::Beta::Organization::BetaIPAllowlistTooManyChangesErrorDetails
+        end
+      end
+    end
+  end
+end
