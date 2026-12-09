@@ -81,7 +81,7 @@ module Anthropic
 
           # Number of distinct users who used the connector on the requested day, or, in
           # date-range mode, over the requested window — recomputed as an exact distinct
-          # count over the window's per-member daily rows, never a sum of per-day values.
+          # count over the window, never a sum of per-day values.
           sig { returns(Integer) }
           attr_accessor :distinct_user_count
 
@@ -271,7 +271,7 @@ module Anthropic
             cowork_metrics:,
             # Number of distinct users who used the connector on the requested day, or, in
             # date-range mode, over the requested window — recomputed as an exact distinct
-            # count over the window's per-member daily rows, never a sum of per-day values.
+            # count over the window, never a sum of per-day values.
             distinct_user_count:,
             # Number of distinct users whose use of this connector on the requested day ran on
             # their own individual credential, connected through their own consent flow.

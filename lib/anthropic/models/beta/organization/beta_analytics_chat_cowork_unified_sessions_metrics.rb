@@ -37,8 +37,8 @@ module Anthropic
 
           # @!attribute distinct_connectors_used_count
           #   Same measure as `cowork_metrics.distinct_connectors_used_count`, for activity
-          #   recorded while members had Chat and Cowork unified turned on. Approximate (HLL,
-          #   typical error <2%) in date-range mode. Null on aggregated rows where a distinct
+          #   recorded while members had Chat and Cowork unified turned on. Approximate
+          #   (typical error <2%) in date-range mode. Null on aggregated rows where a distinct
           #   count cannot be computed.
           #
           #   @return [Integer, nil]
@@ -46,8 +46,8 @@ module Anthropic
 
           # @!attribute distinct_plugins_used_count
           #   Same measure as `cowork_metrics.distinct_plugins_used_count`, for activity
-          #   recorded while members had Chat and Cowork unified turned on. Approximate (HLL,
-          #   typical error <2%) in date-range mode. Null on aggregated rows where a distinct
+          #   recorded while members had Chat and Cowork unified turned on. Approximate
+          #   (typical error <2%) in date-range mode. Null on aggregated rows where a distinct
           #   count cannot be computed.
           #
           #   @return [Integer, nil]
@@ -55,17 +55,17 @@ module Anthropic
 
           # @!attribute distinct_session_count
           #   Same measure as `cowork_metrics.distinct_session_count`, for activity recorded
-          #   while members had Chat and Cowork unified turned on. Approximate (HLL, typical
-          #   error <2%) in date-range mode. Null on aggregated rows where a distinct count
-          #   cannot be computed.
+          #   while members had Chat and Cowork unified turned on. Approximate (typical error
+          #   <2%) in date-range mode. Null on aggregated rows where a distinct count cannot
+          #   be computed.
           #
           #   @return [Integer, nil]
           required :distinct_session_count, Integer, nil?: true
 
           # @!attribute distinct_skills_used_count
           #   Same measure as `cowork_metrics.distinct_skills_used_count`, for activity
-          #   recorded while members had Chat and Cowork unified turned on. Approximate (HLL,
-          #   typical error <2%) in date-range mode. Null on aggregated rows where a distinct
+          #   recorded while members had Chat and Cowork unified turned on. Approximate
+          #   (typical error <2%) in date-range mode. Null on aggregated rows where a distinct
           #   count cannot be computed.
           #
           #   @return [Integer, nil]
@@ -117,8 +117,8 @@ module Anthropic
 
           # @!attribute sessions_with_file_edits_count
           #   Same measure as `cowork_metrics.sessions_with_file_edits_count`, for activity
-          #   recorded while members had Chat and Cowork unified turned on. Approximate (HLL,
-          #   typical error <2%) in date-range mode. Null on aggregated rows where a distinct
+          #   recorded while members had Chat and Cowork unified turned on. Approximate
+          #   (typical error <2%) in date-range mode. Null on aggregated rows where a distinct
           #   count cannot be computed.
           #
           #   @return [Integer, nil]

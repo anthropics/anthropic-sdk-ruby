@@ -80,12 +80,12 @@ module Anthropic
 
         # Number of distinct users who used the skill on the requested day, or, in
         # date-range mode, over the requested window — recomputed as an exact distinct
-        # count over the window's per-member daily rows, never a sum of per-day values. A
-        # skill counts as used only when it is explicitly activated — the model (or the
-        # user, via the skill's slash command) invokes it, reading its instructions into
-        # context as part of that activation. Skills that are merely installed or listed
-        # as available, or whose content reaches the context without an activation
-        # (preloaded, hook-injected, or read as a plain file), are not counted.
+        # count over the window, never a sum of per-day values. A skill counts as used
+        # only when it is explicitly activated — the model (or the user, via the skill's
+        # slash command) invokes it, reading its instructions into context as part of that
+        # activation. Skills that are merely installed or listed as available, or whose
+        # content reaches the context without an activation (preloaded, hook-injected, or
+        # read as a plain file), are not counted.
         sig { returns(Integer) }
         attr_accessor :distinct_user_count
 
@@ -323,12 +323,12 @@ module Anthropic
           currency:,
           # Number of distinct users who used the skill on the requested day, or, in
           # date-range mode, over the requested window — recomputed as an exact distinct
-          # count over the window's per-member daily rows, never a sum of per-day values. A
-          # skill counts as used only when it is explicitly activated — the model (or the
-          # user, via the skill's slash command) invokes it, reading its instructions into
-          # context as part of that activation. Skills that are merely installed or listed
-          # as available, or whose content reaches the context without an activation
-          # (preloaded, hook-injected, or read as a plain file), are not counted.
+          # count over the window, never a sum of per-day values. A skill counts as used
+          # only when it is explicitly activated — the model (or the user, via the skill's
+          # slash command) invokes it, reading its instructions into context as part of that
+          # activation. Skills that are merely installed or listed as available, or whose
+          # content reaches the context without an activation (preloaded, hook-injected, or
+          # read as a plain file), are not counted.
           distinct_user_count:,
           # Distinct accounts that enabled this skill on the requested day (claude.ai only —
           # the skill analog of plugin `install_count`). The count is org-wide: null when

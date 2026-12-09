@@ -13,8 +13,8 @@ module Anthropic
           required :delegation_count, Integer
 
           # @!attribute distinct_session_count
-          #   Number of distinct Claude Science sessions. Approximate (HLL, typical error <2%)
-          #   in date-range mode. Null on aggregated rows where a distinct count cannot be
+          #   Number of distinct Claude Science sessions. Approximate (typical error <2%) in
+          #   date-range mode. Null on aggregated rows where a distinct count cannot be
           #   computed.
           #
           #   @return [Integer, nil]
@@ -47,7 +47,7 @@ module Anthropic
           #
           #   @param delegation_count [Integer] Number of delegations (handoffs to a specialized agent) in Claude Science sessio
           #
-          #   @param distinct_session_count [Integer, nil] Number of distinct Claude Science sessions. Approximate (HLL, typical error <2%)
+          #   @param distinct_session_count [Integer, nil] Number of distinct Claude Science sessions. Approximate (typical error <2%) in d
           #
           #   @param message_count [Integer] Number of messages sent in Claude Science sessions
           #

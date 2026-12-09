@@ -10,9 +10,9 @@ module Anthropic
         #   skill's slash command) invokes it, reading its instructions into context as part
         #   of that activation. Skills that are merely installed or listed as available, or
         #   whose content reaches the context without an activation (preloaded,
-        #   hook-injected, or read as a plain file), are not counted. Approximate (HLL,
-        #   typical error <2%) in date-range mode. Null on aggregated rows where a distinct
-        #   count cannot be computed.
+        #   hook-injected, or read as a plain file), are not counted. Approximate (typical
+        #   error <2%) in date-range mode. Null on aggregated rows where a distinct count
+        #   cannot be computed.
         #
         #   @return [Integer, nil]
         required :distinct_conversation_skill_used_count, Integer, nil?: true

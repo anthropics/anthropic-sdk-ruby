@@ -24,8 +24,8 @@ module Anthropic
 
           # @!attribute distinct_connectors_used_count
           #   Same measure as `chat_metrics.distinct_connectors_used_count`, for activity
-          #   recorded while members had Chat and Cowork unified turned on. Approximate (HLL,
-          #   typical error <2%) in date-range mode. Null on aggregated rows where a distinct
+          #   recorded while members had Chat and Cowork unified turned on. Approximate
+          #   (typical error <2%) in date-range mode. Null on aggregated rows where a distinct
           #   count cannot be computed.
           #
           #   @return [Integer, nil]
@@ -34,8 +34,8 @@ module Anthropic
           # @!attribute distinct_conversation_count
           #   Number of distinct chat conversations the user participated in while they had
           #   Chat and Cowork unified turned on. A chat can be left out on a day when all its
-          #   messages count in `sessions.message_count`. Approximate (HLL, typical error <2%)
-          #   in date-range mode. Null on aggregated rows where a distinct count cannot be
+          #   messages count in `sessions.message_count`. Approximate (typical error <2%) in
+          #   date-range mode. Null on aggregated rows where a distinct count cannot be
           #   computed.
           #
           #   @return [Integer, nil]
@@ -46,8 +46,8 @@ module Anthropic
           #   unified turned on, such as files they upload and images Claude's tools return
           #   while it works. Unlike `chat_metrics.distinct_files_uploaded_count`, it often
           #   includes files Claude delivers to them in Chat. Long text pasted into Chat
-          #   usually counts as one file. Approximate (HLL, typical error <2%) in date-range
-          #   mode. Null on aggregated rows where a distinct count cannot be computed.
+          #   usually counts as one file. Approximate (typical error <2%) in date-range mode.
+          #   Null on aggregated rows where a distinct count cannot be computed.
           #
           #   @return [Integer, nil]
           required :distinct_files_uploaded_count, Integer, nil?: true
@@ -64,8 +64,8 @@ module Anthropic
 
           # @!attribute distinct_projects_used_count
           #   Same measure as `chat_metrics.distinct_projects_used_count`, for activity
-          #   recorded while members had Chat and Cowork unified turned on. Approximate (HLL,
-          #   typical error <2%) in date-range mode. Null on aggregated rows where a distinct
+          #   recorded while members had Chat and Cowork unified turned on. Approximate
+          #   (typical error <2%) in date-range mode. Null on aggregated rows where a distinct
           #   count cannot be computed.
           #
           #   @return [Integer, nil]
@@ -79,9 +79,9 @@ module Anthropic
 
           # @!attribute distinct_skills_used_count
           #   Same measure as `chat_metrics.distinct_skills_used_count`, for activity recorded
-          #   while members had Chat and Cowork unified turned on. Approximate (HLL, typical
-          #   error <2%) in date-range mode. Null on aggregated rows where a distinct count
-          #   cannot be computed.
+          #   while members had Chat and Cowork unified turned on. Approximate (typical error
+          #   <2%) in date-range mode. Null on aggregated rows where a distinct count cannot
+          #   be computed.
           #
           #   @return [Integer, nil]
           required :distinct_skills_used_count, Integer, nil?: true

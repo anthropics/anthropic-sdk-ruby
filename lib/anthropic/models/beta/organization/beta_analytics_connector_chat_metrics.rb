@@ -7,8 +7,8 @@ module Anthropic
         class BetaAnalyticsConnectorChatMetrics < Anthropic::Internal::Type::BaseModel
           # @!attribute distinct_conversation_connector_used_count
           #   Number of distinct conversations in which the connector was used. Approximate
-          #   (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a
-          #   distinct count cannot be computed.
+          #   (typical error <2%) in date-range mode. Null on aggregated rows where a distinct
+          #   count cannot be computed.
           #
           #   @return [Integer, nil]
           required :distinct_conversation_connector_used_count, Integer, nil?: true
@@ -20,7 +20,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaAnalyticsConnectorChatMetrics} for
           #   more details.
           #
-          #   @param distinct_conversation_connector_used_count [Integer, nil] Number of distinct conversations in which the connector was used. Approximate (H
+          #   @param distinct_conversation_connector_used_count [Integer, nil] Number of distinct conversations in which the connector was used. Approximate (t
         end
       end
     end
