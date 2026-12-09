@@ -65,6 +65,10 @@ end
 
 norm_lines = %w[tr -- \n \0].shelljoin
 
+# `stree` would start a thread per CPU core in every process that `xargs` starts: thousands on a large machine.
+# One thread is as fast, because a Ruby process runs Ruby code in one thread at a time.
+stree = ["ruby", "-retc", "-e", "def Etc.nprocessors = 1; load(Gem.bin_path('syntax_tree', 'stree'))", "--"]
+
 desc("Format `*.rb`")
 multitask(:"format:rb") do
   # while `syntax_tree` is much faster than `rubocop`, `rubocop` is the only formatter with full syntax support
@@ -78,7 +82,7 @@ end
 desc("Format `*.rbi`")
 multitask(:"format:rbi") do
   files = filtered["rbi", %w[./rbi]]
-  fmt = xargs + %w[stree write --]
+  fmt = xargs + stree + %w[write --]
   sh(ruby_opt, "#{files.shelljoin} | #{norm_lines} | #{fmt.shelljoin}")
 end
 
@@ -94,7 +98,7 @@ multitask(:"format:rbs") do
   sed = xargs + [sed_bin, "-E", *inplace, "-e"]
   # annotate unprocessable aliases with a unique comment
   pre = sed + ["s/(class|module) ([^ ]+) = (.+$)/# \\1 #{uuid}\\n\\2: \\3/", "--"]
-  fmt = xargs + %w[stree write --plugin=rbs --]
+  fmt = xargs + stree + %w[write --plugin=rbs --]
   # remove the unique comment and unprocessable aliases to type aliases
   subst = <<~SED
     s/# (class|module) #{uuid}/\\1/
