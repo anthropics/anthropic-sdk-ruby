@@ -53,6 +53,7 @@ module Anthropic
             FRONTIER_LLM = :frontier_llm
             REASONING_EXTRACTION = :reasoning_extraction
             GENERAL_HARMS = :general_harms
+            CRYPTANALYSIS = :cryptanalysis
 
             # @!method self.values
             #   @return [Array<Symbol>]
