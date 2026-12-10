@@ -14,9 +14,16 @@ module Anthropic
             )
           end
 
-        # ID of the agent that triggered the event.
+        # @deprecated Use the field named for the event's resource instead, such as `session_id` on a
+        # session event.
+        #
+        # ID of the resource named by the prefix of `type`.
         sig { returns(String) }
         attr_accessor :id
+
+        # ID of the agent that triggered the event.
+        sig { returns(String) }
+        attr_accessor :agent_id
 
         sig { returns(String) }
         attr_accessor :organization_id
@@ -30,14 +37,17 @@ module Anthropic
         sig do
           params(
             id: String,
+            agent_id: String,
             organization_id: String,
             workspace_id: String,
             type: Symbol
           ).returns(T.attached_class)
         end
         def self.new(
-          # ID of the agent that triggered the event.
+          # ID of the resource named by the prefix of `type`.
           id:,
+          # ID of the agent that triggered the event.
+          agent_id:,
           organization_id:,
           workspace_id:,
           type: :"agent.deleted"
@@ -48,6 +58,7 @@ module Anthropic
           override.returns(
             {
               id: String,
+              agent_id: String,
               organization_id: String,
               type: Symbol,
               workspace_id: String

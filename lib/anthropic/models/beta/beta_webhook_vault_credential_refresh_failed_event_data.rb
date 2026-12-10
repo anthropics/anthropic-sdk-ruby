@@ -5,7 +5,10 @@ module Anthropic
     module Beta
       class BetaWebhookVaultCredentialRefreshFailedEventData < Anthropic::Internal::Type::BaseModel
         # @!attribute id
-        #   ID of the vault credential that triggered the event.
+        #   @deprecated Use the field named for the event's resource instead, such as `session_id` on a
+        #   session event.
+        #
+        #   ID of the resource named by the prefix of `type`.
         #
         #   @return [String]
         required :id, String
@@ -20,6 +23,12 @@ module Anthropic
         #   @return [Symbol, :"vault_credential.refresh_failed"]
         required :type, const: :"vault_credential.refresh_failed"
 
+        # @!attribute vault_credential_id
+        #   ID of the vault credential that triggered the event.
+        #
+        #   @return [String]
+        required :vault_credential_id, String
+
         # @!attribute vault_id
         #   ID of the vault that owns this credential.
         #
@@ -31,10 +40,12 @@ module Anthropic
         #   @return [String]
         required :workspace_id, String
 
-        # @!method initialize(id:, organization_id:, vault_id:, workspace_id:, type: :"vault_credential.refresh_failed")
-        #   @param id [String] ID of the vault credential that triggered the event.
+        # @!method initialize(id:, organization_id:, vault_credential_id:, vault_id:, workspace_id:, type: :"vault_credential.refresh_failed")
+        #   @param id [String] ID of the resource named by the prefix of `type`.
         #
         #   @param organization_id [String]
+        #
+        #   @param vault_credential_id [String] ID of the vault credential that triggered the event.
         #
         #   @param vault_id [String] ID of the vault that owns this credential.
         #

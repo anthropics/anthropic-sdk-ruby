@@ -7,6 +7,7 @@ module Anthropic
         {
           id: String,
           organization_id: String,
+          session_id: String,
           session_thread_id: String,
           type: :"session.thread_terminated",
           workspace_id: String
@@ -17,6 +18,8 @@ module Anthropic
 
         attr_accessor organization_id: String
 
+        attr_accessor session_id: String
+
         attr_accessor session_thread_id: String
 
         attr_accessor type: :"session.thread_terminated"
@@ -26,6 +29,7 @@ module Anthropic
         def initialize: (
           id: String,
           organization_id: String,
+          session_id: String,
           session_thread_id: String,
           workspace_id: String,
           ?type: :"session.thread_terminated"
@@ -34,6 +38,7 @@ module Anthropic
         def to_hash: -> {
           id: String,
           organization_id: String,
+          session_id: String,
           session_thread_id: String,
           type: :"session.thread_terminated",
           workspace_id: String

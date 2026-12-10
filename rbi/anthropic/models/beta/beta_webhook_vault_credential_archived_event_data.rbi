@@ -15,7 +15,10 @@ module Anthropic
             )
           end
 
-        # ID of the vault credential that triggered the event.
+        # @deprecated Use the field named for the event's resource instead, such as `session_id` on a
+        # session event.
+        #
+        # ID of the resource named by the prefix of `type`.
         sig { returns(String) }
         attr_accessor :id
 
@@ -24,6 +27,10 @@ module Anthropic
 
         sig { returns(Symbol) }
         attr_accessor :type
+
+        # ID of the vault credential that triggered the event.
+        sig { returns(String) }
+        attr_accessor :vault_credential_id
 
         # ID of the vault that owns this credential.
         sig { returns(String) }
@@ -36,15 +43,18 @@ module Anthropic
           params(
             id: String,
             organization_id: String,
+            vault_credential_id: String,
             vault_id: String,
             workspace_id: String,
             type: Symbol
           ).returns(T.attached_class)
         end
         def self.new(
-          # ID of the vault credential that triggered the event.
+          # ID of the resource named by the prefix of `type`.
           id:,
           organization_id:,
+          # ID of the vault credential that triggered the event.
+          vault_credential_id:,
           # ID of the vault that owns this credential.
           vault_id:,
           workspace_id:,
@@ -58,6 +68,7 @@ module Anthropic
               id: String,
               organization_id: String,
               type: Symbol,
+              vault_credential_id: String,
               vault_id: String,
               workspace_id: String
             }

@@ -5,11 +5,20 @@ module Anthropic
     module Beta
       class BetaWebhookExternalStorageRecoveredEventData < Anthropic::Internal::Type::BaseModel
         # @!attribute id
+        #   @deprecated Use the field named for the event's resource instead, such as `session_id` on a
+        #   session event.
+        #
+        #   ID of the resource named by the prefix of `type`.
+        #
+        #   @return [String]
+        required :id, String
+
+        # @!attribute external_storage_id
         #   ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check
         #   or passes it again.
         #
         #   @return [String]
-        required :id, String
+        required :external_storage_id, String
 
         # @!attribute organization_id
         #
@@ -21,12 +30,14 @@ module Anthropic
         #   @return [Symbol, :"external_storage.recovered"]
         required :type, const: :"external_storage.recovered"
 
-        # @!method initialize(id:, organization_id:, type: :"external_storage.recovered")
+        # @!method initialize(id:, external_storage_id:, organization_id:, type: :"external_storage.recovered")
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaWebhookExternalStorageRecoveredEventData} for more
         #   details.
         #
-        #   @param id [String] ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check…
+        #   @param id [String] ID of the resource named by the prefix of `type`.
+        #
+        #   @param external_storage_id [String] ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check…
         #
         #   @param organization_id [String]
         #

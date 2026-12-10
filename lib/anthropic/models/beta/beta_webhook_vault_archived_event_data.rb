@@ -5,7 +5,10 @@ module Anthropic
     module Beta
       class BetaWebhookVaultArchivedEventData < Anthropic::Internal::Type::BaseModel
         # @!attribute id
-        #   ID of the vault that triggered the event.
+        #   @deprecated Use the field named for the event's resource instead, such as `session_id` on a
+        #   session event.
+        #
+        #   ID of the resource named by the prefix of `type`.
         #
         #   @return [String]
         required :id, String
@@ -20,15 +23,23 @@ module Anthropic
         #   @return [Symbol, :"vault.archived"]
         required :type, const: :"vault.archived"
 
+        # @!attribute vault_id
+        #   ID of the vault that triggered the event.
+        #
+        #   @return [String]
+        required :vault_id, String
+
         # @!attribute workspace_id
         #
         #   @return [String]
         required :workspace_id, String
 
-        # @!method initialize(id:, organization_id:, workspace_id:, type: :"vault.archived")
-        #   @param id [String] ID of the vault that triggered the event.
+        # @!method initialize(id:, organization_id:, vault_id:, workspace_id:, type: :"vault.archived")
+        #   @param id [String] ID of the resource named by the prefix of `type`.
         #
         #   @param organization_id [String]
+        #
+        #   @param vault_id [String] ID of the vault that triggered the event.
         #
         #   @param workspace_id [String]
         #

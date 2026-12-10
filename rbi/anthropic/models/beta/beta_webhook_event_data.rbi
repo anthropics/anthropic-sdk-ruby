@@ -356,24 +356,55 @@ module Anthropic
             type: Anthropic::Beta::BetaWebhookEventData::Type::OrSymbol,
             id: String,
             organization_id: String,
+            session_id: String,
             workspace_id: String,
             session_thread_id: String,
             vault_id: String,
-            enforcement_action_id: String
+            vault_credential_id: String,
+            agent_id: String,
+            deployment_id: String,
+            deployment_run_id: String,
+            environment_id: String,
+            memory_store_id: String,
+            enforcement_action_id: String,
+            user_profile_id: String,
+            external_key_id: String,
+            external_storage_id: String
           ).returns(Anthropic::Beta::BetaWebhookEventData::Variants)
         end
         def self.new(
           type:,
-          # ID of the session that triggered the event.
+          # ID of the resource named by the prefix of `type`.
           id:,
           organization_id:,
+          # ID of the session that triggered the event.
+          session_id: nil,
           workspace_id: nil,
           # ID of the session thread this event refers to.
           session_thread_id: nil,
-          # ID of the vault that owns this credential.
+          # ID of the vault that triggered the event.
           vault_id: nil,
+          # ID of the vault credential that triggered the event.
+          vault_credential_id: nil,
+          # ID of the agent that triggered the event.
+          agent_id: nil,
+          # ID of the deployment that triggered the event.
+          deployment_id: nil,
+          # ID of the deployment run that triggered the event.
+          deployment_run_id: nil,
+          # ID of the environment that triggered the event.
+          environment_id: nil,
+          # ID of the memory store that triggered the event.
+          memory_store_id: nil,
           # ID (`enac_...`) of the enforcement action that was opened or resolved.
-          enforcement_action_id: nil
+          enforcement_action_id: nil,
+          # ID of the user profile the enforcement action is on.
+          user_profile_id: nil,
+          # ID (`ekey_...`) of the external key that stopped working or works again.
+          external_key_id: nil,
+          # ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check
+          # or passes it again.
+          external_storage_id: nil
         )
         end
       end

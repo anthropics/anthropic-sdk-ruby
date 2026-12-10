@@ -15,7 +15,10 @@ module Anthropic
             )
           end
 
-        # ID of the user profile that triggered the event.
+        # @deprecated Use the field named for the event's resource instead, such as `session_id` on a
+        # session event.
+        #
+        # ID of the resource named by the prefix of `type`.
         sig { returns(String) }
         attr_accessor :id
 
@@ -25,22 +28,36 @@ module Anthropic
         sig { returns(Symbol) }
         attr_accessor :type
 
+        # ID of the user profile that triggered the event.
+        sig { returns(String) }
+        attr_accessor :user_profile_id
+
         sig do
-          params(id: String, organization_id: String, type: Symbol).returns(
-            T.attached_class
-          )
+          params(
+            id: String,
+            organization_id: String,
+            user_profile_id: String,
+            type: Symbol
+          ).returns(T.attached_class)
         end
         def self.new(
-          # ID of the user profile that triggered the event.
+          # ID of the resource named by the prefix of `type`.
           id:,
           organization_id:,
+          # ID of the user profile that triggered the event.
+          user_profile_id:,
           type: :"user_profile.program_status_updated"
         )
         end
 
         sig do
           override.returns(
-            { id: String, organization_id: String, type: Symbol }
+            {
+              id: String,
+              organization_id: String,
+              type: Symbol,
+              user_profile_id: String
+            }
           )
         end
         def to_hash

@@ -6,6 +6,7 @@ module Anthropic
       type beta_webhook_environment_deleted_event_data =
         {
           id: String,
+          environment_id: String,
           organization_id: String,
           type: :"environment.deleted",
           workspace_id: String
@@ -13,6 +14,8 @@ module Anthropic
 
       class BetaWebhookEnvironmentDeletedEventData < Anthropic::Internal::Type::BaseModel
         attr_accessor id: String
+
+        attr_accessor environment_id: String
 
         attr_accessor organization_id: String
 
@@ -22,6 +25,7 @@ module Anthropic
 
         def initialize: (
           id: String,
+          environment_id: String,
           organization_id: String,
           workspace_id: String,
           ?type: :"environment.deleted"
@@ -29,6 +33,7 @@ module Anthropic
 
         def to_hash: -> {
           id: String,
+          environment_id: String,
           organization_id: String,
           type: :"environment.deleted",
           workspace_id: String
