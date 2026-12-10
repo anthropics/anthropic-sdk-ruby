@@ -3,7 +3,12 @@ module Anthropic
     module Beta
       module Organization
         type beta_telemetry_destination_delivery_health =
-          { last_error: String?, last_error_at: Time?, last_success_at: Time? }
+          {
+            last_error: String?,
+            last_error_at: Time?,
+            last_success_at: Time?,
+            traces: Anthropic::Beta::Organization::BetaTelemetryDestinationSignalDeliveryHealth
+          }
 
         class BetaTelemetryDestinationDeliveryHealth < Anthropic::Internal::Type::BaseModel
           attr_accessor last_error: String?
@@ -12,16 +17,20 @@ module Anthropic
 
           attr_accessor last_success_at: Time?
 
+          attr_accessor traces: Anthropic::Beta::Organization::BetaTelemetryDestinationSignalDeliveryHealth
+
           def initialize: (
             last_error: String?,
             last_error_at: Time?,
-            last_success_at: Time?
+            last_success_at: Time?,
+            traces: Anthropic::Beta::Organization::BetaTelemetryDestinationSignalDeliveryHealth
           ) -> void
 
           def to_hash: -> {
             last_error: String?,
             last_error_at: Time?,
-            last_success_at: Time?
+            last_success_at: Time?,
+            traces: Anthropic::Beta::Organization::BetaTelemetryDestinationSignalDeliveryHealth
           }
         end
       end

@@ -6,6 +6,8 @@ module Anthropic
       module Organization
         class BetaTelemetryDestinationDeliveryHealth < Anthropic::Internal::Type::BaseModel
           # @!attribute last_error
+          #   Deprecated: read `delivery_health.traces.last_error` instead.
+          #
           #   A message that describes the most recent failed delivery to the destination, or
           #   `null` if no delivery has failed yet.
           #
@@ -28,6 +30,8 @@ module Anthropic
           required :last_error, String, nil?: true
 
           # @!attribute last_error_at
+          #   Deprecated: read `delivery_health.traces.last_error_at` instead.
+          #
           #   Time of the failure that `last_error` describes. Changes together with
           #   `last_error`. Null until a delivery first fails.
           #
@@ -35,13 +39,21 @@ module Anthropic
           required :last_error_at, Time, nil?: true
 
           # @!attribute last_success_at
+          #   Deprecated: read `delivery_health.traces.last_success_at` instead.
+          #
           #   Time of the most recent successful delivery to the destination, or `null` if no
           #   delivery has succeeded yet.
           #
           #   @return [Time, nil]
           required :last_success_at, Time, nil?: true
 
-          # @!method initialize(last_error:, last_error_at:, last_success_at:)
+          # @!attribute traces
+          #   The most recent results of the deliveries of spans to this destination.
+          #
+          #   @return [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationSignalDeliveryHealth]
+          required :traces, -> { Anthropic::Beta::Organization::BetaTelemetryDestinationSignalDeliveryHealth }
+
+          # @!method initialize(last_error:, last_error_at:, last_success_at:, traces:)
           #   The most recent delivery results that the API records for a telemetry
           #   destination.
           #
@@ -57,11 +69,13 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaTelemetryDestinationDeliveryHealth}
           #   for more details.
           #
-          #   @param last_error [String, nil] A message that describes the most recent failed delivery to the destination, or
+          #   @param last_error [String, nil] Deprecated: read `delivery_health.traces.last_error` instead.
           #
-          #   @param last_error_at [Time, nil] Time of the failure that `last_error` describes. Changes together with
+          #   @param last_error_at [Time, nil] Deprecated: read `delivery_health.traces.last_error_at` instead.
           #
-          #   @param last_success_at [Time, nil] Time of the most recent successful delivery to the destination, or `null` if no
+          #   @param last_success_at [Time, nil] Deprecated: read `delivery_health.traces.last_success_at` instead.
+          #
+          #   @param traces [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationSignalDeliveryHealth] The most recent results of the deliveries of spans to this destination.
         end
       end
     end
