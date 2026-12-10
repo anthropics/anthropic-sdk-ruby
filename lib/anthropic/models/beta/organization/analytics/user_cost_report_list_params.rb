@@ -11,8 +11,9 @@ module Anthropic
             include Anthropic::Internal::Type::RequestParameters
 
             # @!attribute starting_at
-            #   Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days
-            #   and no earlier than 2026-01-01T00:00:00Z.
+            #   Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than
+            #   2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days
+            #   before the current UTC day.
             #
             #   @return [Time]
             required :starting_at, Time
@@ -191,7 +192,7 @@ module Anthropic
             #   {Anthropic::Models::Beta::Organization::Analytics::UserCostReportListParams} for
             #   more details.
             #
-            #   @param starting_at [Time] Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days a
+            #   @param starting_at [Time] Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01
             #
             #   @param bucket_width [Symbol, Anthropic::Models::Beta::Organization::Analytics::UserCostReportListParams::BucketWidth, nil] Time-bucket granularity. When set, each row's `starting_at` and `ending_at` are
             #
