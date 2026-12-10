@@ -6,6 +6,8 @@ module Anthropic
       Beta::BetaManagedAgentsEnvironmentNotFoundRunError
 
     module Beta
+      # @deprecated BetaManagedAgentsEnvironmentNotFoundRunError has been renamed to
+      # BetaManagedAgentsEnvironmentNotFoundRunErrorObject
       BetaManagedAgentsEnvironmentNotFoundRunError =
         Anthropic::Models::Beta::BetaManagedAgentsEnvironmentNotFoundRunErrorObject
     end

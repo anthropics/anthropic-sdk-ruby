@@ -195,6 +195,9 @@ module Anthropic
         end
         attr_writer :output_config
 
+        # @deprecated Use `output_config.format` instead. This parameter will be removed in a future
+        # release.
+        #
         # A schema to specify Claude's output format in responses. `output_config.format`
         # replaces this parameter. See
         # [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)

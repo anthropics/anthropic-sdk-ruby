@@ -111,7 +111,7 @@ module Anthropic
         #
         # @param output_config [Anthropic::Models::Beta::BetaOutputConfig] Body param: Configuration options for the model's output, such as the output for
         #
-        # @param output_format [Anthropic::Models::Beta::BetaJSONOutputFormat, nil] Body param: A schema to specify Claude's output format in responses.
+        # @param output_format [Anthropic::Models::Beta::BetaJSONOutputFormat, nil] Deprecated: Use `output_config.format` instead. This parameter will be removed i
         #
         # @param service_tier [Symbol, Anthropic::Models::Beta::MessageCreateParams::ServiceTier] Body param: Determines whether to use priority capacity (if available) or standa
         #
@@ -278,7 +278,7 @@ module Anthropic
         #
         # @param output_config [Anthropic::Models::Beta::BetaOutputConfig] Body param: Configuration options for the model's output, such as the output for
         #
-        # @param output_format [Anthropic::Models::Beta::BetaJSONOutputFormat, nil] Body param: A schema to specify Claude's output format in responses.
+        # @param output_format [Anthropic::Models::Beta::BetaJSONOutputFormat, nil] Deprecated: Use `output_config.format` instead. This parameter will be removed i
         #
         # @param service_tier [Symbol, Anthropic::Models::Beta::MessageCreateParams::ServiceTier] Body param: Determines whether to use priority capacity (if available) or standa
         #
@@ -417,7 +417,7 @@ module Anthropic
         #
         # @param output_config [Anthropic::Models::Beta::BetaOutputConfig] Body param: Configuration options for the model's output, such as the output for
         #
-        # @param output_format [Anthropic::Models::Beta::BetaJSONOutputFormat, nil] Body param: A schema to specify Claude's output format in responses.
+        # @param output_format [Anthropic::Models::Beta::BetaJSONOutputFormat, nil] Deprecated: Use `output_config.format` instead. This parameter will be removed i
         #
         # @param speed [Symbol, Anthropic::Models::Beta::MessageCountTokensParams::Speed, nil] Body param: The inference speed mode for this request. `"fast"` enables high out
         #
@@ -523,7 +523,7 @@ module Anthropic
         #
         # @param output_config [Anthropic::Models::Beta::BetaOutputConfig] Body param: Configuration options for the model's output, such as the output for
         #
-        # @param output_format [Anthropic::Models::Beta::BetaJSONOutputFormat, nil] Body param: A schema to specify Claude's output format in responses.
+        # @param output_format [Anthropic::Models::Beta::BetaJSONOutputFormat, nil] Deprecated: Use `output_config.format` instead. This parameter will be removed i
         #
         # @param service_tier [Symbol, Anthropic::Models::Beta::MessageCreateParams::ServiceTier] Body param: Determines whether to use priority capacity (if available) or standa
         #

@@ -13,6 +13,8 @@ module Anthropic
               )
             end
 
+          # @deprecated Read `delivery_health.traces.last_error` instead.
+          #
           # A message that describes the most recent failed delivery to the destination, or
           # `null` if no delivery has failed yet.
           #
@@ -33,11 +35,15 @@ module Anthropic
           sig { returns(T.nilable(String)) }
           attr_accessor :last_error
 
+          # @deprecated Read `delivery_health.traces.last_error_at` instead.
+          #
           # Time of the failure that `last_error` describes. Changes together with
           # `last_error`. Null until a delivery first fails.
           sig { returns(T.nilable(Time)) }
           attr_accessor :last_error_at
 
+          # @deprecated Read `delivery_health.traces.last_success_at` instead.
+          #
           # Time of the most recent successful delivery to the destination, or `null` if no
           # delivery has succeeded yet.
           sig { returns(T.nilable(Time)) }

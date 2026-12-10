@@ -6,6 +6,8 @@ module Anthropic
       Beta::BetaManagedAgentsSessionCreationRejectedRunError
 
     module Beta
+      # @deprecated BetaManagedAgentsSessionCreationRejectedRunError has been renamed to
+      # BetaManagedAgentsSessionCreationRejectedRunErrorObject
       BetaManagedAgentsSessionCreationRejectedRunError =
         Anthropic::Models::Beta::BetaManagedAgentsSessionCreationRejectedRunErrorObject
     end

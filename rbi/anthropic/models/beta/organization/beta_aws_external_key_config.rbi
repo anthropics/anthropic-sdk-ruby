@@ -25,6 +25,8 @@ module Anthropic
           sig { returns(T.nilable(String)) }
           attr_accessor :region
 
+          # @deprecated Leave this field out.
+          #
           # IAM role ARN. This field is ignored.
           sig { returns(T.nilable(String)) }
           attr_accessor :role_arn

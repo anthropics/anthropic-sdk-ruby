@@ -6,6 +6,8 @@ module Anthropic
       Beta::BetaManagedAgentsWorkspaceArchivedRunError
 
     module Beta
+      # @deprecated BetaManagedAgentsWorkspaceArchivedRunError has been renamed to
+      # BetaManagedAgentsWorkspaceArchivedRunErrorObject
       BetaManagedAgentsWorkspaceArchivedRunError =
         Anthropic::Models::Beta::BetaManagedAgentsWorkspaceArchivedRunErrorObject
     end
