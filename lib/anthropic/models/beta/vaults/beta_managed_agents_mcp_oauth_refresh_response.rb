@@ -21,7 +21,9 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Vaults::BetaManagedAgentsTokenEndpointAuthNoneResponse, Anthropic::Models::Beta::Vaults::BetaManagedAgentsTokenEndpointAuthBasicResponse, Anthropic::Models::Beta::Vaults::BetaManagedAgentsTokenEndpointAuthPostResponse]
           required :token_endpoint_auth,
-                   union: -> { Anthropic::Beta::Vaults::BetaManagedAgentsMCPOAuthRefreshResponse::TokenEndpointAuth }
+                   union: -> {
+                     Anthropic::Beta::Vaults::BetaManagedAgentsMCPOAuthRefreshResponse::TokenEndpointAuth
+                   }
 
           # @!attribute resource
           #   OAuth resource indicator.

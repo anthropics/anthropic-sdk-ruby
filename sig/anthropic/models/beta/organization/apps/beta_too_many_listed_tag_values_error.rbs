@@ -1,0 +1,15 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        module Apps
+          class BetaTooManyListedTagValuesError < Anthropic::Errors::BadRequestError
+            def error_code: -> :too_many_listed_tag_values
+
+            def details: -> Anthropic::Beta::Organization::Apps::BetaTooManyListedTagValuesErrorDetails
+          end
+        end
+      end
+    end
+  end
+end

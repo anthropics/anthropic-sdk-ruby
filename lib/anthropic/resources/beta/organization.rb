@@ -73,6 +73,9 @@ module Anthropic
         # @return [Anthropic::Resources::Beta::Organization::Webhooks]
         attr_reader :webhooks
 
+        # @return [Anthropic::Resources::Beta::Organization::Apps]
+        attr_reader :apps
+
         # @return [Anthropic::Resources::Beta::Organization::ClaudeCode]
         attr_reader :claude_code
 
@@ -116,21 +119,25 @@ module Anthropic
           @users = Anthropic::Resources::Beta::Organization::Users.new(client: client)
           @workspaces = Anthropic::Resources::Beta::Organization::Workspaces.new(client: client)
           @rate_limits = Anthropic::Resources::Beta::Organization::RateLimits.new(client: client)
-          @compliance_settings = Anthropic::Resources::Beta::Organization::ComplianceSettings.new(client: client)
+          @compliance_settings =
+            Anthropic::Resources::Beta::Organization::ComplianceSettings.new(client: client)
           @ip_allowlist = Anthropic::Resources::Beta::Organization::IPAllowlist.new(client: client)
           @analytics = Anthropic::Resources::Beta::Organization::Analytics.new(client: client)
           @spend_limits = Anthropic::Resources::Beta::Organization::SpendLimits.new(client: client)
           @rbac_groups = Anthropic::Resources::Beta::Organization::RBACGroups.new(client: client)
           @rbac_roles = Anthropic::Resources::Beta::Organization::RBACRoles.new(client: client)
           @plugins = Anthropic::Resources::Beta::Organization::Plugins.new(client: client)
-          @plugin_marketplaces = Anthropic::Resources::Beta::Organization::PluginMarketplaces.new(client: client)
+          @plugin_marketplaces =
+            Anthropic::Resources::Beta::Organization::PluginMarketplaces.new(client: client)
           @connectors = Anthropic::Resources::Beta::Organization::Connectors.new(client: client)
-          @connector_requests = Anthropic::Resources::Beta::Organization::ConnectorRequests.new(client: client)
+          @connector_requests =
+            Anthropic::Resources::Beta::Organization::ConnectorRequests.new(client: client)
           @connector_request_blocks =
             Anthropic::Resources::Beta::Organization::ConnectorRequestBlocks.new(client: client)
           @telemetry_destinations =
             Anthropic::Resources::Beta::Organization::TelemetryDestinations.new(client: client)
           @webhooks = Anthropic::Resources::Beta::Organization::Webhooks.new(client: client)
+          @apps = Anthropic::Resources::Beta::Organization::Apps.new(client: client)
           @claude_code = Anthropic::Resources::Beta::Organization::ClaudeCode.new(client: client)
           @claude_tag = Anthropic::Resources::Beta::Organization::ClaudeTag.new(client: client)
         end

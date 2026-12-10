@@ -19,7 +19,11 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserMessageEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserInterruptEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolResultEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams>]
           required :events,
-                   -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Sessions::BetaManagedAgentsEventParams] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       union: Anthropic::Beta::Sessions::BetaManagedAgentsEventParams
+                     ]
+                   }
 
           # @!attribute betas
           #   This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this

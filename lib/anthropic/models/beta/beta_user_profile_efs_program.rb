@@ -13,7 +13,8 @@ module Anthropic
         #   inactive. Anthropic may add features; ignore a key you do not recognize.
         #
         #   @return [Hash{Symbol=>Anthropic::Models::Beta::BetaUserProfileEfsFeature}]
-        required :features, -> { Anthropic::Internal::Type::HashOf[Anthropic::Beta::BetaUserProfileEfsFeature] }
+        required :features,
+                 -> { Anthropic::Internal::Type::HashOf[Anthropic::Beta::BetaUserProfileEfsFeature] }
 
         # @!attribute status
         #   Anthropic's decision on the entity the profile represents: `pending` while it is

@@ -43,7 +43,8 @@ module Anthropic
           #   KMS provider identity and auth coordinates.
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaAWSExternalKeyConfig, Anthropic::Models::Beta::Organization::BetaGCPExternalKeyConfig, Anthropic::Models::Beta::Organization::BetaAzureExternalKeyConfig]
-          required :provider_config, union: -> { Anthropic::Beta::Organization::BetaExternalKey::ProviderConfig }
+          required :provider_config,
+                   union: -> { Anthropic::Beta::Organization::BetaExternalKey::ProviderConfig }
 
           # @!attribute type
           #

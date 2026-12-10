@@ -42,9 +42,7 @@ module Anthropic
           headers: {
             "content-type" => "multipart/form-data",
             **parsed.slice(*header_params.keys)
-          }.transform_keys(
-            header_params
-          ),
+          }.transform_keys(header_params),
           body: parsed.except(*header_params.keys),
           model: Anthropic::Skill,
           options: options

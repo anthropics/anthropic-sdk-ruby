@@ -10,6 +10,7 @@ module Anthropic
               actor_types: ::Array[Anthropic::Models::Beta::Organization::beta_analytics_actor_type]?,
               agent_ids: ::Array[String]?,
               api_key_ids: ::Array[String]?,
+              claude_project_ids: ::Array[String]?,
               claude_tag_categories: ::Array[Anthropic::Models::Beta::Organization::beta_analytics_claude_tag_category]?,
               claude_tag_user_ids: ::Array[String]?,
               context_windows: ::Array[Anthropic::Models::Beta::Organization::beta_analytics_context_window]?,
@@ -17,7 +18,7 @@ module Anthropic
               ending_at: Time?,
               environment_ids: ::Array[String]?,
               exclude_deleted_users: bool,
-              group_by: ::Array[Anthropic::Models::Beta::Organization::Analytics::beta_analytics_usage_group_by]?,
+              group_by: ::Array[Anthropic::Models::Beta::Organization::Analytics::UsageListParams::group_by]?,
               inference_geos: ::Array[Anthropic::Models::Beta::Organization::beta_analytics_inference_geo_filter]?,
               limit: Integer,
               models: ::Array[String]?,
@@ -31,6 +32,7 @@ module Anthropic
               session_ids: ::Array[String]?,
               slack_channel_ids: ::Array[String]?,
               speeds: ::Array[Anthropic::Models::Beta::Organization::beta_analytics_speed]?,
+              tags: Anthropic::Beta::Organization::Analytics::UsageListParams::Tags,
               time_bucket_width: Anthropic::Models::Beta::Organization::beta_analytics_time_bucket_width?,
               user_profile_ids: ::Array[String]?,
               workspace_ids: ::Array[String]?,
@@ -52,6 +54,8 @@ module Anthropic
 
             attr_accessor api_key_ids: ::Array[String]?
 
+            attr_accessor claude_project_ids: ::Array[String]?
+
             attr_accessor claude_tag_categories: ::Array[Anthropic::Models::Beta::Organization::beta_analytics_claude_tag_category]?
 
             attr_accessor claude_tag_user_ids: ::Array[String]?
@@ -68,7 +72,7 @@ module Anthropic
 
             def exclude_deleted_users=: (bool) -> bool
 
-            attr_accessor group_by: ::Array[Anthropic::Models::Beta::Organization::Analytics::beta_analytics_usage_group_by]?
+            attr_accessor group_by: ::Array[Anthropic::Models::Beta::Organization::Analytics::UsageListParams::group_by]?
 
             attr_accessor inference_geos: ::Array[Anthropic::Models::Beta::Organization::beta_analytics_inference_geo_filter]?
 
@@ -106,6 +110,12 @@ module Anthropic
 
             attr_accessor speeds: ::Array[Anthropic::Models::Beta::Organization::beta_analytics_speed]?
 
+            attr_reader tags: Anthropic::Beta::Organization::Analytics::UsageListParams::Tags?
+
+            def tags=: (
+              Anthropic::Beta::Organization::Analytics::UsageListParams::Tags
+            ) -> Anthropic::Beta::Organization::Analytics::UsageListParams::Tags
+
             attr_accessor time_bucket_width: Anthropic::Models::Beta::Organization::beta_analytics_time_bucket_width?
 
             attr_accessor user_profile_ids: ::Array[String]?
@@ -124,6 +134,7 @@ module Anthropic
               ?actor_types: ::Array[Anthropic::Models::Beta::Organization::beta_analytics_actor_type]?,
               ?agent_ids: ::Array[String]?,
               ?api_key_ids: ::Array[String]?,
+              ?claude_project_ids: ::Array[String]?,
               ?claude_tag_categories: ::Array[Anthropic::Models::Beta::Organization::beta_analytics_claude_tag_category]?,
               ?claude_tag_user_ids: ::Array[String]?,
               ?context_windows: ::Array[Anthropic::Models::Beta::Organization::beta_analytics_context_window]?,
@@ -131,7 +142,7 @@ module Anthropic
               ?ending_at: Time?,
               ?environment_ids: ::Array[String]?,
               ?exclude_deleted_users: bool,
-              ?group_by: ::Array[Anthropic::Models::Beta::Organization::Analytics::beta_analytics_usage_group_by]?,
+              ?group_by: ::Array[Anthropic::Models::Beta::Organization::Analytics::UsageListParams::group_by]?,
               ?inference_geos: ::Array[Anthropic::Models::Beta::Organization::beta_analytics_inference_geo_filter]?,
               ?limit: Integer,
               ?models: ::Array[String]?,
@@ -145,6 +156,7 @@ module Anthropic
               ?session_ids: ::Array[String]?,
               ?slack_channel_ids: ::Array[String]?,
               ?speeds: ::Array[Anthropic::Models::Beta::Organization::beta_analytics_speed]?,
+              ?tags: Anthropic::Beta::Organization::Analytics::UsageListParams::Tags,
               ?time_bucket_width: Anthropic::Models::Beta::Organization::beta_analytics_time_bucket_width?,
               ?user_profile_ids: ::Array[String]?,
               ?workspace_ids: ::Array[String]?,
@@ -158,6 +170,7 @@ module Anthropic
               actor_types: ::Array[Anthropic::Models::Beta::Organization::beta_analytics_actor_type]?,
               agent_ids: ::Array[String]?,
               api_key_ids: ::Array[String]?,
+              claude_project_ids: ::Array[String]?,
               claude_tag_categories: ::Array[Anthropic::Models::Beta::Organization::beta_analytics_claude_tag_category]?,
               claude_tag_user_ids: ::Array[String]?,
               context_windows: ::Array[Anthropic::Models::Beta::Organization::beta_analytics_context_window]?,
@@ -165,7 +178,7 @@ module Anthropic
               ending_at: Time?,
               environment_ids: ::Array[String]?,
               exclude_deleted_users: bool,
-              group_by: ::Array[Anthropic::Models::Beta::Organization::Analytics::beta_analytics_usage_group_by]?,
+              group_by: ::Array[Anthropic::Models::Beta::Organization::Analytics::UsageListParams::group_by]?,
               inference_geos: ::Array[Anthropic::Models::Beta::Organization::beta_analytics_inference_geo_filter]?,
               limit: Integer,
               models: ::Array[String]?,
@@ -179,12 +192,41 @@ module Anthropic
               session_ids: ::Array[String]?,
               slack_channel_ids: ::Array[String]?,
               speeds: ::Array[Anthropic::Models::Beta::Organization::beta_analytics_speed]?,
+              tags: Anthropic::Beta::Organization::Analytics::UsageListParams::Tags,
               time_bucket_width: Anthropic::Models::Beta::Organization::beta_analytics_time_bucket_width?,
               user_profile_ids: ::Array[String]?,
               workspace_ids: ::Array[String]?,
               betas: ::Array[Anthropic::Models::anthropic_beta],
               request_options: Anthropic::RequestOptions
             }
+
+            type group_by =
+              Anthropic::Models::Beta::Organization::Analytics::beta_analytics_usage_group_by
+              | String
+
+            module GroupBy
+              extend Anthropic::Internal::Type::Union
+
+              def self?.variants: -> ::Array[Anthropic::Models::Beta::Organization::Analytics::UsageListParams::group_by]
+            end
+
+            type tags = { claude_project: ::Hash[Symbol, ::Array[String]] }
+
+            class Tags < Anthropic::Internal::Type::BaseModel
+              attr_reader claude_project: ::Hash[Symbol, ::Array[String]]?
+
+              def claude_project=: (
+                ::Hash[Symbol, ::Array[String]]
+              ) -> ::Hash[Symbol, ::Array[String]]
+
+              def initialize: (
+                ?claude_project: ::Hash[Symbol, ::Array[String]]
+              ) -> void
+
+              def to_hash: -> {
+                claude_project: ::Hash[Symbol, ::Array[String]]
+              }
+            end
           end
         end
       end

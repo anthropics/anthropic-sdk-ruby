@@ -28,9 +28,7 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Vaults::BetaManagedAgentsMCPOAuthRefreshResponse, nil]
           optional :refresh,
-                   -> {
-                     Anthropic::Beta::Vaults::BetaManagedAgentsMCPOAuthRefreshResponse
-                   },
+                   -> { Anthropic::Beta::Vaults::BetaManagedAgentsMCPOAuthRefreshResponse },
                    nil?: true
 
           # @!method initialize(mcp_server_url:, expires_at: nil, refresh: nil, type: :mcp_oauth)

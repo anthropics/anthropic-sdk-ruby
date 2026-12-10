@@ -24,7 +24,9 @@ class Anthropic::Test::Resources::Beta::Organization::ConnectorsTest < Anthropic
         installation_source: Anthropic::Beta::Organization::BetaConnector::InstallationSource,
         managed_auth: Anthropic::Internal::Type::Boolean,
         name: String | nil,
-        tool_policies: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Organization::BetaConnectorToolPolicy]),
+        tool_policies: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::Organization::BetaConnectorToolPolicy
+        ]),
         type: Symbol,
         updated_at: Time,
         updated_by: Anthropic::Beta::Organization::BetaConnector::UpdatedBy | nil,
@@ -57,7 +59,9 @@ class Anthropic::Test::Resources::Beta::Organization::ConnectorsTest < Anthropic
         installation_source: Anthropic::Beta::Organization::BetaConnector::InstallationSource,
         managed_auth: Anthropic::Internal::Type::Boolean,
         name: String | nil,
-        tool_policies: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Organization::BetaConnectorToolPolicy]),
+        tool_policies: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::Organization::BetaConnectorToolPolicy
+        ]),
         type: Symbol,
         updated_at: Time,
         updated_by: Anthropic::Beta::Organization::BetaConnector::UpdatedBy | nil,

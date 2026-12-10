@@ -11,8 +11,9 @@ module Anthropic
             include Anthropic::Internal::Type::RequestParameters
 
             # @!attribute starting_at
-            #   Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days
-            #   and no earlier than 2026-01-01T00:00:00Z.
+            #   Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than
+            #   2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days
+            #   before the current UTC day.
             #
             #   @return [Time]
             required :starting_at, Time
@@ -35,7 +36,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsActorType>, nil]
             optional :actor_types,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaAnalyticsActorType]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::BetaAnalyticsActorType
+                       ]
                      },
                      nil?: true
 
@@ -56,6 +59,14 @@ module Anthropic
             #   @return [Array<String>, nil]
             optional :api_key_ids, Anthropic::Internal::Type::ArrayOf[String], nil?: true
 
+            # @!attribute claude_project_ids
+            #   Filter to usage in specific claude.ai Projects, by Project ID (for example
+            #   `claude_proj_...` or `chan_...`), matched exactly. Usage outside a Project never
+            #   matches. Use `group_by[]=claude_project_id` to break out per-Project values.
+            #
+            #   @return [Array<String>, nil]
+            optional :claude_project_ids, Anthropic::Internal::Type::ArrayOf[String], nil?: true
+
             # @!attribute claude_tag_categories
             #   Filter to Claude Tag (Claude in Slack) usage in specific spend categories. Usage
             #   with no category never matches. Use `group_by[]=claude_tag_category` to break
@@ -64,7 +75,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsClaudeTagCategory>, nil]
             optional :claude_tag_categories,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaAnalyticsClaudeTagCategory]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::BetaAnalyticsClaudeTagCategory
+                       ]
                      },
                      nil?: true
 
@@ -84,7 +97,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsContextWindow>, nil]
             optional :context_windows,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaAnalyticsContextWindow]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::BetaAnalyticsContextWindow
+                       ]
                      },
                      nil?: true
 
@@ -99,7 +114,9 @@ module Anthropic
             # @!attribute ending_at
             #   End of range, exclusive. Required when `time_bucket_width` is set. Without
             #   `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days.
-            #   The range may span at most 31 days.
+            #   The range may span at most 31 days. With `claude_project_id` or a Project tag in
+            #   `group_by[]`, the limit can be lower and `ending_at` can be required: see the
+            #   `claude_project_id` row field.
             #
             #   @return [Time, nil]
             optional :ending_at, Time, nil?: true
@@ -131,12 +148,21 @@ module Anthropic
             #   session time); `token_type` returns one row per token type, each with
             #   `cost_type: "tokens"`; combining both returns the per-token-type rows plus the
             #   web-search, code-execution and session-usage rows. When omitted, a single row
-            #   aggregates the whole range.
+            #   aggregates the whole range. Also takes up to 5 claude.ai Project tags, as
+            #   `tags.claude_project[<key>]`, such as `tags.claude_project[cost_code]`; these
+            #   don't count toward the 5 dimensions. With `time_bucket_width` "1h" or "1m" it
+            #   takes only 1 tag. Grouping by a tag has the date-range limits given on the
+            #   `claude_project_id` row field, and cannot be combined with
+            #   `group_by[]=rbac_group_id` or the `rbac_group_ids[]` filter. For a parent
+            #   organization's API key, or where the organization can't use Project tags, a
+            #   request that groups by one gets a 400.
             #
-            #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::Analytics::BetaAnalyticsCostGroupBy>, nil]
+            #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::Analytics::BetaAnalyticsCostGroupBy, String>, nil]
             optional :group_by,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::Analytics::BetaAnalyticsCostGroupBy]
+                       Anthropic::Internal::Type::ArrayOf[
+                         union: Anthropic::Beta::Organization::Analytics::CostListParams::GroupBy
+                       ]
                      },
                      nil?: true
 
@@ -147,7 +173,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsInferenceGeoFilter>, nil]
             optional :inference_geos,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaAnalyticsInferenceGeoFilter]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::BetaAnalyticsInferenceGeoFilter
+                       ]
                      },
                      nil?: true
 
@@ -181,7 +209,8 @@ module Anthropic
             #   `amount`.
             #
             #   @return [Symbol, Anthropic::Models::Beta::Organization::Analytics::BetaAnalyticsCostOrderBy, nil]
-            optional :order_by, enum: -> { Anthropic::Beta::Organization::Analytics::BetaAnalyticsCostOrderBy }
+            optional :order_by,
+                     enum: -> { Anthropic::Beta::Organization::Analytics::BetaAnalyticsCostOrderBy }
 
             # @!attribute organization_ids
             #   Filter a parent organization's report to specific child organizations, by
@@ -206,7 +235,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsUsageCostProductFilter>, nil]
             optional :products,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaAnalyticsUsageCostProductFilter]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::BetaAnalyticsUsageCostProductFilter
+                       ]
                      },
                      nil?: true
 
@@ -226,7 +257,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsServiceTier>, nil]
             optional :service_tiers,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaAnalyticsServiceTier]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::BetaAnalyticsServiceTier
+                       ]
                      },
                      nil?: true
 
@@ -252,18 +285,33 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsSpeed>, nil]
             optional :speeds,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaAnalyticsSpeed]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::BetaAnalyticsSpeed
+                       ]
                      },
                      nil?: true
+
+            # @!attribute tags
+            #   Filters by the tags of the claude.ai Project the usage ran in, such as
+            #   `tags[claude_project][cost_code][]=CC4410`. Values for one key combine with OR,
+            #   and different keys combine with AND. An empty value matches usage with no value
+            #   for that key. A request may hold at most 20 values across all keys. A filter's
+            #   keys and values are part of the URL, so they can appear in request logs. For a
+            #   parent organization's API key, or where the organization can't use Project tags,
+            #   a request with this filter gets a 400.
+            #
+            #   @return [Anthropic::Models::Beta::Organization::Analytics::CostListParams::Tags, nil]
+            optional :tags, -> { Anthropic::Beta::Organization::Analytics::CostListParams::Tags }
 
             # @!attribute time_bucket_width
             #   Time-bucket granularity. When set, rows are returned per time bucket (one per
             #   bucket and dimension combination with usage) and each row's `starting_at` and
             #   `ending_at` are that bucket's bounds; the time bucket counts toward `limit`.
             #   `ending_at` is required when `time_bucket_width` is set, and with
-            #   `time_bucket_width="1m"` the range may span at most 24 hours. When omitted, each
-            #   row aggregates the requested range with `starting_at` and `ending_at` each
-            #   rounded down to the hour.
+            #   `time_bucket_width="1m"` the range may span at most 24 hours, or 6 hours when
+            #   `group_by[]` has `claude_project_id` or a Project tag. When omitted, each row
+            #   aggregates the requested range with `starting_at` and `ending_at` each rounded
+            #   down to the hour.
             #
             #   @return [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsTimeBucketWidth, nil]
             optional :time_bucket_width,
@@ -291,12 +339,12 @@ module Anthropic
             #   @return [Array<Symbol, String, Anthropic::Models::AnthropicBeta>, nil]
             optional :betas, -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::AnthropicBeta] }
 
-            # @!method initialize(starting_at:, actor_ids: nil, actor_types: nil, agent_ids: nil, api_key_ids: nil, claude_tag_categories: nil, claude_tag_user_ids: nil, context_windows: nil, deployment_ids: nil, ending_at: nil, environment_ids: nil, exclude_deleted_users: nil, group_by: nil, inference_geos: nil, limit: nil, models: nil, order: nil, order_by: nil, organization_ids: nil, page: nil, products: nil, rbac_group_ids: nil, service_tiers: nil, session_ids: nil, slack_channel_ids: nil, speeds: nil, time_bucket_width: nil, user_profile_ids: nil, workspace_ids: nil, betas: nil, request_options: {})
+            # @!method initialize(starting_at:, actor_ids: nil, actor_types: nil, agent_ids: nil, api_key_ids: nil, claude_project_ids: nil, claude_tag_categories: nil, claude_tag_user_ids: nil, context_windows: nil, deployment_ids: nil, ending_at: nil, environment_ids: nil, exclude_deleted_users: nil, group_by: nil, inference_geos: nil, limit: nil, models: nil, order: nil, order_by: nil, organization_ids: nil, page: nil, products: nil, rbac_group_ids: nil, service_tiers: nil, session_ids: nil, slack_channel_ids: nil, speeds: nil, tags: nil, time_bucket_width: nil, user_profile_ids: nil, workspace_ids: nil, betas: nil, request_options: {})
             #   Some parameter documentations has been truncated, see
             #   {Anthropic::Models::Beta::Organization::Analytics::CostListParams} for more
             #   details.
             #
-            #   @param starting_at [Time] Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days a
+            #   @param starting_at [Time] Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01
             #
             #   @param actor_ids [Array<String>, nil] Filter to usage attributed to specific identities, by tagged ID: a `user_...`,
             #
@@ -305,6 +353,8 @@ module Anthropic
             #   @param agent_ids [Array<String>, nil] Filter to usage incurred by sessions of specific Claude Managed Agents agents. U
             #
             #   @param api_key_ids [Array<String>, nil] Filter to usage authenticated by specific API keys, by tagged API key ID (
+            #
+            #   @param claude_project_ids [Array<String>, nil] Filter to usage in specific claude.ai Projects, by Project ID (for example
             #
             #   @param claude_tag_categories [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsClaudeTagCategory>, nil] Filter to Claude Tag (Claude in Slack) usage in specific spend categories. Usage
             #
@@ -320,7 +370,7 @@ module Anthropic
             #
             #   @param exclude_deleted_users [Boolean] If true, omit rows whose `actor` is a `user_actor` with `deleted: true`. Require
             #
-            #   @param group_by [Array<Symbol, Anthropic::Models::Beta::Organization::Analytics::BetaAnalyticsCostGroupBy>, nil] Dimensions to break cost out by (at most 5, not counting `cost_type` and
+            #   @param group_by [Array<Symbol, Anthropic::Models::Beta::Organization::Analytics::BetaAnalyticsCostGroupBy, String>, nil] Dimensions to break cost out by (at most 5, not counting `cost_type` and
             #
             #   @param inference_geos [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsInferenceGeoFilter>, nil] Filter to specific inference regions. `not_available` matches rows where the reg
             #
@@ -348,6 +398,8 @@ module Anthropic
             #
             #   @param speeds [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsSpeed>, nil] Filter to fast or standard inference mode. Use `group_by[]=speed` to break out p
             #
+            #   @param tags [Anthropic::Models::Beta::Organization::Analytics::CostListParams::Tags] Filters by the tags of the claude.ai Project the usage ran in, such as
+            #
             #   @param time_bucket_width [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsTimeBucketWidth, nil] Time-bucket granularity. When set, rows are returned per time bucket (one per bu
             #
             #   @param user_profile_ids [Array<String>, nil] Filter to usage attributed to specific user profiles, by tagged user profile ID
@@ -357,6 +409,36 @@ module Anthropic
             #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `analytics-usage-cost-2026-08-24` i
             #
             #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
+
+            module GroupBy
+              extend Anthropic::Internal::Type::Union
+
+              variant enum: -> { Anthropic::Beta::Organization::Analytics::BetaAnalyticsCostGroupBy }
+
+              variant String
+
+              # @!method self.variants
+              #   @return [Array(Symbol, Anthropic::Models::Beta::Organization::Analytics::BetaAnalyticsCostGroupBy, String)]
+            end
+
+            class Tags < Anthropic::Internal::Type::BaseModel
+              # @!attribute claude_project
+              #
+              #   @return [Hash{Symbol=>Array<String>}, nil]
+              optional :claude_project,
+                       Anthropic::Internal::Type::HashOf[Anthropic::Internal::Type::ArrayOf[String]]
+
+              # @!method initialize(claude_project: nil)
+              #   Filters by the tags of the claude.ai Project the usage ran in, such as
+              #   `tags[claude_project][cost_code][]=CC4410`. Values for one key combine with OR,
+              #   and different keys combine with AND. An empty value matches usage with no value
+              #   for that key. A request may hold at most 20 values across all keys. A filter's
+              #   keys and values are part of the URL, so they can appear in request logs. For a
+              #   parent organization's API key, or where the organization can't use Project tags,
+              #   a request with this filter gets a 400.
+              #
+              #   @param claude_project [Hash{Symbol=>Array<String>}]
+            end
           end
         end
       end

@@ -26,7 +26,7 @@ module Anthropic
             #
             # @overload list(starting_at:, bucket_width: nil, claude_tag_categories: nil, claude_tag_user_ids: nil, context_windows: nil, ending_at: nil, group_by: nil, inference_geos: nil, limit: nil, models: nil, page: nil, products: nil, rbac_group_ids: nil, slack_channel_ids: nil, speeds: nil, user_ids: nil, request_options: {})
             #
-            # @param starting_at [Time] Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days a
+            # @param starting_at [Time] Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01
             #
             # @param bucket_width [Symbol, Anthropic::Models::Beta::Organization::Analytics::CostReportListParams::BucketWidth] Time bucket granularity.
             #
@@ -64,7 +64,8 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Organization::Analytics::CostReportListParams
             def list(params)
-              parsed, options = Anthropic::Beta::Organization::Analytics::CostReportListParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::Analytics::CostReportListParams.dump_request(params)
               query = Anthropic::Internal::Util.encode_query_params(parsed)
               @client.request(
                 qualifiers: {beta: "true"},

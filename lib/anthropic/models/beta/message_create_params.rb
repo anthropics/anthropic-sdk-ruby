@@ -100,7 +100,8 @@ module Anthropic
         #   There is a limit of 100,000 messages in a single request.
         #
         #   @return [Array<Anthropic::Models::Beta::BetaUserMessageParam, Anthropic::Models::Beta::BetaAssistantMessageParam, Anthropic::Models::Beta::BetaSystemMessageParam>]
-        required :messages, -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaMessageParam] }
+        required :messages,
+                 -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaMessageParam] }
 
         # @!attribute model
         #   The model that will complete your prompt.
@@ -593,9 +594,8 @@ module Anthropic
           #   @return [Array(String, Array<Anthropic::Models::Beta::BetaTextBlockParam>)]
 
           # @type [Anthropic::Internal::Type::Converter]
-          BetaTextBlockParamArray = Anthropic::Internal::Type::ArrayOf[-> {
-            Anthropic::Beta::BetaTextBlockParam
-          }]
+          BetaTextBlockParamArray =
+            Anthropic::Internal::Type::ArrayOf[-> { Anthropic::Beta::BetaTextBlockParam }]
         end
       end
     end

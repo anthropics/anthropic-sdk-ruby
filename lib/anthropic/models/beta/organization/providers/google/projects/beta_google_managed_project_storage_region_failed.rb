@@ -25,7 +25,11 @@ module Anthropic
                 #
                 #   @return [Array<Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageFailedCheck>]
                 required :failed_checks,
-                         -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageFailedCheck] }
+                         -> {
+                           Anthropic::Internal::Type::ArrayOf[
+                             Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageFailedCheck
+                           ]
+                         }
 
                 # @!attribute type
                 #

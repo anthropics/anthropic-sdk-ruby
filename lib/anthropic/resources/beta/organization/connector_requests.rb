@@ -310,7 +310,8 @@ module Anthropic
           # @param client [Anthropic::Client]
           def initialize(client:)
             @client = client
-            @requesters = Anthropic::Resources::Beta::Organization::ConnectorRequests::Requesters.new(client: client)
+            @requesters =
+              Anthropic::Resources::Beta::Organization::ConnectorRequests::Requesters.new(client: client)
           end
         end
       end

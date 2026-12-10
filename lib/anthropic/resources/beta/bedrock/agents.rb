@@ -79,10 +79,8 @@ module Anthropic
           # @see Anthropic::Models::Beta::Bedrock::BedrockAgentRetrieveParams
           def retrieve(agent_id, params = {})
             query_params = [:version]
-            parsed, options = Anthropic::Beta::Bedrock::BedrockAgentRetrieveParams.dump_request(
-              params,
-              :agent_id
-            )
+            parsed, options =
+              Anthropic::Beta::Bedrock::BedrockAgentRetrieveParams.dump_request(params, :agent_id)
             query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true", bedrock: "true"},
@@ -136,10 +134,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Bedrock::BedrockAgentUpdateParams
           def update(agent_id, params = {})
-            parsed, options = Anthropic::Beta::Bedrock::BedrockAgentUpdateParams.dump_request(
-              params,
-              :agent_id
-            )
+            parsed, options =
+              Anthropic::Beta::Bedrock::BedrockAgentUpdateParams.dump_request(params, :agent_id)
             header_params = {betas: "anthropic-beta"}
             @client.request(
               qualifiers: {beta: "true", bedrock: "true"},
@@ -191,8 +187,7 @@ module Anthropic
               method: :get,
               path: "v1/agents",
               query: query.transform_keys(
-                created_at_gte: "created_at[gte]",
-                created_at_lte: "created_at[lte]"
+                created_at_gte: "created_at[gte]", created_at_lte: "created_at[lte]"
               ),
               headers: parsed.except(*query_params).transform_keys(betas: "anthropic-beta"),
               page: Anthropic::Internal::PageCursor,
@@ -218,10 +213,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Bedrock::BedrockAgentArchiveParams
           def archive(agent_id, params = {})
-            parsed, options = Anthropic::Beta::Bedrock::BedrockAgentArchiveParams.dump_request(
-              params,
-              :agent_id
-            )
+            parsed, options =
+              Anthropic::Beta::Bedrock::BedrockAgentArchiveParams.dump_request(params, :agent_id)
             @client.request(
               qualifiers: {beta: "true", bedrock: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::AGENTS_ARCHIVE,
@@ -240,7 +233,8 @@ module Anthropic
           # @param client [Anthropic::Client]
           def initialize(client:)
             @client = client
-            @versions = Anthropic::Resources::Beta::Bedrock::BedrockAgents::BedrockVersions.new(client: client)
+            @versions =
+              Anthropic::Resources::Beta::Bedrock::BedrockAgents::BedrockVersions.new(client: client)
           end
         end
       end

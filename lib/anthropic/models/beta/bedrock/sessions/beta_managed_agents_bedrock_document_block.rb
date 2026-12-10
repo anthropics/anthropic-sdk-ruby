@@ -10,7 +10,8 @@ module Anthropic
             #   The source of the document data.
             #
             #   @return [Anthropic::Models::Beta::Sessions::BetaManagedAgentsBase64DocumentSource, Anthropic::Models::Beta::Sessions::BetaManagedAgentsPlainTextDocumentSource]
-            required :source, union: -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockDocumentSource }
+            required :source,
+                     union: -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockDocumentSource }
 
             # @!attribute type
             #

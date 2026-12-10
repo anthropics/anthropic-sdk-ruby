@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 15
     name: deps (${{ matrix.gem }} ${{ matrix.version }})
     runs-on: 'ubuntu-latest'
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.fork
+    if: github.repository == 'anthropics/anthropic-sdk-ruby' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.fork)
     strategy:
       fail-fast: false
       matrix:

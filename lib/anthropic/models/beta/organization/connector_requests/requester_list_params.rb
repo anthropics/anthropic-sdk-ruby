@@ -62,7 +62,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::BetaConnectorRequestStatus>, nil]
             optional :status,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaConnectorRequestStatus]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::BetaConnectorRequestStatus
+                       ]
                      },
                      nil?: true
 

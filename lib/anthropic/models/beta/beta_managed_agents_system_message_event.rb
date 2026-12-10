@@ -15,7 +15,9 @@ module Anthropic
         #
         #   @return [Array<Anthropic::Models::Beta::BetaManagedAgentsSystemContentBlock>]
         required :content,
-                 -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaManagedAgentsSystemContentBlock] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaManagedAgentsSystemContentBlock]
+                 }
 
         # @!attribute type
         #

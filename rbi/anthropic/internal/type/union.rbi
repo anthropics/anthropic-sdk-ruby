@@ -16,7 +16,7 @@ module Anthropic
             T::Array[
               [
                 T.nilable(Symbol),
-                T.proc.returns(Anthropic::Internal::Type::Converter::Input),
+                T.proc.returns(Converter::Input),
                 Anthropic::Internal::AnyHash
               ]
             ]
@@ -27,11 +27,7 @@ module Anthropic
 
         # @api private
         sig do
-          returns(
-            T::Array[
-              [T.nilable(Symbol), T.anything, Anthropic::Internal::AnyHash]
-            ]
-          )
+          returns(T::Array[[T.nilable(Symbol), T.anything, Internal::AnyHash]])
         end
         protected def derefed_variants
         end

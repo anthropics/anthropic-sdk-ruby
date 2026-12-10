@@ -15,7 +15,9 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::Messages::BatchCreateParams::Request>]
           required :requests,
-                   -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Messages::BatchCreateParams::Request] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Messages::BatchCreateParams::Request]
+                   }
 
           # @!attribute betas
           #   Optional header to specify the beta version(s) you want to use.
@@ -178,7 +180,8 @@ module Anthropic
               #   There is a limit of 100,000 messages in a single request.
               #
               #   @return [Array<Anthropic::Models::Beta::BetaUserMessageParam, Anthropic::Models::Beta::BetaAssistantMessageParam, Anthropic::Models::Beta::BetaSystemMessageParam>]
-              required :messages, -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaMessageParam] }
+              required :messages,
+                       -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaMessageParam] }
 
               # @!attribute model
               #   The model that will complete your prompt.
@@ -306,7 +309,11 @@ module Anthropic
               #
               #   @return [Array<Anthropic::Models::Beta::BetaRequestMCPServerURLDefinition>, nil]
               optional :mcp_servers,
-                       -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaRequestMCPServerURLDefinition] }
+                       -> {
+                         Anthropic::Internal::Type::ArrayOf[
+                           Anthropic::Beta::BetaRequestMCPServerURLDefinition
+                         ]
+                       }
 
               # @!attribute metadata
               #   An object describing metadata about the request.
@@ -508,7 +515,8 @@ module Anthropic
               #   for more details.
               #
               #   @return [Array<Anthropic::Models::Beta::BetaTool, Anthropic::Models::Beta::BetaToolBash20241022, Anthropic::Models::Beta::BetaToolBash20250124, Anthropic::Models::Beta::BetaCodeExecutionTool20250522, Anthropic::Models::Beta::BetaCodeExecutionTool20250825, Anthropic::Models::Beta::BetaCodeExecutionTool20260120, Anthropic::Models::Beta::BetaCodeExecutionTool20260521, Anthropic::Models::Beta::BetaBrowserToolset20260801, Anthropic::Models::Beta::BetaToolComputerUse20241022, Anthropic::Models::Beta::BetaMemoryTool20250818, Anthropic::Models::Beta::BetaToolComputerUse20250124, Anthropic::Models::Beta::BetaToolTextEditor20241022, Anthropic::Models::Beta::BetaToolComputerUse20251124, Anthropic::Models::Beta::BetaComputerToolset20260801, Anthropic::Models::Beta::BetaToolTextEditor20250124, Anthropic::Models::Beta::BetaToolTextEditor20250429, Anthropic::Models::Beta::BetaToolTextEditor20250728, Anthropic::Models::Beta::BetaWebSearchTool20250305, Anthropic::Models::Beta::BetaWebFetchTool20250910, Anthropic::Models::Beta::BetaWebSearchTool20260209, Anthropic::Models::Beta::BetaWebFetchTool20260209, Anthropic::Models::Beta::BetaWebFetchTool20260309, Anthropic::Models::Beta::BetaWebSearchTool20260318, Anthropic::Models::Beta::BetaWebFetchTool20260318, Anthropic::Models::Beta::BetaAdvisorTool20260301, Anthropic::Models::Beta::BetaToolSearchToolBm25_20251119, Anthropic::Models::Beta::BetaToolSearchToolRegex20251119, Anthropic::Models::Beta::BetaMCPToolset, Anthropic::Models::Beta::BetaWaitTool20261101>, nil]
-              optional :tools, -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaToolUnion] }
+              optional :tools,
+                       -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaToolUnion] }
 
               # @!method initialize(max_tokens:, messages:, model:, billing_policy: nil, cache_control: nil, compaction: nil, container: nil, context_management: nil, diagnostics: nil, fallback_credit_token: nil, fallbacks: nil, inference_geo: nil, mcp_servers: nil, metadata: nil, output_config: nil, output_format: nil, service_tier: nil, speed: nil, stop_sequences: nil, stream: nil, system_: nil, thinking: nil, thread: nil, tool_choice: nil, tools: nil)
               #   Messages API creation parameters for the individual request.
@@ -674,15 +682,16 @@ module Anthropic
 
                 variant String
 
-                variant -> { Anthropic::Models::Beta::Messages::BatchCreateParams::Request::Params::System::BetaTextBlockParamArray }
+                variant -> {
+                  Anthropic::Models::Beta::Messages::BatchCreateParams::Request::Params::System::BetaTextBlockParamArray
+                }
 
                 # @!method self.variants
                 #   @return [Array(String, Array<Anthropic::Models::Beta::BetaTextBlockParam>)]
 
                 # @type [Anthropic::Internal::Type::Converter]
-                BetaTextBlockParamArray = Anthropic::Internal::Type::ArrayOf[-> {
-                  Anthropic::Beta::BetaTextBlockParam
-                }]
+                BetaTextBlockParamArray =
+                  Anthropic::Internal::Type::ArrayOf[-> { Anthropic::Beta::BetaTextBlockParam }]
               end
             end
           end

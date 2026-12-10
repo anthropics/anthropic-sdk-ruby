@@ -12,7 +12,7 @@ module Anthropic
           required :connectors_used_count, Integer
 
           # @!attribute distinct_connectors_used_count
-          #   Number of distinct MCP connectors used. Approximate (HLL, typical error <2%) in
+          #   Number of distinct MCP connectors used. Approximate (typical error <2%) in
           #   date-range mode. Null on aggregated rows where a distinct count cannot be
           #   computed.
           #
@@ -20,17 +20,16 @@ module Anthropic
           required :distinct_connectors_used_count, Integer, nil?: true
 
           # @!attribute distinct_session_count
-          #   Number of distinct Office Agent sessions. Approximate (HLL, typical error <2%)
-          #   in date-range mode. Null on aggregated rows where a distinct count cannot be
+          #   Number of distinct Office Agent sessions. Approximate (typical error <2%) in
+          #   date-range mode. Null on aggregated rows where a distinct count cannot be
           #   computed.
           #
           #   @return [Integer, nil]
           required :distinct_session_count, Integer, nil?: true
 
           # @!attribute distinct_skills_used_count
-          #   Number of distinct skills used. Approximate (HLL, typical error <2%) in
-          #   date-range mode. Null on aggregated rows where a distinct count cannot be
-          #   computed.
+          #   Number of distinct skills used. Approximate (typical error <2%) in date-range
+          #   mode. Null on aggregated rows where a distinct count cannot be computed.
           #
           #   @return [Integer, nil]
           required :distinct_skills_used_count, Integer, nil?: true
@@ -57,11 +56,11 @@ module Anthropic
           #
           #   @param connectors_used_count [Integer] Number of MCP connector invocations
           #
-          #   @param distinct_connectors_used_count [Integer, nil] Number of distinct MCP connectors used. Approximate (HLL, typical error <2%) in
+          #   @param distinct_connectors_used_count [Integer, nil] Number of distinct MCP connectors used. Approximate (typical error <2%) in date-
           #
-          #   @param distinct_session_count [Integer, nil] Number of distinct Office Agent sessions. Approximate (HLL, typical error <2%) i
+          #   @param distinct_session_count [Integer, nil] Number of distinct Office Agent sessions. Approximate (typical error <2%) in dat
           #
-          #   @param distinct_skills_used_count [Integer, nil] Number of distinct skills used. Approximate (HLL, typical error <2%) in date-ran
+          #   @param distinct_skills_used_count [Integer, nil] Number of distinct skills used. Approximate (typical error <2%) in date-range mo
           #
           #   @param message_count [Integer] Number of messages sent
           #

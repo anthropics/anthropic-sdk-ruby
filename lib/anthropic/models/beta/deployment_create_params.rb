@@ -29,7 +29,11 @@ module Anthropic
         #
         #   @return [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserMessageEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams>]
         required :initial_events,
-                 -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaManagedAgentsDeploymentInitialEventParams] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[
+                     union: Anthropic::Beta::BetaManagedAgentsDeploymentInitialEventParams
+                   ]
+                 }
 
         # @!attribute name
         #   Human-readable name for the deployment.
@@ -75,7 +79,11 @@ module Anthropic
         #
         #   @return [Array<Anthropic::Models::Beta::BetaManagedAgentsGitHubRepositoryResourceParams, Anthropic::Models::Beta::BetaManagedAgentsFileResourceParams, Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreResourceParam>, nil]
         optional :resources,
-                 -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::DeploymentCreateParams::Resource] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[
+                     union: Anthropic::Beta::DeploymentCreateParams::Resource
+                   ]
+                 }
 
         # @!attribute schedule
         #   Optional recurring cron schedule. When present, the deployment fires

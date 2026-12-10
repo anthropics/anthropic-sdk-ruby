@@ -17,7 +17,9 @@ module Anthropic
             #
             #   @return [Anthropic::Models::Beta::Organization::BetaSpendLimitUserActor, Anthropic::Models::Beta::Organization::BetaSpendLimitScopedAPIKeyActor]
             required :actor,
-                     union: -> { Anthropic::Beta::Organization::SpendLimits::BetaSpendLimitIncreaseRequestActor }
+                     union: -> {
+                       Anthropic::Beta::Organization::SpendLimits::BetaSpendLimitIncreaseRequestActor
+                     }
 
             # @!attribute created_at
             #
@@ -54,7 +56,9 @@ module Anthropic
             #
             #   @return [Symbol, Anthropic::Models::Beta::Organization::SpendLimits::BetaSpendLimitIncreaseRequestStatus]
             required :status,
-                     enum: -> { Anthropic::Beta::Organization::SpendLimits::BetaSpendLimitIncreaseRequestStatus }
+                     enum: -> {
+                       Anthropic::Beta::Organization::SpendLimits::BetaSpendLimitIncreaseRequestStatus
+                     }
 
             # @!attribute type
             #

@@ -84,9 +84,7 @@ module Anthropic
             #
             #   @return [Symbol, Anthropic::Models::Beta::Organization::Plugins::BetaPluginVersion::Reach, nil]
             required :reach,
-                     enum: -> {
-                       Anthropic::Beta::Organization::Plugins::BetaPluginVersion::Reach
-                     },
+                     enum: -> { Anthropic::Beta::Organization::Plugins::BetaPluginVersion::Reach },
                      nil?: true
 
             # @!attribute release_notes

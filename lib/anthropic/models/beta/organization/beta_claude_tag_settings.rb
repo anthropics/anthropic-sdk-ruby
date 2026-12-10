@@ -25,9 +25,7 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaClaudeTagGuestPolicyAllow, Anthropic::Models::Beta::Organization::BetaClaudeTagGuestPolicyRestrict, Anthropic::Models::Beta::Organization::BetaClaudeTagGuestPolicyChannelOnly, nil]
           required :guest_policy,
-                   union: -> {
-                     Anthropic::Beta::Organization::BetaClaudeTagGuestPolicy
-                   },
+                   union: -> { Anthropic::Beta::Organization::BetaClaudeTagGuestPolicy },
                    nil?: true
 
           # @!attribute instructions
@@ -54,9 +52,7 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaClaudeTagReplyModeAutomatic, Anthropic::Models::Beta::Organization::BetaClaudeTagReplyModeMentionOnly, Anthropic::Models::Beta::Organization::BetaClaudeTagReplyModeAlwaysAwake, Anthropic::Models::Beta::Organization::BetaClaudeTagReplyModeThread, nil]
           required :reply_mode,
-                   union: -> {
-                     Anthropic::Beta::Organization::BetaClaudeTagReplyMode
-                   },
+                   union: -> { Anthropic::Beta::Organization::BetaClaudeTagReplyMode },
                    nil?: true
 
           # @!method initialize(enabled:, environment_id:, guest_policy:, instructions:, model:, reply_mode:)

@@ -91,7 +91,8 @@ module Anthropic
             variant :user_actor, -> { Anthropic::Beta::Organization::BetaSpendLimitUserActor }
 
             # A scoped Admin API key acting on behalf of the organization.
-            variant :scoped_api_key_actor, -> { Anthropic::Beta::Organization::BetaSpendLimitScopedAPIKeyActor }
+            variant :scoped_api_key_actor,
+                    -> { Anthropic::Beta::Organization::BetaSpendLimitScopedAPIKeyActor }
 
             module Type
               extend Anthropic::Internal::Type::Enum

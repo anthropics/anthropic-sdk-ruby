@@ -115,10 +115,12 @@ module Anthropic
                     -> { Anthropic::Beta::Sessions::BetaManagedAgentsImageDimensionsTooLargeErrorObject }
 
             # The agent went on without an image or document, because its File no longer exists or the session cannot access it.
-            variant :file_not_found_error, -> { Anthropic::Beta::Sessions::BetaManagedAgentsFileNotFoundErrorObject }
+            variant :file_not_found_error,
+                    -> { Anthropic::Beta::Sessions::BetaManagedAgentsFileNotFoundErrorObject }
 
             # The agent went on without an image or document, because a model request was rejected for a cause that has no type of its own. The image or document may be fine.
-            variant :media_rejected_error, -> { Anthropic::Beta::Sessions::BetaManagedAgentsMediaRejectedErrorObject }
+            variant :media_rejected_error,
+                    -> { Anthropic::Beta::Sessions::BetaManagedAgentsMediaRejectedErrorObject }
 
             module Type
               extend Anthropic::Internal::Type::Enum

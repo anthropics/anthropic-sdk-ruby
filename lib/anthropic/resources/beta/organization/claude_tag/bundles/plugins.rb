@@ -32,7 +32,8 @@ module Anthropic
               def retrieve(bundle_id, params = {})
                 parsed, options =
                   Anthropic::Beta::Organization::ClaudeTag::Bundles::PluginRetrieveParams.dump_request(
-                    params, :bundle_id
+                    params,
+                    :bundle_id
                   )
                 @client.request(
                   qualifiers: {beta: "true"},

@@ -57,7 +57,8 @@ module Anthropic
 
             variant :workspace, -> { Anthropic::Organization::Workspaces::WorkspaceRateLimitWorkspaceSource }
 
-            variant :organization, -> { Anthropic::Organization::Workspaces::WorkspaceRateLimitOrganizationSource }
+            variant :organization,
+                    -> { Anthropic::Organization::Workspaces::WorkspaceRateLimitOrganizationSource }
 
             module Type
               extend Anthropic::Internal::Type::Enum

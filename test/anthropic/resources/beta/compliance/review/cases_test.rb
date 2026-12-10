@@ -20,9 +20,13 @@ class Anthropic::Test::Resources::Beta::Compliance::Review::CasesTest < Anthropi
         created_at: Time,
         enforcement_action: Anthropic::Beta::Compliance::Review::BetaComplianceReviewRefusalAction | nil,
         organization_id: String,
-        policy_categories: ^(Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Compliance::Review::BetaComplianceReviewPolicyCategory]),
+        policy_categories: ^(Anthropic::Internal::Type::ArrayOf[
+          enum: Anthropic::Beta::Compliance::Review::BetaComplianceReviewPolicyCategory
+        ]),
         status: Anthropic::Beta::Compliance::Review::BetaComplianceReviewCaseStatus,
-        transcripts: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Compliance::Review::BetaComplianceReviewTranscript]),
+        transcripts: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::Compliance::Review::BetaComplianceReviewTranscript
+        ]),
         type: Symbol,
         updated_at: Time,
         workspace_id: String | nil
@@ -50,9 +54,13 @@ class Anthropic::Test::Resources::Beta::Compliance::Review::CasesTest < Anthropi
         created_at: Time,
         enforcement_action: Anthropic::Beta::Compliance::Review::BetaComplianceReviewRefusalAction | nil,
         organization_id: String,
-        policy_categories: ^(Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Compliance::Review::BetaComplianceReviewPolicyCategory]),
+        policy_categories: ^(Anthropic::Internal::Type::ArrayOf[
+          enum: Anthropic::Beta::Compliance::Review::BetaComplianceReviewPolicyCategory
+        ]),
         status: Anthropic::Beta::Compliance::Review::BetaComplianceReviewCaseStatus,
-        transcripts: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Compliance::Review::BetaComplianceReviewTranscript]),
+        transcripts: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::Compliance::Review::BetaComplianceReviewTranscript
+        ]),
         type: Symbol,
         updated_at: Time,
         workspace_id: String | nil
@@ -78,9 +86,13 @@ class Anthropic::Test::Resources::Beta::Compliance::Review::CasesTest < Anthropi
         created_at: Time,
         enforcement_action: Anthropic::Beta::Compliance::Review::BetaComplianceReviewRefusalAction | nil,
         organization_id: String,
-        policy_categories: ^(Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Compliance::Review::BetaComplianceReviewPolicyCategory]),
+        policy_categories: ^(Anthropic::Internal::Type::ArrayOf[
+          enum: Anthropic::Beta::Compliance::Review::BetaComplianceReviewPolicyCategory
+        ]),
         status: Anthropic::Beta::Compliance::Review::BetaComplianceReviewCaseStatus,
-        transcripts: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Compliance::Review::BetaComplianceReviewTranscript]),
+        transcripts: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::Compliance::Review::BetaComplianceReviewTranscript
+        ]),
         type: Symbol,
         updated_at: Time,
         workspace_id: String | nil

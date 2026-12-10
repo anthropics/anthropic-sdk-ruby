@@ -88,8 +88,7 @@ module Anthropic
               path: "v1/user_profiles/eligibility_lists",
               query: query,
               headers: parsed.except(*query_params).transform_keys(
-                betas: "anthropic-beta",
-                workspace_id: "anthropic-workspace-id"
+                betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
               ),
               page: Anthropic::Internal::PageCursor,
               model: Anthropic::Beta::UserProfiles::BetaEligibilityList,
@@ -137,8 +136,7 @@ module Anthropic
               method: :get,
               path: ["v1/user_profiles/eligibility_lists/%1$s/content", eligibility_list_id],
               headers: {"accept" => "application/binary", **parsed}.transform_keys(
-                betas: "anthropic-beta",
-                workspace_id: "anthropic-workspace-id"
+                betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
               ),
               model: StringIO,
               options: {extra_headers: {"anthropic-beta" => "platform-efs-attestation-2026-11-05"}, **options}

@@ -16,7 +16,8 @@ module Anthropic
           #   turned on.
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaAnalyticsChatCoworkUnifiedSessionsMetrics]
-          required :sessions, -> { Anthropic::Beta::Organization::BetaAnalyticsChatCoworkUnifiedSessionsMetrics }
+          required :sessions,
+                   -> { Anthropic::Beta::Organization::BetaAnalyticsChatCoworkUnifiedSessionsMetrics }
 
           # @!method initialize(chat:, sessions:)
           #   Activity in Chat and Cowork unified for one user on one day: `chat` holds chat

@@ -18,7 +18,8 @@ module Anthropic
           variant :custom, -> { Anthropic::Beta::BetaManagedAgentsCustomTool }
 
           # The memory toolset of an agent, with every default filled in.
-          variant :memory_toolset_20261030, -> { Anthropic::Beta::Bedrock::BetaManagedAgentsMemoryToolset20261030 }
+          variant :memory_toolset_20261030,
+                  -> { Anthropic::Beta::Bedrock::BetaManagedAgentsMemoryToolset20261030 }
 
           module Type
             extend Anthropic::Internal::Type::Enum

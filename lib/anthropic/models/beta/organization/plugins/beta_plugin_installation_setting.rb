@@ -20,7 +20,9 @@ module Anthropic
             #
             #   @return [Symbol, Anthropic::Models::Beta::Organization::Plugins::BetaPluginInstallationSetting::InstallationPreference]
             required :installation_preference,
-                     enum: -> { Anthropic::Beta::Organization::Plugins::BetaPluginInstallationSetting::InstallationPreference }
+                     enum: -> {
+                       Anthropic::Beta::Organization::Plugins::BetaPluginInstallationSetting::InstallationPreference
+                     }
 
             # @!attribute plugin_id
             #   The Plugin's ID.
@@ -35,7 +37,9 @@ module Anthropic
             #
             #   @return [Anthropic::Models::Beta::Organization::BetaPluginTargetOrganization, Anthropic::Models::Beta::Organization::BetaPluginTargetRBACGroup, Anthropic::Models::Beta::Organization::BetaPluginTargetOrganizationMember]
             required :target,
-                     union: -> { Anthropic::Beta::Organization::Plugins::BetaPluginInstallationSetting::Target }
+                     union: -> {
+                       Anthropic::Beta::Organization::Plugins::BetaPluginInstallationSetting::Target
+                     }
 
             # @!attribute type
             #   Always `plugin_installation_setting`.
@@ -100,7 +104,8 @@ module Anthropic
 
               variant :rbac_group, -> { Anthropic::Beta::Organization::BetaPluginTargetRBACGroup }
 
-              variant :organization_member, -> { Anthropic::Beta::Organization::BetaPluginTargetOrganizationMember }
+              variant :organization_member,
+                      -> { Anthropic::Beta::Organization::BetaPluginTargetOrganizationMember }
 
               module Type
                 extend Anthropic::Internal::Type::Enum

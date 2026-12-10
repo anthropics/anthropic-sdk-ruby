@@ -15,7 +15,11 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::Organization::BetaExternalStorageFailedCheck>]
           required :failed_checks,
-                   -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Organization::BetaExternalStorageFailedCheck] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       Anthropic::Beta::Organization::BetaExternalStorageFailedCheck
+                     ]
+                   }
 
           # @!attribute field
           #   The request field at fault. Sent when the refused request is a Workspace's

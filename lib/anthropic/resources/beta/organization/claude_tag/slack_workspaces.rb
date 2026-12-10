@@ -149,7 +149,8 @@ module Anthropic
             # @see Anthropic::Models::Beta::Organization::ClaudeTag::SlackWorkspaceListParams
             def list(params = {})
               query_params = [:include_inherited, :limit, :page, :slack_workspace_id]
-              parsed, options = Anthropic::Beta::Organization::ClaudeTag::SlackWorkspaceListParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::ClaudeTag::SlackWorkspaceListParams.dump_request(params)
               query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true"},

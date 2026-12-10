@@ -39,8 +39,8 @@ module Anthropic
           end
           attr_accessor :plugin_errors
 
-          # One entry per plugin that would synchronize with some of its contents left out,
-          # keyed by the plugin's name in marketplace.json.
+          # One entry per plugin that has warnings, keyed by the plugin's name in
+          # marketplace.json.
           sig do
             returns(
               T::Array[
@@ -104,8 +104,8 @@ module Anthropic
             # One entry per plugin a synchronization would skip entirely, keyed by the
             # plugin's name in marketplace.json.
             plugin_errors:,
-            # One entry per plugin that would synchronize with some of its contents left out,
-            # keyed by the plugin's name in marketplace.json.
+            # One entry per plugin that has warnings, keyed by the plugin's name in
+            # marketplace.json.
             plugin_warnings:,
             # For a repository, the branch that was read by name: the one requested, or else
             # the branch a synchronization of this repository is set to read. Null when no

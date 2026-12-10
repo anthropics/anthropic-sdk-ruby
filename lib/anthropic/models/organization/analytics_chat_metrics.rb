@@ -21,16 +21,16 @@ module Anthropic
         # @!attribute distinct_connectors_used_count
         #   Distinct claude.ai connectors this user used. Excludes calls whose connector
         #   could not be identified and all calls from organizations with zero data
-        #   retention. Approximate (HLL, typical error <2%) in date-range mode. Null on
+        #   retention. Approximate (typical error <2%) in date-range mode. Null on
         #   aggregated rows where a distinct count cannot be computed.
         #
         #   @return [Integer, nil]
         required :distinct_connectors_used_count, Integer, nil?: true
 
         # @!attribute distinct_conversation_count
-        #   Number of distinct conversations the user participated in. Approximate (HLL,
-        #   typical error <2%) in date-range mode. Null on aggregated rows where a distinct
-        #   count cannot be computed.
+        #   Number of distinct conversations the user participated in. Approximate (typical
+        #   error <2%) in date-range mode. Null on aggregated rows where a distinct count
+        #   cannot be computed.
         #
         #   @return [Integer, nil]
         required :distinct_conversation_count, Integer, nil?: true
@@ -40,7 +40,7 @@ module Anthropic
         #   images Claude's tools return while it works, but usually not files Claude
         #   delivers to them in Chat. An image or PDF uploaded to a chat while code
         #   execution and file creation is on often counts as two files. Long text pasted
-        #   into Chat usually counts as one file. Approximate (HLL, typical error <2%) in
+        #   into Chat usually counts as one file. Approximate (typical error <2%) in
         #   date-range mode. Null on aggregated rows where a distinct count cannot be
         #   computed.
         #
@@ -56,25 +56,23 @@ module Anthropic
         required :distinct_projects_created_count, Integer
 
         # @!attribute distinct_projects_used_count
-        #   Number of distinct projects used. Approximate (HLL, typical error <2%) in
-        #   date-range mode. Null on aggregated rows where a distinct count cannot be
-        #   computed.
+        #   Number of distinct projects used. Approximate (typical error <2%) in date-range
+        #   mode. Null on aggregated rows where a distinct count cannot be computed.
         #
         #   @return [Integer, nil]
         required :distinct_projects_used_count, Integer, nil?: true
 
         # @!attribute distinct_shared_artifacts_viewed_count
-        #   Number of distinct shared artifacts the user viewed. Approximate (HLL, typical
-        #   error <2%) in date-range mode. Null on aggregated rows where a distinct count
-        #   cannot be computed.
+        #   Number of distinct shared artifacts the user viewed. Approximate (typical error
+        #   <2%) in date-range mode. Null on aggregated rows where a distinct count cannot
+        #   be computed.
         #
         #   @return [Integer, nil]
         required :distinct_shared_artifacts_viewed_count, Integer, nil?: true
 
         # @!attribute distinct_skills_used_count
-        #   Number of distinct skills used. Approximate (HLL, typical error <2%) in
-        #   date-range mode. Null on aggregated rows where a distinct count cannot be
-        #   computed.
+        #   Number of distinct skills used. Approximate (typical error <2%) in date-range
+        #   mode. Null on aggregated rows where a distinct count cannot be computed.
         #
         #   @return [Integer, nil]
         required :distinct_skills_used_count, Integer, nil?: true
@@ -109,17 +107,17 @@ module Anthropic
         #
         #   @param distinct_connectors_used_count [Integer, nil] Distinct claude.ai connectors this user used. Excludes calls whose connector cou
         #
-        #   @param distinct_conversation_count [Integer, nil] Number of distinct conversations the user participated in. Approximate (HLL, typ
+        #   @param distinct_conversation_count [Integer, nil] Number of distinct conversations the user participated in. Approximate (typical
         #
         #   @param distinct_files_uploaded_count [Integer, nil] Number of distinct files linked to the user. This includes files they upload and
         #
         #   @param distinct_projects_created_count [Integer] Number of distinct projects created. Exact in date-range mode: a creation belong
         #
-        #   @param distinct_projects_used_count [Integer, nil] Number of distinct projects used. Approximate (HLL, typical error <2%) in date-r
+        #   @param distinct_projects_used_count [Integer, nil] Number of distinct projects used. Approximate (typical error <2%) in date-range
         #
-        #   @param distinct_shared_artifacts_viewed_count [Integer, nil] Number of distinct shared artifacts the user viewed. Approximate (HLL, typical e
+        #   @param distinct_shared_artifacts_viewed_count [Integer, nil] Number of distinct shared artifacts the user viewed. Approximate (typical error
         #
-        #   @param distinct_skills_used_count [Integer, nil] Number of distinct skills used. Approximate (HLL, typical error <2%) in date-ran
+        #   @param distinct_skills_used_count [Integer, nil] Number of distinct skills used. Approximate (typical error <2%) in date-range mo
         #
         #   @param message_count [Integer] Number of messages sent
         #

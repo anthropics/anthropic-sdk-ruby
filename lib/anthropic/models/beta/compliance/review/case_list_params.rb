@@ -50,7 +50,8 @@ module Anthropic
             #   The field to sort by. Defaults to `created_at`.
             #
             #   @return [Symbol, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewCaseOrderBy, nil]
-            optional :order_by, enum: -> { Anthropic::Beta::Compliance::Review::BetaComplianceReviewCaseOrderBy }
+            optional :order_by,
+                     enum: -> { Anthropic::Beta::Compliance::Review::BetaComplianceReviewCaseOrderBy }
 
             # @!attribute page
             #   Opaque cursor from a previous response's `next_page`. Leave it out to get the
@@ -65,7 +66,8 @@ module Anthropic
             #   cases.
             #
             #   @return [Symbol, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewCaseStatusFilter, nil]
-            optional :status, enum: -> { Anthropic::Beta::Compliance::Review::BetaComplianceReviewCaseStatusFilter }
+            optional :status,
+                     enum: -> { Anthropic::Beta::Compliance::Review::BetaComplianceReviewCaseStatusFilter }
 
             # @!attribute updated_at_gt
             #   Return only cases whose `updated_at` is after this time.

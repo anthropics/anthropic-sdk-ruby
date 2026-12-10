@@ -53,7 +53,8 @@ module Anthropic
             #   Return only versions that record this kind of change.
             #
             #   @return [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryVersionOperation, nil]
-            optional :operation, enum: -> { Anthropic::Beta::MemoryStores::BetaManagedAgentsMemoryVersionOperation }
+            optional :operation,
+                     enum: -> { Anthropic::Beta::MemoryStores::BetaManagedAgentsMemoryVersionOperation }
 
             # @!attribute page
             #   Opaque pagination cursor from a previous response.

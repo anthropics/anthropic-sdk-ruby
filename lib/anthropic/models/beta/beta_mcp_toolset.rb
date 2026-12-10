@@ -43,9 +43,7 @@ module Anthropic
         #
         #   @return [Array<Anthropic::Models::Beta::BetaMCPToolParam>, nil]
         optional :tools,
-                 -> {
-                   Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaMCPToolParam]
-                 },
+                 -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaMCPToolParam] },
                  nil?: true
 
         # @!method initialize(mcp_server_name:, cache_control: nil, configs: nil, default_config: nil, tools: nil, type: :mcp_toolset)

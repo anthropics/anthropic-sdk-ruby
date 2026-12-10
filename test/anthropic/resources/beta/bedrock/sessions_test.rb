@@ -25,9 +25,13 @@ class Anthropic::Test::Resources::Beta::Bedrock::SessionsTest < Anthropic::Test:
         created_by: Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity | nil,
         environment_id: String,
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
-        outcome_evaluations: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaManagedAgentsOutcomeEvaluationResource]),
+        outcome_evaluations: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::BetaManagedAgentsOutcomeEvaluationResource
+        ]),
         resource_arn: String | nil,
-        resources: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionResource]),
+        resources: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionResource
+        ]),
         stats: Anthropic::Beta::BetaManagedAgentsSessionStats,
         status: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSession::Status,
         title: String | nil,
@@ -61,9 +65,13 @@ class Anthropic::Test::Resources::Beta::Bedrock::SessionsTest < Anthropic::Test:
         created_by: Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity | nil,
         environment_id: String,
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
-        outcome_evaluations: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaManagedAgentsOutcomeEvaluationResource]),
+        outcome_evaluations: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::BetaManagedAgentsOutcomeEvaluationResource
+        ]),
         resource_arn: String | nil,
-        resources: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionResource]),
+        resources: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionResource
+        ]),
         stats: Anthropic::Beta::BetaManagedAgentsSessionStats,
         status: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSession::Status,
         title: String | nil,
@@ -97,9 +105,13 @@ class Anthropic::Test::Resources::Beta::Bedrock::SessionsTest < Anthropic::Test:
         created_by: Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity | nil,
         environment_id: String,
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
-        outcome_evaluations: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaManagedAgentsOutcomeEvaluationResource]),
+        outcome_evaluations: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::BetaManagedAgentsOutcomeEvaluationResource
+        ]),
         resource_arn: String | nil,
-        resources: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionResource]),
+        resources: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionResource
+        ]),
         stats: Anthropic::Beta::BetaManagedAgentsSessionStats,
         status: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSession::Status,
         title: String | nil,
@@ -137,7 +149,9 @@ class Anthropic::Test::Resources::Beta::Bedrock::SessionsTest < Anthropic::Test:
         created_at: Time,
         created_by_me: Anthropic::Internal::Type::Boolean,
         resource_arn: String | nil,
-        resources: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItemMemoryStoreResource]),
+        resources: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItemMemoryStoreResource
+        ]),
         status: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItem::Status,
         title: String | nil,
         type: Symbol,
@@ -187,9 +201,13 @@ class Anthropic::Test::Resources::Beta::Bedrock::SessionsTest < Anthropic::Test:
         created_by: Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity | nil,
         environment_id: String,
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
-        outcome_evaluations: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaManagedAgentsOutcomeEvaluationResource]),
+        outcome_evaluations: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::BetaManagedAgentsOutcomeEvaluationResource
+        ]),
         resource_arn: String | nil,
-        resources: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionResource]),
+        resources: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionResource
+        ]),
         stats: Anthropic::Beta::BetaManagedAgentsSessionStats,
         status: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSession::Status,
         title: String | nil,

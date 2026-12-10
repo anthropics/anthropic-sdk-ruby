@@ -22,7 +22,9 @@ class Anthropic::Test::Resources::Beta::AgentsTest < Anthropic::Test::ResourceTe
         created_at: Time,
         description: String | nil,
         execution_identity: Anthropic::Beta::BetaManagedAgentsExecutionIdentity,
-        mcp_servers: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaManagedAgentsMCPServerURLDefinition]),
+        mcp_servers: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::BetaManagedAgentsMCPServerURLDefinition
+        ]),
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
         model: Anthropic::Beta::BetaManagedAgentsModelConfig,
         multiagent: Anthropic::Beta::BetaManagedAgentsMultiagent | nil,
@@ -55,7 +57,9 @@ class Anthropic::Test::Resources::Beta::AgentsTest < Anthropic::Test::ResourceTe
         created_at: Time,
         description: String | nil,
         execution_identity: Anthropic::Beta::BetaManagedAgentsExecutionIdentity,
-        mcp_servers: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaManagedAgentsMCPServerURLDefinition]),
+        mcp_servers: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::BetaManagedAgentsMCPServerURLDefinition
+        ]),
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
         model: Anthropic::Beta::BetaManagedAgentsModelConfig,
         multiagent: Anthropic::Beta::BetaManagedAgentsMultiagent | nil,
@@ -88,7 +92,9 @@ class Anthropic::Test::Resources::Beta::AgentsTest < Anthropic::Test::ResourceTe
         created_at: Time,
         description: String | nil,
         execution_identity: Anthropic::Beta::BetaManagedAgentsExecutionIdentity,
-        mcp_servers: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaManagedAgentsMCPServerURLDefinition]),
+        mcp_servers: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::BetaManagedAgentsMCPServerURLDefinition
+        ]),
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
         model: Anthropic::Beta::BetaManagedAgentsModelConfig,
         multiagent: Anthropic::Beta::BetaManagedAgentsMultiagent | nil,
@@ -124,7 +130,9 @@ class Anthropic::Test::Resources::Beta::AgentsTest < Anthropic::Test::ResourceTe
         created_at: Time,
         description: String | nil,
         execution_identity: Anthropic::Beta::BetaManagedAgentsExecutionIdentity,
-        mcp_servers: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaManagedAgentsMCPServerURLDefinition]),
+        mcp_servers: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::BetaManagedAgentsMCPServerURLDefinition
+        ]),
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
         model: Anthropic::Beta::BetaManagedAgentsModelConfig,
         multiagent: Anthropic::Beta::BetaManagedAgentsMultiagent | nil,
@@ -157,7 +165,9 @@ class Anthropic::Test::Resources::Beta::AgentsTest < Anthropic::Test::ResourceTe
         created_at: Time,
         description: String | nil,
         execution_identity: Anthropic::Beta::BetaManagedAgentsExecutionIdentity,
-        mcp_servers: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaManagedAgentsMCPServerURLDefinition]),
+        mcp_servers: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::BetaManagedAgentsMCPServerURLDefinition
+        ]),
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
         model: Anthropic::Beta::BetaManagedAgentsModelConfig,
         multiagent: Anthropic::Beta::BetaManagedAgentsMultiagent | nil,

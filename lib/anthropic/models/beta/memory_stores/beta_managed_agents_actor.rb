@@ -22,7 +22,8 @@ module Anthropic
           variant :user_actor, -> { Anthropic::Beta::MemoryStores::BetaManagedAgentsUserActor }
 
           # A workload authenticated as a service account, for example via Workload Identity Federation.
-          variant :service_account_actor, -> { Anthropic::Beta::MemoryStores::BetaManagedAgentsServiceAccountActor }
+          variant :service_account_actor,
+                  -> { Anthropic::Beta::MemoryStores::BetaManagedAgentsServiceAccountActor }
 
           module Type
             extend Anthropic::Internal::Type::Enum

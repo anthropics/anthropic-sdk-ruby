@@ -11,7 +11,11 @@ module Anthropic
         #
         #   @return [Array<Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceToolReference>]
         required :tools,
-                 -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaManagedAgentsWebFetchURLSourceToolReference] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[
+                     Anthropic::Beta::BetaManagedAgentsWebFetchURLSourceToolReference
+                   ]
+                 }
 
         # @!attribute type
         #

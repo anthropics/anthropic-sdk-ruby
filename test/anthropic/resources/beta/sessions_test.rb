@@ -25,8 +25,12 @@ class Anthropic::Test::Resources::Beta::SessionsTest < Anthropic::Test::Resource
         created_at: Time,
         environment_id: String,
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
-        outcome_evaluations: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaManagedAgentsOutcomeEvaluationResource]),
-        resources: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Sessions::BetaManagedAgentsSessionResource]),
+        outcome_evaluations: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::BetaManagedAgentsOutcomeEvaluationResource
+        ]),
+        resources: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::Sessions::BetaManagedAgentsSessionResource
+        ]),
         stats: Anthropic::Beta::BetaManagedAgentsSessionStats,
         status: Anthropic::Beta::BetaManagedAgentsSession::Status,
         title: String | nil,
@@ -60,8 +64,12 @@ class Anthropic::Test::Resources::Beta::SessionsTest < Anthropic::Test::Resource
         created_at: Time,
         environment_id: String,
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
-        outcome_evaluations: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaManagedAgentsOutcomeEvaluationResource]),
-        resources: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Sessions::BetaManagedAgentsSessionResource]),
+        outcome_evaluations: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::BetaManagedAgentsOutcomeEvaluationResource
+        ]),
+        resources: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::Sessions::BetaManagedAgentsSessionResource
+        ]),
         stats: Anthropic::Beta::BetaManagedAgentsSessionStats,
         status: Anthropic::Beta::BetaManagedAgentsSession::Status,
         title: String | nil,
@@ -95,8 +103,12 @@ class Anthropic::Test::Resources::Beta::SessionsTest < Anthropic::Test::Resource
         created_at: Time,
         environment_id: String,
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
-        outcome_evaluations: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaManagedAgentsOutcomeEvaluationResource]),
-        resources: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Sessions::BetaManagedAgentsSessionResource]),
+        outcome_evaluations: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::BetaManagedAgentsOutcomeEvaluationResource
+        ]),
+        resources: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::Sessions::BetaManagedAgentsSessionResource
+        ]),
         stats: Anthropic::Beta::BetaManagedAgentsSessionStats,
         status: Anthropic::Beta::BetaManagedAgentsSession::Status,
         title: String | nil,
@@ -133,8 +145,12 @@ class Anthropic::Test::Resources::Beta::SessionsTest < Anthropic::Test::Resource
         created_at: Time,
         environment_id: String,
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
-        outcome_evaluations: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaManagedAgentsOutcomeEvaluationResource]),
-        resources: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Sessions::BetaManagedAgentsSessionResource]),
+        outcome_evaluations: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::BetaManagedAgentsOutcomeEvaluationResource
+        ]),
+        resources: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::Sessions::BetaManagedAgentsSessionResource
+        ]),
         stats: Anthropic::Beta::BetaManagedAgentsSessionStats,
         status: Anthropic::Beta::BetaManagedAgentsSession::Status,
         title: String | nil,
@@ -187,8 +203,12 @@ class Anthropic::Test::Resources::Beta::SessionsTest < Anthropic::Test::Resource
         created_at: Time,
         environment_id: String,
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
-        outcome_evaluations: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaManagedAgentsOutcomeEvaluationResource]),
-        resources: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Sessions::BetaManagedAgentsSessionResource]),
+        outcome_evaluations: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::BetaManagedAgentsOutcomeEvaluationResource
+        ]),
+        resources: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::Sessions::BetaManagedAgentsSessionResource
+        ]),
         stats: Anthropic::Beta::BetaManagedAgentsSessionStats,
         status: Anthropic::Beta::BetaManagedAgentsSession::Status,
         title: String | nil,

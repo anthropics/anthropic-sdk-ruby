@@ -41,12 +41,13 @@ module Anthropic
                   method: :get,
                   path: ["v1/user_profiles/%1$s/providers/google/data_controls", user_profile_id],
                   headers: parsed.transform_keys(
-                    betas: "anthropic-beta",
-                    workspace_id: "anthropic-workspace-id"
+                    betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
                   ),
                   model: Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedDataControls,
                   options: {
-                    extra_headers: {"anthropic-beta" => "user-profiles-2026-09-04,google-managed-data-controls-2026-09-01"},
+                    extra_headers: {
+                      "anthropic-beta" => "user-profiles-2026-09-04,google-managed-data-controls-2026-09-01"
+                    },
                     **options
                   }
                 )
@@ -94,7 +95,9 @@ module Anthropic
                   body: parsed.except(*header_params.keys),
                   model: Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedDataControls,
                   options: {
-                    extra_headers: {"anthropic-beta" => "user-profiles-2026-09-04,google-managed-data-controls-2026-09-01"},
+                    extra_headers: {
+                      "anthropic-beta" => "user-profiles-2026-09-04,google-managed-data-controls-2026-09-01"
+                    },
                     **options
                   }
                 )

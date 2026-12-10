@@ -14,7 +14,9 @@ module Anthropic
             #
             #   @return [Symbol, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewCaseCloseReason::Type]
             required :type,
-                     enum: -> { Anthropic::Beta::Compliance::Review::BetaComplianceReviewCaseCloseReason::Type }
+                     enum: -> {
+                       Anthropic::Beta::Compliance::Review::BetaComplianceReviewCaseCloseReason::Type
+                     }
 
             # @!method initialize(type:)
             #   Why a review case closed.

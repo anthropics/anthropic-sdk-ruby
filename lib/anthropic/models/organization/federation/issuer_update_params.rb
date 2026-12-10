@@ -38,9 +38,7 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Organization::Federation::JWKSDiscovery, Anthropic::Models::Organization::Federation::JWKSExplicitURL, Anthropic::Models::Organization::Federation::JWKSInline, nil]
           optional :jwks,
-                   union: -> {
-                     Anthropic::Organization::Federation::IssuerUpdateParams::JWKS
-                   },
+                   union: -> { Anthropic::Organization::Federation::IssuerUpdateParams::JWKS },
                    nil?: true
 
           # @!attribute jwks_polling_disabled

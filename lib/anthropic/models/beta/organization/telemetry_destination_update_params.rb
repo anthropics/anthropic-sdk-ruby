@@ -71,9 +71,7 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationTracesParams, nil]
           optional :traces,
-                   -> {
-                     Anthropic::Beta::Organization::BetaTelemetryDestinationTracesParams
-                   },
+                   -> { Anthropic::Beta::Organization::BetaTelemetryDestinationTracesParams },
                    nil?: true
 
           # @!attribute workspaces

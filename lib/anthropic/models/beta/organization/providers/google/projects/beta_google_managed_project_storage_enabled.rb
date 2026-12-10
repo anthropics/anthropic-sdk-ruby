@@ -14,14 +14,22 @@ module Anthropic
                 #
                 #   @return [Hash{Symbol=>Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageBucket}]
                 required :buckets,
-                         -> { Anthropic::Internal::Type::HashOf[Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageBucket] }
+                         -> {
+                           Anthropic::Internal::Type::HashOf[
+                             Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageBucket
+                           ]
+                         }
 
                 # @!attribute retired_buckets
                 #   Buckets that a region has retired, earliest `expires_at` first.
                 #
                 #   @return [Array<Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectRetiredBucket>]
                 required :retired_buckets,
-                         -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectRetiredBucket] }
+                         -> {
+                           Anthropic::Internal::Type::ArrayOf[
+                             Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectRetiredBucket
+                           ]
+                         }
 
                 # @!attribute status
                 #   Each region's status for the control, keyed by region code. A region that your
@@ -29,11 +37,11 @@ module Anthropic
                 #
                 #   @return [Hash{Symbol=>Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageRegionNotConfigured, Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageRegionPending, Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageRegionActive, Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageRegionFailed, Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageRegionSuspended}]
                 required :status,
-                         -> do
+                         -> {
                            Anthropic::Internal::Type::HashOf[
                              union: Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageRegionStatus
                            ]
-                         end
+                         }
 
                 # @!attribute type
                 #

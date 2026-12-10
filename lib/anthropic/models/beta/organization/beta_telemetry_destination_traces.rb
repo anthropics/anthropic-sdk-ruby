@@ -9,7 +9,8 @@ module Anthropic
           #   What the exported spans contain.
           #
           #   @return [Symbol, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationContentMode]
-          required :content_mode, enum: -> { Anthropic::Beta::Organization::BetaTelemetryDestinationContentMode }
+          required :content_mode,
+                   enum: -> { Anthropic::Beta::Organization::BetaTelemetryDestinationContentMode }
 
           # @!attribute enabled
           #   Whether the destination receives traces. A destination whose `enabled` is false

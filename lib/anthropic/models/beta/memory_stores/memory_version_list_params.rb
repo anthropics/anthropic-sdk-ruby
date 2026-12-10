@@ -55,7 +55,8 @@ module Anthropic
           #   Return only versions that record this kind of change.
           #
           #   @return [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryVersionOperation, nil]
-          optional :operation, enum: -> { Anthropic::Beta::MemoryStores::BetaManagedAgentsMemoryVersionOperation }
+          optional :operation,
+                   enum: -> { Anthropic::Beta::MemoryStores::BetaManagedAgentsMemoryVersionOperation }
 
           # @!attribute page
           #   The `next_page` value from a previous response, to get the next page. Omit it to

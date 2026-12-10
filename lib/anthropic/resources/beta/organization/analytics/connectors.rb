@@ -46,7 +46,8 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Organization::Analytics::ConnectorListParams
             def list(params = {})
-              parsed, options = Anthropic::Beta::Organization::Analytics::ConnectorListParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::Analytics::ConnectorListParams.dump_request(params)
               query = Anthropic::Internal::Util.encode_query_params(parsed)
               @client.request(
                 qualifiers: {beta: "true"},

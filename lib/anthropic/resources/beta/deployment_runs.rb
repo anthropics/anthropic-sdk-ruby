@@ -23,10 +23,8 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::DeploymentRunRetrieveParams
         def retrieve(deployment_run_id, params = {})
-          parsed, options = Anthropic::Beta::DeploymentRunRetrieveParams.dump_request(
-            params,
-            :deployment_run_id
-          )
+          parsed, options =
+            Anthropic::Beta::DeploymentRunRetrieveParams.dump_request(params, :deployment_run_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::DEPLOYMENT_RUNS_RETRIEVE,
@@ -113,8 +111,7 @@ module Anthropic
               created_at_lte: "created_at[lte]"
             ),
             headers: parsed.except(*query_params).transform_keys(
-              betas: "anthropic-beta",
-              workspace_id: "anthropic-workspace-id"
+              betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
             ),
             page: Anthropic::Internal::PageCursor,
             model: Anthropic::Beta::BetaManagedAgentsDeploymentRun,

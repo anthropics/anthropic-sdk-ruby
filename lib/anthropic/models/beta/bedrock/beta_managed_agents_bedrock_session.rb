@@ -42,9 +42,7 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, nil]
           required :created_by,
-                   union: -> {
-                     Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity
-                   },
+                   union: -> { Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity },
                    nil?: true
 
           # @!attribute environment_id
@@ -65,7 +63,11 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::BetaManagedAgentsOutcomeEvaluationResource>]
           required :outcome_evaluations,
-                   -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaManagedAgentsOutcomeEvaluationResource] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       Anthropic::Beta::BetaManagedAgentsOutcomeEvaluationResource
+                     ]
+                   }
 
           # @!attribute resource_arn
           #   ARN of the session itself, not of an IAM role. It never changes. Null for a
@@ -80,7 +82,11 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockMemoryStoreResource, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResource, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3ObjectResource, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxPathResource>]
           required :resources,
-                   -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionResource] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       union: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionResource
+                     ]
+                   }
 
           # @!attribute stats
           #   Timing statistics for the session.

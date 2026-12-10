@@ -23,7 +23,8 @@ module Anthropic
           #   Current state of the work item (active/stopping/stopped)
           #
           #   @return [Symbol, Anthropic::Models::Beta::Environments::BetaSelfHostedWorkHeartbeatResponse::State]
-          required :state, enum: -> { Anthropic::Beta::Environments::BetaSelfHostedWorkHeartbeatResponse::State }
+          required :state,
+                   enum: -> { Anthropic::Beta::Environments::BetaSelfHostedWorkHeartbeatResponse::State }
 
           # @!attribute ttl_seconds
           #   Effective TTL applied to the lease

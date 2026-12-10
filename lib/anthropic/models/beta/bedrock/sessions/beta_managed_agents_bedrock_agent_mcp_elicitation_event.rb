@@ -42,7 +42,9 @@ module Anthropic
             #
             #   @return [Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationURLRequest]
             required :request,
-                     -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationURLRequest }
+                     -> {
+                       Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationURLRequest
+                     }
 
             # @!attribute session_thread_id
             #   The id of the child thread that made the call. It has a value only on the copy

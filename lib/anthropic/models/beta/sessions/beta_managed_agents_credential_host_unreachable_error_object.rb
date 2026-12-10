@@ -22,7 +22,9 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Sessions::BetaManagedAgentsRetryStatusRetrying, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRetryStatusExhausted, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRetryStatusTerminal]
           required :retry_status,
-                   union: -> { Anthropic::Beta::Sessions::BetaManagedAgentsCredentialHostUnreachableErrorObject::RetryStatus }
+                   union: -> {
+                     Anthropic::Beta::Sessions::BetaManagedAgentsCredentialHostUnreachableErrorObject::RetryStatus
+                   }
 
           # @!attribute type
           #

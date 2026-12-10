@@ -22,7 +22,9 @@ module Anthropic
           #
           #   @return [Symbol, Anthropic::Models::Beta::Organization::PluginMarketplaceUpdateParams::DefaultInstallationPreference]
           required :default_installation_preference,
-                   enum: -> { Anthropic::Beta::Organization::PluginMarketplaceUpdateParams::DefaultInstallationPreference }
+                   enum: -> {
+                     Anthropic::Beta::Organization::PluginMarketplaceUpdateParams::DefaultInstallationPreference
+                   }
 
           # @!attribute betas
           #   This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this

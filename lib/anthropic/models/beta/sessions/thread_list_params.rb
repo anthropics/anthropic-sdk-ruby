@@ -34,7 +34,11 @@ module Anthropic
           #
           #   @return [Array<Symbol, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionThreadStatus>, nil]
           optional :statuses,
-                   -> { Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Sessions::BetaManagedAgentsSessionThreadStatus] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       enum: Anthropic::Beta::Sessions::BetaManagedAgentsSessionThreadStatus
+                     ]
+                   }
 
           # @!attribute betas
           #   This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this

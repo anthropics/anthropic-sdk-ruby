@@ -77,9 +77,7 @@ module Anthropic
                 headers: {
                   "content-type" => "multipart/form-data",
                   **parsed.slice(*header_params.keys)
-                }.transform_keys(
-                  header_params
-                ),
+                }.transform_keys(header_params),
                 body: parsed.except(*header_params.keys),
                 model: Anthropic::Beta::Organization::Plugins::BetaPluginVersion,
                 options: {extra_headers: {"anthropic-beta" => "ce-plugins-2026-09-01"}, **options}
@@ -279,10 +277,9 @@ module Anthropic
                 method: :get,
                 path: ["v1/organizations/plugins/%1$s/versions/%2$s/content", plugin_id, version],
                 query: query,
-                headers: {
-                  "accept" => "application/binary",
-                  **parsed.except(*query_params)
-                }.transform_keys(betas: "anthropic-beta"),
+                headers: {"accept" => "application/binary", **parsed.except(*query_params)}.transform_keys(
+                  betas: "anthropic-beta"
+                ),
                 model: StringIO,
                 options: {extra_headers: {"anthropic-beta" => "ce-plugins-2026-09-01"}, **options}
               )

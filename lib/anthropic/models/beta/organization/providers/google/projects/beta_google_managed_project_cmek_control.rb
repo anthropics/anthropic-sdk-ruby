@@ -17,11 +17,15 @@ module Anthropic
 
                 # The control is off and has no keys.
                 variant :disabled,
-                        -> { Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKDisabled }
+                        -> {
+                          Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKDisabled
+                        }
 
                 # The control is on and has a key for at least one region.
                 variant :enabled,
-                        -> { Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKEnabled }
+                        -> {
+                          Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKEnabled
+                        }
 
                 module Type
                   extend Anthropic::Internal::Type::Enum

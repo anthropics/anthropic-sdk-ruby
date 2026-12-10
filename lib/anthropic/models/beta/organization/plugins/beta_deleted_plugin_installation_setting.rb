@@ -18,7 +18,9 @@ module Anthropic
             #
             #   @return [Anthropic::Models::Beta::Organization::BetaPluginTargetOrganization, Anthropic::Models::Beta::Organization::BetaPluginTargetRBACGroup, Anthropic::Models::Beta::Organization::BetaPluginTargetOrganizationMember]
             required :target,
-                     union: -> { Anthropic::Beta::Organization::Plugins::BetaDeletedPluginInstallationSetting::Target }
+                     union: -> {
+                       Anthropic::Beta::Organization::Plugins::BetaDeletedPluginInstallationSetting::Target
+                     }
 
             # @!attribute type
             #   Always `plugin_installation_setting_deleted`.
@@ -48,7 +50,8 @@ module Anthropic
 
               variant :rbac_group, -> { Anthropic::Beta::Organization::BetaPluginTargetRBACGroup }
 
-              variant :organization_member, -> { Anthropic::Beta::Organization::BetaPluginTargetOrganizationMember }
+              variant :organization_member,
+                      -> { Anthropic::Beta::Organization::BetaPluginTargetOrganizationMember }
 
               module Type
                 extend Anthropic::Internal::Type::Enum

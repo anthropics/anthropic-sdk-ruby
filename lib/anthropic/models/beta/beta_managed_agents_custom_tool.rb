@@ -30,7 +30,8 @@ module Anthropic
         #   always_allow.
         #
         #   @return [Anthropic::Models::Beta::BetaManagedAgentsAlwaysAllowPolicy, Anthropic::Models::Beta::BetaManagedAgentsAlwaysAskPolicy, Anthropic::Models::Beta::BetaManagedAgentsAutoPolicy, nil]
-        optional :permission_policy, union: -> { Anthropic::Beta::BetaManagedAgentsCustomTool::PermissionPolicy }
+        optional :permission_policy,
+                 union: -> { Anthropic::Beta::BetaManagedAgentsCustomTool::PermissionPolicy }
 
         # @!method initialize(description:, input_schema:, name:, permission_policy: nil, type: :custom)
         #   A custom tool as returned in API responses.

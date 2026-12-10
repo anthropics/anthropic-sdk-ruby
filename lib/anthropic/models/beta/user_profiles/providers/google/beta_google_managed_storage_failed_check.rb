@@ -13,7 +13,9 @@ module Anthropic
               #
               #   @return [Symbol, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageFailedCheck::Check]
               required :check,
-                       enum: -> { Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageFailedCheck::Check }
+                       enum: -> {
+                         Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageFailedCheck::Check
+                       }
 
               # @!attribute message
               #   What failed and, where the end customer can fix it, what to change.

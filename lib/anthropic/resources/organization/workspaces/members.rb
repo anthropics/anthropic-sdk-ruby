@@ -58,10 +58,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Organization::Workspaces::MemberUpdateParams
           def update(user_id, params)
-            parsed, options = Anthropic::Organization::Workspaces::MemberUpdateParams.dump_request(
-              params,
-              :user_id
-            )
+            parsed, options =
+              Anthropic::Organization::Workspaces::MemberUpdateParams.dump_request(params, :user_id)
             workspace_id =
               parsed.delete(:workspace_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
@@ -170,10 +168,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Organization::Workspaces::MemberRemoveParams
           def remove(user_id, params)
-            parsed, options = Anthropic::Organization::Workspaces::MemberRemoveParams.dump_request(
-              params,
-              :user_id
-            )
+            parsed, options =
+              Anthropic::Organization::Workspaces::MemberRemoveParams.dump_request(params, :user_id)
             workspace_id =
               parsed.delete(:workspace_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")

@@ -35,7 +35,8 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Organization::SpendLimits::EffectiveListParams
             def list(params = {})
-              parsed, options = Anthropic::Beta::Organization::SpendLimits::EffectiveListParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::SpendLimits::EffectiveListParams.dump_request(params)
               query = Anthropic::Internal::Util.encode_query_params(parsed)
               @client.request(
                 qualifiers: {beta: "true"},

@@ -59,10 +59,10 @@ module Anthropic
 
           # Number of distinct users with activity in the project on the requested day, or,
           # in date-range mode, over the requested window — recomputed as an exact distinct
-          # count over the window's per-member daily rows, never a sum of per-day values. A
-          # user has activity if they sent a message, or if a session or routine they
-          # started made a request to Claude. A failed or cancelled request counts only if
-          # its list price is above zero.
+          # count over the window, never a sum of per-day values. A user has activity if
+          # they sent a message, or if a session or routine they started made a request to
+          # Claude. A failed or cancelled request counts only if its list price is above
+          # zero.
           sig { returns(Integer) }
           attr_accessor :distinct_user_count
 
@@ -173,10 +173,10 @@ module Anthropic
             distinct_session_count:,
             # Number of distinct users with activity in the project on the requested day, or,
             # in date-range mode, over the requested window — recomputed as an exact distinct
-            # count over the window's per-member daily rows, never a sum of per-day values. A
-            # user has activity if they sent a message, or if a session or routine they
-            # started made a request to Claude. A failed or cancelled request counts only if
-            # its list price is above zero.
+            # count over the window, never a sum of per-day values. A user has activity if
+            # they sent a message, or if a session or routine they started made a request to
+            # Claude. A failed or cancelled request counts only if its list price is above
+            # zero.
             distinct_user_count:,
             # Estimated overage spend attributed to this project, as a decimal string in the
             # minor unit of `currency` (cents for USD): an allocation of each member's daily

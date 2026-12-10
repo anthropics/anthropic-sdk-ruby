@@ -47,15 +47,16 @@ module Anthropic
 
           variant String
 
-          variant -> { Anthropic::Models::Beta::BetaRequestMCPToolResultBlockParam::Content::BetaTextBlockParamArray }
+          variant -> {
+            Anthropic::Models::Beta::BetaRequestMCPToolResultBlockParam::Content::BetaTextBlockParamArray
+          }
 
           # @!method self.variants
           #   @return [Array(String, Array<Anthropic::Models::Beta::BetaTextBlockParam>)]
 
           # @type [Anthropic::Internal::Type::Converter]
-          BetaTextBlockParamArray = Anthropic::Internal::Type::ArrayOf[-> {
-            Anthropic::Beta::BetaTextBlockParam
-          }]
+          BetaTextBlockParamArray =
+            Anthropic::Internal::Type::ArrayOf[-> { Anthropic::Beta::BetaTextBlockParam }]
         end
       end
     end

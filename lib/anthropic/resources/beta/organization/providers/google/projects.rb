@@ -16,7 +16,9 @@ module Anthropic
               def initialize(client:)
                 @client = client
                 @data_controls =
-                  Anthropic::Resources::Beta::Organization::Providers::Google::Projects::DataControls.new(client: client)
+                  Anthropic::Resources::Beta::Organization::Providers::Google::Projects::DataControls.new(
+                    client: client
+                  )
               end
             end
           end

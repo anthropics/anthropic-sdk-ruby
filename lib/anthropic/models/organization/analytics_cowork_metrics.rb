@@ -33,7 +33,7 @@ module Anthropic
         required :dispatch_turn_count, Integer
 
         # @!attribute distinct_connectors_used_count
-        #   Number of distinct connectors used in Cowork sessions. Approximate (HLL, typical
+        #   Number of distinct connectors used in Cowork sessions. Approximate (typical
         #   error <2%) in date-range mode. Null on aggregated rows where a distinct count
         #   cannot be computed.
         #
@@ -42,15 +42,15 @@ module Anthropic
 
         # @!attribute distinct_plugins_used_count
         #   Number of distinct plugins used in Cowork sessions. Null while Cowork plugin-use
-        #   metrics are not enabled for this organization. Approximate (HLL, typical error
-        #   <2%) in date-range mode. Null on aggregated rows where a distinct count cannot
-        #   be computed.
+        #   metrics are not enabled for this organization. Approximate (typical error <2%)
+        #   in date-range mode. Null on aggregated rows where a distinct count cannot be
+        #   computed.
         #
         #   @return [Integer, nil]
         required :distinct_plugins_used_count, Integer, nil?: true
 
         # @!attribute distinct_session_count
-        #   Number of distinct Cowork sessions. Approximate (HLL, typical error <2%) in
+        #   Number of distinct Cowork sessions. Approximate (typical error <2%) in
         #   date-range mode. Null on aggregated rows where a distinct count cannot be
         #   computed.
         #
@@ -58,9 +58,9 @@ module Anthropic
         required :distinct_session_count, Integer, nil?: true
 
         # @!attribute distinct_skills_used_count
-        #   Number of distinct skills used in Cowork sessions. Approximate (HLL, typical
-        #   error <2%) in date-range mode. Null on aggregated rows where a distinct count
-        #   cannot be computed.
+        #   Number of distinct skills used in Cowork sessions. Approximate (typical error
+        #   <2%) in date-range mode. Null on aggregated rows where a distinct count cannot
+        #   be computed.
         #
         #   @return [Integer, nil]
         required :distinct_skills_used_count, Integer, nil?: true
@@ -110,7 +110,7 @@ module Anthropic
         # @!attribute sessions_with_file_edits_count
         #   Number of distinct Cowork sessions with at least one successful file-edit tool
         #   call. Null while the file-edit metrics are not enabled for this organization.
-        #   Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows
+        #   Approximate (typical error <2%) in date-range mode. Null on aggregated rows
         #   where a distinct count cannot be computed.
         #
         #   @return [Integer, nil]
@@ -143,13 +143,13 @@ module Anthropic
         #
         #   @param dispatch_turn_count [Integer] Number of Dispatch (background agent) turns completed
         #
-        #   @param distinct_connectors_used_count [Integer, nil] Number of distinct connectors used in Cowork sessions. Approximate (HLL, typical
+        #   @param distinct_connectors_used_count [Integer, nil] Number of distinct connectors used in Cowork sessions. Approximate (typical erro
         #
         #   @param distinct_plugins_used_count [Integer, nil] Number of distinct plugins used in Cowork sessions. Null while Cowork plugin-use
         #
-        #   @param distinct_session_count [Integer, nil] Number of distinct Cowork sessions. Approximate (HLL, typical error <2%) in date
+        #   @param distinct_session_count [Integer, nil] Number of distinct Cowork sessions. Approximate (typical error <2%) in date-rang
         #
-        #   @param distinct_skills_used_count [Integer, nil] Number of distinct skills used in Cowork sessions. Approximate (HLL, typical err
+        #   @param distinct_skills_used_count [Integer, nil] Number of distinct skills used in Cowork sessions. Approximate (typical error <2
         #
         #   @param edit_tool_count [Integer, nil] Number of successful Edit tool calls in Cowork sessions. Null while the file-edi
         #

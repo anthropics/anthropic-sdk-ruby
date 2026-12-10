@@ -20,7 +20,11 @@ module Anthropic
                 #
                 #   @return [Array<Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectRetiredKey>]
                 required :retired_keys,
-                         -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectRetiredKey] }
+                         -> {
+                           Anthropic::Internal::Type::ArrayOf[
+                             Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectRetiredKey
+                           ]
+                         }
 
                 # @!attribute status
                 #   Each region's status for the control, keyed by region code. A region that your
@@ -28,11 +32,11 @@ module Anthropic
                 #
                 #   @return [Hash{Symbol=>Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKRegionNotConfigured, Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKRegionPending, Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKRegionActive, Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKRegionFailed, Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKRegionSuspended}]
                 required :status,
-                         -> do
+                         -> {
                            Anthropic::Internal::Type::HashOf[
                              union: Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKRegionStatus
                            ]
-                         end
+                         }
 
                 # @!attribute type
                 #

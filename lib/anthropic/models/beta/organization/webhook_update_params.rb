@@ -27,7 +27,11 @@ module Anthropic
           #
           #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::WebhookUpdateParams::EnabledEvent>, nil]
           optional :enabled_events,
-                   -> { Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::WebhookUpdateParams::EnabledEvent] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       enum: Anthropic::Beta::Organization::WebhookUpdateParams::EnabledEvent
+                     ]
+                   }
 
           # @!attribute name
           #   A short label for the endpoint.

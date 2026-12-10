@@ -42,7 +42,9 @@ module Anthropic
         #   @return [Array<Anthropic::Models::Beta::BetaRequestToolAdditionBlock, Anthropic::Models::Beta::BetaRequestToolRemovalBlock>, nil]
         optional :tool_changes,
                  -> {
-                   Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaCompactionBlockParam::ToolChange]
+                   Anthropic::Internal::Type::ArrayOf[
+                     union: Anthropic::Beta::BetaCompactionBlockParam::ToolChange
+                   ]
                  },
                  nil?: true
 

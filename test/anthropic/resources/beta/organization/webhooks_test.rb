@@ -24,7 +24,9 @@ class Anthropic::Test::Resources::Beta::Organization::WebhooksTest < Anthropic::
         created_at: Time,
         description: String,
         disabled_reason: String,
-        enabled_events: ^(Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaNewOrganizationWebhookEndpoint::EnabledEvent]),
+        enabled_events: ^(Anthropic::Internal::Type::ArrayOf[
+          enum: Anthropic::Beta::Organization::BetaNewOrganizationWebhookEndpoint::EnabledEvent
+        ]),
         name: String,
         signing_secret: String,
         state: Anthropic::Beta::Organization::BetaOrganizationWebhookEndpointState,
@@ -51,7 +53,9 @@ class Anthropic::Test::Resources::Beta::Organization::WebhooksTest < Anthropic::
         created_at: Time,
         description: String,
         disabled_reason: String,
-        enabled_events: ^(Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaOrganizationWebhookEndpoint::EnabledEvent]),
+        enabled_events: ^(Anthropic::Internal::Type::ArrayOf[
+          enum: Anthropic::Beta::Organization::BetaOrganizationWebhookEndpoint::EnabledEvent
+        ]),
         name: String,
         state: Anthropic::Beta::Organization::BetaOrganizationWebhookEndpointState,
         updated_at: Time,
@@ -77,7 +81,9 @@ class Anthropic::Test::Resources::Beta::Organization::WebhooksTest < Anthropic::
         created_at: Time,
         description: String,
         disabled_reason: String,
-        enabled_events: ^(Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaOrganizationWebhookEndpoint::EnabledEvent]),
+        enabled_events: ^(Anthropic::Internal::Type::ArrayOf[
+          enum: Anthropic::Beta::Organization::BetaOrganizationWebhookEndpoint::EnabledEvent
+        ]),
         name: String,
         state: Anthropic::Beta::Organization::BetaOrganizationWebhookEndpointState,
         updated_at: Time,
@@ -106,7 +112,9 @@ class Anthropic::Test::Resources::Beta::Organization::WebhooksTest < Anthropic::
         created_at: Time,
         description: String,
         disabled_reason: String,
-        enabled_events: ^(Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaOrganizationWebhookEndpoint::EnabledEvent]),
+        enabled_events: ^(Anthropic::Internal::Type::ArrayOf[
+          enum: Anthropic::Beta::Organization::BetaOrganizationWebhookEndpoint::EnabledEvent
+        ]),
         name: String,
         state: Anthropic::Beta::Organization::BetaOrganizationWebhookEndpointState,
         updated_at: Time,

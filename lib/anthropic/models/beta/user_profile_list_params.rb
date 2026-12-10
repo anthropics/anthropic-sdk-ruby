@@ -20,7 +20,9 @@ module Anthropic
         #
         #   @return [Array<Symbol, Anthropic::Models::Beta::BetaUserProfileEnforcementStatus>, nil]
         optional :enforcement_status,
-                 -> { Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::BetaUserProfileEnforcementStatus] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::BetaUserProfileEnforcementStatus]
+                 }
 
         # @!attribute limit
         #   The maximum number of user profiles to return, from 1 to 100. Defaults to 20.

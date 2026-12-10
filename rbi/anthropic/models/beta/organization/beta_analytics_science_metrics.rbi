@@ -18,8 +18,8 @@ module Anthropic
           sig { returns(Integer) }
           attr_accessor :delegation_count
 
-          # Number of distinct Claude Science sessions. Approximate (HLL, typical error <2%)
-          # in date-range mode. Null on aggregated rows where a distinct count cannot be
+          # Number of distinct Claude Science sessions. Approximate (typical error <2%) in
+          # date-range mode. Null on aggregated rows where a distinct count cannot be
           # computed.
           sig { returns(T.nilable(Integer)) }
           attr_accessor :distinct_session_count
@@ -50,8 +50,8 @@ module Anthropic
             # Number of delegations (handoffs to a specialized agent) in Claude Science
             # sessions
             delegation_count:,
-            # Number of distinct Claude Science sessions. Approximate (HLL, typical error <2%)
-            # in date-range mode. Null on aggregated rows where a distinct count cannot be
+            # Number of distinct Claude Science sessions. Approximate (typical error <2%) in
+            # date-range mode. Null on aggregated rows where a distinct count cannot be
             # computed.
             distinct_session_count:,
             # Number of messages sent in Claude Science sessions

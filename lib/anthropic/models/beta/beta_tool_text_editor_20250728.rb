@@ -21,7 +21,11 @@ module Anthropic
         #
         #   @return [Array<Symbol, Anthropic::Models::Beta::BetaToolTextEditor20250728::AllowedCaller>, nil]
         optional :allowed_callers,
-                 -> { Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::BetaToolTextEditor20250728::AllowedCaller] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[
+                     enum: Anthropic::Beta::BetaToolTextEditor20250728::AllowedCaller
+                   ]
+                 }
 
         # @!attribute cache_control
         #   Create a cache control breakpoint at this content block.
@@ -40,7 +44,9 @@ module Anthropic
         #
         #   @return [Array<Hash{Symbol=>Object}>, nil]
         optional :input_examples,
-                 Anthropic::Internal::Type::ArrayOf[Anthropic::Internal::Type::HashOf[Anthropic::Internal::Type::Unknown]]
+                 Anthropic::Internal::Type::ArrayOf[
+                   Anthropic::Internal::Type::HashOf[Anthropic::Internal::Type::Unknown]
+                 ]
 
         # @!attribute max_characters
         #   Maximum number of characters to display when viewing a file. If not specified,

@@ -37,7 +37,11 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
   end
 
   def client(klass = Anthropic::Client, **opts)
-    klass.new(base_url: "http://localhost", api_key: "my-anthropic-api-key", **opts)
+    klass.new(
+      base_url: "http://localhost",
+      api_key: "my-anthropic-api-key",
+      **opts
+    )
   end
 
   def client_class(&blk) = Class.new(Anthropic::Client, &blk)

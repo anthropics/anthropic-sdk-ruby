@@ -270,11 +270,7 @@ module Anthropic
       abstract
         .params(
           request: Anthropic::APIRequest,
-          nxt:
-            T
-              .proc
-              .params(request: Anthropic::APIRequest)
-              .returns(Anthropic::APIResponse)
+          nxt: T.proc.params(request: APIRequest).returns(APIResponse)
         )
         .returns(Anthropic::APIResponse)
     end
@@ -288,11 +284,7 @@ module Anthropic
           .proc
           .params(
             req: Anthropic::APIRequest,
-            nxt:
-              T
-                .proc
-                .params(req: Anthropic::APIRequest)
-                .returns(Anthropic::APIResponse)
+            nxt: T.proc.params(req: APIRequest).returns(APIResponse)
           )
           .returns(Anthropic::APIResponse)
       end
@@ -300,36 +292,19 @@ module Anthropic
     # A single chain entry — a {Callable} lambda, an object including
     # {Anthropic::Middleware}, or any other object responding to
     # `#call(req, nxt)`.
-    Entry =
-      T.type_alias do
-        T.any(Anthropic::Middleware, Anthropic::Middleware::Callable)
-      end
+    Entry = T.type_alias { T.any(Middleware, Middleware::Callable) }
 
     # The `middleware:` constructor option — a single entry or an array of them.
     EntryOrArray =
-      T.type_alias do
-        T.any(
-          Anthropic::Middleware::Entry,
-          T::Array[Anthropic::Middleware::Entry]
-        )
-      end
+      T.type_alias { T.any(Middleware::Entry, T::Array[Middleware::Entry]) }
 
     class << self
       # @api private
       sig do
         params(
           list: T::Array[T.anything],
-          terminal:
-            T
-              .proc
-              .params(req: Anthropic::APIRequest)
-              .returns(Anthropic::APIResponse)
-        ).returns(
-          T
-            .proc
-            .params(req: Anthropic::APIRequest)
-            .returns(Anthropic::APIResponse)
-        )
+          terminal: T.proc.params(req: APIRequest).returns(APIResponse)
+        ).returns(T.proc.params(req: APIRequest).returns(APIResponse))
       end
       def build_chain(list, terminal)
       end

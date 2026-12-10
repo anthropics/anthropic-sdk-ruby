@@ -28,9 +28,7 @@ module Anthropic
         #
         #   @return [Anthropic::Models::Beta::BetaRequestMCPServerToolConfiguration, nil]
         optional :tool_configuration,
-                 -> {
-                   Anthropic::Beta::BetaRequestMCPServerToolConfiguration
-                 },
+                 -> { Anthropic::Beta::BetaRequestMCPServerToolConfiguration },
                  nil?: true
 
         # @!method initialize(name:, url:, authorization_token: nil, tool_configuration: nil, type: :url)

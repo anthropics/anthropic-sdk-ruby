@@ -228,7 +228,8 @@ module Anthropic
             #   details.
             #
             #   @return [Symbol, Anthropic::Models::Messages::BatchCreateParams::Request::Params::ServiceTier, nil]
-            optional :service_tier, enum: -> { Anthropic::Messages::BatchCreateParams::Request::Params::ServiceTier }
+            optional :service_tier,
+                     enum: -> { Anthropic::Messages::BatchCreateParams::Request::Params::ServiceTier }
 
             # @!attribute speed
             #   The inference speed mode for this request. `"fast"` enables high
@@ -241,9 +242,7 @@ module Anthropic
             #
             #   @return [Symbol, Anthropic::Models::Messages::BatchCreateParams::Request::Params::Speed, nil]
             optional :speed,
-                     enum: -> {
-                       Anthropic::Messages::BatchCreateParams::Request::Params::Speed
-                     },
+                     enum: -> { Anthropic::Messages::BatchCreateParams::Request::Params::Speed },
                      nil?: true
 
             # @!attribute stop_sequences
@@ -483,7 +482,9 @@ module Anthropic
 
               variant String
 
-              variant -> { Anthropic::Models::Messages::BatchCreateParams::Request::Params::System::TextBlockParamArray }
+              variant -> {
+                Anthropic::Models::Messages::BatchCreateParams::Request::Params::System::TextBlockParamArray
+              }
 
               # @!method self.variants
               #   @return [Array(String, Array<Anthropic::Models::TextBlockParam>)]

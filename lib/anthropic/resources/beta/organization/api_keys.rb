@@ -50,10 +50,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::APIKeyUpdateParams
           def update(api_key_id, params = {})
-            parsed, options = Anthropic::Beta::Organization::APIKeyUpdateParams.dump_request(
-              params,
-              :api_key_id
-            )
+            parsed, options =
+              Anthropic::Beta::Organization::APIKeyUpdateParams.dump_request(params, :api_key_id)
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_API_KEYS_UPDATE,

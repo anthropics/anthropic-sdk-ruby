@@ -188,18 +188,23 @@ class Anthropic::Test::TracingTest < Minitest::Test
     )
   end
 
+  # One method of the API, called with example arguments.
+  def traced_call(client, **request_options)
+    client.messages.create(
+      max_tokens: 1024,
+      messages: [{content: "Hello, world", role: :user}],
+      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      request_options: request_options
+    )
+  end
+
   # The first attempt fails, so the call has a retry.
   def call_with_retry(option)
     @sent.clear
     @contexts.clear
     WebMock.reset!
     stub_responses(:post, "http://localhost/v1/messages", {**OK, status: 503}, OK)
-    anthropic = new_client(max_retries: 1, open_telemetry: option)
-    anthropic.messages.create(
-      max_tokens: 1024,
-      messages: [{content: "Hello, world", role: :user}],
-      model: Anthropic::Model::CLAUDE_OPUS_5_5
-    )
+    traced_call(new_client(max_retries: 1, open_telemetry: option))
   end
 
   def traceparents = @sent.map { _1["traceparent"] }
@@ -258,16 +263,12 @@ class Anthropic::Test::TracingTest < Minitest::Test
       assert_equal({propagation: true, traces: traces}, settled.call(option), option.inspect)
     end
 
-    anthropic = new_client
+    client = new_client
     VARIABLES.each_key { ENV.delete(_1) }
     # The client read them when it was made.
     assert_equal(
       [nil, true, 300],
-      [
-        anthropic.open_telemetry_tracer,
-        anthropic.open_telemetry_content?,
-        anthropic.open_telemetry_max_content_bytes
-      ]
+      [client.open_telemetry_tracer, client.open_telemetry_content?, client.open_telemetry_max_content_bytes]
     )
   end
 
@@ -302,12 +303,8 @@ class Anthropic::Test::TracingTest < Minitest::Test
     stub_request(:post, "http://localhost/v1/messages")
       .to_return(status: 307, headers: {"location" => "http://other.localhost/redirected"})
     stub_request(:any, "http://other.localhost/redirected").to_return(OK)
-    anthropic = new_client(open_telemetry: {tracer_provider: RecordingProvider.new, propagation: false})
-    anthropic.messages.create(
-      max_tokens: 1024,
-      messages: [{content: "Hello, world", role: :user}],
-      model: Anthropic::Model::CLAUDE_OPUS_5_5
-    )
+    client = new_client(open_telemetry: {tracer_provider: RecordingProvider.new, propagation: false})
+    traced_call(client)
 
     assert_requested(:any, "http://other.localhost/redirected")
     assert_equal(0, propagator.calls)
@@ -321,14 +318,9 @@ class Anthropic::Test::TracingTest < Minitest::Test
   end
 
   def test_request_cannot_choose_propagation
-    anthropic = new_client
+    client = new_client
     e = assert_raises(ArgumentError) do
-      anthropic.messages.create(
-        max_tokens: 1024,
-        messages: [{content: "Hello, world", role: :user}],
-        model: Anthropic::Model::CLAUDE_OPUS_5_5,
-        request_options: {open_telemetry: {propagation: false}}
-      )
+      traced_call(client, open_telemetry: {propagation: false})
     end
     assert_equal(
       "Request `open_telemetry` keys must be one of [:conversation_id], got :propagation",
@@ -339,22 +331,22 @@ class Anthropic::Test::TracingTest < Minitest::Test
   # Each makes one kind of API call, and returns what the application sees of it.
   def calls
     {
-      "a call" => lambda do |anthropic|
+      "a call" => lambda do |client|
         stub_responses(:post, "http://localhost/v1/messages", OK)
-        anthropic.messages.create(
+        client.messages.create(
           max_tokens: 1024,
           messages: [{content: "Hello, world", role: :user}],
           model: Anthropic::Model::CLAUDE_OPUS_5_5
         )
       end,
-      "a call that the API answers with 500 after a retry" => lambda do |anthropic|
+      "a call that the API answers with 500 after a retry" => lambda do |client|
         stub_responses(
           :post,
           "http://localhost/v1/messages",
           {status: 500, body: "{}", headers: JSON_HEADERS}
         )
         e = assert_raises(Anthropic::Errors::InternalServerError) do
-          anthropic.messages.create(
+          client.messages.create(
             max_tokens: 1024,
             messages: [{content: "Hello, world", role: :user}],
             model: Anthropic::Model::CLAUDE_OPUS_5_5
@@ -362,10 +354,10 @@ class Anthropic::Test::TracingTest < Minitest::Test
         end
         [e.class, e.status]
       end,
-      "a call whose connection fails" => lambda do |anthropic|
+      "a call whose connection fails" => lambda do |client|
         stub_request(:post, "http://localhost/v1/messages").to_raise(Errno::ECONNREFUSED)
         e = assert_raises(Anthropic::Errors::APIConnectionError) do
-          anthropic.messages.create(
+          client.messages.create(
             max_tokens: 1024,
             messages: [{content: "Hello, world", role: :user}],
             model: Anthropic::Model::CLAUDE_OPUS_5_5,
@@ -374,17 +366,17 @@ class Anthropic::Test::TracingTest < Minitest::Test
         end
         [e.class, e.message, e.cause.class]
       end,
-      "a stream that the application reads" => lambda do |anthropic|
+      "a stream that the application reads" => lambda do |client|
         stub_responses(:post, "http://localhost/v1/messages", EVENTS)
-        anthropic.messages.stream_raw(
+        client.messages.stream_raw(
           max_tokens: 1024,
           messages: [{content: "Hello, world", role: :user}],
           model: Anthropic::Model::CLAUDE_OPUS_5_5
         ).to_a
       end,
-      "a stream that the application closes early" => lambda do |anthropic|
+      "a stream that the application closes early" => lambda do |client|
         stub_responses(:post, "http://localhost/v1/messages", EVENTS)
-        stream = anthropic.messages.stream_raw(
+        stream = client.messages.stream_raw(
           max_tokens: 1024,
           messages: [{content: "Hello, world", role: :user}],
           model: Anthropic::Model::CLAUDE_OPUS_5_5
@@ -393,11 +385,11 @@ class Anthropic::Test::TracingTest < Minitest::Test
         stream.close
         first
       end,
-      "a stream whose reading block raises" => lambda do |anthropic|
+      "a stream whose reading block raises" => lambda do |client|
         stub_responses(:post, "http://localhost/v1/messages", EVENTS)
         block = ->(_) { raise ArgumentError.new("from the application") }
         e = assert_raises(ArgumentError) do
-          anthropic.messages.stream_raw(
+          client.messages.stream_raw(
             max_tokens: 1024,
             messages: [{content: "Hello, world", role: :user}],
             model: Anthropic::Model::CLAUDE_OPUS_5_5
@@ -405,7 +397,7 @@ class Anthropic::Test::TracingTest < Minitest::Test
         end
         [e.class, e.message, e.cause.class]
       end,
-      "every page of a list" => lambda do |anthropic|
+      "every page of a list" => lambda do |client|
         page = lambda do |ids|
           items = ids.map { {id: _1} }
           {body: {data: items}.to_json, headers: JSON_HEADERS}
@@ -417,7 +409,7 @@ class Anthropic::Test::TracingTest < Minitest::Test
           page.call([])
         )
         items = []
-        anthropic.messages.batches.list.auto_paging_each { items << _1 }
+        client.messages.batches.list.auto_paging_each { items << _1 }
         items
       end
     }
@@ -465,13 +457,8 @@ class Anthropic::Test::TracingTest < Minitest::Test
       .to_return(status: 307, headers: {"location" => "http://other.localhost/redirected"})
     stub_responses(:any, "http://other.localhost/redirected", OK)
     headers = {"traceparent" => TRACEPARENT, "baggage" => "user=1", "x-kept" => "1"}
-    anthropic = new_client(open_telemetry: {tracer_provider: FailingSpanProvider.new})
-    anthropic.messages.create(
-      max_tokens: 1024,
-      messages: [{content: "Hello, world", role: :user}],
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
-      request_options: {extra_headers: headers}
-    )
+    client = new_client(open_telemetry: {tracer_provider: FailingSpanProvider.new})
+    traced_call(client, extra_headers: headers)
 
     assert_empty(@sent.first.keys & %w[traceparent tracestate baggage])
     assert_equal("1", @sent.first["x-kept"])

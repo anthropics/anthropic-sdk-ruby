@@ -41,7 +41,8 @@ module Anthropic
           #   content; clients should handle both variants.
           #
           #   @return [Anthropic::Models::Beta::Sessions::BetaManagedAgentsFileRubric, Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextRubric]
-          required :rubric, union: -> { Anthropic::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEvent::Rubric }
+          required :rubric,
+                   union: -> { Anthropic::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEvent::Rubric }
 
           # @!attribute type
           #

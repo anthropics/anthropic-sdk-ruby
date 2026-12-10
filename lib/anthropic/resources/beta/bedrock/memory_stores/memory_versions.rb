@@ -138,8 +138,7 @@ module Anthropic
                 method: :get,
                 path: ["v1/memory_stores/%1$s/memory_versions", memory_store_id],
                 query: query.transform_keys(
-                  created_at_gte: "created_at[gte]",
-                  created_at_lte: "created_at[lte]"
+                  created_at_gte: "created_at[gte]", created_at_lte: "created_at[lte]"
                 ),
                 headers: parsed.except(*query_params).transform_keys(betas: "anthropic-beta"),
                 page: Anthropic::Internal::PageCursor,

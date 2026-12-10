@@ -16,6 +16,12 @@ module Anthropic
       module Apps
         module Chat
         end
+
+        module Projects
+        end
+
+        module ProjectTagKeys
+        end
       end
 
       module Bedrock
@@ -67,6 +73,14 @@ module Anthropic
             module Apps
               module Chat
               end
+            end
+          end
+
+          module Apps
+            module Projects
+            end
+
+            module ProjectTagKeys
             end
           end
 
@@ -199,6 +213,14 @@ module Anthropic
           end
         end
 
+        module Apps
+          module Projects
+          end
+
+          module ProjectTagKeys
+          end
+        end
+
         module ClaudeCode
           module ManagedSettings
           end
@@ -253,6 +275,9 @@ module Anthropic
       end
 
       module Projects
+      end
+
+      module ProjectTagKeys
       end
 
       module Providers

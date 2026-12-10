@@ -55,7 +55,8 @@ module Anthropic
             #   How signing keys are obtained for signature verification.
             #
             #   @return [Anthropic::Models::Beta::Organization::Federation::BetaJWKSDiscovery, Anthropic::Models::Beta::Organization::Federation::BetaJWKSExplicitURL, Anthropic::Models::Beta::Organization::Federation::BetaJWKSInline]
-            required :jwks, union: -> { Anthropic::Beta::Organization::Federation::BetaFederationIssuer::JWKS }
+            required :jwks,
+                     union: -> { Anthropic::Beta::Organization::Federation::BetaFederationIssuer::JWKS }
 
             # @!attribute jwks_polling_disabled_at
             #   If set, Anthropic's JWKS poller has paused polling for this issuer after

@@ -13,7 +13,11 @@ module Anthropic
                 #
                 #   @return [Array<Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectRetiredKey>]
                 required :retired_keys,
-                         -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectRetiredKey] }
+                         -> {
+                           Anthropic::Internal::Type::ArrayOf[
+                             Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectRetiredKey
+                           ]
+                         }
 
                 # @!attribute type
                 #

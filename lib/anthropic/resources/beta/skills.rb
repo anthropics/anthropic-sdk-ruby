@@ -46,9 +46,7 @@ module Anthropic
             headers: {
               "content-type" => "multipart/form-data",
               **parsed.slice(*header_params.keys)
-            }.transform_keys(
-              header_params
-            ),
+            }.transform_keys(header_params),
             body: parsed.except(*header_params.keys),
             model: Anthropic::Beta::BetaSkill,
             options: options
@@ -129,8 +127,7 @@ module Anthropic
             path: "v1/skills",
             query: query,
             headers: parsed.except(*query_params).transform_keys(
-              betas: "anthropic-beta",
-              workspace_id: "anthropic-workspace-id"
+              betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
             ),
             page: Anthropic::Internal::PageCursor,
             model: Anthropic::Beta::BetaSkill,

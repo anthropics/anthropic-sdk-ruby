@@ -30,7 +30,11 @@ module Anthropic
         #
         #   @return [Array<Anthropic::Models::Beta::BetaUserProfileEnforcementActionRestriction, Anthropic::Models::Beta::BetaUserProfileEnforcementActionBan>]
         required :enforcement_actions,
-                 -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaUserProfileEnforcementAction] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[
+                     union: Anthropic::Beta::BetaUserProfileEnforcementAction
+                   ]
+                 }
 
         # @!attribute enforcement_status
         #   Anthropic's enforcement status of this profile, from its open enforcement
@@ -80,7 +84,9 @@ module Anthropic
         #
         #   @return [Hash{Symbol=>Anthropic::Models::Beta::BetaUserProfilePolicyAttestationListMatch, Anthropic::Models::Beta::BetaUserProfilePolicyAttestationDefinition, Anthropic::Models::Beta::BetaUserProfilePolicyAttestationUnspecified}]
         required :policy_attestations,
-                 -> { Anthropic::Internal::Type::HashOf[union: Anthropic::Beta::BetaUserProfilePolicyAttestation] }
+                 -> {
+                   Anthropic::Internal::Type::HashOf[union: Anthropic::Beta::BetaUserProfilePolicyAttestation]
+                 }
 
         # @!attribute programs
         #   The profile's standing in each Anthropic program, such as the Cyber Verification

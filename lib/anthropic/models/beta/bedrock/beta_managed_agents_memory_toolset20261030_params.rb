@@ -16,7 +16,9 @@ module Anthropic
           #   @return [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsMemoryToolConfigParams>, nil]
           optional :configs,
                    -> {
-                     Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Bedrock::BetaManagedAgentsMemoryToolConfigParams]
+                     Anthropic::Internal::Type::ArrayOf[
+                       Anthropic::Beta::Bedrock::BetaManagedAgentsMemoryToolConfigParams
+                     ]
                    },
                    nil?: true
 

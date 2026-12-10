@@ -77,8 +77,7 @@ module Anthropic
                 created_at_lte: "created_at[lte]"
               ),
               headers: parsed.except(*query_params).transform_keys(
-                betas: "anthropic-beta",
-                workspace_id: "anthropic-workspace-id"
+                betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
               ),
               page: Anthropic::Internal::PageCursor,
               model: Anthropic::Beta::Sessions::BetaManagedAgentsSessionEvent,
@@ -156,10 +155,11 @@ module Anthropic
               method: :get,
               path: ["v1/sessions/%1$s/events/stream", session_id],
               query: query,
-              headers: {"accept" => "text/event-stream", "accept-encoding" => "identity", **parsed.except(*query_params)}.transform_keys(
-                betas: "anthropic-beta",
-                workspace_id: "anthropic-workspace-id"
-              ),
+              headers: {
+                "accept" => "text/event-stream",
+                "accept-encoding" => "identity",
+                **parsed.except(*query_params)
+              }.transform_keys(betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"),
               stream: Anthropic::Internal::Stream,
               model: Anthropic::Beta::Sessions::BetaManagedAgentsStreamSessionEvents,
               options: {extra_headers: {"anthropic-beta" => "managed-agents-2026-04-01"}, **options}

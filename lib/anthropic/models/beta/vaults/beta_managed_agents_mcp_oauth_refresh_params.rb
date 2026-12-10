@@ -29,7 +29,9 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Vaults::BetaManagedAgentsTokenEndpointAuthNoneParam, Anthropic::Models::Beta::Vaults::BetaManagedAgentsTokenEndpointAuthBasicParam, Anthropic::Models::Beta::Vaults::BetaManagedAgentsTokenEndpointAuthPostParam]
           required :token_endpoint_auth,
-                   union: -> { Anthropic::Beta::Vaults::BetaManagedAgentsMCPOAuthRefreshParams::TokenEndpointAuth }
+                   union: -> {
+                     Anthropic::Beta::Vaults::BetaManagedAgentsMCPOAuthRefreshParams::TokenEndpointAuth
+                   }
 
           # @!attribute resource
           #   OAuth resource indicator.
@@ -72,10 +74,12 @@ module Anthropic
             variant :none, -> { Anthropic::Beta::Vaults::BetaManagedAgentsTokenEndpointAuthNoneParam }
 
             # Token endpoint uses HTTP Basic authentication with client credentials.
-            variant :client_secret_basic, -> { Anthropic::Beta::Vaults::BetaManagedAgentsTokenEndpointAuthBasicParam }
+            variant :client_secret_basic,
+                    -> { Anthropic::Beta::Vaults::BetaManagedAgentsTokenEndpointAuthBasicParam }
 
             # Token endpoint uses POST body authentication with client credentials.
-            variant :client_secret_post, -> { Anthropic::Beta::Vaults::BetaManagedAgentsTokenEndpointAuthPostParam }
+            variant :client_secret_post,
+                    -> { Anthropic::Beta::Vaults::BetaManagedAgentsTokenEndpointAuthPostParam }
 
             module Type
               extend Anthropic::Internal::Type::Enum

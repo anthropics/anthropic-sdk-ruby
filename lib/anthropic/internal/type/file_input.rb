@@ -7,8 +7,7 @@ module Anthropic
       #
       # @abstract
       #
-      # Either `Pathname` or `StringIO`, or `IO`, or
-      # `Anthropic::Internal::Type::FileInput`.
+      # Either `Pathname` or `StringIO`, or `IO`, or `Anthropic::Internal::Type::FileInput`.
       #
       # Note: when `IO` is used, all retries are disabled, since many `IO` streams are
       # not rewindable.

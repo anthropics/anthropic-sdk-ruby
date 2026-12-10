@@ -26,7 +26,8 @@ module Anthropic
                   -> { Anthropic::Beta::Organization::BetaTelemetryDestinationDisabledReasonInvalidAddress }
 
           # The API disabled the destination because the endpoint answered a delivery with a 3xx status. Redirects are never followed, and one such answer disables the destination at once.
-          variant :redirect, -> { Anthropic::Beta::Organization::BetaTelemetryDestinationDisabledReasonRedirect }
+          variant :redirect,
+                  -> { Anthropic::Beta::Organization::BetaTelemetryDestinationDisabledReasonRedirect }
 
           module Type
             extend Anthropic::Internal::Type::Enum
@@ -57,7 +58,9 @@ module Anthropic
             when :caller
               Anthropic::Beta::Organization::BetaTelemetryDestinationDisabledReasonCaller.new(**args)
             when :sustained_failure
-              Anthropic::Beta::Organization::BetaTelemetryDestinationDisabledReasonSustainedFailure.new(**args)
+              Anthropic::Beta::Organization::BetaTelemetryDestinationDisabledReasonSustainedFailure.new(
+                **args
+              )
             when :invalid_address
               Anthropic::Beta::Organization::BetaTelemetryDestinationDisabledReasonInvalidAddress.new(**args)
             when :redirect

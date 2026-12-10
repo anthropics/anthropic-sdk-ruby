@@ -28,7 +28,9 @@ module Anthropic
         # @return [Anthropic::Models::Beta::BetaWebhookEvent]
         def unwrap(payload, headers:, key: @client.webhook_key)
           if key.nil?
-            raise ArgumentError.new("Cannot verify a webhook without a key on either the client's webhook_key or passed in as an argument")
+            raise ArgumentError.new(
+              "Cannot verify a webhook without a key on either the client's webhook_key or passed in as an argument"
+            )
           end
 
           headers = headers.transform_keys(&:downcase) if headers.is_a?(Hash)

@@ -17,7 +17,11 @@ module Anthropic
             #
             #   @return [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsImageBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsDocumentBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSearchResultBlock>]
             required :content,
-                     -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockAgentToolResultEvent::Content] }
+                     -> {
+                       Anthropic::Internal::Type::ArrayOf[
+                         union: Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockAgentToolResultEvent::Content
+                       ]
+                     }
 
             # @!attribute is_error
             #   Whether the tool execution resulted in an error.

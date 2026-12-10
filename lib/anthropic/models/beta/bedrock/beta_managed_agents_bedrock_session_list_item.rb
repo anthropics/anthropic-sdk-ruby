@@ -53,13 +53,18 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItemMemoryStoreResource>]
           required :resources,
-                   -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItemMemoryStoreResource] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItemMemoryStoreResource
+                     ]
+                   }
 
           # @!attribute status
           #   Current status of the session.
           #
           #   @return [Symbol, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItem::Status]
-          required :status, enum: -> { Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItem::Status }
+          required :status,
+                   enum: -> { Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItem::Status }
 
           # @!attribute title
           #   Human-readable session title. Null until set.
@@ -84,9 +89,7 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItemUsage, nil]
           required :usage,
-                   -> {
-                     Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItemUsage
-                   },
+                   -> { Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItemUsage },
                    nil?: true
 
           # @!method initialize(id:, agent:, archived_at:, created_at:, created_by_me:, resource_arn:, resources:, status:, title:, updated_at:, usage:, type: :session)

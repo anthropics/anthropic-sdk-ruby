@@ -10,9 +10,7 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaClaudeTagSlackChannelSettingSource, Anthropic::Models::Beta::Organization::BetaClaudeTagSlackWorkspaceSettingSource, Anthropic::Models::Beta::Organization::BetaClaudeTagSlackParentChannelSettingSource, Anthropic::Models::Beta::Organization::BetaClaudeTagSlackDefaultSettingSource, Anthropic::Models::Beta::Organization::BetaClaudeTagDefaultSettingSource, Anthropic::Models::Beta::Organization::BetaClaudeTagSlackGridChannelSettingSource, nil]
           required :enabled,
-                   union: -> {
-                     Anthropic::Beta::Organization::BetaClaudeTagSettingSource
-                   },
+                   union: -> { Anthropic::Beta::Organization::BetaClaudeTagSettingSource },
                    nil?: true
 
           # @!attribute environment_id
@@ -37,7 +35,11 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::Organization::BetaClaudeTagSlackChannelSettingSource, Anthropic::Models::Beta::Organization::BetaClaudeTagSlackWorkspaceSettingSource, Anthropic::Models::Beta::Organization::BetaClaudeTagSlackParentChannelSettingSource, Anthropic::Models::Beta::Organization::BetaClaudeTagSlackDefaultSettingSource, Anthropic::Models::Beta::Organization::BetaClaudeTagDefaultSettingSource, Anthropic::Models::Beta::Organization::BetaClaudeTagSlackGridChannelSettingSource>]
           required :instructions,
-                   -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Organization::BetaClaudeTagSettingSource] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       union: Anthropic::Beta::Organization::BetaClaudeTagSettingSource
+                     ]
+                   }
 
           # @!attribute model
           #   The settings level `model` comes from.
@@ -51,9 +53,7 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaClaudeTagSlackChannelSettingSource, Anthropic::Models::Beta::Organization::BetaClaudeTagSlackWorkspaceSettingSource, Anthropic::Models::Beta::Organization::BetaClaudeTagSlackParentChannelSettingSource, Anthropic::Models::Beta::Organization::BetaClaudeTagSlackDefaultSettingSource, Anthropic::Models::Beta::Organization::BetaClaudeTagDefaultSettingSource, Anthropic::Models::Beta::Organization::BetaClaudeTagSlackGridChannelSettingSource, nil]
           required :reply_mode,
-                   union: -> {
-                     Anthropic::Beta::Organization::BetaClaudeTagSettingSource
-                   },
+                   union: -> { Anthropic::Beta::Organization::BetaClaudeTagSettingSource },
                    nil?: true
 
           # @!method initialize(enabled:, environment_id:, guest_policy:, instructions:, model:, reply_mode:)

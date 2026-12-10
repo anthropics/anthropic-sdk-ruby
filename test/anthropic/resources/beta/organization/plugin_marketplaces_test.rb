@@ -105,8 +105,12 @@ class Anthropic::Test::Resources::Beta::Organization::PluginMarketplacesTest < A
         commit_sha: String | nil,
         manifest_error: String | nil,
         manifest_error_code: String | nil,
-        plugin_errors: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Organization::BetaPluginMarketplaceValidationPluginErrorObject]),
-        plugin_warnings: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Organization::BetaPluginMarketplaceValidationPluginWarnings]),
+        plugin_errors: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::Organization::BetaPluginMarketplaceValidationPluginErrorObject
+        ]),
+        plugin_warnings: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::Organization::BetaPluginMarketplaceValidationPluginWarnings
+        ]),
         ref: String | nil,
         total_plugin_count: Integer,
         type: Symbol,
@@ -131,8 +135,12 @@ class Anthropic::Test::Resources::Beta::Organization::PluginMarketplacesTest < A
         commit_sha: String | nil,
         manifest_error: String | nil,
         manifest_error_code: String | nil,
-        plugin_errors: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Organization::BetaPluginMarketplaceValidationPluginErrorObject]),
-        plugin_warnings: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Organization::BetaPluginMarketplaceValidationPluginWarnings]),
+        plugin_errors: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::Organization::BetaPluginMarketplaceValidationPluginErrorObject
+        ]),
+        plugin_warnings: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::Organization::BetaPluginMarketplaceValidationPluginWarnings
+        ]),
         ref: String | nil,
         total_plugin_count: Integer,
         type: Symbol,

@@ -101,10 +101,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Organization::RBACGroups::MemberRemoveParams
           def remove(user_id, params)
-            parsed, options = Anthropic::Organization::RBACGroups::MemberRemoveParams.dump_request(
-              params,
-              :user_id
-            )
+            parsed, options =
+              Anthropic::Organization::RBACGroups::MemberRemoveParams.dump_request(params, :user_id)
             rbac_group_id =
               parsed.delete(:rbac_group_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")

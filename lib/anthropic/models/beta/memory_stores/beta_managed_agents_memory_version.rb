@@ -39,7 +39,8 @@ module Anthropic
           #   The kind of mutation this version records: `created`, `modified`, or `deleted`.
           #
           #   @return [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryVersionOperation]
-          required :operation, enum: -> { Anthropic::Beta::MemoryStores::BetaManagedAgentsMemoryVersionOperation }
+          required :operation,
+                   enum: -> { Anthropic::Beta::MemoryStores::BetaManagedAgentsMemoryVersionOperation }
 
           # @!attribute type
           #

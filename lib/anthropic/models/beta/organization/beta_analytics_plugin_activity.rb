@@ -9,7 +9,8 @@ module Anthropic
           #   Claude Code activity metrics for a single plugin on a given day.
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaAnalyticsPluginClaudeCodeMetrics]
-          required :claude_code_metrics, -> { Anthropic::Beta::Organization::BetaAnalyticsPluginClaudeCodeMetrics }
+          required :claude_code_metrics,
+                   -> { Anthropic::Beta::Organization::BetaAnalyticsPluginClaudeCodeMetrics }
 
           # @!attribute cowork_metrics
           #   Cowork activity metrics for a single plugin on a given day.
@@ -21,7 +22,7 @@ module Anthropic
           #   Number of distinct users with recorded install or invocation activity for the
           #   plugin on the requested day (install-only users count), or, in date-range mode,
           #   over the requested window — recomputed as an exact distinct count over the
-          #   window's per-member daily rows, never a sum of per-day values.
+          #   window, never a sum of per-day values.
           #
           #   @return [Integer]
           required :distinct_user_count, Integer
@@ -29,7 +30,7 @@ module Anthropic
           # @!attribute install_count
           #   Number of distinct users who installed the plugin on the requested day, or, in
           #   date-range mode, over the requested window — recomputed as an exact distinct
-          #   count over the window's per-member daily rows, never a sum of per-day values.
+          #   count over the window, never a sum of per-day values.
           #
           #   @return [Integer, nil]
           required :install_count, Integer, nil?: true

@@ -14,7 +14,9 @@ module Anthropic
                 #
                 #   @return [Symbol, Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageFailedCheck::Check]
                 required :check,
-                         enum: -> { Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageFailedCheck::Check }
+                         enum: -> {
+                           Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageFailedCheck::Check
+                         }
 
                 # @!attribute message
                 #   What failed and, where you can fix it, what to change.

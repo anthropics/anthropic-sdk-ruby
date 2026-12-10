@@ -17,7 +17,7 @@ module Anthropic
           sig { returns(String) }
           attr_accessor :name
 
-          # The parts of the plugin a synchronization would leave out.
+          # The plugin's warnings.
           sig do
             returns(
               T::Array[
@@ -39,7 +39,7 @@ module Anthropic
           def self.new(
             # The plugin's name, as its entry in marketplace.json declares it.
             name:,
-            # The parts of the plugin a synchronization would leave out.
+            # The plugin's warnings.
             warnings:
           )
           end

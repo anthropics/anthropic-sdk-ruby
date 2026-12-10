@@ -151,9 +151,7 @@ module Anthropic
           #
           #   @return [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsCostUsersItem::Speed, nil]
           required :speed,
-                   enum: -> {
-                     Anthropic::Beta::Organization::BetaAnalyticsCostUsersItem::Speed
-                   },
+                   enum: -> { Anthropic::Beta::Organization::BetaAnalyticsCostUsersItem::Speed },
                    nil?: true
 
           # @!attribute starting_at

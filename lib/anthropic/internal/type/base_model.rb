@@ -121,9 +121,7 @@ module Anthropic
                   if (nilable || !required) && value.nil?
                     nil
                   else
-                    Anthropic::Internal::Type::Converter.coerce(
-                      target, value, state: state
-                    )
+                    Anthropic::Internal::Type::Converter.coerce(target, value, state: state)
                   end
                 rescue StandardError => e
                   raise Anthropic::Errors::ConversionError.new(

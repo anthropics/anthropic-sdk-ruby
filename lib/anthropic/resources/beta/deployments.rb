@@ -180,15 +180,8 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::DeploymentListParams
         def list(params = {})
-          query_params = [
-            :agent_id,
-            :created_at_gte,
-            :created_at_lte,
-            :include_archived,
-            :limit,
-            :page,
-            :status
-          ]
+          query_params =
+            [:agent_id, :created_at_gte, :created_at_lte, :include_archived, :limit, :page, :status]
           parsed, options = Anthropic::Beta::DeploymentListParams.dump_request(params)
           query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
           @client.request(
@@ -200,8 +193,7 @@ module Anthropic
             path: "v1/deployments",
             query: query.transform_keys(created_at_gte: "created_at[gte]", created_at_lte: "created_at[lte]"),
             headers: parsed.except(*query_params).transform_keys(
-              betas: "anthropic-beta",
-              workspace_id: "anthropic-workspace-id"
+              betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
             ),
             page: Anthropic::Internal::PageCursor,
             model: Anthropic::Beta::BetaManagedAgentsDeployment,

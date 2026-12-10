@@ -24,7 +24,8 @@ module Anthropic
           #   Office product.
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaAnalyticsConnectorOfficeProductMetrics]
-          required :powerpoint, -> { Anthropic::Beta::Organization::BetaAnalyticsConnectorOfficeProductMetrics }
+          required :powerpoint,
+                   -> { Anthropic::Beta::Organization::BetaAnalyticsConnectorOfficeProductMetrics }
 
           # @!attribute word
           #   Office Agent activity metrics for a single connector on a given day within one

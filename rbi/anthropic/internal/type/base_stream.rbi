@@ -50,8 +50,7 @@ module Anthropic
         # @api private
         sig do
           params(
-            model:
-              T.any(T::Class[T.anything], Anthropic::Internal::Type::Converter),
+            model: T.any(T::Class[T.anything], Converter),
             url: URI::Generic,
             status: Integer,
             headers: T::Hash[String, String],

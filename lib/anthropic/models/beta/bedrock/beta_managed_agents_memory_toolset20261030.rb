@@ -10,7 +10,11 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsMemoryToolConfig>]
           required :configs,
-                   -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Bedrock::BetaManagedAgentsMemoryToolConfig] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       Anthropic::Beta::Bedrock::BetaManagedAgentsMemoryToolConfig
+                     ]
+                   }
 
           # @!attribute default_config
           #   Resolved default configuration for agent tools.

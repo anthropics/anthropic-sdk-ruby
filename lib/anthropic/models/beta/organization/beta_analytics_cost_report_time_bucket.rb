@@ -18,7 +18,11 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::Organization::BetaAnalyticsCostBucketedResult>]
           required :results,
-                   -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Organization::BetaAnalyticsCostBucketedResult] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       Anthropic::Beta::Organization::BetaAnalyticsCostBucketedResult
+                     ]
+                   }
 
           # @!attribute starting_at
           #   Start of the time bucket (inclusive) in RFC 3339 format.

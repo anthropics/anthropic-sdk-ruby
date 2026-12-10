@@ -26,7 +26,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::ComplianceSettingRetrieveParams
           def retrieve(params = {})
-            parsed, options = Anthropic::Beta::Organization::ComplianceSettingRetrieveParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::ComplianceSettingRetrieveParams.dump_request(params)
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_COMPLIANCE_SETTINGS_RETRIEVE,
@@ -74,7 +75,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::ComplianceSettingUpdateParams
           def update(params)
-            parsed, options = Anthropic::Beta::Organization::ComplianceSettingUpdateParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::ComplianceSettingUpdateParams.dump_request(params)
             header_params = {betas: "anthropic-beta"}
             @client.request(
               qualifiers: {beta: "true"},

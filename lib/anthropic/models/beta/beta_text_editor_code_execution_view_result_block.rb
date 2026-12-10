@@ -12,7 +12,8 @@ module Anthropic
         # @!attribute file_type
         #
         #   @return [Symbol, Anthropic::Models::Beta::BetaTextEditorCodeExecutionViewResultBlock::FileType]
-        required :file_type, enum: -> { Anthropic::Beta::BetaTextEditorCodeExecutionViewResultBlock::FileType }
+        required :file_type,
+                 enum: -> { Anthropic::Beta::BetaTextEditorCodeExecutionViewResultBlock::FileType }
 
         # @!attribute num_lines
         #

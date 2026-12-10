@@ -156,14 +156,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Bedrock::BedrockMemoryStoreListParams
           def list(params = {})
-            query_params = [
-              :created_at_gte,
-              :created_at_lte,
-              :created_by_me,
-              :include_archived,
-              :limit,
-              :page
-            ]
+            query_params =
+              [:created_at_gte, :created_at_lte, :created_by_me, :include_archived, :limit, :page]
             parsed, options = Anthropic::Beta::Bedrock::BedrockMemoryStoreListParams.dump_request(params)
             query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
@@ -174,8 +168,7 @@ module Anthropic
               method: :get,
               path: "v1/memory_stores",
               query: query.transform_keys(
-                created_at_gte: "created_at[gte]",
-                created_at_lte: "created_at[lte]"
+                created_at_gte: "created_at[gte]", created_at_lte: "created_at[lte]"
               ),
               headers: parsed.except(*query_params).transform_keys(betas: "anthropic-beta"),
               page: Anthropic::Internal::PageCursor,
@@ -255,9 +248,12 @@ module Anthropic
           # @param client [Anthropic::Client]
           def initialize(client:)
             @client = client
-            @memories = Anthropic::Resources::Beta::Bedrock::BedrockMemoryStores::BedrockMemories.new(client: client)
+            @memories =
+              Anthropic::Resources::Beta::Bedrock::BedrockMemoryStores::BedrockMemories.new(client: client)
             @memory_versions =
-              Anthropic::Resources::Beta::Bedrock::BedrockMemoryStores::BedrockMemoryVersions.new(client: client)
+              Anthropic::Resources::Beta::Bedrock::BedrockMemoryStores::BedrockMemoryVersions.new(
+                client: client
+              )
           end
         end
       end

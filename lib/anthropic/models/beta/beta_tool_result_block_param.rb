@@ -177,9 +177,9 @@ module Anthropic
 
           # @type [Anthropic::Internal::Type::Converter]
           ContentArray =
-            Anthropic::Internal::Type::ArrayOf[union: -> {
-              Anthropic::Beta::BetaToolResultBlockParam::Content::Content
-            }]
+            Anthropic::Internal::Type::ArrayOf[
+              union: -> { Anthropic::Beta::BetaToolResultBlockParam::Content::Content }
+            ]
         end
 
         # The state of the tool call after this result. `running` keeps the call open, so

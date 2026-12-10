@@ -12,7 +12,11 @@ module Anthropic
               #
               #   @return [Array<Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedRetiredBucket>]
               required :retired_buckets,
-                       -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedRetiredBucket] }
+                       -> {
+                         Anthropic::Internal::Type::ArrayOf[
+                           Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedRetiredBucket
+                         ]
+                       }
 
               # @!attribute type
               #

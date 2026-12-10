@@ -12,7 +12,7 @@ module Anthropic
           required :error_code, String
 
           # @!attribute message
-          #   What would be left out, and why.
+          #   What the warning is about, such as what would be left out and why.
           #
           #   @return [String]
           required :message, String
@@ -20,7 +20,7 @@ module Anthropic
           # @!method initialize(error_code:, message:)
           #   @param error_code [String] A stable identifier for the kind of warning.
           #
-          #   @param message [String] What would be left out, and why.
+          #   @param message [String] What the warning is about, such as what would be left out and why.
         end
       end
     end

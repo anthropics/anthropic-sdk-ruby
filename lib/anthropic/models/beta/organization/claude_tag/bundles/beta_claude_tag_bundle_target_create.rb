@@ -13,11 +13,15 @@ module Anthropic
 
               # Attach the Bundle to a Slack channel.
               variant :slack_channel,
-                      -> { Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagSlackChannelBundleTargetCreate }
+                      -> {
+                        Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagSlackChannelBundleTargetCreate
+                      }
 
               # Attach the Bundle to a Slack workspace.
               variant :slack_workspace,
-                      -> { Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagSlackWorkspaceBundleTargetCreate }
+                      -> {
+                        Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagSlackWorkspaceBundleTargetCreate
+                      }
 
               module Type
                 extend Anthropic::Internal::Type::Enum
@@ -52,7 +56,9 @@ module Anthropic
               def self.new(type:, **args)
                 case type.to_sym
                 when :slack_channel
-                  Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagSlackChannelBundleTargetCreate.new(**args)
+                  Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagSlackChannelBundleTargetCreate.new(
+                    **args
+                  )
                 when :slack_workspace
                   Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagSlackWorkspaceBundleTargetCreate.new(
                     **args

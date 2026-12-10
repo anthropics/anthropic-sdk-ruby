@@ -30,7 +30,11 @@ module Anthropic
         #
         #   @return [Array<Symbol, Anthropic::Models::Beta::BetaAdvisorTool20260301::AllowedCaller>, nil]
         optional :allowed_callers,
-                 -> { Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::BetaAdvisorTool20260301::AllowedCaller] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[
+                     enum: Anthropic::Beta::BetaAdvisorTool20260301::AllowedCaller
+                   ]
+                 }
 
         # @!attribute cache_control
         #   Create a cache control breakpoint at this content block.

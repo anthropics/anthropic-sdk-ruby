@@ -20,7 +20,8 @@ module Anthropic
           #   claude.ai.
           #
           #   @return [Symbol, Anthropic::Models::Beta::Organization::BetaConnectorRequiresSetupErrorDetails::Setup]
-          required :setup, enum: -> { Anthropic::Beta::Organization::BetaConnectorRequiresSetupErrorDetails::Setup }
+          required :setup,
+                   enum: -> { Anthropic::Beta::Organization::BetaConnectorRequiresSetupErrorDetails::Setup }
 
           # @!method initialize(setup:, error_code: :connector_requires_setup)
           #   Enabling the connector needs input that only claude.ai's settings can take, so

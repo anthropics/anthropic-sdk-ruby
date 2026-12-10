@@ -20,7 +20,11 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Organization::Workspaces::WorkspaceRateLimitValue>]
           required :limits,
-                   -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Organization::Workspaces::WorkspaceRateLimitValue] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       Anthropic::Organization::Workspaces::WorkspaceRateLimitValue
+                     ]
+                   }
 
           # @!attribute models
           #   Model names this entry's limits apply to, including aliases. `null` when

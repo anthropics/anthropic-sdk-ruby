@@ -7,7 +7,8 @@ class Anthropic::Test::Resources::Organization::ExternalKeysTest < Anthropic::Te
     response =
       @anthropic.organization.external_keys.create(
         provider_config: {
-          kms_arn: "arn:aws:kms:us-east-1:111122223333:key/abcd1234-5678-90ab-cdef-000011112222", type: :aws
+          kms_arn: "arn:aws:kms:us-east-1:111122223333:key/abcd1234-5678-90ab-cdef-000011112222",
+          type: :aws
         }
       )
 

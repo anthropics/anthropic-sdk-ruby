@@ -1,0 +1,51 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        module Apps
+          type beta_project_tag_key =
+            {
+              id: String,
+              allow_any_value: bool,
+              archived_at: Time?,
+              created_at: Time,
+              key: String,
+              type: :project_tag_key
+            }
+
+          class BetaProjectTagKey < Anthropic::Internal::Type::BaseModel
+            attr_accessor id: String
+
+            attr_accessor allow_any_value: bool
+
+            attr_accessor archived_at: Time?
+
+            attr_accessor created_at: Time
+
+            attr_accessor key: String
+
+            attr_accessor type: :project_tag_key
+
+            def initialize: (
+              id: String,
+              allow_any_value: bool,
+              archived_at: Time?,
+              created_at: Time,
+              key: String,
+              ?type: :project_tag_key
+            ) -> void
+
+            def to_hash: -> {
+              id: String,
+              allow_any_value: bool,
+              archived_at: Time?,
+              created_at: Time,
+              key: String,
+              type: :project_tag_key
+            }
+          end
+        end
+      end
+    end
+  end
+end

@@ -44,7 +44,8 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Organization::ClaudeTag::SlackChannelCreateParams
             def create(params)
-              parsed, options = Anthropic::Beta::Organization::ClaudeTag::SlackChannelCreateParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::ClaudeTag::SlackChannelCreateParams.dump_request(params)
               header_params = {betas: "anthropic-beta"}
               @client.request(
                 qualifiers: {beta: "true"},
@@ -209,7 +210,8 @@ module Anthropic
             # @see Anthropic::Models::Beta::Organization::ClaudeTag::SlackChannelListParams
             def list(params)
               query_params = [:slack_workspace_id, :include_inherited, :limit, :page, :slack_channel_id]
-              parsed, options = Anthropic::Beta::Organization::ClaudeTag::SlackChannelListParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::ClaudeTag::SlackChannelListParams.dump_request(params)
               query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true"},

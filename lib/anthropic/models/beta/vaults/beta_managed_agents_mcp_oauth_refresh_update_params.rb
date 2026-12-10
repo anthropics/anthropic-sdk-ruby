@@ -22,7 +22,9 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Vaults::BetaManagedAgentsTokenEndpointAuthBasicUpdateParam, Anthropic::Models::Beta::Vaults::BetaManagedAgentsTokenEndpointAuthPostUpdateParam, nil]
           optional :token_endpoint_auth,
-                   union: -> { Anthropic::Beta::Vaults::BetaManagedAgentsMCPOAuthRefreshUpdateParams::TokenEndpointAuth }
+                   union: -> {
+                     Anthropic::Beta::Vaults::BetaManagedAgentsMCPOAuthRefreshUpdateParams::TokenEndpointAuth
+                   }
 
           # @!method initialize(refresh_token: nil, scope: nil, token_endpoint_auth: nil)
           #   Parameters for updating OAuth refresh token configuration.

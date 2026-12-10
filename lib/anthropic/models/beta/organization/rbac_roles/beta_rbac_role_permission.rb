@@ -76,9 +76,12 @@ module Anthropic
                       -> { Anthropic::Beta::Organization::RBACRoles::BetaRBACConnectorToolPermissionResource }
 
               variant :connector_scope,
-                      -> { Anthropic::Beta::Organization::RBACRoles::BetaRBACConnectorScopePermissionResource }
+                      -> {
+                        Anthropic::Beta::Organization::RBACRoles::BetaRBACConnectorScopePermissionResource
+                      }
 
-              variant :connector, -> { Anthropic::Beta::Organization::RBACRoles::BetaRBACConnectorPermissionResource }
+              variant :connector,
+                      -> { Anthropic::Beta::Organization::RBACRoles::BetaRBACConnectorPermissionResource }
 
               variant :all_connectors,
                       -> { Anthropic::Beta::Organization::RBACRoles::BetaRBACAllConnectorsPermissionResource }
@@ -125,13 +128,19 @@ module Anthropic
                 when :organization
                   Anthropic::Beta::Organization::RBACRoles::BetaRBACOrganizationPermissionResource.new(**args)
                 when :connector_tool
-                  Anthropic::Beta::Organization::RBACRoles::BetaRBACConnectorToolPermissionResource.new(**args)
+                  Anthropic::Beta::Organization::RBACRoles::BetaRBACConnectorToolPermissionResource.new(
+                    **args
+                  )
                 when :connector_scope
-                  Anthropic::Beta::Organization::RBACRoles::BetaRBACConnectorScopePermissionResource.new(**args)
+                  Anthropic::Beta::Organization::RBACRoles::BetaRBACConnectorScopePermissionResource.new(
+                    **args
+                  )
                 when :connector
                   Anthropic::Beta::Organization::RBACRoles::BetaRBACConnectorPermissionResource.new(**args)
                 when :all_connectors
-                  Anthropic::Beta::Organization::RBACRoles::BetaRBACAllConnectorsPermissionResource.new(**args)
+                  Anthropic::Beta::Organization::RBACRoles::BetaRBACAllConnectorsPermissionResource.new(
+                    **args
+                  )
                 else
                   raise ArgumentError, "unknown type: #{type}"
                 end

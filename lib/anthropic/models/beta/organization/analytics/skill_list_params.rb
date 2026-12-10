@@ -60,7 +60,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsSkillGroupBy>, nil]
             optional :group_by,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaAnalyticsSkillGroupBy]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::BetaAnalyticsSkillGroupBy
+                       ]
                      },
                      nil?: true
 
@@ -100,9 +102,9 @@ module Anthropic
             #   mode: one row per entity aggregated over the whole range — addable counters are
             #   summed across days, and a distinct count is never summed where summing could
             #   double-count (a field's range value is recomputed exactly over the window,
-            #   approximate via HLL with typical error under 2%, null, or — for the
-            #   creation-event counts, whose per-day values cannot overlap — a per-day sum that
-            #   is itself exact; each field's own description says which). Use either `date` or
+            #   approximate with typical error under 2%, null, or — for the creation-event
+            #   counts, whose per-day values cannot overlap — a per-day sum that is itself
+            #   exact; each field's own description says which). Use either `date` or
             #   `starting_date`, not both. Data is typically available with a 1-day lag (varies
             #   by query; the error for a too-recent date names the latest available day) and
             #   may be revised by a few percent over the following days. No earlier than

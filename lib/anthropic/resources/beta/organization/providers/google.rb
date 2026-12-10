@@ -14,7 +14,8 @@ module Anthropic
             # @param client [Anthropic::Client]
             def initialize(client:)
               @client = client
-              @projects = Anthropic::Resources::Beta::Organization::Providers::Google::Projects.new(client: client)
+              @projects =
+                Anthropic::Resources::Beta::Organization::Providers::Google::Projects.new(client: client)
             end
           end
         end

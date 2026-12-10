@@ -37,6 +37,11 @@ module Anthropic
                 :api_key_id,
                 Anthropic::Beta::Organization::Analytics::BetaAnalyticsCostGroupBy::TaggedSymbol
               )
+            CLAUDE_PROJECT_ID =
+              T.let(
+                :claude_project_id,
+                Anthropic::Beta::Organization::Analytics::BetaAnalyticsCostGroupBy::TaggedSymbol
+              )
             CLAUDE_TAG_CATEGORY =
               T.let(
                 :claude_tag_category,

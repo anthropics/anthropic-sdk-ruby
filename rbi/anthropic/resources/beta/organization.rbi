@@ -91,6 +91,9 @@ module Anthropic
         sig { returns(Anthropic::Resources::Beta::Organization::Webhooks) }
         attr_reader :webhooks
 
+        sig { returns(Anthropic::Resources::Beta::Organization::Apps) }
+        attr_reader :apps
+
         sig { returns(Anthropic::Resources::Beta::Organization::ClaudeCode) }
         attr_reader :claude_code
 

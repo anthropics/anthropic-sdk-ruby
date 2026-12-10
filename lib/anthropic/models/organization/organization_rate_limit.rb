@@ -24,7 +24,9 @@ module Anthropic
         #
         #   @return [Array<Anthropic::Models::Organization::OrganizationRateLimitValue>]
         required :limits,
-                 -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Organization::OrganizationRateLimitValue] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[Anthropic::Organization::OrganizationRateLimitValue]
+                 }
 
         # @!attribute models
         #   Model names this entry's limits apply to, including aliases. `null` when

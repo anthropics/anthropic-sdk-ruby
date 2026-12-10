@@ -136,8 +136,10 @@ module Anthropic
         ORGANIZATION_FEDERATION_RULES_UPDATE = "anthropic.organization.federation.rules.update"
         ORGANIZATION_FEDERATION_RULES_LIST = "anthropic.organization.federation.rules.list"
         ORGANIZATION_FEDERATION_RULES_ARCHIVE = "anthropic.organization.federation.rules.archive"
-        ORGANIZATION_FEDERATION_RULES_WORKSPACES_LIST = "anthropic.organization.federation.rules.workspaces.list"
-        ORGANIZATION_FEDERATION_RULES_WORKSPACES_ADD = "anthropic.organization.federation.rules.workspaces.add"
+        ORGANIZATION_FEDERATION_RULES_WORKSPACES_LIST =
+          "anthropic.organization.federation.rules.workspaces.list"
+        ORGANIZATION_FEDERATION_RULES_WORKSPACES_ADD =
+          "anthropic.organization.federation.rules.workspaces.add"
         ORGANIZATION_FEDERATION_RULES_WORKSPACES_REMOVE =
           "anthropic.organization.federation.rules.workspaces.remove"
         ORGANIZATION_INVITES_CREATE = "anthropic.organization.invites.create"
@@ -149,8 +151,10 @@ module Anthropic
         ORGANIZATION_SERVICE_ACCOUNTS_UPDATE = "anthropic.organization.service_accounts.update"
         ORGANIZATION_SERVICE_ACCOUNTS_LIST = "anthropic.organization.service_accounts.list"
         ORGANIZATION_SERVICE_ACCOUNTS_ARCHIVE = "anthropic.organization.service_accounts.archive"
-        ORGANIZATION_SERVICE_ACCOUNTS_WORKSPACES_LIST = "anthropic.organization.service_accounts.workspaces.list"
-        ORGANIZATION_SERVICE_ACCOUNTS_WORKSPACES_ADD = "anthropic.organization.service_accounts.workspaces.add"
+        ORGANIZATION_SERVICE_ACCOUNTS_WORKSPACES_LIST =
+          "anthropic.organization.service_accounts.workspaces.list"
+        ORGANIZATION_SERVICE_ACCOUNTS_WORKSPACES_ADD =
+          "anthropic.organization.service_accounts.workspaces.add"
         ORGANIZATION_SERVICE_ACCOUNTS_WORKSPACES_REMOVE =
           "anthropic.organization.service_accounts.workspaces.remove"
         ORGANIZATION_USERS_RETRIEVE = "anthropic.organization.users.retrieve"
@@ -173,8 +177,10 @@ module Anthropic
           "anthropic.organization.workspaces.service_accounts.retrieve"
         ORGANIZATION_WORKSPACES_SERVICE_ACCOUNTS_UPDATE =
           "anthropic.organization.workspaces.service_accounts.update"
-        ORGANIZATION_WORKSPACES_SERVICE_ACCOUNTS_LIST = "anthropic.organization.workspaces.service_accounts.list"
-        ORGANIZATION_WORKSPACES_SERVICE_ACCOUNTS_ADD = "anthropic.organization.workspaces.service_accounts.add"
+        ORGANIZATION_WORKSPACES_SERVICE_ACCOUNTS_LIST =
+          "anthropic.organization.workspaces.service_accounts.list"
+        ORGANIZATION_WORKSPACES_SERVICE_ACCOUNTS_ADD =
+          "anthropic.organization.workspaces.service_accounts.add"
         ORGANIZATION_WORKSPACES_SERVICE_ACCOUNTS_REMOVE =
           "anthropic.organization.workspaces.service_accounts.remove"
         ORGANIZATION_RATE_LIMITS_LIST = "anthropic.organization.rate_limits.list"
@@ -330,9 +336,11 @@ module Anthropic
         ORGANIZATION_ANALYTICS_USAGE_LIST = "anthropic.organization.analytics.usage.list"
         ORGANIZATION_ANALYTICS_COST_LIST = "anthropic.organization.analytics.cost.list"
         ORGANIZATION_ANALYTICS_USAGE_REPORT_LIST = "anthropic.organization.analytics.usage_report.list"
-        ORGANIZATION_ANALYTICS_USER_USAGE_REPORT_LIST = "anthropic.organization.analytics.user_usage_report.list"
+        ORGANIZATION_ANALYTICS_USER_USAGE_REPORT_LIST =
+          "anthropic.organization.analytics.user_usage_report.list"
         ORGANIZATION_ANALYTICS_COST_REPORT_LIST = "anthropic.organization.analytics.cost_report.list"
-        ORGANIZATION_ANALYTICS_USER_COST_REPORT_LIST = "anthropic.organization.analytics.user_cost_report.list"
+        ORGANIZATION_ANALYTICS_USER_COST_REPORT_LIST =
+          "anthropic.organization.analytics.user_cost_report.list"
         ORGANIZATION_SPEND_LIMITS_RETRIEVE = "anthropic.organization.spend_limits.retrieve"
         ORGANIZATION_SPEND_LIMITS_LIST = "anthropic.organization.spend_limits.list"
         ORGANIZATION_SPEND_LIMITS_DELETE = "anthropic.organization.spend_limits.delete"
@@ -372,10 +380,12 @@ module Anthropic
         ORGANIZATION_CONNECTOR_REQUEST_BLOCKS_RETRIEVE =
           "anthropic.organization.connector_request_blocks.retrieve"
         ORGANIZATION_CONNECTOR_REQUEST_BLOCKS_LIST = "anthropic.organization.connector_request_blocks.list"
-        ORGANIZATION_CONNECTOR_REQUEST_BLOCKS_DELETE = "anthropic.organization.connector_request_blocks.delete"
+        ORGANIZATION_CONNECTOR_REQUEST_BLOCKS_DELETE =
+          "anthropic.organization.connector_request_blocks.delete"
         ORGANIZATION_CONNECTOR_REQUEST_BLOCKS_SET = "anthropic.organization.connector_request_blocks.set"
         ORGANIZATION_TELEMETRY_DESTINATIONS_CREATE = "anthropic.organization.telemetry_destinations.create"
-        ORGANIZATION_TELEMETRY_DESTINATIONS_RETRIEVE = "anthropic.organization.telemetry_destinations.retrieve"
+        ORGANIZATION_TELEMETRY_DESTINATIONS_RETRIEVE =
+          "anthropic.organization.telemetry_destinations.retrieve"
         ORGANIZATION_TELEMETRY_DESTINATIONS_UPDATE = "anthropic.organization.telemetry_destinations.update"
         ORGANIZATION_TELEMETRY_DESTINATIONS_LIST = "anthropic.organization.telemetry_destinations.list"
         ORGANIZATION_TELEMETRY_DESTINATIONS_DELETE = "anthropic.organization.telemetry_destinations.delete"
@@ -393,6 +403,14 @@ module Anthropic
         ORGANIZATION_WEBHOOKS_DELETE = "anthropic.organization.webhooks.delete"
         ORGANIZATION_WEBHOOKS_REGENERATE_SIGNING_SECRET =
           "anthropic.organization.webhooks.regenerate_signing_secret"
+        ORGANIZATION_APPS_PROJECT_TAG_KEYS_RETRIEVE = "anthropic.organization.apps.project_tag_keys.retrieve"
+        ORGANIZATION_APPS_PROJECT_TAG_KEYS_LIST = "anthropic.organization.apps.project_tag_keys.list"
+        ORGANIZATION_APPS_PROJECT_TAG_KEYS_VALUES_CREATE =
+          "anthropic.organization.apps.project_tag_keys.values.create"
+        ORGANIZATION_APPS_PROJECT_TAG_KEYS_VALUES_LIST =
+          "anthropic.organization.apps.project_tag_keys.values.list"
+        ORGANIZATION_APPS_PROJECTS_TAGS_RETRIEVE = "anthropic.organization.apps.projects.tags.retrieve"
+        ORGANIZATION_APPS_PROJECTS_TAGS_UPDATE = "anthropic.organization.apps.projects.tags.update"
         ORGANIZATION_CLAUDE_CODE_MANAGED_SETTINGS_CONFIGURATION_RETRIEVE =
           "anthropic.organization.claude_code.managed_settings.configuration.retrieve"
         ORGANIZATION_CLAUDE_CODE_MANAGED_SETTINGS_CONFIGURATION_UPDATE =
@@ -409,17 +427,21 @@ module Anthropic
           "anthropic.organization.claude_code.managed_settings.rbac_group_default.retrieve"
         ORGANIZATION_CLAUDE_CODE_MANAGED_SETTINGS_RBAC_GROUP_DEFAULT_UPDATE =
           "anthropic.organization.claude_code.managed_settings.rbac_group_default.update"
-        ORGANIZATION_CLAUDE_TAG_SLACK_CHANNELS_CREATE = "anthropic.organization.claude_tag.slack_channels.create"
+        ORGANIZATION_CLAUDE_TAG_SLACK_CHANNELS_CREATE =
+          "anthropic.organization.claude_tag.slack_channels.create"
         ORGANIZATION_CLAUDE_TAG_SLACK_CHANNELS_RETRIEVE =
           "anthropic.organization.claude_tag.slack_channels.retrieve"
-        ORGANIZATION_CLAUDE_TAG_SLACK_CHANNELS_UPDATE = "anthropic.organization.claude_tag.slack_channels.update"
+        ORGANIZATION_CLAUDE_TAG_SLACK_CHANNELS_UPDATE =
+          "anthropic.organization.claude_tag.slack_channels.update"
         ORGANIZATION_CLAUDE_TAG_SLACK_CHANNELS_LIST = "anthropic.organization.claude_tag.slack_channels.list"
-        ORGANIZATION_CLAUDE_TAG_SLACK_CHANNELS_DELETE = "anthropic.organization.claude_tag.slack_channels.delete"
+        ORGANIZATION_CLAUDE_TAG_SLACK_CHANNELS_DELETE =
+          "anthropic.organization.claude_tag.slack_channels.delete"
         ORGANIZATION_CLAUDE_TAG_SLACK_WORKSPACES_RETRIEVE =
           "anthropic.organization.claude_tag.slack_workspaces.retrieve"
         ORGANIZATION_CLAUDE_TAG_SLACK_WORKSPACES_UPDATE =
           "anthropic.organization.claude_tag.slack_workspaces.update"
-        ORGANIZATION_CLAUDE_TAG_SLACK_WORKSPACES_LIST = "anthropic.organization.claude_tag.slack_workspaces.list"
+        ORGANIZATION_CLAUDE_TAG_SLACK_WORKSPACES_LIST =
+          "anthropic.organization.claude_tag.slack_workspaces.list"
         ORGANIZATION_CLAUDE_TAG_BUNDLES_RETRIEVE = "anthropic.organization.claude_tag.bundles.retrieve"
         ORGANIZATION_CLAUDE_TAG_BUNDLES_UPDATE = "anthropic.organization.claude_tag.bundles.update"
         ORGANIZATION_CLAUDE_TAG_BUNDLES_LIST = "anthropic.organization.claude_tag.bundles.list"
@@ -435,7 +457,8 @@ module Anthropic
           "anthropic.organization.claude_tag.bundles.targets.create"
         ORGANIZATION_CLAUDE_TAG_BUNDLES_TARGETS_RETRIEVE =
           "anthropic.organization.claude_tag.bundles.targets.retrieve"
-        ORGANIZATION_CLAUDE_TAG_BUNDLES_TARGETS_LIST = "anthropic.organization.claude_tag.bundles.targets.list"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_TARGETS_LIST =
+          "anthropic.organization.claude_tag.bundles.targets.list"
         ORGANIZATION_CLAUDE_TAG_BUNDLES_TARGETS_DELETE =
           "anthropic.organization.claude_tag.bundles.targets.delete"
       end
@@ -505,10 +528,12 @@ module Anthropic
               GEN_AI_USAGE_CACHE_WRITE_INPUT_TOKENS => [[:usage, :cache_creation_input_tokens], :integer],
               GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS => [[:usage, :cache_read_input_tokens], :integer],
               ANTHROPIC_USAGE_CACHE_CREATION_EPHEMERAL_5M_INPUT_TOKENS => [
-                [:usage, :cache_creation, :ephemeral_5m_input_tokens], :integer
+                [:usage, :cache_creation, :ephemeral_5m_input_tokens],
+                :integer
               ],
               ANTHROPIC_USAGE_CACHE_CREATION_EPHEMERAL_1H_INPUT_TOKENS => [
-                [:usage, :cache_creation, :ephemeral_1h_input_tokens], :integer
+                [:usage, :cache_creation, :ephemeral_1h_input_tokens],
+                :integer
               ],
               ANTHROPIC_RESPONSE_SERVICE_TIER => [[:usage, :service_tier], :string],
               GEN_AI_USAGE_OUTPUT_TOKENS => [[:usage, :output_tokens], :integer],

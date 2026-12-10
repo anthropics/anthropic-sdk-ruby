@@ -25,7 +25,9 @@ class Anthropic::Test::Resources::Beta::Organization::ConnectorRequestBlocksTest
 
   def test_list
     response =
-      @anthropic.beta.organization.connector_request_blocks.list(request_options: {extra_query: {beta: "true"}})
+      @anthropic.beta.organization.connector_request_blocks.list(
+        request_options: {extra_query: {beta: "true"}}
+      )
 
     assert_pattern do
       response => Anthropic::Internal::PageCursor

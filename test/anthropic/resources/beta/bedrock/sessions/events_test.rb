@@ -68,7 +68,9 @@ class Anthropic::Test::Resources::Beta::Bedrock::Sessions::EventsTest < Anthropi
       in {
         type: :"user.message",
         id: String,
-        content: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMessageEvent::Content]),
+        content: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMessageEvent::Content
+        ]),
         sent_by: Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity | nil,
         processed_at: Time | nil
       }
@@ -94,7 +96,9 @@ class Anthropic::Test::Resources::Beta::Bedrock::Sessions::EventsTest < Anthropi
         id: String,
         custom_tool_use_id: String,
         sent_by: Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity | nil,
-        content: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserCustomToolResultEvent::Content]) | nil,
+        content: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserCustomToolResultEvent::Content
+        ]) | nil,
         is_error: Anthropic::Internal::Type::Boolean | nil,
         processed_at: Time | nil,
         session_thread_id: String | nil
@@ -113,7 +117,9 @@ class Anthropic::Test::Resources::Beta::Bedrock::Sessions::EventsTest < Anthropi
         type: :"user.tool_result",
         id: String,
         tool_use_id: String,
-        content: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaManagedAgentsUserToolResultEvent::Content]) | nil,
+        content: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::BetaManagedAgentsUserToolResultEvent::Content
+        ]) | nil,
         is_error: Anthropic::Internal::Type::Boolean | nil,
         processed_at: Time | nil,
         session_thread_id: String | nil
@@ -138,7 +144,9 @@ class Anthropic::Test::Resources::Beta::Bedrock::Sessions::EventsTest < Anthropi
       in {
         type: :"agent.message",
         id: String,
-        content: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Sessions::BetaManagedAgentsAgentMessageEvent::Content]),
+        content: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::Sessions::BetaManagedAgentsAgentMessageEvent::Content
+        ]),
         processed_at: Time
       }
       in {type: :"agent.thinking", id: String, processed_at: Time}
@@ -156,7 +164,9 @@ class Anthropic::Test::Resources::Beta::Bedrock::Sessions::EventsTest < Anthropi
       in {
         type: :"agent.mcp_tool_result",
         id: String,
-        content: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockAgentMCPToolResultEvent::Content]),
+        content: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockAgentMCPToolResultEvent::Content
+        ]),
         is_error: Anthropic::Internal::Type::Boolean,
         mcp_tool_use_id: String,
         processed_at: Time | nil
@@ -174,7 +184,9 @@ class Anthropic::Test::Resources::Beta::Bedrock::Sessions::EventsTest < Anthropi
       in {
         type: :"agent.tool_result",
         id: String,
-        content: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockAgentToolResultEvent::Content]),
+        content: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockAgentToolResultEvent::Content
+        ]),
         is_error: Anthropic::Internal::Type::Boolean,
         processed_at: Time | nil,
         tool_use_id: String
@@ -182,7 +194,9 @@ class Anthropic::Test::Resources::Beta::Bedrock::Sessions::EventsTest < Anthropi
       in {
         type: :"agent.thread_message_received",
         id: String,
-        content: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Sessions::BetaManagedAgentsAgentThreadMessageReceivedEvent::Content]),
+        content: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::Sessions::BetaManagedAgentsAgentThreadMessageReceivedEvent::Content
+        ]),
         from_session_thread_id: String,
         processed_at: Time,
         from_agent_name: String | nil
@@ -190,7 +204,9 @@ class Anthropic::Test::Resources::Beta::Bedrock::Sessions::EventsTest < Anthropi
       in {
         type: :"agent.thread_message_sent",
         id: String,
-        content: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Sessions::BetaManagedAgentsAgentThreadMessageSentEvent::Content]),
+        content: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::Sessions::BetaManagedAgentsAgentThreadMessageSentEvent::Content
+        ]),
         processed_at: Time,
         to_session_thread_id: String,
         to_agent_name: String | nil
@@ -295,8 +311,20 @@ class Anthropic::Test::Resources::Beta::Bedrock::Sessions::EventsTest < Anthropi
         model_usage: Anthropic::Beta::Sessions::BetaManagedAgentsSpanModelUsage,
         processed_at: Time
       }
-      in {type: :"span.outcome_evaluation_start", id: String, iteration: Integer, outcome_id: String, processed_at: Time}
-      in {type: :"span.outcome_evaluation_ongoing", id: String, iteration: Integer, outcome_id: String, processed_at: Time}
+      in {
+        type: :"span.outcome_evaluation_start",
+        id: String,
+        iteration: Integer,
+        outcome_id: String,
+        processed_at: Time
+      }
+      in {
+        type: :"span.outcome_evaluation_ongoing",
+        id: String,
+        iteration: Integer,
+        outcome_id: String,
+        processed_at: Time
+      }
       in {
         type: :"span.outcome_evaluation_end",
         id: String,
@@ -326,7 +354,9 @@ class Anthropic::Test::Resources::Beta::Bedrock::Sessions::EventsTest < Anthropi
 
     assert_pattern do
       response => {
-        data: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockInputEvent])
+        data: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockInputEvent
+        ])
       }
     end
   end

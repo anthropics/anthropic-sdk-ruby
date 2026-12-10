@@ -12,7 +12,9 @@ module Anthropic
             #
             #   @return [Anthropic::Models::Beta::Organization::BetaConnectorUserActor, Anthropic::Models::Beta::Organization::BetaConnectorAPIActor]
             required :actor,
-                     union: -> { Anthropic::Beta::Organization::ConnectorRequests::BetaConnectorRequestRequester::Actor }
+                     union: -> {
+                       Anthropic::Beta::Organization::ConnectorRequests::BetaConnectorRequestRequester::Actor
+                     }
 
             # @!attribute created_at
             #   RFC 3339 datetime string: when the member asked.

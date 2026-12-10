@@ -17,11 +17,15 @@ module Anthropic
 
                 # The control is off and has no buckets.
                 variant :disabled,
-                        -> { Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageDisabled }
+                        -> {
+                          Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageDisabled
+                        }
 
                 # The control is on and has a bucket for at least one region.
                 variant :enabled,
-                        -> { Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageEnabled }
+                        -> {
+                          Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageEnabled
+                        }
 
                 module Type
                   extend Anthropic::Internal::Type::Enum

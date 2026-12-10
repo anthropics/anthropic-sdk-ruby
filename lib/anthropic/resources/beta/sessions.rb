@@ -231,8 +231,7 @@ module Anthropic
               created_at_lte: "created_at[lte]"
             ),
             headers: parsed.except(*query_params).transform_keys(
-              betas: "anthropic-beta",
-              workspace_id: "anthropic-workspace-id"
+              betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
             ),
             page: Anthropic::Internal::BidirectionalPageCursor,
             model: Anthropic::Beta::BetaManagedAgentsSession,

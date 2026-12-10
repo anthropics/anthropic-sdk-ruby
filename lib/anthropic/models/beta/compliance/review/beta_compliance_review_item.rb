@@ -19,9 +19,7 @@ module Anthropic
             #
             #   @return [Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewUserActor, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewAPIActor, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewServiceAccountActor, nil]
             required :actor,
-                     union: -> {
-                       Anthropic::Beta::Compliance::Review::BetaComplianceReviewActor
-                     },
+                     union: -> { Anthropic::Beta::Compliance::Review::BetaComplianceReviewActor },
                      nil?: true
 
             # @!attribute content_expires_at
@@ -56,7 +54,8 @@ module Anthropic
             #   know.
             #
             #   @return [Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewSafeguardsReason]
-            required :read_reason, -> { Anthropic::Beta::Compliance::Review::BetaComplianceReviewSafeguardsReason }
+            required :read_reason,
+                     -> { Anthropic::Beta::Compliance::Review::BetaComplianceReviewSafeguardsReason }
 
             # @!attribute type
             #   The object type, always `compliance_review_item`.

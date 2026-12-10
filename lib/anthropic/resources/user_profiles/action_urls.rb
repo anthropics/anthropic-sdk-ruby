@@ -27,10 +27,8 @@ module Anthropic
         #
         # @see Anthropic::Models::UserProfiles::ActionURLCreateParams
         def create(user_profile_id, params)
-          parsed, options = Anthropic::UserProfiles::ActionURLCreateParams.dump_request(
-            params,
-            :user_profile_id
-          )
+          parsed, options =
+            Anthropic::UserProfiles::ActionURLCreateParams.dump_request(params, :user_profile_id)
           header_params = {workspace_id: "anthropic-workspace-id"}
           @client.request(
             span_name: Anthropic::Internal::Tracing::SpanName::USER_PROFILES_ACTION_URLS_CREATE,

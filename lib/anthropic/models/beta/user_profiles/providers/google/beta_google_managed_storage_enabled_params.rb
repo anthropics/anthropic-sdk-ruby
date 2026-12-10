@@ -20,7 +20,12 @@ module Anthropic
               #
               #   @return [Hash{Symbol=>Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedBucketReference, nil}, nil]
               optional :buckets,
-                       -> { Anthropic::Internal::Type::HashOf[Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedBucketReference, nil?: true] }
+                       -> {
+                         Anthropic::Internal::Type::HashOf[
+                           Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedBucketReference,
+                           nil?: true
+                         ]
+                       }
 
               # @!method initialize(buckets: nil, type: :enabled)
               #   Turns the control on, or changes its buckets while it is on.

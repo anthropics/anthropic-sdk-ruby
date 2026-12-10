@@ -19,7 +19,7 @@ module Anthropic
             type_info:
               T.any(
                 Anthropic::Internal::AnyHash,
-                T.proc.returns(Anthropic::Internal::Type::Converter::Input),
+                T.proc.returns(Converter::Input),
                 Anthropic::Internal::Type::Converter::Input
               ),
             spec: Anthropic::Internal::AnyHash
@@ -85,7 +85,7 @@ module Anthropic
             type_info:
               T.any(
                 Anthropic::Internal::AnyHash,
-                T.proc.returns(Anthropic::Internal::Type::Converter::Input),
+                T.proc.returns(Converter::Input),
                 Anthropic::Internal::Type::Converter::Input
               ),
             spec: Anthropic::Internal::AnyHash

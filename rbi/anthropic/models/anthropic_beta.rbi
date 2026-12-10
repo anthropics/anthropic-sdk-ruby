@@ -266,6 +266,11 @@ module Anthropic
           :"ce-connectors-2026-09-16",
           Anthropic::AnthropicBeta::TaggedSymbol
         )
+      CE_PROJECT_TAGS_2026_10_09 =
+        T.let(
+          :"ce-project-tags-2026-10-09",
+          Anthropic::AnthropicBeta::TaggedSymbol
+        )
       EFS_2026_10_01 =
         T.let(:"efs-2026-10-01", Anthropic::AnthropicBeta::TaggedSymbol)
       GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01 =

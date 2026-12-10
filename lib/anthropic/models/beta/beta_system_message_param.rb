@@ -148,9 +148,9 @@ module Anthropic
 
           # @type [Anthropic::Internal::Type::Converter]
           BlockArray =
-            Anthropic::Internal::Type::ArrayOf[union: -> {
-              Anthropic::Beta::BetaSystemMessageParam::Content::Block
-            }]
+            Anthropic::Internal::Type::ArrayOf[
+              union: -> { Anthropic::Beta::BetaSystemMessageParam::Content::Block }
+            ]
         end
       end
     end

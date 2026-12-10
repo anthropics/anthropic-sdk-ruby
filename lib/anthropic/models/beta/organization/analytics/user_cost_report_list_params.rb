@@ -11,8 +11,9 @@ module Anthropic
             include Anthropic::Internal::Type::RequestParameters
 
             # @!attribute starting_at
-            #   Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days
-            #   and no earlier than 2026-01-01T00:00:00Z.
+            #   Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than
+            #   2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days
+            #   before the current UTC day.
             #
             #   @return [Time]
             required :starting_at, Time
@@ -40,7 +41,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsClaudeTagCategory>, nil]
             optional :claude_tag_categories,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaAnalyticsClaudeTagCategory]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::BetaAnalyticsClaudeTagCategory
+                       ]
                      },
                      nil?: true
 
@@ -60,7 +63,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsContextWindow>, nil]
             optional :context_windows,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaAnalyticsContextWindow]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::BetaAnalyticsContextWindow
+                       ]
                      },
                      nil?: true
 
@@ -93,7 +98,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::Analytics::UserCostReportListParams::GroupBy>, nil]
             optional :group_by,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::Analytics::UserCostReportListParams::GroupBy]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::Analytics::UserCostReportListParams::GroupBy
+                       ]
                      },
                      nil?: true
 
@@ -104,7 +111,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsInferenceGeoFilter>, nil]
             optional :inference_geos,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaAnalyticsInferenceGeoFilter]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::BetaAnalyticsInferenceGeoFilter
+                       ]
                      },
                      nil?: true
 
@@ -128,7 +137,8 @@ module Anthropic
             #   Sort direction. Defaults to `desc`.
             #
             #   @return [Symbol, Anthropic::Models::Beta::Organization::Analytics::UserCostReportListParams::Order, nil]
-            optional :order, enum: -> { Anthropic::Beta::Organization::Analytics::UserCostReportListParams::Order }
+            optional :order,
+                     enum: -> { Anthropic::Beta::Organization::Analytics::UserCostReportListParams::Order }
 
             # @!attribute order_by
             #   Metric to rank actors by. Defaults to `amount`.
@@ -149,7 +159,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsProductFilter>, nil]
             optional :products,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaAnalyticsProductFilter]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::BetaAnalyticsProductFilter
+                       ]
                      },
                      nil?: true
 
@@ -176,7 +188,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::Analytics::UserCostReportListParams::Speed>, nil]
             optional :speeds,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::Analytics::UserCostReportListParams::Speed]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::Analytics::UserCostReportListParams::Speed
+                       ]
                      },
                      nil?: true
 
@@ -191,7 +205,7 @@ module Anthropic
             #   {Anthropic::Models::Beta::Organization::Analytics::UserCostReportListParams} for
             #   more details.
             #
-            #   @param starting_at [Time] Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days a
+            #   @param starting_at [Time] Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01
             #
             #   @param bucket_width [Symbol, Anthropic::Models::Beta::Organization::Analytics::UserCostReportListParams::BucketWidth, nil] Time-bucket granularity. When set, each row's `starting_at` and `ending_at` are
             #

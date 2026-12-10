@@ -56,7 +56,11 @@ module Anthropic
           #
           #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::InviteListParams::Status>, nil]
           optional :statuses,
-                   -> { Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::InviteListParams::Status] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       enum: Anthropic::Beta::Organization::InviteListParams::Status
+                     ]
+                   }
 
           # @!method initialize(after_id: nil, before_id: nil, email: nil, limit: nil, roles: nil, statuses: nil, request_options: {})
           #   Some parameter documentations has been truncated, see

@@ -523,6 +523,18 @@ module Anthropic
         ORGANIZATION_WEBHOOKS_DELETE = "anthropic.organization.webhooks.delete"
         ORGANIZATION_WEBHOOKS_REGENERATE_SIGNING_SECRET =
           "anthropic.organization.webhooks.regenerate_signing_secret"
+        ORGANIZATION_APPS_PROJECT_TAG_KEYS_RETRIEVE =
+          "anthropic.organization.apps.project_tag_keys.retrieve"
+        ORGANIZATION_APPS_PROJECT_TAG_KEYS_LIST =
+          "anthropic.organization.apps.project_tag_keys.list"
+        ORGANIZATION_APPS_PROJECT_TAG_KEYS_VALUES_CREATE =
+          "anthropic.organization.apps.project_tag_keys.values.create"
+        ORGANIZATION_APPS_PROJECT_TAG_KEYS_VALUES_LIST =
+          "anthropic.organization.apps.project_tag_keys.values.list"
+        ORGANIZATION_APPS_PROJECTS_TAGS_RETRIEVE =
+          "anthropic.organization.apps.projects.tags.retrieve"
+        ORGANIZATION_APPS_PROJECTS_TAGS_UPDATE =
+          "anthropic.organization.apps.projects.tags.update"
         ORGANIZATION_CLAUDE_CODE_MANAGED_SETTINGS_CONFIGURATION_RETRIEVE =
           "anthropic.organization.claude_code.managed_settings.configuration.retrieve"
         ORGANIZATION_CLAUDE_CODE_MANAGED_SETTINGS_CONFIGURATION_UPDATE =
@@ -785,12 +797,9 @@ module Anthropic
         sig do
           params(
             span: T.anything,
-            stream:
-              Anthropic::Internal::Type::BaseStream[T.noreturn, T.anything],
+            stream: Internal::Type::BaseStream[T.noreturn, T.anything],
             result: T::Hash[Symbol, T.anything]
-          ).returns(
-            Anthropic::Internal::Type::BaseStream[T.noreturn, T.anything]
-          )
+          ).returns(Internal::Type::BaseStream[T.noreturn, T.anything])
         end
         def end_api_call_span_when_stream_ends(span, stream, result)
         end

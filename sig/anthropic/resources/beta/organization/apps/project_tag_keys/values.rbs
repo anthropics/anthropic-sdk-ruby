@@ -1,0 +1,32 @@
+module Anthropic
+  module Resources
+    class Beta
+      class Organization
+        class Apps
+          class ProjectTagKeys
+            class Values
+              def create: (
+                String project_tag_key_id,
+                value: String,
+                ?betas: ::Array[Anthropic::Models::anthropic_beta],
+                ?request_options: Anthropic::request_opts
+              ) -> Anthropic::Beta::Organization::Apps::ProjectTagKeys::BetaProjectTagValue
+
+              def list: (
+                String project_tag_key_id,
+                ?include_archived: bool,
+                ?limit: Integer,
+                ?page: String?,
+                ?prefix: String?,
+                ?betas: ::Array[Anthropic::Models::anthropic_beta],
+                ?request_options: Anthropic::request_opts
+              ) -> Anthropic::Internal::PageCursor[Anthropic::Beta::Organization::Apps::ProjectTagKeys::BetaProjectTagValue]
+
+              def initialize: (client: Anthropic::Client) -> void
+            end
+          end
+        end
+      end
+    end
+  end
+end

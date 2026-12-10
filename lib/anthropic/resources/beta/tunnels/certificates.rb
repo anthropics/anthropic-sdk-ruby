@@ -33,10 +33,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Tunnels::CertificateCreateParams
           def create(tunnel_id, params)
-            parsed, options = Anthropic::Beta::Tunnels::CertificateCreateParams.dump_request(
-              params,
-              :tunnel_id
-            )
+            parsed, options =
+              Anthropic::Beta::Tunnels::CertificateCreateParams.dump_request(params, :tunnel_id)
             header_params = {betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"}
             @client.request(
               qualifiers: {beta: "true"},
@@ -145,8 +143,7 @@ module Anthropic
               path: ["v1/tunnels/%1$s/certificates", tunnel_id],
               query: query,
               headers: parsed.except(*query_params).transform_keys(
-                betas: "anthropic-beta",
-                workspace_id: "anthropic-workspace-id"
+                betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
               ),
               page: Anthropic::Internal::PageCursor,
               model: Anthropic::Beta::Tunnels::BetaTunnelCertificate,

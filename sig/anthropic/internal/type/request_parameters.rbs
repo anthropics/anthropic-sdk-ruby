@@ -6,9 +6,7 @@ module Anthropic
       module RequestParameters
         attr_reader request_options: Anthropic::request_opts
 
-        def request_options=: (
-          Anthropic::request_opts
-        ) -> Anthropic::request_opts
+        def request_options=: (request_opts) -> request_opts
 
         def self.included: (Module mod) -> void
 
