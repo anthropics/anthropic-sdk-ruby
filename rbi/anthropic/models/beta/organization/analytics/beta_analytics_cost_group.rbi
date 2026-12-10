@@ -51,6 +51,24 @@ module Anthropic
             sig { returns(T.nilable(String)) }
             attr_accessor :api_key_id
 
+            # claude.ai Project the usage ran in, as its Project ID (for example
+            # `claude_proj_...` or `chan_...`), never the Project name. Claude Enterprise
+            # organizations only: where the organization can't use this dimension, a request
+            # that groups or filters by it gets a 400. Null unless `claude_project_id` is in
+            # `group_by[]`; also null for usage outside a Project, for products that do not
+            # record a Project, for most usage from before Project IDs were captured, and for
+            # some usage that had no Project assigned when it ran. Grouping by it cannot be
+            # combined with `group_by[]=rbac_group_id` or the `rbac_group_ids[]` filter.
+            # Grouped only by it, by Project tags, or by both (on `/cost`, `cost_type` and
+            # `token_type` don't count as other dimensions), the date range may span at most 3
+            # days with `time_bucket_width` "1h" and at most 6 hours with "1m"; a parent
+            # organization's API key can group by it only with daily buckets or none, and
+            # can't group by a Project tag. Grouping by it or a Project tag with any other
+            # dimension needs daily buckets or none, an `ending_at`, and a date range of at
+            # most 3 days; a parent organization's API key can't group that way.
+            sig { returns(T.nilable(String)) }
+            attr_accessor :claude_project_id
+
             # Claude Tag (Claude in Slack) spend category: `engaged` (a person addressed
             # Claude in a channel or thread), `proactive` (Claude responded without being
             # addressed), `scheduled` (a scheduled routine ran), `monitoring` (Claude watching
@@ -193,6 +211,17 @@ module Anthropic
             end
             attr_accessor :speed
 
+            # The row's value for each tag in `group_by[]`, under its namespace, as in
+            # `{"claude_project": {"cost_code": "CC4410"}}`. A value is null for usage with no
+            # value for that key. Project tag keys match ignoring case, so a row's key can
+            # differ in case from the key you sent. Null unless a tag is in `group_by[]`.
+            sig do
+              returns(
+                T.nilable(T::Hash[Symbol, T::Hash[Symbol, T.nilable(String)]])
+              )
+            end
+            attr_accessor :tags
+
             # Token type when `cost_type` is `tokens`; null otherwise.
             sig do
               returns(
@@ -216,23 +245,6 @@ module Anthropic
             sig { returns(T.nilable(String)) }
             attr_accessor :workspace_id
 
-            # claude.ai Project the usage ran in, as its Project ID (for example
-            # `claude_proj_...`), never the Project name. Claude Enterprise organizations
-            # only: where the organization can't use this dimension, rows leave the field out,
-            # and a request that groups or filters by it gets a 400. Null unless
-            # `claude_project_id` is in `group_by[]`; also null for usage outside a Project,
-            # for products that do not record a Project, and for usage from before Project IDs
-            # were captured. Grouping by it cannot be combined with `group_by[]=rbac_group_id`
-            # or the `rbac_group_ids[]` filter. Grouped by it alone (on `/cost`, `cost_type`
-            # and `token_type` don't count as other dimensions), the date range may span at
-            # most 3 days with `time_bucket_width` "1h" and at most 6 hours with "1m"; a
-            # parent organization's API key can group by it only with daily buckets or none.
-            # Grouping by it with any other dimension needs daily buckets or none, an
-            # `ending_at`, and a date range of at most 3 days; a parent organization's API key
-            # can't group that way.
-            sig { returns(T.nilable(String)) }
-            attr_accessor :claude_project_id
-
             # The dimension values one cost row is broken out by, including `cost_type` and
             # `token_type`.
             sig do
@@ -252,6 +264,7 @@ module Anthropic
                   ),
                 agent_id: T.nilable(String),
                 api_key_id: T.nilable(String),
+                claude_project_id: T.nilable(String),
                 claude_tag_category:
                   T.nilable(
                     Anthropic::Beta::Organization::BetaAnalyticsClaudeTagCategory::OrSymbol
@@ -285,13 +298,16 @@ module Anthropic
                   T.nilable(
                     Anthropic::Beta::Organization::BetaAnalyticsSpeed::OrSymbol
                   ),
+                tags:
+                  T.nilable(
+                    T::Hash[Symbol, T::Hash[Symbol, T.nilable(String)]]
+                  ),
                 token_type:
                   T.nilable(
                     Anthropic::Beta::Organization::BetaAnalyticsTokenType::OrSymbol
                   ),
                 user_profile_id: T.nilable(String),
-                workspace_id: T.nilable(String),
-                claude_project_id: T.nilable(String)
+                workspace_id: T.nilable(String)
               ).returns(T.attached_class)
             end
             def self.new(
@@ -312,6 +328,22 @@ module Anthropic
               # identity `actor` resolves to. Populated only when `api_key_id` is in
               # `group_by[]`; null for usage not authenticated by an API key.
               api_key_id:,
+              # claude.ai Project the usage ran in, as its Project ID (for example
+              # `claude_proj_...` or `chan_...`), never the Project name. Claude Enterprise
+              # organizations only: where the organization can't use this dimension, a request
+              # that groups or filters by it gets a 400. Null unless `claude_project_id` is in
+              # `group_by[]`; also null for usage outside a Project, for products that do not
+              # record a Project, for most usage from before Project IDs were captured, and for
+              # some usage that had no Project assigned when it ran. Grouping by it cannot be
+              # combined with `group_by[]=rbac_group_id` or the `rbac_group_ids[]` filter.
+              # Grouped only by it, by Project tags, or by both (on `/cost`, `cost_type` and
+              # `token_type` don't count as other dimensions), the date range may span at most 3
+              # days with `time_bucket_width` "1h" and at most 6 hours with "1m"; a parent
+              # organization's API key can group by it only with daily buckets or none, and
+              # can't group by a Project tag. Grouping by it or a Project tag with any other
+              # dimension needs daily buckets or none, an `ending_at`, and a date range of at
+              # most 3 days; a parent organization's API key can't group that way.
+              claude_project_id:,
               # Claude Tag (Claude in Slack) spend category: `engaged` (a person addressed
               # Claude in a channel or thread), `proactive` (Claude responded without being
               # addressed), `scheduled` (a scheduled routine ran), `monitoring` (Claude watching
@@ -388,6 +420,11 @@ module Anthropic
               # Inference speed mode of the usage or cost: `fast` or `standard`. Null unless
               # `speed` is in `group_by[]`.
               speed:,
+              # The row's value for each tag in `group_by[]`, under its namespace, as in
+              # `{"claude_project": {"cost_code": "CC4410"}}`. A value is null for usage with no
+              # value for that key. Project tag keys match ignoring case, so a row's key can
+              # differ in case from the key you sent. Null unless a tag is in `group_by[]`.
+              tags:,
               # Token type when `cost_type` is `tokens`; null otherwise.
               token_type:,
               # User profile the usage was attributed to, as a tagged `uprof_` ID. Populated
@@ -398,22 +435,7 @@ module Anthropic
               # Platform organization's default workspace. Populated only when `workspace_id` is
               # in `group_by[]`; null for usage in a Claude Enterprise organization's default
               # workspace, which is its only workspace.
-              workspace_id:,
-              # claude.ai Project the usage ran in, as its Project ID (for example
-              # `claude_proj_...`), never the Project name. Claude Enterprise organizations
-              # only: where the organization can't use this dimension, rows leave the field out,
-              # and a request that groups or filters by it gets a 400. Null unless
-              # `claude_project_id` is in `group_by[]`; also null for usage outside a Project,
-              # for products that do not record a Project, and for usage from before Project IDs
-              # were captured. Grouping by it cannot be combined with `group_by[]=rbac_group_id`
-              # or the `rbac_group_ids[]` filter. Grouped by it alone (on `/cost`, `cost_type`
-              # and `token_type` don't count as other dimensions), the date range may span at
-              # most 3 days with `time_bucket_width` "1h" and at most 6 hours with "1m"; a
-              # parent organization's API key can group by it only with daily buckets or none.
-              # Grouping by it with any other dimension needs daily buckets or none, an
-              # `ending_at`, and a date range of at most 3 days; a parent organization's API key
-              # can't group that way.
-              claude_project_id: nil
+              workspace_id:
             )
             end
 
@@ -430,6 +452,7 @@ module Anthropic
                     ),
                   agent_id: T.nilable(String),
                   api_key_id: T.nilable(String),
+                  claude_project_id: T.nilable(String),
                   claude_tag_category:
                     T.nilable(
                       Anthropic::Beta::Organization::BetaAnalyticsClaudeTagCategory::TaggedSymbol
@@ -463,13 +486,16 @@ module Anthropic
                     T.nilable(
                       Anthropic::Beta::Organization::BetaAnalyticsSpeed::TaggedSymbol
                     ),
+                  tags:
+                    T.nilable(
+                      T::Hash[Symbol, T::Hash[Symbol, T.nilable(String)]]
+                    ),
                   token_type:
                     T.nilable(
                       Anthropic::Beta::Organization::BetaAnalyticsTokenType::TaggedSymbol
                     ),
                   user_profile_id: T.nilable(String),
-                  workspace_id: T.nilable(String),
-                  claude_project_id: T.nilable(String)
+                  workspace_id: T.nilable(String)
                 }
               )
             end

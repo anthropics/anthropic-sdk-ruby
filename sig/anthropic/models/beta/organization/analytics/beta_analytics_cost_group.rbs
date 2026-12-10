@@ -9,6 +9,7 @@ module Anthropic
               actor_type: Anthropic::Models::Beta::Organization::beta_analytics_actor_type?,
               agent_id: String?,
               api_key_id: String?,
+              claude_project_id: String?,
               claude_tag_category: Anthropic::Models::Beta::Organization::beta_analytics_claude_tag_category?,
               claude_tag_user_id: String?,
               context_window: Anthropic::Models::Beta::Organization::beta_analytics_context_window?,
@@ -24,10 +25,10 @@ module Anthropic
               session_id: String?,
               slack_channel_id: String?,
               speed: Anthropic::Models::Beta::Organization::beta_analytics_speed?,
+              tags: ::Hash[Symbol, ::Hash[Symbol, String?]]?,
               token_type: Anthropic::Models::Beta::Organization::beta_analytics_token_type?,
               user_profile_id: String?,
-              workspace_id: String?,
-              claude_project_id: String?
+              workspace_id: String?
             }
 
           class BetaAnalyticsCostGroup < Anthropic::Internal::Type::BaseModel
@@ -38,6 +39,8 @@ module Anthropic
             attr_accessor agent_id: String?
 
             attr_accessor api_key_id: String?
+
+            attr_accessor claude_project_id: String?
 
             attr_accessor claude_tag_category: Anthropic::Models::Beta::Organization::beta_analytics_claude_tag_category?
 
@@ -69,19 +72,20 @@ module Anthropic
 
             attr_accessor speed: Anthropic::Models::Beta::Organization::beta_analytics_speed?
 
+            attr_accessor tags: ::Hash[Symbol, ::Hash[Symbol, String?]]?
+
             attr_accessor token_type: Anthropic::Models::Beta::Organization::beta_analytics_token_type?
 
             attr_accessor user_profile_id: String?
 
             attr_accessor workspace_id: String?
 
-            attr_accessor claude_project_id: String?
-
             def initialize: (
               actor: Anthropic::Models::Beta::Organization::beta_analytics_actor?,
               actor_type: Anthropic::Models::Beta::Organization::beta_analytics_actor_type?,
               agent_id: String?,
               api_key_id: String?,
+              claude_project_id: String?,
               claude_tag_category: Anthropic::Models::Beta::Organization::beta_analytics_claude_tag_category?,
               claude_tag_user_id: String?,
               context_window: Anthropic::Models::Beta::Organization::beta_analytics_context_window?,
@@ -97,10 +101,10 @@ module Anthropic
               session_id: String?,
               slack_channel_id: String?,
               speed: Anthropic::Models::Beta::Organization::beta_analytics_speed?,
+              tags: ::Hash[Symbol, ::Hash[Symbol, String?]]?,
               token_type: Anthropic::Models::Beta::Organization::beta_analytics_token_type?,
               user_profile_id: String?,
-              workspace_id: String?,
-              ?claude_project_id: String?
+              workspace_id: String?
             ) -> void
 
             def to_hash: -> {
@@ -108,6 +112,7 @@ module Anthropic
               actor_type: Anthropic::Models::Beta::Organization::beta_analytics_actor_type?,
               agent_id: String?,
               api_key_id: String?,
+              claude_project_id: String?,
               claude_tag_category: Anthropic::Models::Beta::Organization::beta_analytics_claude_tag_category?,
               claude_tag_user_id: String?,
               context_window: Anthropic::Models::Beta::Organization::beta_analytics_context_window?,
@@ -123,10 +128,10 @@ module Anthropic
               session_id: String?,
               slack_channel_id: String?,
               speed: Anthropic::Models::Beta::Organization::beta_analytics_speed?,
+              tags: ::Hash[Symbol, ::Hash[Symbol, String?]]?,
               token_type: Anthropic::Models::Beta::Organization::beta_analytics_token_type?,
               user_profile_id: String?,
-              workspace_id: String?,
-              claude_project_id: String?
+              workspace_id: String?
             }
           end
         end

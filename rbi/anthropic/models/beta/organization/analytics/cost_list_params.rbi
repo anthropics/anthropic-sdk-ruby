@@ -59,8 +59,8 @@ module Anthropic
             attr_accessor :api_key_ids
 
             # Filter to usage in specific claude.ai Projects, by Project ID (for example
-            # `claude_proj_...`), matched exactly. Usage outside a Project never matches. Use
-            # `group_by[]=claude_project_id` to break out per-Project values.
+            # `claude_proj_...` or `chan_...`), matched exactly. Usage outside a Project never
+            # matches. Use `group_by[]=claude_project_id` to break out per-Project values.
             sig { returns(T.nilable(T::Array[String])) }
             attr_accessor :claude_project_ids
 
@@ -106,7 +106,9 @@ module Anthropic
 
             # End of range, exclusive. Required when `time_bucket_width` is set. Without
             # `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days.
-            # The range may span at most 31 days.
+            # The range may span at most 31 days. With `claude_project_id` or a Project tag in
+            # `group_by[]`, the limit can be lower and `ending_at` can be required: see the
+            # `claude_project_id` row field.
             sig { returns(T.nilable(Time)) }
             attr_accessor :ending_at
 
@@ -135,12 +137,22 @@ module Anthropic
             # session time); `token_type` returns one row per token type, each with
             # `cost_type: "tokens"`; combining both returns the per-token-type rows plus the
             # web-search, code-execution and session-usage rows. When omitted, a single row
-            # aggregates the whole range.
+            # aggregates the whole range. Also takes up to 5 claude.ai Project tags, as
+            # `tags.claude_project[<key>]`, such as `tags.claude_project[cost_code]`; these
+            # don't count toward the 5 dimensions. With `time_bucket_width` "1h" or "1m" it
+            # takes only 1 tag. Grouping by a tag has the date-range limits given on the
+            # `claude_project_id` row field, and cannot be combined with
+            # `group_by[]=rbac_group_id` or the `rbac_group_ids[]` filter. For a parent
+            # organization's API key, or where the organization can't use Project tags, a
+            # request that groups by one gets a 400.
             sig do
               returns(
                 T.nilable(
                   T::Array[
-                    Anthropic::Beta::Organization::Analytics::BetaAnalyticsCostGroupBy::OrSymbol
+                    T.any(
+                      Anthropic::Beta::Organization::Analytics::BetaAnalyticsCostGroupBy::OrSymbol,
+                      String
+                    )
                   ]
                 )
               )
@@ -284,13 +296,38 @@ module Anthropic
             end
             attr_accessor :speeds
 
+            # Filters by the tags of the claude.ai Project the usage ran in, such as
+            # `tags[claude_project][cost_code][]=CC4410`. Values for one key combine with OR,
+            # and different keys combine with AND. An empty value matches usage with no value
+            # for that key. A request may hold at most 20 values across all keys. A filter's
+            # keys and values are part of the URL, so they can appear in request logs. For a
+            # parent organization's API key, or where the organization can't use Project tags,
+            # a request with this filter gets a 400.
+            sig do
+              returns(
+                T.nilable(
+                  Anthropic::Beta::Organization::Analytics::CostListParams::Tags
+                )
+              )
+            end
+            attr_reader :tags
+
+            sig do
+              params(
+                tags:
+                  Anthropic::Beta::Organization::Analytics::CostListParams::Tags::OrHash
+              ).void
+            end
+            attr_writer :tags
+
             # Time-bucket granularity. When set, rows are returned per time bucket (one per
             # bucket and dimension combination with usage) and each row's `starting_at` and
             # `ending_at` are that bucket's bounds; the time bucket counts toward `limit`.
             # `ending_at` is required when `time_bucket_width` is set, and with
-            # `time_bucket_width="1m"` the range may span at most 24 hours. When omitted, each
-            # row aggregates the requested range with `starting_at` and `ending_at` each
-            # rounded down to the hour.
+            # `time_bucket_width="1m"` the range may span at most 24 hours, or 6 hours when
+            # `group_by[]` has `claude_project_id` or a Project tag. When omitted, each row
+            # aggregates the requested range with `starting_at` and `ending_at` each rounded
+            # down to the hour.
             sig do
               returns(
                 T.nilable(
@@ -362,7 +399,10 @@ module Anthropic
                 group_by:
                   T.nilable(
                     T::Array[
-                      Anthropic::Beta::Organization::Analytics::BetaAnalyticsCostGroupBy::OrSymbol
+                      T.any(
+                        Anthropic::Beta::Organization::Analytics::BetaAnalyticsCostGroupBy::OrSymbol,
+                        String
+                      )
                     ]
                   ),
                 inference_geos:
@@ -400,6 +440,8 @@ module Anthropic
                       Anthropic::Beta::Organization::BetaAnalyticsSpeed::OrSymbol
                     ]
                   ),
+                tags:
+                  Anthropic::Beta::Organization::Analytics::CostListParams::Tags::OrHash,
                 time_bucket_width:
                   T.nilable(
                     Anthropic::Beta::Organization::BetaAnalyticsTimeBucketWidth::OrSymbol
@@ -436,8 +478,8 @@ module Anthropic
               # null `api_key_id`.
               api_key_ids: nil,
               # Filter to usage in specific claude.ai Projects, by Project ID (for example
-              # `claude_proj_...`), matched exactly. Usage outside a Project never matches. Use
-              # `group_by[]=claude_project_id` to break out per-Project values.
+              # `claude_proj_...` or `chan_...`), matched exactly. Usage outside a Project never
+              # matches. Use `group_by[]=claude_project_id` to break out per-Project values.
               claude_project_ids: nil,
               # Filter to Claude Tag (Claude in Slack) usage in specific spend categories. Usage
               # with no category never matches. Use `group_by[]=claude_tag_category` to break
@@ -457,7 +499,9 @@ module Anthropic
               deployment_ids: nil,
               # End of range, exclusive. Required when `time_bucket_width` is set. Without
               # `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days.
-              # The range may span at most 31 days.
+              # The range may span at most 31 days. With `claude_project_id` or a Project tag in
+              # `group_by[]`, the limit can be lower and `ending_at` can be required: see the
+              # `claude_project_id` row field.
               ending_at: nil,
               # Filter to usage incurred by Claude Managed Agents sessions that ran in specific
               # environments. Use `group_by[]=environment_id` to break out per-environment
@@ -477,7 +521,14 @@ module Anthropic
               # session time); `token_type` returns one row per token type, each with
               # `cost_type: "tokens"`; combining both returns the per-token-type rows plus the
               # web-search, code-execution and session-usage rows. When omitted, a single row
-              # aggregates the whole range.
+              # aggregates the whole range. Also takes up to 5 claude.ai Project tags, as
+              # `tags.claude_project[<key>]`, such as `tags.claude_project[cost_code]`; these
+              # don't count toward the 5 dimensions. With `time_bucket_width` "1h" or "1m" it
+              # takes only 1 tag. Grouping by a tag has the date-range limits given on the
+              # `claude_project_id` row field, and cannot be combined with
+              # `group_by[]=rbac_group_id` or the `rbac_group_ids[]` filter. For a parent
+              # organization's API key, or where the organization can't use Project tags, a
+              # request that groups by one gets a 400.
               group_by: nil,
               # Filter to specific inference regions. `not_available` matches rows where the
               # region is unset. Use `group_by[]=inference_geo` to break out per-region values.
@@ -527,13 +578,22 @@ module Anthropic
               # Filter to fast or standard inference mode. Use `group_by[]=speed` to break out
               # per-mode values.
               speeds: nil,
+              # Filters by the tags of the claude.ai Project the usage ran in, such as
+              # `tags[claude_project][cost_code][]=CC4410`. Values for one key combine with OR,
+              # and different keys combine with AND. An empty value matches usage with no value
+              # for that key. A request may hold at most 20 values across all keys. A filter's
+              # keys and values are part of the URL, so they can appear in request logs. For a
+              # parent organization's API key, or where the organization can't use Project tags,
+              # a request with this filter gets a 400.
+              tags: nil,
               # Time-bucket granularity. When set, rows are returned per time bucket (one per
               # bucket and dimension combination with usage) and each row's `starting_at` and
               # `ending_at` are that bucket's bounds; the time bucket counts toward `limit`.
               # `ending_at` is required when `time_bucket_width` is set, and with
-              # `time_bucket_width="1m"` the range may span at most 24 hours. When omitted, each
-              # row aggregates the requested range with `starting_at` and `ending_at` each
-              # rounded down to the hour.
+              # `time_bucket_width="1m"` the range may span at most 24 hours, or 6 hours when
+              # `group_by[]` has `claude_project_id` or a Project tag. When omitted, each row
+              # aggregates the requested range with `starting_at` and `ending_at` each rounded
+              # down to the hour.
               time_bucket_width: nil,
               # Filter to usage attributed to specific user profiles, by tagged user profile ID
               # (`uprof_...`). Use `group_by[]=user_profile_id` to break out per-profile values.
@@ -582,7 +642,10 @@ module Anthropic
                   group_by:
                     T.nilable(
                       T::Array[
-                        Anthropic::Beta::Organization::Analytics::BetaAnalyticsCostGroupBy::OrSymbol
+                        T.any(
+                          Anthropic::Beta::Organization::Analytics::BetaAnalyticsCostGroupBy::OrSymbol,
+                          String
+                        )
                       ]
                     ),
                   inference_geos:
@@ -620,6 +683,8 @@ module Anthropic
                         Anthropic::Beta::Organization::BetaAnalyticsSpeed::OrSymbol
                       ]
                     ),
+                  tags:
+                    Anthropic::Beta::Organization::Analytics::CostListParams::Tags,
                   time_bucket_width:
                     T.nilable(
                       Anthropic::Beta::Organization::BetaAnalyticsTimeBucketWidth::OrSymbol
@@ -633,6 +698,69 @@ module Anthropic
               )
             end
             def to_hash
+            end
+
+            module GroupBy
+              extend Anthropic::Internal::Type::Union
+
+              Variants =
+                T.type_alias do
+                  T.any(
+                    Anthropic::Beta::Organization::Analytics::BetaAnalyticsCostGroupBy::TaggedSymbol,
+                    String
+                  )
+                end
+
+              sig do
+                override.returns(
+                  T::Array[
+                    Anthropic::Beta::Organization::Analytics::CostListParams::GroupBy::Variants
+                  ]
+                )
+              end
+              def self.variants
+              end
+            end
+
+            class Tags < Anthropic::Internal::Type::BaseModel
+              OrHash =
+                T.type_alias do
+                  T.any(
+                    Anthropic::Beta::Organization::Analytics::CostListParams::Tags,
+                    Anthropic::Internal::AnyHash
+                  )
+                end
+
+              sig { returns(T.nilable(T::Hash[Symbol, T::Array[String]])) }
+              attr_reader :claude_project
+
+              sig do
+                params(claude_project: T::Hash[Symbol, T::Array[String]]).void
+              end
+              attr_writer :claude_project
+
+              # Filters by the tags of the claude.ai Project the usage ran in, such as
+              # `tags[claude_project][cost_code][]=CC4410`. Values for one key combine with OR,
+              # and different keys combine with AND. An empty value matches usage with no value
+              # for that key. A request may hold at most 20 values across all keys. A filter's
+              # keys and values are part of the URL, so they can appear in request logs. For a
+              # parent organization's API key, or where the organization can't use Project tags,
+              # a request with this filter gets a 400.
+              sig do
+                params(
+                  claude_project: T::Hash[Symbol, T::Array[String]]
+                ).returns(T.attached_class)
+              end
+              def self.new(claude_project: nil)
+              end
+
+              sig do
+                override.returns(
+                  { claude_project: T::Hash[Symbol, T::Array[String]] }
+                )
+              end
+              def to_hash
+              end
             end
           end
         end
