@@ -87,6 +87,7 @@ module Anthropic
         [400, "ip_allowlist_would_lock_out"] => Anthropic::Models::Beta::Organization::BetaIPAllowlistWouldLockOutError,
         [400, "key_profile_mismatch"] => Anthropic::Models::Organization::KeyProfileMismatchError,
         [400, "legal_attestation_required"] => Anthropic::Models::Beta::BetaLegalAttestationRequiredError,
+        [400, "mcp_server_name_invalid"] => Anthropic::Models::BetaMCPServerNameInvalidError,
         [400, "media_download_failed"] => Anthropic::Models::MediaDownloadFailedError,
         [400, "media_processing_failed"] => Anthropic::Models::MediaProcessingFailedError,
         [400, "org_api_key_limit_exceeded"] => Anthropic::Models::Organization::OrgAPIKeyLimitExceededError,

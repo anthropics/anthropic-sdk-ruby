@@ -81,6 +81,7 @@ module Anthropic
       | Anthropic::OrganizationTypeNotSupportedErrorDetails
       | Anthropic::ParentOrganizationRequiredErrorDetails
       | Anthropic::RBACRoleNotFoundErrorDetails
+      | Anthropic::BetaMCPServerNameInvalidErrorDetails
       | Anthropic::Beta::BetaEnvironmentCreateDisabledErrorDetails
       | Anthropic::Beta::BetaEnvironmentArchivedErrorDetails
       | Anthropic::Beta::BetaInvalidConfigTypeChangeErrorDetails
@@ -273,6 +274,7 @@ module Anthropic
         | :organization_type_not_supported
         | :parent_organization_required
         | :rbac_role_not_found
+        | :mcp_server_name_invalid
         | :environment_create_disabled
         | :environment_archived
         | :invalid_config_type_change
@@ -464,6 +466,7 @@ module Anthropic
         ORGANIZATION_TYPE_NOT_SUPPORTED: :organization_type_not_supported
         PARENT_ORGANIZATION_REQUIRED: :parent_organization_required
         RBAC_ROLE_NOT_FOUND: :rbac_role_not_found
+        MCP_SERVER_NAME_INVALID: :mcp_server_name_invalid
         ENVIRONMENT_CREATE_DISABLED: :environment_create_disabled
         ENVIRONMENT_ARCHIVED: :environment_archived
         INVALID_CONFIG_TYPE_CHANGE: :invalid_config_type_change
@@ -866,6 +869,9 @@ module Anthropic
         | (
           error_code: :rbac_role_not_found | "rbac_role_not_found"
         ) -> Anthropic::RBACRoleNotFoundErrorDetails
+        | (
+          error_code: :mcp_server_name_invalid | "mcp_server_name_invalid"
+        ) -> Anthropic::BetaMCPServerNameInvalidErrorDetails
         | (
           error_code: :environment_create_disabled
           | "environment_create_disabled"

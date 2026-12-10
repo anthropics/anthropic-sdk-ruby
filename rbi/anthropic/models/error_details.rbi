@@ -88,6 +88,7 @@ module Anthropic
             Anthropic::OrganizationTypeNotSupportedErrorDetails,
             Anthropic::ParentOrganizationRequiredErrorDetails,
             Anthropic::RBACRoleNotFoundErrorDetails,
+            Anthropic::BetaMCPServerNameInvalidErrorDetails,
             Anthropic::Beta::BetaEnvironmentCreateDisabledErrorDetails,
             Anthropic::Beta::BetaEnvironmentArchivedErrorDetails,
             Anthropic::Beta::BetaInvalidConfigTypeChangeErrorDetails,
@@ -600,6 +601,11 @@ module Anthropic
         RBAC_ROLE_NOT_FOUND =
           T.let(
             :rbac_role_not_found,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        MCP_SERVER_NAME_INVALID =
+          T.let(
+            :mcp_server_name_invalid,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         ENVIRONMENT_CREATE_DISABLED =

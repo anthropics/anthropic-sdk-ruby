@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class BetaMCPServerNameInvalidError < Anthropic::Errors::BadRequestError
+      def error_code: -> :mcp_server_name_invalid
+
+      def details: -> Anthropic::BetaMCPServerNameInvalidErrorDetails
+    end
+  end
+end
