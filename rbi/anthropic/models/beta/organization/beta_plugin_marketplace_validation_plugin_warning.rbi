@@ -17,7 +17,7 @@ module Anthropic
           sig { returns(String) }
           attr_accessor :error_code
 
-          # What would be left out, and why.
+          # What the warning is about, such as what would be left out and why.
           sig { returns(String) }
           attr_accessor :message
 
@@ -29,7 +29,7 @@ module Anthropic
           def self.new(
             # A stable identifier for the kind of warning.
             error_code:,
-            # What would be left out, and why.
+            # What the warning is about, such as what would be left out and why.
             message:
           )
           end
