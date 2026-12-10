@@ -56,11 +56,11 @@ module Anthropic
           #
           #   @param connectors_used_count [Integer] Number of MCP connector invocations
           #
-          #   @param distinct_connectors_used_count [Integer, nil] Number of distinct MCP connectors used. Approximate (typical error <2%) in date-
+          #   @param distinct_connectors_used_count [Integer, nil] Number of distinct MCP connectors used.
           #
-          #   @param distinct_session_count [Integer, nil] Number of distinct Office Agent sessions. Approximate (typical error <2%) in dat
+          #   @param distinct_session_count [Integer, nil] Number of distinct Office Agent sessions.
           #
-          #   @param distinct_skills_used_count [Integer, nil] Number of distinct skills used. Approximate (typical error <2%) in date-range mo
+          #   @param distinct_skills_used_count [Integer, nil] Number of distinct skills used.
           #
           #   @param message_count [Integer] Number of messages sent
           #

@@ -39,7 +39,7 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaSystemMessageParam} for more details.
         #
-        #   @param clear_at [Symbol, Anthropic::Models::Beta::BetaSystemMessageParam::ClearAt, nil] How long this system message's text stays in front of the model. `"never"` (the
+        #   @param clear_at [Symbol, Anthropic::Models::Beta::BetaSystemMessageParam::ClearAt, nil] How long this system message's text stays in front of the model.
         #
         #   @param content [String, Array<Anthropic::Models::Beta::BetaTextBlockParam, Anthropic::Models::Beta::BetaRequestToolAdditionBlock, Anthropic::Models::Beta::BetaRequestToolRemovalBlock>]
         #

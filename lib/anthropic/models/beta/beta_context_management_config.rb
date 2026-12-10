@@ -54,7 +54,7 @@ module Anthropic
           #
           # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
           #
-          #   @option args [Anthropic::Models::Beta::BetaInputTokensClearAtLeast, nil] :clear_at_least Minimum number of tokens that must be cleared when triggered. Context will only
+          #   @option args [Anthropic::Models::Beta::BetaInputTokensClearAtLeast, nil] :clear_at_least Minimum number of tokens that must be cleared when triggered.
           #
           #   @option args [Boolean, Array<String>, nil] :clear_tool_inputs Whether to clear all tool inputs (bool) or specific tool inputs to clear (list)
           #

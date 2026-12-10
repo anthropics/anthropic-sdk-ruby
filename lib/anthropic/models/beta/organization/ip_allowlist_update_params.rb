@@ -35,11 +35,11 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::IPAllowlistUpdateParams} for more
           #   details.
           #
-          #   @param ip_ranges [Array<String>] Every range the list should hold, each an IPv4 or IPv6 range in CIDR notation or
+          #   @param ip_ranges [Array<String>] Every range the list should hold, each an IPv4 or IPv6 range in CIDR notation…
           #
           #   @param ip_ranges_version [String] The `ip_ranges_version` from the read or replace this change is based on.
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `admin-ip-allowlist-2026-10-22` in
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `admin-ip-allowlist-2026-10-22` in…
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
         end

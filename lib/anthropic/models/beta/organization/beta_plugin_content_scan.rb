@@ -45,11 +45,11 @@ module Anthropic
           #   Some parameter documentations has been truncated, see
           #   {Anthropic::Models::Beta::Organization::BetaPluginContentScan} for more details.
           #
-          #   @param assessment [Symbol, Anthropic::Models::Beta::Organization::BetaPluginContentScan::Assessment, nil] The scan's verdict; set only when `status` is `completed`. A `warn` can mean a
+          #   @param assessment [Symbol, Anthropic::Models::Beta::Organization::BetaPluginContentScan::Assessment, nil] The scan's verdict; set only when `status` is `completed`.
           #
-          #   @param reason [String, nil] The primary mechanism behind a `warn` or `fail`, such as `credential-exposure` o
+          #   @param reason [String, nil] The primary mechanism behind a `warn` or `fail`, such as `credential-exposure`…
           #
-          #   @param status [Symbol, Anthropic::Models::Beta::Organization::BetaPluginContentScan::Status] `processing` while a scan runs, `completed` when it ran to completion, `errored`
+          #   @param status [Symbol, Anthropic::Models::Beta::Organization::BetaPluginContentScan::Status] `processing` while a scan runs, `completed` when it ran to completion…
 
           # The scan's verdict; set only when `status` is `completed`. A `warn` can mean a
           # `fail` that was allowed in claude.ai.

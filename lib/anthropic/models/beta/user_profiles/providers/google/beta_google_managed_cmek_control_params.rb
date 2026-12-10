@@ -48,7 +48,7 @@ module Anthropic
               #
               # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
               #
-              #   @option args [Hash{Symbol=>String, nil}, nil] :external_key_ids The External Key to use in each region, keyed by region code, such as `us` or
+              #   @option args [Hash{Symbol=>String, nil}, nil] :external_key_ids The External Key to use in each region, keyed by region code, such as `us` or…
               #
               # @raise [ArgumentError]
               # @return [Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKDisabledParams, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKEnabledParams]

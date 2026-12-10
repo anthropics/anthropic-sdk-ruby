@@ -21,7 +21,7 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaSignatureDelta} for more details.
         #
-        #   @param signature [String] The `signature` for this thinking block: an opaque value used to verify that the
+        #   @param signature [String] The `signature` for this thinking block: an opaque value used to verify that…
         #
         #   @param type [Symbol, :signature_delta]
       end

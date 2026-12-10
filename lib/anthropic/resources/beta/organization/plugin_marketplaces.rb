@@ -26,9 +26,9 @@ module Anthropic
           #
           # @param marketplace_id [String] Path param: ID of the plugin marketplace (prefixed `marketplace_`).
           #
-          # @param organization_id [String, nil] Query param: For a `read:org_audit` or `read:compliance_org_data` key created fo
+          # @param organization_id [String, nil] Query param: For a `read:org_audit` or `read:compliance_org_data` key created…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -82,9 +82,9 @@ module Anthropic
           #
           # @param marketplace_id [String] Path param: ID of the plugin marketplace (prefixed `marketplace_`).
           #
-          # @param default_installation_preference [Symbol, Anthropic::Models::Beta::Organization::PluginMarketplaceUpdateParams::DefaultInstallationPreference] Body param: The organization-wide installation setting every Plugin in the marke
+          # @param default_installation_preference [Symbol, Anthropic::Models::Beta::Organization::PluginMarketplaceUpdateParams::DefaultInstallationPreference] Body param: The organization-wide installation setting every Plugin in the…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -142,15 +142,15 @@ module Anthropic
           #
           # @param limit [Integer] Query param: Number of items to return per page.
           #
-          # @param organization_id [String, nil] Query param: For a `read:org_audit` or `read:compliance_org_data` key created fo
+          # @param organization_id [String, nil] Query param: For a `read:org_audit` or `read:compliance_org_data` key created…
           #
-          # @param owner_type [Symbol, Anthropic::Models::Beta::Organization::PluginMarketplaceListParams::OwnerType, nil] Query param: `organization` for the organization's plugin marketplaces, `user` f
+          # @param owner_type [Symbol, Anthropic::Models::Beta::Organization::PluginMarketplaceListParams::OwnerType, nil] Query param: `organization` for the organization's plugin marketplaces, `user`…
           #
           # @param page [String, nil] Query param: Optionally set to the `next_page` token from the previous response.
           #
-          # @param source [Symbol, Anthropic::Models::Beta::Organization::PluginMarketplaceListParams::Source, nil] Query param: Only plugin marketplaces with this `source`: `manual` for those who
+          # @param source [Symbol, Anthropic::Models::Beta::Organization::PluginMarketplaceListParams::Source, nil] Query param: Only plugin marketplaces with this `source`: `manual` for those…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -213,9 +213,9 @@ module Anthropic
           #
           # @overload validate_archive(archive:, betas: nil, request_options: {})
           #
-          # @param archive [Pathname, StringIO, IO, String, Anthropic::FilePart] Body param: A .zip of the marketplace directory (its contents at the root, or wr
+          # @param archive [Pathname, StringIO, IO, String, Anthropic::FilePart] Body param: A .zip of the marketplace directory (its contents at the root, or…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -283,11 +283,11 @@ module Anthropic
           #
           # @overload validate_repository(repository_url:, ref: nil, betas: nil, request_options: {})
           #
-          # @param repository_url [String] Body param: The `https://` URL of a public repository on github.com that holds t
+          # @param repository_url [String] Body param: The `https://` URL of a public repository on github.com that holds…
           #
-          # @param ref [String, nil] Body param: The branch to validate the tip of, or the full 40-character SHA of t
+          # @param ref [String, nil] Body param: The branch to validate the tip of, or the full 40-character SHA of…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #

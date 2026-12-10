@@ -29,9 +29,9 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::ConnectorRequestApproveParams} for more
           #   details.
           #
-          #   @param directory_connector_id [String] ID of the connector's listing in the connector directory (prefixed `mcpd_`), the
+          #   @param directory_connector_id [String] ID of the connector's listing in the connector directory (prefixed `mcpd_`)…
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this…
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
         end

@@ -34,7 +34,7 @@ module Anthropic
           #
           # @param name [String] Body param: A short label for the endpoint.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send `webhooks-2026-10-07`
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -74,7 +74,7 @@ module Anthropic
           #
           # @param webhook_endpoint_id [String] ID of the webhook endpoint.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `webhooks-2026-10-07` in this heade
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `webhooks-2026-10-07` in this…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -115,15 +115,15 @@ module Anthropic
           #
           # @param description [String] Body param: Notes about the endpoint.
           #
-          # @param enabled_events [Array<Symbol, Anthropic::Models::Beta::Organization::WebhookUpdateParams::EnabledEvent>] Body param: The event types to deliver to the endpoint. Replaces the whole set;
+          # @param enabled_events [Array<Symbol, Anthropic::Models::Beta::Organization::WebhookUpdateParams::EnabledEvent>] Body param: The event types to deliver to the endpoint.
           #
           # @param name [String] Body param: A short label for the endpoint.
           #
-          # @param state [Symbol, Anthropic::Models::Beta::Organization::WebhookUpdateParams::State] Body param: `disabled` stops deliveries. `enabled` resumes them and clears
+          # @param state [Symbol, Anthropic::Models::Beta::Organization::WebhookUpdateParams::State] Body param: `disabled` stops deliveries.
           #
           # @param url [String] Body param: The HTTPS URL that deliveries are sent to.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send `webhooks-2026-10-07`
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -166,15 +166,15 @@ module Anthropic
           #
           # @overload list(after_id: nil, before_id: nil, limit: nil, order: nil, betas: nil, request_options: {})
           #
-          # @param after_id [String, nil] Query param: ID of the object to use as a cursor for pagination. When provided,
+          # @param after_id [String, nil] Query param: ID of the object to use as a cursor for pagination.
           #
-          # @param before_id [String, nil] Query param: ID of a webhook endpoint to use as a cursor. Returns the first
+          # @param before_id [String, nil] Query param: ID of a webhook endpoint to use as a cursor.
           #
-          # @param limit [Integer] Query param: Number of items to return per page, up to `100`. The default, `0`,
+          # @param limit [Integer] Query param: Number of items to return per page, up to `100`.
           #
           # @param order [Symbol, Anthropic::Models::Beta::Organization::WebhookListParams::Order, nil] Query param: Sort order by `created_at`. Defaults to `desc`, newest first.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send `webhooks-2026-10-07`
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -216,7 +216,7 @@ module Anthropic
           #
           # @param webhook_endpoint_id [String] ID of the webhook endpoint.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `webhooks-2026-10-07` in this heade
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `webhooks-2026-10-07` in this…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -259,7 +259,7 @@ module Anthropic
           #
           # @param webhook_endpoint_id [String] ID of the webhook endpoint.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `webhooks-2026-10-07` in this heade
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `webhooks-2026-10-07` in this…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #

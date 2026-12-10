@@ -42,11 +42,11 @@ module Anthropic
             #   {Anthropic::Models::Beta::Organization::SpendLimits::BetaSpendLimitIncreaseRequestAutoApprovalResolution}
             #   for more details.
             #
-            #   @param amount [String] The per-user limit the approval set, as a non-negative integer decimal string in
+            #   @param amount [String] The per-user limit the approval set, as a non-negative integer decimal string…
             #
             #   @param currency [String] ISO 4217 code of the currency of `amount` and `increase_amount`.
             #
-            #   @param increase_amount [String] What the approval added to the limit that stopped the member, as a non-negative
+            #   @param increase_amount [String] What the approval added to the limit that stopped the member, as a non-negative…
             #
             #   @param type [Symbol, :auto_approval] Always `auto_approval` for this variant.
           end

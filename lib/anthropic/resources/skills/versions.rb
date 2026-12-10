@@ -15,7 +15,7 @@ module Anthropic
         #
         # @param files [Array<Pathname, StringIO, IO, String, Anthropic::FilePart>] Body param: Files to upload for the skill.
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -55,11 +55,11 @@ module Anthropic
         #
         # @overload retrieve(version, skill_id:, workspace_id: nil, request_options: {})
         #
-        # @param version [String] Path param: Identifies the skill version: a version ID, or the literal `latest`
+        # @param version [String] Path param: Identifies the skill version: a version ID, or the literal `latest`…
         #
         # @param skill_id [String] Path param: Unique identifier for the skill.
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -100,7 +100,7 @@ module Anthropic
         #
         # @param page [String, nil] Query param: Optionally set to the `next_page` token from the previous response.
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -140,7 +140,7 @@ module Anthropic
         #
         # @param skill_id [String] Path param: Unique identifier for the skill.
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #

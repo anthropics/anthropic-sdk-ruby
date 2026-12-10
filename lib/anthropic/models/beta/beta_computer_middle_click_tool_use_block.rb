@@ -44,9 +44,9 @@ module Anthropic
         #
         #   @param id [String]
         #
-        #   @param input [Anthropic::Models::Beta::BetaComputerMiddleClickInput] Click the middle mouse button at the specified (x, y) pixel coordinate, or the
+        #   @param input [Anthropic::Models::Beta::BetaComputerMiddleClickInput] Click the middle mouse button at the specified (x, y) pixel coordinate, or the…
         #
-        #   @param caller_ [Anthropic::Models::Beta::BetaDirectCaller, Anthropic::Models::Beta::BetaServerToolCaller, Anthropic::Models::Beta::BetaServerToolCaller20260120] Which party invoked the tool call: the model directly, or a server tool on its b
+        #   @param caller_ [Anthropic::Models::Beta::BetaDirectCaller, Anthropic::Models::Beta::BetaServerToolCaller, Anthropic::Models::Beta::BetaServerToolCaller20260120] Which party invoked the tool call: the model directly, or a server tool on its…
         #
         #   @param name [Symbol, :middle_click]
         #

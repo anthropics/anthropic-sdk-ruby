@@ -26,27 +26,27 @@ module Anthropic
           #
           # @overload create(agent:, environment_id:, budget: nil, execution_identity: nil, initial_events: nil, metadata: nil, resources: nil, role_arn: nil, title: nil, working_directory: nil, betas: nil, request_options: {})
           #
-          # @param agent [Anthropic::Models::Beta::BetaManagedAgentsAgentParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockAgentWithOverridesParams, String] Body param: Agent identifier. Accepts the `agent` ID string, which pins the late
+          # @param agent [Anthropic::Models::Beta::BetaManagedAgentsAgentParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockAgentWithOverridesParams, String] Body param: Agent identifier.
           #
-          # @param environment_id [String] Body param: ARN of the sandbox where the session's built-in tools run. Up to 204
+          # @param environment_id [String] Body param: ARN of the sandbox where the session's built-in tools run.
           #
-          # @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit] Body param: Enforced spend ceiling for the session. Omit to create an uncapped s
+          # @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit] Body param: Enforced spend ceiling for the session.
           #
-          # @param execution_identity [Anthropic::Models::Beta::BetaManagedAgentsAWSRoleExecutionIdentityParams] Body param: The IAM role that the session runs as, in your account, as an object
+          # @param execution_identity [Anthropic::Models::Beta::BetaManagedAgentsAWSRoleExecutionIdentityParams] Body param: The IAM role that the session runs as, in your account, as an…
           #
-          # @param initial_events [Array<Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMessageEventParams>, nil] Body param: Initial events to send to the `session` at creation, processed in or
+          # @param initial_events [Array<Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMessageEventParams>, nil] Body param: Initial events to send to the `session` at creation, processed in…
           #
-          # @param metadata [Hash{Symbol=>String}] Body param: Arbitrary key-value metadata attached to the session. Maximum 16 pai
+          # @param metadata [Hash{Symbol=>String}] Body param: Arbitrary key-value metadata attached to the session.
           #
-          # @param resources [Array<Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreResourceParam, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResourceParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3ObjectResourceParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxPathResourceParams>, nil] Body param: Resources for the session's sandbox. Maximum 8 `memory_store` entrie
+          # @param resources [Array<Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreResourceParam, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResourceParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3ObjectResourceParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxPathResourceParams>, nil] Body param: Resources for the session's sandbox.
           #
-          # @param role_arn [String] Body param: IAM role the session runs as, in your account. Up to 2048 characters
+          # @param role_arn [String] Body param: IAM role the session runs as, in your account.
           #
           # @param title [String, nil] Body param: Human-readable session title.
           #
-          # @param working_directory [String, nil] Body param: Absolute path in the sandbox where the session's built-in tools star
+          # @param working_directory [String, nil] Body param: Absolute path in the sandbox where the session's built-in tools…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -80,7 +80,7 @@ module Anthropic
           #
           # @param session_id [String] Unique identifier of the session to retrieve.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -112,15 +112,15 @@ module Anthropic
           #
           # @param session_id [String] Path param: Unique identifier of the session to update.
           #
-          # @param agent [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionAgentUpdate, nil] Body param: Agent configuration update. Only `tools` and `mcp_servers` are updat
+          # @param agent [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionAgentUpdate, nil] Body param: Agent configuration update.
           #
-          # @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit, nil] Body param: Enforced spend ceiling for the session. Set an object to replace the
+          # @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit, nil] Body param: Enforced spend ceiling for the session.
           #
-          # @param metadata [Hash{Symbol=>String, nil}, nil] Body param: Changes to the metadata. Set a key to a string to add or replace it,
+          # @param metadata [Hash{Symbol=>String, nil}, nil] Body param: Changes to the metadata.
           #
           # @param title [String, nil] Body param: Human-readable session title.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -164,21 +164,21 @@ module Anthropic
           #
           # @param created_at_lte [Time] Query param: Return sessions created at or before this time (inclusive).
           #
-          # @param created_by_me [Boolean] Query param: When true, returns only sessions that the caller created. Default:
+          # @param created_by_me [Boolean] Query param: When true, returns only sessions that the caller created.
           #
-          # @param include_archived [Boolean] Query param: When true, includes archived sessions. Default: false (exclude arch
+          # @param include_archived [Boolean] Query param: When true, includes archived sessions.
           #
           # @param limit [Integer] Query param: Maximum results per page. Default 100, maximum 100.
           #
-          # @param memory_store_id [String] Query param: Filter sessions whose resources contain a `memory_store` with this
+          # @param memory_store_id [String] Query param: Filter sessions whose resources contain a `memory_store` with this…
           #
-          # @param order [Symbol, Anthropic::Models::Beta::Bedrock::BedrockSessionListParams::Order] Query param: Sort direction for results, ordered by `created_at`. Defaults to
+          # @param order [Symbol, Anthropic::Models::Beta::Bedrock::BedrockSessionListParams::Order] Query param: Sort direction for results, ordered by `created_at`.
           #
           # @param page [String] Query param: Opaque pagination cursor from a previous response.
           #
-          # @param statuses [Array<Symbol, Anthropic::Models::Beta::Bedrock::BedrockSessionListParams::Status>] Query param: Filter by session status. Repeat the parameter to match any of mult
+          # @param statuses [Array<Symbol, Anthropic::Models::Beta::Bedrock::BedrockSessionListParams::Status>] Query param: Filter by session status.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -247,7 +247,7 @@ module Anthropic
           #
           # @param session_id [String] Unique identifier of the session to delete.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -280,7 +280,7 @@ module Anthropic
           #
           # @param session_id [String] Unique identifier of the session to archive.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #

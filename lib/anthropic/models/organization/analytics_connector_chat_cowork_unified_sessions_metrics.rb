@@ -21,7 +21,7 @@ module Anthropic
         #   {Anthropic::Models::Organization::AnalyticsConnectorChatCoworkUnifiedSessionsMetrics}
         #   for more details.
         #
-        #   @param distinct_session_connector_used_count [Integer, nil] Same measure as `cowork_metrics.distinct_session_connector_used_count`, for acti
+        #   @param distinct_session_connector_used_count [Integer, nil] Same measure as `cowork_metrics.distinct_session_connector_used_count`, for…
       end
     end
   end

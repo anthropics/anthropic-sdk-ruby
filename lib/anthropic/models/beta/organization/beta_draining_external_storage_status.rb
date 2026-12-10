@@ -38,11 +38,11 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaDrainingExternalStorageStatus} for
           #   more details.
           #
-          #   @param healthy [Boolean] Whether the bucket passed its latest recorded check. It can stay `true` after th
+          #   @param healthy [Boolean] Whether the bucket passed its latest recorded check.
           #
           #   @param last_checked_at [Time] When the bucket's latest recorded check ran, in RFC 3339.
           #
-          #   @param removal_started [Boolean] True once a delete has started removing this storage, which can't be undone. It
+          #   @param removal_started [Boolean] True once a delete has started removing this storage, which can't be undone.
           #
           #   @param type [Symbol, :draining]
         end

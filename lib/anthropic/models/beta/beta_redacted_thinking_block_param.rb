@@ -20,7 +20,7 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaRedactedThinkingBlockParam} for more details.
         #
-        #   @param data [String] The `data` value of this redacted thinking block, exactly as returned by the API
+        #   @param data [String] The `data` value of this redacted thinking block, exactly as returned by the…
         #
         #   @param type [Symbol, :redacted_thinking]
       end

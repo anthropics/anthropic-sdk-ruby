@@ -43,7 +43,7 @@ module Anthropic
         #
         # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
         #
-        #   @option args [String] :memory_store_id The ID of the memory store for the dream to write its result to (`memstore_...`)
+        #   @option args [String] :memory_store_id The ID of the memory store for the dream to write its result to…
         #
         # @raise [ArgumentError]
         # @return [Anthropic::Models::Beta::BetaOutputBehaviorCreateNew, Anthropic::Models::Beta::BetaOutputBehaviorUpdateExisting]

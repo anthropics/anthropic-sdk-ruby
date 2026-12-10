@@ -69,7 +69,7 @@ module Anthropic
         #
         # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
         #
-        #   @option args [Integer] :cache_missed_input_tokens Approximate number of input tokens that would have been read from cache had the
+        #   @option args [Integer] :cache_missed_input_tokens Approximate number of input tokens that would have been read from cache had the…
         #
         # @raise [ArgumentError]
         # @return [Anthropic::Models::Beta::BetaCacheMissModelChanged, Anthropic::Models::Beta::BetaCacheMissSystemChanged, Anthropic::Models::Beta::BetaCacheMissToolsChanged, Anthropic::Models::Beta::BetaCacheMissMessagesChanged, Anthropic::Models::Beta::BetaCacheMissPreviousMessageNotFound, Anthropic::Models::Beta::BetaCacheMissUnavailable]

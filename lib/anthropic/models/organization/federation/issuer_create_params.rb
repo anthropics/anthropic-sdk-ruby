@@ -51,13 +51,13 @@ module Anthropic
           #
           #   @param issuer_url [String] The `iss` claim value to match against.
           #
-          #   @param name [String] Slug identifier (lowercase, digits, hyphens). Unique within the organization; a
+          #   @param name [String] Slug identifier (lowercase, digits, hyphens).
           #
-          #   @param check_jti [Boolean, nil] Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for
+          #   @param check_jti [Boolean, nil] Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for…
           #
           #   @param jwks [Anthropic::Models::Organization::Federation::JWKSDiscovery, Anthropic::Models::Organization::Federation::JWKSExplicitURL, Anthropic::Models::Organization::Federation::JWKSInline] How signing keys are obtained. Defaults to OIDC discovery.
           #
-          #   @param max_jwt_lifetime_seconds [Integer, nil] Maximum allowed iat→exp spread for assertions from this issuer (1-176400 seconds
+          #   @param max_jwt_lifetime_seconds [Integer, nil] Maximum allowed iat→exp spread for assertions from this issuer (1-176400…
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
 

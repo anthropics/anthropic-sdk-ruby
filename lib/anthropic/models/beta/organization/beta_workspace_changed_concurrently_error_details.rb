@@ -27,7 +27,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaWorkspaceChangedConcurrentlyErrorDetails}
           #   for more details.
           #
-          #   @param field [Symbol, Anthropic::Models::Beta::Organization::BetaWorkspaceChangedConcurrentlyField] The request field whose change was refused. Other values may be returned. The va
+          #   @param field [Symbol, Anthropic::Models::Beta::Organization::BetaWorkspaceChangedConcurrentlyField] The request field whose change was refused. Other values may be returned.
           #
           #   @param error_code [Symbol, :workspace_changed_concurrently]
         end

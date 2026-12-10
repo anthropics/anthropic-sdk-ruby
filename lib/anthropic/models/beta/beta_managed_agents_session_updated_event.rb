@@ -63,11 +63,11 @@ module Anthropic
         #
         #   @param processed_at [Time] Timestamp when the update was applied.
         #
-        #   @param agent [Anthropic::Models::Beta::BetaManagedAgentsSessionAgent, nil] The session's effective agent configuration after the update. Present only when
+        #   @param agent [Anthropic::Models::Beta::BetaManagedAgentsSessionAgent, nil] The session's effective agent configuration after the update.
         #
-        #   @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit, nil] The session's budget after the update: the new budget when set or replaced, or n
+        #   @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit, nil] The session's budget after the update: the new budget when set or replaced, or…
         #
-        #   @param metadata [Hash{Symbol=>String}] The session's full metadata bag after the update. Present when the update set no
+        #   @param metadata [Hash{Symbol=>String}] The session's full metadata bag after the update.
         #
         #   @param title [String, nil] The session's new title. Present only when the update changed it.
         #

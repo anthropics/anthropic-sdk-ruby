@@ -24,7 +24,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaPluginNotAvailableErrorDetails} for
           #   more details.
           #
-          #   @param plugin_ids [Array<String>] Each identifier of the request that names no Plugin available to the organizatio
+          #   @param plugin_ids [Array<String>] Each identifier of the request that names no Plugin available to the…
           #
           #   @param error_code [Symbol, :plugin_not_available]
         end

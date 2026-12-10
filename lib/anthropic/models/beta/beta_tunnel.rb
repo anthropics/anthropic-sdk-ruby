@@ -51,13 +51,13 @@ module Anthropic
         #
         #   @param id [String] Unique identifier for the tunnel, prefixed with `tnl_`.
         #
-        #   @param archived_at [Time, nil] RFC 3339 datetime string indicating when the tunnel was archived. Null if it is
+        #   @param archived_at [Time, nil] RFC 3339 datetime string indicating when the tunnel was archived.
         #
         #   @param created_at [Time] RFC 3339 datetime string indicating when the tunnel was created.
         #
         #   @param display_name [String, nil] Human-readable name for the tunnel (1-255 characters). Null if unset.
         #
-        #   @param domain [String] Anthropic-assigned hostname for the tunnel. MCP server URLs whose host is a subd
+        #   @param domain [String] Anthropic-assigned hostname for the tunnel.
         #
         #   @param type [Symbol, :tunnel]
       end

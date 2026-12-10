@@ -35,13 +35,13 @@ module Anthropic
             #
             # @param limit [Integer] Query param: Number of items to return per page.
             #
-            # @param organization_id [String, nil] Query param: For a `read:org_audit` or `read:compliance_org_data` key created fo
+            # @param organization_id [String, nil] Query param: For a `read:org_audit` or `read:compliance_org_data` key created…
             #
             # @param page [String, nil] Query param: Optionally set to the `next_page` token from the previous response.
             #
-            # @param target_type [Symbol, Anthropic::Models::Beta::Organization::Plugins::ShareListParams::TargetType, nil] Query param: Only shares with this kind of target: `organization` (every member)
+            # @param target_type [Symbol, Anthropic::Models::Beta::Organization::Plugins::ShareListParams::TargetType, nil] Query param: Only shares with this kind of target: `organization` (every…
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #

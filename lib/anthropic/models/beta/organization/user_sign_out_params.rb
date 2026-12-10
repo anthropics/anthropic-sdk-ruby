@@ -28,7 +28,7 @@ module Anthropic
           #
           #   @param user_id [String] ID of the User.
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `admin-user-sign-out-2026-10-08` in
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `admin-user-sign-out-2026-10-08`…
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
         end

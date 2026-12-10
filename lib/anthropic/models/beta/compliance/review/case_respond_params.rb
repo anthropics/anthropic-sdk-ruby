@@ -68,11 +68,11 @@ module Anthropic
             #
             #   @param case_id [String] The ID of the case (`rvc_...`).
             #
-            #   @param determination [Symbol, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewDetermination] Your conclusion on the case as a whole. Anthropic doesn't check it against
+            #   @param determination [Symbol, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewDetermination] Your conclusion on the case as a whole.
             #
-            #   @param policy_categories [Array<Symbol, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewViolatedPolicyCategory>] The policy categories that you found were violated. Send one to four with
+            #   @param policy_categories [Array<Symbol, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewViolatedPolicyCategory>] The policy categories that you found were violated.
             #
-            #   @param verdicts [Array<Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewVerdictParam>] Your conclusions on individual messages of the case. They need not cover every m
+            #   @param verdicts [Array<Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewVerdictParam>] Your conclusions on individual messages of the case.
             #
             #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
             #

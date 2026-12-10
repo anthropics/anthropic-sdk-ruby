@@ -28,7 +28,7 @@ module Anthropic
           #
           # @overload create(name:, description: nil, organization_role: nil, betas: nil, request_options: {})
           #
-          # @param name [String] Body param: Slug identifier (lowercase, digits, hyphens). Unique within the orga
+          # @param name [String] Body param: Slug identifier (lowercase, digits, hyphens).
           #
           # @param description [String, nil] Body param: Optional free-text description.
           #
@@ -117,7 +117,7 @@ module Anthropic
           #
           # @param service_account_id [String] Path param: ID of the service account to update.
           #
-          # @param description [String, nil] Body param: Replaces the description. Omit to leave unchanged; send `null` to cl
+          # @param description [String, nil] Body param: Replaces the description.
           #
           # @param organization_role [Symbol, Anthropic::Models::Beta::Organization::ServiceAccountUpdateParams::OrganizationRole, nil] Body param: Replaces the org-level role. Omit or send `null` to leave unchanged.
           #

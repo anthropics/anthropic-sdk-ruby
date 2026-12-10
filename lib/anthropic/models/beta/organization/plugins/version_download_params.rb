@@ -51,9 +51,9 @@ module Anthropic
             #
             #   @param version [String] ID of the Plugin Version (prefixed `pluginver_`). `latest` is not accepted here.
             #
-            #   @param organization_id [String, nil] For a `read:org_audit` or `read:compliance_org_data` key created for all of a pa
+            #   @param organization_id [String, nil] For a `read:org_audit` or `read:compliance_org_data` key created for all of a…
             #
-            #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this hea
+            #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this…
             #
             #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
           end

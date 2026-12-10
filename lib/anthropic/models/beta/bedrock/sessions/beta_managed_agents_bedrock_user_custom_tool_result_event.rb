@@ -72,7 +72,7 @@ module Anthropic
             #
             #   @param id [String] Unique identifier for this event.
             #
-            #   @param custom_tool_use_id [String] The id of the `agent.custom_tool_use` event this result corresponds to. A
+            #   @param custom_tool_use_id [String] The id of the `agent.custom_tool_use` event this result corresponds to.
             #
             #   @param sent_by [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, nil] The caller that sent this event. Null when no sender was recorded.
             #
@@ -82,7 +82,7 @@ module Anthropic
             #
             #   @param processed_at [Time] Timestamp when this result was processed. Omitted while the event is queued.
             #
-            #   @param session_thread_id [String] Set by the server to the subagent thread this result was routed to. Omitted when
+            #   @param session_thread_id [String] Set by the server to the subagent thread this result was routed to.
             #
             #   @param type [Symbol, :"user.custom_tool_result"]
 

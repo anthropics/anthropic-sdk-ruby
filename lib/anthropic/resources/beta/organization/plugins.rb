@@ -56,13 +56,13 @@ module Anthropic
           #
           # @overload create(files:, marketplace_id: nil, release_notes: nil, betas: nil, request_options: {})
           #
-          # @param files [Array<Pathname, StringIO, IO, String, Anthropic::FilePart>] Body param: The version's files: one part per file, the part's filename being th
+          # @param files [Array<Pathname, StringIO, IO, String, Anthropic::FilePart>] Body param: The version's files: one part per file, the part's filename being…
           #
-          # @param marketplace_id [String] Body param: ID of the organization-owned plugin marketplace to create the Plugin
+          # @param marketplace_id [String] Body param: ID of the organization-owned plugin marketplace to create the…
           #
-          # @param release_notes [String] Body param: Release notes stored with the version and shown in its version histo
+          # @param release_notes [String] Body param: Release notes stored with the version and shown in its version…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -117,9 +117,9 @@ module Anthropic
           #
           # @param plugin_id [String] Path param: ID of the Plugin (prefixed `plugin_`).
           #
-          # @param organization_id [String, nil] Query param: For a `read:org_audit` or `read:compliance_org_data` key created fo
+          # @param organization_id [String, nil] Query param: For a `read:org_audit` or `read:compliance_org_data` key created…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -191,9 +191,9 @@ module Anthropic
           #
           # @param plugin_id [String] Path param: ID of the Plugin (prefixed `plugin_`).
           #
-          # @param served_version_id [String] Body param: Serve this version of the Plugin (prefixed `pluginver_`) and pin the
+          # @param served_version_id [String] Body param: Serve this version of the Plugin (prefixed `pluginver_`) and pin…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -262,15 +262,15 @@ module Anthropic
           #
           # @param marketplace_id [String, nil] Query param: Only Plugins in this plugin marketplace (prefixed `marketplace_`).
           #
-          # @param organization_id [String, nil] Query param: For a `read:org_audit` or `read:compliance_org_data` key created fo
+          # @param organization_id [String, nil] Query param: For a `read:org_audit` or `read:compliance_org_data` key created…
           #
-          # @param owner_type [Symbol, Anthropic::Models::Beta::Organization::PluginListParams::OwnerType, nil] Query param: `organization` for Plugins in the organization's plugin marketplace
+          # @param owner_type [Symbol, Anthropic::Models::Beta::Organization::PluginListParams::OwnerType, nil] Query param: `organization` for Plugins in the organization's plugin…
           #
-          # @param owner_user_id [String, nil] Query param: Only Plugins in this member's personal plugin marketplaces (prefixe
+          # @param owner_user_id [String, nil] Query param: Only Plugins in this member's personal plugin marketplaces…
           #
           # @param page [String, nil] Query param: Optionally set to the `next_page` token from the previous response.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -355,7 +355,7 @@ module Anthropic
           #
           # @param plugin_id [String] ID of the Plugin (prefixed `plugin_`).
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this hea
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #

@@ -51,9 +51,9 @@ module Anthropic
           #
           # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
           #
-          #   @option args [String] :session_id ID of the session (a `sesn_...` value). Look up the session via [Retrieve a sess
+          #   @option args [String] :session_id ID of the session (a `sesn_...` value).
           #
-          #   @option args [String] :api_key_id ID of the API key (an `apikey_...` value). This identifies the key, not the secr
+          #   @option args [String] :api_key_id ID of the API key (an `apikey_...` value).
           #
           #   @option args [String] :user_id ID of the user (a `user_...` value).
           #

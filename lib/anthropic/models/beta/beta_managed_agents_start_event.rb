@@ -29,7 +29,7 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaManagedAgentsStartEvent} for more details.
         #
-        #   @param event [Anthropic::Models::Beta::BetaManagedAgentsAgentMessagePreview, Anthropic::Models::Beta::BetaManagedAgentsAgentThinkingPreview] The previewed event's type and id. The event type determines which delta types t
+        #   @param event [Anthropic::Models::Beta::BetaManagedAgentsAgentMessagePreview, Anthropic::Models::Beta::BetaManagedAgentsAgentThinkingPreview] The previewed event's type and id.
         #
         #   @param type [Symbol, :event_start]
       end

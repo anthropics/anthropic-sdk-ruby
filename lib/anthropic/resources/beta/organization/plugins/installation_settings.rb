@@ -34,13 +34,13 @@ module Anthropic
             #
             # @param limit [Integer] Query param: Number of items to return per page.
             #
-            # @param organization_id [String, nil] Query param: For a `read:org_audit` or `read:compliance_org_data` key created fo
+            # @param organization_id [String, nil] Query param: For a `read:org_audit` or `read:compliance_org_data` key created…
             #
             # @param page [String, nil] Query param: Optionally set to the `next_page` token from the previous response.
             #
-            # @param target_type [Symbol, Anthropic::Models::Beta::Organization::Plugins::InstallationSettingListParams::TargetType, nil] Query param: Only settings for this kind of target: `organization` (the organiza
+            # @param target_type [Symbol, Anthropic::Models::Beta::Organization::Plugins::InstallationSettingListParams::TargetType, nil] Query param: Only settings for this kind of target: `organization` (the…
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -105,11 +105,11 @@ module Anthropic
             #
             # @overload remove(target, plugin_id:, betas: nil, request_options: {})
             #
-            # @param target [String] Path param: The target whose own setting is removed: the literal `organization`
+            # @param target [String] Path param: The target whose own setting is removed: the literal `organization`…
             #
             # @param plugin_id [String] Path param: ID of the Plugin (prefixed `plugin_`).
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -173,13 +173,13 @@ module Anthropic
             #
             # @overload set(target, plugin_id:, installation_preference:, betas: nil, request_options: {})
             #
-            # @param target [String] Path param: The target whose setting is written: the literal `organization` for
+            # @param target [String] Path param: The target whose setting is written: the literal `organization` for…
             #
             # @param plugin_id [String] Path param: ID of the Plugin (prefixed `plugin_`).
             #
-            # @param installation_preference [Symbol, Anthropic::Models::Beta::Organization::Plugins::InstallationSettingSetParams::InstallationPreference] Body param: The installation setting the target is to hold for this Plugin: one
+            # @param installation_preference [Symbol, Anthropic::Models::Beta::Organization::Plugins::InstallationSettingSetParams::InstallationPreference] Body param: The installation setting the target is to hold for this Plugin: one…
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #

@@ -21,7 +21,7 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Organization::APIKeyWorkspaceScope} for more details.
         #
-        #   @param workspace_id [String] ID of the Workspace the API key belongs to, including when it is the organizatio
+        #   @param workspace_id [String] ID of the Workspace the API key belongs to, including when it is the…
         #
         #   @param type [Symbol, :workspace] Scope type. Always `"workspace"`: the API key belongs to one Workspace.
       end

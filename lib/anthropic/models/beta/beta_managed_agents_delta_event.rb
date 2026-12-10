@@ -35,9 +35,9 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaManagedAgentsDeltaEvent} for more details.
         #
-        #   @param delta [Anthropic::Models::Beta::BetaManagedAgentsDeltaContent] One fragment of the previewed event. The delta type is named for the previewed e
+        #   @param delta [Anthropic::Models::Beta::BetaManagedAgentsDeltaContent] One fragment of the previewed event.
         #
-        #   @param event_id [String] The id of the event being previewed. Matches event.id on the corresponding event
+        #   @param event_id [String] The id of the event being previewed.
         #
         #   @param type [Symbol, :event_delta]
       end

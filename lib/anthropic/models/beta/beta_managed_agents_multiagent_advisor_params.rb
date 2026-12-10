@@ -39,7 +39,7 @@ module Anthropic
         #
         # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
         #
-        #   @option args [String] :model A Claude model id. The model must be permitted as an advisor for this agent's mo
+        #   @option args [String] :model A Claude model id.
         #
         # @raise [ArgumentError]
         # @return [Anthropic::Models::Beta::BetaManagedAgentsMultiagentAdvisorEnabledParams, Anthropic::Models::Beta::BetaManagedAgentsMultiagentAdvisorDisabledParams]

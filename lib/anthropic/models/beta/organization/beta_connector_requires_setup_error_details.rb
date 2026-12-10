@@ -32,7 +32,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaConnectorRequiresSetupErrorDetails}
           #   for more details.
           #
-          #   @param setup [Symbol, Anthropic::Models::Beta::Organization::BetaConnectorRequiresSetupErrorDetails::Setup] The input the connector needs: `url_choice`, a choice of URL; `organization_url`
+          #   @param setup [Symbol, Anthropic::Models::Beta::Organization::BetaConnectorRequiresSetupErrorDetails::Setup] The input the connector needs: `url_choice`, a choice of URL…
           #
           #   @param error_code [Symbol, :connector_requires_setup]
 

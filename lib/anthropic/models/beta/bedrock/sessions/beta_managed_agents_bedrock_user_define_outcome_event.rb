@@ -76,11 +76,11 @@ module Anthropic
             #
             #   @param description [String] What the agent should produce. Copied from the input event.
             #
-            #   @param max_iterations [Integer, nil] Evaluate-then-revise cycles before giving up. Null when the input event set none
+            #   @param max_iterations [Integer, nil] Evaluate-then-revise cycles before giving up.
             #
-            #   @param outcome_id [String] Server-generated `outc_` ID for this outcome. Referenced by
+            #   @param outcome_id [String] Server-generated `outc_` ID for this outcome.
             #
-            #   @param processed_at [Time] The arrival time while the outcome waits, then the time the server processed the
+            #   @param processed_at [Time] The arrival time while the outcome waits, then the time the server processed…
             #
             #   @param rubric [Anthropic::Models::Beta::Sessions::BetaManagedAgentsFileRubric, Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextRubric] How to grade the outcome.
             #

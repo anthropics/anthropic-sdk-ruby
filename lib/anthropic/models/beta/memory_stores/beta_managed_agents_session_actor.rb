@@ -26,7 +26,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsSessionActor} for more
           #   details.
           #
-          #   @param session_id [String] ID of the session (a `sesn_...` value). Look up the session via [Retrieve a sess
+          #   @param session_id [String] ID of the session (a `sesn_...` value).
           #
           #   @param type [Symbol, :session_actor]
         end

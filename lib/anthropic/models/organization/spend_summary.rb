@@ -72,15 +72,15 @@ module Anthropic
         #
         #   @param actor [Anthropic::Models::Organization::SpendLimitUserActor, Anthropic::Models::Organization::SpendLimitScopedAPIKeyActor]
         #
-        #   @param amount [String, nil] Effective limit amount as a non-negative integer decimal string in the minor uni
+        #   @param amount [String, nil] Effective limit amount as a non-negative integer decimal string in the minor…
         #
-        #   @param auto_raise [Anthropic::Models::Organization::SpendLimitAutoRaise, nil] The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless
+        #   @param auto_raise [Anthropic::Models::Organization::SpendLimitAutoRaise, nil] The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless…
         #
-        #   @param currency [String] ISO 4217 code of the organization's billing currency; the unit for `amount` and
+        #   @param currency [String] ISO 4217 code of the organization's billing currency; the unit for `amount` and…
         #
         #   @param period [Symbol, Anthropic::Models::Organization::SpendLimitPeriod] Period this row's effective limit and spend are reported for.
         #
-        #   @param period_to_date_spend [String] The member's spend so far in the current period, as a non-negative decimal strin
+        #   @param period_to_date_spend [String] The member's spend so far in the current period, as a non-negative decimal…
         #
         #   @param scope [Anthropic::Models::Organization::SpendLimitUserScope, Anthropic::Models::Organization::SpendLimitSeatTierScope, Anthropic::Models::Organization::SpendLimitRBACGroupScope, Anthropic::Models::Organization::SpendLimitOrganizationServiceScope, Anthropic::Models::Organization::SpendLimitOrganizationScope, Anthropic::Models::Organization::SpendLimitWorkspaceScope, Anthropic::Models::Organization::SpendLimitUsageTierScope]
         #
@@ -127,9 +127,9 @@ module Anthropic
           #
           #   @option args [Boolean] :deleted True only when the underlying account has been deleted.
           #
-          #   @option args [String, nil] :email_address The user's email address. Null when the account is unavailable or has been delet
+          #   @option args [String, nil] :email_address The user's email address.
           #
-          #   @option args [String, nil] :name The user's current display name. Null when the account is unavailable, has been
+          #   @option args [String, nil] :name The user's current display name.
           #
           #   @option args [String] :user_id Tagged ID of the user.
           #

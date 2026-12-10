@@ -33,7 +33,7 @@ module Anthropic
         #
         #   @param start_coordinate [Array<Integer>] (x, y): x pixels from the left edge, y pixels from the top edge.
         #
-        #   @param text [String, nil] Optional key combination to hold down during this action (e.g. "ctrl", "shift",
+        #   @param text [String, nil] Optional key combination to hold down during this action (e.g. "ctrl", "shift"…
       end
     end
 

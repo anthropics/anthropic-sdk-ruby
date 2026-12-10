@@ -37,7 +37,7 @@ module Anthropic
               #
               #   @param claude_project_id [String] The project's ID. Treat it as an opaque string.
               #
-              #   @param tags [Hash{Symbol=>String}] The project's tags. Each name is a tag key's `key`, and each value is the projec
+              #   @param tags [Hash{Symbol=>String}] The project's tags.
               #
               #   @param type [Symbol, :project_tags] Object type. Always `project_tags`.
             end

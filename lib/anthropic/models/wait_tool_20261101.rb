@@ -48,7 +48,7 @@ module Anthropic
       #
       #   @param cache_control [Anthropic::Models::CacheControlEphemeral, nil] Create a cache control breakpoint at this content block.
       #
-      #   @param max_wait_seconds [Integer] The longest that one wait may last, in seconds. The model is told this limit. Th
+      #   @param max_wait_seconds [Integer] The longest that one wait may last, in seconds. The model is told this limit.
       #
       #   @param name [Symbol, :wait] Name of the tool.
       #

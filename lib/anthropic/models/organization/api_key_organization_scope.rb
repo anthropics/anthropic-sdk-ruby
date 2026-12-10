@@ -15,7 +15,7 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Organization::APIKeyOrganizationScope} for more details.
         #
-        #   @param type [Symbol, :organization] Scope type. Always `"organization"`: the API key has no Workspace. Only a princi
+        #   @param type [Symbol, :organization] Scope type. Always `"organization"`: the API key has no Workspace.
       end
     end
   end

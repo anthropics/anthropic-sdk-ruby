@@ -55,9 +55,9 @@ module Anthropic
             #
             #   @param id [String] ID of the tag key (prefixed `tkey_`).
             #
-            #   @param allow_any_value [Boolean] Whether a project can be given a value that is not on the key's list. If `true`,
+            #   @param allow_any_value [Boolean] Whether a project can be given a value that is not on the key's list.
             #
-            #   @param archived_at [Time, nil] RFC 3339 datetime at which the tag key was archived, or `null` while it is activ
+            #   @param archived_at [Time, nil] RFC 3339 datetime at which the tag key was archived, or `null` while it is…
             #
             #   @param created_at [Time] RFC 3339 datetime at which the tag key was created.
             #

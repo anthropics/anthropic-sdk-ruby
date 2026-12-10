@@ -39,9 +39,9 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaLimitedNetworkParams} for more details.
         #
-        #   @param allow_mcp_servers [Boolean, nil] Permits outbound access to MCP server endpoints configured on the agent, beyond
+        #   @param allow_mcp_servers [Boolean, nil] Permits outbound access to MCP server endpoints configured on the agent, beyond…
         #
-        #   @param allow_package_managers [Boolean, nil] Permits outbound access to public package registries (PyPI, npm, etc.) beyond th
+        #   @param allow_package_managers [Boolean, nil] Permits outbound access to public package registries (PyPI, npm, etc.)
         #
         #   @param allowed_hosts [Array<String>, nil] Specifies domains the container can reach.
         #

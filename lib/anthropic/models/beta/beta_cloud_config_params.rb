@@ -34,7 +34,7 @@ module Anthropic
         #
         #   @param networking [Anthropic::Models::Beta::BetaUnrestrictedNetwork, Anthropic::Models::Beta::BetaLimitedNetworkParams, nil] Network configuration policy. Omit on update to preserve the existing value.
         #
-        #   @param packages [Anthropic::Models::Beta::BetaPackagesParams, nil] Package manager configuration. Under `limited` networking, requires
+        #   @param packages [Anthropic::Models::Beta::BetaPackagesParams, nil] Package manager configuration.
         #
         #   @param type [Symbol, :cloud] Environment type
 
@@ -78,9 +78,9 @@ module Anthropic
           #
           # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
           #
-          #   @option args [Boolean, nil] :allow_mcp_servers Permits outbound access to MCP server endpoints configured on the agent, beyond
+          #   @option args [Boolean, nil] :allow_mcp_servers Permits outbound access to MCP server endpoints configured on the agent, beyond…
           #
-          #   @option args [Boolean, nil] :allow_package_managers Permits outbound access to public package registries (PyPI, npm, etc.) beyond th
+          #   @option args [Boolean, nil] :allow_package_managers Permits outbound access to public package registries (PyPI, npm, etc.)
           #
           #   @option args [Array<String>, nil] :allowed_hosts Specifies domains the container can reach.
           #

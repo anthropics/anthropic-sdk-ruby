@@ -26,9 +26,9 @@ module Anthropic
         #   {Anthropic::Models::Beta::BetaManagedAgentsAgentToolset20260401GlobInput} for
         #   more details.
         #
-        #   @param pattern [String] Doublestar glob pattern (e.g. `**/*.go`). Absolute patterns
+        #   @param pattern [String] Doublestar glob pattern (e.g. `**/*.go`).
         #
-        #   @param path [String] Optional directory root to search under. Defaults to the
+        #   @param path [String] Optional directory root to search under.
       end
     end
 

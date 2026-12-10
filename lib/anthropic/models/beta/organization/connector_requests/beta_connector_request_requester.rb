@@ -75,13 +75,13 @@ module Anthropic
             #
             #   @param created_at [Time] RFC 3339 datetime string: when the member asked.
             #
-            #   @param directory_connector_id [String] The Connector Request this entry belongs to: the directory connector's ID (prefi
+            #   @param directory_connector_id [String] The Connector Request this entry belongs to: the directory connector's ID…
             #
-            #   @param resolution_id [String, nil] Identifies the decision that answered this request (prefixed `rsln_`), as on a C
+            #   @param resolution_id [String, nil] Identifies the decision that answered this request (prefixed `rsln_`), as on a…
             #
             #   @param resolved_at [Time, nil] RFC 3339 datetime string: when this request was decided; null while `pending`.
             #
-            #   @param resolved_by [Anthropic::Models::Beta::Organization::BetaConnectorUserActor, Anthropic::Models::Beta::Organization::BetaConnectorAPIActor, nil] Who decided this request, as on a Connector Request's `resolved_by`, and null in
+            #   @param resolved_by [Anthropic::Models::Beta::Organization::BetaConnectorUserActor, Anthropic::Models::Beta::Organization::BetaConnectorAPIActor, nil] Who decided this request, as on a Connector Request's `resolved_by`, and null…
             #
             #   @param status [Symbol, Anthropic::Models::Beta::Organization::BetaConnectorRequestStatus] `pending` until this request is decided, then `approved` or `denied`.
             #

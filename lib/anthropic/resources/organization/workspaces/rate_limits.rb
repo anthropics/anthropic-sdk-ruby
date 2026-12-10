@@ -22,7 +22,7 @@ module Anthropic
           #
           # @overload update(rate_limit_id, workspace_id:, limits:, request_options: {})
           #
-          # @param rate_limit_id [String] Path param: The `id` of the organization's rate-limit entry to set overrides for
+          # @param rate_limit_id [String] Path param: The `id` of the organization's rate-limit entry to set overrides…
           #
           # @param workspace_id [String] Path param: The ID of the workspace.
           #
@@ -78,7 +78,7 @@ module Anthropic
           #
           # @param group_type [Symbol, Anthropic::Models::Organization::Workspaces::RateLimitListParams::GroupType, nil] Filter by group type.
           #
-          # @param include_inherited [Boolean] Also list the limiter values the workspace inherits from the organization, inclu
+          # @param include_inherited [Boolean] Also list the limiter values the workspace inherits from the organization…
           #
           # @param limit [Integer, nil] Maximum number of items to return per page. Ranges from `1` to `1000`.
           #

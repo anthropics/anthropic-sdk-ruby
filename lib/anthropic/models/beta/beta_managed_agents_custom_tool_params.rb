@@ -54,13 +54,13 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaManagedAgentsCustomToolParams} for more details.
         #
-        #   @param description [String] Description of what the tool does, shown to the agent to help it decide when to
+        #   @param description [String] Description of what the tool does, shown to the agent to help it decide when to…
         #
         #   @param input_schema [Anthropic::Models::Beta::BetaManagedAgentsCustomToolInputSchema] JSON Schema defining the expected input parameters for the tool.
         #
-        #   @param name [String] Unique name for the tool. 1-128 characters; letters, digits, underscores, and hy
+        #   @param name [String] Unique name for the tool.
         #
-        #   @param permission_policy [Anthropic::Models::Beta::BetaManagedAgentsAlwaysAllowPolicy, Anthropic::Models::Beta::BetaManagedAgentsAlwaysAskPolicy, Anthropic::Models::Beta::BetaManagedAgentsAutoPolicy, nil] Permission policy for this tool, evaluated by the server for each call. The deci
+        #   @param permission_policy [Anthropic::Models::Beta::BetaManagedAgentsAlwaysAllowPolicy, Anthropic::Models::Beta::BetaManagedAgentsAlwaysAskPolicy, Anthropic::Models::Beta::BetaManagedAgentsAutoPolicy, nil] Permission policy for this tool, evaluated by the server for each call.
         #
         #   @param type [Symbol, :custom]
 

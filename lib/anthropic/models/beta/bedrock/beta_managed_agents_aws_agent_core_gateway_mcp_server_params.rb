@@ -32,7 +32,7 @@ module Anthropic
           #
           #   @param gateway_arn [String] ARN of the gateway. Each server of an agent names a different gateway.
           #
-          #   @param name [String] Unique name for this server, referenced by mcp_toolset configurations. 1-255 cha
+          #   @param name [String] Unique name for this server, referenced by mcp_toolset configurations.
           #
           #   @param type [Symbol, :aws_agentcore_gateway]
         end

@@ -89,9 +89,9 @@ module Anthropic
           #
           # @param workspace_id [String] ID of the Workspace.
           #
-          # @param after_id [String] ID of the object to use as a cursor for pagination. When provided, returns the p
+          # @param after_id [String] ID of the object to use as a cursor for pagination.
           #
-          # @param before_id [String] ID of the object to use as a cursor for pagination. When provided, returns the p
+          # @param before_id [String] ID of the object to use as a cursor for pagination.
           #
           # @param limit [Integer] Number of items to return per page.
           #

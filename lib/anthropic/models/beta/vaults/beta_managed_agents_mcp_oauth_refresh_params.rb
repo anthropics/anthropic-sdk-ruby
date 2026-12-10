@@ -52,9 +52,9 @@ module Anthropic
           #   {Anthropic::Models::Beta::Vaults::BetaManagedAgentsMCPOAuthRefreshParams} for
           #   more details.
           #
-          #   @param client_id [String] The OAuth client ID to use when refreshing the access token. It can't be changed
+          #   @param client_id [String] The OAuth client ID to use when refreshing the access token.
           #
-          #   @param refresh_token [String] The OAuth refresh token that the API uses to get a new access token when the cur
+          #   @param refresh_token [String] The OAuth refresh token that the API uses to get a new access token when the…
           #
           #   @param token_endpoint [String] Token endpoint URL used to refresh the access token.
           #
@@ -106,7 +106,7 @@ module Anthropic
             #
             # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
             #
-            #   @option args [String] :client_secret The OAuth client secret, sent to `token_endpoint` with HTTP Basic authentication
+            #   @option args [String] :client_secret The OAuth client secret, sent to `token_endpoint` with HTTP Basic…
             #
             # @raise [ArgumentError]
             # @return [Anthropic::Models::Beta::Vaults::BetaManagedAgentsTokenEndpointAuthNoneParam, Anthropic::Models::Beta::Vaults::BetaManagedAgentsTokenEndpointAuthBasicParam, Anthropic::Models::Beta::Vaults::BetaManagedAgentsTokenEndpointAuthPostParam]

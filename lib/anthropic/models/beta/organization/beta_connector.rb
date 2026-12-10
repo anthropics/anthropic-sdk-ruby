@@ -120,11 +120,11 @@ module Anthropic
           #
           #   @param created_at [Time] RFC 3339 datetime string: when the organization added the connector.
           #
-          #   @param created_by [Anthropic::Models::Beta::Organization::BetaConnectorUserActor, Anthropic::Models::Beta::Organization::BetaConnectorAPIActor, Anthropic::Models::Beta::Organization::BetaConnectorSystemActor, nil] Who added the connector: a `user_actor` for a member, an `api_actor` for an Admi
+          #   @param created_by [Anthropic::Models::Beta::Organization::BetaConnectorUserActor, Anthropic::Models::Beta::Organization::BetaConnectorAPIActor, Anthropic::Models::Beta::Organization::BetaConnectorSystemActor, nil] Who added the connector: a `user_actor` for a member, an `api_actor` for an…
           #
           #   @param directory_connector [Anthropic::Models::Beta::Organization::BetaDirectoryConnector, nil] The directory listing the connector was added from; null for a custom connector.
           #
-          #   @param enabled [Boolean] The owner's on/off switch: false exactly when `tool_policies` has a `*` entry of
+          #   @param enabled [Boolean] The owner's on/off switch: false exactly when `tool_policies` has a `*` entry…
           #
           #   @param installation_source [Symbol, Anthropic::Models::Beta::Organization::BetaConnector::InstallationSource] `directory` when added from a directory listing, otherwise `custom`.
           #
@@ -132,13 +132,13 @@ module Anthropic
           #
           #   @param name [String, nil] Display name; null when it cannot currently be read.
           #
-          #   @param tool_policies [Array<Anthropic::Models::Beta::Organization::BetaConnectorToolPolicy>] The most the owner lets members allow for each tool. A tool without an entry is
+          #   @param tool_policies [Array<Anthropic::Models::Beta::Organization::BetaConnectorToolPolicy>] The most the owner lets members allow for each tool.
           #
-          #   @param updated_at [Time] RFC 3339 datetime string: when the connector's name, URL or other settings last
+          #   @param updated_at [Time] RFC 3339 datetime string: when the connector's name, URL or other settings last…
           #
-          #   @param updated_by [Anthropic::Models::Beta::Organization::BetaConnectorUserActor, Anthropic::Models::Beta::Organization::BetaConnectorAPIActor, nil] Who last changed the connector's own settings; null until someone has, or when t
+          #   @param updated_by [Anthropic::Models::Beta::Organization::BetaConnectorUserActor, Anthropic::Models::Beta::Organization::BetaConnectorAPIActor, nil] Who last changed the connector's own settings; null until someone has, or when…
           #
-          #   @param url [String, nil] The origin (scheme://host[:port]) of the connector's URL, never its path or quer
+          #   @param url [String, nil] The origin (scheme://host[:port]) of the connector's URL, never its path or…
           #
           #   @param type [Symbol, :connector] Object type. Always `connector`.
 
@@ -199,7 +199,7 @@ module Anthropic
             #
             #   @option args [String] :api_key_id Tagged ID of the API key (`apikey_` prefix).
             #
-            #   @option args [String, nil] :service Which Anthropic process acted: `default-connectors`, which adds an organization'
+            #   @option args [String, nil] :service Which Anthropic process acted: `default-connectors`, which adds an…
             #
             # @raise [ArgumentError]
             # @return [Anthropic::Models::Beta::Organization::BetaConnectorUserActor, Anthropic::Models::Beta::Organization::BetaConnectorAPIActor, Anthropic::Models::Beta::Organization::BetaConnectorSystemActor]

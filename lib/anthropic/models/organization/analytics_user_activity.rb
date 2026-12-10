@@ -126,9 +126,9 @@ module Anthropic
         #
         #   @param design_metrics [Anthropic::Models::Organization::AnalyticsDesignMetrics] Claude Design activity metrics for a single user on a given day.
         #
-        #   @param distinct_user_count [Integer, nil] Number of distinct active users represented by this row. Only set for grouped ro
+        #   @param distinct_user_count [Integer, nil] Number of distinct active users represented by this row.
         #
-        #   @param office_metrics [Anthropic::Models::Organization::AnalyticsOfficeMetrics] Office Agent activity metrics for a single user on a given day, broken out by Of
+        #   @param office_metrics [Anthropic::Models::Organization::AnalyticsOfficeMetrics] Office Agent activity metrics for a single user on a given day, broken out by…
         #
         #   @param science_metrics [Anthropic::Models::Organization::AnalyticsScienceMetrics] Claude Science activity metrics for a single user on a given day.
         #
@@ -136,15 +136,15 @@ module Anthropic
         #
         #   @param web_search_count [Integer] Number of web searches performed
         #
-        #   @param chat_cowork_unified_metrics [Anthropic::Models::Organization::AnalyticsChatCoworkUnifiedMetrics, nil] Activity recorded while the member had Chat and Cowork unified (Cowork's feature
+        #   @param chat_cowork_unified_metrics [Anthropic::Models::Organization::AnalyticsChatCoworkUnifiedMetrics, nil] Activity recorded while the member had Chat and Cowork unified (Cowork's…
         #
-        #   @param claude_tag_metrics [Anthropic::Models::Organization::AnalyticsClaudeTagMetrics, nil] Claude Tag activity in Slack by a user who has linked a Claude account. Activity
+        #   @param claude_tag_metrics [Anthropic::Models::Organization::AnalyticsClaudeTagMetrics, nil] Claude Tag activity in Slack by a user who has linked a Claude account.
         #
-        #   @param last_activity_date [Date, nil] Most recent UTC day (YYYY-MM-DD) on which the user had any counted activity, wit
+        #   @param last_activity_date [Date, nil] Most recent UTC day (YYYY-MM-DD) on which the user had any counted activity…
         #
-        #   @param rbac_group_id [String, nil] Tagged RBAC group identifier (`rbac_group_...`), matching the spend-limits API s
+        #   @param rbac_group_id [String, nil] Tagged RBAC group identifier (`rbac_group_...`), matching the spend-limits API…
         #
-        #   @param rbac_group_name [String, nil] Resolved RBAC group display name, alongside `rbac_group_id` when name resolution
+        #   @param rbac_group_name [String, nil] Resolved RBAC group display name, alongside `rbac_group_id` when name…
       end
     end
   end

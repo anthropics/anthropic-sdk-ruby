@@ -21,11 +21,11 @@ module Anthropic
           #
           # @param tunnel_id [String] Path param: ID of the tunnel (`tnl_...`).
           #
-          # @param ca_certificate_pem [String] Body param: PEM-encoded X.509 CA certificate. Must contain exactly one certifica
+          # @param ca_certificate_pem [String] Body param: PEM-encoded X.509 CA certificate.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -67,9 +67,9 @@ module Anthropic
           #
           # @param tunnel_id [String] Path param: ID of the tunnel (`tnl_...`).
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -114,15 +114,15 @@ module Anthropic
           #
           # @param tunnel_id [String] Path param: ID of the tunnel (`tnl_...`).
           #
-          # @param include_archived [Boolean] Query param: Whether to include archived certificates in the results. Defaults t
+          # @param include_archived [Boolean] Query param: Whether to include archived certificates in the results.
           #
-          # @param limit [Integer] Query param: Maximum number of certificates to return per page. Defaults to 20,
+          # @param limit [Integer] Query param: Maximum number of certificates to return per page.
           #
-          # @param page [String] Query param: Opaque pagination cursor from a previous `list_tunnel_certificates`
+          # @param page [String] Query param: Opaque pagination cursor from a previous…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -170,9 +170,9 @@ module Anthropic
           #
           # @param tunnel_id [String] Path param: ID of the tunnel (`tnl_...`).
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #

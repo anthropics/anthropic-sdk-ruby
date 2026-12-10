@@ -60,7 +60,7 @@ module Anthropic
         #
         #   @option args [Integer] :start_page_number
         #
-        #   @option args [Integer] :end_block_index Exclusive 0-based end index of the cited block range in the source's `content` a
+        #   @option args [Integer] :end_block_index Exclusive 0-based end index of the cited block range in the source's `content`…
         #
         #   @option args [Integer] :start_block_index 0-based index of the first cited block in the source's `content` array.
         #
@@ -70,7 +70,7 @@ module Anthropic
         #
         #   @option args [String] :url
         #
-        #   @option args [Integer] :search_result_index 0-based index of the cited search result among all `search_result` content block
+        #   @option args [Integer] :search_result_index 0-based index of the cited search result among all `search_result` content…
         #
         #   @option args [String] :source
         #

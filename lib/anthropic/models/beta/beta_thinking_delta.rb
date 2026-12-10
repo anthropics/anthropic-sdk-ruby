@@ -34,9 +34,9 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaThinkingDelta} for more details.
         #
-        #   @param estimated_tokens [Integer, nil] Per-frame increment of a coarse, running estimate of the tokens this thinking bl
+        #   @param estimated_tokens [Integer, nil] Per-frame increment of a coarse, running estimate of the tokens this thinking…
         #
-        #   @param thinking [String] The incremental `thinking` text for this content block. Concatenate the
+        #   @param thinking [String] The incremental `thinking` text for this content block.
         #
         #   @param type [Symbol, :thinking_delta]
       end

@@ -90,7 +90,7 @@ module Anthropic
         #
         #   @param cache_control [Anthropic::Models::Beta::BetaCacheControlEphemeral, nil] Create a cache control breakpoint at this content block.
         #
-        #   @param defer_loading [Boolean] If true, tool will not be included in initial system prompt. Only loaded when re
+        #   @param defer_loading [Boolean] If true, tool will not be included in initial system prompt.
         #
         #   @param display_number [Integer, nil] The X11 display number (e.g. 0, 1) for the display.
         #

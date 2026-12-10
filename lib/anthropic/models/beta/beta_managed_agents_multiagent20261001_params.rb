@@ -48,7 +48,7 @@ module Anthropic
         #   {Anthropic::Models::Beta::BetaManagedAgentsMultiagent20261001Params} for more
         #   details.
         #
-        #   @param advisor [Anthropic::Models::Beta::BetaManagedAgentsMultiagentAdvisorEnabledParams, Anthropic::Models::Beta::BetaManagedAgentsMultiagentAdvisorDisabledParams, nil] Whether the session's primary thread can consult an advisor model. Defaults to d
+        #   @param advisor [Anthropic::Models::Beta::BetaManagedAgentsMultiagentAdvisorEnabledParams, Anthropic::Models::Beta::BetaManagedAgentsMultiagentAdvisorDisabledParams, nil] Whether the session's primary thread can consult an advisor model.
         #
         #   @param subagents [Anthropic::Models::Beta::BetaManagedAgentsMultiagentSubagentsEnabledParams, Anthropic::Models::Beta::BetaManagedAgentsMultiagentSubagentsDisabledParams, nil] Whether the agent can spawn session threads. Defaults to enabled.
         #

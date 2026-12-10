@@ -42,11 +42,11 @@ module Anthropic
             #   {Anthropic::Models::Beta::Organization::Plugins::BetaPluginShare} for more
             #   details.
             #
-            #   @param granted_at [Time] When the share was given; a share whose role is later changed in claude.ai is re
+            #   @param granted_at [Time] When the share was given; a share whose role is later changed in claude.ai is…
             #
             #   @param plugin_id [String] The Plugin's ID.
             #
-            #   @param target [Anthropic::Models::Beta::Organization::BetaPluginTargetOrganization, Anthropic::Models::Beta::Organization::BetaPluginTargetRBACGroup, Anthropic::Models::Beta::Organization::BetaPluginTargetOrganizationMember] Who the Plugin is shared with: `organization` (every member), `rbac_group` (one
+            #   @param target [Anthropic::Models::Beta::Organization::BetaPluginTargetOrganization, Anthropic::Models::Beta::Organization::BetaPluginTargetRBACGroup, Anthropic::Models::Beta::Organization::BetaPluginTargetOrganizationMember] Who the Plugin is shared with: `organization` (every member), `rbac_group` (one…
             #
             #   @param type [Symbol, :plugin_share] Always `plugin_share`.
 

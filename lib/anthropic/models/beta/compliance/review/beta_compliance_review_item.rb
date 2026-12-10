@@ -86,21 +86,21 @@ module Anthropic
             #
             #   @param id [String] The ID of the item. For a message, its own ID, such as `msg_...`.
             #
-            #   @param actor [Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewUserActor, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewAPIActor, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewServiceAccountActor, nil] For a message, who it is attributed to. Null when no sender was recorded. New ty
+            #   @param actor [Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewUserActor, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewAPIActor, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewServiceAccountActor, nil] For a message, who it is attributed to. Null when no sender was recorded.
             #
-            #   @param content_expires_at [Time] Read the item, and save any copy you need, by this time. The item can stop being
+            #   @param content_expires_at [Time] Read the item, and save any copy you need, by this time.
             #
             #   @param created_at [Time] For a message, when Anthropic received the call.
             #
-            #   @param details [Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewMessageDetails] What is particular to this kind of item. New types can appear, so accept a type
+            #   @param details [Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewMessageDetails] What is particular to this kind of item.
             #
-            #   @param organization_id [String] The UUID of the organization that the item belongs to. For a message, the organi
+            #   @param organization_id [String] The UUID of the organization that the item belongs to.
             #
-            #   @param read_reason [Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewSafeguardsReason] Why the item is readable. New types can appear, so accept a type that you don't
+            #   @param read_reason [Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewSafeguardsReason] Why the item is readable.
             #
-            #   @param user_profile_id [String, nil] The ID of the user profile that the item was attributed to (`uprof_...`). Null w
+            #   @param user_profile_id [String, nil] The ID of the user profile that the item was attributed to (`uprof_...`).
             #
-            #   @param workspace_id [String, nil] The ID of the workspace (`wrkspc_...`). Null when the item isn't attributed to a
+            #   @param workspace_id [String, nil] The ID of the workspace (`wrkspc_...`).
             #
             #   @param type [Symbol, :compliance_review_item] The object type, always `compliance_review_item`.
           end

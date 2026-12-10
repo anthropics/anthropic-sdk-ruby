@@ -25,7 +25,7 @@ module Anthropic
         #   {Anthropic::Models::Organization::SpendLimitAutoRaiseRevertsToAmount} for more
         #   details.
         #
-        #   @param amount [String] The per-user limit the member had before the raise, as a non-negative integer de
+        #   @param amount [String] The per-user limit the member had before the raise, as a non-negative integer…
         #
         #   @param type [Symbol, :amount] Always `amount` for this variant.
       end

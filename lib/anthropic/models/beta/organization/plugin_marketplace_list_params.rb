@@ -69,15 +69,15 @@ module Anthropic
           #
           #   @param limit [Integer] Number of items to return per page.
           #
-          #   @param organization_id [String, nil] For a `read:org_audit` or `read:compliance_org_data` key created for all of a pa
+          #   @param organization_id [String, nil] For a `read:org_audit` or `read:compliance_org_data` key created for all of a…
           #
-          #   @param owner_type [Symbol, Anthropic::Models::Beta::Organization::PluginMarketplaceListParams::OwnerType, nil] `organization` for the organization's plugin marketplaces, `user` for members' p
+          #   @param owner_type [Symbol, Anthropic::Models::Beta::Organization::PluginMarketplaceListParams::OwnerType, nil] `organization` for the organization's plugin marketplaces, `user` for members'…
           #
           #   @param page [String, nil] Optionally set to the `next_page` token from the previous response.
           #
-          #   @param source [Symbol, Anthropic::Models::Beta::Organization::PluginMarketplaceListParams::Source, nil] Only plugin marketplaces with this `source`: `manual` for those whose Plugins ar
+          #   @param source [Symbol, Anthropic::Models::Beta::Organization::PluginMarketplaceListParams::Source, nil] Only plugin marketplaces with this `source`: `manual` for those whose Plugins…
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this hea
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this…
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
 

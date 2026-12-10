@@ -44,11 +44,11 @@ module Anthropic
             #
             # @param plugin_id [String] Path param: ID of the Plugin (prefixed `plugin_`).
             #
-            # @param files [Array<Pathname, StringIO, IO, String, Anthropic::FilePart>] Body param: The version's files: one part per file, the part's filename being th
+            # @param files [Array<Pathname, StringIO, IO, String, Anthropic::FilePart>] Body param: The version's files: one part per file, the part's filename being…
             #
-            # @param release_notes [String] Body param: Release notes stored with the version and shown in its version histo
+            # @param release_notes [String] Body param: Release notes stored with the version and shown in its version…
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -103,13 +103,13 @@ module Anthropic
             #
             # @overload retrieve(version, plugin_id:, organization_id: nil, betas: nil, request_options: {})
             #
-            # @param version [String] Path param: ID of the Plugin Version (prefixed `pluginver_`), or `latest` for th
+            # @param version [String] Path param: ID of the Plugin Version (prefixed `pluginver_`), or `latest` for…
             #
             # @param plugin_id [String] Path param: ID of the Plugin (prefixed `plugin_`).
             #
-            # @param organization_id [String, nil] Query param: For a `read:org_audit` or `read:compliance_org_data` key created fo
+            # @param organization_id [String, nil] Query param: For a `read:org_audit` or `read:compliance_org_data` key created…
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -169,11 +169,11 @@ module Anthropic
             #
             # @param limit [Integer] Query param: Number of items to return per page.
             #
-            # @param organization_id [String, nil] Query param: For a `read:org_audit` or `read:compliance_org_data` key created fo
+            # @param organization_id [String, nil] Query param: For a `read:org_audit` or `read:compliance_org_data` key created…
             #
             # @param page [String, nil] Query param: Optionally set to the `next_page` token from the previous response.
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -239,13 +239,13 @@ module Anthropic
             #
             # @overload download(version, plugin_id:, organization_id: nil, betas: nil, request_options: {})
             #
-            # @param version [String] Path param: ID of the Plugin Version (prefixed `pluginver_`). `latest` is not ac
+            # @param version [String] Path param: ID of the Plugin Version (prefixed `pluginver_`).
             #
             # @param plugin_id [String] Path param: ID of the Plugin (prefixed `plugin_`).
             #
-            # @param organization_id [String, nil] Query param: For a `read:org_audit` or `read:compliance_org_data` key created fo
+            # @param organization_id [String, nil] Query param: For a `read:org_audit` or `read:compliance_org_data` key created…
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #

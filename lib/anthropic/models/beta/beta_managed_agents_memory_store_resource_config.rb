@@ -39,11 +39,11 @@ module Anthropic
         #   {Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreResourceConfig} for more
         #   details.
         #
-        #   @param memory_store_id [String] The memory store ID (memstore_...). Must belong to the caller's organization and
+        #   @param memory_store_id [String] The memory store ID (memstore_...).
         #
-        #   @param access [Symbol, Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreResourceConfig::Access, nil] Access mode for the mounted store. Defaults to `read_write`. `read_only` mounts
+        #   @param access [Symbol, Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreResourceConfig::Access, nil] Access mode for the mounted store. Defaults to `read_write`.
         #
-        #   @param instructions [String, nil] Per-attachment guidance for the agent on how to use this store. Rendered into th
+        #   @param instructions [String, nil] Per-attachment guidance for the agent on how to use this store.
         #
         #   @param type [Symbol, :memory_store]
 

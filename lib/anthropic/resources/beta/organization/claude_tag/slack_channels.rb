@@ -23,11 +23,11 @@ module Anthropic
             #
             # @overload create(slack:, settings: nil, betas: nil, request_options: {})
             #
-            # @param slack [Anthropic::Models::Beta::Organization::BetaClaudeTagSlackChannelIdentifiers] Body param: Slack's own identifiers for the channel to set up. The organization
+            # @param slack [Anthropic::Models::Beta::Organization::BetaClaudeTagSlackChannelIdentifiers] Body param: Slack's own identifiers for the channel to set up.
             #
-            # @param settings [Anthropic::Models::Beta::Organization::BetaClaudeTagSettingsCreate] Body param: Settings to store on the channel, applied as Update Slack Channel ap
+            # @param settings [Anthropic::Models::Beta::Organization::BetaClaudeTagSettingsCreate] Body param: Settings to store on the channel, applied as Update Slack Channel…
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -81,9 +81,9 @@ module Anthropic
             #
             # @param id [String] Path param: The channel's identifier, starting with `slch_`.
             #
-            # @param include_inherited [Boolean] Query param: When `true`, `settings` holds what applies in the channel once the
+            # @param include_inherited [Boolean] Query param: When `true`, `settings` holds what applies in the channel once the…
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -133,7 +133,7 @@ module Anthropic
             #
             # @param settings [Anthropic::Models::Beta::Organization::BetaClaudeTagSettingsUpdate] Body param: The settings to change.
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -186,17 +186,17 @@ module Anthropic
             #
             # @overload list(slack_workspace_id:, include_inherited: nil, limit: nil, page: nil, slack_channel_id: nil, betas: nil, request_options: {})
             #
-            # @param slack_workspace_id [String] Query param: The Slack workspace whose channels to list: Slack's identifier for
+            # @param slack_workspace_id [String] Query param: The Slack workspace whose channels to list: Slack's identifier for…
             #
-            # @param include_inherited [Boolean] Query param: When `true`, `settings` holds what applies in each channel once the
+            # @param include_inherited [Boolean] Query param: When `true`, `settings` holds what applies in each channel once…
             #
-            # @param limit [Integer] Query param: Number of items to return per page, between 1 and 100. Defaults to
+            # @param limit [Integer] Query param: Number of items to return per page, between 1 and 100.
             #
             # @param page [String] Query param: Opaque cursor from a previous response's `next_page`.
             #
-            # @param slack_channel_id [String] Query param: Slack's identifier for one channel of that workspace, as in the cha
+            # @param slack_channel_id [String] Query param: Slack's identifier for one channel of that workspace, as in the…
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -254,7 +254,7 @@ module Anthropic
             #
             # @param id [String] The channel's identifier, starting with `slch_`.
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #

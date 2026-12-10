@@ -29,9 +29,9 @@ module Anthropic
       #   Some parameter documentations has been truncated, see
       #   {Anthropic::Models::BrowserLeftClickDragInput} for more details.
       #
-      #   @param from [Anthropic::Models::BrowserCoordinateTarget] A point in the browser viewport, in viewport pixels (the same frame as a
+      #   @param from [Anthropic::Models::BrowserCoordinateTarget] A point in the browser viewport, in viewport pixels (the same frame as a…
       #
-      #   @param target [Anthropic::Models::BrowserCoordinateTarget] A point in the browser viewport, in viewport pixels (the same frame as a
+      #   @param target [Anthropic::Models::BrowserCoordinateTarget] A point in the browser viewport, in viewport pixels (the same frame as a…
       #
       #   @param tab_id [String, nil] Tab to act on. Defaults to the active tab when omitted.
     end

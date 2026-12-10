@@ -130,31 +130,31 @@ module Anthropic
         #
         #   @param deployment_id [String] Unique identifier of the deployment to update.
         #
-        #   @param agent [Anthropic::Models::Beta::BetaManagedAgentsAgentParams, String] Agent to deploy. Accepts the `agent` ID string, which re-pins to the latest vers
+        #   @param agent [Anthropic::Models::Beta::BetaManagedAgentsAgentParams, String] Agent to deploy.
         #
-        #   @param async_tools [Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsEnabledParams, Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsDisabledParams] Whether the agent in future sessions can keep working and respond to messages wh
+        #   @param async_tools [Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsEnabledParams, Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsDisabledParams] Whether the agent in future sessions can keep working and respond to messages…
         #
-        #   @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit, nil] Spend ceiling for future sessions. Full replacement. Omit to preserve; send null
+        #   @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit, nil] Spend ceiling for future sessions. Full replacement.
         #
         #   @param description [String, nil] Description. Omit to preserve; send empty string or null to clear.
         #
         #   @param environment_id [String] ID of the `environment` where sessions run. Omit to preserve. Cannot be cleared.
         #
-        #   @param initial_events [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserMessageEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams>] Initial events. Full replacement. Omit to preserve. Cannot be cleared. At least
+        #   @param initial_events [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserMessageEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams>] Initial events. Full replacement. Omit to preserve. Cannot be cleared.
         #
-        #   @param metadata [Hash{Symbol=>String, nil}, nil] Metadata patch. Set a key to a string to upsert it, or to null to delete it. Omi
+        #   @param metadata [Hash{Symbol=>String, nil}, nil] Metadata patch. Set a key to a string to upsert it, or to null to delete it.
         #
         #   @param name [String] Human-readable name. Must be non-empty. Omit to preserve. Cannot be cleared.
         #
-        #   @param resources [Array<Anthropic::Models::Beta::BetaManagedAgentsGitHubRepositoryResourceParams, Anthropic::Models::Beta::BetaManagedAgentsFileResourceParams, Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreResourceParam>, nil] Session resources. Full replacement. Omit to preserve; send empty array or null
+        #   @param resources [Array<Anthropic::Models::Beta::BetaManagedAgentsGitHubRepositoryResourceParams, Anthropic::Models::Beta::BetaManagedAgentsFileResourceParams, Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreResourceParam>, nil] Session resources. Full replacement.
         #
-        #   @param schedule [Anthropic::Models::Beta::BetaManagedAgentsScheduleParams, nil] Cron schedule. Full replacement. Omit to preserve; send null to clear (revert to
+        #   @param schedule [Anthropic::Models::Beta::BetaManagedAgentsScheduleParams, nil] Cron schedule. Full replacement.
         #
-        #   @param vault_ids [Array<String>, nil] Vault IDs. Full replacement. Omit to preserve; send empty array or null to clear
+        #   @param vault_ids [Array<String>, nil] Vault IDs. Full replacement.
         #
-        #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+        #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
         #
-        #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        #   @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
 
@@ -214,7 +214,7 @@ module Anthropic
           #
           #   @option args [String] :url Github URL of the repository
           #
-          #   @option args [String] :authorization_token GitHub authorization token used to clone the repository. Required for private re
+          #   @option args [String] :authorization_token GitHub authorization token used to clone the repository.
           #
           #   @option args [Anthropic::Models::Beta::BetaManagedAgentsBranchCheckout, Anthropic::Models::Beta::BetaManagedAgentsCommitCheckout, nil] :checkout Branch or commit to check out. Defaults to the repository's default branch.
           #
@@ -222,11 +222,11 @@ module Anthropic
           #
           #   @option args [String] :file_id ID of a previously uploaded file.
           #
-          #   @option args [String] :memory_store_id The memory store ID (memstore_...). Must belong to the caller's organization and
+          #   @option args [String] :memory_store_id The memory store ID (memstore_...).
           #
-          #   @option args [Symbol, Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreResourceParam::Access, nil] :access Access mode for the mounted store. Defaults to read_write. read_only mounts the
+          #   @option args [Symbol, Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreResourceParam::Access, nil] :access Access mode for the mounted store. Defaults to read_write.
           #
-          #   @option args [String, nil] :instructions Per-attachment guidance for the agent on how to use this store. Rendered into th
+          #   @option args [String, nil] :instructions Per-attachment guidance for the agent on how to use this store.
           #
           # @raise [ArgumentError]
           # @return [Anthropic::Models::Beta::BetaManagedAgentsGitHubRepositoryResourceParams, Anthropic::Models::Beta::BetaManagedAgentsFileResourceParams, Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreResourceParam]

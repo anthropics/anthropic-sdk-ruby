@@ -44,9 +44,9 @@ module Anthropic
       #
       #   @param id [String]
       #
-      #   @param caller_ [Anthropic::Models::DirectCaller, Anthropic::Models::ServerToolCaller, Anthropic::Models::ServerToolCaller20260120] Which party invoked the tool call: the model directly, or a server tool on its b
+      #   @param caller_ [Anthropic::Models::DirectCaller, Anthropic::Models::ServerToolCaller, Anthropic::Models::ServerToolCaller20260120] Which party invoked the tool call: the model directly, or a server tool on its…
       #
-      #   @param input [Anthropic::Models::BrowserReadConsoleInput] Return console output (log entries, errors, warnings) accumulated since the
+      #   @param input [Anthropic::Models::BrowserReadConsoleInput] Return console output (log entries, errors, warnings) accumulated since the…
       #
       #   @param name [Symbol, :read_console]
       #

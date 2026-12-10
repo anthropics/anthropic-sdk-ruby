@@ -61,17 +61,17 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::ModelListParams} for more details.
         #
-        #   @param after_id [String] ID of the object to use as a cursor for pagination. When provided, returns the p
+        #   @param after_id [String] ID of the object to use as a cursor for pagination.
         #
-        #   @param before_id [String] ID of the object to use as a cursor for pagination. When provided, returns the p
+        #   @param before_id [String] ID of the object to use as a cursor for pagination.
         #
-        #   @param lifecycle [Array<Symbol, Anthropic::Models::Beta::ModelListParams::Lifecycle>] Filter the list to models in any of the given lifecycle stages (`active`,
+        #   @param lifecycle [Array<Symbol, Anthropic::Models::Beta::ModelListParams::Lifecycle>] Filter the list to models in any of the given lifecycle stages (`active`…
         #
         #   @param limit [Integer] Number of items to return per page.
         #
         #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
         #
-        #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        #   @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
 

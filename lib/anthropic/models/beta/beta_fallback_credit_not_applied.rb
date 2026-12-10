@@ -38,7 +38,7 @@ module Anthropic
         #
         #   @param reason [Symbol, Anthropic::Models::Beta::BetaFallbackCreditNotApplied::Reason] Why the reprice was not applied.
         #
-        #   @param remove_to_redeem [Array<String>, nil] Request fields to remove before retrying, so the retry can redeem this
+        #   @param remove_to_redeem [Array<String>, nil] Request fields to remove before retrying, so the retry can redeem this token.
         #
         #   @param type [Symbol, :not_applied]
 

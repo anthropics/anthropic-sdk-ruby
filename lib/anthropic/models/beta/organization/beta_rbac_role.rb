@@ -55,9 +55,9 @@ module Anthropic
           #
           #   @param created_at [Time] RFC 3339 datetime string indicating when the RBAC Role was created.
           #
-          #   @param display_name [String] Name of the RBAC Role. For a built-in role, this is Anthropic's name for the acc
+          #   @param display_name [String] Name of the RBAC Role.
           #
-          #   @param source [Anthropic::Models::Beta::Organization::BetaRBACRoleSourceBuiltIn, Anthropic::Models::Beta::Organization::BetaRBACRoleSourceCustom] Whether the RBAC Role is built-in or custom. More values of `type` may be added,
+          #   @param source [Anthropic::Models::Beta::Organization::BetaRBACRoleSourceBuiltIn, Anthropic::Models::Beta::Organization::BetaRBACRoleSourceCustom] Whether the RBAC Role is built-in or custom.
           #
           #   @param updated_at [Time] RFC 3339 datetime string indicating when the RBAC Role was last updated.
           #

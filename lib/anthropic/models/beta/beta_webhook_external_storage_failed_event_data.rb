@@ -26,7 +26,7 @@ module Anthropic
         #   {Anthropic::Models::Beta::BetaWebhookExternalStorageFailedEventData} for more
         #   details.
         #
-        #   @param id [String] ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check o
+        #   @param id [String] ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check…
         #
         #   @param organization_id [String]
         #

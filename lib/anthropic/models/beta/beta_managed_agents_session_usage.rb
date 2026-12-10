@@ -57,7 +57,7 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaManagedAgentsSessionUsage} for more details.
         #
-        #   @param active_seconds [Float] Cumulative time in seconds during which the session had at least one thread in r
+        #   @param active_seconds [Float] Cumulative time in seconds during which the session had at least one thread in…
         #
         #   @param cache_creation [Anthropic::Models::Beta::BetaManagedAgentsCacheCreationUsage] Tokens used to create prompt cache entries, broken down by cache TTL.
         #
@@ -65,11 +65,11 @@ module Anthropic
         #
         #   @param input_tokens [Integer] Total input tokens consumed across all turns.
         #
-        #   @param list_cost [Anthropic::Models::BetaMonetaryAmount, nil] Cumulative list cost of the session across all turns, priced at public list rate
+        #   @param list_cost [Anthropic::Models::BetaMonetaryAmount, nil] Cumulative list cost of the session across all turns, priced at public list…
         #
         #   @param output_tokens [Integer] Total output tokens generated across all turns.
         #
-        #   @param server_tool_use [Anthropic::Models::Beta::BetaManagedAgentsServerToolUsage, nil] Cumulative server-executed tool usage across all turns. Absent until server-tool
+        #   @param server_tool_use [Anthropic::Models::Beta::BetaManagedAgentsServerToolUsage, nil] Cumulative server-executed tool usage across all turns.
       end
     end
 

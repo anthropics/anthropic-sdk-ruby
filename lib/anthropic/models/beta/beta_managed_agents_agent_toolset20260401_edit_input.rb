@@ -43,7 +43,7 @@ module Anthropic
         #
         #   @param old_string [String] Substring to find and replace.
         #
-        #   @param replace_all [Boolean] When true, replace every occurrence of `old_string`
+        #   @param replace_all [Boolean] When true, replace every occurrence of `old_string` instead of requiring a…
       end
     end
 

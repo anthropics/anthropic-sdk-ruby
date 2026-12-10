@@ -16,13 +16,13 @@ module Anthropic
             #
             # @param session_id [String] Path param: Session ID to list events for.
             #
-            # @param created_at_gt [Time] Query param: Return events created after this time (exclusive). Compared against
+            # @param created_at_gt [Time] Query param: Return events created after this time (exclusive).
             #
-            # @param created_at_gte [Time] Query param: Return events created at or after this time (inclusive). Compared a
+            # @param created_at_gte [Time] Query param: Return events created at or after this time (inclusive).
             #
-            # @param created_at_lt [Time] Query param: Return events created before this time (exclusive). Compared agains
+            # @param created_at_lt [Time] Query param: Return events created before this time (exclusive).
             #
-            # @param created_at_lte [Time] Query param: Return events created at or before this time (inclusive). Compared
+            # @param created_at_lte [Time] Query param: Return events created at or before this time (inclusive).
             #
             # @param limit [Integer] Query param: Maximum results per page. Default 1000, maximum 1000.
             #
@@ -30,9 +30,9 @@ module Anthropic
             #
             # @param page [String] Query param: Opaque pagination cursor from a previous response's `next_page`.
             #
-            # @param types [Array<Symbol, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockSessionEventType>] Query param: Filter by event type. Values match the `type` field on returned eve
+            # @param types [Array<Symbol, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockSessionEventType>] Query param: Filter by event type.
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -102,9 +102,9 @@ module Anthropic
             #
             # @param session_id [String] Path param: Session ID to send events to.
             #
-            # @param events [Array<Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMessageEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserInterruptEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMCPElicitationResponseEventParams>] Body param: Events to send to the `session`, applied in order. Maximum 1000 even
+            # @param events [Array<Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMessageEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserInterruptEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMCPElicitationResponseEventParams>] Body param: Events to send to the `session`, applied in order.
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -139,9 +139,9 @@ module Anthropic
             #
             # @param session_id [String] Path param: Session ID to stream events from.
             #
-            # @param event_deltas [Array<Symbol, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockDeltaType>] Query param: When set, this connection also receives streaming deltas (
+            # @param event_deltas [Array<Symbol, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockDeltaType>] Query param: When set, this connection also receives streaming deltas…
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #

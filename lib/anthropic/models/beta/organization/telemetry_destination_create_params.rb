@@ -73,17 +73,17 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::TelemetryDestinationCreateParams} for
           #   more details.
           #
-          #   @param endpoint_url [String] The base URL of your collector's OTLP/HTTP endpoint, for example
+          #   @param endpoint_url [String] The base URL of your collector's OTLP/HTTP endpoint, for example…
           #
           #   @param workspaces [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationWorkspacesAllParams, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationWorkspacesIncludeParams, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationWorkspacesExcludeParams] Which of the organization's workspaces the destination covers.
           #
           #   @param display_name [String, nil] Human-readable name for the destination. Optional. 1 to 255 characters.
           #
-          #   @param headers [Hash{Symbol=>String}] Request headers that the API sends with every delivery, typically your collector
+          #   @param headers [Hash{Symbol=>String}] Request headers that the API sends with every delivery, typically your…
           #
-          #   @param traces [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationTracesParams] The settings for the traces that the destination receives. If you leave it out,
+          #   @param traces [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationTracesParams] The settings for the traces that the destination receives.
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11`
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
         end

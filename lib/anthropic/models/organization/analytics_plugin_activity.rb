@@ -116,9 +116,9 @@ module Anthropic
         #
         #   @param cowork_metrics [Anthropic::Models::Organization::AnalyticsPluginCoworkMetrics] Cowork activity metrics for a single plugin on a given day.
         #
-        #   @param distinct_user_count [Integer] Number of distinct users with recorded install or invocation activity for the pl
+        #   @param distinct_user_count [Integer] Number of distinct users with recorded install or invocation activity for the…
         #
-        #   @param install_count [Integer, nil] Number of distinct users who installed the plugin on the requested day, or, in d
+        #   @param install_count [Integer, nil] Number of distinct users who installed the plugin on the requested day, or, in…
         #
         #   @param invocation_count [Integer] Number of plugin invocations on the requested day
         #
@@ -126,15 +126,15 @@ module Anthropic
         #
         #   @param plugin_name [String] Name of the plugin
         #
-        #   @param chat_cowork_unified_metrics [Anthropic::Models::Organization::AnalyticsPluginChatCoworkUnifiedMetrics, nil] Plugin use recorded while members had Chat and Cowork unified (Cowork's features
+        #   @param chat_cowork_unified_metrics [Anthropic::Models::Organization::AnalyticsPluginChatCoworkUnifiedMetrics, nil] Plugin use recorded while members had Chat and Cowork unified (Cowork's…
         #
-        #   @param product [String, nil] Product that produced this row's activity: one of `chat`, `claude_code`,
+        #   @param product [String, nil] Product that produced this row's activity: one of `chat`, `claude_code`…
         #
-        #   @param rbac_group_id [String, nil] Tagged RBAC group identifier (`rbac_group_...`), matching the spend-limits API s
+        #   @param rbac_group_id [String, nil] Tagged RBAC group identifier (`rbac_group_...`), matching the spend-limits API…
         #
-        #   @param rbac_group_name [String, nil] Resolved RBAC group display name, alongside `rbac_group_id` when name resolution
+        #   @param rbac_group_name [String, nil] Resolved RBAC group display name, alongside `rbac_group_id` when name…
         #
-        #   @param user_id [String, nil] Tagged user identifier (e.g. `user_...`). Present only when the request grouped
+        #   @param user_id [String, nil] Tagged user identifier (e.g. `user_...`).
       end
     end
   end

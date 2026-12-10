@@ -32,7 +32,7 @@ module Anthropic
         #
         #   @param target [Anthropic::Models::Beta::BetaBrowserCoordinateTarget, Anthropic::Models::Beta::BetaBrowserRefTarget] Where to act: either a viewport coordinate or an element reference.
         #
-        #   @param modifiers [String, nil] Optional modifier key chord to hold for the duration of this action (e.g. "shift
+        #   @param modifiers [String, nil] Optional modifier key chord to hold for the duration of this action…
         #
         #   @param tab_id [String, nil] Tab to act on. Defaults to the active tab when omitted.
       end

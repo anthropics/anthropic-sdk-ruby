@@ -82,10 +82,6 @@ module Anthropic
             # request to `approved`. `period` defaults to the period the member was blocked
             # on. Anthropic emails the requester unless `suppress_notification` is set.
             #
-            # Some parameter documentations has been truncated, see
-            # {Anthropic::Models::Beta::Organization::SpendLimits::IncreaseRequestApproveParams}
-            # for more details.
-            #
             # @overload approve(spend_limit_increase_request_id, amount:, period: nil, suppress_notification: nil, request_options: {})
             #
             # @param spend_limit_increase_request_id [String] ID of the spend limit increase request.

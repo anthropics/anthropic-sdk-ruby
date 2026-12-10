@@ -43,9 +43,9 @@ module Anthropic
       #
       #   @param id [String]
       #
-      #   @param caller_ [Anthropic::Models::DirectCaller, Anthropic::Models::ServerToolCaller, Anthropic::Models::ServerToolCaller20260120] Which party invoked the tool call: the model directly, or a server tool on its b
+      #   @param caller_ [Anthropic::Models::DirectCaller, Anthropic::Models::ServerToolCaller, Anthropic::Models::ServerToolCaller20260120] Which party invoked the tool call: the model directly, or a server tool on its…
       #
-      #   @param input [Anthropic::Models::BrowserNavigateInput] Navigate to a URL, or go back/forward/reload in history. The protocol may be
+      #   @param input [Anthropic::Models::BrowserNavigateInput] Navigate to a URL, or go back/forward/reload in history.
       #
       #   @param name [Symbol, :navigate]
       #

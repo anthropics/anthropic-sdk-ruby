@@ -68,9 +68,9 @@ module Anthropic
           #
           # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
           #
-          #   @option args [Boolean] :allow_mcp_servers Permits outbound access to MCP server endpoints configured on the agent, beyond
+          #   @option args [Boolean] :allow_mcp_servers Permits outbound access to MCP server endpoints configured on the agent, beyond…
           #
-          #   @option args [Boolean] :allow_package_managers Permits outbound access to public package registries (PyPI, npm, etc.) beyond th
+          #   @option args [Boolean] :allow_package_managers Permits outbound access to public package registries (PyPI, npm, etc.)
           #
           #   @option args [Array<String>] :allowed_hosts Specifies domains the container can reach.
           #

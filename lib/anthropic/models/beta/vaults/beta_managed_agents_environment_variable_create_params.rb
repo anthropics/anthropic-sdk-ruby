@@ -48,7 +48,7 @@ module Anthropic
           #
           #   @param secret_name [String] Name of the environment variable. Immutable after create.
           #
-          #   @param secret_value [String] The secret to substitute into the agent's outbound requests. It's write-only and
+          #   @param secret_value [String] The secret to substitute into the agent's outbound requests.
           #
           #   @param injection_location [Anthropic::Models::Beta::Vaults::BetaManagedAgentsInjectionLocationParams] Where in the outbound request the secret value may be substituted.
           #

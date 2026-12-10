@@ -35,9 +35,9 @@ module Anthropic
         #
         #   @param command [String] Shell command to execute. Omit only when `restart` is true.
         #
-        #   @param restart [Boolean] When true, restart the persistent bash session instead of
+        #   @param restart [Boolean] When true, restart the persistent bash session instead of running a command.
         #
-        #   @param timeout_ms [Integer] Per-call timeout in milliseconds. Defaults to the
+        #   @param timeout_ms [Integer] Per-call timeout in milliseconds.
       end
     end
 

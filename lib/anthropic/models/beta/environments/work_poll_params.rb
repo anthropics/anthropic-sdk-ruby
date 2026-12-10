@@ -48,13 +48,13 @@ module Anthropic
           #
           #   @param environment_id [String]
           #
-          #   @param block_ms [Integer, nil] How long to wait for work to arrive before returning. Must be 1-999 in milliseco
+          #   @param block_ms [Integer, nil] How long to wait for work to arrive before returning.
           #
-          #   @param reclaim_older_than_ms [Integer, nil] Reclaim unacknowledged work items older than this many milliseconds. If omitted,
+          #   @param reclaim_older_than_ms [Integer, nil] Reclaim unacknowledged work items older than this many milliseconds.
           #
           #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
           #
-          #   @param anthropic_worker_id [String] Unique identifier for the specific worker polling, used to track aggregated envi
+          #   @param anthropic_worker_id [String] Unique identifier for the specific worker polling, used to track aggregated…
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
         end

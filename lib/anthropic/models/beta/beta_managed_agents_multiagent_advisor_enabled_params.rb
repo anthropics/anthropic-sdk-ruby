@@ -23,7 +23,7 @@ module Anthropic
         #   {Anthropic::Models::Beta::BetaManagedAgentsMultiagentAdvisorEnabledParams} for
         #   more details.
         #
-        #   @param model [String] A Claude model id. The model must be permitted as an advisor for this agent's mo
+        #   @param model [String] A Claude model id.
         #
         #   @param type [Symbol, :enabled]
       end

@@ -28,7 +28,7 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaManagedAgentsURLMCPServerParams} for more details.
         #
-        #   @param name [String] Unique name for this server, referenced by mcp_toolset configurations. 1-255 cha
+        #   @param name [String] Unique name for this server, referenced by mcp_toolset configurations.
         #
         #   @param url [String] Endpoint URL for the MCP server.
         #

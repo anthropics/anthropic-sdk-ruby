@@ -21,15 +21,15 @@ module Anthropic
       #
       # @overload create(access_type: nil, external_user_details: nil, metadata: nil, name: nil, workspace_id: nil, request_options: {})
       #
-      # @param access_type [Symbol, Anthropic::Models::UserProfileAccessType] Body param: How the platform uses the API for this entity. `application` (defaul
+      # @param access_type [Symbol, Anthropic::Models::UserProfileAccessType] Body param: How the platform uses the API for this entity.
       #
-      # @param external_user_details [Anthropic::Models::UserProfileExternalUserDetailsParams] Body param: Details about the entity this profile represents, as the platform st
+      # @param external_user_details [Anthropic::Models::UserProfileExternalUserDetailsParams] Body param: Details about the entity this profile represents, as the platform…
       #
-      # @param metadata [Hash{Symbol=>String}] Body param: Free-form key-value data to attach to this user profile. Maximum 16
+      # @param metadata [Hash{Symbol=>String}] Body param: Free-form key-value data to attach to this user profile.
       #
-      # @param name [String, nil] Body param: Optional for all profiles. Real-world name of the entity this profil
+      # @param name [String, nil] Body param: Optional for all profiles.
       #
-      # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+      # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
       #
       # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -65,7 +65,7 @@ module Anthropic
       #
       # @param user_profile_id [String] The ID of the user profile to get (`uprof_...`).
       #
-      # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+      # @param workspace_id [String] Optional header to select the Workspace for this request.
       #
       # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -100,15 +100,15 @@ module Anthropic
       #
       # @param user_profile_id [String] Path param: The ID of the user profile to update (`uprof_...`).
       #
-      # @param access_type [Symbol, Anthropic::Models::UserProfileAccessType, nil] Body param: If present, replaces the stored access type. Omit to leave unchanged
+      # @param access_type [Symbol, Anthropic::Models::UserProfileAccessType, nil] Body param: If present, replaces the stored access type.
       #
-      # @param external_user_details [Anthropic::Models::UserProfileExternalUserDetailsParams] Body param: Details about the entity this profile represents, as the platform st
+      # @param external_user_details [Anthropic::Models::UserProfileExternalUserDetailsParams] Body param: Details about the entity this profile represents, as the platform…
       #
-      # @param metadata [Hash{Symbol=>String}] Body param: Key-value pairs to merge into the stored metadata. Keys provided ove
+      # @param metadata [Hash{Symbol=>String}] Body param: Key-value pairs to merge into the stored metadata.
       #
-      # @param name [String, nil] Body param: If present, replaces the stored name. Omit to leave unchanged. Maxim
+      # @param name [String, nil] Body param: If present, replaces the stored name. Omit to leave unchanged.
       #
-      # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+      # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
       #
       # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -142,17 +142,17 @@ module Anthropic
       #
       # @overload list(enforcement_status: nil, limit: nil, order: nil, order_by: nil, page: nil, workspace_id: nil, request_options: {})
       #
-      # @param enforcement_status [Array<Symbol, Anthropic::Models::UserProfileEnforcementStatus>] Query param: Return only the user profiles whose `enforcement_status` is one of
+      # @param enforcement_status [Array<Symbol, Anthropic::Models::UserProfileEnforcementStatus>] Query param: Return only the user profiles whose `enforcement_status` is one of…
       #
-      # @param limit [Integer] Query param: The maximum number of user profiles to return, from 1 to 100. Defau
+      # @param limit [Integer] Query param: The maximum number of user profiles to return, from 1 to 100.
       #
-      # @param order [Symbol, Anthropic::Models::UserProfileListOrder] Query param: The sort direction, applied to the field that `order_by` selects. D
+      # @param order [Symbol, Anthropic::Models::UserProfileListOrder] Query param: The sort direction, applied to the field that `order_by` selects.
       #
-      # @param order_by [Symbol, Anthropic::Models::UserProfileListOrderBy] Query param: The field to sort user profiles by, in the direction that `order` s
+      # @param order_by [Symbol, Anthropic::Models::UserProfileListOrderBy] Query param: The field to sort user profiles by, in the direction that `order`…
       #
-      # @param page [String] Query param: The cursor for the page to return, taken from `next_page` in a prev
+      # @param page [String] Query param: The cursor for the page to return, taken from `next_page` in a…
       #
-      # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+      # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
       #
       # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -190,7 +190,7 @@ module Anthropic
       #
       # @param user_profile_id [String] The ID of the user profile to delete (`uprof_...`).
       #
-      # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+      # @param workspace_id [String] Optional header to select the Workspace for this request.
       #
       # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
       #

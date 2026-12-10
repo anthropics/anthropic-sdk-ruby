@@ -34,9 +34,9 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaUserProfileEfsProgram} for more details.
         #
-        #   @param features [Hash{Symbol=>Anthropic::Models::Beta::BetaUserProfileEfsFeature}] The program's features, keyed by feature: `data_retention_exemption` (use of mod
+        #   @param features [Hash{Symbol=>Anthropic::Models::Beta::BetaUserProfileEfsFeature}] The program's features, keyed by feature: `data_retention_exemption` (use of…
         #
-        #   @param status [Symbol, Anthropic::Models::Beta::BetaUserProfileProgramStatus] Anthropic's decision on the entity the profile represents: `pending` while it is
+        #   @param status [Symbol, Anthropic::Models::Beta::BetaUserProfileProgramStatus] Anthropic's decision on the entity the profile represents: `pending` while it…
       end
     end
 

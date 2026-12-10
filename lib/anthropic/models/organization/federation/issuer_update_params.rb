@@ -70,17 +70,17 @@ module Anthropic
           #
           #   @param federation_issuer_id [String] ID of the federation issuer to update.
           #
-          #   @param check_jti [Boolean, nil] Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for
+          #   @param check_jti [Boolean, nil] Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for…
           #
-          #   @param issuer_url [String, nil] Replaces the `iss` claim value to match against. For discovery-mode issuers with
+          #   @param issuer_url [String, nil] Replaces the `iss` claim value to match against.
           #
           #   @param jwks [Anthropic::Models::Organization::Federation::JWKSDiscovery, Anthropic::Models::Organization::Federation::JWKSExplicitURL, Anthropic::Models::Organization::Federation::JWKSInline, nil] Replaces the entire JWKS configuration.
           #
-          #   @param jwks_polling_disabled [Boolean, nil] Only `false` is accepted, to re-enable polling after the system pauses it. Polli
+          #   @param jwks_polling_disabled [Boolean, nil] Only `false` is accepted, to re-enable polling after the system pauses it.
           #
-          #   @param max_jwt_lifetime_seconds [Integer, nil] Maximum allowed iat→exp spread for assertions from this issuer (1-176400 seconds
+          #   @param max_jwt_lifetime_seconds [Integer, nil] Maximum allowed iat→exp spread for assertions from this issuer (1-176400…
           #
-          #   @param name [String, nil] Replaces the slug identifier (lowercase, digits, hyphens). Unique within the org
+          #   @param name [String, nil] Replaces the slug identifier (lowercase, digits, hyphens).
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
 

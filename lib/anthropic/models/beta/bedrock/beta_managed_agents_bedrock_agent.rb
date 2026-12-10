@@ -157,7 +157,7 @@ module Anthropic
           #
           #   @param created_at [Time] When version 1 was created. The same on every version.
           #
-          #   @param created_by [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, nil] The caller that created the agent. The same on every version. Null when no creat
+          #   @param created_by [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, nil] The caller that created the agent. The same on every version.
           #
           #   @param description [String, nil] Description of what the agent does. Null until set.
           #
@@ -171,7 +171,7 @@ module Anthropic
           #
           #   @param name [String] Human-readable name of the agent.
           #
-          #   @param resource_arn [String, nil] ARN of the agent itself, not of an IAM role. It never changes. Null for an agent
+          #   @param resource_arn [String, nil] ARN of the agent itself, not of an IAM role. It never changes.
           #
           #   @param skills [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxPathSkill, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountSkill>] Folders of skills available to the agent.
           #
@@ -181,9 +181,9 @@ module Anthropic
           #
           #   @param updated_at [Time] When this version was written.
           #
-          #   @param version [Integer] The agent's current version. Starts at 1 and increments when an update changes t
+          #   @param version [Integer] The agent's current version.
           #
-          #   @param execution_identity [Anthropic::Models::Beta::BetaManagedAgentsAWSRoleExecutionIdentity, nil] The IAM role that a session of this agent can take when its create-session reque
+          #   @param execution_identity [Anthropic::Models::Beta::BetaManagedAgentsAWSRoleExecutionIdentity, nil] The IAM role that a session of this agent can take when its create-session…
           #
           #   @param type [Symbol, :agent]
         end

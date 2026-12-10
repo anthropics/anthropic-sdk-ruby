@@ -62,7 +62,7 @@ module Anthropic
           #
           #   @param processed_at [Time] Timestamp when the message was received.
           #
-          #   @param from_agent_name [String, nil] Name of the callable agent this message came from. Absent when received from the
+          #   @param from_agent_name [String, nil] Name of the callable agent this message came from.
           #
           #   @param type [Symbol, :"agent.thread_message_received"]
 

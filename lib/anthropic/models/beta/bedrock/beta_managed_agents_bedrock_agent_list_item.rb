@@ -82,11 +82,11 @@ module Anthropic
           #
           #   @param name [String] Human-readable name of the agent.
           #
-          #   @param resource_arn [String, nil] ARN of the agent itself, not of an IAM role. It never changes. Null for an agent
+          #   @param resource_arn [String, nil] ARN of the agent itself, not of an IAM role. It never changes.
           #
           #   @param updated_at [Time] When this version was written.
           #
-          #   @param version [Integer] The version of the agent that this item shows. In the list of agents, it is the
+          #   @param version [Integer] The version of the agent that this item shows.
           #
           #   @param type [Symbol, :agent]
         end

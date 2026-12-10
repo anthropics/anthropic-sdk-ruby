@@ -84,13 +84,13 @@ module Anthropic
       #   Some parameter documentations has been truncated, see
       #   {Anthropic::Models::ModelCapabilities} for more details.
       #
-      #   @param async_tools [Anthropic::Models::CapabilitySupport] Whether the model accepts async tools: the `wait_20261101` tool, a `tool_result`
+      #   @param async_tools [Anthropic::Models::CapabilitySupport] Whether the model accepts async tools: the `wait_20261101` tool, a…
       #
       #   @param batch [Anthropic::Models::CapabilitySupport] Whether the model supports the Batch API.
       #
       #   @param citations [Anthropic::Models::CapabilitySupport] Whether the model supports citation generation.
       #
-      #   @param code_execution [Anthropic::Models::CapabilitySupport] Whether code that the model runs in the code execution tool can call the request
+      #   @param code_execution [Anthropic::Models::CapabilitySupport] Whether code that the model runs in the code execution tool can call the…
       #
       #   @param context_management [Anthropic::Models::ContextManagementCapability] Context management support and available strategies.
       #

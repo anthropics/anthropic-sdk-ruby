@@ -46,7 +46,7 @@ module Anthropic
         #
         #   @param usage [Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionUsageSnapshot] The session's cumulative usage at the snapshot time.
         #
-        #   @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit, nil] The session's configured budget at the snapshot time, or null when the session h
+        #   @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit, nil] The session's configured budget at the snapshot time, or null when the session…
         #
         #   @param type [Symbol, :"session.usage"]
       end

@@ -55,7 +55,7 @@ module Anthropic
         #
         #   @param opened_at [Time] When Anthropic opened the action, in RFC 3339 format.
         #
-        #   @param reason [Symbol, Anthropic::Models::Beta::BetaUserProfileEnforcementActionReason] Why Anthropic placed the limit: `unsupported_region`, `fraud_or_abuse`,
+        #   @param reason [Symbol, Anthropic::Models::Beta::BetaUserProfileEnforcementActionReason] Why Anthropic placed the limit: `unsupported_region`, `fraud_or_abuse`…
         #
         #   @param type [Symbol, :ban]
       end

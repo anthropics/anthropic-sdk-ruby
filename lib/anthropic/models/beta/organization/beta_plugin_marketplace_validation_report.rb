@@ -87,21 +87,21 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaPluginMarketplaceValidationReport}
           #   for more details.
           #
-          #   @param commit_sha [String, nil] The full SHA of the commit that was validated: for a repository, the commit that
+          #   @param commit_sha [String, nil] The full SHA of the commit that was validated: for a repository, the commit…
           #
-          #   @param manifest_error [String, nil] Set when nothing could be validated: the repository or archive could not be read
+          #   @param manifest_error [String, nil] Set when nothing could be validated: the repository or archive could not be…
           #
           #   @param manifest_error_code [String, nil] A stable identifier for `manifest_error`; null when that is.
           #
-          #   @param plugin_errors [Array<Anthropic::Models::Beta::Organization::BetaPluginMarketplaceValidationPluginErrorObject>] One entry per plugin a synchronization would skip entirely, keyed by the plugin'
+          #   @param plugin_errors [Array<Anthropic::Models::Beta::Organization::BetaPluginMarketplaceValidationPluginErrorObject>] One entry per plugin a synchronization would skip entirely, keyed by the…
           #
-          #   @param plugin_warnings [Array<Anthropic::Models::Beta::Organization::BetaPluginMarketplaceValidationPluginWarnings>] One entry per plugin that has warnings, keyed by the plugin's name in marketplac
+          #   @param plugin_warnings [Array<Anthropic::Models::Beta::Organization::BetaPluginMarketplaceValidationPluginWarnings>] One entry per plugin that has warnings, keyed by the plugin's name in…
           #
-          #   @param ref [String, nil] For a repository, the branch that was read by name: the one requested, or else t
+          #   @param ref [String, nil] For a repository, the branch that was read by name: the one requested, or else…
           #
           #   @param total_plugin_count [Integer] How many plugins marketplace.json declares; 0 when it could not be read.
           #
-          #   @param valid [Boolean] True when marketplace.json is well-formed and no plugin would be skipped; warnin
+          #   @param valid [Boolean] True when marketplace.json is well-formed and no plugin would be skipped…
           #
           #   @param type [Symbol, :plugin_marketplace_validation_report] Always `plugin_marketplace_validation_report`.
         end

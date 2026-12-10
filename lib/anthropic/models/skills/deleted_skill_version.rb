@@ -24,7 +24,7 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Skills::DeletedSkillVersion} for more details.
         #
-        #   @param id [String] Unique identifier for this Skill Version. The id addresses the version in
+        #   @param id [String] Unique identifier for this Skill Version.
         #
         #   @param type [Symbol, :skill_version_deleted] Deleted object type.
       end

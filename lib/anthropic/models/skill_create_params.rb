@@ -43,7 +43,7 @@ module Anthropic
       #
       #   @param display_name [String, nil] Human-readable, single-line label for the Skill. Maximum 255 characters.
       #
-      #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+      #   @param workspace_id [String] Optional header to select the Workspace for this request.
       #
       #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
     end

@@ -87,9 +87,9 @@ module Anthropic
           #   Some parameter documentations has been truncated, see
           #   {Anthropic::Models::Beta::Organization::BetaConnectorRequest} for more details.
           #
-          #   @param blocked [Boolean] Whether a Connector Request Block is set on the connector, so that members canno
+          #   @param blocked [Boolean] Whether a Connector Request Block is set on the connector, so that members…
           #
-          #   @param connector_id [String, nil] ID of the organization's Connector for this listing (prefixed `mcpsrv_`), howeve
+          #   @param connector_id [String, nil] ID of the organization's Connector for this listing (prefixed `mcpsrv_`)…
           #
           #   @param created_at [Time] RFC 3339 datetime string: when the earliest of its current requesters asked.
           #
@@ -97,13 +97,13 @@ module Anthropic
           #
           #   @param latest_requested_at [Time] RFC 3339 datetime string: when a member most recently asked.
           #
-          #   @param resolution_id [String, nil] Identifies the decision that `status` reports (prefixed `rsln_`); the same on ev
+          #   @param resolution_id [String, nil] Identifies the decision that `status` reports (prefixed `rsln_`); the same on…
           #
-          #   @param resolved_at [Time, nil] RFC 3339 datetime string: when the decision that `status` reports was made; null
+          #   @param resolved_at [Time, nil] RFC 3339 datetime string: when the decision that `status` reports was made…
           #
-          #   @param resolved_by [Anthropic::Models::Beta::Organization::BetaConnectorUserActor, Anthropic::Models::Beta::Organization::BetaConnectorAPIActor, nil] Who made the decision that `status` reports: an `api_actor` for an Admin API key
+          #   @param resolved_by [Anthropic::Models::Beta::Organization::BetaConnectorUserActor, Anthropic::Models::Beta::Organization::BetaConnectorAPIActor, nil] Who made the decision that `status` reports: an `api_actor` for an Admin API…
           #
-          #   @param status [Symbol, Anthropic::Models::Beta::Organization::BetaConnectorRequestStatus] `pending` while any member is waiting for a decision; otherwise the most recent
+          #   @param status [Symbol, Anthropic::Models::Beta::Organization::BetaConnectorRequestStatus] `pending` while any member is waiting for a decision; otherwise the most recent…
           #
           #   @param type [Symbol, :connector_request] Object type. Always `connector_request`.
         end

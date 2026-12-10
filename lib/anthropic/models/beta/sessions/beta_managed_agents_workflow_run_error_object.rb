@@ -59,7 +59,7 @@ module Anthropic
           #
           # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
           #
-          #   @option args [String] :message Short explanation written by the server. It never contains content from the run
+          #   @option args [String] :message Short explanation written by the server.
           #
           # @raise [ArgumentError]
           # @return [Anthropic::Models::Beta::Sessions::BetaManagedAgentsTimeoutWorkflowRunErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsProgramWorkflowRunErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUnknownWorkflowRunErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsThreadLimitWorkflowRunErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsMaxWorkflowRunsWorkflowRunErrorObject]

@@ -46,11 +46,11 @@ module Anthropic
           #
           #   @param tunnel_id [String] ID of the tunnel (`tnl_...`).
           #
-          #   @param ca_certificate_pem [String] PEM-encoded X.509 CA certificate. Must contain exactly one certificate and no pr
+          #   @param ca_certificate_pem [String] PEM-encoded X.509 CA certificate.
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `mcp-tunnels-2026-06-22` in this he
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `mcp-tunnels-2026-06-22` in this…
           #
-          #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+          #   @param workspace_id [String] Optional header to select the Workspace for this request.
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
         end

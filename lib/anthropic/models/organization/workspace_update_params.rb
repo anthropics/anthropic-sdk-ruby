@@ -77,13 +77,13 @@ module Anthropic
         #
         #   @param display_color [String] Hex color code representing the Workspace in the Anthropic Console.
         #
-        #   @param external_key_id [String] ID of the customer-managed encryption key (CMEK) configuration to use for this
+        #   @param external_key_id [String] ID of the customer-managed encryption key (CMEK) configuration to use for this…
         #
         #   @param name [String] Name of the Workspace.
         #
-        #   @param tags [Hash{Symbol=>String, nil}, nil] User-defined tags as string key-value pairs. Keys may not begin with `anthropic`
+        #   @param tags [Hash{Symbol=>String, nil}, nil] User-defined tags as string key-value pairs.
         #
-        #   @param user_profile_id [String] ID of a user profile to attach to the Workspace. Every inference request through
+        #   @param user_profile_id [String] ID of a user profile to attach to the Workspace.
         #
         #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
       end

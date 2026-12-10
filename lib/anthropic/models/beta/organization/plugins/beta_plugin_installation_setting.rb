@@ -63,11 +63,11 @@ module Anthropic
             #
             #   @param created_at [Time] When the target was first given a setting for this Plugin.
             #
-            #   @param installation_preference [Symbol, Anthropic::Models::Beta::Organization::Plugins::BetaPluginInstallationSetting::InstallationPreference] The setting the target holds for this Plugin. One of `required`, `auto_install`,
+            #   @param installation_preference [Symbol, Anthropic::Models::Beta::Organization::Plugins::BetaPluginInstallationSetting::InstallationPreference] The setting the target holds for this Plugin.
             #
             #   @param plugin_id [String] The Plugin's ID.
             #
-            #   @param target [Anthropic::Models::Beta::Organization::BetaPluginTargetOrganization, Anthropic::Models::Beta::Organization::BetaPluginTargetRBACGroup, Anthropic::Models::Beta::Organization::BetaPluginTargetOrganizationMember] Whose setting this is: `organization` (the Plugin's own organization-wide settin
+            #   @param target [Anthropic::Models::Beta::Organization::BetaPluginTargetOrganization, Anthropic::Models::Beta::Organization::BetaPluginTargetRBACGroup, Anthropic::Models::Beta::Organization::BetaPluginTargetOrganizationMember] Whose setting this is: `organization` (the Plugin's own organization-wide…
             #
             #   @param updated_at [Time] When its setting last changed.
             #

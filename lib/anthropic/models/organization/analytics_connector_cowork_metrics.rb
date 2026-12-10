@@ -19,7 +19,7 @@ module Anthropic
         #   {Anthropic::Models::Organization::AnalyticsConnectorCoworkMetrics} for more
         #   details.
         #
-        #   @param distinct_session_connector_used_count [Integer, nil] Number of distinct Cowork sessions in which the connector was used. Approximate
+        #   @param distinct_session_connector_used_count [Integer, nil] Number of distinct Cowork sessions in which the connector was used.
       end
     end
   end

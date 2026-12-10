@@ -33,10 +33,6 @@ module Anthropic
             optional :suppress_notification, Anthropic::Internal::Type::Boolean
 
             # @!method initialize(spend_limit_increase_request_id:, amount:, period: nil, suppress_notification: nil, request_options: {})
-            #   Some parameter documentations has been truncated, see
-            #   {Anthropic::Models::Beta::Organization::SpendLimits::IncreaseRequestApproveParams}
-            #   for more details.
-            #
             #   @param spend_limit_increase_request_id [String] ID of the spend limit increase request.
             #
             #   @param amount [String] New per-user spend limit as a non-negative integer decimal string (minor units).

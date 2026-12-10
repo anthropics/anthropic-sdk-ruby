@@ -48,13 +48,13 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaManagedAgentsCronSchedule} for more details.
         #
-        #   @param expression [String] 5-field POSIX cron expression: minute hour day-of-month month day-of-week (e.g.,
+        #   @param expression [String] 5-field POSIX cron expression: minute hour day-of-month month day-of-week…
         #
         #   @param timezone [String] IANA timezone identifier (e.g., "America/Los_Angeles", "UTC").
         #
-        #   @param last_run_at [Time, nil] Time the most recent scheduled run actually started. Null until one completes; p
+        #   @param last_run_at [Time, nil] Time the most recent scheduled run actually started.
         #
-        #   @param upcoming_runs_at [Array<Time>] Up to 5 timestamps of upcoming cron occurrences. Non-empty for active and paused
+        #   @param upcoming_runs_at [Array<Time>] Up to 5 timestamps of upcoming cron occurrences.
         #
         #   @param type [Symbol, :cron]
       end

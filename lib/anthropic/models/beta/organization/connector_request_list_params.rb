@@ -72,19 +72,19 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::ConnectorRequestListParams} for more
           #   details.
           #
-          #   @param actor_ids [Array<String>, nil] Only the Connector Requests these members asked for (user IDs, prefixed `user_`)
+          #   @param actor_ids [Array<String>, nil] Only the Connector Requests these members asked for (user IDs, prefixed…
           #
-          #   @param directory_connector_ids [Array<String>, nil] Only the Connector Requests for these directory connectors (prefixed `mcpd_`); a
+          #   @param directory_connector_ids [Array<String>, nil] Only the Connector Requests for these directory connectors (prefixed `mcpd_`)…
           #
           #   @param limit [Integer] Page size; default 20, max 100.
           #
-          #   @param organization_id [String, nil] For a `read:compliance_org_data` or `read:org_audit` key created for all of a pa
+          #   @param organization_id [String, nil] For a `read:compliance_org_data` or `read:org_audit` key created for all of a…
           #
           #   @param page [String, nil] Opaque cursor from a previous response's `next_page`.
           #
           #   @param status [Array<Symbol, Anthropic::Models::Beta::Organization::BetaConnectorRequestStatus>, nil] Only Connector Requests with these statuses. Omit for all.
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this…
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
         end

@@ -39,9 +39,9 @@ module Anthropic
               #
               #   @param bundle_id [String] The Bundle's identifier, starting with `capp_`.
               #
-              #   @param target_id [String] The Bundle Target's identifier, starting with `btgt_`. Attach Bundle and List Bu
+              #   @param target_id [String] The Bundle Target's identifier, starting with `btgt_`.
               #
-              #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+              #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
               #
               #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
             end

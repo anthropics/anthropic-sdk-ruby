@@ -24,9 +24,9 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaManagedAgentsSessionStats} for more details.
         #
-        #   @param active_seconds [Float] Cumulative time in seconds the session spent in `running` status. Excludes idle
+        #   @param active_seconds [Float] Cumulative time in seconds the session spent in `running` status.
         #
-        #   @param duration_seconds [Float] Elapsed time since session creation in seconds. For terminated sessions, frozen
+        #   @param duration_seconds [Float] Elapsed time since session creation in seconds.
       end
     end
 

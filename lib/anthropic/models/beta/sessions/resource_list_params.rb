@@ -51,13 +51,13 @@ module Anthropic
           #
           #   @param session_id [String]
           #
-          #   @param limit [Integer] Maximum number of resources to return per page (max 1000). If omitted, returns a
+          #   @param limit [Integer] Maximum number of resources to return per page (max 1000).
           #
           #   @param page [String] Opaque cursor from a previous response's `next_page` field.
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
           #
-          #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+          #   @param workspace_id [String] Optional header to select the Workspace for this request.
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
         end

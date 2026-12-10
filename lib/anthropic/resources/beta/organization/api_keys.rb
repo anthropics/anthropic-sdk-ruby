@@ -72,9 +72,9 @@ module Anthropic
           #
           # @overload list(after_id: nil, before_id: nil, created_by_user_id: nil, limit: nil, status: nil, workspace_id: nil, request_options: {})
           #
-          # @param after_id [String] ID of the object to use as a cursor for pagination. When provided, returns the p
+          # @param after_id [String] ID of the object to use as a cursor for pagination.
           #
-          # @param before_id [String] ID of the object to use as a cursor for pagination. When provided, returns the p
+          # @param before_id [String] ID of the object to use as a cursor for pagination.
           #
           # @param created_by_user_id [String, nil] Filter by the ID of the User who created the object.
           #

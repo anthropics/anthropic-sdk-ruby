@@ -92,15 +92,15 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaModelCapabilities} for more details.
         #
-        #   @param async_tools [Anthropic::Models::Beta::BetaCapabilitySupport] Whether the model accepts async tools: the `wait_20261101` tool, a `tool_result`
+        #   @param async_tools [Anthropic::Models::Beta::BetaCapabilitySupport] Whether the model accepts async tools: the `wait_20261101` tool, a…
         #
         #   @param batch [Anthropic::Models::Beta::BetaCapabilitySupport] Whether the model supports the Batch API.
         #
         #   @param citations [Anthropic::Models::Beta::BetaCapabilitySupport] Whether the model supports citation generation.
         #
-        #   @param code_execution [Anthropic::Models::Beta::BetaCapabilitySupport] Whether code that the model runs in the code execution tool can call the request
+        #   @param code_execution [Anthropic::Models::Beta::BetaCapabilitySupport] Whether code that the model runs in the code execution tool can call the…
         #
-        #   @param compaction [Anthropic::Models::Beta::BetaCompactionCapability, nil] Server-side compaction support (the top-level `compaction` parameter) and the ac
+        #   @param compaction [Anthropic::Models::Beta::BetaCompactionCapability, nil] Server-side compaction support (the top-level `compaction` parameter) and the…
         #
         #   @param context_management [Anthropic::Models::Beta::BetaContextManagementCapability] Context management support and available strategies.
         #

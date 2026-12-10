@@ -34,11 +34,11 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Organization::SpendLimitAutoRaise} for more details.
         #
-        #   @param expires_at [Time] RFC 3339 datetime at which the raise expires: the start of the limit's next peri
+        #   @param expires_at [Time] RFC 3339 datetime at which the raise expires: the start of the limit's next…
         #
-        #   @param reverts_to [Anthropic::Models::Organization::SpendLimitAutoRaiseRevertsToAmount, Anthropic::Models::Organization::SpendLimitAutoRaiseRevertsToInherited] What the revert does: restore the member's earlier per-user amount, or remove th
+        #   @param reverts_to [Anthropic::Models::Organization::SpendLimitAutoRaiseRevertsToAmount, Anthropic::Models::Organization::SpendLimitAutoRaiseRevertsToInherited] What the revert does: restore the member's earlier per-user amount, or remove…
         #
-        #   @param spend_limit_increase_request_id [String] Tagged ID (`slir_...`) of the spend-limit increase request whose automatic appro
+        #   @param spend_limit_increase_request_id [String] Tagged ID (`slir_...`) of the spend-limit increase request whose automatic…
       end
     end
   end

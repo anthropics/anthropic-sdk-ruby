@@ -856,13 +856,13 @@ module Anthropic
       #
       # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
       #
-      #   @option args [Integer] :max_side_length_pixels The limit the images exceeded: the largest width or height, in pixels, that an i
+      #   @option args [Integer] :max_side_length_pixels The limit the images exceeded: the largest width or height, in pixels, that an…
       #
-      #   @option args [Array<String>] :paths The position of every image over the limit, in the order you sent them, nested b
+      #   @option args [Array<String>] :paths The position of every image over the limit, in the order you sent them, nested…
       #
       #   @option args [String, nil] :appeal_url
       #
-      #   @option args [Array<Symbol, Anthropic::Models::ThreadUnsupportedFeatureName>, nil] :unsupported Each entry names a request field or an organization setting that Threads do not
+      #   @option args [Array<Symbol, Anthropic::Models::ThreadUnsupportedFeatureName>, nil] :unsupported Each entry names a request field or an organization setting that Threads do not…
       #
       #   @option args [Symbol, Anthropic::Models::Organization::WorkspacePolicyField, String, String, nil, Symbol, Anthropic::Models::Beta::Organization::BetaWorkspaceChangedConcurrentlyField] :field The request field the broken rule applies to. Other values may be returned.
       #
@@ -892,11 +892,11 @@ module Anthropic
       #
       #   @option args [String] :plugin_version_id
       #
-      #   @option args [Symbol, Anthropic::Models::Beta::Organization::BetaConnectorRequiresSetupErrorDetails::Setup] :setup The input the connector needs: `url_choice`, a choice of URL; `organization_url`
+      #   @option args [Symbol, Anthropic::Models::Beta::Organization::BetaConnectorRequiresSetupErrorDetails::Setup] :setup The input the connector needs: `url_choice`, a choice of URL…
       #
       #   @option args [String] :slack_channel_id The identifier of the channel the request set up, starting with `slch_`.
       #
-      #   @option args [Array<String>] :plugin_ids Each identifier of the request that names no Plugin available to the organizatio
+      #   @option args [Array<String>] :plugin_ids Each identifier of the request that names no Plugin available to the…
       #
       #   @option args [Array<String>] :repositories Each such entry as sent, in the order sent.
       #

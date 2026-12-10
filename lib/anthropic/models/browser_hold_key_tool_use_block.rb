@@ -43,9 +43,9 @@ module Anthropic
       #
       #   @param id [String]
       #
-      #   @param caller_ [Anthropic::Models::DirectCaller, Anthropic::Models::ServerToolCaller, Anthropic::Models::ServerToolCaller20260120] Which party invoked the tool call: the model directly, or a server tool on its b
+      #   @param caller_ [Anthropic::Models::DirectCaller, Anthropic::Models::ServerToolCaller, Anthropic::Models::ServerToolCaller20260120] Which party invoked the tool call: the model directly, or a server tool on its…
       #
-      #   @param input [Anthropic::Models::BrowserHoldKeyInput] Hold a key or key chord down for a duration, then release it. Uses the same key
+      #   @param input [Anthropic::Models::BrowserHoldKeyInput] Hold a key or key chord down for a duration, then release it.
       #
       #   @param name [Symbol, :hold_key]
       #

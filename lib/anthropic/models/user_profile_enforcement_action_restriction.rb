@@ -53,13 +53,13 @@ module Anthropic
       #
       #   @param id [String] The action's ID (`enac_...`), stable while the action is open.
       #
-      #   @param action [Symbol, Anthropic::Models::UserProfileEnforcementActionNextStep, nil] The next step on the action: `verify` or `null`. `verify`: the end user can clea
+      #   @param action [Symbol, Anthropic::Models::UserProfileEnforcementActionNextStep, nil] The next step on the action: `verify` or `null`.
       #
-      #   @param expires_at [Time, nil] When the action ends on its own, in RFC 3339 format; it stops showing once this
+      #   @param expires_at [Time, nil] When the action ends on its own, in RFC 3339 format; it stops showing once this…
       #
       #   @param opened_at [Time] When Anthropic opened the action, in RFC 3339 format.
       #
-      #   @param reason [Symbol, Anthropic::Models::UserProfileEnforcementActionReason] Why Anthropic placed the limit: `unsupported_region`, `fraud_or_abuse`,
+      #   @param reason [Symbol, Anthropic::Models::UserProfileEnforcementActionReason] Why Anthropic placed the limit: `unsupported_region`, `fraud_or_abuse`…
       #
       #   @param type [Symbol, :restriction]
     end

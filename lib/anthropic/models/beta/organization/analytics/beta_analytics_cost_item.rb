@@ -44,11 +44,11 @@ module Anthropic
             #
             #   @param cost [Anthropic::Models::Beta::Organization::Analytics::BetaAnalyticsCostMetrics] Cost for this row.
             #
-            #   @param ending_at [Time] End of the period this row covers (exclusive), as an RFC 3339 UTC timestamp: the
+            #   @param ending_at [Time] End of the period this row covers (exclusive), as an RFC 3339 UTC timestamp…
             #
             #   @param group [Anthropic::Models::Beta::Organization::Analytics::BetaAnalyticsCostGroup] The dimension values this row's cost is broken out by.
             #
-            #   @param starting_at [Time] Start of the period this row covers (inclusive), as an RFC 3339 UTC timestamp: t
+            #   @param starting_at [Time] Start of the period this row covers (inclusive), as an RFC 3339 UTC timestamp…
           end
         end
       end

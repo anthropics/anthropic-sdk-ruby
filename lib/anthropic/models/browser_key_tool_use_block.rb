@@ -45,9 +45,9 @@ module Anthropic
       #
       #   @param id [String]
       #
-      #   @param caller_ [Anthropic::Models::DirectCaller, Anthropic::Models::ServerToolCaller, Anthropic::Models::ServerToolCaller20260120] Which party invoked the tool call: the model directly, or a server tool on its b
+      #   @param caller_ [Anthropic::Models::DirectCaller, Anthropic::Models::ServerToolCaller, Anthropic::Models::ServerToolCaller20260120] Which party invoked the tool call: the model directly, or a server tool on its…
       #
-      #   @param input [Anthropic::Models::BrowserKeyInput] Press a key or key chord. Use "+" to combine modifiers with a key (e.g. "ctrl+a"
+      #   @param input [Anthropic::Models::BrowserKeyInput] Press a key or key chord.
       #
       #   @param name [Symbol, :key]
       #

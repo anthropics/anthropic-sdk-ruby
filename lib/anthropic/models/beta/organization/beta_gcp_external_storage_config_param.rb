@@ -39,11 +39,11 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaGCPExternalStorageConfigParam} for
           #   more details.
           #
-          #   @param bucket_name [String] The bucket's name, without `gs://`: 3 to 63 lower-case letters, digits and hyphe
+          #   @param bucket_name [String] The bucket's name, without `gs://`: 3 to 63 lower-case letters, digits and…
           #
-          #   @param project_number [String] Project number, not project ID, of the Google Cloud project that holds the bucke
+          #   @param project_number [String] Project number, not project ID, of the Google Cloud project that holds the…
           #
-          #   @param region [String] The bucket's Google Cloud region, such as `us-east5`: one of the single regions
+          #   @param region [String] The bucket's Google Cloud region, such as `us-east5`: one of the single regions…
           #
           #   @param type [Symbol, :gcp]
         end

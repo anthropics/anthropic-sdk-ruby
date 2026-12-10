@@ -129,11 +129,11 @@ module Anthropic
         #
         #   @param id [String]
         #
-        #   @param agent [Anthropic::Models::Beta::BetaManagedAgentsSessionAgent] Resolved `agent` definition for a `session`. Snapshot of the `agent` at
+        #   @param agent [Anthropic::Models::Beta::BetaManagedAgentsSessionAgent] Resolved `agent` definition for a `session`.
         #
         #   @param archived_at [Time, nil] When the session was archived. Null if not archived.
         #
-        #   @param async_tools [Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsEnabled, Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsDisabled] Whether the agent can keep working and respond to messages while its tool calls
+        #   @param async_tools [Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsEnabled, Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsDisabled] Whether the agent can keep working and respond to messages while its tool calls…
         #
         #   @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit, nil] The session's enforced spend ceiling, or null when no budget is set.
         #
@@ -143,7 +143,7 @@ module Anthropic
         #
         #   @param metadata [Hash{Symbol=>String}]
         #
-        #   @param outcome_evaluations [Array<Anthropic::Models::Beta::BetaManagedAgentsOutcomeEvaluationResource>] Per-outcome evaluation state. One entry per `define_outcome` event sent to the s
+        #   @param outcome_evaluations [Array<Anthropic::Models::Beta::BetaManagedAgentsOutcomeEvaluationResource>] Per-outcome evaluation state.
         #
         #   @param resources [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsGitHubRepositoryResource, Anthropic::Models::Beta::Sessions::BetaManagedAgentsFileResource, Anthropic::Models::Beta::Sessions::BetaManagedAgentsMemoryStoreResource>]
         #
@@ -157,9 +157,9 @@ module Anthropic
         #
         #   @param usage [Anthropic::Models::Beta::BetaManagedAgentsSessionUsage] Cumulative token usage for the session.
         #
-        #   @param vault_ids [Array<String>] Vault IDs attached to the session at creation. Empty when no vaults were supplie
+        #   @param vault_ids [Array<String>] Vault IDs attached to the session at creation.
         #
-        #   @param deployment_id [String, nil] Deployment ID when the session was created from a deployment reference. Null oth
+        #   @param deployment_id [String, nil] Deployment ID when the session was created from a deployment reference.
         #
         #   @param type [Symbol, :session]
 

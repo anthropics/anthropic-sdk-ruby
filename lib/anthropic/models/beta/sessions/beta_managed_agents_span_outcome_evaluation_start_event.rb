@@ -44,7 +44,7 @@ module Anthropic
           #
           #   @param id [String] Unique identifier for this event.
           #
-          #   @param iteration [Integer] 0-indexed revision cycle. 0 is the first evaluation; 1 is the re-evaluation afte
+          #   @param iteration [Integer] 0-indexed revision cycle.
           #
           #   @param outcome_id [String] The `outc_` ID of the outcome being evaluated.
           #

@@ -43,9 +43,9 @@ module Anthropic
           #
           # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
           #
-          #   @option args [Boolean] :deleted True when the account has been deleted, or when the user is no longer a member o
+          #   @option args [Boolean] :deleted True when the account has been deleted, or when the user is no longer a member…
           #
-          #   @option args [String, nil] :email_address The user's current email address, including for users who are no longer members
+          #   @option args [String, nil] :email_address The user's current email address, including for users who are no longer members…
           #
           #   @option args [String, nil] :name The user's current full name. Null when the user has not set one.
           #
@@ -55,7 +55,7 @@ module Anthropic
           #
           #   @option args [Anthropic::Models::Beta::Organization::BetaAnalyticsFederatedActorAWSProvider, Anthropic::Models::Beta::Organization::BetaAnalyticsFederatedActorAzureProvider, Anthropic::Models::Beta::Organization::BetaAnalyticsFederatedActorGCPProvider, Anthropic::Models::Beta::Organization::BetaAnalyticsFederatedActorOIDCProvider] :provider The trusted provider that asserted the caller's identity.
           #
-          #   @option args [String, nil] :subject The provider's identifier for the caller: on `aws`, the IAM principal ARN (one r
+          #   @option args [String, nil] :subject The provider's identifier for the caller: on `aws`, the IAM principal ARN (one…
           #
           #   @option args [String] :api_key_id Tagged API key ID.
           #

@@ -74,11 +74,11 @@ module Anthropic
           #
           #   @param sent_by [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, nil] The caller that made the update. Null when none was recorded.
           #
-          #   @param agent [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionAgent] The session's effective agent configuration after the update. Present only when
+          #   @param agent [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionAgent] The session's effective agent configuration after the update.
           #
-          #   @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit, nil] The session's budget after the update: the new budget when set or replaced, or n
+          #   @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit, nil] The session's budget after the update: the new budget when set or replaced, or…
           #
-          #   @param metadata [Hash{Symbol=>String}] The session's full metadata after the update, when this field has entries. If th
+          #   @param metadata [Hash{Symbol=>String}] The session's full metadata after the update, when this field has entries.
           #
           #   @param title [String] The session's new title. Present only when the update changed it.
           #

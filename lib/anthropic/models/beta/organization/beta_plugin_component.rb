@@ -29,9 +29,9 @@ module Anthropic
           #   Some parameter documentations has been truncated, see
           #   {Anthropic::Models::Beta::Organization::BetaPluginComponent} for more details.
           #
-          #   @param description [String, nil] What the component declares about itself; always null for MCP servers, hooks, an
+          #   @param description [String, nil] What the component declares about itself; always null for MCP servers, hooks…
           #
-          #   @param name [String] The component's name: a skill's, command's or agent's name, an MCP server's key
+          #   @param name [String] The component's name: a skill's, command's or agent's name, an MCP server's key…
           #
           #   @param type [Symbol, Anthropic::Models::Beta::Organization::BetaPluginComponent::Type] The kind of component.
 

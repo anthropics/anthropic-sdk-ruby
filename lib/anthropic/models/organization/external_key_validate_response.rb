@@ -34,7 +34,7 @@ module Anthropic
         #
         #   @param error [String, nil] Error message when status is `failure`. Null otherwise.
         #
-        #   @param status [Symbol, Anthropic::Models::Organization::ExternalKeyValidateResponse::Status] `success` — encrypt/decrypt roundtrip succeeded. `failure` — the roundtrip faile
+        #   @param status [Symbol, Anthropic::Models::Organization::ExternalKeyValidateResponse::Status] `success` — encrypt/decrypt roundtrip succeeded.
         #
         #   @param type [Symbol, :external_key_validation]
 

@@ -43,11 +43,11 @@ module Anthropic
             #
             #   @param session_id [String] Session ID to list threads for.
             #
-            #   @param limit [Integer] Maximum results per page, from 1 to 1000. The default is not fixed, so send this
+            #   @param limit [Integer] Maximum results per page, from 1 to 1000.
             #
             #   @param page [String] Opaque pagination cursor from a previous response's `next_page`. Forward-only.
             #
-            #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+            #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
             #
             #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
           end

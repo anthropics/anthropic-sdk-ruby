@@ -68,9 +68,9 @@ module Anthropic
           #
           #   @param limit [Integer] Maximum number of stores to return per page. Default 20, maximum 100.
           #
-          #   @param page [String] Opaque pagination cursor from a previous response. It doesn't carry filters: res
+          #   @param page [String] Opaque pagination cursor from a previous response.
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
         end

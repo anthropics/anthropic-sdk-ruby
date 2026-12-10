@@ -42,7 +42,7 @@ module Anthropic
       #
       #   @option args [Anthropic::Models::Base64ImageSource, Anthropic::Models::URLImageSource, Anthropic::Models::FileImageSource] :source
       #
-      #   @option args [Anthropic::Models::ImageTransformationsParam, nil] :transformations Configures the transformations the server applies to this image before the model
+      #   @option args [Anthropic::Models::ImageTransformationsParam, nil] :transformations Configures the transformations the server applies to this image before the…
       #
       # @raise [ArgumentError]
       # @return [Anthropic::Models::TextBlockParam, Anthropic::Models::ImageBlockParam]

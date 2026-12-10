@@ -29,11 +29,11 @@ module Anthropic
             #
             # @overload retrieve(item_id, betas: nil, user_profile_id: nil, request_options: {})
             #
-            # @param item_id [String] The ID of the item. For a message, its ID as the client received it or as a revi
+            # @param item_id [String] The ID of the item.
             #
             # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
             #
-            # @param user_profile_id [String] The ID of the user profile that the message was recorded with (`uprof_...`). Sen
+            # @param user_profile_id [String] The ID of the user profile that the message was recorded with (`uprof_...`).
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #

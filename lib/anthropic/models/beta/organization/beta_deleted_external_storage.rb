@@ -25,7 +25,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaDeletedExternalStorage} for more
           #   details.
           #
-          #   @param id [String] The External Storage ID, which starts with `estrg_`. Through Claude Platform on
+          #   @param id [String] The External Storage ID, which starts with `estrg_`.
           #
           #   @param type [Symbol, :external_storage_deleted]
         end

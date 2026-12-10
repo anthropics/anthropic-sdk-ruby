@@ -28,7 +28,7 @@ module Anthropic
         #   {Anthropic::Models::Beta::BetaManagedAgentsMultiagentCoordinator} for more
         #   details.
         #
-        #   @param agents [Array<Anthropic::Models::Beta::BetaManagedAgentsAgentReference, Anthropic::Models::Beta::BetaManagedAgentsAdvisor>] Agents the coordinator may spawn as session threads, each resolved to a specific
+        #   @param agents [Array<Anthropic::Models::Beta::BetaManagedAgentsAgentReference, Anthropic::Models::Beta::BetaManagedAgentsAdvisor>] Agents the coordinator may spawn as session threads, each resolved to a…
         #
         #   @param type [Symbol, :coordinator]
 

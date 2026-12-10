@@ -25,9 +25,9 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaBrowserNewTabConfig} for more details.
         #
-        #   @param defer_loading [Boolean, nil] Defer loading for this member. Must resolve to the same value on every enabled m
+        #   @param defer_loading [Boolean, nil] Defer loading for this member.
         #
-        #   @param enabled [Boolean, nil] Whether this member is offered to the model. Default is per member, per the tool
+        #   @param enabled [Boolean, nil] Whether this member is offered to the model.
       end
     end
 

@@ -26,9 +26,9 @@ module Anthropic
         #   {Anthropic::Models::Organization::AnalyticsConnectorChatCoworkUnifiedMetrics}
         #   for more details.
         #
-        #   @param chat [Anthropic::Models::Organization::AnalyticsConnectorChatCoworkUnifiedChatMetrics] A connector's use in chat conversations recorded while members had
+        #   @param chat [Anthropic::Models::Organization::AnalyticsConnectorChatCoworkUnifiedChatMetrics] A connector's use in chat conversations recorded while members had Chat and…
         #
-        #   @param sessions [Anthropic::Models::Organization::AnalyticsConnectorChatCoworkUnifiedSessionsMetrics] A connector's use in Cowork sessions recorded while members had
+        #   @param sessions [Anthropic::Models::Organization::AnalyticsConnectorChatCoworkUnifiedSessionsMetrics] A connector's use in Cowork sessions recorded while members had Chat and Cowork…
       end
     end
   end

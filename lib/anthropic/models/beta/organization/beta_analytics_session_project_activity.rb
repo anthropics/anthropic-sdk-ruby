@@ -137,35 +137,35 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaAnalyticsSessionProjectActivity} for
           #   more details.
           #
-          #   @param attributed_list_price [String, nil] List-price (rate-card) value of the requests sessions made in this project, as a
+          #   @param attributed_list_price [String, nil] List-price (rate-card) value of the requests sessions made in this project, as…
           #
           #   @param created_at [Time, nil] Project creation timestamp in RFC 3339 format. Null if no creation was recorded.
           #
-          #   @param created_by [Anthropic::Models::Beta::Organization::BetaAnalyticsProjectCreatorActor, nil] User who created the project. Null if no creation was recorded, or if the creato
+          #   @param created_by [Anthropic::Models::Beta::Organization::BetaAnalyticsProjectCreatorActor, nil] User who created the project.
           #
-          #   @param currency [String, nil] Currency for this row's monetary fields (`estimated_overage_spend` and
+          #   @param currency [String, nil] Currency for this row's monetary fields (`estimated_overage_spend` and…
           #
-          #   @param distinct_session_count [Integer, nil] Number of sessions (the project chat or a thread) that made at least one request
+          #   @param distinct_session_count [Integer, nil] Number of sessions (the project chat or a thread) that made at least one…
           #
-          #   @param distinct_user_count [Integer] Number of distinct users with activity in the project on the requested day, or,
+          #   @param distinct_user_count [Integer] Number of distinct users with activity in the project on the requested day, or…
           #
-          #   @param estimated_overage_spend [String, nil] Estimated overage spend attributed to this project, as a decimal string in the m
+          #   @param estimated_overage_spend [String, nil] Estimated overage spend attributed to this project, as a decimal string in the…
           #
           #   @param message_count [Integer] Number of messages users sent in the project on the requested day
           #
           #   @param project_id [String] Tagged project identifier (e.g. `chan_...`)
           #
-          #   @param project_name [String, nil] Name a member gave the project. Null when there is no name to show: the project
+          #   @param project_name [String, nil] Name a member gave the project.
           #
-          #   @param project_status [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsSessionProjectStatus, nil] State of the project now, not on the requested day. `active` or `archived`, or n
+          #   @param project_status [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsSessionProjectStatus, nil] State of the project now, not on the requested day.
           #
-          #   @param product [String, nil] Product the project's usage bills under for its whole life, set when the project
+          #   @param product [String, nil] Product the project's usage bills under for its whole life, set when the…
           #
-          #   @param rbac_group_id [String, nil] Tagged RBAC group identifier (`rbac_group_...`), matching the spend-limits API s
+          #   @param rbac_group_id [String, nil] Tagged RBAC group identifier (`rbac_group_...`), matching the spend-limits API…
           #
-          #   @param rbac_group_name [String, nil] Resolved RBAC group display name, alongside `rbac_group_id` when name resolution
+          #   @param rbac_group_name [String, nil] Resolved RBAC group display name, alongside `rbac_group_id` when name…
           #
-          #   @param user_id [String, nil] Tagged user identifier (e.g. `user_...`). Present only when the request grouped
+          #   @param user_id [String, nil] Tagged user identifier (e.g. `user_...`).
         end
       end
     end

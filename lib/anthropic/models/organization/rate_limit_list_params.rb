@@ -45,7 +45,7 @@ module Anthropic
         #
         #   @param limit [Integer, nil] Maximum number of items to return per page. Ranges from `1` to `1000`.
         #
-        #   @param model [String, nil] Filter to the single entry containing this model. Accepts full model names and a
+        #   @param model [String, nil] Filter to the single entry containing this model.
         #
         #   @param page [String, nil] Opaque cursor from a previous response's `next_page`.
         #

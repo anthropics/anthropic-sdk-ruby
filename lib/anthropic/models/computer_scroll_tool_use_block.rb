@@ -44,9 +44,9 @@ module Anthropic
       #
       #   @param id [String]
       #
-      #   @param caller_ [Anthropic::Models::DirectCaller, Anthropic::Models::ServerToolCaller, Anthropic::Models::ServerToolCaller20260120] Which party invoked the tool call: the model directly, or a server tool on its b
+      #   @param caller_ [Anthropic::Models::DirectCaller, Anthropic::Models::ServerToolCaller, Anthropic::Models::ServerToolCaller20260120] Which party invoked the tool call: the model directly, or a server tool on its…
       #
-      #   @param input [Anthropic::Models::ComputerScrollInput] Scroll the screen at the specified (x, y) pixel coordinate, or the current curso
+      #   @param input [Anthropic::Models::ComputerScrollInput] Scroll the screen at the specified (x, y) pixel coordinate, or the current…
       #
       #   @param name [Symbol, :scroll]
       #

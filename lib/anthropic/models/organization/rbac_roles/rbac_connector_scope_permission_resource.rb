@@ -36,7 +36,7 @@ module Anthropic
           #
           #   @param connector_id [String] ID of the connector the permission applies to.
           #
-          #   @param scope [String] OAuth scope the permission names — the role may receive this scope when
+          #   @param scope [String] OAuth scope the permission names — the role may receive this scope when tokens…
           #
           #   @param type [Symbol, :connector_scope] Kind of resource the permission applies to.
         end

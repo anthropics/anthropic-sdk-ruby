@@ -37,7 +37,7 @@ module Anthropic
           #
           #   @param ending_at [Time] End of the time bucket (exclusive) in RFC 3339 format.
           #
-          #   @param results [Array<Anthropic::Models::Beta::Organization::BetaAnalyticsUsageBucketedResult>] Rows for this time bucket. Empty when the bucket has no data; otherwise a single
+          #   @param results [Array<Anthropic::Models::Beta::Organization::BetaAnalyticsUsageBucketedResult>] Rows for this time bucket.
           #
           #   @param starting_at [Time] Start of the time bucket (inclusive) in RFC 3339 format.
         end

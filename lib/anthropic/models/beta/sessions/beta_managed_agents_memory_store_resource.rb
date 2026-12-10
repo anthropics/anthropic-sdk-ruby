@@ -61,17 +61,17 @@ module Anthropic
           #   {Anthropic::Models::Beta::Sessions::BetaManagedAgentsMemoryStoreResource} for
           #   more details.
           #
-          #   @param memory_store_id [String] The memory store ID (memstore_...). Must belong to the caller's organization and
+          #   @param memory_store_id [String] The memory store ID (memstore_...).
           #
-          #   @param access [Symbol, Anthropic::Models::Beta::Sessions::BetaManagedAgentsMemoryStoreResource::Access, nil] Access mode for the mounted store. Defaults to `read_write`. `read_only` mounts
+          #   @param access [Symbol, Anthropic::Models::Beta::Sessions::BetaManagedAgentsMemoryStoreResource::Access, nil] Access mode for the mounted store. Defaults to `read_write`.
           #
-          #   @param description [String] Description of the memory store, snapshotted at attach time. Rendered into the a
+          #   @param description [String] Description of the memory store, snapshotted at attach time.
           #
-          #   @param instructions [String, nil] Per-attachment guidance for the agent on how to use this store. Rendered into th
+          #   @param instructions [String, nil] Per-attachment guidance for the agent on how to use this store.
           #
-          #   @param mount_path [String, nil] Filesystem path where the store is mounted in the session container, e.g. /mnt/m
+          #   @param mount_path [String, nil] Filesystem path where the store is mounted in the session container…
           #
-          #   @param name [String, nil] Display name of the memory store, snapshotted at attach time. Later edits to the
+          #   @param name [String, nil] Display name of the memory store, snapshotted at attach time.
           #
           #   @param type [Symbol, :memory_store]
 

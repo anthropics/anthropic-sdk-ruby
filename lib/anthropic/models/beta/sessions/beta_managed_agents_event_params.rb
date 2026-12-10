@@ -68,15 +68,15 @@ module Anthropic
           #
           #   @option args [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsImageBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsDocumentBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRedactedBlock>, Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsImageBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsDocumentBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSearchResultBlock>, Array<Anthropic::Models::Beta::BetaManagedAgentsSystemContentBlock>] :content Array of content blocks for the user message.
           #
-          #   @option args [String, nil] :session_thread_id If absent, interrupts every non-archived thread in a multiagent session (or the
+          #   @option args [String, nil] :session_thread_id If absent, interrupts every non-archived thread in a multiagent session (or the…
           #
           #   @option args [Symbol, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEventParams::Result] :result The confirmation result: 'allow' or 'deny'.
           #
-          #   @option args [String] :tool_use_id The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use`
+          #   @option args [String] :tool_use_id The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use`…
           #
-          #   @option args [String, nil] :deny_message Optional message providing context for a 'deny' decision. Only allowed when resu
+          #   @option args [String, nil] :deny_message Optional message providing context for a 'deny' decision.
           #
-          #   @option args [String] :custom_tool_use_id The id of the `agent.custom_tool_use` event this result corresponds to. A
+          #   @option args [String] :custom_tool_use_id The id of the `agent.custom_tool_use` event this result corresponds to.
           #
           #   @option args [Boolean, nil] :is_error Whether the tool execution resulted in an error.
           #

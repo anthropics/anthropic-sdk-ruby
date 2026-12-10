@@ -21,7 +21,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaAnalyticsConnectorOfficeProductMetrics}
           #   for more details.
           #
-          #   @param distinct_session_connector_used_count [Integer, nil] Number of distinct Office Agent sessions in which the connector was used. Approx
+          #   @param distinct_session_connector_used_count [Integer, nil] Number of distinct Office Agent sessions in which the connector was used.
         end
       end
     end

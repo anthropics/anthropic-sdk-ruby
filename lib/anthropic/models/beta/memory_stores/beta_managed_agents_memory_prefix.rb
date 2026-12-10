@@ -31,7 +31,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryPrefix} for more
           #   details.
           #
-          #   @param path [String] The rolled-up path prefix, including a trailing `/` (e.g. `/projects/foo/`). Pas
+          #   @param path [String] The rolled-up path prefix, including a trailing `/` (e.g. `/projects/foo/`).
           #
           #   @param type [Symbol, :memory_prefix]
         end

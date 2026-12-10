@@ -34,9 +34,9 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaFallbackCreditTokenParam} for more details.
         #
-        #   @param token [String] The opaque `fallback_credit_token` from a prior refusal's `stop_details` — the s
+        #   @param token [String] The opaque `fallback_credit_token` from a prior refusal's `stop_details` — the…
         #
-        #   @param mode [Symbol, Anthropic::Models::Beta::BetaFallbackCreditTokenParam::Mode] How a failing token affects the retry. `strict` (the default, and the bare-strin
+        #   @param mode [Symbol, Anthropic::Models::Beta::BetaFallbackCreditTokenParam::Mode] How a failing token affects the retry.
 
         # How a failing token affects the retry. `strict` (the default, and the
         # bare-string behavior): a failing redemption is a 400 and the retry is not

@@ -90,15 +90,15 @@ module Anthropic
           #   {Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3ObjectResourceParams} for
           #   more details.
           #
-          #   @param mount_path [String] Full path of the copied file, its name included: a path under `/mnt/` of letters
+          #   @param mount_path [String] Full path of the copied file, its name included: a path under `/mnt/` of…
           #
           #   @param region [String] AWS Region of the bucket, such as `us-east-1`.
           #
-          #   @param s3_uri [String] The S3 object, as `s3://bucket/name` or `s3://bucket/folder/name`, with no trail
+          #   @param s3_uri [String] The S3 object, as `s3://bucket/name` or `s3://bucket/folder/name`, with no…
           #
           #   @param description [String, nil] What the file holds. Given to the model as context. Up to 1024 characters.
           #
-          #   @param instructions [String, nil] How the agent should use the file. Given to the model as context. Up to 4096 cha
+          #   @param instructions [String, nil] How the agent should use the file. Given to the model as context.
           #
           #   @param type [Symbol, :s3_object]
         end

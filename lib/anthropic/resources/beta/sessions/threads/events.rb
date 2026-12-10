@@ -21,9 +21,9 @@ module Anthropic
             #
             # @param page [String] Query param
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
-            # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+            # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -72,11 +72,11 @@ module Anthropic
             #
             # @param session_id [String] Path param
             #
-            # @param event_deltas [Array<Symbol, Anthropic::Models::Beta::BetaManagedAgentsDeltaType>] Query param: When set, this connection also receives streaming deltas (
+            # @param event_deltas [Array<Symbol, Anthropic::Models::Beta::BetaManagedAgentsDeltaType>] Query param: When set, this connection also receives streaming deltas…
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
-            # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+            # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #

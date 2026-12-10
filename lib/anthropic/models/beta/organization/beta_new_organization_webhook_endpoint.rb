@@ -87,13 +87,13 @@ module Anthropic
           #
           #   @param description [String] Notes about the endpoint. An empty string when none were given.
           #
-          #   @param disabled_reason [String] Why Anthropic disabled the endpoint automatically. An empty string when the endp
+          #   @param disabled_reason [String] Why Anthropic disabled the endpoint automatically.
           #
           #   @param enabled_events [Array<Symbol, Anthropic::Models::Beta::Organization::BetaNewOrganizationWebhookEndpoint::EnabledEvent>] The event types delivered to the endpoint.
           #
           #   @param name [String] A short label for the endpoint. An empty string when none was given.
           #
-          #   @param signing_secret [String] The secret Anthropic signs deliveries to the endpoint with (prefix `whsec_`). No
+          #   @param signing_secret [String] The secret Anthropic signs deliveries to the endpoint with (prefix `whsec_`).
           #
           #   @param state [Symbol, Anthropic::Models::Beta::Organization::BetaOrganizationWebhookEndpointState] Whether deliveries are sent to the endpoint.
           #

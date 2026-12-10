@@ -31,7 +31,7 @@ module Anthropic
         #
         #   @param total [Integer] Total token budget across all contexts in the session.
         #
-        #   @param remaining [Integer, nil] Remaining tokens in the budget. Use this to track usage across contexts when imp
+        #   @param remaining [Integer, nil] Remaining tokens in the budget.
         #
         #   @param type [Symbol, :tokens] The budget type. Currently only 'tokens' is supported.
       end

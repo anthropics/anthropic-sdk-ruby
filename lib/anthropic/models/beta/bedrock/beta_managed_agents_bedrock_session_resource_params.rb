@@ -50,25 +50,25 @@ module Anthropic
           #
           # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
           #
-          #   @option args [String] :memory_store_id The memory store ID (memstore_...). Must belong to the caller's organization and
+          #   @option args [String] :memory_store_id The memory store ID (memstore_...).
           #
-          #   @option args [Symbol, Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreResourceParam::Access, nil] :access Access mode for the mounted store. Defaults to read_write. read_only mounts the
+          #   @option args [Symbol, Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreResourceParam::Access, nil] :access Access mode for the mounted store. Defaults to read_write.
           #
-          #   @option args [String, nil] :instructions Per-attachment guidance for the agent on how to use this store. Rendered into th
+          #   @option args [String, nil] :instructions Per-attachment guidance for the agent on how to use this store.
           #
-          #   @option args [Symbol, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResourceParams::MountAs] :mount_as The mode the folder is mounted in each time the sandbox starts. Required, so no
+          #   @option args [Symbol, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResourceParams::MountAs] :mount_as The mode the folder is mounted in each time the sandbox starts.
           #
-          #   @option args [String] :mount_path Where the folder is mounted in the sandbox: a path under `/mnt/` of letters, dig
+          #   @option args [String] :mount_path Where the folder is mounted in the sandbox: a path under `/mnt/` of letters…
           #
           #   @option args [String] :region AWS Region of the bucket, such as `us-east-1`.
           #
-          #   @option args [String] :s3_uri The S3 folder, as `s3://bucket/folder/` with one or more folder names. Up to 102
+          #   @option args [String] :s3_uri The S3 folder, as `s3://bucket/folder/` with one or more folder names.
           #
           #   @option args [String, nil] :description What the folder holds. Given to the model as context. Up to 1024 characters.
           #
-          #   @option args [Boolean, nil] :is_output Whether the agent writes finished work here. If true, the model is told to put f
+          #   @option args [Boolean, nil] :is_output Whether the agent writes finished work here.
           #
-          #   @option args [String] :path Absolute path of the folder or file. Up to 1024 printable ASCII characters, with
+          #   @option args [String] :path Absolute path of the folder or file.
           #
           # @raise [ArgumentError]
           # @return [Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreResourceParam, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResourceParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3ObjectResourceParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxPathResourceParams]

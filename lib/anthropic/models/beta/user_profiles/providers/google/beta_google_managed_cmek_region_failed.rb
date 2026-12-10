@@ -34,7 +34,7 @@ module Anthropic
               #   {Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKRegionFailed}
               #   for more details.
               #
-              #   @param effective_external_key_id [String, nil] The ID of the External Key that the region applies now (`ekey_...`). While a rep
+              #   @param effective_external_key_id [String, nil] The ID of the External Key that the region applies now (`ekey_...`).
               #
               #   @param error [String] Why the region cannot use the configured key.
               #

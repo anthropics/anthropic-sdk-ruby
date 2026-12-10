@@ -55,7 +55,7 @@ module Anthropic
           #
           #   @option args [Time] :created_at When the resource was created.
           #
-          #   @option args [String, String, nil] :description Description of the memory store when the session was created. Empty string when
+          #   @option args [String, String, nil] :description Description of the memory store when the session was created.
           #
           #   @option args [String, nil] :instructions Per-attachment guidance for the agent on how to use this store. Null if unset.
           #
@@ -67,7 +67,7 @@ module Anthropic
           #
           #   @option args [Boolean] :is_output Whether the agent writes finished work here.
           #
-          #   @option args [Symbol, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResource::MountAs] :mount_as The mode the folder is mounted in each time the sandbox starts, as set when the
+          #   @option args [Symbol, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResource::MountAs] :mount_as The mode the folder is mounted in each time the sandbox starts, as set when the…
           #
           #   @option args [String] :mount_path Where the folder is mounted in the sandbox.
           #

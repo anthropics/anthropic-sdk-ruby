@@ -56,11 +56,11 @@ module Anthropic
             #
             # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
             #
-            #   @option args [String] :amount The per-user limit the approval set, as a non-negative integer decimal string in
+            #   @option args [String] :amount The per-user limit the approval set, as a non-negative integer decimal string…
             #
             #   @option args [String] :currency ISO 4217 code of the currency of `amount` and `increase_amount`.
             #
-            #   @option args [String] :increase_amount What the approval added to the limit that stopped the member, as a non-negative
+            #   @option args [String] :increase_amount What the approval added to the limit that stopped the member, as a non-negative…
             #
             # @raise [ArgumentError]
             # @return [Anthropic::Models::Beta::Organization::SpendLimits::BetaSpendLimitIncreaseRequestDecisionResolution, Anthropic::Models::Beta::Organization::SpendLimits::BetaSpendLimitIncreaseRequestAutoApprovalResolution]

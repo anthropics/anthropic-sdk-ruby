@@ -49,7 +49,7 @@ module Anthropic
           #
           #   @param result [Anthropic::Models::Beta::Sessions::BetaManagedAgentsWorkflowRunResultCompleted, Anthropic::Models::Beta::Sessions::BetaManagedAgentsWorkflowRunResultErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsWorkflowRunResultStopped] How the run ended.
           #
-          #   @param workflow_run_id [String] Identifier of the run. The same value is on all of the run's `workflow_run.*` ev
+          #   @param workflow_run_id [String] Identifier of the run.
           #
           #   @param type [Symbol, :"workflow_run.status_ended"]
         end

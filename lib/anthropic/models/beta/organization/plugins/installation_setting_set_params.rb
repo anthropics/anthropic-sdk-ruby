@@ -50,11 +50,11 @@ module Anthropic
             #
             #   @param plugin_id [String] ID of the Plugin (prefixed `plugin_`).
             #
-            #   @param target [String] The target whose setting is written: the literal `organization` for the Plugin's
+            #   @param target [String] The target whose setting is written: the literal `organization` for the…
             #
-            #   @param installation_preference [Symbol, Anthropic::Models::Beta::Organization::Plugins::InstallationSettingSetParams::InstallationPreference] The installation setting the target is to hold for this Plugin: one of
+            #   @param installation_preference [Symbol, Anthropic::Models::Beta::Organization::Plugins::InstallationSettingSetParams::InstallationPreference] The installation setting the target is to hold for this Plugin: one of…
             #
-            #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this hea
+            #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this…
             #
             #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
 

@@ -80,13 +80,13 @@ module Anthropic
         #
         #   @param limit [Integer] The maximum number of dreams to return, from 1 to 100. Defaults to 20.
         #
-        #   @param page [String] The cursor for the page to return, taken from `next_page` in a previous response
+        #   @param page [String] The cursor for the page to return, taken from `next_page` in a previous…
         #
         #   @param statuses [Array<Symbol, Anthropic::Models::Beta::BetaDreamStatus>] Return only dreams that have one of these statuses.
         #
-        #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `dreaming-2026-04-21` in this heade
+        #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `dreaming-2026-04-21` in this…
         #
-        #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        #   @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
       end

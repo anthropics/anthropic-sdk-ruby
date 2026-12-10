@@ -31,7 +31,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaAvailableExternalStorageStatus} for
           #   more details.
           #
-          #   @param healthy [Boolean] Whether the bucket passed its latest recorded check. It can stay `true` after th
+          #   @param healthy [Boolean] Whether the bucket passed its latest recorded check.
           #
           #   @param last_checked_at [Time] When the bucket's latest recorded check ran, in RFC 3339.
           #

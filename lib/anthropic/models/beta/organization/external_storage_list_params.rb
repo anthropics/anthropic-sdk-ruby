@@ -44,7 +44,7 @@ module Anthropic
           #
           #   @param page [String, nil] Opaque cursor from a previous response's `next_page`.
           #
-          #   @param user_profile_ids [Array<String>, nil] Returns only External Storage bound to one of these user profile IDs (
+          #   @param user_profile_ids [Array<String>, nil] Returns only External Storage bound to one of these user profile IDs…
           #
           #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `efs-2026-10-01` in this header.
           #

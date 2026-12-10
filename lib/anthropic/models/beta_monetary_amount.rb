@@ -25,9 +25,9 @@ module Anthropic
       #   Some parameter documentations has been truncated, see
       #   {Anthropic::Models::BetaMonetaryAmount} for more details.
       #
-      #   @param amount [String] Amount in minor units of the currency, as an integer decimal string with no lead
+      #   @param amount [String] Amount in minor units of the currency, as an integer decimal string with no…
       #
-      #   @param currency [Symbol, Anthropic::Models::BetaCurrency] Uppercase ISO-4217 currency code. `USD` is the only currency currently supported
+      #   @param currency [Symbol, Anthropic::Models::BetaCurrency] Uppercase ISO-4217 currency code.
     end
   end
 end

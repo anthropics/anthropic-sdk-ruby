@@ -32,7 +32,7 @@ module Anthropic
           #
           #   @param provider [Anthropic::Models::Beta::Organization::BetaAnalyticsFederatedActorAWSProvider, Anthropic::Models::Beta::Organization::BetaAnalyticsFederatedActorAzureProvider, Anthropic::Models::Beta::Organization::BetaAnalyticsFederatedActorGCPProvider, Anthropic::Models::Beta::Organization::BetaAnalyticsFederatedActorOIDCProvider] The trusted provider that asserted the caller's identity.
           #
-          #   @param subject [String, nil] The provider's identifier for the caller: on `aws`, the IAM principal ARN (one r
+          #   @param subject [String, nil] The provider's identifier for the caller: on `aws`, the IAM principal ARN (one…
           #
           #   @param type [Symbol, :federated_actor]
         end

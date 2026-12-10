@@ -92,11 +92,11 @@ module Anthropic
         #
         #   @param explanation [String, nil] Human-readable explanation of the refusal.
         #
-        #   @param fallback_credit_token [String, nil] Opaque code that refunds the cache-miss cost when retrying this refused
+        #   @param fallback_credit_token [String, nil] Opaque code that refunds the cache-miss cost when retrying this refused request…
         #
-        #   @param fallback_has_prefill_claim [Boolean, nil] Whether the accompanying `fallback_credit_token` may be redeemed with the
+        #   @param fallback_has_prefill_claim [Boolean, nil] Whether the accompanying `fallback_credit_token` may be redeemed with the…
         #
-        #   @param recommended_model [String, nil] The server's suggested retry target for this refusal. Populated when a fallback
+        #   @param recommended_model [String, nil] The server's suggested retry target for this refusal.
         #
         #   @param type [Symbol, :refusal]
 

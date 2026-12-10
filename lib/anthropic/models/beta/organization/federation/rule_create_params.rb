@@ -96,23 +96,23 @@ module Anthropic
             #
             #   @param issuer_id [String] Tagged ID of the federation issuer.
             #
-            #   @param match [Anthropic::Models::Beta::Organization::Federation::BetaFederationRuleMatch] Conditions the verified JWT must satisfy for this rule to apply. At least one of
+            #   @param match [Anthropic::Models::Beta::Organization::Federation::BetaFederationRuleMatch] Conditions the verified JWT must satisfy for this rule to apply.
             #
-            #   @param name [String] Slug identifier (lowercase, digits, hyphens). Unique within the organization; a
+            #   @param name [String] Slug identifier (lowercase, digits, hyphens).
             #
-            #   @param oauth_scope [String] Space-separated OAuth scopes. OAuth callers may only set `workspace:developer` o
+            #   @param oauth_scope [String] Space-separated OAuth scopes.
             #
-            #   @param target [Anthropic::Models::Beta::Organization::Federation::BetaServiceAccountTarget] Identity that tokens minted via this rule act as. Currently always a
+            #   @param target [Anthropic::Models::Beta::Organization::Federation::BetaServiceAccountTarget] Identity that tokens minted via this rule act as.
             #
-            #   @param applies_to_all_workspaces [Boolean] When true, enable this rule for every workspace in the org (including workspaces
+            #   @param applies_to_all_workspaces [Boolean] When true, enable this rule for every workspace in the org (including…
             #
-            #   @param attributes [Hash{Symbol=>String}, nil] CEL expressions `{name: expr}` extracting named values from claims. Not yet supp
+            #   @param attributes [Hash{Symbol=>String}, nil] CEL expressions `{name: expr}` extracting named values from claims.
             #
             #   @param description [String, nil] Optional free-text description.
             #
-            #   @param token_lifetime_seconds [Integer] Lifetime in seconds for access tokens minted via this rule (60-86400). Defaults
+            #   @param token_lifetime_seconds [Integer] Lifetime in seconds for access tokens minted via this rule (60-86400).
             #
-            #   @param workspace_id [String, nil] Tagged ID of the workspace to enable this rule for. Required unless
+            #   @param workspace_id [String, nil] Tagged ID of the workspace to enable this rule for.
             #
             #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
             #

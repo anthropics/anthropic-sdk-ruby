@@ -28,7 +28,7 @@ module Anthropic
           #   Some parameter documentations has been truncated, see
           #   {Anthropic::Models::Beta::Organization::BetaPluginUserActor} for more details.
           #
-          #   @param email_address [String, nil] The member's email address; may be null, for example when they are no longer a m
+          #   @param email_address [String, nil] The member's email address; may be null, for example when they are no longer a…
           #
           #   @param user_id [String] The member's User ID.
           #

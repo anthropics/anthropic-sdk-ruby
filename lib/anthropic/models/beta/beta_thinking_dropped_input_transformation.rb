@@ -41,9 +41,9 @@ module Anthropic
         #   {Anthropic::Models::Beta::BetaThinkingDroppedInputTransformation} for more
         #   details.
         #
-        #   @param path [String] Where the removed block was in your request, as `messages.{i}.content.{j}`:
+        #   @param path [String] Where the removed block was in your request, as `messages.{i}.content.{j}`: `i`…
         #
-        #   @param reason [Symbol, Anthropic::Models::Beta::BetaThinkingDroppedInputTransformation::Reason] Which binding check removed the block: `model_binding_mismatch` — it was
+        #   @param reason [Symbol, Anthropic::Models::Beta::BetaThinkingDroppedInputTransformation::Reason] Which binding check removed the block: `model_binding_mismatch` — it was…
         #
         #   @param type [Symbol, :thinking_dropped] Always `thinking_dropped` for this entry type.
 

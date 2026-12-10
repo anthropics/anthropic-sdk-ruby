@@ -105,25 +105,25 @@ module Anthropic
         #
         #   @param id [String] Unique model identifier.
         #
-        #   @param allowed_fallback_models [Array<String>, nil] Model IDs this model accepts as `fallbacks[i].model` on the Messages API. An emp
+        #   @param allowed_fallback_models [Array<String>, nil] Model IDs this model accepts as `fallbacks[i].model` on the Messages API.
         #
-        #   @param capabilities [Anthropic::Models::Beta::BetaModelCapabilities, nil] Object mapping capability names to their support details. Keys are always presen
+        #   @param capabilities [Anthropic::Models::Beta::BetaModelCapabilities, nil] Object mapping capability names to their support details.
         #
         #   @param created_at [Time] RFC 3339 datetime string representing the time at which the model was released.
         #
-        #   @param deprecated_at [Time, nil] RFC 3339 datetime string representing the time of the model's most recent deprec
+        #   @param deprecated_at [Time, nil] RFC 3339 datetime string representing the time of the model's most recent…
         #
         #   @param display_name [String] A human-readable name for the model.
         #
         #   @param lifecycle [Symbol, Anthropic::Models::Beta::BetaModelInfo::Lifecycle] The model's current lifecycle stage.
         #
-        #   @param line [Symbol, Anthropic::Models::Beta::BetaModelLine, nil] The model line this model belongs to, such as `opus` for both Claude Opus 4.5 an
+        #   @param line [Symbol, Anthropic::Models::Beta::BetaModelLine, nil] The model line this model belongs to, such as `opus` for both Claude Opus 4.5…
         #
         #   @param max_input_tokens [Integer, nil] Maximum input context window size in tokens for this model.
         #
         #   @param max_tokens [Integer, nil] Maximum value for the `max_tokens` parameter when using this model.
         #
-        #   @param retires_at [Time, nil] RFC 3339 datetime string representing the model's currently scheduled retirement
+        #   @param retires_at [Time, nil] RFC 3339 datetime string representing the model's currently scheduled…
         #
         #   @param type [Symbol, :model] Object type.
 

@@ -118,23 +118,23 @@ module Anthropic
           #
           #   @param created_at_lte [Time] Return versions created at or before this time (inclusive).
           #
-          #   @param limit [Integer] The maximum number of versions to return per page, from 1 to 100. Defaults to 20
+          #   @param limit [Integer] The maximum number of versions to return per page, from 1 to 100.
           #
           #   @param memory_id [String] Return only versions of the memory with this ID (`mem_...`).
           #
           #   @param operation [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryVersionOperation] Return only versions that record this kind of change.
           #
-          #   @param page [String] The `next_page` value from a previous response, to get the next page. Omit it to
+          #   @param page [String] The `next_page` value from a previous response, to get the next page.
           #
           #   @param service_account_id [String] Return only versions written by the service account with this ID (`svac_...`).
           #
           #   @param session_id [String] Return only versions written by the session with this ID.
           #
-          #   @param view [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryView] Whether a `memory` or `memory_version` in the response includes its `content`. D
+          #   @param view [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryView] Whether a `memory` or `memory_version` in the response includes its `content`.
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `agent-memory-2026-07-22` or
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `agent-memory-2026-07-22` or…
           #
-          #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+          #   @param workspace_id [String] Optional header to select the Workspace for this request.
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
         end

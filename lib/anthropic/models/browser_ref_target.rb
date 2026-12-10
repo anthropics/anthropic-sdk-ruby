@@ -23,7 +23,7 @@ module Anthropic
       #   Some parameter documentations has been truncated, see
       #   {Anthropic::Models::BrowserRefTarget} for more details.
       #
-      #   @param ref [String] An element reference (e.g. "ref_7") returned by a prior `read_page` or `find` re
+      #   @param ref [String] An element reference (e.g. "ref_7") returned by a prior `read_page` or `find`…
       #
       #   @param type [Symbol, :ref]
     end

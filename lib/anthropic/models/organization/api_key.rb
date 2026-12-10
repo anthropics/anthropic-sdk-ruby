@@ -83,17 +83,17 @@ module Anthropic
         #
         #   @param created_at [Time] RFC 3339 datetime string indicating when the API Key was created.
         #
-        #   @param created_by [Anthropic::Models::Organization::APIKeyCreatedBy, nil] The ID and type of the actor that created the API key, or `null` when the
+        #   @param created_by [Anthropic::Models::Organization::APIKeyCreatedBy, nil] The ID and type of the actor that created the API key, or `null` when the…
         #
-        #   @param expires_at [Time, nil] RFC 3339 datetime string indicating when the API Key expires, or `null` if it ne
+        #   @param expires_at [Time, nil] RFC 3339 datetime string indicating when the API Key expires, or `null` if it…
         #
         #   @param name [String] Name of the API key.
         #
         #   @param partial_key_hint [String, nil] Partially redacted hint for the API key.
         #
-        #   @param principal [Anthropic::Models::Organization::APIKeyUserActor, Anthropic::Models::Organization::APIKeyServiceAccountActor, nil] The principal the API key acts as (a User or a Service Account), or `null` if th
+        #   @param principal [Anthropic::Models::Organization::APIKeyUserActor, Anthropic::Models::Organization::APIKeyServiceAccountActor, nil] The principal the API key acts as (a User or a Service Account), or `null` if…
         #
-        #   @param scope [Anthropic::Models::Organization::APIKeyOrganizationScope, Anthropic::Models::Organization::APIKeyWorkspaceScope] Where the API key belongs: its Workspace (
+        #   @param scope [Anthropic::Models::Organization::APIKeyOrganizationScope, Anthropic::Models::Organization::APIKeyWorkspaceScope] Where the API key belongs: its Workspace…
         #
         #   @param status [Symbol, Anthropic::Models::Organization::APIKey::Status] Status of the API key.
         #
@@ -189,7 +189,7 @@ module Anthropic
           #
           # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
           #
-          #   @option args [String] :workspace_id ID of the Workspace the API key belongs to, including when it is the organizatio
+          #   @option args [String] :workspace_id ID of the Workspace the API key belongs to, including when it is the…
           #
           # @raise [ArgumentError]
           # @return [Anthropic::Models::Organization::APIKeyOrganizationScope, Anthropic::Models::Organization::APIKeyWorkspaceScope]

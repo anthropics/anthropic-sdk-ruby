@@ -37,7 +37,7 @@ module Anthropic
               #
               #   @param bundle_id [String] The Bundle's identifier, starting with `capp_`.
               #
-              #   @param repositories [Array<String>] Entries of the form `owner/repo`, or `owner/*` for every repository Claude's Git
+              #   @param repositories [Array<String>] Entries of the form `owner/repo`, or `owner/*` for every repository Claude's…
               #
               #   @param type [Symbol, :bundle_repositories]
             end

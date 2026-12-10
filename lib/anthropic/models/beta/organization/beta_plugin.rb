@@ -189,25 +189,25 @@ module Anthropic
           #
           #   @param latest_version_id [String] The newest version.
           #
-          #   @param manifest_version [String, nil] The served version's manifest `version`, normalized for display, or `null` (the
+          #   @param manifest_version [String, nil] The served version's manifest `version`, normalized for display, or `null` (the…
           #
           #   @param marketplace_id [String] The ID of the plugin marketplace the Plugin lives in.
           #
-          #   @param name [String] Lowercase identifier, unique within its plugin marketplace. Fixed for an organiz
+          #   @param name [String] Lowercase identifier, unique within its plugin marketplace.
           #
-          #   @param organization_installation_preference [Symbol, Anthropic::Models::Beta::Organization::BetaPlugin::OrganizationInstallationPreference, nil] Organization-owned Plugin: the organization-wide installation setting every memb
+          #   @param organization_installation_preference [Symbol, Anthropic::Models::Beta::Organization::BetaPlugin::OrganizationInstallationPreference, nil] Organization-owned Plugin: the organization-wide installation setting every…
           #
-          #   @param organization_installation_preference_inherited [Boolean, nil] Organization-owned Plugin: true while it has no organization-wide setting of its
+          #   @param organization_installation_preference_inherited [Boolean, nil] Organization-owned Plugin: true while it has no organization-wide setting of…
           #
-          #   @param owner [Anthropic::Models::Beta::Organization::BetaPluginOwnerOrganization, Anthropic::Models::Beta::Organization::BetaPluginOwnerUser] Who owns the Plugin: the organization, or the member whose personal plugin marke
+          #   @param owner [Anthropic::Models::Beta::Organization::BetaPluginOwnerOrganization, Anthropic::Models::Beta::Organization::BetaPluginOwnerUser] Who owns the Plugin: the organization, or the member whose personal plugin…
           #
           #   @param reach [Symbol, Anthropic::Models::Beta::Organization::BetaPlugin::Reach, nil] How far the served version reaches, or `null` if it is not classified.
           #
           #   @param served_version_id [String] The version claude.ai serves to members.
           #
-          #   @param served_version_pinned [Boolean] True once the served version has been pinned, through Update Plugin or in claude
+          #   @param served_version_pinned [Boolean] True once the served version has been pinned, through Update Plugin or in…
           #
-          #   @param updated_at [Time] RFC 3339. Moves on a served-version change (including pinning an unpinned Plugin
+          #   @param updated_at [Time] RFC 3339.
           #
           #   @param type [Symbol, :plugin] Always `plugin`.
 
@@ -246,7 +246,7 @@ module Anthropic
             #
             # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
             #
-            #   @option args [String, nil] :email_address The member's email address; may be null, for example when they are no longer a m
+            #   @option args [String, nil] :email_address The member's email address; may be null, for example when they are no longer a…
             #
             #   @option args [String] :user_id The member's User ID.
             #

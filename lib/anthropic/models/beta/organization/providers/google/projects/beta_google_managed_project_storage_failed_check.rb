@@ -43,11 +43,11 @@ module Anthropic
                 #   {Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageFailedCheck}
                 #   for more details.
                 #
-                #   @param check [Symbol, Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageFailedCheck::Check] Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may
+                #   @param check [Symbol, Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageFailedCheck::Check] Which check failed, such as `label_mismatch` or `grant_mismatch`.
                 #
                 #   @param message [String] What failed and, where you can fix it, what to change.
                 #
-                #   @param role [Symbol, Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageFailedCheck::Role, nil] On a check about one of the accounts that Anthropic uses to reach the bucket, th
+                #   @param role [Symbol, Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageFailedCheck::Role, nil] On a check about one of the accounts that Anthropic uses to reach the bucket…
 
                 # Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may
                 # add values.

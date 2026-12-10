@@ -25,7 +25,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaAnalyticsSkillChatMetrics} for more
           #   details.
           #
-          #   @param distinct_conversation_skill_used_count [Integer, nil] Number of distinct conversations in which the skill was used. A skill counts as
+          #   @param distinct_conversation_skill_used_count [Integer, nil] Number of distinct conversations in which the skill was used.
         end
       end
     end

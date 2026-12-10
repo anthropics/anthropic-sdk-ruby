@@ -47,11 +47,11 @@ module Anthropic
           #
           #   @param depth [Integer] Number of work items waiting to be picked up
           #
-          #   @param oldest_queued_at [String, nil] RFC 3339 timestamp of oldest item in the work stream (includes both queued and p
+          #   @param oldest_queued_at [String, nil] RFC 3339 timestamp of oldest item in the work stream (includes both queued and…
           #
           #   @param pending [Integer] Number of work items being processed (polled but not acknowledged)
           #
-          #   @param workers_polling [Integer, nil] Number of workers that have polled for work in the last 30 seconds. Requires wor
+          #   @param workers_polling [Integer, nil] Number of workers that have polled for work in the last 30 seconds.
           #
           #   @param type [Symbol, :work_queue_stats] The type of object
         end

@@ -24,7 +24,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Sessions::BetaManagedAgentsUnknownWorkflowRunErrorObject}
           #   for more details.
           #
-          #   @param message [String] Short explanation written by the server. It never contains content from the run
+          #   @param message [String] Short explanation written by the server.
           #
           #   @param type [Symbol, :unknown_error]
         end

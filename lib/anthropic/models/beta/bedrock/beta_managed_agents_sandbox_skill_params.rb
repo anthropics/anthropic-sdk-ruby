@@ -52,11 +52,11 @@ module Anthropic
           #
           #   @option args [String] :path Absolute path of the folder. Up to 1024 printable ASCII characters, with no ".."
           #
-          #   @option args [String] :mount_path Where the folder is mounted in the sandbox: a path under `/mnt/` of letters, dig
+          #   @option args [String] :mount_path Where the folder is mounted in the sandbox: a path under `/mnt/` of letters…
           #
           #   @option args [String] :region AWS Region of the bucket, such as `us-east-1`.
           #
-          #   @option args [String] :s3_uri The S3 folder, as `s3://bucket/folder/` with one or more folder names. Up to 102
+          #   @option args [String] :s3_uri The S3 folder, as `s3://bucket/folder/` with one or more folder names.
           #
           # @raise [ArgumentError]
           # @return [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxPathSkillParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountSkillParams]

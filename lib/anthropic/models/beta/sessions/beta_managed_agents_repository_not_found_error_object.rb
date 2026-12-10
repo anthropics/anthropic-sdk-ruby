@@ -42,9 +42,9 @@ module Anthropic
           #
           #   @param message [String] Human-readable error description.
           #
-          #   @param repository_url [String, nil] URL of the repository that could not be cloned. Null when it could not be identi
+          #   @param repository_url [String, nil] URL of the repository that could not be cloned.
           #
-          #   @param retry_status [Anthropic::Models::Beta::Sessions::BetaManagedAgentsRetryStatusRetrying, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRetryStatusExhausted, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRetryStatusTerminal] What the client should do next. Always `retrying`: the session keeps running wit
+          #   @param retry_status [Anthropic::Models::Beta::Sessions::BetaManagedAgentsRetryStatusRetrying, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRetryStatusExhausted, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRetryStatusTerminal] What the client should do next.
           #
           #   @param type [Symbol, :repository_not_found_error]
 

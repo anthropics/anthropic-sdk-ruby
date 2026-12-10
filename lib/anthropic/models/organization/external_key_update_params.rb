@@ -93,7 +93,7 @@ module Anthropic
           #
           # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
           #
-          #   @option args [String] :kms_arn Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected,
+          #   @option args [String] :kms_arn Full ARN of the AWS KMS key.
           #
           #   @option args [String, nil] :region AWS region. Derived from `kms_arn` if omitted.
           #
@@ -101,9 +101,9 @@ module Anthropic
           #
           #   @option args [String] :tenant_id Azure AD tenant ID.
           #
-          #   @option args [String] :vault_uri Key Vault data-plane URI — `https://{vault-name}.vault.azure.net` or
+          #   @option args [String] :vault_uri Key Vault data-plane URI — `https://{vault-name}.vault.azure.net` or…
           #
-          #   @option args [String, nil] :client_id Azure AD application (client) ID. Omit to use Anthropic's multitenant app. Provi
+          #   @option args [String, nil] :client_id Azure AD application (client) ID. Omit to use Anthropic's multitenant app.
           #
           # @raise [ArgumentError]
           # @return [Anthropic::Models::Organization::AWSExternalKeyConfig, Anthropic::Models::Organization::GCPExternalKeyConfig, Anthropic::Models::Organization::AzureExternalKeyConfigParam]

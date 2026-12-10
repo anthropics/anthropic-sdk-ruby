@@ -20,7 +20,7 @@ module Anthropic
               #
               # @param bundle_id [String] The Bundle's identifier, starting with `capp_`.
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #
@@ -70,9 +70,9 @@ module Anthropic
               #
               # @param bundle_id [String] Path param: The Bundle's identifier, starting with `capp_`.
               #
-              # @param repositories [Array<String>, nil] Body param: The whole list, in the forms a read returns. Order and letter case a
+              # @param repositories [Array<String>, nil] Body param: The whole list, in the forms a read returns.
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #

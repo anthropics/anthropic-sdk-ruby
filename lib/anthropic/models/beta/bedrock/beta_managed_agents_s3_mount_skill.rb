@@ -40,7 +40,7 @@ module Anthropic
           #
           #   @param region [String] AWS Region of the bucket.
           #
-          #   @param s3_uri [String] The S3 folder, with exactly one trailing `/`. `{session_id}` is returned as writ
+          #   @param s3_uri [String] The S3 folder, with exactly one trailing `/`.
           #
           #   @param type [Symbol, :s3_mount]
         end

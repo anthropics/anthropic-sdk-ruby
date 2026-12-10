@@ -192,35 +192,35 @@ module Anthropic
         #
         #   @param claude_code_metrics [Anthropic::Models::Organization::AnalyticsConnectorClaudeCodeMetrics] Claude Code activity metrics for a single connector on a given day.
         #
-        #   @param connector_display_name [String, nil] Human-readable display name for rows whose `connector_name` is an opaque connect
+        #   @param connector_display_name [String, nil] Human-readable display name for rows whose `connector_name` is an opaque…
         #
-        #   @param connector_name [String] Name of the connector. Some rows carry an opaque connector id here instead of a
+        #   @param connector_name [String] Name of the connector.
         #
         #   @param cowork_metrics [Anthropic::Models::Organization::AnalyticsConnectorCoworkMetrics] Cowork activity metrics for a single connector on a given day.
         #
-        #   @param distinct_user_count [Integer] Number of distinct users who used the connector on the requested day, or, in dat
+        #   @param distinct_user_count [Integer] Number of distinct users who used the connector on the requested day, or, in…
         #
-        #   @param individual_auth_distinct_user_count [Integer, nil] Number of distinct users whose use of this connector on the requested day ran on
+        #   @param individual_auth_distinct_user_count [Integer, nil] Number of distinct users whose use of this connector on the requested day ran…
         #
-        #   @param managed_auth_distinct_user_count [Integer, nil] Number of distinct users whose use of this connector on the requested day ran on
+        #   @param managed_auth_distinct_user_count [Integer, nil] Number of distinct users whose use of this connector on the requested day ran…
         #
-        #   @param office_metrics [Anthropic::Models::Organization::AnalyticsConnectorOfficeMetrics] Office Agent activity metrics for a single connector on a given day, broken out
+        #   @param office_metrics [Anthropic::Models::Organization::AnalyticsConnectorOfficeMetrics] Office Agent activity metrics for a single connector on a given day, broken out…
         #
-        #   @param read_call_count [Integer, nil] Number of connector tool calls on the requested day whose trusted read-only anno
+        #   @param read_call_count [Integer, nil] Number of connector tool calls on the requested day whose trusted read-only…
         #
-        #   @param unclassified_call_count [Integer, nil] Number of connector tool calls on the requested day with no trusted read-only an
+        #   @param unclassified_call_count [Integer, nil] Number of connector tool calls on the requested day with no trusted read-only…
         #
-        #   @param write_call_count [Integer, nil] Number of connector tool calls on the requested day whose trusted read-only anno
+        #   @param write_call_count [Integer, nil] Number of connector tool calls on the requested day whose trusted read-only…
         #
-        #   @param chat_cowork_unified_metrics [Anthropic::Models::Organization::AnalyticsConnectorChatCoworkUnifiedMetrics, nil] Connector use recorded while members had Chat and Cowork unified (Cowork's featu
+        #   @param chat_cowork_unified_metrics [Anthropic::Models::Organization::AnalyticsConnectorChatCoworkUnifiedMetrics, nil] Connector use recorded while members had Chat and Cowork unified (Cowork's…
         #
-        #   @param product [String, nil] Product that produced this row's activity: one of `chat`, `claude_code`,
+        #   @param product [String, nil] Product that produced this row's activity: one of `chat`, `claude_code`…
         #
-        #   @param rbac_group_id [String, nil] Tagged RBAC group identifier (`rbac_group_...`), matching the spend-limits API s
+        #   @param rbac_group_id [String, nil] Tagged RBAC group identifier (`rbac_group_...`), matching the spend-limits API…
         #
-        #   @param rbac_group_name [String, nil] Resolved RBAC group display name, alongside `rbac_group_id` when name resolution
+        #   @param rbac_group_name [String, nil] Resolved RBAC group display name, alongside `rbac_group_id` when name…
         #
-        #   @param user_id [String, nil] Tagged user identifier (e.g. `user_...`). Present only when the request grouped
+        #   @param user_id [String, nil] Tagged user identifier (e.g. `user_...`).
       end
     end
   end

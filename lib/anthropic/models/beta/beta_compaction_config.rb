@@ -29,7 +29,7 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaCompactionConfig} for more details.
         #
-        #   @param instructions [String, nil] Replaces the server's default summarization prompt for this request. An empty or
+        #   @param instructions [String, nil] Replaces the server's default summarization prompt for this request.
         #
         #   @param type [Symbol, :summarize]
       end

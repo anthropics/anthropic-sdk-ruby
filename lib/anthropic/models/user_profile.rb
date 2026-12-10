@@ -109,23 +109,23 @@ module Anthropic
       #
       #   @param id [String] Unique identifier for this user profile, prefixed `uprof_`.
       #
-      #   @param access_type [Symbol, Anthropic::Models::UserProfileAccessType] How the platform uses the API for this entity: `application` (default) or
+      #   @param access_type [Symbol, Anthropic::Models::UserProfileAccessType] How the platform uses the API for this entity: `application` (default) or…
       #
       #   @param created_at [Time] When this user profile was created, in RFC 3339 format.
       #
-      #   @param enforcement_actions [Array<Anthropic::Models::UserProfileEnforcementActionRestriction, Anthropic::Models::UserProfileEnforcementActionBan>] The enforcement actions open on this profile; empty when none is open. Absent un
+      #   @param enforcement_actions [Array<Anthropic::Models::UserProfileEnforcementActionRestriction, Anthropic::Models::UserProfileEnforcementActionBan>] The enforcement actions open on this profile; empty when none is open.
       #
-      #   @param enforcement_status [Symbol, Anthropic::Models::UserProfileEnforcementStatus] Anthropic's enforcement status of this profile, from its open enforcement action
+      #   @param enforcement_status [Symbol, Anthropic::Models::UserProfileEnforcementStatus] Anthropic's enforcement status of this profile, from its open enforcement…
       #
-      #   @param external_user_details [Anthropic::Models::UserProfileExternalUserDetails] Details about the entity this profile represents, as the platform states them; n
+      #   @param external_user_details [Anthropic::Models::UserProfileExternalUserDetails] Details about the entity this profile represents, as the platform states them…
       #
-      #   @param metadata [Hash{Symbol=>String}] Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up t
+      #   @param metadata [Hash{Symbol=>String}] Arbitrary key-value metadata.
       #
-      #   @param name [String, nil] Real-world name of the entity this profile represents (company or individual). F
+      #   @param name [String, nil] Real-world name of the entity this profile represents (company or individual).
       #
-      #   @param programs [Anthropic::Models::UserProfilePrograms] The profile's standing in each Anthropic program, such as the Cyber Verification
+      #   @param programs [Anthropic::Models::UserProfilePrograms] The profile's standing in each Anthropic program, such as the Cyber…
       #
-      #   @param updated_at [Time] When this user profile was last modified, in RFC 3339 format. It normally also u
+      #   @param updated_at [Time] When this user profile was last modified, in RFC 3339 format.
       #
       #   @param type [Symbol, :user_profile] Object type. Always `user_profile`.
     end

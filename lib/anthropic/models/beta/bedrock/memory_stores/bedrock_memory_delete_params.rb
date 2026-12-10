@@ -47,9 +47,9 @@ module Anthropic
             #
             #   @param memory_id [String] The ID of the memory to delete (`mem_...`).
             #
-            #   @param expected_content_sha256 [String] Delete the memory only if its current `content_sha256` equals this value, given
+            #   @param expected_content_sha256 [String] Delete the memory only if its current `content_sha256` equals this value, given…
             #
-            #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+            #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
             #
             #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
           end

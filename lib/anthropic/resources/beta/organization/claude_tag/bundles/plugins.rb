@@ -17,7 +17,7 @@ module Anthropic
               #
               # @param bundle_id [String] The Bundle's identifier, starting with `capp_`.
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #
@@ -65,9 +65,9 @@ module Anthropic
               #
               # @param bundle_id [String] Path param: The Bundle's identifier, starting with `capp_`.
               #
-              # @param plugin_ids [Array<String>, nil] Body param: The Plugins the Bundle is to hold, which replace the whole list. Eac
+              # @param plugin_ids [Array<String>, nil] Body param: The Plugins the Bundle is to hold, which replace the whole list.
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #

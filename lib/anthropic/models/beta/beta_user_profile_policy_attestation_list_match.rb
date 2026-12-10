@@ -24,7 +24,7 @@ module Anthropic
         #   {Anthropic::Models::Beta::BetaUserProfilePolicyAttestationListMatch} for more
         #   details.
         #
-        #   @param eligibility_list_id [String] ID of the version of the attestation key's eligibility list in which the platfor
+        #   @param eligibility_list_id [String] ID of the version of the attestation key's eligibility list in which the…
         #
         #   @param type [Symbol, :list]
       end

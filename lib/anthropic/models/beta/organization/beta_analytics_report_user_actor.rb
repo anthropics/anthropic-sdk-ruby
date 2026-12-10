@@ -49,9 +49,9 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaAnalyticsReportUserActor} for more
           #   details.
           #
-          #   @param deleted [Boolean] True when the account has been deleted, or when the user is no longer a member o
+          #   @param deleted [Boolean] True when the account has been deleted, or when the user is no longer a member…
           #
-          #   @param email_address [String, nil] The user's current email address, including for users who are no longer members
+          #   @param email_address [String, nil] The user's current email address, including for users who are no longer members…
           #
           #   @param name [String, nil] The user's current full name. Null when the user has not set one.
           #

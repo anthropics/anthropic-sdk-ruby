@@ -88,11 +88,11 @@ module Anthropic
         #
         #   @param allowed_callers [Array<Symbol, Anthropic::Models::Beta::BetaResponseTool::AllowedCaller>]
         #
-        #   @param defer_loading [Boolean] If true, tool will not be included in initial system prompt. Only loaded when re
+        #   @param defer_loading [Boolean] If true, tool will not be included in initial system prompt.
         #
         #   @param description [String] Description of what this tool does.
         #
-        #   @param eager_input_streaming [Boolean, nil] Enable eager input streaming for this tool. When true, tool input parameters wil
+        #   @param eager_input_streaming [Boolean, nil] Enable eager input streaming for this tool.
         #
         #   @param input_examples [Array<Hash{Symbol=>Object}>]
         #

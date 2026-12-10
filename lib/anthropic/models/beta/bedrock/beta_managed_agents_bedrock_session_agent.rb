@@ -104,7 +104,7 @@ module Anthropic
           #
           #   @param model [Anthropic::Models::Beta::BetaManagedAgentsModelConfig] Model the agent uses.
           #
-          #   @param multiagent [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionMultiagentCoordinator, nil] Resolved multiagent orchestration configuration. Null when the agent is single-t
+          #   @param multiagent [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionMultiagentCoordinator, nil] Resolved multiagent orchestration configuration.
           #
           #   @param name [String] Human-readable name of the agent.
           #

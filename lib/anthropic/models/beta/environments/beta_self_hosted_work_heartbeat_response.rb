@@ -45,7 +45,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Environments::BetaSelfHostedWorkHeartbeatResponse} for
           #   more details.
           #
-          #   @param last_heartbeat [String] RFC 3339 timestamp of the most recent heartbeat recorded for this work item, or
+          #   @param last_heartbeat [String] RFC 3339 timestamp of the most recent heartbeat recorded for this work item, or…
           #
           #   @param lease_extended [Boolean] Whether the heartbeat succeeded in extending the lease
           #

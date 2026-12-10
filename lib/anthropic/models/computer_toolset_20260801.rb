@@ -34,7 +34,7 @@ module Anthropic
       #
       #   @param cache_control [Anthropic::Models::CacheControlEphemeral, nil] Create a cache control breakpoint at this content block.
       #
-      #   @param configs [Anthropic::Models::ComputerToolsetConfigs, nil] Sparse per-member overrides, keyed by member name. Absent, null, and {} are equi
+      #   @param configs [Anthropic::Models::ComputerToolsetConfigs, nil] Sparse per-member overrides, keyed by member name.
       #
       #   @param type [Symbol, :computer_toolset_20260801]
     end

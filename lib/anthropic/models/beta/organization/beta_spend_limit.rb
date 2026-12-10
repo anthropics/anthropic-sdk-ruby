@@ -88,19 +88,19 @@ module Anthropic
           #
           #   @param id [String] Unique tagged ID of the spend limit (`spl_...`).
           #
-          #   @param amount [String, nil] Limit amount as a non-negative integer decimal string in the minor unit of
+          #   @param amount [String, nil] Limit amount as a non-negative integer decimal string in the minor unit of…
           #
-          #   @param auto_raise [Anthropic::Models::Beta::Organization::BetaSpendLimitAutoRaise, nil] Read-only. The automatic raise on this limit, or `null` if it has none. Only a C
+          #   @param auto_raise [Anthropic::Models::Beta::Organization::BetaSpendLimitAutoRaise, nil] Read-only. The automatic raise on this limit, or `null` if it has none.
           #
           #   @param created_at [Time] RFC 3339 datetime at which the spend limit was created.
           #
           #   @param currency [String] ISO 4217 code of the organization's billing currency; the unit for `amount`.
           #
-          #   @param is_enabled [Boolean] Read-only. `false` when extra usage is switched off for this organization (
+          #   @param is_enabled [Boolean] Read-only.
           #
-          #   @param period [Symbol, Anthropic::Models::Beta::Organization::BetaSpendLimitPeriod] Length of the window the limit resets over. `amount` caps spend within each peri
+          #   @param period [Symbol, Anthropic::Models::Beta::Organization::BetaSpendLimitPeriod] Length of the window the limit resets over.
           #
-          #   @param scope [Anthropic::Models::Beta::Organization::BetaSpendLimitUserScope, Anthropic::Models::Beta::Organization::BetaSpendLimitSeatTierScope, Anthropic::Models::Beta::Organization::BetaSpendLimitRBACGroupScope, Anthropic::Models::Beta::Organization::BetaSpendLimitOrganizationServiceScope, Anthropic::Models::Beta::Organization::BetaSpendLimitOrganizationScope, Anthropic::Models::Beta::Organization::BetaSpendLimitWorkspaceScope, Anthropic::Models::Beta::Organization::BetaSpendLimitUsageTierScope] What the limit applies to. A tagged union on `type`; each variant carries the id
+          #   @param scope [Anthropic::Models::Beta::Organization::BetaSpendLimitUserScope, Anthropic::Models::Beta::Organization::BetaSpendLimitSeatTierScope, Anthropic::Models::Beta::Organization::BetaSpendLimitRBACGroupScope, Anthropic::Models::Beta::Organization::BetaSpendLimitOrganizationServiceScope, Anthropic::Models::Beta::Organization::BetaSpendLimitOrganizationScope, Anthropic::Models::Beta::Organization::BetaSpendLimitWorkspaceScope, Anthropic::Models::Beta::Organization::BetaSpendLimitUsageTierScope] What the limit applies to.
           #
           #   @param updated_at [Time] RFC 3339 datetime at which the spend limit was last modified.
           #

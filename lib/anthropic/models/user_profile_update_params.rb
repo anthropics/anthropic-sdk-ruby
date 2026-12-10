@@ -64,13 +64,13 @@ module Anthropic
       #
       #   @param access_type [Symbol, Anthropic::Models::UserProfileAccessType, nil] If present, replaces the stored access type. Omit to leave unchanged.
       #
-      #   @param external_user_details [Anthropic::Models::UserProfileExternalUserDetailsParams] Details about the entity this profile represents, as the platform states them. E
+      #   @param external_user_details [Anthropic::Models::UserProfileExternalUserDetailsParams] Details about the entity this profile represents, as the platform states them.
       #
-      #   @param metadata [Hash{Symbol=>String}] Key-value pairs to merge into the stored metadata. Keys provided overwrite exist
+      #   @param metadata [Hash{Symbol=>String}] Key-value pairs to merge into the stored metadata.
       #
-      #   @param name [String, nil] If present, replaces the stored name. Omit to leave unchanged. Maximum 255 chara
+      #   @param name [String, nil] If present, replaces the stored name. Omit to leave unchanged.
       #
-      #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+      #   @param workspace_id [String] Optional header to select the Workspace for this request.
       #
       #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
     end

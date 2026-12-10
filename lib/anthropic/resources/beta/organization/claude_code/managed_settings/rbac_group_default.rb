@@ -25,7 +25,7 @@ module Anthropic
               #
               # @overload retrieve(betas: nil, request_options: {})
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #
@@ -75,9 +75,9 @@ module Anthropic
               #
               # @overload update(settings:, betas: nil, request_options: {})
               #
-              # @param settings [Hash{Symbol=>Object}, nil] Body param: The whole settings document, a JSON object of Claude Code managed se
+              # @param settings [Hash{Symbol=>Object}, nil] Body param: The whole settings document, a JSON object of Claude Code managed…
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #

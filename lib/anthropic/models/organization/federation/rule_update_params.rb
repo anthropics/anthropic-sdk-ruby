@@ -81,19 +81,19 @@ module Anthropic
           #
           #   @param federation_rule_id [String] ID of the federation rule to update.
           #
-          #   @param applies_to_all_workspaces [Boolean, nil] When true, enables this rule for every workspace in the org (including workspace
+          #   @param applies_to_all_workspaces [Boolean, nil] When true, enables this rule for every workspace in the org (including…
           #
-          #   @param description [String, nil] Replaces the description. Omit to leave unchanged; send `null` to clear (the fie
+          #   @param description [String, nil] Replaces the description.
           #
           #   @param match [Anthropic::Models::Organization::Federation::FederationRuleMatch, nil] Replaces the entire match object. All populated matcher fields must pass.
           #
-          #   @param name [String, nil] Replaces the slug identifier (lowercase, digits, hyphens). Unique within the org
+          #   @param name [String, nil] Replaces the slug identifier (lowercase, digits, hyphens).
           #
-          #   @param oauth_scope [String, nil] Replaces the space-separated OAuth scopes granted on minted tokens. OAuth caller
+          #   @param oauth_scope [String, nil] Replaces the space-separated OAuth scopes granted on minted tokens.
           #
           #   @param target [Anthropic::Models::Organization::Federation::ServiceAccountTarget, nil] Replaces the entire target object. Currently always a `service_account` target.
           #
-          #   @param token_lifetime_seconds [Integer, nil] Replaces the lifetime in seconds for access tokens minted via this rule (60-8640
+          #   @param token_lifetime_seconds [Integer, nil] Replaces the lifetime in seconds for access tokens minted via this rule…
           #
           #   @param workspace_id [String, nil] Replaces the existing single workspace enablement (the previous one is removed).
           #

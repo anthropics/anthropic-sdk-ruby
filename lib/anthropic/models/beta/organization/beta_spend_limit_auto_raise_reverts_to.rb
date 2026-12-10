@@ -43,7 +43,7 @@ module Anthropic
           #
           # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
           #
-          #   @option args [String] :amount The per-user limit the member had before the raise, as a non-negative integer de
+          #   @option args [String] :amount The per-user limit the member had before the raise, as a non-negative integer…
           #
           # @raise [ArgumentError]
           # @return [Anthropic::Models::Beta::Organization::BetaSpendLimitAutoRaiseRevertsToAmount, Anthropic::Models::Beta::Organization::BetaSpendLimitAutoRaiseRevertsToInherited]

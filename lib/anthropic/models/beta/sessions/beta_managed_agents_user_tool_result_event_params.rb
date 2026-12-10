@@ -48,7 +48,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolResultEventParams}
           #   for more details.
           #
-          #   @param tool_use_id [String] The id of the `agent.tool_use` event this result corresponds to, which can be fo
+          #   @param tool_use_id [String] The id of the `agent.tool_use` event this result corresponds to, which can be…
           #
           #   @param content [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsImageBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsDocumentBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSearchResultBlock>] The result content returned by the tool.
           #

@@ -49,13 +49,13 @@ module Anthropic
         #
         #   @param created_by_actor_id [String, nil] Tagged ID (`user_...`/`svac_...`) of the actor who created this membership.
         #
-        #   @param implicit [Boolean, nil] True when this is the implicit default-workspace membership every service accoun
+        #   @param implicit [Boolean, nil] True when this is the implicit default-workspace membership every service…
         #
         #   @param service_account_id [String] Tagged service account ID (`svac_...`).
         #
         #   @param workspace_id [String] Tagged workspace ID (`wrkspc_...`).
         #
-        #   @param workspace_role [Symbol, Anthropic::Models::Organization::WorkspaceRole] Role of the service account in this workspace. Service accounts cannot hold the
+        #   @param workspace_role [Symbol, Anthropic::Models::Organization::WorkspaceRole] Role of the service account in this workspace.
         #
         #   @param type [Symbol, :service_account_workspace_member]
       end

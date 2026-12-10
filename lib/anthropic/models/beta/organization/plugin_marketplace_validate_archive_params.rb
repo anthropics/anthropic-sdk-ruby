@@ -31,9 +31,9 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::PluginMarketplaceValidateArchiveParams}
           #   for more details.
           #
-          #   @param archive [Pathname, StringIO, IO, String, Anthropic::FilePart] A .zip of the marketplace directory (its contents at the root, or wrapped in one
+          #   @param archive [Pathname, StringIO, IO, String, Anthropic::FilePart] A .zip of the marketplace directory (its contents at the root, or wrapped in…
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this hea
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this…
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
         end

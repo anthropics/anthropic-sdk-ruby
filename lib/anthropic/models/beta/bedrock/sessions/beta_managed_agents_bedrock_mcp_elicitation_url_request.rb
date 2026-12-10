@@ -45,9 +45,9 @@ module Anthropic
             #   {Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationURLRequest}
             #   for more details.
             #
-            #   @param message [String] Plain text from the MCP server, at most 10,000 characters. Empty when the MCP se
+            #   @param message [String] Plain text from the MCP server, at most 10,000 characters.
             #
-            #   @param url [String, nil] The link, an `https` address of at most 8,192 bytes on the host
+            #   @param url [String, nil] The link, an `https` address of at most 8,192 bytes on the host…
             #
             #   @param type [Symbol, :url]
           end

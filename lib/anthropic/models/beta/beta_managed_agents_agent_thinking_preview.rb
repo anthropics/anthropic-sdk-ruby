@@ -21,7 +21,7 @@ module Anthropic
         #   {Anthropic::Models::Beta::BetaManagedAgentsAgentThinkingPreview} for more
         #   details.
         #
-        #   @param id [String] The id the buffered agent.thinking will carry if it is emitted. Start-only — no
+        #   @param id [String] The id the buffered agent.thinking will carry if it is emitted.
         #
         #   @param type [Symbol, :"agent.thinking"]
       end

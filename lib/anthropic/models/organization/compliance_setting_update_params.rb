@@ -20,7 +20,7 @@ module Anthropic
         #   {Anthropic::Models::Organization::ComplianceSettingUpdateParams} for more
         #   details.
         #
-        #   @param state [Anthropic::Models::Organization::ComplianceSettingsStateEnabledParam, Anthropic::Models::Organization::ComplianceSettingsStateDisabledParam] Desired state. Accepts the string shorthand "enabled" or "disabled" in place of
+        #   @param state [Anthropic::Models::Organization::ComplianceSettingsStateEnabledParam, Anthropic::Models::Organization::ComplianceSettingsStateDisabledParam] Desired state.
         #
         #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
       end

@@ -95,7 +95,7 @@ module Anthropic
       #
       #   @option args [Anthropic::Models::Base64ImageSource, Anthropic::Models::URLImageSource, Anthropic::Models::FileImageSource, Anthropic::Models::Base64PDFSource, Anthropic::Models::PlainTextSource, Anthropic::Models::ContentBlockSource, Anthropic::Models::URLPDFSource, Anthropic::Models::FileDocumentSource, String] :source
       #
-      #   @option args [Anthropic::Models::ImageTransformationsParam, nil] :transformations Configures the transformations the server applies to this image before the model
+      #   @option args [Anthropic::Models::ImageTransformationsParam, nil] :transformations Configures the transformations the server applies to this image before the…
       #
       #   @option args [String, nil] :context
       #
@@ -103,11 +103,11 @@ module Anthropic
       #
       #   @option args [Array<Anthropic::Models::TextBlockParam>, String, Array<Anthropic::Models::TextBlockParam, Anthropic::Models::ImageBlockParam, Anthropic::Models::SearchResultBlockParam, Anthropic::Models::DocumentBlockParam, Anthropic::Models::ToolReferenceBlockParam, Anthropic::Models::BrowserStateBlockParam>, Anthropic::Models::WebSearchToolRequestErrorObject, Array<Anthropic::Models::WebSearchResultBlockParam>, Anthropic::Models::WebFetchToolResultErrorBlockParam, Anthropic::Models::WebFetchBlockParam, Anthropic::Models::CodeExecutionToolResultErrorParam, Anthropic::Models::CodeExecutionResultBlockParam, Anthropic::Models::EncryptedCodeExecutionResultBlockParam, Anthropic::Models::BashCodeExecutionToolResultErrorParam, Anthropic::Models::BashCodeExecutionResultBlockParam, Anthropic::Models::TextEditorCodeExecutionToolResultErrorParam, Anthropic::Models::TextEditorCodeExecutionViewResultBlockParam, Anthropic::Models::TextEditorCodeExecutionCreateResultBlockParam, Anthropic::Models::TextEditorCodeExecutionStrReplaceResultBlockParam, Anthropic::Models::ToolSearchToolResultErrorParam, Anthropic::Models::ToolSearchToolSearchResultBlockParam] :content
       #
-      #   @option args [String] :signature The `signature` value of this thinking block, exactly as returned by the API in
+      #   @option args [String] :signature The `signature` value of this thinking block, exactly as returned by the API in…
       #
       #   @option args [String] :thinking The `thinking` text of this block as returned by the API.
       #
-      #   @option args [String] :data The `data` value of this redacted thinking block, exactly as returned by the API
+      #   @option args [String] :data The `data` value of this redacted thinking block, exactly as returned by the…
       #
       #   @option args [String] :id
       #
@@ -123,7 +123,7 @@ module Anthropic
       #
       #   @option args [Boolean] :is_error
       #
-      #   @option args [Symbol, Anthropic::Models::ToolResultBlockParam::Status] :status The state of the tool call after this result. `running` keeps the call open, so
+      #   @option args [Symbol, Anthropic::Models::ToolResultBlockParam::Status] :status The state of the tool call after this result.
       #
       #   @option args [String] :file_id
       #

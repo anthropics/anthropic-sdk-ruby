@@ -41,11 +41,11 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaInferenceDataPrivacyCreateParam} for
           #   more details.
           #
-          #   @param human_review [Anthropic::Models::Beta::Organization::BetaAnthropicHumanReviewParam] Whether Anthropic's human review applies to the Workspace. `disabled` needs Anth
+          #   @param human_review [Anthropic::Models::Beta::Organization::BetaAnthropicHumanReviewParam] Whether Anthropic's human review applies to the Workspace.
           #
           #   @param safeguards_storage [Anthropic::Models::Beta::Organization::BetaInternalStorageParam, Anthropic::Models::Beta::Organization::BetaExternalStorageMemberParam] Where the data Anthropic's safeguards systems retain for the Workspace goes.
           #
-          #   @param transcripts_storage [Anthropic::Models::Beta::Organization::BetaInternalStorageParam, Anthropic::Models::Beta::Organization::BetaExternalStorageMemberParam] Where copies of the Workspace's transcripts and its cases (Anthropic's safety fi
+          #   @param transcripts_storage [Anthropic::Models::Beta::Organization::BetaInternalStorageParam, Anthropic::Models::Beta::Organization::BetaExternalStorageMemberParam] Where copies of the Workspace's transcripts and its cases (Anthropic's safety…
         end
       end
     end

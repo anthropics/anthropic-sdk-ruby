@@ -53,11 +53,11 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaAnalyticsUserActor} for more
           #   details.
           #
-          #   @param deleted [Boolean] True when the account has been deleted, or when the user is no longer a member o
+          #   @param deleted [Boolean] True when the account has been deleted, or when the user is no longer a member…
           #
-          #   @param email_address [String, nil] The user's email address, including for users who are no longer members of the o
+          #   @param email_address [String, nil] The user's email address, including for users who are no longer members of the…
           #
-          #   @param name [String, nil] The user's full name. Null when the user has not set a name. Returns
+          #   @param name [String, nil] The user's full name. Null when the user has not set a name.
           #
           #   @param user_id [String] Tagged user ID.
           #

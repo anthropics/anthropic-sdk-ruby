@@ -27,9 +27,6 @@ module Anthropic
         #   block included, and the server uses this listing for the matching `mcp_toolset`
         #   instead of asking the MCP server again.
         #
-        #   Some parameter documentations has been truncated, see
-        #   {Anthropic::Models::Beta::BetaMCPToolListingBlockParam} for more details.
-        #
         #   @param mcp_server_name [String] The name of the MCP server this listing came from, as `mcp_servers` declares it.
         #
         #   @param tools [Array<Anthropic::Models::Beta::BetaMCPToolParam>] The server's tools, exactly as the response listed them.

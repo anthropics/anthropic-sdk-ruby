@@ -24,7 +24,7 @@ module Anthropic
         #   {Anthropic::Models::Beta::BetaManagedAgentsScheduleTriggerContext} for more
         #   details.
         #
-        #   @param scheduled_at [Time] The UTC instant at which the cron expression matched in the configured timezone,
+        #   @param scheduled_at [Time] The UTC instant at which the cron expression matched in the configured…
         #
         #   @param type [Symbol, :schedule]
       end

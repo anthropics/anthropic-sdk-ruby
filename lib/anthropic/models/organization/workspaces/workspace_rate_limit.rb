@@ -59,9 +59,9 @@ module Anthropic
           #
           #   @param group [Anthropic::Models::Organization::OrganizationRateLimitModelGroup, Anthropic::Models::Organization::OrganizationRateLimitBatchGroup, Anthropic::Models::Organization::OrganizationRateLimitTokenCountGroup, Anthropic::Models::Organization::OrganizationRateLimitFilesGroup, Anthropic::Models::Organization::OrganizationRateLimitSkillsGroup, Anthropic::Models::Organization::OrganizationRateLimitWebSearchGroup] The rate-limit group this entry's limits apply to.
           #
-          #   @param limits [Array<Anthropic::Models::Organization::Workspaces::WorkspaceRateLimitValue>] The workspace's limiter values for this group. By default only the limiter types
+          #   @param limits [Array<Anthropic::Models::Organization::Workspaces::WorkspaceRateLimitValue>] The workspace's limiter values for this group.
           #
-          #   @param models [Array<String>, nil] Model names this entry's limits apply to, including aliases. `null` when
+          #   @param models [Array<String>, nil] Model names this entry's limits apply to, including aliases.
           #
           #   @param rate_limit_id [String] The `id` of the organization's RateLimit entry this entry applies to.
           #
@@ -117,9 +117,9 @@ module Anthropic
             #
             # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
             #
-            #   @option args [String] :id Opaque identifier of the rate-limit group (for example,
+            #   @option args [String] :id Opaque identifier of the rate-limit group (for example…
             #
-            #   @option args [String] :display_name Human-readable name of the model group (for example, `Claude Sonnet 4.x`). For d
+            #   @option args [String] :display_name Human-readable name of the model group (for example, `Claude Sonnet 4.x`).
             #
             # @raise [ArgumentError]
             # @return [Anthropic::Models::Organization::OrganizationRateLimitModelGroup, Anthropic::Models::Organization::OrganizationRateLimitBatchGroup, Anthropic::Models::Organization::OrganizationRateLimitTokenCountGroup, Anthropic::Models::Organization::OrganizationRateLimitFilesGroup, Anthropic::Models::Organization::OrganizationRateLimitSkillsGroup, Anthropic::Models::Organization::OrganizationRateLimitWebSearchGroup]

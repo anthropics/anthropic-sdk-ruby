@@ -22,9 +22,9 @@ module Anthropic
             #
             # @param id [String] Path param: The workspace's identifier, starting with `slws_`.
             #
-            # @param include_inherited [Boolean] Query param: When `true`, `settings` holds what applies in the workspace once th
+            # @param include_inherited [Boolean] Query param: When `true`, `settings` holds what applies in the workspace once…
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -76,7 +76,7 @@ module Anthropic
             #
             # @param settings [Anthropic::Models::Beta::Organization::BetaClaudeTagSettingsUpdate] Body param: The settings to change.
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -127,15 +127,15 @@ module Anthropic
             #
             # @overload list(include_inherited: nil, limit: nil, page: nil, slack_workspace_id: nil, betas: nil, request_options: {})
             #
-            # @param include_inherited [Boolean] Query param: When `true`, `settings` holds what applies in each workspace once t
+            # @param include_inherited [Boolean] Query param: When `true`, `settings` holds what applies in each workspace once…
             #
-            # @param limit [Integer] Query param: Number of items to return per page, between 1 and 100. Defaults to
+            # @param limit [Integer] Query param: Number of items to return per page, between 1 and 100.
             #
             # @param page [String] Query param: Opaque cursor from a previous response's `next_page`.
             #
-            # @param slack_workspace_id [String] Query param: Slack's identifier for one workspace, as in the workspace object's
+            # @param slack_workspace_id [String] Query param: Slack's identifier for one workspace, as in the workspace object's…
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #

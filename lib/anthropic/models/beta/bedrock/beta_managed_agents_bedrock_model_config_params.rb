@@ -31,7 +31,7 @@ module Anthropic
           #
           #   @param id [String] The inference profile ID of the model, such as `us.anthropic.claude-sonnet-5-5`.
           #
-          #   @param effort [Symbol, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockModelConfigParams::Effort::BetaManagedAgentsEffortLevel, Anthropic::Models::Beta::BetaManagedAgentsEffortLow, Anthropic::Models::Beta::BetaManagedAgentsEffortMedium, Anthropic::Models::Beta::BetaManagedAgentsEffortHigh, Anthropic::Models::Beta::BetaManagedAgentsEffortXhigh, Anthropic::Models::Beta::BetaManagedAgentsEffortMax, nil] How hard Claude works on each inference call. Accepts a bare level string (
+          #   @param effort [Symbol, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockModelConfigParams::Effort::BetaManagedAgentsEffortLevel, Anthropic::Models::Beta::BetaManagedAgentsEffortLow, Anthropic::Models::Beta::BetaManagedAgentsEffortMedium, Anthropic::Models::Beta::BetaManagedAgentsEffortHigh, Anthropic::Models::Beta::BetaManagedAgentsEffortXhigh, Anthropic::Models::Beta::BetaManagedAgentsEffortMax, nil] How hard Claude works on each inference call.
 
           # How hard Claude works on each inference call. Accepts a bare level string
           # (`"high"`) or `{"type": "high"}`. When omitted, the model's default level

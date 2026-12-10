@@ -34,9 +34,9 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaUserProfilePrograms} for more details.
         #
-        #   @param cyber [Anthropic::Models::Beta::BetaUserProfileCyberProgram, nil] The profile's standing in the Cyber Verification Program. `null` when the profil
+        #   @param cyber [Anthropic::Models::Beta::BetaUserProfileCyberProgram, nil] The profile's standing in the Cyber Verification Program.
         #
-        #   @param efs [Anthropic::Models::Beta::BetaUserProfileEfsProgram, nil] The profile's standing in Enterprise Frontier Safeguards. `null` unless the plat
+        #   @param efs [Anthropic::Models::Beta::BetaUserProfileEfsProgram, nil] The profile's standing in Enterprise Frontier Safeguards.
       end
     end
 

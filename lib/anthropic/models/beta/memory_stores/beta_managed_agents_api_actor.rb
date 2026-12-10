@@ -25,7 +25,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsAPIActor} for more
           #   details.
           #
-          #   @param api_key_id [String] ID of the API key (an `apikey_...` value). This identifies the key, not the secr
+          #   @param api_key_id [String] ID of the API key (an `apikey_...` value).
           #
           #   @param type [Symbol, :api_actor]
         end

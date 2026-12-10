@@ -98,19 +98,19 @@ module Anthropic
           #
           #   @param created_at [Time] RFC 3339.
           #
-          #   @param default_installation_preference [Symbol, Anthropic::Models::Beta::Organization::BetaPluginMarketplace::DefaultInstallationPreference, nil] Organization plugin marketplace: the organization-wide setting every Plugin in i
+          #   @param default_installation_preference [Symbol, Anthropic::Models::Beta::Organization::BetaPluginMarketplace::DefaultInstallationPreference, nil] Organization plugin marketplace: the organization-wide setting every Plugin in…
           #
-          #   @param last_sync_ended_at [Time, nil] RFC 3339. When the most recent synchronization attempt to finish did so, whateve
+          #   @param last_sync_ended_at [Time, nil] RFC 3339.
           #
-          #   @param last_sync_read_sha [String, nil] The commit the last synchronization attempt that reached the repository read, wh
+          #   @param last_sync_read_sha [String, nil] The commit the last synchronization attempt that reached the repository read…
           #
           #   @param name [String] Fixed for the plugin marketplace's lifetime.
           #
           #   @param owner [Anthropic::Models::Beta::Organization::BetaPluginOwnerOrganization, Anthropic::Models::Beta::Organization::BetaPluginOwnerUser] The organization, or the member whose personal plugin marketplace it is.
           #
-          #   @param source [Symbol, Anthropic::Models::Beta::Organization::BetaPluginMarketplace::Source] Where the plugin marketplace's Plugins come from: `manual` when they are uploade
+          #   @param source [Symbol, Anthropic::Models::Beta::Organization::BetaPluginMarketplace::Source] Where the plugin marketplace's Plugins come from: `manual` when they are…
           #
-          #   @param sync_status [Symbol, Anthropic::Models::Beta::Organization::BetaPluginMarketplace::SyncStatus, nil] Outcome of the plugin marketplace's most recent synchronization: one of
+          #   @param sync_status [Symbol, Anthropic::Models::Beta::Organization::BetaPluginMarketplace::SyncStatus, nil] Outcome of the plugin marketplace's most recent synchronization: one of…
           #
           #   @param type [Symbol, :plugin_marketplace] Always `plugin_marketplace`.
 

@@ -68,7 +68,7 @@ module Anthropic
         #
         #   @param id [String] Unique identifier for this event.
         #
-        #   @param tool_use_id [String] The id of the `agent.tool_use` event this result corresponds to, which can be fo
+        #   @param tool_use_id [String] The id of the `agent.tool_use` event this result corresponds to, which can be…
         #
         #   @param content [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsImageBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsDocumentBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSearchResultBlock>] The result content returned by the tool.
         #
@@ -76,7 +76,7 @@ module Anthropic
         #
         #   @param processed_at [Time, nil] Timestamp when this result was processed.
         #
-        #   @param session_thread_id [String, nil] Set by the server to the subagent thread this result was routed to. Omitted when
+        #   @param session_thread_id [String, nil] Set by the server to the subagent thread this result was routed to.
         #
         #   @param type [Symbol, :"user.tool_result"]
 

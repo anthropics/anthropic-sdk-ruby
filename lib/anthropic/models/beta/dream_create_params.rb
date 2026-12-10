@@ -68,17 +68,17 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::DreamCreateParams} for more details.
         #
-        #   @param inputs [Array<Anthropic::Models::Beta::BetaDreamMemoryStoreInput, Anthropic::Models::Beta::BetaDreamSessionsInput>] The memory store and sessions for the dream to read, as exactly one
+        #   @param inputs [Array<Anthropic::Models::Beta::BetaDreamMemoryStoreInput, Anthropic::Models::Beta::BetaDreamSessionsInput>] The memory store and sessions for the dream to read, as exactly one…
         #
-        #   @param model [Anthropic::Models::Beta::BetaDreamModelConfigParam, String] The model that runs a dream, given as a model ID or as an object with `id` and
+        #   @param model [Anthropic::Models::Beta::BetaDreamModelConfigParam, String] The model that runs a dream, given as a model ID or as an object with `id` and…
         #
-        #   @param instructions [String, nil] Guidance that steers how the dream reads the sessions and organizes the output m
+        #   @param instructions [String, nil] Guidance that steers how the dream reads the sessions and organizes the output…
         #
-        #   @param output_behavior [Anthropic::Models::Beta::BetaOutputBehaviorCreateNew, Anthropic::Models::Beta::BetaOutputBehaviorUpdateExisting] Which memory store a dream writes its result to. Defaults to `create_new` when l
+        #   @param output_behavior [Anthropic::Models::Beta::BetaOutputBehaviorCreateNew, Anthropic::Models::Beta::BetaOutputBehaviorUpdateExisting] Which memory store a dream writes its result to.
         #
-        #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `dreaming-2026-04-21` in this heade
+        #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `dreaming-2026-04-21` in this…
         #
-        #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        #   @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
 

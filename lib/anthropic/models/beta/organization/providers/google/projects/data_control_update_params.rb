@@ -52,11 +52,11 @@ module Anthropic
                 #
                 #   @param project_number [String] The Google Cloud project's number, such as `123456789012`, not its project ID.
                 #
-                #   @param cmek [Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKDisabledParams, Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKEnabledParams] The customer-managed encryption key control. Leave it out to keep the control as
+                #   @param cmek [Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKDisabledParams, Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKEnabledParams] The customer-managed encryption key control.
                 #
-                #   @param storage [Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageDisabledParams, Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageEnabledParams] The customer-owned storage control. Leave it out to keep the control as it is. S
+                #   @param storage [Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageDisabledParams, Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageEnabledParams] The customer-owned storage control. Leave it out to keep the control as it is.
                 #
-                #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+                #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
                 #
                 #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
               end

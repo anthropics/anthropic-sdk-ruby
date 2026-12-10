@@ -50,11 +50,11 @@ module Anthropic
           #
           #   @param skill_id [String] Unique identifier for the skill.
           #
-          #   @param version [String] Identifies the skill version: a version ID, or the literal `latest` for the skil
+          #   @param version [String] Identifies the skill version: a version ID, or the literal `latest` for the…
           #
           #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
           #
-          #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+          #   @param workspace_id [String] Optional header to select the Workspace for this request.
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
         end

@@ -45,7 +45,7 @@ module Anthropic
         #
         #   @param url [String] Github URL of the repository
         #
-        #   @param authorization_token [String] GitHub authorization token used to clone the repository. Required for private re
+        #   @param authorization_token [String] GitHub authorization token used to clone the repository.
         #
         #   @param checkout [Anthropic::Models::Beta::BetaManagedAgentsBranchCheckout, Anthropic::Models::Beta::BetaManagedAgentsCommitCheckout, nil] Branch or commit to check out. Defaults to the repository's default branch.
         #

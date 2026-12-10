@@ -43,7 +43,7 @@ module Anthropic
           #
           #   @param service_account_id [String] ID of the service account to update.
           #
-          #   @param description [String, nil] Replaces the description. Omit to leave unchanged; send `null` to clear (the fie
+          #   @param description [String, nil] Replaces the description.
           #
           #   @param organization_role [Symbol, Anthropic::Models::Beta::Organization::ServiceAccountUpdateParams::OrganizationRole, nil] Replaces the org-level role. Omit or send `null` to leave unchanged.
           #

@@ -23,7 +23,7 @@ module Anthropic
         #   {Anthropic::Models::Beta::BetaManagedAgentsAWSRoleExecutionIdentityParams} for
         #   more details.
         #
-        #   @param role_arn [String] The IAM role's ARN, e.g. "arn:aws:iam::123456789012:role/my-agent-runner". Maxim
+        #   @param role_arn [String] The IAM role's ARN, e.g. "arn:aws:iam::123456789012:role/my-agent-runner".
         #
         #   @param type [Symbol, :aws_role]
       end

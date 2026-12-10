@@ -46,9 +46,9 @@ module Anthropic
           #
           #   @param result [Symbol, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEventParams::Result] The confirmation result: 'allow' or 'deny'.
           #
-          #   @param tool_use_id [String] The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use`
+          #   @param tool_use_id [String] The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use`…
           #
-          #   @param deny_message [String, nil] Optional message providing context for a 'deny' decision. Only allowed when resu
+          #   @param deny_message [String, nil] Optional message providing context for a 'deny' decision.
           #
           #   @param type [Symbol, :"user.tool_confirmation"]
 

@@ -27,7 +27,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Vaults::BetaManagedAgentsLimitedCredentialNetworkingResponse}
           #   for more details.
           #
-          #   @param allowed_hosts [Array<String>] The destination hosts of the outbound requests that the credential's secret is s
+          #   @param allowed_hosts [Array<String>] The destination hosts of the outbound requests that the credential's secret is…
           #
           #   @param type [Symbol, :limited]
         end

@@ -155,31 +155,31 @@ module Anthropic
           #
           #   @param amount [String] Amount (post-discount, pre-credit) in fractional cents.
           #
-          #   @param claude_tag_category [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsClaudeTagCategory, nil] Claude Tag (Claude in Slack) spend category: `engaged` (a person addressed Claud
+          #   @param claude_tag_category [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsClaudeTagCategory, nil] Claude Tag (Claude in Slack) spend category: `engaged` (a person addressed…
           #
-          #   @param claude_tag_user_id [String, nil] Slack user ID (for example `U0123ABCDEF`) of the member the Claude Tag (Claude i
+          #   @param claude_tag_user_id [String, nil] Slack user ID (for example `U0123ABCDEF`) of the member the Claude Tag (Claude…
           #
-          #   @param context_window [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsContextWindow, nil] Context-window pricing tier of the usage or cost. Null unless `context_window` i
+          #   @param context_window [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsContextWindow, nil] Context-window pricing tier of the usage or cost.
           #
-          #   @param cost_type [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsCostType, nil] Cost component when `group_by[]=cost_type`; null otherwise (amount is the combin
+          #   @param cost_type [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsCostType, nil] Cost component when `group_by[]=cost_type`; null otherwise (amount is the…
           #
           #   @param currency [String] Currency code for the cost amount. Currently always `"USD"`.
           #
-          #   @param inference_geo [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsCostBucketedResult::InferenceGeo, nil] Inference region of the usage or cost. Null unless `inference_geo` is in
+          #   @param inference_geo [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsCostBucketedResult::InferenceGeo, nil] Inference region of the usage or cost.
           #
           #   @param list_amount [String] List-price amount (pre-discount) in fractional cents.
           #
-          #   @param model [String, nil] Model that produced the usage or cost, as a model name in the form the
+          #   @param model [String, nil] Model that produced the usage or cost, as a model name in the form the…
           #
-          #   @param product [String, nil] Product surface that produced the usage or cost. Null unless product is in
+          #   @param product [String, nil] Product surface that produced the usage or cost.
           #
-          #   @param rbac_group_id [String, nil] RBAC group (team) the usage is attributed to, in the public tagged
+          #   @param rbac_group_id [String, nil] RBAC group (team) the usage is attributed to, in the public tagged…
           #
-          #   @param requests [Integer, nil] Number of API requests in this row's scope. Null when `group_by` includes
+          #   @param requests [Integer, nil] Number of API requests in this row's scope.
           #
-          #   @param slack_channel_id [String, nil] Slack channel the usage originated from. Populated only when `slack_channel_id`
+          #   @param slack_channel_id [String, nil] Slack channel the usage originated from.
           #
-          #   @param speed [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsCostBucketedResult::Speed, nil] Inference speed mode of the usage or cost: `fast` or `standard`. Null unless
+          #   @param speed [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsCostBucketedResult::Speed, nil] Inference speed mode of the usage or cost: `fast` or `standard`.
           #
           #   @param token_type [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsTokenType, nil] Token type when `group_by[]=token_type` and `cost_type=tokens`; null otherwise.
 

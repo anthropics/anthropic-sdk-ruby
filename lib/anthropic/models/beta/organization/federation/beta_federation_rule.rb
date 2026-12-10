@@ -153,13 +153,13 @@ module Anthropic
             #
             #   @param id [String] Tagged ID of the federation rule.
             #
-            #   @param applies_to_all_workspaces [Boolean] When true, this rule is enabled for every workspace in the org (including ones c
+            #   @param applies_to_all_workspaces [Boolean] When true, this rule is enabled for every workspace in the org (including ones…
             #
             #   @param archived_at [Time, nil] If set, this rule is archived and rejects token exchange.
             #
             #   @param archived_by_actor_id [String, nil] Tagged ID (`user_`/`svac_`) of the actor that archived this rule.
             #
-            #   @param attributes [Hash{Symbol=>String}, nil] CEL expressions extracting named values from claims. Not yet supported; always n
+            #   @param attributes [Hash{Symbol=>String}, nil] CEL expressions extracting named values from claims.
             #
             #   @param created_at [Time] When this rule was created.
             #
@@ -171,23 +171,23 @@ module Anthropic
             #
             #   @param issuer_name [String, nil] Issuer's display name at read time.
             #
-            #   @param match [Anthropic::Models::Beta::Organization::Federation::BetaFederationRuleMatch] Conditions the verified JWT must satisfy for this rule to apply. All populated m
+            #   @param match [Anthropic::Models::Beta::Organization::Federation::BetaFederationRuleMatch] Conditions the verified JWT must satisfy for this rule to apply.
             #
             #   @param name [String] Admin-chosen slug identifier.
             #
             #   @param oauth_scope [String] Space-separated OAuth scopes granted on the minted token.
             #
-            #   @param target [Anthropic::Models::Beta::Organization::Federation::BetaServiceAccountTarget] What this rule targets. Check `type` before reading the other fields. Tokens min
+            #   @param target [Anthropic::Models::Beta::Organization::Federation::BetaServiceAccountTarget] What this rule targets. Check `type` before reading the other fields.
             #
-            #   @param token_lifetime_seconds [Integer] Lifetime in seconds of access tokens minted via this rule. Minted tokens are cap
+            #   @param token_lifetime_seconds [Integer] Lifetime in seconds of access tokens minted via this rule.
             #
             #   @param updated_at [Time] When this rule was last updated.
             #
             #   @param updated_by_actor_id [String, nil] Tagged ID (`user_`/`svac_`) of the actor that last updated this rule.
             #
-            #   @param workspace_id [String, nil] Legacy single-workspace binding. Prefer `workspace_ids` and the
+            #   @param workspace_id [String, nil] Legacy single-workspace binding.
             #
-            #   @param workspace_ids [Array<String>] Tagged IDs of the workspaces this rule is enabled for. May be empty for older ru
+            #   @param workspace_ids [Array<String>] Tagged IDs of the workspaces this rule is enabled for.
             #
             #   @param type [Symbol, :federation_rule]
           end

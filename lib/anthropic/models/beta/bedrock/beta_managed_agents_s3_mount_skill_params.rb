@@ -54,11 +54,11 @@ module Anthropic
           #   {Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountSkillParams} for more
           #   details.
           #
-          #   @param mount_path [String] Where the folder is mounted in the sandbox: a path under `/mnt/` of letters, dig
+          #   @param mount_path [String] Where the folder is mounted in the sandbox: a path under `/mnt/` of letters…
           #
           #   @param region [String] AWS Region of the bucket, such as `us-east-1`.
           #
-          #   @param s3_uri [String] The S3 folder, as `s3://bucket/folder/` with one or more folder names. Up to 102
+          #   @param s3_uri [String] The S3 folder, as `s3://bucket/folder/` with one or more folder names.
           #
           #   @param type [Symbol, :s3_mount]
         end

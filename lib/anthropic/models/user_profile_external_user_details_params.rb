@@ -61,19 +61,19 @@ module Anthropic
       #   Some parameter documentations has been truncated, see
       #   {Anthropic::Models::UserProfileExternalUserDetailsParams} for more details.
       #
-      #   @param account_status [Symbol, Anthropic::Models::UserProfileExternalUserAccountStatus, nil] The status of the entity's account on the platform: `active`, `suspended` or
+      #   @param account_status [Symbol, Anthropic::Models::UserProfileExternalUserAccountStatus, nil] The status of the entity's account on the platform: `active`, `suspended` or…
       #
-      #   @param country [String, nil] The country of the entity (not of the platform), as the platform determines it:
+      #   @param country [String, nil] The country of the entity (not of the platform), as the platform determines it…
       #
-      #   @param email_hash [String, nil] A hash of the entity's email address, computed by the platform. Anthropic treats
+      #   @param email_hash [String, nil] A hash of the entity's email address, computed by the platform.
       #
-      #   @param entity_type [Symbol, Anthropic::Models::UserProfileExternalUserEntityType, nil] What kind of entity the profile represents: `individual`, `business`,
+      #   @param entity_type [Symbol, Anthropic::Models::UserProfileExternalUserEntityType, nil] What kind of entity the profile represents: `individual`, `business`…
       #
-      #   @param name_hash [String, nil] A hash of the entity's name, computed by the platform. Anthropic treats it as an
+      #   @param name_hash [String, nil] A hash of the entity's name, computed by the platform.
       #
-      #   @param onboarded_at [Time] When the entity opened its account with the platform, in RFC 3339 format: for an
+      #   @param onboarded_at [Time] When the entity opened its account with the platform, in RFC 3339 format: for…
       #
-      #   @param reference_id [String, nil] The platform's own reference for the entity, for example the key of the end-user
+      #   @param reference_id [String, nil] The platform's own reference for the entity, for example the key of the…
     end
   end
 end

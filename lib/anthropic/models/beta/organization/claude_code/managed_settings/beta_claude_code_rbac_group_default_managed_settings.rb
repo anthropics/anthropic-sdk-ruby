@@ -36,9 +36,9 @@ module Anthropic
               #   {Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupDefaultManagedSettings}
               #   for more details.
               #
-              #   @param settings [Hash{Symbol=>Object}, nil] The default settings document, or `null` if none are set or the document can no
+              #   @param settings [Hash{Symbol=>Object}, nil] The default settings document, or `null` if none are set or the document can no…
               #
-              #   @param updated_at [Time, nil] When the default settings last changed, in RFC 3339 format, or `null` if none ar
+              #   @param updated_at [Time, nil] When the default settings last changed, in RFC 3339 format, or `null` if none…
               #
               #   @param type [Symbol, :claude_code_rbac_group_default_managed_settings] Always `claude_code_rbac_group_default_managed_settings`.
             end

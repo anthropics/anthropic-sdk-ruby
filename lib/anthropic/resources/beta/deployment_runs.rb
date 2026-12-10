@@ -13,9 +13,9 @@ module Anthropic
         #
         # @param deployment_run_id [String] Unique identifier of the deployment run.
         #
-        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
         #
-        # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        # @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -53,19 +53,19 @@ module Anthropic
         #
         # @param created_at_lte [Time] Query param: Return runs created at or before this time (inclusive).
         #
-        # @param deployment_id [String] Query param: Filter to a specific deployment. Omit to list across all deployment
+        # @param deployment_id [String] Query param: Filter to a specific deployment.
         #
-        # @param has_error [Boolean] Query param: Filter: true for runs with non-null `error`, false for runs with no
+        # @param has_error [Boolean] Query param: Filter: true for runs with non-null `error`, false for runs with…
         #
         # @param limit [Integer] Query param: Maximum results per page. Default 20, maximum 1000.
         #
-        # @param page [String] Query param: Opaque pagination cursor. Pass `next_page` from the previous respon
+        # @param page [String] Query param: Opaque pagination cursor.
         #
         # @param trigger_type [Symbol, Anthropic::Models::Beta::BetaManagedAgentsTriggerType] Query param: Filter runs by what triggered them. Omit to return all runs.
         #
-        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #

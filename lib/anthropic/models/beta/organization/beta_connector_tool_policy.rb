@@ -28,7 +28,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaConnectorToolPolicy} for more
           #   details.
           #
-          #   @param max_permission [Symbol, Anthropic::Models::Beta::Organization::BetaConnectorToolPolicy::MaxPermission] The most a member may choose for the tool: `allow` (Claude calls it without aski
+          #   @param max_permission [Symbol, Anthropic::Models::Beta::Organization::BetaConnectorToolPolicy::MaxPermission] The most a member may choose for the tool: `allow` (Claude calls it without…
           #
           #   @param tool_name [String] The tool's name, or `*` for the connector-wide default.
 

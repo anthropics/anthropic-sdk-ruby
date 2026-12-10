@@ -48,13 +48,13 @@ module Anthropic
           #   {Anthropic::Models::Beta::Sessions::BetaManagedAgentsFileNotFoundErrorObject}
           #   for more details.
           #
-          #   @param content_index [Integer, nil] The block's zero-based position in that event's `content`. Null when the positio
+          #   @param content_index [Integer, nil] The block's zero-based position in that event's `content`.
           #
-          #   @param event_id [String, nil] The `id` of the event whose `content` holds the block. Null when the event is no
+          #   @param event_id [String, nil] The `id` of the event whose `content` holds the block.
           #
           #   @param message [String] Human-readable error description.
           #
-          #   @param retry_status [Anthropic::Models::Beta::Sessions::BetaManagedAgentsRetryStatusRetrying, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRetryStatusExhausted, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRetryStatusTerminal] What the client should do next. Always `retrying`: the session keeps running wit
+          #   @param retry_status [Anthropic::Models::Beta::Sessions::BetaManagedAgentsRetryStatusRetrying, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRetryStatusExhausted, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRetryStatusTerminal] What the client should do next.
           #
           #   @param type [Symbol, :file_not_found_error]
 

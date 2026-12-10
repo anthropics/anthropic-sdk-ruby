@@ -16,11 +16,11 @@ module Anthropic
               #
               # @overload retrieve(user_profile_id, betas: nil, workspace_id: nil, request_options: {})
               #
-              # @param user_profile_id [String] The ID of the user profile whose Google-managed data controls to retrieve (
+              # @param user_profile_id [String] The ID of the user profile whose Google-managed data controls to retrieve…
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
               #
-              # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+              # @param workspace_id [String] Optional header to select the Workspace for this request.
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #
@@ -62,15 +62,15 @@ module Anthropic
               #
               # @overload update(user_profile_id, cmek: nil, storage: nil, betas: nil, workspace_id: nil, request_options: {})
               #
-              # @param user_profile_id [String] Path param: The ID of the user profile whose Google-managed data controls to upd
+              # @param user_profile_id [String] Path param: The ID of the user profile whose Google-managed data controls to…
               #
-              # @param cmek [Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKDisabledParams, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKEnabledParams] Body param: The customer-managed encryption key control. Leave it out to keep th
+              # @param cmek [Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKDisabledParams, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKEnabledParams] Body param: The customer-managed encryption key control.
               #
-              # @param storage [Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageDisabledParams, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageEnabledParams] Body param: The customer-owned storage control. Leave it out to keep the control
+              # @param storage [Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageDisabledParams, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageEnabledParams] Body param: The customer-owned storage control.
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
               #
-              # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+              # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #

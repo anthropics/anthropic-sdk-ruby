@@ -75,15 +75,15 @@ module Anthropic
             #   {Anthropic::Models::Beta::Organization::Analytics::ArtifactListParams} for more
             #   details.
             #
-            #   @param date [Date] UTC date in YYYY-MM-DD format. The day to get artifact activity for. Data is typ
+            #   @param date [Date] UTC date in YYYY-MM-DD format. The day to get artifact activity for.
             #
-            #   @param filter [Array<String>, nil] Filters as `dimension:value`, e.g. `filter[]=rbac_group_id:{id}`. Repeat the par
+            #   @param filter [Array<String>, nil] Filters as `dimension:value`, e.g. `filter[]=rbac_group_id:{id}`.
             #
             #   @param group_by [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsArtifactGroupBy>, nil] Dimensions to break results out by: `product`, `user_id` and/or `rbac_group_id`.
             #
-            #   @param limit [Integer, nil] Maximum rows to return (1-1000, default 100). The ungrouped artifact-type cube i
+            #   @param limit [Integer, nil] Maximum rows to return (1-1000, default 100).
             #
-            #   @param page [String, nil] Opaque cursor from a previous response's `next_page` field. Only valid with
+            #   @param page [String, nil] Opaque cursor from a previous response's `next_page` field.
             #
             #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
           end

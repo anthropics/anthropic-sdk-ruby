@@ -25,7 +25,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Sessions::BetaManagedAgentsMaxWorkflowRunsWorkflowRunErrorObject}
           #   for more details.
           #
-          #   @param message [String] Short explanation written by the server. It never contains content from the run
+          #   @param message [String] Short explanation written by the server.
           #
           #   @param type [Symbol, :max_workflow_runs_error]
         end

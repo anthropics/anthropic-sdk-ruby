@@ -114,15 +114,15 @@ module Anthropic
             #
             #   @param created_by [Anthropic::Models::Beta::Organization::BetaPluginUserActor, Anthropic::Models::Beta::Organization::BetaPluginAPIActor, nil] Who uploaded this version; null when not recorded.
             #
-            #   @param description [String, nil] The manifest's description; null when it declares none. The value can be longer
+            #   @param description [String, nil] The manifest's description; null when it declares none.
             #
             #   @param display_name [String, nil] The manifest's display name; null when it declares none.
             #
-            #   @param manifest_version [String, nil] The manifest's `version`, normalized for display: one leading `v` or `V` is drop
+            #   @param manifest_version [String, nil] The manifest's `version`, normalized for display: one leading `v` or `V` is…
             #
             #   @param plugin_id [String] The Plugin's ID.
             #
-            #   @param reach [Symbol, Anthropic::Models::Beta::Organization::Plugins::BetaPluginVersion::Reach, nil] How far the version reaches: `remote`, `privileged`, `contained`, or `null`, as
+            #   @param reach [Symbol, Anthropic::Models::Beta::Organization::Plugins::BetaPluginVersion::Reach, nil] How far the version reaches: `remote`, `privileged`, `contained`, or `null`, as…
             #
             #   @param release_notes [String, nil] As supplied with the upload; null when none were supplied.
             #
@@ -164,7 +164,7 @@ module Anthropic
               #
               # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
               #
-              #   @option args [String, nil] :email_address The member's email address; may be null, for example when they are no longer a m
+              #   @option args [String, nil] :email_address The member's email address; may be null, for example when they are no longer a…
               #
               #   @option args [String] :user_id The member's User ID.
               #

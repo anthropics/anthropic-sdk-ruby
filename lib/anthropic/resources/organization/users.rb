@@ -66,15 +66,15 @@ module Anthropic
         #
         # @overload list(after_id: nil, before_id: nil, email: nil, limit: nil, roles: nil, request_options: {})
         #
-        # @param after_id [String] ID of the object to use as a cursor for pagination. When provided, returns the p
+        # @param after_id [String] ID of the object to use as a cursor for pagination.
         #
-        # @param before_id [String] ID of the object to use as a cursor for pagination. When provided, returns the p
+        # @param before_id [String] ID of the object to use as a cursor for pagination.
         #
         # @param email [String] Filter by user email.
         #
         # @param limit [Integer] Number of items to return per page.
         #
-        # @param roles [Array<String>] Filter to items whose `role` equals one of the supplied values. Repeatable; valu
+        # @param roles [Array<String>] Filter to items whose `role` equals one of the supplied values.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #

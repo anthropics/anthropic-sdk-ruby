@@ -68,7 +68,7 @@ module Anthropic
         #
         #   @param signature [String, nil] The block's signature as returned, to be sent back verbatim
         #
-        #   @param tool_changes [Array<Anthropic::Models::Beta::BetaRequestToolAdditionBlock, Anthropic::Models::Beta::BetaRequestToolRemovalBlock>, nil] The tool changes of the compacted range, as the server returned them on this blo
+        #   @param tool_changes [Array<Anthropic::Models::Beta::BetaRequestToolAdditionBlock, Anthropic::Models::Beta::BetaRequestToolRemovalBlock>, nil] The tool changes of the compacted range, as the server returned them on this…
         #
         #   @param type [Symbol, :compaction]
 

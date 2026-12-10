@@ -45,7 +45,7 @@ module Anthropic
         #
         #   @option args [Integer] :y_ Pixels from the top edge of the viewport.
         #
-        #   @option args [String] :ref An element reference (e.g. "ref_7") returned by a prior `read_page` or `find` re
+        #   @option args [String] :ref An element reference (e.g. "ref_7") returned by a prior `read_page` or `find`…
         #
         # @raise [ArgumentError]
         # @return [Anthropic::Models::Beta::BetaBrowserCoordinateTarget, Anthropic::Models::Beta::BetaBrowserRefTarget]

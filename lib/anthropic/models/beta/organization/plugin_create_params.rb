@@ -48,13 +48,13 @@ module Anthropic
           #   Some parameter documentations has been truncated, see
           #   {Anthropic::Models::Beta::Organization::PluginCreateParams} for more details.
           #
-          #   @param files [Array<Pathname, StringIO, IO, String, Anthropic::FilePart>] The version's files: one part per file, the part's filename being the file's pat
+          #   @param files [Array<Pathname, StringIO, IO, String, Anthropic::FilePart>] The version's files: one part per file, the part's filename being the file's…
           #
-          #   @param marketplace_id [String] ID of the organization-owned plugin marketplace to create the Plugin in (prefixe
+          #   @param marketplace_id [String] ID of the organization-owned plugin marketplace to create the Plugin in…
           #
-          #   @param release_notes [String] Release notes stored with the version and shown in its version history in claude
+          #   @param release_notes [String] Release notes stored with the version and shown in its version history in…
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this hea
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this…
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
         end

@@ -18,7 +18,7 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaUserProfileEfsFeature} for more details.
         #
-        #   @param status [Symbol, Anthropic::Models::Beta::BetaUserProfileEfsFeature::Status] `active` when Anthropic has approved the entity the profile represents to use th
+        #   @param status [Symbol, Anthropic::Models::Beta::BetaUserProfileEfsFeature::Status] `active` when Anthropic has approved the entity the profile represents to use…
 
         # `active` when Anthropic has approved the entity the profile represents to use
         # the feature, otherwise `inactive`. `active` does not mean that the feature is

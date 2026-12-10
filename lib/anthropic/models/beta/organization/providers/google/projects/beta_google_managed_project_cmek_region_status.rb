@@ -69,11 +69,11 @@ module Anthropic
                 #
                 # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
                 #
-                #   @option args [String, nil] :effective_external_key_id The ID of the External Key that the region applies now (`ekey_...`). While a rep
+                #   @option args [String, nil] :effective_external_key_id The ID of the External Key that the region applies now (`ekey_...`).
                 #
                 #   @option args [String, nil, String] :error Why the latest validation attempt failed. `null` when no attempt has failed.
                 #
-                #   @option args [Time, nil] :last_checked_at When the region last got a successful answer from Google Cloud KMS for the key,
+                #   @option args [Time, nil] :last_checked_at When the region last got a successful answer from Google Cloud KMS for the key…
                 #
                 #   @option args [Time] :validated_at When the status last became `active`, in RFC 3339 format.
                 #

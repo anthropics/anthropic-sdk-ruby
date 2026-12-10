@@ -65,9 +65,9 @@ module Anthropic
             #   {Anthropic::Models::Beta::Organization::ClaudeTag::BetaClaudeTagSlackChannel}
             #   for more details.
             #
-            #   @param id [String] The channel's identifier. Starts with `slch_`. It does not change for as long as
+            #   @param id [String] The channel's identifier. Starts with `slch_`.
             #
-            #   @param created_at [Time] Time the channel was set up, by whichever route. It does not change for as long
+            #   @param created_at [Time] Time the channel was set up, by whichever route.
             #
             #   @param settings [Anthropic::Models::Beta::Organization::BetaClaudeTagSettings] What the channel itself stores or, with `include_inherited`, what applies in it.
             #
@@ -75,7 +75,7 @@ module Anthropic
             #
             #   @param sources [Anthropic::Models::Beta::Organization::BetaClaudeTagSettingSources] For each setting, the settings level its value in `settings` comes from.
             #
-            #   @param updated_at [Time] Time Claude Tag's record of the channel last changed. It moves on every change t
+            #   @param updated_at [Time] Time Claude Tag's record of the channel last changed.
             #
             #   @param type [Symbol, :slack_channel]
           end
