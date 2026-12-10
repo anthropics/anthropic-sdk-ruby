@@ -15,6 +15,9 @@ module Anthropic
         #
         # @param params [Anthropic::Models::Beta::MessageCreateParams]
         #
+        # @option params [Array<Anthropic::Helpers::Tools::BaseTool, Anthropic::Models::Beta::BetaToolUnion, Hash{Symbol=>Object}>] :tools
+        #   The runner runs the calls to each `Anthropic::BaseTool`, and only sends the other definitions.
+        #
         # @option params [false, nil] :thread `false` turns the message thread off; `nil` leaves it on.
         #
         # @raise [ArgumentError] if `thread` is anything else
