@@ -25,7 +25,7 @@ module Anthropic
             # {Anthropic::Models::Beta::Organization::Analytics::UsageListParams} for more
             # details.
             #
-            # @overload list(starting_at:, actor_ids: nil, actor_types: nil, agent_ids: nil, api_key_ids: nil, claude_tag_categories: nil, claude_tag_user_ids: nil, context_windows: nil, deployment_ids: nil, ending_at: nil, environment_ids: nil, exclude_deleted_users: nil, group_by: nil, inference_geos: nil, limit: nil, models: nil, order: nil, order_by: nil, organization_ids: nil, page: nil, products: nil, rbac_group_ids: nil, service_tiers: nil, session_ids: nil, slack_channel_ids: nil, speeds: nil, time_bucket_width: nil, user_profile_ids: nil, workspace_ids: nil, betas: nil, request_options: {})
+            # @overload list(starting_at:, actor_ids: nil, actor_types: nil, agent_ids: nil, api_key_ids: nil, claude_project_ids: nil, claude_tag_categories: nil, claude_tag_user_ids: nil, context_windows: nil, deployment_ids: nil, ending_at: nil, environment_ids: nil, exclude_deleted_users: nil, group_by: nil, inference_geos: nil, limit: nil, models: nil, order: nil, order_by: nil, organization_ids: nil, page: nil, products: nil, rbac_group_ids: nil, service_tiers: nil, session_ids: nil, slack_channel_ids: nil, speeds: nil, time_bucket_width: nil, user_profile_ids: nil, workspace_ids: nil, betas: nil, request_options: {})
             #
             # @param starting_at [Time] Query param: Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier th
             #
@@ -36,6 +36,8 @@ module Anthropic
             # @param agent_ids [Array<String>, nil] Query param: Filter to usage incurred by sessions of specific Claude Managed Age
             #
             # @param api_key_ids [Array<String>, nil] Query param: Filter to usage authenticated by specific API keys, by tagged API k
+            #
+            # @param claude_project_ids [Array<String>, nil] Query param: Filter to usage in specific claude.ai Projects, by Project ID (for
             #
             # @param claude_tag_categories [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsClaudeTagCategory>, nil] Query param: Filter to Claude Tag (Claude in Slack) usage in specific spend cate
             #
@@ -100,6 +102,7 @@ module Anthropic
                   :actor_types,
                   :agent_ids,
                   :api_key_ids,
+                  :claude_project_ids,
                   :claude_tag_categories,
                   :claude_tag_user_ids,
                   :context_windows,
@@ -136,6 +139,7 @@ module Anthropic
                   actor_types
                   agent_ids
                   api_key_ids
+                  claude_project_ids
                   claude_tag_categories
                   claude_tag_user_ids
                   context_windows

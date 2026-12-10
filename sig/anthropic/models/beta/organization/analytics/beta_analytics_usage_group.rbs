@@ -24,7 +24,8 @@ module Anthropic
               slack_channel_id: String?,
               speed: Anthropic::Models::Beta::Organization::beta_analytics_speed?,
               user_profile_id: String?,
-              workspace_id: String?
+              workspace_id: String?,
+              claude_project_id: String?
             }
 
           class BetaAnalyticsUsageGroup < Anthropic::Internal::Type::BaseModel
@@ -68,6 +69,8 @@ module Anthropic
 
             attr_accessor workspace_id: String?
 
+            attr_accessor claude_project_id: String?
+
             def initialize: (
               actor: Anthropic::Models::Beta::Organization::beta_analytics_actor?,
               actor_type: Anthropic::Models::Beta::Organization::beta_analytics_actor_type?,
@@ -88,7 +91,8 @@ module Anthropic
               slack_channel_id: String?,
               speed: Anthropic::Models::Beta::Organization::beta_analytics_speed?,
               user_profile_id: String?,
-              workspace_id: String?
+              workspace_id: String?,
+              ?claude_project_id: String?
             ) -> void
 
             def to_hash: -> {
@@ -111,7 +115,8 @@ module Anthropic
               slack_channel_id: String?,
               speed: Anthropic::Models::Beta::Organization::beta_analytics_speed?,
               user_profile_id: String?,
-              workspace_id: String?
+              workspace_id: String?,
+              claude_project_id: String?
             }
           end
         end

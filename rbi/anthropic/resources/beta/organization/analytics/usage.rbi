@@ -32,6 +32,7 @@ module Anthropic
                   ),
                 agent_ids: T.nilable(T::Array[String]),
                 api_key_ids: T.nilable(T::Array[String]),
+                claude_project_ids: T.nilable(T::Array[String]),
                 claude_tag_categories:
                   T.nilable(
                     T::Array[
@@ -129,6 +130,10 @@ module Anthropic
               # authenticated. Use `group_by[]=api_key_id` to break out per-key values; usage
               # without a key has a null `api_key_id`.
               api_key_ids: nil,
+              # Query param: Filter to usage in specific claude.ai Projects, by Project ID (for
+              # example `claude_proj_...`), matched exactly. Usage outside a Project never
+              # matches. Use `group_by[]=claude_project_id` to break out per-Project values.
+              claude_project_ids: nil,
               # Query param: Filter to Claude Tag (Claude in Slack) usage in specific spend
               # categories. Usage with no category never matches. Use
               # `group_by[]=claude_tag_category` to break out per-category values.
