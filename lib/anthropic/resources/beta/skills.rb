@@ -28,6 +28,7 @@ module Anthropic
         # @raise [Anthropic::Models::CMEKKeyDisabledError]
         # @raise [Anthropic::Models::CMEKKeyNetworkBlockedError]
         # @raise [Anthropic::Models::OrganizationOnHoldError]
+        # @raise [Anthropic::Models::StorageQuotaExceededError]
         # @raise [Anthropic::Models::CMEKContextUnavailableError]
         #
         # @return [Anthropic::Models::Beta::BetaSkill]
