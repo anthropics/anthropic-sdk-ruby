@@ -32,6 +32,16 @@ module Anthropic
           end
           attr_accessor :period
 
+          # How the request was resolved, or `null` while it is pending.
+          sig do
+            returns(
+              T.nilable(
+                Anthropic::Organization::SpendLimits::SpendLimitIncreaseRequestResolution::Variants
+              )
+            )
+          end
+          attr_accessor :resolution
+
           sig { returns(T.nilable(Time)) }
           attr_accessor :resolved_at
 
@@ -89,6 +99,13 @@ module Anthropic
                 ),
               created_at: Time,
               period: Anthropic::Organization::SpendLimitPeriod::OrSymbol,
+              resolution:
+                T.nilable(
+                  T.any(
+                    Anthropic::Organization::SpendLimits::SpendLimitIncreaseRequestDecisionResolution::OrHash,
+                    Anthropic::Organization::SpendLimits::SpendLimitIncreaseRequestAutoApprovalResolution::OrHash
+                  )
+                ),
               resolved_at: T.nilable(Time),
               resolved_by:
                 T.nilable(
@@ -112,6 +129,8 @@ module Anthropic
             actor:,
             created_at:,
             period:,
+            # How the request was resolved, or `null` while it is pending.
+            resolution:,
             resolved_at:,
             # Who approved or denied the increase request.
             resolved_by:,
@@ -132,6 +151,10 @@ module Anthropic
                   Anthropic::Organization::SpendLimits::SpendLimitIncreaseRequestActor::Variants,
                 created_at: Time,
                 period: Anthropic::Organization::SpendLimitPeriod::TaggedSymbol,
+                resolution:
+                  T.nilable(
+                    Anthropic::Organization::SpendLimits::SpendLimitIncreaseRequestResolution::Variants
+                  ),
                 resolved_at: T.nilable(Time),
                 resolved_by:
                   T.nilable(

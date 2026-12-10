@@ -18,6 +18,20 @@ module Anthropic
         #   @return [String, nil]
         required :amount, String, nil?: true
 
+        # @!attribute auto_raise
+        #   Read-only. The automatic raise on this limit, or `null` if it has none. Only a
+        #   Claude Enterprise member's per-user limit can have one. The raise is set when
+        #   the member's spend-limit increase request is approved automatically, and
+        #   Anthropic reverts the limit some time after the raise's `expires_at`. Setting
+        #   the limit to a different amount before the revert, through this API or in
+        #   claude.ai, ends the raise for good: this field becomes `null` and the limit is
+        #   not reverted, even if a later write sets the raised amount again. Setting the
+        #   same amount leaves the raise in place, and the limit still reverts. A later
+        #   period's automatic approval can start a new raise on the same limit.
+        #
+        #   @return [Anthropic::Models::Organization::SpendLimitAutoRaise, nil]
+        required :auto_raise, -> { Anthropic::Organization::SpendLimitAutoRaise }, nil?: true
+
         # @!attribute created_at
         #   RFC 3339 datetime at which the spend limit was created.
         #
@@ -64,7 +78,7 @@ module Anthropic
         #   @return [Time]
         required :updated_at, Time
 
-        # @!method initialize(id:, amount:, created_at:, currency:, is_enabled:, period:, scope:, updated_at:, type: :spend_limit)
+        # @!method initialize(id:, amount:, auto_raise:, created_at:, currency:, is_enabled:, period:, scope:, updated_at:, type: :spend_limit)
         #   A configured spend limit: a cap on metered spend for one scope and period.
         #
         #   Some parameter documentations has been truncated, see
@@ -73,6 +87,8 @@ module Anthropic
         #   @param id [String] Unique tagged ID of the spend limit (`spl_...`).
         #
         #   @param amount [String, nil] Limit amount as a non-negative integer decimal string in the minor unit of
+        #
+        #   @param auto_raise [Anthropic::Models::Organization::SpendLimitAutoRaise, nil] Read-only. The automatic raise on this limit, or `null` if it has none. Only a C
         #
         #   @param created_at [Time] RFC 3339 datetime at which the spend limit was created.
         #

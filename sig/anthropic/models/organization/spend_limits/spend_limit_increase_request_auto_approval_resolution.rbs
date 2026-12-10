@@ -1,0 +1,41 @@
+module Anthropic
+  module Models
+    module Organization
+      class SpendLimitIncreaseRequestAutoApprovalResolution = SpendLimits::SpendLimitIncreaseRequestAutoApprovalResolution
+
+      module SpendLimits
+        type spend_limit_increase_request_auto_approval_resolution =
+          {
+            amount: String,
+            currency: String,
+            increase_amount: String,
+            type: :auto_approval
+          }
+
+        class SpendLimitIncreaseRequestAutoApprovalResolution < Anthropic::Internal::Type::BaseModel
+          attr_accessor amount: String
+
+          attr_accessor currency: String
+
+          attr_accessor increase_amount: String
+
+          attr_accessor type: :auto_approval
+
+          def initialize: (
+            amount: String,
+            currency: String,
+            increase_amount: String,
+            ?type: :auto_approval
+          ) -> void
+
+          def to_hash: -> {
+            amount: String,
+            currency: String,
+            increase_amount: String,
+            type: :auto_approval
+          }
+        end
+      end
+    end
+  end
+end

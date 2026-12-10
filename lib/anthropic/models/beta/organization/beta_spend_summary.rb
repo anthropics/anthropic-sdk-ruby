@@ -19,6 +19,14 @@ module Anthropic
           #   @return [String, nil]
           required :amount, String, nil?: true
 
+          # @!attribute auto_raise
+          #   The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless
+          #   `source` is the member's own per-user limit (type `user`) and that limit has an
+          #   automatic raise.
+          #
+          #   @return [Anthropic::Models::Beta::Organization::BetaSpendLimitAutoRaise, nil]
+          required :auto_raise, -> { Anthropic::Beta::Organization::BetaSpendLimitAutoRaise }, nil?: true
+
           # @!attribute currency
           #   ISO 4217 code of the organization's billing currency; the unit for `amount` and
           #   `period_to_date_spend`.
@@ -57,7 +65,7 @@ module Anthropic
           #   @return [String]
           required :spend_limit_id, String
 
-          # @!method initialize(actor:, amount:, currency:, period:, period_to_date_spend:, scope:, source:, spend_limit_id:)
+          # @!method initialize(actor:, amount:, auto_raise:, currency:, period:, period_to_date_spend:, scope:, source:, spend_limit_id:)
           #   Per-member effective-limit report row (`GET /spend_limits/effective`).
           #
           #   Some parameter documentations has been truncated, see
@@ -66,6 +74,8 @@ module Anthropic
           #   @param actor [Anthropic::Models::Beta::Organization::BetaSpendLimitUserActor, Anthropic::Models::Beta::Organization::BetaSpendLimitScopedAPIKeyActor]
           #
           #   @param amount [String, nil] Effective limit amount as a non-negative integer decimal string in the minor uni
+          #
+          #   @param auto_raise [Anthropic::Models::Beta::Organization::BetaSpendLimitAutoRaise, nil] The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless
           #
           #   @param currency [String] ISO 4217 code of the organization's billing currency; the unit for `amount` and
           #

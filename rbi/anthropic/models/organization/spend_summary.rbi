@@ -22,6 +22,20 @@ module Anthropic
         sig { returns(T.nilable(String)) }
         attr_accessor :amount
 
+        # The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless
+        # `source` is the member's own per-user limit (type `user`) and that limit has an
+        # automatic raise.
+        sig { returns(T.nilable(Anthropic::Organization::SpendLimitAutoRaise)) }
+        attr_reader :auto_raise
+
+        sig do
+          params(
+            auto_raise:
+              T.nilable(Anthropic::Organization::SpendLimitAutoRaise::OrHash)
+          ).void
+        end
+        attr_writer :auto_raise
+
         # ISO 4217 code of the organization's billing currency; the unit for `amount` and
         # `period_to_date_spend`.
         sig { returns(String) }
@@ -57,6 +71,8 @@ module Anthropic
                 Anthropic::Organization::SpendLimitScopedAPIKeyActor::OrHash
               ),
             amount: T.nilable(String),
+            auto_raise:
+              T.nilable(Anthropic::Organization::SpendLimitAutoRaise::OrHash),
             currency: String,
             period: Anthropic::Organization::SpendLimitPeriod::OrSymbol,
             period_to_date_spend: String,
@@ -90,6 +106,10 @@ module Anthropic
           # `period` — each period resolves independently, so another period may still cap
           # this member.
           amount:,
+          # The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless
+          # `source` is the member's own per-user limit (type `user`) and that limit has an
+          # automatic raise.
+          auto_raise:,
           # ISO 4217 code of the organization's billing currency; the unit for `amount` and
           # `period_to_date_spend`.
           currency:,
@@ -112,6 +132,8 @@ module Anthropic
             {
               actor: Anthropic::Organization::SpendSummary::Actor::Variants,
               amount: T.nilable(String),
+              auto_raise:
+                T.nilable(Anthropic::Organization::SpendLimitAutoRaise),
               currency: String,
               period: Anthropic::Organization::SpendLimitPeriod::TaggedSymbol,
               period_to_date_spend: String,

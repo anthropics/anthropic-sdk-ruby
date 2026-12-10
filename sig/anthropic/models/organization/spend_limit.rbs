@@ -5,6 +5,7 @@ module Anthropic
         {
           id: String,
           amount: String?,
+          auto_raise: Anthropic::Organization::SpendLimitAutoRaise?,
           created_at: Time,
           currency: String,
           is_enabled: bool,
@@ -18,6 +19,8 @@ module Anthropic
         attr_accessor id: String
 
         attr_accessor amount: String?
+
+        attr_accessor auto_raise: Anthropic::Organization::SpendLimitAutoRaise?
 
         attr_accessor created_at: Time
 
@@ -36,6 +39,7 @@ module Anthropic
         def initialize: (
           id: String,
           amount: String?,
+          auto_raise: Anthropic::Organization::SpendLimitAutoRaise?,
           created_at: Time,
           currency: String,
           is_enabled: bool,
@@ -48,6 +52,7 @@ module Anthropic
         def to_hash: -> {
           id: String,
           amount: String?,
+          auto_raise: Anthropic::Organization::SpendLimitAutoRaise?,
           created_at: Time,
           currency: String,
           is_enabled: bool,
