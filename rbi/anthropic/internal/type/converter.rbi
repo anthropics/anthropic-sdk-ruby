@@ -69,20 +69,10 @@ module Anthropic
                       T.nilable(
                         T.any(NilClass, T::Boolean, Integer, Float, Symbol)
                       ),
-                    enum:
-                      T.nilable(
-                        T.proc.returns(
-                          Anthropic::Internal::Type::Converter::Input
-                        )
-                      ),
-                    union:
-                      T.nilable(
-                        T.proc.returns(
-                          Anthropic::Internal::Type::Converter::Input
-                        )
-                      )
+                    enum: T.nilable(T.proc.returns(Converter::Input)),
+                    union: T.nilable(T.proc.returns(Converter::Input))
                   },
-                  T.proc.returns(Anthropic::Internal::Type::Converter::Input),
+                  T.proc.returns(Converter::Input),
                   Anthropic::Internal::Type::Converter::Input
                 )
             ).returns(T.proc.returns(T.anything))
@@ -100,20 +90,10 @@ module Anthropic
                       T.nilable(
                         T.any(NilClass, T::Boolean, Integer, Float, Symbol)
                       ),
-                    enum:
-                      T.nilable(
-                        T.proc.returns(
-                          Anthropic::Internal::Type::Converter::Input
-                        )
-                      ),
-                    union:
-                      T.nilable(
-                        T.proc.returns(
-                          Anthropic::Internal::Type::Converter::Input
-                        )
-                      )
+                    enum: T.nilable(T.proc.returns(Converter::Input)),
+                    union: T.nilable(T.proc.returns(Converter::Input))
                   },
-                  T.proc.returns(Anthropic::Internal::Type::Converter::Input),
+                  T.proc.returns(Converter::Input),
                   Anthropic::Internal::Type::Converter::Input
                 ),
               spec:
@@ -123,20 +103,10 @@ module Anthropic
                       T.nilable(
                         T.any(NilClass, T::Boolean, Integer, Float, Symbol)
                       ),
-                    enum:
-                      T.nilable(
-                        T.proc.returns(
-                          Anthropic::Internal::Type::Converter::Input
-                        )
-                      ),
-                    union:
-                      T.nilable(
-                        T.proc.returns(
-                          Anthropic::Internal::Type::Converter::Input
-                        )
-                      )
+                    enum: T.nilable(T.proc.returns(Converter::Input)),
+                    union: T.nilable(T.proc.returns(Converter::Input))
                   },
-                  T.proc.returns(Anthropic::Internal::Type::Converter::Input),
+                  T.proc.returns(Converter::Input),
                   Anthropic::Internal::Type::Converter::Input
                 )
             ).returns(Anthropic::Internal::AnyHash)

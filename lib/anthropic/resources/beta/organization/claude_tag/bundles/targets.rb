@@ -87,7 +87,8 @@ module Anthropic
               def retrieve(target_id, params)
                 parsed, options =
                   Anthropic::Beta::Organization::ClaudeTag::Bundles::TargetRetrieveParams.dump_request(
-                    params, :target_id
+                    params,
+                    :target_id
                   )
                 bundle_id =
                   parsed.delete(:bundle_id) do

@@ -23,9 +23,7 @@ module Anthropic
         #
         #   @return [Anthropic::Models::Beta::BetaDirectCaller, Anthropic::Models::Beta::BetaServerToolCaller, Anthropic::Models::Beta::BetaServerToolCaller20260120, nil]
         optional :caller_,
-                 union: -> {
-                   Anthropic::Beta::BetaWebSearchToolResultBlock::Caller
-                 },
+                 union: -> { Anthropic::Beta::BetaWebSearchToolResultBlock::Caller },
                  api_name: :caller
 
         # @!method initialize(content:, tool_use_id:, caller_: nil, type: :web_search_tool_result)

@@ -92,7 +92,8 @@ module Anthropic
             # @see Anthropic::Models::Beta::Organization::Apps::ProjectTagKeyListParams
             def list(params = {})
               query_params = [:include_archived, :limit, :page]
-              parsed, options = Anthropic::Beta::Organization::Apps::ProjectTagKeyListParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::Apps::ProjectTagKeyListParams.dump_request(params)
               query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true"},
@@ -114,7 +115,8 @@ module Anthropic
             # @param client [Anthropic::Client]
             def initialize(client:)
               @client = client
-              @values = Anthropic::Resources::Beta::Organization::Apps::ProjectTagKeys::Values.new(client: client)
+              @values =
+                Anthropic::Resources::Beta::Organization::Apps::ProjectTagKeys::Values.new(client: client)
             end
           end
         end

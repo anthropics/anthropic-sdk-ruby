@@ -16,7 +16,9 @@ module Anthropic
             #
             #   @return [Anthropic::Models::Beta::Sessions::BetaManagedAgentsUnknownErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsModelOverloadedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsModelRateLimitedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsModelRequestFailedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsMCPConnectionFailedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsMCPAuthenticationFailedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsToolUseLimitReachedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsCompactionLimitReachedErrorObject, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsS3AccessDeniedErrorObject, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsS3NotFoundErrorObject, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsS3MountErrorObject, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsS3CopyErrorObject, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsMountPathConflictErrorObject, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsWorkingDirectoryErrorObject]
             required :error,
-                     union: -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockSessionErrorEvent::Error }
+                     union: -> {
+                       Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockSessionErrorEvent::Error
+                     }
 
             # @!attribute processed_at
             #   Timestamp when the error occurred.
@@ -86,10 +88,12 @@ module Anthropic
                       -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsS3NotFoundErrorObject }
 
               # A mount failed, and no more specific error type describes the cause. It can also be sent, with a null `path`, when the sandbox is not ready in time. No tool runs in the sandbox until it starts successfully.
-              variant :s3_mount_error, -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsS3MountErrorObject }
+              variant :s3_mount_error,
+                      -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsS3MountErrorObject }
 
               # A copy failed, and no more specific error type describes the cause. An object over the `s3_object` size limits is one such cause. No tool runs in the sandbox until it starts successfully.
-              variant :s3_copy_error, -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsS3CopyErrorObject }
+              variant :s3_copy_error,
+                      -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsS3CopyErrorObject }
 
               # The `mount_path` of an `s3_mount` or `s3_object` is at, above, or under a mount the sandbox already holds. An `s3_object` under storage kept for this session alone, such as AgentCore session storage, is not a conflict. A retry cannot clear the conflict: create a new session with another path, or change the sandbox.
               variant :mount_path_conflict_error,
@@ -172,7 +176,9 @@ module Anthropic
                 when :s3_copy_error
                   Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsS3CopyErrorObject.new(**args)
                 when :mount_path_conflict_error
-                  Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsMountPathConflictErrorObject.new(**args)
+                  Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsMountPathConflictErrorObject.new(
+                    **args
+                  )
                 when :working_directory_error
                   Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsWorkingDirectoryErrorObject.new(**args)
                 else

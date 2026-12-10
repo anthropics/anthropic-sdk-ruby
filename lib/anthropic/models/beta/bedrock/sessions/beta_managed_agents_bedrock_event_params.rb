@@ -16,7 +16,8 @@ module Anthropic
                     -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMessageEventParams }
 
             # Parameters for sending an interrupt to pause the agent.
-            variant :"user.interrupt", -> { Anthropic::Beta::Sessions::BetaManagedAgentsUserInterruptEventParams }
+            variant :"user.interrupt",
+                    -> { Anthropic::Beta::Sessions::BetaManagedAgentsUserInterruptEventParams }
 
             # Parameters for confirming or denying a tool execution request.
             variant :"user.tool_confirmation",
@@ -27,7 +28,8 @@ module Anthropic
                     -> { Anthropic::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEventParams }
 
             # Privileged context for the accompanying turn and all subsequent turns, appended to the session's system context as a `role: "system"` turn rather than replacing the top-level system prompt. At most one per request: it must be the final event and immediately follow the `user.message`, `user.tool_result`, or `user.custom_tool_result` it accompanies. Only supported on models that accept mid-conversation system messages.
-            variant :"system.message", -> { Anthropic::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams }
+            variant :"system.message",
+                    -> { Anthropic::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams }
 
             # Parameters for answering an `agent.mcp_elicitation` event. Your application must send it while signed in as the person who created the session. Signing in at the link does not complete a consent: after it, the browser returns to your application, and your application reports that return on a route that AWS defines, with the credentials of whoever is signed in to your application in that browser.
             #
@@ -37,7 +39,9 @@ module Anthropic
             #
             # A send-events request that holds this event can also hold other `user.mcp_elicitation_response` events and `user.interrupt` events, and fails with a 400 error if it holds any other type. Events apply in the order sent, so an `accept` followed by a `user.interrupt` that reaches the thread makes no tool call. If the service does not support MCP elicitation, a request that holds this event fails with a 400 error.
             variant :"user.mcp_elicitation_response",
-                    -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMCPElicitationResponseEventParams }
+                    -> {
+                      Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMCPElicitationResponseEventParams
+                    }
 
             module Type
               extend Anthropic::Internal::Type::Enum

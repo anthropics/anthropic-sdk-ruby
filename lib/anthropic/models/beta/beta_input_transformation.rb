@@ -13,7 +13,8 @@ module Anthropic
 
         variant :thinking_dropped, -> { Anthropic::Beta::BetaThinkingDroppedInputTransformation }
 
-        variant :thinking_mismatch_allowed, -> { Anthropic::Beta::BetaThinkingMismatchAllowedInputTransformation }
+        variant :thinking_mismatch_allowed,
+                -> { Anthropic::Beta::BetaThinkingMismatchAllowedInputTransformation }
 
         module Type
           extend Anthropic::Internal::Type::Enum

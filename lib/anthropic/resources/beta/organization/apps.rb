@@ -16,7 +16,8 @@ module Anthropic
           # @param client [Anthropic::Client]
           def initialize(client:)
             @client = client
-            @project_tag_keys = Anthropic::Resources::Beta::Organization::Apps::ProjectTagKeys.new(client: client)
+            @project_tag_keys =
+              Anthropic::Resources::Beta::Organization::Apps::ProjectTagKeys.new(client: client)
             @projects = Anthropic::Resources::Beta::Organization::Apps::Projects.new(client: client)
           end
         end

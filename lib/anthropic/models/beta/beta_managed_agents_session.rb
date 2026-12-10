@@ -58,13 +58,21 @@ module Anthropic
         #
         #   @return [Array<Anthropic::Models::Beta::BetaManagedAgentsOutcomeEvaluationResource>]
         required :outcome_evaluations,
-                 -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaManagedAgentsOutcomeEvaluationResource] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[
+                     Anthropic::Beta::BetaManagedAgentsOutcomeEvaluationResource
+                   ]
+                 }
 
         # @!attribute resources
         #
         #   @return [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsGitHubRepositoryResource, Anthropic::Models::Beta::Sessions::BetaManagedAgentsFileResource, Anthropic::Models::Beta::Sessions::BetaManagedAgentsMemoryStoreResource>]
         required :resources,
-                 -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Sessions::BetaManagedAgentsSessionResource] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[
+                     union: Anthropic::Beta::Sessions::BetaManagedAgentsSessionResource
+                   ]
+                 }
 
         # @!attribute stats
         #   Timing statistics for the session.

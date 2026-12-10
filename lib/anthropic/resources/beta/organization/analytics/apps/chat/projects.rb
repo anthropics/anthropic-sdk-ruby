@@ -47,7 +47,9 @@ module Anthropic
                 # @see Anthropic::Models::Beta::Organization::Analytics::Apps::Chat::ProjectListParams
                 def list(params = {})
                   parsed, options =
-                    Anthropic::Beta::Organization::Analytics::Apps::Chat::ProjectListParams.dump_request(params)
+                    Anthropic::Beta::Organization::Analytics::Apps::Chat::ProjectListParams.dump_request(
+                      params
+                    )
                   query = Anthropic::Internal::Util.encode_query_params(parsed)
                   @client.request(
                     qualifiers: {beta: "true"},

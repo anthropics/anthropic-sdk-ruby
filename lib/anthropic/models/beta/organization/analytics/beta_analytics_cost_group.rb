@@ -23,9 +23,7 @@ module Anthropic
             #
             #   @return [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsActorType, nil]
             required :actor_type,
-                     enum: -> {
-                       Anthropic::Beta::Organization::BetaAnalyticsActorType
-                     },
+                     enum: -> { Anthropic::Beta::Organization::BetaAnalyticsActorType },
                      nil?: true
 
             # @!attribute agent_id
@@ -103,9 +101,7 @@ module Anthropic
             #
             #   @return [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsGroupedCostType, nil]
             required :cost_type,
-                     enum: -> {
-                       Anthropic::Beta::Organization::BetaAnalyticsGroupedCostType
-                     },
+                     enum: -> { Anthropic::Beta::Organization::BetaAnalyticsGroupedCostType },
                      nil?: true
 
             # @!attribute deployment_id
@@ -185,9 +181,7 @@ module Anthropic
             #
             #   @return [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsServiceTier, nil]
             required :service_tier,
-                     enum: -> {
-                       Anthropic::Beta::Organization::BetaAnalyticsServiceTier
-                     },
+                     enum: -> { Anthropic::Beta::Organization::BetaAnalyticsServiceTier },
                      nil?: true
 
             # @!attribute session_id
@@ -229,9 +223,7 @@ module Anthropic
             #
             #   @return [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsTokenType, nil]
             required :token_type,
-                     enum: -> {
-                       Anthropic::Beta::Organization::BetaAnalyticsTokenType
-                     },
+                     enum: -> { Anthropic::Beta::Organization::BetaAnalyticsTokenType },
                      nil?: true
 
             # @!attribute user_profile_id

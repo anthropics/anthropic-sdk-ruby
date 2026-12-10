@@ -11,7 +11,8 @@ module Anthropic
             #   The rate-limit group this entry's limits apply to.
             #
             #   @return [Anthropic::Models::Beta::Organization::BetaOrganizationRateLimitModelGroup, Anthropic::Models::Beta::Organization::BetaOrganizationRateLimitBatchGroup, Anthropic::Models::Beta::Organization::BetaOrganizationRateLimitTokenCountGroup, Anthropic::Models::Beta::Organization::BetaOrganizationRateLimitFilesGroup, Anthropic::Models::Beta::Organization::BetaOrganizationRateLimitSkillsGroup, Anthropic::Models::Beta::Organization::BetaOrganizationRateLimitWebSearchGroup]
-            required :group, union: -> { Anthropic::Beta::Organization::Workspaces::BetaWorkspaceRateLimit::Group }
+            required :group,
+                     union: -> { Anthropic::Beta::Organization::Workspaces::BetaWorkspaceRateLimit::Group }
 
             # @!attribute limits
             #   The workspace's limiter values for this group. By default only the limiter types
@@ -21,7 +22,11 @@ module Anthropic
             #
             #   @return [Array<Anthropic::Models::Beta::Organization::Workspaces::BetaWorkspaceRateLimitValue>]
             required :limits,
-                     -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Organization::Workspaces::BetaWorkspaceRateLimitValue] }
+                     -> {
+                       Anthropic::Internal::Type::ArrayOf[
+                         Anthropic::Beta::Organization::Workspaces::BetaWorkspaceRateLimitValue
+                       ]
+                     }
 
             # @!attribute models
             #   Model names this entry's limits apply to, including aliases. `null` when
@@ -78,13 +83,15 @@ module Anthropic
 
               variant :batch, -> { Anthropic::Beta::Organization::BetaOrganizationRateLimitBatchGroup }
 
-              variant :token_count, -> { Anthropic::Beta::Organization::BetaOrganizationRateLimitTokenCountGroup }
+              variant :token_count,
+                      -> { Anthropic::Beta::Organization::BetaOrganizationRateLimitTokenCountGroup }
 
               variant :files, -> { Anthropic::Beta::Organization::BetaOrganizationRateLimitFilesGroup }
 
               variant :skills, -> { Anthropic::Beta::Organization::BetaOrganizationRateLimitSkillsGroup }
 
-              variant :web_search, -> { Anthropic::Beta::Organization::BetaOrganizationRateLimitWebSearchGroup }
+              variant :web_search,
+                      -> { Anthropic::Beta::Organization::BetaOrganizationRateLimitWebSearchGroup }
 
               module Type
                 extend Anthropic::Internal::Type::Enum

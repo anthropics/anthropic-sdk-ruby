@@ -31,9 +31,7 @@ module Anthropic
       #
       #   @return [Symbol, Anthropic::Models::ThinkingConfigEnabled::Display, nil]
       optional :display_,
-               enum: -> {
-                 Anthropic::ThinkingConfigEnabled::Display
-               },
+               enum: -> { Anthropic::ThinkingConfigEnabled::Display },
                api_name: :display,
                nil?: true
 

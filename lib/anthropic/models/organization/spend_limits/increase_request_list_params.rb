@@ -32,7 +32,9 @@ module Anthropic
           #   @return [Array<Symbol, Anthropic::Models::Organization::SpendLimits::SpendLimitIncreaseRequestStatus>, nil]
           optional :status,
                    -> {
-                     Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Organization::SpendLimits::SpendLimitIncreaseRequestStatus]
+                     Anthropic::Internal::Type::ArrayOf[
+                       enum: Anthropic::Organization::SpendLimits::SpendLimitIncreaseRequestStatus
+                     ]
                    },
                    nil?: true
 

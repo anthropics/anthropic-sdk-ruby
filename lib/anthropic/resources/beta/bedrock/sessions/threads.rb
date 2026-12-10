@@ -147,7 +147,9 @@ module Anthropic
             def initialize(client:)
               @client = client
               @events =
-                Anthropic::Resources::Beta::Bedrock::BedrockSessions::BedrockThreads::BedrockEvents.new(client: client)
+                Anthropic::Resources::Beta::Bedrock::BedrockSessions::BedrockThreads::BedrockEvents.new(
+                  client: client
+                )
             end
           end
         end

@@ -13,8 +13,7 @@ class Anthropic::Test::Resources::Beta::WebhooksTest < Anthropic::Test::Resource
     message_id = "1"
     timestamp = Time.now.to_i.to_s
     signature = webhook.sign(message_id, timestamp, data)
-    headers =
-      {"webhook-id" => message_id, "webhook-timestamp" => timestamp, "webhook-signature" => signature}
+    headers = {"webhook-id" => message_id, "webhook-timestamp" => timestamp, "webhook-signature" => signature}
 
     @anthropic.beta.webhooks.unwrap(data, headers: headers, key: key)
 

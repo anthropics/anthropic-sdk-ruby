@@ -9,7 +9,8 @@ module Anthropic
           #   Claude Code activity metrics for a single plugin on a given day.
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaAnalyticsPluginClaudeCodeMetrics]
-          required :claude_code_metrics, -> { Anthropic::Beta::Organization::BetaAnalyticsPluginClaudeCodeMetrics }
+          required :claude_code_metrics,
+                   -> { Anthropic::Beta::Organization::BetaAnalyticsPluginClaudeCodeMetrics }
 
           # @!attribute cowork_metrics
           #   Cowork activity metrics for a single plugin on a given day.

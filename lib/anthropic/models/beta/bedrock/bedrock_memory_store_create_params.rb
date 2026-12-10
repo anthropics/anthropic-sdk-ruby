@@ -23,9 +23,7 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsManagedMemoryStoreBackend, nil]
           optional :backend,
-                   -> {
-                     Anthropic::Beta::Bedrock::BetaManagedAgentsManagedMemoryStoreBackend
-                   },
+                   -> { Anthropic::Beta::Bedrock::BetaManagedAgentsManagedMemoryStoreBackend },
                    nil?: true
 
           # @!attribute description

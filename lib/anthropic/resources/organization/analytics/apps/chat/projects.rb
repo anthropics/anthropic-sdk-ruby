@@ -45,7 +45,8 @@ module Anthropic
               #
               # @see Anthropic::Models::Organization::Analytics::Apps::Chat::ProjectListParams
               def list(params = {})
-                parsed, options = Anthropic::Organization::Analytics::Apps::Chat::ProjectListParams.dump_request(params)
+                parsed, options =
+                  Anthropic::Organization::Analytics::Apps::Chat::ProjectListParams.dump_request(params)
                 query = Anthropic::Internal::Util.encode_query_params(parsed)
                 @client.request(
                   span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_ANALYTICS_APPS_CHAT_PROJECTS_LIST,

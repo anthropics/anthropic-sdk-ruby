@@ -17,7 +17,9 @@ module Anthropic
               #
               #   @return [Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeManagedSettingsOrganizationMode, Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeManagedSettingsRBACGroupsMode]
               required :mode,
-                       union: -> { Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeManagedSettingsMode }
+                       union: -> {
+                         Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeManagedSettingsMode
+                       }
 
               # @!attribute mode_updated_at
               #   When the mode last changed, in RFC 3339 format, or `null` if it never has.

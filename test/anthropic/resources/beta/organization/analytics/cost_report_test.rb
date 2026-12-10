@@ -24,7 +24,9 @@ class Anthropic::Test::Resources::Beta::Organization::Analytics::CostReportTest 
     assert_pattern do
       row => {
         ending_at: Time,
-        results: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Organization::BetaAnalyticsCostBucketedResult]),
+        results: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::Organization::BetaAnalyticsCostBucketedResult
+        ]),
         starting_at: Time
       }
     end

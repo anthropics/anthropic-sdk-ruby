@@ -29,10 +29,11 @@ module Anthropic
     end
   end
 
-  Anthropic::Internal::Util.walk_namespaces(Anthropic::Models)
-                           .lazy
-                           .grep(Anthropic::Internal::Type::Union)
-                           .each do |mod|
+  Anthropic::Internal::Util
+    .walk_namespaces(Anthropic::Models)
+    .lazy
+    .grep(Anthropic::Internal::Type::Union)
+    .each do |mod|
     const = :Variants
     next if mod.sorbet_constant_defined?(const)
 
@@ -121,8 +122,7 @@ module Anthropic
 
   BetaExternalKeyProviderMismatchError = Anthropic::Models::BetaExternalKeyProviderMismatchError
 
-  BetaExternalKeyProviderMismatchErrorDetails =
-    Anthropic::Models::BetaExternalKeyProviderMismatchErrorDetails
+  BetaExternalKeyProviderMismatchErrorDetails = Anthropic::Models::BetaExternalKeyProviderMismatchErrorDetails
 
   BetaGatewayTimeoutError = Anthropic::Models::BetaGatewayTimeoutError
 
@@ -551,8 +551,7 @@ module Anthropic
 
   CompactionTooManyToolReferencesError = Anthropic::Models::CompactionTooManyToolReferencesError
 
-  CompactionTooManyToolReferencesErrorDetails =
-    Anthropic::Models::CompactionTooManyToolReferencesErrorDetails
+  CompactionTooManyToolReferencesErrorDetails = Anthropic::Models::CompactionTooManyToolReferencesErrorDetails
 
   CompactionUnavailableError = Anthropic::Models::CompactionUnavailableError
 
@@ -926,8 +925,7 @@ module Anthropic
 
   RequestBodyEncodingUnsupportedError = Anthropic::Models::RequestBodyEncodingUnsupportedError
 
-  RequestBodyEncodingUnsupportedErrorDetails =
-    Anthropic::Models::RequestBodyEncodingUnsupportedErrorDetails
+  RequestBodyEncodingUnsupportedErrorDetails = Anthropic::Models::RequestBodyEncodingUnsupportedErrorDetails
 
   RequestBodyTooLargeAfterDecodingError = Anthropic::Models::RequestBodyTooLargeAfterDecodingError
 
@@ -936,8 +934,7 @@ module Anthropic
 
   RequestJSONValuesLimitExceededError = Anthropic::Models::RequestJSONValuesLimitExceededError
 
-  RequestJSONValuesLimitExceededErrorDetails =
-    Anthropic::Models::RequestJSONValuesLimitExceededErrorDetails
+  RequestJSONValuesLimitExceededErrorDetails = Anthropic::Models::RequestJSONValuesLimitExceededErrorDetails
 
   SandboxEgressRestrictedError = Anthropic::Models::SandboxEgressRestrictedError
 
@@ -1014,24 +1011,20 @@ module Anthropic
 
   TextEditorCodeExecutionToolResultBlock = Anthropic::Models::TextEditorCodeExecutionToolResultBlock
 
-  TextEditorCodeExecutionToolResultBlockParam =
-    Anthropic::Models::TextEditorCodeExecutionToolResultBlockParam
+  TextEditorCodeExecutionToolResultBlockParam = Anthropic::Models::TextEditorCodeExecutionToolResultBlockParam
 
   TextEditorCodeExecutionToolResultError = Anthropic::Models::TextEditorCodeExecutionToolResultError
 
-  TextEditorCodeExecutionToolResultErrorCode =
-    Anthropic::Models::TextEditorCodeExecutionToolResultErrorCode
+  TextEditorCodeExecutionToolResultErrorCode = Anthropic::Models::TextEditorCodeExecutionToolResultErrorCode
 
   TextEditorCodeExecutionToolResultErrorObject =
     Anthropic::Models::TextEditorCodeExecutionToolResultErrorObject
 
-  TextEditorCodeExecutionToolResultErrorParam =
-    Anthropic::Models::TextEditorCodeExecutionToolResultErrorParam
+  TextEditorCodeExecutionToolResultErrorParam = Anthropic::Models::TextEditorCodeExecutionToolResultErrorParam
 
   TextEditorCodeExecutionViewResultBlock = Anthropic::Models::TextEditorCodeExecutionViewResultBlock
 
-  TextEditorCodeExecutionViewResultBlockParam =
-    Anthropic::Models::TextEditorCodeExecutionViewResultBlockParam
+  TextEditorCodeExecutionViewResultBlockParam = Anthropic::Models::TextEditorCodeExecutionViewResultBlockParam
 
   ThinkingBlock = Anthropic::Models::ThinkingBlock
 
@@ -1155,8 +1148,7 @@ module Anthropic
 
   UserProfileBillingNotAuthorizedError = Anthropic::Models::UserProfileBillingNotAuthorizedError
 
-  UserProfileBillingNotAuthorizedErrorDetails =
-    Anthropic::Models::UserProfileBillingNotAuthorizedErrorDetails
+  UserProfileBillingNotAuthorizedErrorDetails = Anthropic::Models::UserProfileBillingNotAuthorizedErrorDetails
 
   UserProfileCreateParams = Anthropic::Models::UserProfileCreateParams
 

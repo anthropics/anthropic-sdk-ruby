@@ -16,7 +16,11 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::Organization::BetaPluginMarketplaceValidationPluginWarning>]
           required :warnings,
-                   -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Organization::BetaPluginMarketplaceValidationPluginWarning] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       Anthropic::Beta::Organization::BetaPluginMarketplaceValidationPluginWarning
+                     ]
+                   }
 
           # @!method initialize(name:, warnings:)
           #   @param name [String] The plugin's name, as its entry in marketplace.json declares it.

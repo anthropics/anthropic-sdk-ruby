@@ -65,7 +65,8 @@ module Anthropic
             #   The kind of change this version records: `created`, `modified`, or `deleted`.
             #
             #   @return [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryVersionOperation]
-            required :operation, enum: -> { Anthropic::Beta::MemoryStores::BetaManagedAgentsMemoryVersionOperation }
+            required :operation,
+                     enum: -> { Anthropic::Beta::MemoryStores::BetaManagedAgentsMemoryVersionOperation }
 
             # @!attribute path
             #   The memory's path at the time of this write. `null` when redacted.
@@ -85,9 +86,7 @@ module Anthropic
             #
             #   @return [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, nil]
             required :redacted_by,
-                     union: -> {
-                       Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity
-                     },
+                     union: -> { Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity },
                      nil?: true
 
             # @!attribute type

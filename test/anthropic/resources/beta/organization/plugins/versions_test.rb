@@ -18,7 +18,9 @@ class Anthropic::Test::Resources::Beta::Organization::Plugins::VersionsTest < An
     assert_pattern do
       response => {
         id: String,
-        components: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Organization::BetaPluginComponent]) | nil,
+        components: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::Organization::BetaPluginComponent
+        ]) | nil,
         content_scan: Anthropic::Beta::Organization::BetaPluginContentScan | nil,
         created_at: Time,
         created_by: Anthropic::Beta::Organization::Plugins::BetaPluginVersion::CreatedBy | nil,
@@ -48,7 +50,9 @@ class Anthropic::Test::Resources::Beta::Organization::Plugins::VersionsTest < An
     assert_pattern do
       response => {
         id: String,
-        components: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Organization::BetaPluginComponent]) | nil,
+        components: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::Organization::BetaPluginComponent
+        ]) | nil,
         content_scan: Anthropic::Beta::Organization::BetaPluginContentScan | nil,
         created_at: Time,
         created_by: Anthropic::Beta::Organization::Plugins::BetaPluginVersion::CreatedBy | nil,
@@ -84,7 +88,9 @@ class Anthropic::Test::Resources::Beta::Organization::Plugins::VersionsTest < An
     assert_pattern do
       row => {
         id: String,
-        components: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Organization::BetaPluginComponent]) | nil,
+        components: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::Organization::BetaPluginComponent
+        ]) | nil,
         content_scan: Anthropic::Beta::Organization::BetaPluginContentScan | nil,
         created_at: Time,
         created_by: Anthropic::Beta::Organization::Plugins::BetaPluginVersion::CreatedBy | nil,

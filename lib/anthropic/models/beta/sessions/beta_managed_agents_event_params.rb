@@ -14,7 +14,8 @@ module Anthropic
           variant :"user.message", -> { Anthropic::Beta::Sessions::BetaManagedAgentsUserMessageEventParams }
 
           # Parameters for sending an interrupt to pause the agent.
-          variant :"user.interrupt", -> { Anthropic::Beta::Sessions::BetaManagedAgentsUserInterruptEventParams }
+          variant :"user.interrupt",
+                  -> { Anthropic::Beta::Sessions::BetaManagedAgentsUserInterruptEventParams }
 
           # Parameters for confirming or denying a tool execution request.
           variant :"user.tool_confirmation",
@@ -29,10 +30,12 @@ module Anthropic
                   -> { Anthropic::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEventParams }
 
           # Parameters for providing the result of an agent-toolset tool execution. Only valid on `self_hosted` environments, where sandbox-routed tools are executed by the client rather than the server.
-          variant :"user.tool_result", -> { Anthropic::Beta::Sessions::BetaManagedAgentsUserToolResultEventParams }
+          variant :"user.tool_result",
+                  -> { Anthropic::Beta::Sessions::BetaManagedAgentsUserToolResultEventParams }
 
           # Privileged context for the accompanying turn and all subsequent turns, appended to the session's system context as a `role: "system"` turn rather than replacing the top-level system prompt. At most one per request: it must be the final event and immediately follow the `user.message`, `user.tool_result`, or `user.custom_tool_result` it accompanies. Only supported on models that accept mid-conversation system messages.
-          variant :"system.message", -> { Anthropic::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams }
+          variant :"system.message",
+                  -> { Anthropic::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams }
 
           module Type
             extend Anthropic::Internal::Type::Enum

@@ -14,7 +14,8 @@ module Anthropic
           variant :slack_channel, -> { Anthropic::Beta::Organization::BetaClaudeTagSlackChannelSettingSource }
 
           # The value comes from a Slack workspace of the organization.
-          variant :slack_workspace, -> { Anthropic::Beta::Organization::BetaClaudeTagSlackWorkspaceSettingSource }
+          variant :slack_workspace,
+                  -> { Anthropic::Beta::Organization::BetaClaudeTagSlackWorkspaceSettingSource }
 
           # The value comes from the channel that a code channel was started from. A parent channel contributes `instructions` and `environment_id` only.
           variant :slack_parent_channel,

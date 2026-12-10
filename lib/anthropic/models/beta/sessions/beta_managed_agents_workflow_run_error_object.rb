@@ -13,13 +13,16 @@ module Anthropic
           discriminator :type
 
           # The run reached its time limit.
-          variant :timeout_error, -> { Anthropic::Beta::Sessions::BetaManagedAgentsTimeoutWorkflowRunErrorObject }
+          variant :timeout_error,
+                  -> { Anthropic::Beta::Sessions::BetaManagedAgentsTimeoutWorkflowRunErrorObject }
 
           # The plan, a program that the agent wrote, failed, or the server refused it.
-          variant :program_error, -> { Anthropic::Beta::Sessions::BetaManagedAgentsProgramWorkflowRunErrorObject }
+          variant :program_error,
+                  -> { Anthropic::Beta::Sessions::BetaManagedAgentsProgramWorkflowRunErrorObject }
 
           # A failure that has no type of its own.
-          variant :unknown_error, -> { Anthropic::Beta::Sessions::BetaManagedAgentsUnknownWorkflowRunErrorObject }
+          variant :unknown_error,
+                  -> { Anthropic::Beta::Sessions::BetaManagedAgentsUnknownWorkflowRunErrorObject }
 
           # The run exceeded the limit on the number of threads that a run can create.
           variant :thread_limit_error,

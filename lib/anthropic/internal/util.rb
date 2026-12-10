@@ -754,7 +754,6 @@ module Anthropic
         # @return [Object]
         def encode_content(headers, body)
           # rubocop:disable Style/CaseEquality
-          # rubocop:disable Layout/LineLength
           content_type = headers["content-type"]
           case [content_type, body]
           in [Anthropic::Internal::Util::JSON_CONTENT, Hash | Array | -> { primitive?(_1) }]
@@ -778,7 +777,6 @@ module Anthropic
           else
             [headers, body]
           end
-          # rubocop:enable Layout/LineLength
           # rubocop:enable Style/CaseEquality
         end
 
@@ -1027,7 +1025,7 @@ module Anthropic
         # @api private
         #
         # @return [Object]
-        def to_sorbet_type = raise NotImplementedError
+        def to_sorbet_type = raise(NotImplementedError)
 
         class << self
           # @api private

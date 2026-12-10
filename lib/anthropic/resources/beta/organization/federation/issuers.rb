@@ -49,7 +49,8 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Organization::Federation::IssuerCreateParams
             def create(params)
-              parsed, options = Anthropic::Beta::Organization::Federation::IssuerCreateParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::Federation::IssuerCreateParams.dump_request(params)
               header_params = {betas: "anthropic-beta"}
               @client.request(
                 qualifiers: {beta: "true"},
@@ -191,7 +192,8 @@ module Anthropic
             # @see Anthropic::Models::Beta::Organization::Federation::IssuerListParams
             def list(params = {})
               query_params = [:include_archived, :limit, :page]
-              parsed, options = Anthropic::Beta::Organization::Federation::IssuerListParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::Federation::IssuerListParams.dump_request(params)
               query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true"},

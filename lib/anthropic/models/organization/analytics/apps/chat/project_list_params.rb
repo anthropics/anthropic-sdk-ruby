@@ -57,7 +57,9 @@ module Anthropic
               #   @return [Array<Symbol, Anthropic::Models::Organization::AnalyticsProjectGroupBy>, nil]
               optional :group_by,
                        -> {
-                         Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Organization::AnalyticsProjectGroupBy]
+                         Anthropic::Internal::Type::ArrayOf[
+                           enum: Anthropic::Organization::AnalyticsProjectGroupBy
+                         ]
                        },
                        nil?: true
 

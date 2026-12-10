@@ -28,7 +28,9 @@ module Anthropic
           #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::SpendLimitListParams::ScopeType>, nil]
           optional :scope_type,
                    -> {
-                     Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::SpendLimitListParams::ScopeType]
+                     Anthropic::Internal::Type::ArrayOf[
+                       enum: Anthropic::Beta::Organization::SpendLimitListParams::ScopeType
+                     ]
                    },
                    nil?: true
 

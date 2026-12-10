@@ -14,7 +14,8 @@ module Anthropic
         variant :aws_role, -> { Anthropic::Beta::BetaManagedAgentsAWSRoleExecutionIdentityParams }
 
         # The Anthropic-managed service account — the default execution principal. Carries no identifier.
-        variant :service_account, -> { Anthropic::Beta::BetaManagedAgentsServiceAccountExecutionIdentityParams }
+        variant :service_account,
+                -> { Anthropic::Beta::BetaManagedAgentsServiceAccountExecutionIdentityParams }
 
         module Type
           extend Anthropic::Internal::Type::Enum

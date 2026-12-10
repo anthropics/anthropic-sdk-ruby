@@ -61,8 +61,7 @@ module Anthropic
           # @api private
           sig do
             params(
-              request:
-                Anthropic::Internal::Transport::PooledNetRequester::Request,
+              request: PooledNetRequester::Request,
               blk: T.proc.params(arg0: String).void
             ).returns([Net::HTTPGenericRequest, T.proc.void])
           end

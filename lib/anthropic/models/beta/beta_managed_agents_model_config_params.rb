@@ -20,9 +20,7 @@ module Anthropic
         #
         #   @return [Symbol, Anthropic::Models::Beta::BetaManagedAgentsModelConfigParams::Effort::BetaManagedAgentsEffortLevel, Anthropic::Models::Beta::BetaManagedAgentsEffortLow, Anthropic::Models::Beta::BetaManagedAgentsEffortMedium, Anthropic::Models::Beta::BetaManagedAgentsEffortHigh, Anthropic::Models::Beta::BetaManagedAgentsEffortXhigh, Anthropic::Models::Beta::BetaManagedAgentsEffortMax, nil]
         optional :effort,
-                 union: -> {
-                   Anthropic::Beta::BetaManagedAgentsModelConfigParams::Effort
-                 },
+                 union: -> { Anthropic::Beta::BetaManagedAgentsModelConfigParams::Effort },
                  nil?: true
 
         # @!attribute inference_geo
@@ -64,7 +62,9 @@ module Anthropic
           extend Anthropic::Internal::Type::Union
 
           # How hard Claude works on each turn. Higher levels favor reasoning depth over latency. Not all models accept every level; invalid combinations are rejected at create time.
-          variant enum: -> { Anthropic::Beta::BetaManagedAgentsModelConfigParams::Effort::BetaManagedAgentsEffortLevel }
+          variant enum: -> {
+            Anthropic::Beta::BetaManagedAgentsModelConfigParams::Effort::BetaManagedAgentsEffortLevel
+          }
 
           # Low effort. Favors latency over reasoning depth.
           variant -> { Anthropic::Beta::BetaManagedAgentsEffortLow }

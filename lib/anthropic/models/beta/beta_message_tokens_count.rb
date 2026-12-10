@@ -10,9 +10,7 @@ module Anthropic
         #
         #   @return [Anthropic::Models::Beta::BetaCountTokensContextManagementResponse, nil]
         required :context_management,
-                 -> {
-                   Anthropic::Beta::BetaCountTokensContextManagementResponse
-                 },
+                 -> { Anthropic::Beta::BetaCountTokensContextManagementResponse },
                  nil?: true
 
         # @!attribute input_tokens

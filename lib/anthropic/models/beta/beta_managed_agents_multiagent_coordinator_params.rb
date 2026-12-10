@@ -14,7 +14,11 @@ module Anthropic
         #
         #   @return [Array<Anthropic::Models::Beta::BetaManagedAgentsAgentParams, Anthropic::Models::Beta::BetaManagedAgentsMultiagentSelfParams, Anthropic::Models::Beta::BetaManagedAgentsAdvisorParams, String>]
         required :agents,
-                 -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaManagedAgentsMultiagentRosterEntryParams] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[
+                     union: Anthropic::Beta::BetaManagedAgentsMultiagentRosterEntryParams
+                   ]
+                 }
 
         # @!attribute type
         #

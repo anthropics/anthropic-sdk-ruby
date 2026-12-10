@@ -24,7 +24,9 @@ module Anthropic
               @client.request(
                 qualifiers: {beta: "true"},
                 span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_SPEND_LIMITS_INCREASE_REQUESTS_RETRIEVE,
-                span_attributes: {"anthropic.organization.spend_limit_increase_request.id" => spend_limit_increase_request_id},
+                span_attributes: {
+                  "anthropic.organization.spend_limit_increase_request.id" => spend_limit_increase_request_id
+                },
                 span_route: "/v1/organizations/spend_limit_increase_requests/{spend_limit_increase_request_id}",
                 method: :get,
                 path: [
@@ -110,7 +112,9 @@ module Anthropic
               @client.request(
                 qualifiers: {beta: "true"},
                 span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_SPEND_LIMITS_INCREASE_REQUESTS_APPROVE,
-                span_attributes: {"anthropic.organization.spend_limit_increase_request.id" => spend_limit_increase_request_id},
+                span_attributes: {
+                  "anthropic.organization.spend_limit_increase_request.id" => spend_limit_increase_request_id
+                },
                 span_route: "/v1/organizations/spend_limit_increase_requests/{spend_limit_increase_request_id}/approve",
                 method: :post,
                 path: [
@@ -150,7 +154,9 @@ module Anthropic
               @client.request(
                 qualifiers: {beta: "true"},
                 span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_SPEND_LIMITS_INCREASE_REQUESTS_DENY,
-                span_attributes: {"anthropic.organization.spend_limit_increase_request.id" => spend_limit_increase_request_id},
+                span_attributes: {
+                  "anthropic.organization.spend_limit_increase_request.id" => spend_limit_increase_request_id
+                },
                 span_route: "/v1/organizations/spend_limit_increase_requests/{spend_limit_increase_request_id}/deny",
                 method: :post,
                 path: [

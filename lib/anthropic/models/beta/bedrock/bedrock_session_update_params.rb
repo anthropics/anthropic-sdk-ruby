@@ -21,9 +21,7 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionAgentUpdate, nil]
           optional :agent,
-                   -> {
-                     Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionAgentUpdate
-                   },
+                   -> { Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionAgentUpdate },
                    nil?: true
 
           # @!attribute budget

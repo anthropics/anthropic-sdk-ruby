@@ -29,9 +29,7 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaConnectorUserActor, Anthropic::Models::Beta::Organization::BetaConnectorAPIActor, Anthropic::Models::Beta::Organization::BetaConnectorSystemActor, nil]
           required :created_by,
-                   union: -> {
-                     Anthropic::Beta::Organization::BetaConnector::CreatedBy
-                   },
+                   union: -> { Anthropic::Beta::Organization::BetaConnector::CreatedBy },
                    nil?: true
 
           # @!attribute directory_connector
@@ -39,9 +37,7 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaDirectoryConnector, nil]
           required :directory_connector,
-                   -> {
-                     Anthropic::Beta::Organization::BetaDirectoryConnector
-                   },
+                   -> { Anthropic::Beta::Organization::BetaDirectoryConnector },
                    nil?: true
 
           # @!attribute enabled
@@ -76,7 +72,11 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::Organization::BetaConnectorToolPolicy>]
           required :tool_policies,
-                   -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Organization::BetaConnectorToolPolicy] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       Anthropic::Beta::Organization::BetaConnectorToolPolicy
+                     ]
+                   }
 
           # @!attribute type
           #   Object type. Always `connector`.
@@ -98,9 +98,7 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaConnectorUserActor, Anthropic::Models::Beta::Organization::BetaConnectorAPIActor, nil]
           required :updated_by,
-                   union: -> {
-                     Anthropic::Beta::Organization::BetaConnector::UpdatedBy
-                   },
+                   union: -> { Anthropic::Beta::Organization::BetaConnector::UpdatedBy },
                    nil?: true
 
           # @!attribute url

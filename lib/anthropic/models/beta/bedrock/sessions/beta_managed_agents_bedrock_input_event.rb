@@ -22,18 +22,25 @@ module Anthropic
 
             # A tool confirmation event that approves or denies a pending tool execution.
             variant :"user.tool_confirmation",
-                    -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserToolConfirmationEvent }
+                    -> {
+                      Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserToolConfirmationEvent
+                    }
 
             # Event sent by the client providing the result of a custom tool execution.
             variant :"user.custom_tool_result",
-                    -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserCustomToolResultEvent }
+                    -> {
+                      Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserCustomToolResultEvent
+                    }
 
             # A mid-conversation system message event. Carries system-role content that is appended to the session as a `role: "system"` turn.
-            variant :"system.message", -> { Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSystemMessageEvent }
+            variant :"system.message",
+                    -> { Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSystemMessageEvent }
 
             # An answer to an `agent.mcp_elicitation`, as the service returns it. The event list holds only the answer that the service applied. The response to your send-events request holds this event for every answer, even for an answer that the service did not apply.
             variant :"user.mcp_elicitation_response",
-                    -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMCPElicitationResponseEvent }
+                    -> {
+                      Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMCPElicitationResponseEvent
+                    }
 
             module Type
               extend Anthropic::Internal::Type::Enum
@@ -96,13 +103,19 @@ module Anthropic
               when :"user.interrupt"
                 Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserInterruptEvent.new(**args)
               when :"user.tool_confirmation"
-                Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserToolConfirmationEvent.new(**args)
+                Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserToolConfirmationEvent.new(
+                  **args
+                )
               when :"user.custom_tool_result"
-                Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserCustomToolResultEvent.new(**args)
+                Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserCustomToolResultEvent.new(
+                  **args
+                )
               when :"system.message"
                 Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSystemMessageEvent.new(**args)
               when :"user.mcp_elicitation_response"
-                Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMCPElicitationResponseEvent.new(**args)
+                Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMCPElicitationResponseEvent.new(
+                  **args
+                )
               else
                 raise ArgumentError, "unknown type: #{type}"
               end

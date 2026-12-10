@@ -65,7 +65,8 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Organization::Federation::RuleCreateParams
             def create(params)
-              parsed, options = Anthropic::Beta::Organization::Federation::RuleCreateParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::Federation::RuleCreateParams.dump_request(params)
               header_params = {betas: "anthropic-beta"}
               @client.request(
                 qualifiers: {beta: "true"},
@@ -293,7 +294,8 @@ module Anthropic
             # @param client [Anthropic::Client]
             def initialize(client:)
               @client = client
-              @workspaces = Anthropic::Resources::Beta::Organization::Federation::Rules::Workspaces.new(client: client)
+              @workspaces =
+                Anthropic::Resources::Beta::Organization::Federation::Rules::Workspaces.new(client: client)
             end
           end
         end

@@ -16,7 +16,9 @@ module Anthropic
               #
               #   @return [Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeManagedSettingsOrganizationModeParam, Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeManagedSettingsRBACGroupsModeParam, nil]
               optional :mode,
-                       union: -> { Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeManagedSettingsModeParam }
+                       union: -> {
+                         Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeManagedSettingsModeParam
+                       }
 
               # @!attribute rbac_group_order
               #   Every RBAC Group that has settings, each listed once, in the new order, highest

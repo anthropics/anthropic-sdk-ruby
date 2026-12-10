@@ -23,9 +23,7 @@ module Anthropic
             #
             #   @return [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsActorType, nil]
             required :actor_type,
-                     enum: -> {
-                       Anthropic::Beta::Organization::BetaAnalyticsActorType
-                     },
+                     enum: -> { Anthropic::Beta::Organization::BetaAnalyticsActorType },
                      nil?: true
 
             # @!attribute agent_id
@@ -175,9 +173,7 @@ module Anthropic
             #
             #   @return [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsServiceTier, nil]
             required :service_tier,
-                     enum: -> {
-                       Anthropic::Beta::Organization::BetaAnalyticsServiceTier
-                     },
+                     enum: -> { Anthropic::Beta::Organization::BetaAnalyticsServiceTier },
                      nil?: true
 
             # @!attribute session_id

@@ -27,12 +27,32 @@ class AnthropicTest < Minitest::Test
     super
   end
 
-  def test_client_proxy_option
-    client = Anthropic::Client.new(
+  # A client with the options that it cannot do without.
+  private def new_client(**options)
+    Anthropic::Client.new(
       base_url: "http://localhost",
       api_key: "my-anthropic-api-key",
-      proxy: "http://user:p%40s+s@127.0.0.1:9"
+      **options
     )
+  end
+
+  # The stub for the request that `#example_request` sends.
+  private def stub_example_request
+    stub_request(:post, "http://localhost/v1/messages")
+  end
+
+  # One method of the API, called with example arguments.
+  private def example_request(client, **request_options)
+    client.messages.create(
+      max_tokens: 1024,
+      messages: [{content: "Hello, world", role: :user}],
+      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      request_options: request_options
+    )
+  end
+
+  def test_client_proxy_option
+    client = new_client(proxy: "http://user:p%40s+s@127.0.0.1:9")
     requester = client.requester
     conn = requester.class.connect(
       cert_store: requester.instance_variable_get(:@cert_store),
@@ -58,20 +78,12 @@ class AnthropicTest < Minitest::Test
   end
 
   def test_client_proxy_scheme_is_case_insensitive
-    client = Anthropic::Client.new(
-      base_url: "http://localhost",
-      api_key: "my-anthropic-api-key",
-      proxy: "HTTP://127.0.0.1:9"
-    )
+    client = new_client(proxy: "HTTP://127.0.0.1:9")
     assert_equal("127.0.0.1", client.requester.instance_variable_get(:@proxy).hostname)
   end
 
   def test_client_proxy_inspect_redacts_password
-    client = Anthropic::Client.new(
-      base_url: "http://localhost",
-      api_key: "my-anthropic-api-key",
-      proxy: "http://user:secret@127.0.0.1:9"
-    )
+    client = new_client(proxy: "http://user:secret@127.0.0.1:9")
     inspected = client.requester.inspect
     refute_includes(inspected, "secret")
     assert_includes(inspected, "REDACTED")
@@ -81,95 +93,66 @@ class AnthropicTest < Minitest::Test
   def test_client_rejects_invalid_proxy
     ["socks5://127.0.0.1:1080", "not a url", "http://"].each do |proxy|
       assert_raises(ArgumentError) do
-        Anthropic::Client.new(base_url: "http://localhost", api_key: "my-anthropic-api-key", proxy: proxy)
+        new_client(proxy: proxy)
       end
     end
   end
 
   def test_client_default_request_default_retry_attempts
-    stub_request(:post, "http://localhost/v1/messages").to_return_json(status: 500, body: {})
+    stub_example_request.to_return_json(status: 500, body: {})
 
-    anthropic = Anthropic::Client.new(base_url: "http://localhost", api_key: "my-anthropic-api-key")
+    client = new_client
 
     assert_raises(Anthropic::Errors::InternalServerError) do
-      anthropic.messages.create(
-        max_tokens: 1024,
-        messages: [{content: "Hello, world", role: :user}],
-        model: Anthropic::Model::CLAUDE_OPUS_5_5
-      )
+      example_request(client)
     end
 
     assert_requested(:any, /./, times: 3)
   end
 
   def test_client_given_request_default_retry_attempts
-    stub_request(:post, "http://localhost/v1/messages").to_return_json(status: 500, body: {})
+    stub_example_request.to_return_json(status: 500, body: {})
 
-    anthropic =
-      Anthropic::Client.new(base_url: "http://localhost", api_key: "my-anthropic-api-key", max_retries: 3)
+    client = new_client(max_retries: 3)
 
     assert_raises(Anthropic::Errors::InternalServerError) do
-      anthropic.messages.create(
-        max_tokens: 1024,
-        messages: [{content: "Hello, world", role: :user}],
-        model: Anthropic::Model::CLAUDE_OPUS_5_5
-      )
+      example_request(client)
     end
 
     assert_requested(:any, /./, times: 4)
   end
 
   def test_client_default_request_given_retry_attempts
-    stub_request(:post, "http://localhost/v1/messages").to_return_json(status: 500, body: {})
+    stub_example_request.to_return_json(status: 500, body: {})
 
-    anthropic = Anthropic::Client.new(base_url: "http://localhost", api_key: "my-anthropic-api-key")
+    client = new_client
 
     assert_raises(Anthropic::Errors::InternalServerError) do
-      anthropic.messages.create(
-        max_tokens: 1024,
-        messages: [{content: "Hello, world", role: :user}],
-        model: Anthropic::Model::CLAUDE_OPUS_5_5,
-        request_options: {max_retries: 3}
-      )
+      example_request(client, max_retries: 3)
     end
 
     assert_requested(:any, /./, times: 4)
   end
 
   def test_client_given_request_given_retry_attempts
-    stub_request(:post, "http://localhost/v1/messages").to_return_json(status: 500, body: {})
+    stub_example_request.to_return_json(status: 500, body: {})
 
-    anthropic =
-      Anthropic::Client.new(base_url: "http://localhost", api_key: "my-anthropic-api-key", max_retries: 3)
+    client = new_client(max_retries: 3)
 
     assert_raises(Anthropic::Errors::InternalServerError) do
-      anthropic.messages.create(
-        max_tokens: 1024,
-        messages: [{content: "Hello, world", role: :user}],
-        model: Anthropic::Model::CLAUDE_OPUS_5_5,
-        request_options: {max_retries: 4}
-      )
+      example_request(client, max_retries: 4)
     end
 
     assert_requested(:any, /./, times: 5)
   end
 
   def test_client_retry_after_seconds
-    stub_request(:post, "http://localhost/v1/messages").to_return_json(
-      status: 500,
-      headers: {"retry-after" => "1.3"},
-      body: {}
-    )
+    stub_example_request.to_return_json(status: 500, headers: {"retry-after" => "1.3"}, body: {})
 
-    anthropic =
-      Anthropic::Client.new(base_url: "http://localhost", api_key: "my-anthropic-api-key", max_retries: 1)
+    client = new_client(max_retries: 1)
 
     assert_raises(Anthropic::Errors::InternalServerError) do
-      anthropic.messages.create(
-        max_tokens: 1024,
-        messages: [{content: "Hello, world", role: :user}],
-        model: Anthropic::Model::CLAUDE_OPUS_5_5
-      )
+      example_request(client)
     end
 
     assert_requested(:any, /./, times: 2)
@@ -179,22 +162,17 @@ class AnthropicTest < Minitest::Test
   def test_client_retry_after_date
     time_now = Time.now
 
-    stub_request(:post, "http://localhost/v1/messages").to_return_json(
+    stub_example_request.to_return_json(
       status: 500,
       headers: {"retry-after" => (time_now + 10).httpdate},
       body: {}
     )
 
-    anthropic =
-      Anthropic::Client.new(base_url: "http://localhost", api_key: "my-anthropic-api-key", max_retries: 1)
+    client = new_client(max_retries: 1)
 
     Thread.current.thread_variable_set(:time_now, time_now)
     assert_raises(Anthropic::Errors::InternalServerError) do
-      anthropic.messages.create(
-        max_tokens: 1024,
-        messages: [{content: "Hello, world", role: :user}],
-        model: Anthropic::Model::CLAUDE_OPUS_5_5
-      )
+      example_request(client)
     end
     Thread.current.thread_variable_set(:time_now, nil)
 
@@ -203,21 +181,12 @@ class AnthropicTest < Minitest::Test
   end
 
   def test_client_retry_after_ms
-    stub_request(:post, "http://localhost/v1/messages").to_return_json(
-      status: 500,
-      headers: {"retry-after-ms" => "1300"},
-      body: {}
-    )
+    stub_example_request.to_return_json(status: 500, headers: {"retry-after-ms" => "1300"}, body: {})
 
-    anthropic =
-      Anthropic::Client.new(base_url: "http://localhost", api_key: "my-anthropic-api-key", max_retries: 1)
+    client = new_client(max_retries: 1)
 
     assert_raises(Anthropic::Errors::InternalServerError) do
-      anthropic.messages.create(
-        max_tokens: 1024,
-        messages: [{content: "Hello, world", role: :user}],
-        model: Anthropic::Model::CLAUDE_OPUS_5_5
-      )
+      example_request(client)
     end
 
     assert_requested(:any, /./, times: 2)
@@ -227,22 +196,17 @@ class AnthropicTest < Minitest::Test
   def test_client_retry_after_past_date
     time_now = Time.now
 
-    stub_request(:post, "http://localhost/v1/messages").to_return_json(
+    stub_example_request.to_return_json(
       status: 500,
       headers: {"retry-after" => (time_now - 10).httpdate},
       body: {}
     )
 
-    anthropic =
-      Anthropic::Client.new(base_url: "http://localhost", api_key: "my-anthropic-api-key", max_retries: 1)
+    client = new_client(max_retries: 1)
 
     Thread.current.thread_variable_set(:time_now, time_now)
     assert_raises(Anthropic::Errors::InternalServerError) do
-      anthropic.messages.create(
-        max_tokens: 1024,
-        messages: [{content: "Hello, world", role: :user}],
-        model: Anthropic::Model::CLAUDE_OPUS_5_5
-      )
+      example_request(client)
     end
     Thread.current.thread_variable_set(:time_now, nil)
 
@@ -252,21 +216,12 @@ class AnthropicTest < Minitest::Test
   end
 
   def test_client_retry_after_large
-    stub_request(:post, "http://localhost/v1/messages").to_return_json(
-      status: 500,
-      headers: {"retry-after" => "3600"},
-      body: {}
-    )
+    stub_example_request.to_return_json(status: 500, headers: {"retry-after" => "3600"}, body: {})
 
-    anthropic =
-      Anthropic::Client.new(base_url: "http://localhost", api_key: "my-anthropic-api-key", max_retries: 1)
+    client = new_client(max_retries: 1)
 
     assert_raises(Anthropic::Errors::InternalServerError) do
-      anthropic.messages.create(
-        max_tokens: 1024,
-        messages: [{content: "Hello, world", role: :user}],
-        model: Anthropic::Model::CLAUDE_OPUS_5_5
-      )
+      example_request(client)
     end
 
     assert_requested(:any, /./, times: 2)
@@ -274,17 +229,12 @@ class AnthropicTest < Minitest::Test
   end
 
   def test_client_default_backoff
-    stub_request(:post, "http://localhost/v1/messages").to_return_json(status: 500, body: {})
+    stub_example_request.to_return_json(status: 500, body: {})
 
-    anthropic =
-      Anthropic::Client.new(base_url: "http://localhost", api_key: "my-anthropic-api-key", max_retries: 2)
+    client = new_client(max_retries: 2)
 
     assert_raises(Anthropic::Errors::InternalServerError) do
-      anthropic.messages.create(
-        max_tokens: 1024,
-        messages: [{content: "Hello, world", role: :user}],
-        model: Anthropic::Model::CLAUDE_OPUS_5_5
-      )
+      example_request(client)
     end
 
     assert_requested(:any, /./, times: 3)
@@ -293,16 +243,12 @@ class AnthropicTest < Minitest::Test
   end
 
   def test_retry_count_header
-    stub_request(:post, "http://localhost/v1/messages").to_return_json(status: 500, body: {})
+    stub_example_request.to_return_json(status: 500, body: {})
 
-    anthropic = Anthropic::Client.new(base_url: "http://localhost", api_key: "my-anthropic-api-key")
+    client = new_client
 
     assert_raises(Anthropic::Errors::InternalServerError) do
-      anthropic.messages.create(
-        max_tokens: 1024,
-        messages: [{content: "Hello, world", role: :user}],
-        model: Anthropic::Model::CLAUDE_OPUS_5_5
-      )
+      example_request(client)
     end
 
     3.times do
@@ -311,17 +257,12 @@ class AnthropicTest < Minitest::Test
   end
 
   def test_omit_retry_count_header
-    stub_request(:post, "http://localhost/v1/messages").to_return_json(status: 500, body: {})
+    stub_example_request.to_return_json(status: 500, body: {})
 
-    anthropic = Anthropic::Client.new(base_url: "http://localhost", api_key: "my-anthropic-api-key")
+    client = new_client
 
     assert_raises(Anthropic::Errors::InternalServerError) do
-      anthropic.messages.create(
-        max_tokens: 1024,
-        messages: [{content: "Hello, world", role: :user}],
-        model: Anthropic::Model::CLAUDE_OPUS_5_5,
-        request_options: {extra_headers: {"x-stainless-retry-count" => nil}}
-      )
+      example_request(client, extra_headers: {"x-stainless-retry-count" => nil})
     end
 
     assert_requested(:any, /./, times: 3) do
@@ -330,17 +271,12 @@ class AnthropicTest < Minitest::Test
   end
 
   def test_overwrite_retry_count_header
-    stub_request(:post, "http://localhost/v1/messages").to_return_json(status: 500, body: {})
+    stub_example_request.to_return_json(status: 500, body: {})
 
-    anthropic = Anthropic::Client.new(base_url: "http://localhost", api_key: "my-anthropic-api-key")
+    client = new_client
 
     assert_raises(Anthropic::Errors::InternalServerError) do
-      anthropic.messages.create(
-        max_tokens: 1024,
-        messages: [{content: "Hello, world", role: :user}],
-        model: Anthropic::Model::CLAUDE_OPUS_5_5,
-        request_options: {extra_headers: {"x-stainless-retry-count" => "42"}}
-      )
+      example_request(client, extra_headers: {"x-stainless-retry-count" => "42"})
     end
 
     assert_requested(:any, /./, headers: {"x-stainless-retry-count" => "42"}, times: 3)
@@ -349,20 +285,15 @@ class AnthropicTest < Minitest::Test
   def test_request_option_timeout_overrides_client_timeout
     stub_request(:post, "http://localhost/v1/messages").to_return_json(status: 500, body: {})
 
-    anthropic =
-      Anthropic::Client.new(
-        base_url: "http://localhost",
-        api_key: "my-anthropic-api-key",
-        timeout: 30,
-        max_retries: 0
-      )
+    client = new_client(timeout: 30, max_retries: 0)
+    request_options = {timeout: 7}
 
     assert_raises(Anthropic::Errors::InternalServerError) do
-      anthropic.messages.create(
+      client.messages.create(
         max_tokens: 1024,
         messages: [{content: "Hello, world", role: :user}],
         model: Anthropic::Model::CLAUDE_OPUS_5_5,
-        request_options: {timeout: 7}
+        request_options: request_options
       )
     end
 
@@ -387,18 +318,13 @@ class AnthropicTest < Minitest::Test
       Net::HTTPBadResponse.new("line") => "line",
       Net::HTTPHeaderSyntaxError.new("name") => "name"
     }
-    anthropic =
-      Anthropic::Client.new(base_url: "http://localhost", api_key: "my-anthropic-api-key", max_retries: 0)
+    client = new_client(max_retries: 0)
 
     cases.each do |cause, reason|
       stub_request(:any, /./).to_raise(cause)
 
       e = assert_raises(Anthropic::Errors::APIConnectionError) do
-        anthropic.messages.create(
-          max_tokens: 1024,
-          messages: [{content: "Hello, world", role: :user}],
-          model: Anthropic::Model::CLAUDE_OPUS_5_5
-        )
+        example_request(client)
       end
 
       assert_equal("Connection to localhost failed: #{reason}", e.message)
@@ -407,14 +333,10 @@ class AnthropicTest < Minitest::Test
   end
 
   def test_connection_error_message_without_a_host
-    anthropic = Anthropic::Client.new(base_url: "http://", api_key: "my-anthropic-api-key", max_retries: 0)
+    client = new_client(base_url: "http://", max_retries: 0)
 
     e = assert_raises(Anthropic::Errors::APIConnectionError) do
-      anthropic.messages.create(
-        max_tokens: 1024,
-        messages: [{content: "Hello, world", role: :user}],
-        model: Anthropic::Model::CLAUDE_OPUS_5_5
-      )
+      example_request(client)
     end
 
     assert_equal("Connection failed: ArgumentError", e.message)
@@ -431,20 +353,10 @@ class AnthropicTest < Minitest::Test
 
     cases.each do |(base_url, timeout), message|
       stub_request(:any, /./).to_timeout
-      anthropic =
-        Anthropic::Client.new(
-          base_url: base_url,
-          api_key: "my-anthropic-api-key",
-          timeout: timeout,
-          max_retries: 0
-        )
+      client = new_client(base_url: base_url, timeout: timeout, max_retries: 0)
 
       e = assert_raises(Anthropic::Errors::APITimeoutError) do
-        anthropic.messages.create(
-          max_tokens: 1024,
-          messages: [{content: "Hello, world", role: :user}],
-          model: Anthropic::Model::CLAUDE_OPUS_5_5
-        )
+        example_request(client)
       end
 
       assert_equal(message, e.message)
@@ -452,8 +364,7 @@ class AnthropicTest < Minitest::Test
   end
 
   def test_connection_error_omits_what_the_caller_sent
-    anthropic =
-      Anthropic::Client.new(base_url: "http://localhost", api_key: "my-anthropic-api-key", max_retries: 0)
+    client = new_client(max_retries: 0)
     requests = [
       {headers: {"x-secret" => "fake-head\nfake-tail"}},
       {headers: {"content-type" => "text/plain"}, body: {secret: "fake-body"}}
@@ -461,7 +372,7 @@ class AnthropicTest < Minitest::Test
 
     requests.each do |request|
       e = assert_raises(Anthropic::Errors::APIConnectionError) do
-        anthropic.request(method: :post, path: "path", **request)
+        client.request(method: :post, path: "path", **request)
       end
 
       [e.message, e.inspect].each { refute_includes(_1, "fake") }
@@ -470,8 +381,7 @@ class AnthropicTest < Minitest::Test
 
   def test_connection_error_message_for_an_unreadable_request_body
     stub_request(:any, /./)
-    anthropic =
-      Anthropic::Client.new(base_url: "http://localhost", api_key: "my-anthropic-api-key", max_retries: 0)
+    client = new_client(max_retries: 0)
     request = {method: :post, path: "path", headers: {"content-type" => "multipart/form-data"}}
     cases = {
       Pathname("missing") => Errno::ENOENT,
@@ -480,7 +390,7 @@ class AnthropicTest < Minitest::Test
 
     cases.each do |file, cause|
       e = assert_raises(Anthropic::Errors::APIConnectionError) do
-        anthropic.request(**request, body: {file: file})
+        client.request(**request, body: {file: file})
       end
 
       assert_equal("Connection error.", e.message)
@@ -493,19 +403,10 @@ class AnthropicTest < Minitest::Test
     socket.bind(Addrinfo.tcp("127.0.0.1", 0))
     port = socket.local_address.ip_port
     WebMock.disable!
-    anthropic =
-      Anthropic::Client.new(
-        base_url: "http://127.0.0.1:#{port}",
-        api_key: "my-anthropic-api-key",
-        max_retries: 0
-      )
+    client = new_client(base_url: "http://127.0.0.1:#{port}", max_retries: 0)
 
     e = assert_raises(Anthropic::Errors::APIConnectionError) do
-      anthropic.messages.create(
-        max_tokens: 1024,
-        messages: [{content: "Hello, world", role: :user}],
-        model: Anthropic::Model::CLAUDE_OPUS_5_5
-      )
+      example_request(client)
     end
 
     assert_match(/\AConnection to 127\.0\.0\.1:#{port} failed: Connection refused/, e.message)
@@ -528,19 +429,10 @@ class AnthropicTest < Minitest::Test
         socket.close
       end
     WebMock.disable!
-    anthropic =
-      Anthropic::Client.new(
-        base_url: "http://127.0.0.1:#{port}",
-        api_key: "my-anthropic-api-key",
-        max_retries: 0
-      )
+    client = new_client(base_url: "http://127.0.0.1:#{port}", max_retries: 0)
 
     e = assert_raises(Anthropic::Errors::APIConnectionError) do
-      anthropic.messages.create(
-        max_tokens: 1024,
-        messages: [{content: "Hello, world", role: :user}],
-        model: Anthropic::Model::CLAUDE_OPUS_5_5
-      )
+      example_request(client)
     end
 
     assert_equal("Connection to 127.0.0.1:#{port} failed: end of file reached", e.message)
@@ -561,17 +453,12 @@ class AnthropicTest < Minitest::Test
         socket.close
       end
     WebMock.disable!
-    anthropic =
-      Anthropic::Client.new(
-        base_url: "http://127.0.0.1:#{port}",
-        api_key: "my-anthropic-api-key",
-        max_retries: 0
-      )
+    client = new_client(base_url: "http://127.0.0.1:#{port}", max_retries: 0)
     request = {method: :post, path: "path", headers: {"content-type" => "multipart/form-data"}}
     larger_than_the_socket_buffers = StringIO.new("a" * (2**24))
 
     e = assert_raises(Anthropic::Errors::APIConnectionError) do
-      anthropic.request(**request, body: {file: larger_than_the_socket_buffers})
+      client.request(**request, body: {file: larger_than_the_socket_buffers})
     end
 
     assert_match(/\AConnection to 127\.0\.0\.1:#{port} failed: /, e.message)
@@ -583,20 +470,12 @@ class AnthropicTest < Minitest::Test
 
   def test_non_json_error_body
     ["length limit exceeded", ""].each do |body|
-      stub_request(:post, "http://localhost/v1/messages").to_return(
-        status: 413,
-        headers: {"content-type" => "text/plain"},
-        body: body
-      )
+      stub_example_request.to_return(status: 413, headers: {"content-type" => "text/plain"}, body: body)
 
-      anthropic = Anthropic::Client.new(base_url: "http://localhost", api_key: "my-anthropic-api-key")
+      client = new_client
 
       e = assert_raises(Anthropic::Errors::APIStatusError) do
-        anthropic.messages.create(
-          max_tokens: 1024,
-          messages: [{content: "Hello, world", role: :user}],
-          model: Anthropic::Model::CLAUDE_OPUS_5_5
-        )
+        example_request(client)
       end
       assert_equal(413, e.status)
       assert_equal(body, e.body)
@@ -673,25 +552,16 @@ class AnthropicTest < Minitest::Test
   end
 
   def test_client_redirect_307
-    stub_request(:post, "http://localhost/v1/messages").to_return_json(
-      status: 307,
-      headers: {"location" => "/redirected"},
-      body: {}
-    )
+    stub_example_request.to_return_json(status: 307, headers: {"location" => "/redirected"}, body: {})
     stub_request(:any, "http://localhost/redirected").to_return(
       status: 307,
       headers: {"location" => "/redirected"}
     )
 
-    anthropic = Anthropic::Client.new(base_url: "http://localhost", api_key: "my-anthropic-api-key")
+    client = new_client
 
     assert_raises(Anthropic::Errors::APIConnectionError) do
-      anthropic.messages.create(
-        max_tokens: 1024,
-        messages: [{content: "Hello, world", role: :user}],
-        model: Anthropic::Model::CLAUDE_OPUS_5_5,
-        request_options: {extra_headers: {}}
-      )
+      example_request(client, extra_headers: {})
     end
 
     recorded, = WebMock::RequestRegistry.instance.requested_signatures.hash.first
@@ -707,25 +577,16 @@ class AnthropicTest < Minitest::Test
   end
 
   def test_client_redirect_303
-    stub_request(:post, "http://localhost/v1/messages").to_return_json(
-      status: 303,
-      headers: {"location" => "/redirected"},
-      body: {}
-    )
+    stub_example_request.to_return_json(status: 303, headers: {"location" => "/redirected"}, body: {})
     stub_request(:get, "http://localhost/redirected").to_return(
       status: 303,
       headers: {"location" => "/redirected"}
     )
 
-    anthropic = Anthropic::Client.new(base_url: "http://localhost", api_key: "my-anthropic-api-key")
+    client = new_client
 
     assert_raises(Anthropic::Errors::APIConnectionError) do
-      anthropic.messages.create(
-        max_tokens: 1024,
-        messages: [{content: "Hello, world", role: :user}],
-        model: Anthropic::Model::CLAUDE_OPUS_5_5,
-        request_options: {extra_headers: {}}
-      )
+      example_request(client, extra_headers: {})
     end
 
     assert_requested(:get, "http://localhost/redirected", times: Anthropic::Client::MAX_REDIRECTS) do
@@ -736,12 +597,13 @@ class AnthropicTest < Minitest::Test
   end
 
   def test_error_event_in_a_stream_has_the_url_that_was_sent
+    data = "{}"
     stub_request(:get, "http://localhost/foo").to_return(status: 307, headers: {"location" => "/redirected"})
     stub_request(:get, "http://localhost/redirected").to_return(
       headers: {"content-type" => "text/event-stream"},
-      body: "event: error\ndata: {}\n\n"
+      body: "event: error\ndata: #{data}\n\n"
     )
-    client = Anthropic::Client.new(base_url: "http://localhost", api_key: "my-anthropic-api-key")
+    client = new_client
     stream = client.request(method: :get, path: "foo", stream: Anthropic::Internal::Stream)
 
     e = assert_raises(Anthropic::Errors::APIStatusError) { stream.to_a }
@@ -750,25 +612,16 @@ class AnthropicTest < Minitest::Test
   end
 
   def test_client_redirect_auth_keep_same_origin
-    stub_request(:post, "http://localhost/v1/messages").to_return_json(
-      status: 307,
-      headers: {"location" => "/redirected"},
-      body: {}
-    )
+    stub_example_request.to_return_json(status: 307, headers: {"location" => "/redirected"}, body: {})
     stub_request(:any, "http://localhost/redirected").to_return(
       status: 307,
       headers: {"location" => "/redirected"}
     )
 
-    anthropic = Anthropic::Client.new(base_url: "http://localhost", api_key: "my-anthropic-api-key")
+    client = new_client
 
     assert_raises(Anthropic::Errors::APIConnectionError) do
-      anthropic.messages.create(
-        max_tokens: 1024,
-        messages: [{content: "Hello, world", role: :user}],
-        model: Anthropic::Model::CLAUDE_OPUS_5_5,
-        request_options: {extra_headers: {"authorization" => "Bearer xyz"}}
-      )
+      example_request(client, extra_headers: {"authorization" => "Bearer xyz"})
     end
 
     recorded, = WebMock::RequestRegistry.instance.requested_signatures.hash.first
@@ -782,7 +635,7 @@ class AnthropicTest < Minitest::Test
   end
 
   def test_client_redirect_auth_strip_cross_origin
-    stub_request(:post, "http://localhost/v1/messages").to_return_json(
+    stub_example_request.to_return_json(
       status: 307,
       headers: {"location" => "https://example.com/redirected"},
       body: {}
@@ -792,15 +645,10 @@ class AnthropicTest < Minitest::Test
       headers: {"location" => "https://example.com/redirected"}
     )
 
-    anthropic = Anthropic::Client.new(base_url: "http://localhost", api_key: "my-anthropic-api-key")
+    client = new_client
 
     assert_raises(Anthropic::Errors::APIConnectionError) do
-      anthropic.messages.create(
-        max_tokens: 1024,
-        messages: [{content: "Hello, world", role: :user}],
-        model: Anthropic::Model::CLAUDE_OPUS_5_5,
-        request_options: {extra_headers: {"authorization" => "Bearer xyz"}}
-      )
+      example_request(client, extra_headers: {"authorization" => "Bearer xyz"})
     end
 
     assert_requested(:any, "https://example.com/redirected", times: Anthropic::Client::MAX_REDIRECTS) do
@@ -837,7 +685,7 @@ class AnthropicTest < Minitest::Test
 
   def test_custom_request_path_resolves_against_base_url
     stub_request(:get, /./).to_return_json(status: 200, body: {})
-    client = Anthropic::Client.new(base_url: "http://localhost/prefix", api_key: "my-anthropic-api-key")
+    client = new_client(base_url: "http://localhost/prefix")
 
     {
       "v1/thing" => ["localhost", "/prefix/v1/thing"],
@@ -855,11 +703,7 @@ class AnthropicTest < Minitest::Test
 
   def test_every_attempt_has_the_qualifiers
     stub_request(:get, /./).to_return_json(status: 500, body: {})
-    client = Anthropic::Client.new(
-      base_url: "http://localhost",
-      api_key: "my-anthropic-api-key",
-      max_retries: 1
-    )
+    client = new_client(max_retries: 1)
     seen = []
     client.define_singleton_method(:send_request) do |request, **options|
       seen << request.fetch(:qualifiers)
@@ -874,7 +718,7 @@ class AnthropicTest < Minitest::Test
   end
 
   def test_binary_response_keeps_its_bytes_whatever_the_content_type
-    client = Anthropic::Client.new(base_url: "http://localhost", api_key: "my-anthropic-api-key")
+    client = new_client
 
     {
       "application/json" => Encoding::BINARY,
@@ -897,15 +741,11 @@ class AnthropicTest < Minitest::Test
   end
 
   def test_default_headers
-    stub_request(:post, "http://localhost/v1/messages").to_return_json(status: 200, body: {})
+    stub_example_request.to_return_json(status: 200, body: {})
 
-    anthropic = Anthropic::Client.new(base_url: "http://localhost", api_key: "my-anthropic-api-key")
+    client = new_client
 
-    anthropic.messages.create(
-      max_tokens: 1024,
-      messages: [{content: "Hello, world", role: :user}],
-      model: Anthropic::Model::CLAUDE_OPUS_5_5
-    )
+    example_request(client)
 
     assert_requested(:any, /./) do |req|
       headers = req.headers.transform_keys(&:downcase)

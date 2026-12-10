@@ -14,23 +14,33 @@ module Anthropic
 
               # No key is set for this region.
               variant :not_configured,
-                      -> { Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKRegionNotConfigured }
+                      -> {
+                        Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKRegionNotConfigured
+                      }
 
               # The region is validating the configured key, or the key has passed validation and the region has not started to apply it.
               variant :pending,
-                      -> { Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKRegionPending }
+                      -> {
+                        Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKRegionPending
+                      }
 
               # The configured key passed validation, and the region applies it.
               variant :active,
-                      -> { Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKRegionActive }
+                      -> {
+                        Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKRegionActive
+                      }
 
               # The region stopped retrying validation before the configured key passed. To restart validation, send the region a key again. It can be the same key.
               variant :failed,
-                      -> { Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKRegionFailed }
+                      -> {
+                        Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKRegionFailed
+                      }
 
               # Anthropic has withdrawn or paused its approval of customer-managed keys for this profile, so the region does not apply the control.
               variant :suspended,
-                      -> { Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKRegionSuspended }
+                      -> {
+                        Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKRegionSuspended
+                      }
 
               module Type
                 extend Anthropic::Internal::Type::Enum
@@ -72,15 +82,25 @@ module Anthropic
               def self.new(type:, **args)
                 case type.to_sym
                 when :not_configured
-                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKRegionNotConfigured.new(**args)
+                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKRegionNotConfigured.new(
+                    **args
+                  )
                 when :pending
-                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKRegionPending.new(**args)
+                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKRegionPending.new(
+                    **args
+                  )
                 when :active
-                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKRegionActive.new(**args)
+                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKRegionActive.new(
+                    **args
+                  )
                 when :failed
-                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKRegionFailed.new(**args)
+                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKRegionFailed.new(
+                    **args
+                  )
                 when :suspended
-                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKRegionSuspended.new(**args)
+                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKRegionSuspended.new(
+                    **args
+                  )
                 else
                   raise ArgumentError, "unknown type: #{type}"
                 end

@@ -25,7 +25,11 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::Organization::BetaOrganizationRateLimitValue>]
           required :limits,
-                   -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Organization::BetaOrganizationRateLimitValue] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       Anthropic::Beta::Organization::BetaOrganizationRateLimitValue
+                     ]
+                   }
 
           # @!attribute models
           #   Model names this entry's limits apply to, including aliases. `null` when
@@ -68,7 +72,8 @@ module Anthropic
 
             variant :batch, -> { Anthropic::Beta::Organization::BetaOrganizationRateLimitBatchGroup }
 
-            variant :token_count, -> { Anthropic::Beta::Organization::BetaOrganizationRateLimitTokenCountGroup }
+            variant :token_count,
+                    -> { Anthropic::Beta::Organization::BetaOrganizationRateLimitTokenCountGroup }
 
             variant :files, -> { Anthropic::Beta::Organization::BetaOrganizationRateLimitFilesGroup }
 

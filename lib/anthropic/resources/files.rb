@@ -112,10 +112,9 @@ module Anthropic
           span_route: "/v1/files/{file_id}/content",
           method: :get,
           path: ["v1/files/%1$s/content", file_id],
-          headers: {
-            "accept" => "application/binary",
-            **parsed
-          }.transform_keys(workspace_id: "anthropic-workspace-id"),
+          headers: {"accept" => "application/binary", **parsed}.transform_keys(
+            workspace_id: "anthropic-workspace-id"
+          ),
           model: StringIO,
           options: options
         )
@@ -192,9 +191,7 @@ module Anthropic
           headers: {
             "content-type" => "multipart/form-data",
             **parsed.slice(*header_params.keys)
-          }.transform_keys(
-            header_params
-          ),
+          }.transform_keys(header_params),
           body: parsed.except(*header_params.keys),
           model: Anthropic::FileMetadata,
           options: options

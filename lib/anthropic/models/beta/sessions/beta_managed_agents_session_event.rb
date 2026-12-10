@@ -37,7 +37,8 @@ module Anthropic
           variant :"agent.thinking", -> { Anthropic::Beta::Sessions::BetaManagedAgentsAgentThinkingEvent }
 
           # Event emitted when the agent invokes a tool provided by an MCP server.
-          variant :"agent.mcp_tool_use", -> { Anthropic::Beta::Sessions::BetaManagedAgentsAgentMCPToolUseEvent }
+          variant :"agent.mcp_tool_use",
+                  -> { Anthropic::Beta::Sessions::BetaManagedAgentsAgentMCPToolUseEvent }
 
           # Event representing the result of an MCP tool execution.
           variant :"agent.mcp_tool_result",
@@ -47,7 +48,8 @@ module Anthropic
           variant :"agent.tool_use", -> { Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolUseEvent }
 
           # Event representing the result of an agent tool execution.
-          variant :"agent.tool_result", -> { Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolResultEvent }
+          variant :"agent.tool_result",
+                  -> { Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolResultEvent }
 
           # Delivery event written to the target thread's input stream when an agent-to-agent message arrives.
           variant :"agent.thread_message_received",
@@ -73,7 +75,8 @@ module Anthropic
                   -> { Anthropic::Beta::Sessions::BetaManagedAgentsSessionStatusRunningEvent }
 
           # Indicates the agent has paused and is awaiting user input.
-          variant :"session.status_idle", -> { Anthropic::Beta::Sessions::BetaManagedAgentsSessionStatusIdleEvent }
+          variant :"session.status_idle",
+                  -> { Anthropic::Beta::Sessions::BetaManagedAgentsSessionStatusIdleEvent }
 
           # Indicates the session has terminated, either due to an error or completion.
           variant :"session.status_terminated",
@@ -104,7 +107,8 @@ module Anthropic
                   -> { Anthropic::Beta::Sessions::BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent }
 
           # Echo of a `user.define_outcome` input event. Carries the server-generated `outcome_id` that subsequent `span.outcome_evaluation_*` events reference.
-          variant :"user.define_outcome", -> { Anthropic::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEvent }
+          variant :"user.define_outcome",
+                  -> { Anthropic::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEvent }
 
           # Emitted when a session has been deleted. Terminates any active event stream — no further events will be emitted for this session.
           variant :"session.deleted", -> { Anthropic::Beta::Sessions::BetaManagedAgentsSessionDeletedEvent }
@@ -162,7 +166,8 @@ module Anthropic
                   -> { Anthropic::Beta::Sessions::BetaManagedAgentsWorkflowRunStatusIdleEvent }
 
           # A workflow run met an error, or an error kept a run from being created. A run that ends with a `result.type` of `error` emits this event before its `workflow_run.status_ended`, with the same `error`.
-          variant :"workflow_run.error", -> { Anthropic::Beta::Sessions::BetaManagedAgentsWorkflowRunErrorEvent }
+          variant :"workflow_run.error",
+                  -> { Anthropic::Beta::Sessions::BetaManagedAgentsWorkflowRunErrorEvent }
 
           module Type
             extend Anthropic::Internal::Type::Enum

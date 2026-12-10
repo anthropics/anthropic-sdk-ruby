@@ -16,7 +16,9 @@ module Anthropic
                 #
                 #   @return [Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKDisabled, Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKEnabled]
                 required :cmek,
-                         union: -> { Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKControl }
+                         union: -> {
+                           Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKControl
+                         }
 
                 # @!attribute project_number
                 #   The number of the Google Cloud project that these controls belong to, in
@@ -32,7 +34,9 @@ module Anthropic
                 #
                 #   @return [Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageDisabled, Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageEnabled]
                 required :storage,
-                         union: -> { Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageControl }
+                         union: -> {
+                           Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageControl
+                         }
 
                 # @!attribute type
                 #   Object type. Always `google_managed_project_data_controls`.

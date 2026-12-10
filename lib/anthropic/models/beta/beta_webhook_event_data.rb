@@ -25,17 +25,20 @@ module Anthropic
         variant :"session.status_rescheduled",
                 -> { Anthropic::Beta::BetaWebhookSessionStatusRescheduledEventData }
 
-        variant :"session.status_run_started", -> { Anthropic::Beta::BetaWebhookSessionStatusRunStartedEventData }
+        variant :"session.status_run_started",
+                -> { Anthropic::Beta::BetaWebhookSessionStatusRunStartedEventData }
 
         variant :"session.status_idled", -> { Anthropic::Beta::BetaWebhookSessionStatusIdledEventData }
 
-        variant :"session.status_terminated", -> { Anthropic::Beta::BetaWebhookSessionStatusTerminatedEventData }
+        variant :"session.status_terminated",
+                -> { Anthropic::Beta::BetaWebhookSessionStatusTerminatedEventData }
 
         variant :"session.thread_created", -> { Anthropic::Beta::BetaWebhookSessionThreadCreatedEventData }
 
         variant :"session.thread_idled", -> { Anthropic::Beta::BetaWebhookSessionThreadIdledEventData }
 
-        variant :"session.thread_terminated", -> { Anthropic::Beta::BetaWebhookSessionThreadTerminatedEventData }
+        variant :"session.thread_terminated",
+                -> { Anthropic::Beta::BetaWebhookSessionThreadTerminatedEventData }
 
         variant :"session.outcome_evaluation_ended",
                 -> { Anthropic::Beta::BetaWebhookSessionOutcomeEvaluationEndedEventData }
@@ -46,11 +49,14 @@ module Anthropic
 
         variant :"vault.deleted", -> { Anthropic::Beta::BetaWebhookVaultDeletedEventData }
 
-        variant :"vault_credential.created", -> { Anthropic::Beta::BetaWebhookVaultCredentialCreatedEventData }
+        variant :"vault_credential.created",
+                -> { Anthropic::Beta::BetaWebhookVaultCredentialCreatedEventData }
 
-        variant :"vault_credential.archived", -> { Anthropic::Beta::BetaWebhookVaultCredentialArchivedEventData }
+        variant :"vault_credential.archived",
+                -> { Anthropic::Beta::BetaWebhookVaultCredentialArchivedEventData }
 
-        variant :"vault_credential.deleted", -> { Anthropic::Beta::BetaWebhookVaultCredentialDeletedEventData }
+        variant :"vault_credential.deleted",
+                -> { Anthropic::Beta::BetaWebhookVaultCredentialDeletedEventData }
 
         variant :"vault_credential.refresh_failed",
                 -> { Anthropic::Beta::BetaWebhookVaultCredentialRefreshFailedEventData }
@@ -81,7 +87,8 @@ module Anthropic
 
         variant :"deployment.deleted", -> { Anthropic::Beta::BetaWebhookDeploymentDeletedEventData }
 
-        variant :"deployment_run.succeeded", -> { Anthropic::Beta::BetaWebhookDeploymentRunSucceededEventData }
+        variant :"deployment_run.succeeded",
+                -> { Anthropic::Beta::BetaWebhookDeploymentRunSucceededEventData }
 
         variant :"environment.created", -> { Anthropic::Beta::BetaWebhookEnvironmentCreatedEventData }
 

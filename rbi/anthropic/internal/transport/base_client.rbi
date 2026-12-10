@@ -308,8 +308,7 @@ module Anthropic
         sig do
           overridable
             .params(
-              req:
-                Anthropic::Internal::Transport::BaseClient::RequestComponents,
+              req: BaseClient::RequestComponents,
               opts: Anthropic::Internal::AnyHash
             )
             .returns(Anthropic::Internal::Transport::BaseClient::RequestInput)

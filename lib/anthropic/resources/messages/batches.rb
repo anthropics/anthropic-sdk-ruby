@@ -38,10 +38,8 @@ module Anthropic
         # @see Anthropic::Models::Messages::BatchCreateParams
         def create(params)
           parsed, options = Anthropic::Messages::BatchCreateParams.dump_request(params)
-          header_params = {
-            user_profile_id: "anthropic-user-profile-id",
-            workspace_id: "anthropic-workspace-id"
-          }
+          header_params =
+            {user_profile_id: "anthropic-user-profile-id", workspace_id: "anthropic-workspace-id"}
           @client.request(
             span_name: Anthropic::Internal::Tracing::SpanName::MESSAGES_BATCHES_CREATE,
             span_created_id: "anthropic.message.batch.id",
@@ -260,9 +258,7 @@ module Anthropic
               "accept" => "application/x-jsonl",
               "accept-encoding" => "identity",
               **parsed
-            }.transform_keys(
-              workspace_id: "anthropic-workspace-id"
-            ),
+            }.transform_keys(workspace_id: "anthropic-workspace-id"),
             stream: Anthropic::Internal::JsonLStream,
             model: Anthropic::Messages::MessageBatchIndividualResponse,
             options: options

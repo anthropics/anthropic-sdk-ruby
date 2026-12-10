@@ -16,7 +16,9 @@ module Anthropic
         #
         #   @return [Array<Anthropic::Models::Beta::BetaManagedAgentsSessionThreadAgent>]
         required :predefined_agents,
-                 -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaManagedAgentsSessionThreadAgent] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaManagedAgentsSessionThreadAgent]
+                 }
 
         # @!attribute type
         #

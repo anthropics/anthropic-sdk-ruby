@@ -13,10 +13,12 @@ module Anthropic
               discriminator :type
 
               # The control is off and has no keys.
-              variant :disabled, -> { Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKDisabled }
+              variant :disabled,
+                      -> { Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKDisabled }
 
               # The control is on and has a key for at least one region.
-              variant :enabled, -> { Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKEnabled }
+              variant :enabled,
+                      -> { Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKEnabled }
 
               module Type
                 extend Anthropic::Internal::Type::Enum

@@ -49,7 +49,8 @@ module Anthropic
                   headers: parsed.transform_keys(betas: "anthropic-beta"),
                   model: Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupDefaultManagedSettings,
                   options: {
-                    extra_headers: {"anthropic-beta" => "ce-claude-code-managed-settings-2026-10-06"}, **options
+                    extra_headers: {"anthropic-beta" => "ce-claude-code-managed-settings-2026-10-06"},
+                    **options
                   }
                 )
               end
@@ -106,7 +107,8 @@ module Anthropic
                   body: parsed.except(*header_params.keys),
                   model: Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupDefaultManagedSettings,
                   options: {
-                    extra_headers: {"anthropic-beta" => "ce-claude-code-managed-settings-2026-10-06"}, **options
+                    extra_headers: {"anthropic-beta" => "ce-claude-code-managed-settings-2026-10-06"},
+                    **options
                   }
                 )
               end

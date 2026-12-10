@@ -10,7 +10,8 @@ module Anthropic
 
           discriminator :type
 
-          variant :github_repository, -> { Anthropic::Beta::Sessions::BetaManagedAgentsGitHubRepositoryResource }
+          variant :github_repository,
+                  -> { Anthropic::Beta::Sessions::BetaManagedAgentsGitHubRepositoryResource }
 
           variant :file, -> { Anthropic::Beta::Sessions::BetaManagedAgentsFileResource }
 

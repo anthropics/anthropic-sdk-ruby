@@ -21,7 +21,9 @@ module Anthropic
               #
               #   @return [Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKDisabled, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKEnabled]
               required :cmek,
-                       union: -> { Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKControl }
+                       union: -> {
+                         Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKControl
+                       }
 
               # @!attribute storage
               #   The customer-owned storage control: the end customer's Cloud Storage bucket that
@@ -29,7 +31,9 @@ module Anthropic
               #
               #   @return [Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageDisabled, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageEnabled]
               required :storage,
-                       union: -> { Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageControl }
+                       union: -> {
+                         Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageControl
+                       }
 
               # @!attribute type
               #   Object type. Always `google_managed_data_controls`.

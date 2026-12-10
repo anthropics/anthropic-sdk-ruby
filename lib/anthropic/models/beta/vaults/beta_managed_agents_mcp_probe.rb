@@ -12,9 +12,7 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Vaults::BetaManagedAgentsRefreshHTTPResponse, nil]
           required :http_response,
-                   -> {
-                     Anthropic::Beta::Vaults::BetaManagedAgentsRefreshHTTPResponse
-                   },
+                   -> { Anthropic::Beta::Vaults::BetaManagedAgentsRefreshHTTPResponse },
                    nil?: true
 
           # @!attribute method_

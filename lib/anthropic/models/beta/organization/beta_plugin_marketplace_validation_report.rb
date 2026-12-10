@@ -33,7 +33,11 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::Organization::BetaPluginMarketplaceValidationPluginErrorObject>]
           required :plugin_errors,
-                   -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Organization::BetaPluginMarketplaceValidationPluginErrorObject] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       Anthropic::Beta::Organization::BetaPluginMarketplaceValidationPluginErrorObject
+                     ]
+                   }
 
           # @!attribute plugin_warnings
           #   One entry per plugin that has warnings, keyed by the plugin's name in
@@ -41,7 +45,11 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::Organization::BetaPluginMarketplaceValidationPluginWarnings>]
           required :plugin_warnings,
-                   -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Organization::BetaPluginMarketplaceValidationPluginWarnings] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       Anthropic::Beta::Organization::BetaPluginMarketplaceValidationPluginWarnings
+                     ]
+                   }
 
           # @!attribute ref
           #   For a repository, the branch that was read by name: the one requested, or else

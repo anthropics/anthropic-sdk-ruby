@@ -30,7 +30,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::BetaSpendLimitPeriod>, nil]
             optional :period,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaSpendLimitPeriod]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::BetaSpendLimitPeriod
+                       ]
                      },
                      nil?: true
 

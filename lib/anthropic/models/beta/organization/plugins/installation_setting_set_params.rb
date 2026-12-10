@@ -32,7 +32,9 @@ module Anthropic
             #
             #   @return [Symbol, Anthropic::Models::Beta::Organization::Plugins::InstallationSettingSetParams::InstallationPreference]
             required :installation_preference,
-                     enum: -> { Anthropic::Beta::Organization::Plugins::InstallationSettingSetParams::InstallationPreference }
+                     enum: -> {
+                       Anthropic::Beta::Organization::Plugins::InstallationSettingSetParams::InstallationPreference
+                     }
 
             # @!attribute betas
             #   This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this

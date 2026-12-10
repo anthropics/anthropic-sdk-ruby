@@ -95,11 +95,7 @@ module Anthropic
 
   module Middleware
     type next_callable = ^(Anthropic::APIRequest) -> Anthropic::APIResponse
-    type callable =
-      ^(
-        Anthropic::APIRequest,
-        Anthropic::Middleware::next_callable
-      ) -> Anthropic::APIResponse
+    type callable = ^(APIRequest, Middleware::next_callable) -> APIResponse
     type entry = Anthropic::Middleware | Anthropic::Middleware::callable
     type entry_or_array =
       Anthropic::Middleware::entry | ::Array[Anthropic::Middleware::entry]

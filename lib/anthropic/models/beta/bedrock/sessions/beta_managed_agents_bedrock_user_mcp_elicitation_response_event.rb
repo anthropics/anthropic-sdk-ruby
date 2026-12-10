@@ -31,16 +31,16 @@ module Anthropic
             #
             #   @return [Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationAccept, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationDecline, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationCancel]
             required :response,
-                     union: -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationResponse }
+                     union: -> {
+                       Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationResponse
+                     }
 
             # @!attribute sent_by
             #   The caller that sent this event. Null when no sender was recorded.
             #
             #   @return [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, nil]
             required :sent_by,
-                     union: -> {
-                       Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity
-                     },
+                     union: -> { Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity },
                      nil?: true
 
             # @!attribute session_thread_id

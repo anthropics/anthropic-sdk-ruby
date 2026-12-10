@@ -59,7 +59,8 @@ module Anthropic
           #   create-session request on an agent with no role fails with a 400 error.
           #
           #   @return [Anthropic::Models::Beta::BetaManagedAgentsAWSRoleExecutionIdentityParams, nil]
-          optional :execution_identity, -> { Anthropic::Beta::BetaManagedAgentsAWSRoleExecutionIdentityParams }
+          optional :execution_identity,
+                   -> { Anthropic::Beta::BetaManagedAgentsAWSRoleExecutionIdentityParams }
 
           # @!attribute initial_events
           #   Initial events to send to the `session` at creation, processed in order.
@@ -69,7 +70,9 @@ module Anthropic
           #   @return [Array<Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMessageEventParams>, nil]
           optional :initial_events,
                    -> {
-                     Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMessageEventParams]
+                     Anthropic::Internal::Type::ArrayOf[
+                       Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMessageEventParams
+                     ]
                    },
                    nil?: true
 
@@ -87,7 +90,9 @@ module Anthropic
           #   @return [Array<Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreResourceParam, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResourceParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3ObjectResourceParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxPathResourceParams>, nil]
           optional :resources,
                    -> {
-                     Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionResourceParams]
+                     Anthropic::Internal::Type::ArrayOf[
+                       union: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionResourceParams
+                     ]
                    },
                    nil?: true
 

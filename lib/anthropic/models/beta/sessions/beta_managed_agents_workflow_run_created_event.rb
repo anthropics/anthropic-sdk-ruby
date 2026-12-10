@@ -30,7 +30,11 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsWorkflowRunPhase>]
           required :phases,
-                   -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Sessions::BetaManagedAgentsWorkflowRunPhase] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       Anthropic::Beta::Sessions::BetaManagedAgentsWorkflowRunPhase
+                     ]
+                   }
 
           # @!attribute processed_at
           #   Timestamp when this event was processed.

@@ -26,7 +26,9 @@ module Anthropic
             #
             #   @return [Anthropic::Models::Beta::Sessions::BetaManagedAgentsRetryStatusRetrying, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRetryStatusExhausted, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRetryStatusTerminal]
             required :retry_status,
-                     union: -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsWorkingDirectoryErrorObject::RetryStatus }
+                     union: -> {
+                       Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsWorkingDirectoryErrorObject::RetryStatus
+                     }
 
             # @!attribute type
             #

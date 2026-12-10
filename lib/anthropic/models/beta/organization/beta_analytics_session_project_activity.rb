@@ -26,9 +26,7 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaAnalyticsProjectCreatorActor, nil]
           required :created_by,
-                   -> {
-                     Anthropic::Beta::Organization::BetaAnalyticsProjectCreatorActor
-                   },
+                   -> { Anthropic::Beta::Organization::BetaAnalyticsProjectCreatorActor },
                    nil?: true
 
           # @!attribute currency

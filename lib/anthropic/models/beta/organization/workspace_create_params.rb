@@ -22,9 +22,7 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaDataResidencyCreateConfig, nil]
           optional :data_residency,
-                   -> {
-                     Anthropic::Beta::Organization::BetaDataResidencyCreateConfig
-                   },
+                   -> { Anthropic::Beta::Organization::BetaDataResidencyCreateConfig },
                    nil?: true
 
           # @!attribute display_color

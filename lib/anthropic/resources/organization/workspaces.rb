@@ -209,7 +209,8 @@ module Anthropic
           @client = client
           @rate_limits = Anthropic::Resources::Organization::Workspaces::RateLimits.new(client: client)
           @members = Anthropic::Resources::Organization::Workspaces::Members.new(client: client)
-          @service_accounts = Anthropic::Resources::Organization::Workspaces::ServiceAccounts.new(client: client)
+          @service_accounts =
+            Anthropic::Resources::Organization::Workspaces::ServiceAccounts.new(client: client)
         end
       end
     end

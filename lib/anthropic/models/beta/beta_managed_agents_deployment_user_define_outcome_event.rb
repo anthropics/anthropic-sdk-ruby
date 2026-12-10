@@ -14,7 +14,8 @@ module Anthropic
         #   How to grade the outcome. Text or file reference.
         #
         #   @return [Anthropic::Models::Beta::Sessions::BetaManagedAgentsFileRubric, Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextRubric]
-        required :rubric, union: -> { Anthropic::Beta::BetaManagedAgentsDeploymentUserDefineOutcomeEvent::Rubric }
+        required :rubric,
+                 union: -> { Anthropic::Beta::BetaManagedAgentsDeploymentUserDefineOutcomeEvent::Rubric }
 
         # @!attribute type
         #

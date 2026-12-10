@@ -21,11 +21,17 @@ module Anthropic
             def initialize(client:)
               @client = client
               @configuration =
-                Anthropic::Resources::Beta::Organization::ClaudeCode::ManagedSettings::Configuration.new(client: client)
+                Anthropic::Resources::Beta::Organization::ClaudeCode::ManagedSettings::Configuration.new(
+                  client: client
+                )
               @rbac_groups =
-                Anthropic::Resources::Beta::Organization::ClaudeCode::ManagedSettings::RBACGroups.new(client: client)
+                Anthropic::Resources::Beta::Organization::ClaudeCode::ManagedSettings::RBACGroups.new(
+                  client: client
+                )
               @rbac_group_default =
-                Anthropic::Resources::Beta::Organization::ClaudeCode::ManagedSettings::RBACGroupDefault.new(client: client)
+                Anthropic::Resources::Beta::Organization::ClaudeCode::ManagedSettings::RBACGroupDefault.new(
+                  client: client
+                )
             end
           end
         end

@@ -32,10 +32,8 @@ module Anthropic
             # @see Anthropic::Models::Beta::Sessions::Threads::EventListParams
             def list(thread_id, params)
               query_params = [:limit, :page]
-              parsed, options = Anthropic::Beta::Sessions::Threads::EventListParams.dump_request(
-                params,
-                :thread_id
-              )
+              parsed, options =
+                Anthropic::Beta::Sessions::Threads::EventListParams.dump_request(params, :thread_id)
               session_id =
                 parsed.delete(:session_id) do
                   raise ArgumentError.new("missing required path argument #{_1}")
@@ -54,8 +52,7 @@ module Anthropic
                 path: ["v1/sessions/%1$s/threads/%2$s/events", session_id, thread_id],
                 query: query,
                 headers: parsed.except(*query_params).transform_keys(
-                  betas: "anthropic-beta",
-                  workspace_id: "anthropic-workspace-id"
+                  betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
                 ),
                 page: Anthropic::Internal::PageCursor,
                 model: Anthropic::Beta::Sessions::BetaManagedAgentsSessionEvent,
@@ -88,10 +85,8 @@ module Anthropic
             # @see Anthropic::Models::Beta::Sessions::Threads::EventStreamParams
             def stream_events(thread_id, params)
               query_params = [:event_deltas]
-              parsed, options = Anthropic::Beta::Sessions::Threads::EventStreamParams.dump_request(
-                params,
-                :thread_id
-              )
+              parsed, options =
+                Anthropic::Beta::Sessions::Threads::EventStreamParams.dump_request(params, :thread_id)
               session_id =
                 parsed.delete(:session_id) do
                   raise ArgumentError.new("missing required path argument #{_1}")
@@ -109,10 +104,11 @@ module Anthropic
                 method: :get,
                 path: ["v1/sessions/%1$s/threads/%2$s/stream", session_id, thread_id],
                 query: query,
-                headers: {"accept" => "text/event-stream", "accept-encoding" => "identity", **parsed.except(*query_params)}.transform_keys(
-                  betas: "anthropic-beta",
-                  workspace_id: "anthropic-workspace-id"
-                ),
+                headers: {
+                  "accept" => "text/event-stream",
+                  "accept-encoding" => "identity",
+                  **parsed.except(*query_params)
+                }.transform_keys(betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"),
                 stream: Anthropic::Internal::Stream,
                 model: Anthropic::Beta::Sessions::BetaManagedAgentsStreamSessionThreadEvents,
                 options: {extra_headers: {"anthropic-beta" => "managed-agents-2026-04-01"}, **options}

@@ -97,7 +97,8 @@ module Anthropic
               def update(bundle_id, params = {})
                 parsed, options =
                   Anthropic::Beta::Organization::ClaudeTag::Bundles::RepositoryUpdateParams.dump_request(
-                    params, :bundle_id
+                    params,
+                    :bundle_id
                   )
                 header_params = {betas: "anthropic-beta"}
                 @client.request(

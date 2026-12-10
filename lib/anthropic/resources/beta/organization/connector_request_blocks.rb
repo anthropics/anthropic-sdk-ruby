@@ -48,7 +48,9 @@ module Anthropic
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_CONNECTOR_REQUEST_BLOCKS_RETRIEVE,
-              span_attributes: {"anthropic.organization.connector_request_block.id" => directory_connector_id},
+              span_attributes: {
+                "anthropic.organization.connector_request_block.id" => directory_connector_id
+              },
               span_route: "/v1/organizations/connector_request_blocks/{directory_connector_id}",
               span_query: %w[organization_id],
               method: :get,
@@ -104,7 +106,8 @@ module Anthropic
           # @see Anthropic::Models::Beta::Organization::ConnectorRequestBlockListParams
           def list(params = {})
             query_params = [:limit, :organization_id, :page]
-            parsed, options = Anthropic::Beta::Organization::ConnectorRequestBlockListParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::ConnectorRequestBlockListParams.dump_request(params)
             query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},
@@ -164,7 +167,9 @@ module Anthropic
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_CONNECTOR_REQUEST_BLOCKS_DELETE,
-              span_attributes: {"anthropic.organization.connector_request_block.id" => directory_connector_id},
+              span_attributes: {
+                "anthropic.organization.connector_request_block.id" => directory_connector_id
+              },
               span_route: "/v1/organizations/connector_request_blocks/{directory_connector_id}",
               method: :delete,
               path: ["v1/organizations/connector_request_blocks/%1$s", directory_connector_id],
@@ -231,7 +236,9 @@ module Anthropic
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_CONNECTOR_REQUEST_BLOCKS_SET,
-              span_attributes: {"anthropic.organization.connector_request_block.id" => directory_connector_id},
+              span_attributes: {
+                "anthropic.organization.connector_request_block.id" => directory_connector_id
+              },
               span_route: "/v1/organizations/connector_request_blocks/{directory_connector_id}",
               method: :post,
               path: ["v1/organizations/connector_request_blocks/%1$s", directory_connector_id],

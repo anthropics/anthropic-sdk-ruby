@@ -7,10 +7,7 @@ module Anthropic
   # When making a request, you can pass an actual {RequestOptions} instance, or
   # simply pass a Hash with symbol keys matching the attributes on this class.
   class RequestOptions < Anthropic::Internal::Type::BaseModel
-    OrHash =
-      T.type_alias do
-        T.any(Anthropic::RequestOptions, Anthropic::Internal::AnyHash)
-      end
+    OrHash = T.type_alias { T.any(RequestOptions, Internal::AnyHash) }
 
     # @api private
     sig { params(opts: Anthropic::RequestOptions::OrHash).void }
@@ -71,9 +68,7 @@ module Anthropic
     attr_accessor :fallback_state
 
     # Returns a new instance of RequestOptions.
-    sig do
-      params(values: Anthropic::Internal::AnyHash).returns(T.attached_class)
-    end
+    sig { params(values: Internal::AnyHash).returns(T.attached_class) }
     def self.new(values = {})
     end
   end

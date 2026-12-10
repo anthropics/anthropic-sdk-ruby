@@ -41,7 +41,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::TelemetryDestinationCreateParams
           def create(params)
-            parsed, options = Anthropic::Beta::Organization::TelemetryDestinationCreateParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::TelemetryDestinationCreateParams.dump_request(params)
             header_params = {betas: "anthropic-beta"}
             @client.request(
               qualifiers: {beta: "true"},
@@ -189,7 +190,8 @@ module Anthropic
           # @see Anthropic::Models::Beta::Organization::TelemetryDestinationListParams
           def list(params = {})
             query_params = [:limit, :page, :workspace_ids]
-            parsed, options = Anthropic::Beta::Organization::TelemetryDestinationListParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::TelemetryDestinationListParams.dump_request(params)
             query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},

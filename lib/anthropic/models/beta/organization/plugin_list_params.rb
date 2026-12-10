@@ -66,9 +66,7 @@ module Anthropic
           #
           #   @return [Symbol, Anthropic::Models::Beta::Organization::PluginListParams::OwnerType, nil]
           optional :owner_type,
-                   enum: -> {
-                     Anthropic::Beta::Organization::PluginListParams::OwnerType
-                   },
+                   enum: -> { Anthropic::Beta::Organization::PluginListParams::OwnerType },
                    nil?: true
 
           # @!attribute owner_user_id

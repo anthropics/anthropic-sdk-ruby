@@ -11,7 +11,8 @@ module Anthropic
 
           variant :user_actor, -> { Anthropic::Beta::Organization::BetaAnalyticsReportUserActor }
 
-          variant :service_account_actor, -> { Anthropic::Beta::Organization::BetaAnalyticsServiceAccountActor }
+          variant :service_account_actor,
+                  -> { Anthropic::Beta::Organization::BetaAnalyticsServiceAccountActor }
 
           variant :federated_actor, -> { Anthropic::Beta::Organization::BetaAnalyticsFederatedActor }
 

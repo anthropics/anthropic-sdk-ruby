@@ -59,16 +59,18 @@ module Anthropic
 
             variant const: :unrestricted
 
-            variant -> { Anthropic::Models::Beta::Organization::BetaDataResidencyCreateConfig::AllowedInferenceGeos::BetaAllowedInferenceGeoArray }
+            variant -> {
+              Anthropic::Models::Beta::Organization::BetaDataResidencyCreateConfig::AllowedInferenceGeos::BetaAllowedInferenceGeoArray
+            }
 
             # @!method self.variants
             #   @return [Array(Symbol, :unrestricted, Array<Symbol, Anthropic::Models::Beta::Organization::BetaAllowedInferenceGeo>)]
 
             # @type [Anthropic::Internal::Type::Converter]
             BetaAllowedInferenceGeoArray =
-              Anthropic::Internal::Type::ArrayOf[enum: -> {
-                Anthropic::Beta::Organization::BetaAllowedInferenceGeo
-              }]
+              Anthropic::Internal::Type::ArrayOf[
+                enum: -> { Anthropic::Beta::Organization::BetaAllowedInferenceGeo }
+              ]
           end
 
           # Default inference geo applied when requests omit the parameter. Defaults to

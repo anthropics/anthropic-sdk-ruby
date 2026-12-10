@@ -23,7 +23,8 @@ module Anthropic
           #   then fail at every start with `s3_access_denied_error` once it holds a file.
           #
           #   @return [Symbol, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResourceParams::MountAs]
-          required :mount_as, enum: -> { Anthropic::Beta::Bedrock::BetaManagedAgentsS3MountResourceParams::MountAs }
+          required :mount_as,
+                   enum: -> { Anthropic::Beta::Bedrock::BetaManagedAgentsS3MountResourceParams::MountAs }
 
           # @!attribute mount_path
           #   Where the folder is mounted in the sandbox: a path under `/mnt/` of letters,

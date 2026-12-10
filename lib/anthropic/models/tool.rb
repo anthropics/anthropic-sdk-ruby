@@ -23,7 +23,8 @@ module Anthropic
       # @!attribute allowed_callers
       #
       #   @return [Array<Symbol, Anthropic::Models::Tool::AllowedCaller>, nil]
-      optional :allowed_callers, -> { Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Tool::AllowedCaller] }
+      optional :allowed_callers,
+               -> { Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Tool::AllowedCaller] }
 
       # @!attribute cache_control
       #   Create a cache control breakpoint at this content block.
@@ -63,7 +64,9 @@ module Anthropic
       #
       #   @return [Array<Hash{Symbol=>Object}>, nil]
       optional :input_examples,
-               Anthropic::Internal::Type::ArrayOf[Anthropic::Internal::Type::HashOf[Anthropic::Internal::Type::Unknown]]
+               Anthropic::Internal::Type::ArrayOf[
+                 Anthropic::Internal::Type::HashOf[Anthropic::Internal::Type::Unknown]
+               ]
 
       # @!attribute strict
       #   When true, guarantees schema validation on tool names and inputs

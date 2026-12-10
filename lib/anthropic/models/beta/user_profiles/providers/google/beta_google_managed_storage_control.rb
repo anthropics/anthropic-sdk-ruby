@@ -14,10 +14,13 @@ module Anthropic
 
               # The control is off and has no buckets.
               variant :disabled,
-                      -> { Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageDisabled }
+                      -> {
+                        Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageDisabled
+                      }
 
               # The control is on and has a bucket for at least one region.
-              variant :enabled, -> { Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageEnabled }
+              variant :enabled,
+                      -> { Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageEnabled }
 
               module Type
                 extend Anthropic::Internal::Type::Enum
@@ -54,9 +57,13 @@ module Anthropic
               def self.new(type:, **args)
                 case type.to_sym
                 when :disabled
-                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageDisabled.new(**args)
+                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageDisabled.new(
+                    **args
+                  )
                 when :enabled
-                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageEnabled.new(**args)
+                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageEnabled.new(
+                    **args
+                  )
                 else
                   raise ArgumentError, "unknown type: #{type}"
                 end

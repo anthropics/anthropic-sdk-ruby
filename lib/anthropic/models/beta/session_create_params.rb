@@ -44,7 +44,11 @@ module Anthropic
         #
         #   @return [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserMessageEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEventParams>, nil]
         optional :initial_events,
-                 -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::SessionCreateParams::InitialEvent] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[
+                     union: Anthropic::Beta::SessionCreateParams::InitialEvent
+                   ]
+                 }
 
         # @!attribute metadata
         #   Arbitrary key-value metadata attached to the session. Maximum 16 pairs, keys up
@@ -58,7 +62,9 @@ module Anthropic
         #
         #   @return [Array<Anthropic::Models::Beta::BetaManagedAgentsGitHubRepositoryResourceParams, Anthropic::Models::Beta::BetaManagedAgentsFileResourceParams, Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreResourceParam>, nil]
         optional :resources,
-                 -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::SessionCreateParams::Resource] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::SessionCreateParams::Resource]
+                 }
 
         # @!attribute title
         #   Human-readable session title.

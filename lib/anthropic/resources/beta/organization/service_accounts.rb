@@ -246,7 +246,8 @@ module Anthropic
           # @param client [Anthropic::Client]
           def initialize(client:)
             @client = client
-            @workspaces = Anthropic::Resources::Beta::Organization::ServiceAccounts::Workspaces.new(client: client)
+            @workspaces =
+              Anthropic::Resources::Beta::Organization::ServiceAccounts::Workspaces.new(client: client)
           end
         end
       end

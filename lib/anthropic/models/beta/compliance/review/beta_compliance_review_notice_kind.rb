@@ -12,7 +12,8 @@ module Anthropic
             #   needed. New values can appear, so accept a value that you don't know.
             #
             #   @return [Symbol, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewNoticeKind::Type]
-            required :type, enum: -> { Anthropic::Beta::Compliance::Review::BetaComplianceReviewNoticeKind::Type }
+            required :type,
+                     enum: -> { Anthropic::Beta::Compliance::Review::BetaComplianceReviewNoticeKind::Type }
 
             # @!method initialize(type:)
             #   The kind of a review notice.

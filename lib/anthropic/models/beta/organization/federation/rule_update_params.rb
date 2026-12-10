@@ -45,9 +45,7 @@ module Anthropic
             #
             #   @return [Anthropic::Models::Beta::Organization::Federation::BetaFederationRuleMatch, nil]
             optional :match,
-                     -> {
-                       Anthropic::Beta::Organization::Federation::BetaFederationRuleMatch
-                     },
+                     -> { Anthropic::Beta::Organization::Federation::BetaFederationRuleMatch },
                      nil?: true
 
             # @!attribute name
@@ -70,9 +68,7 @@ module Anthropic
             #
             #   @return [Anthropic::Models::Beta::Organization::Federation::BetaServiceAccountTarget, nil]
             optional :target,
-                     -> {
-                       Anthropic::Beta::Organization::Federation::BetaServiceAccountTarget
-                     },
+                     -> { Anthropic::Beta::Organization::Federation::BetaServiceAccountTarget },
                      nil?: true
 
             # @!attribute token_lifetime_seconds

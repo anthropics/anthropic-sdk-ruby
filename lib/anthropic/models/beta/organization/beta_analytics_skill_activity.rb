@@ -39,7 +39,8 @@ module Anthropic
           #   Claude Code activity metrics for a single skill on a given day.
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaAnalyticsSkillClaudeCodeMetrics]
-          required :claude_code_metrics, -> { Anthropic::Beta::Organization::BetaAnalyticsSkillClaudeCodeMetrics }
+          required :claude_code_metrics,
+                   -> { Anthropic::Beta::Organization::BetaAnalyticsSkillClaudeCodeMetrics }
 
           # @!attribute cowork_metrics
           #   Cowork activity metrics for a single skill on a given day.

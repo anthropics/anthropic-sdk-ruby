@@ -12,7 +12,8 @@ module Anthropic
             discriminator :type
 
             # No copy of the message was stored.
-            variant :not_captured, -> { Anthropic::Beta::Compliance::Review::BetaComplianceReviewContentNotCaptured }
+            variant :not_captured,
+                    -> { Anthropic::Beta::Compliance::Review::BetaComplianceReviewContentNotCaptured }
 
             # A copy of the message was stored and can't be returned.
             variant :stored_copy_unavailable,

@@ -166,9 +166,7 @@ module Anthropic
                   "accept" => "text/event-stream",
                   "accept-encoding" => "identity",
                   **parsed.except(*query_params)
-                }.transform_keys(
-                  betas: "anthropic-beta"
-                ),
+                }.transform_keys(betas: "anthropic-beta"),
                 stream: Anthropic::Internal::Stream,
                 model: Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsStreamBedrockSessionEvents,
                 options: {extra_headers: {"anthropic-beta" => "managed-agents-2026-04-01"}, **options}

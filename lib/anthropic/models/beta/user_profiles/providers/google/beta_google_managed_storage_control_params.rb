@@ -14,11 +14,15 @@ module Anthropic
 
               # Turns the control off and removes every region's bucket.
               variant :disabled,
-                      -> { Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageDisabledParams }
+                      -> {
+                        Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageDisabledParams
+                      }
 
               # Turns the control on, or changes its buckets while it is on.
               variant :enabled,
-                      -> { Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageEnabledParams }
+                      -> {
+                        Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageEnabledParams
+                      }
 
               module Type
                 extend Anthropic::Internal::Type::Enum
@@ -51,9 +55,13 @@ module Anthropic
               def self.new(type:, **args)
                 case type.to_sym
                 when :disabled
-                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageDisabledParams.new(**args)
+                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageDisabledParams.new(
+                    **args
+                  )
                 when :enabled
-                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageEnabledParams.new(**args)
+                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageEnabledParams.new(
+                    **args
+                  )
                 else
                   raise ArgumentError, "unknown type: #{type}"
                 end

@@ -60,7 +60,9 @@ module Anthropic
           #   @return [Array<Symbol, Anthropic::Models::Organization::AnalyticsConnectorGroupBy>, nil]
           optional :group_by,
                    -> {
-                     Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Organization::AnalyticsConnectorGroupBy]
+                     Anthropic::Internal::Type::ArrayOf[
+                       enum: Anthropic::Organization::AnalyticsConnectorGroupBy
+                     ]
                    },
                    nil?: true
 

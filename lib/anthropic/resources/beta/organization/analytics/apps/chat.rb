@@ -15,7 +15,10 @@ module Anthropic
               # @param client [Anthropic::Client]
               def initialize(client:)
                 @client = client
-                @projects = Anthropic::Resources::Beta::Organization::Analytics::Apps::Chat::Projects.new(client: client)
+                @projects =
+                  Anthropic::Resources::Beta::Organization::Analytics::Apps::Chat::Projects.new(
+                    client: client
+                  )
               end
             end
           end

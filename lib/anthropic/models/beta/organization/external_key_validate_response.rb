@@ -17,7 +17,8 @@ module Anthropic
           #   failed or timed out; see `error`.
           #
           #   @return [Symbol, Anthropic::Models::Beta::Organization::ExternalKeyValidateResponse::Status]
-          required :status, enum: -> { Anthropic::Models::Beta::Organization::ExternalKeyValidateResponse::Status }
+          required :status,
+                   enum: -> { Anthropic::Models::Beta::Organization::ExternalKeyValidateResponse::Status }
 
           # @!attribute type
           #

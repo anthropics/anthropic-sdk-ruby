@@ -30,7 +30,9 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionEndTurn, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionRequiresAction, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionRetriesExhausted, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionBudgetReached, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionRefusal]
           required :stop_reason,
-                   union: -> { Anthropic::Beta::Sessions::BetaManagedAgentsSessionStatusIdleEvent::StopReason }
+                   union: -> {
+                     Anthropic::Beta::Sessions::BetaManagedAgentsSessionStatusIdleEvent::StopReason
+                   }
 
           # @!attribute type
           #
@@ -67,7 +69,8 @@ module Anthropic
             variant :requires_action, -> { Anthropic::Beta::Sessions::BetaManagedAgentsSessionRequiresAction }
 
             # The turn ended because repeated errors exhausted the retry budget or an error escalated to `retry_status: 'exhausted'`.
-            variant :retries_exhausted, -> { Anthropic::Beta::Sessions::BetaManagedAgentsSessionRetriesExhausted }
+            variant :retries_exhausted,
+                    -> { Anthropic::Beta::Sessions::BetaManagedAgentsSessionRetriesExhausted }
 
             # The agent stopped because the session's tracked list cost reached its budget, or because its usage includes a model with no list price (which the budget cannot measure). Raise the budget to continue — or, if raising is rejected because a model has no list price, remove the budget.
             variant :budget_reached, -> { Anthropic::Beta::Sessions::BetaManagedAgentsSessionBudgetReached }

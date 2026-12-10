@@ -134,12 +134,7 @@ module Anthropic
         # @api private
         sig do
           params(
-            data:
-              T.any(
-                Anthropic::Internal::AnyHash,
-                T::Array[T.anything],
-                T.anything
-              ),
+            data: T.any(Internal::AnyHash, T::Array[T.anything], T.anything),
             pick:
               T.nilable(
                 T.any(
@@ -221,11 +216,7 @@ module Anthropic
         end
 
         # @api private
-        sig do
-          params(parsed: Anthropic::Internal::Util::ParsedUri).returns(
-            URI::Generic
-          )
-        end
+        sig { params(parsed: Util::ParsedUri).returns(URI::Generic) }
         def unparse_uri(parsed)
         end
 
@@ -522,13 +513,9 @@ module Anthropic
         class << self
           # @api private
           sig do
-            params(
-              type:
-                T.any(
-                  Anthropic::Internal::Util::SorbetRuntimeSupport,
-                  T.anything
-                )
-            ).returns(T.anything)
+            params(type: T.any(Util::SorbetRuntimeSupport, T.anything)).returns(
+              T.anything
+            )
           end
           def to_sorbet_type(type)
           end

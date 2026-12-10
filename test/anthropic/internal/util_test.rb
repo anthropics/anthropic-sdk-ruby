@@ -466,8 +466,8 @@ class Anthropic::Test::UtilFormDataEncodingTest < Minitest::Test
         "text" => "héllo",
         "file" => -> { _1.b == "\xFF\xFE".b }
       },
-      {pathname: Pathname(__FILE__)} => {"pathname" => -> { _1.read in /^class Anthropic/ }},
-      {pathname: Anthropic::FilePart.new(Pathname(__FILE__))} => {"pathname" => -> { _1.read in /^class Anthropic/ }}
+      {pathname: Pathname(__FILE__)} => {"pathname" => -> { _1.read in /^class / }},
+      {pathname: Anthropic::FilePart.new(Pathname(__FILE__))} => {"pathname" => -> { _1.read in /^class / }}
     }
     cases.each do |body, testcase|
       encoded = Anthropic::Internal::Util.encode_content(headers, body)

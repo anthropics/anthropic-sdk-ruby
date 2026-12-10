@@ -9,7 +9,8 @@ module Anthropic
           #   Outbound hosts the secret value is substituted on.
           #
           #   @return [Anthropic::Models::Beta::Vaults::BetaManagedAgentsUnrestrictedCredentialNetworkingParams, Anthropic::Models::Beta::Vaults::BetaManagedAgentsLimitedCredentialNetworkingParams]
-          required :networking, union: -> { Anthropic::Beta::Vaults::BetaManagedAgentsCredentialNetworkingParams }
+          required :networking,
+                   union: -> { Anthropic::Beta::Vaults::BetaManagedAgentsCredentialNetworkingParams }
 
           # @!attribute secret_name
           #   Name of the environment variable. Immutable after create.
@@ -33,7 +34,8 @@ module Anthropic
           #   Where in the outbound request the secret value may be substituted.
           #
           #   @return [Anthropic::Models::Beta::Vaults::BetaManagedAgentsInjectionLocationParams, nil]
-          optional :injection_location, -> { Anthropic::Beta::Vaults::BetaManagedAgentsInjectionLocationParams }
+          optional :injection_location,
+                   -> { Anthropic::Beta::Vaults::BetaManagedAgentsInjectionLocationParams }
 
           # @!method initialize(networking:, secret_name:, secret_value:, injection_location: nil, type: :environment_variable)
           #   Parameters for creating an environment variable credential.

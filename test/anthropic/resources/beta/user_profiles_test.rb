@@ -15,12 +15,16 @@ class Anthropic::Test::Resources::Beta::UserProfilesTest < Anthropic::Test::Reso
         id: String,
         access_type: Anthropic::Beta::BetaUserProfile::AccessType,
         created_at: Time,
-        enforcement_actions: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaUserProfileEnforcementAction]),
+        enforcement_actions: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::BetaUserProfileEnforcementAction
+        ]),
         enforcement_status: Anthropic::Beta::BetaUserProfileEnforcementStatus,
         external_user_details: Anthropic::Beta::BetaUserProfileExternalUserDetails,
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
         name: String | nil,
-        policy_attestations: ^(Anthropic::Internal::Type::HashOf[union: Anthropic::Beta::BetaUserProfilePolicyAttestation]),
+        policy_attestations: ^(Anthropic::Internal::Type::HashOf[
+          union: Anthropic::Beta::BetaUserProfilePolicyAttestation
+        ]),
         programs: Anthropic::Beta::BetaUserProfilePrograms,
         type: Symbol,
         updated_at: Time
@@ -44,12 +48,16 @@ class Anthropic::Test::Resources::Beta::UserProfilesTest < Anthropic::Test::Reso
         id: String,
         access_type: Anthropic::Beta::BetaUserProfile::AccessType,
         created_at: Time,
-        enforcement_actions: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaUserProfileEnforcementAction]),
+        enforcement_actions: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::BetaUserProfileEnforcementAction
+        ]),
         enforcement_status: Anthropic::Beta::BetaUserProfileEnforcementStatus,
         external_user_details: Anthropic::Beta::BetaUserProfileExternalUserDetails,
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
         name: String | nil,
-        policy_attestations: ^(Anthropic::Internal::Type::HashOf[union: Anthropic::Beta::BetaUserProfilePolicyAttestation]),
+        policy_attestations: ^(Anthropic::Internal::Type::HashOf[
+          union: Anthropic::Beta::BetaUserProfilePolicyAttestation
+        ]),
         programs: Anthropic::Beta::BetaUserProfilePrograms,
         type: Symbol,
         updated_at: Time
@@ -73,12 +81,16 @@ class Anthropic::Test::Resources::Beta::UserProfilesTest < Anthropic::Test::Reso
         id: String,
         access_type: Anthropic::Beta::BetaUserProfile::AccessType,
         created_at: Time,
-        enforcement_actions: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaUserProfileEnforcementAction]),
+        enforcement_actions: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::BetaUserProfileEnforcementAction
+        ]),
         enforcement_status: Anthropic::Beta::BetaUserProfileEnforcementStatus,
         external_user_details: Anthropic::Beta::BetaUserProfileExternalUserDetails,
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
         name: String | nil,
-        policy_attestations: ^(Anthropic::Internal::Type::HashOf[union: Anthropic::Beta::BetaUserProfilePolicyAttestation]),
+        policy_attestations: ^(Anthropic::Internal::Type::HashOf[
+          union: Anthropic::Beta::BetaUserProfilePolicyAttestation
+        ]),
         programs: Anthropic::Beta::BetaUserProfilePrograms,
         type: Symbol,
         updated_at: Time
@@ -105,12 +117,16 @@ class Anthropic::Test::Resources::Beta::UserProfilesTest < Anthropic::Test::Reso
         id: String,
         access_type: Anthropic::Beta::BetaUserProfile::AccessType,
         created_at: Time,
-        enforcement_actions: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaUserProfileEnforcementAction]),
+        enforcement_actions: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::BetaUserProfileEnforcementAction
+        ]),
         enforcement_status: Anthropic::Beta::BetaUserProfileEnforcementStatus,
         external_user_details: Anthropic::Beta::BetaUserProfileExternalUserDetails,
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
         name: String | nil,
-        policy_attestations: ^(Anthropic::Internal::Type::HashOf[union: Anthropic::Beta::BetaUserProfilePolicyAttestation]),
+        policy_attestations: ^(Anthropic::Internal::Type::HashOf[
+          union: Anthropic::Beta::BetaUserProfilePolicyAttestation
+        ]),
         programs: Anthropic::Beta::BetaUserProfilePrograms,
         type: Symbol,
         updated_at: Time

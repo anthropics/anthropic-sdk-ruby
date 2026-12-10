@@ -16,16 +16,16 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::BetaManagedAgentsSystemContentBlock>]
           required :content,
-                   -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaManagedAgentsSystemContentBlock] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaManagedAgentsSystemContentBlock]
+                   }
 
           # @!attribute sent_by
           #   The caller that sent this event. Null when no sender was recorded.
           #
           #   @return [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, nil]
           required :sent_by,
-                   union: -> {
-                     Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity
-                   },
+                   union: -> { Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity },
                    nil?: true
 
           # @!attribute type

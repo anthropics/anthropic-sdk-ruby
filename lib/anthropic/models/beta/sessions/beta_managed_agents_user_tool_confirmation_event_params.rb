@@ -10,7 +10,9 @@ module Anthropic
           #
           #   @return [Symbol, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEventParams::Result]
           required :result,
-                   enum: -> { Anthropic::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEventParams::Result }
+                   enum: -> {
+                     Anthropic::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEventParams::Result
+                   }
 
           # @!attribute tool_use_id
           #   The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use`

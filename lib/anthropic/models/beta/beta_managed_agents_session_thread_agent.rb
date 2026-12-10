@@ -26,7 +26,11 @@ module Anthropic
         #
         #   @return [Array<Anthropic::Models::Beta::BetaManagedAgentsMCPServerURLDefinition>]
         required :mcp_servers,
-                 -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaManagedAgentsMCPServerURLDefinition] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[
+                     Anthropic::Beta::BetaManagedAgentsMCPServerURLDefinition
+                   ]
+                 }
 
         # @!attribute model
         #   Model identifier and configuration.
@@ -43,7 +47,11 @@ module Anthropic
         #
         #   @return [Array<Anthropic::Models::Beta::BetaManagedAgentsAnthropicSkill, Anthropic::Models::Beta::BetaManagedAgentsCustomSkill>]
         required :skills,
-                 -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaManagedAgentsSessionThreadAgent::Skill] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[
+                     union: Anthropic::Beta::BetaManagedAgentsSessionThreadAgent::Skill
+                   ]
+                 }
 
         # @!attribute system_
         #
@@ -54,7 +62,11 @@ module Anthropic
         #
         #   @return [Array<Anthropic::Models::Beta::BetaManagedAgentsAgentToolset20260401, Anthropic::Models::Beta::BetaManagedAgentsMCPToolset, Anthropic::Models::Beta::BetaManagedAgentsCustomTool>]
         required :tools,
-                 -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaManagedAgentsSessionThreadAgent::Tool] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[
+                     union: Anthropic::Beta::BetaManagedAgentsSessionThreadAgent::Tool
+                   ]
+                 }
 
         # @!attribute type
         #

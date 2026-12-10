@@ -46,8 +46,7 @@ module Anthropic
             path: "v1/files",
             query: query,
             headers: parsed.except(*query_params).transform_keys(
-              betas: "anthropic-beta",
-              workspace_id: "anthropic-workspace-id"
+              betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
             ),
             page: Anthropic::Internal::PageCursor,
             model: Anthropic::Beta::BetaFileMetadata,
@@ -128,8 +127,7 @@ module Anthropic
             method: :get,
             path: ["v1/files/%1$s/content", file_id],
             headers: {"accept" => "application/binary", **parsed}.transform_keys(
-              betas: "anthropic-beta",
-              workspace_id: "anthropic-workspace-id"
+              betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
             ),
             model: StringIO,
             options: options
@@ -213,9 +211,7 @@ module Anthropic
             headers: {
               "content-type" => "multipart/form-data",
               **parsed.slice(*header_params.keys)
-            }.transform_keys(
-              header_params
-            ),
+            }.transform_keys(header_params),
             body: parsed.except(*header_params.keys),
             model: Anthropic::Beta::BetaFileMetadata,
             options: options

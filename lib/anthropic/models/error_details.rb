@@ -72,7 +72,8 @@ module Anthropic
       variant :request_body_encoding_unsupported, -> { Anthropic::RequestBodyEncodingUnsupportedErrorDetails }
 
       # The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
-      variant :request_json_values_limit_exceeded, -> { Anthropic::RequestJSONValuesLimitExceededErrorDetails }
+      variant :request_json_values_limit_exceeded,
+              -> { Anthropic::RequestJSONValuesLimitExceededErrorDetails }
 
       # The response that `previous_message_id` names has already been continued, and each response can be continued only once. Continue from the Thread's most recent response `id`.
       variant :thread_already_continued, -> { Anthropic::ThreadAlreadyContinuedErrorDetails }
@@ -221,7 +222,8 @@ module Anthropic
       variant :key_profile_mismatch, -> { Anthropic::Organization::KeyProfileMismatchErrorDetails }
 
       # The request breaks the organization's Workspace Policy. The message says which rule it broke; an organization admin can see and change the policy in the Console.
-      variant :workspace_policy_violation, -> { Anthropic::Organization::WorkspacePolicyViolationErrorDetails }
+      variant :workspace_policy_violation,
+              -> { Anthropic::Organization::WorkspacePolicyViolationErrorDetails }
 
       # The external key changed while the request was validating it. Send the request again.
       variant :external_key_changed, -> { Anthropic::Organization::ExternalKeyChangedErrorDetails }
@@ -503,7 +505,8 @@ module Anthropic
               -> { Anthropic::Beta::Organization::BetaConnectorRequiresSetupErrorDetails }
 
       # The connector cannot be enabled for the organization, through this API or in claude.ai: for example, the connector directory no longer lists it or does not offer it to the organization. Deny the Connector Request so that the members waiting on it are answered.
-      variant :connector_unavailable, -> { Anthropic::Beta::Organization::BetaConnectorUnavailableErrorDetails }
+      variant :connector_unavailable,
+              -> { Anthropic::Beta::Organization::BetaConnectorUnavailableErrorDetails }
 
       # The organization must accept legal terms each time it enables a connector, which only a signed-in owner can do, so the connector cannot be enabled through this API. An owner who enables it in claude.ai approves the Connector Request.
       variant :legal_attestation_required, -> { Anthropic::Beta::BetaLegalAttestationRequiredErrorDetails }
@@ -532,7 +535,8 @@ module Anthropic
               -> { Anthropic::Beta::Organization::Apps::BetaTooManyListedTagValuesErrorDetails }
 
       # The tag key accepts any value except the archived values on its list, and this is one of them, so only a project that already has it can keep it. Use another value.
-      variant :tag_value_archived, -> { Anthropic::Beta::Organization::Apps::BetaTagValueArchivedErrorDetails }
+      variant :tag_value_archived,
+              -> { Anthropic::Beta::Organization::Apps::BetaTagValueArchivedErrorDetails }
 
       # The tag key accepts only its active listed values, or the value the project already has. Add the value to the list first; an archived value must be made active again in claude.ai's settings.
       variant :tag_value_not_on_list,
@@ -562,7 +566,9 @@ module Anthropic
 
       # This RBAC Group has no Claude Code managed settings.
       variant :rbac_group_managed_settings_not_found,
-              -> { Anthropic::Beta::Organization::ClaudeCode::BetaRBACGroupManagedSettingsNotFoundErrorDetails }
+              -> {
+                Anthropic::Beta::Organization::ClaudeCode::BetaRBACGroupManagedSettingsNotFoundErrorDetails
+              }
 
       # The RBAC Group order already has the most groups allowed. Delete another group's settings first.
       variant :rbac_group_order_limit_exceeded,
@@ -615,7 +621,8 @@ module Anthropic
       variant :cmek_operation_unsupported, -> { Anthropic::BetaCMEKOperationUnsupportedErrorDetails }
 
       # The update adds an entry, and the list would hold more distinct entries than the limit.
-      variant :plugin_limit_exceeded, -> { Anthropic::Beta::Organization::BetaPluginLimitExceededErrorDetails }
+      variant :plugin_limit_exceeded,
+              -> { Anthropic::Beta::Organization::BetaPluginLimitExceededErrorDetails }
 
       # The update adds a Plugin that is not available to the organization.
       variant :plugin_not_available, -> { Anthropic::Beta::Organization::BetaPluginNotAvailableErrorDetails }
@@ -1226,7 +1233,9 @@ module Anthropic
         when :cmek_feature_unsupported
           Anthropic::Beta::Organization::ClaudeCode::BetaCMEKFeatureUnsupportedErrorDetails.new(**args)
         when :rbac_group_managed_settings_not_found
-          Anthropic::Beta::Organization::ClaudeCode::BetaRBACGroupManagedSettingsNotFoundErrorDetails.new(**args)
+          Anthropic::Beta::Organization::ClaudeCode::BetaRBACGroupManagedSettingsNotFoundErrorDetails.new(
+            **args
+          )
         when :rbac_group_order_limit_exceeded
           Anthropic::Beta::Organization::ClaudeCode::BetaRBACGroupOrderLimitExceededErrorDetails.new(**args)
         when :rbac_group_not_found

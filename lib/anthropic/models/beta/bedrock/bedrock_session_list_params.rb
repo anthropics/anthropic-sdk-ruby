@@ -89,7 +89,11 @@ module Anthropic
           #
           #   @return [Array<Symbol, Anthropic::Models::Beta::Bedrock::BedrockSessionListParams::Status>, nil]
           optional :statuses,
-                   -> { Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Bedrock::BedrockSessionListParams::Status] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       enum: Anthropic::Beta::Bedrock::BedrockSessionListParams::Status
+                     ]
+                   }
 
           # @!attribute betas
           #   This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this

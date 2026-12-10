@@ -63,7 +63,8 @@ module Anthropic
 
               variant :rbac_group, -> { Anthropic::Beta::Organization::BetaPluginTargetRBACGroup }
 
-              variant :organization_member, -> { Anthropic::Beta::Organization::BetaPluginTargetOrganizationMember }
+              variant :organization_member,
+                      -> { Anthropic::Beta::Organization::BetaPluginTargetOrganizationMember }
 
               module Type
                 extend Anthropic::Internal::Type::Enum

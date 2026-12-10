@@ -64,7 +64,8 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Organization::Analytics::CostReportListParams
             def list(params)
-              parsed, options = Anthropic::Beta::Organization::Analytics::CostReportListParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::Analytics::CostReportListParams.dump_request(params)
               query = Anthropic::Internal::Util.encode_query_params(parsed)
               @client.request(
                 qualifiers: {beta: "true"},

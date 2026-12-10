@@ -22,7 +22,8 @@ module Anthropic
           #   caller can create an agent.
           #
           #   @return [Anthropic::Models::Beta::BetaManagedAgentsAWSRoleExecutionIdentityParams]
-          required :execution_identity, -> { Anthropic::Beta::BetaManagedAgentsAWSRoleExecutionIdentityParams }
+          required :execution_identity,
+                   -> { Anthropic::Beta::BetaManagedAgentsAWSRoleExecutionIdentityParams }
 
           # @!attribute model
           #   Model identifier. Amazon Bedrock takes an inference profile ID, such as
@@ -55,7 +56,9 @@ module Anthropic
           #   @return [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServerParams>, nil]
           optional :mcp_servers,
                    -> {
-                     Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServerParams]
+                     Anthropic::Internal::Type::ArrayOf[
+                       Anthropic::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServerParams
+                     ]
                    },
                    nil?: true
 
@@ -82,7 +85,9 @@ module Anthropic
           #   @return [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxPathSkillParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountSkillParams>, nil]
           optional :skills,
                    -> {
-                     Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::BetaManagedAgentsSandboxSkillParams]
+                     Anthropic::Internal::Type::ArrayOf[
+                       union: Anthropic::Beta::Bedrock::BetaManagedAgentsSandboxSkillParams
+                     ]
                    },
                    nil?: true
 
@@ -100,7 +105,9 @@ module Anthropic
           #   @return [Array<Anthropic::Models::Beta::BetaManagedAgentsAgentToolset20260401Params, Anthropic::Models::Beta::BetaManagedAgentsMCPToolsetParams, Anthropic::Models::Beta::BetaManagedAgentsCustomToolParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsMemoryToolset20261030Params>, nil]
           optional :tools,
                    -> {
-                     Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockAgentToolParams]
+                     Anthropic::Internal::Type::ArrayOf[
+                       union: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockAgentToolParams
+                     ]
                    },
                    nil?: true
 

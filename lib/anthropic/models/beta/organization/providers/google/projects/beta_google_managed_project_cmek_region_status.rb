@@ -14,23 +14,33 @@ module Anthropic
 
                 # No key is set for this region.
                 variant :not_configured,
-                        -> { Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKRegionNotConfigured }
+                        -> {
+                          Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKRegionNotConfigured
+                        }
 
                 # The region is validating the configured key, or the key has passed validation and the region has not started to apply it.
                 variant :pending,
-                        -> { Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKRegionPending }
+                        -> {
+                          Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKRegionPending
+                        }
 
                 # The configured key passed validation, and the region applies it.
                 variant :active,
-                        -> { Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKRegionActive }
+                        -> {
+                          Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKRegionActive
+                        }
 
                 # The region stopped retrying validation before the configured key passed. To restart validation, send the region a key again. It can be the same key.
                 variant :failed,
-                        -> { Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKRegionFailed }
+                        -> {
+                          Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKRegionFailed
+                        }
 
                 # Anthropic has withdrawn or paused its approval of customer-managed keys for this project, so the region does not apply the control.
                 variant :suspended,
-                        -> { Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKRegionSuspended }
+                        -> {
+                          Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKRegionSuspended
+                        }
 
                 module Type
                   extend Anthropic::Internal::Type::Enum

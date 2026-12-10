@@ -19,7 +19,9 @@ module Anthropic
             #
             #   @return [Anthropic::Models::Beta::Organization::Workspaces::BetaWorkspaceRateLimitWorkspaceSource, Anthropic::Models::Beta::Organization::Workspaces::BetaWorkspaceRateLimitOrganizationSource]
             required :source,
-                     union: -> { Anthropic::Beta::Organization::Workspaces::BetaWorkspaceRateLimitValue::Source }
+                     union: -> {
+                       Anthropic::Beta::Organization::Workspaces::BetaWorkspaceRateLimitValue::Source
+                     }
 
             # @!attribute type
             #   The limiter type (for example, `requests_per_minute` or
@@ -61,7 +63,9 @@ module Anthropic
                       -> { Anthropic::Beta::Organization::Workspaces::BetaWorkspaceRateLimitWorkspaceSource }
 
               variant :organization,
-                      -> { Anthropic::Beta::Organization::Workspaces::BetaWorkspaceRateLimitOrganizationSource }
+                      -> {
+                        Anthropic::Beta::Organization::Workspaces::BetaWorkspaceRateLimitOrganizationSource
+                      }
 
               module Type
                 extend Anthropic::Internal::Type::Enum
@@ -90,7 +94,9 @@ module Anthropic
                 when :workspace
                   Anthropic::Beta::Organization::Workspaces::BetaWorkspaceRateLimitWorkspaceSource.new(**args)
                 when :organization
-                  Anthropic::Beta::Organization::Workspaces::BetaWorkspaceRateLimitOrganizationSource.new(**args)
+                  Anthropic::Beta::Organization::Workspaces::BetaWorkspaceRateLimitOrganizationSource.new(
+                    **args
+                  )
                 else
                   raise ArgumentError, "unknown type: #{type}"
                 end

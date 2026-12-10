@@ -142,7 +142,8 @@ module Anthropic
                   -> { Anthropic::Beta::BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorObject }
 
           # An MCP server host used by the deployment's agent is blocked by the environment's network policy.
-          variant :mcp_egress_blocked_error, -> { Anthropic::Beta::BetaManagedAgentsMCPEgressBlockedRunErrorObject }
+          variant :mcp_egress_blocked_error,
+                  -> { Anthropic::Beta::BetaManagedAgentsMCPEgressBlockedRunErrorObject }
 
           module Type
             extend Anthropic::Internal::Type::Enum

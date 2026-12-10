@@ -19,13 +19,7 @@ module Anthropic
             }
           end
 
-        OrHash =
-          T.type_alias do
-            T.any(
-              Anthropic::Internal::Type::BaseModel,
-              Anthropic::Internal::AnyHash
-            )
-          end
+        OrHash = T.type_alias { T.any(BaseModel, Internal::AnyHash) }
 
         class << self
           # @api private
@@ -43,12 +37,7 @@ module Anthropic
                 Symbol,
                 T.all(
                   Anthropic::Internal::Type::BaseModel::KnownField,
-                  {
-                    type_fn:
-                      T.proc.returns(
-                        Anthropic::Internal::Type::Converter::Input
-                      )
-                  }
+                  { type_fn: T.proc.returns(Converter::Input) }
                 )
               ]
             )
@@ -83,23 +72,13 @@ module Anthropic
                       T.nilable(
                         T.any(NilClass, T::Boolean, Integer, Float, Symbol)
                       ),
-                    enum:
-                      T.nilable(
-                        T.proc.returns(
-                          Anthropic::Internal::Type::Converter::Input
-                        )
-                      ),
-                    union:
-                      T.nilable(
-                        T.proc.returns(
-                          Anthropic::Internal::Type::Converter::Input
-                        )
-                      ),
+                    enum: T.nilable(T.proc.returns(Converter::Input)),
+                    union: T.nilable(T.proc.returns(Converter::Input)),
                     api_name: Symbol,
                     sensitive: T::Boolean,
                     nil?: T::Boolean
                   },
-                  T.proc.returns(Anthropic::Internal::Type::Converter::Input),
+                  T.proc.returns(Converter::Input),
                   Anthropic::Internal::Type::Converter::Input
                 ),
               spec: Anthropic::Internal::AnyHash
@@ -115,7 +94,7 @@ module Anthropic
               type_info:
                 T.any(
                   Anthropic::Internal::AnyHash,
-                  T.proc.returns(Anthropic::Internal::Type::Converter::Input),
+                  T.proc.returns(Converter::Input),
                   Anthropic::Internal::Type::Converter::Input
                 ),
               spec: Anthropic::Internal::AnyHash
@@ -131,7 +110,7 @@ module Anthropic
               type_info:
                 T.any(
                   Anthropic::Internal::AnyHash,
-                  T.proc.returns(Anthropic::Internal::Type::Converter::Input),
+                  T.proc.returns(Converter::Input),
                   Anthropic::Internal::Type::Converter::Input
                 ),
               spec: Anthropic::Internal::AnyHash

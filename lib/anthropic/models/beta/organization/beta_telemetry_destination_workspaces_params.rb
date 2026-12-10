@@ -17,10 +17,12 @@ module Anthropic
           variant :all, -> { Anthropic::Beta::Organization::BetaTelemetryDestinationWorkspacesAllParams }
 
           # Cover only the workspaces on the list.
-          variant :include, -> { Anthropic::Beta::Organization::BetaTelemetryDestinationWorkspacesIncludeParams }
+          variant :include,
+                  -> { Anthropic::Beta::Organization::BetaTelemetryDestinationWorkspacesIncludeParams }
 
           # Cover every workspace of the organization except the workspaces on the list.
-          variant :exclude, -> { Anthropic::Beta::Organization::BetaTelemetryDestinationWorkspacesExcludeParams }
+          variant :exclude,
+                  -> { Anthropic::Beta::Organization::BetaTelemetryDestinationWorkspacesExcludeParams }
 
           module Type
             extend Anthropic::Internal::Type::Enum

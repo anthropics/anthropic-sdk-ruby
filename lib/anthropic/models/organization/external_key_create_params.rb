@@ -12,7 +12,8 @@ module Anthropic
         #   KMS provider identity and auth coordinates.
         #
         #   @return [Anthropic::Models::Organization::AWSExternalKeyConfig, Anthropic::Models::Organization::GCPExternalKeyConfig, Anthropic::Models::Organization::AzureExternalKeyConfigParam]
-        required :provider_config, union: -> { Anthropic::Organization::ExternalKeyCreateParams::ProviderConfig }
+        required :provider_config,
+                 union: -> { Anthropic::Organization::ExternalKeyCreateParams::ProviderConfig }
 
         # @!attribute display_name
         #   Human-friendly display name.

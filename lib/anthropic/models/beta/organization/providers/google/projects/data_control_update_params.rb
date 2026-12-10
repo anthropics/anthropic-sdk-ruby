@@ -24,7 +24,9 @@ module Anthropic
                 #
                 #   @return [Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKDisabledParams, Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKEnabledParams, nil]
                 optional :cmek,
-                         union: -> { Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKControlParams }
+                         union: -> {
+                           Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKControlParams
+                         }
 
                 # @!attribute storage
                 #   The customer-owned storage control. Leave it out to keep the control as it is.
@@ -32,7 +34,9 @@ module Anthropic
                 #
                 #   @return [Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageDisabledParams, Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageEnabledParams, nil]
                 optional :storage,
-                         union: -> { Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageControlParams }
+                         union: -> {
+                           Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageControlParams
+                         }
 
                 # @!attribute betas
                 #   This endpoint is in beta: requests must send

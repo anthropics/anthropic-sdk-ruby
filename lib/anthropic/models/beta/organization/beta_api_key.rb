@@ -111,7 +111,8 @@ module Anthropic
 
             variant :user_actor, -> { Anthropic::Beta::Organization::BetaAPIKeyUserActor }
 
-            variant :service_account_actor, -> { Anthropic::Beta::Organization::BetaAPIKeyServiceAccountActor }
+            variant :service_account_actor,
+                    -> { Anthropic::Beta::Organization::BetaAPIKeyServiceAccountActor }
 
             module Type
               extend Anthropic::Internal::Type::Enum

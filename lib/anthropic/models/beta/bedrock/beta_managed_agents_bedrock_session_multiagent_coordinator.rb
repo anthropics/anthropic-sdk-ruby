@@ -10,7 +10,11 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionThreadAgent>]
           required :agents,
-                   -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionThreadAgent] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionThreadAgent
+                     ]
+                   }
 
           # @!attribute type
           #

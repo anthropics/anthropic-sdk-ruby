@@ -17,11 +17,15 @@ module Anthropic
 
               # One Bundle attached to one Slack channel. The Bundle can be used in that channel only.
               variant :slack_channel,
-                      -> { Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagSlackChannelBundleTarget }
+                      -> {
+                        Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagSlackChannelBundleTarget
+                      }
 
               # One Bundle attached to one Slack workspace. The Bundle can be used in the workspace and in every channel in it.
               variant :slack_workspace,
-                      -> { Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagSlackWorkspaceBundleTarget }
+                      -> {
+                        Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagSlackWorkspaceBundleTarget
+                      }
 
               module Type
                 extend Anthropic::Internal::Type::Enum
@@ -60,9 +64,13 @@ module Anthropic
               def self.new(type:, **args)
                 case type.to_sym
                 when :slack_channel
-                  Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagSlackChannelBundleTarget.new(**args)
+                  Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagSlackChannelBundleTarget.new(
+                    **args
+                  )
                 when :slack_workspace
-                  Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagSlackWorkspaceBundleTarget.new(**args)
+                  Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagSlackWorkspaceBundleTarget.new(
+                    **args
+                  )
                 else
                   raise ArgumentError, "unknown type: #{type}"
                 end

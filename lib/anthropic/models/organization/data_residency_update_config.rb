@@ -39,7 +39,9 @@ module Anthropic
 
           variant const: :unrestricted
 
-          variant -> { Anthropic::Models::Organization::DataResidencyUpdateConfig::AllowedInferenceGeos::AllowedInferenceGeoArray }
+          variant -> {
+            Anthropic::Models::Organization::DataResidencyUpdateConfig::AllowedInferenceGeos::AllowedInferenceGeoArray
+          }
 
           # @!method self.variants
           #   @return [Array(Symbol, :unrestricted, Array<Symbol, Anthropic::Models::Organization::AllowedInferenceGeo>)]

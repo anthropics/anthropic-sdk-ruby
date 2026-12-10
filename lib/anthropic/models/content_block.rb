@@ -25,7 +25,8 @@ module Anthropic
 
       variant :bash_code_execution_tool_result, -> { Anthropic::BashCodeExecutionToolResultBlock }
 
-      variant :text_editor_code_execution_tool_result, -> { Anthropic::TextEditorCodeExecutionToolResultBlock }
+      variant :text_editor_code_execution_tool_result,
+              -> { Anthropic::TextEditorCodeExecutionToolResultBlock }
 
       variant :tool_search_tool_result, -> { Anthropic::ToolSearchToolResultBlock }
 

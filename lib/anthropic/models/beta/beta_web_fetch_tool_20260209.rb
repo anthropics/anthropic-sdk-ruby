@@ -21,7 +21,11 @@ module Anthropic
         #
         #   @return [Array<Symbol, Anthropic::Models::Beta::BetaWebFetchTool20260209::AllowedCaller>, nil]
         optional :allowed_callers,
-                 -> { Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::BetaWebFetchTool20260209::AllowedCaller] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[
+                     enum: Anthropic::Beta::BetaWebFetchTool20260209::AllowedCaller
+                   ]
+                 }
 
         # @!attribute allowed_domains
         #   List of domains to allow fetching from

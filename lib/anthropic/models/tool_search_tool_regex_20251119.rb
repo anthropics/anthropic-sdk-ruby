@@ -20,7 +20,11 @@ module Anthropic
       #
       #   @return [Array<Symbol, Anthropic::Models::ToolSearchToolRegex20251119::AllowedCaller>, nil]
       optional :allowed_callers,
-               -> { Anthropic::Internal::Type::ArrayOf[enum: Anthropic::ToolSearchToolRegex20251119::AllowedCaller] }
+               -> {
+                 Anthropic::Internal::Type::ArrayOf[
+                   enum: Anthropic::ToolSearchToolRegex20251119::AllowedCaller
+                 ]
+               }
 
       # @!attribute cache_control
       #   Create a cache control breakpoint at this content block.

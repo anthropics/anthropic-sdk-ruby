@@ -36,7 +36,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsActorType>, nil]
             optional :actor_types,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaAnalyticsActorType]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::BetaAnalyticsActorType
+                       ]
                      },
                      nil?: true
 
@@ -73,7 +75,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsClaudeTagCategory>, nil]
             optional :claude_tag_categories,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaAnalyticsClaudeTagCategory]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::BetaAnalyticsClaudeTagCategory
+                       ]
                      },
                      nil?: true
 
@@ -93,7 +97,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsContextWindow>, nil]
             optional :context_windows,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaAnalyticsContextWindow]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::BetaAnalyticsContextWindow
+                       ]
                      },
                      nil?: true
 
@@ -154,7 +160,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::Analytics::BetaAnalyticsCostGroupBy, String>, nil]
             optional :group_by,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Organization::Analytics::CostListParams::GroupBy]
+                       Anthropic::Internal::Type::ArrayOf[
+                         union: Anthropic::Beta::Organization::Analytics::CostListParams::GroupBy
+                       ]
                      },
                      nil?: true
 
@@ -165,7 +173,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsInferenceGeoFilter>, nil]
             optional :inference_geos,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaAnalyticsInferenceGeoFilter]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::BetaAnalyticsInferenceGeoFilter
+                       ]
                      },
                      nil?: true
 
@@ -199,7 +209,8 @@ module Anthropic
             #   `amount`.
             #
             #   @return [Symbol, Anthropic::Models::Beta::Organization::Analytics::BetaAnalyticsCostOrderBy, nil]
-            optional :order_by, enum: -> { Anthropic::Beta::Organization::Analytics::BetaAnalyticsCostOrderBy }
+            optional :order_by,
+                     enum: -> { Anthropic::Beta::Organization::Analytics::BetaAnalyticsCostOrderBy }
 
             # @!attribute organization_ids
             #   Filter a parent organization's report to specific child organizations, by
@@ -224,7 +235,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsUsageCostProductFilter>, nil]
             optional :products,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaAnalyticsUsageCostProductFilter]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::BetaAnalyticsUsageCostProductFilter
+                       ]
                      },
                      nil?: true
 
@@ -244,7 +257,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsServiceTier>, nil]
             optional :service_tiers,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaAnalyticsServiceTier]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::BetaAnalyticsServiceTier
+                       ]
                      },
                      nil?: true
 
@@ -270,7 +285,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsSpeed>, nil]
             optional :speeds,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaAnalyticsSpeed]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::BetaAnalyticsSpeed
+                       ]
                      },
                      nil?: true
 
@@ -408,7 +425,8 @@ module Anthropic
               # @!attribute claude_project
               #
               #   @return [Hash{Symbol=>Array<String>}, nil]
-              optional :claude_project, Anthropic::Internal::Type::HashOf[Anthropic::Internal::Type::ArrayOf[String]]
+              optional :claude_project,
+                       Anthropic::Internal::Type::HashOf[Anthropic::Internal::Type::ArrayOf[String]]
 
               # @!method initialize(claude_project: nil)
               #   Filters by the tags of the claude.ai Project the usage ran in, such as

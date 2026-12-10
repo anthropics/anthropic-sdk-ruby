@@ -219,7 +219,9 @@ module Anthropic
                 qualifiers: {beta: "true"},
                 span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_WORKSPACES_SERVICE_ACCOUNTS_ADD,
                 span_attributes: {"anthropic.organization.workspace.id" => workspace_id},
-                span_created_id: {"anthropic.organization.workspace.service_account.id" => :service_account_id},
+                span_created_id: {
+                  "anthropic.organization.workspace.service_account.id" => :service_account_id
+                },
                 span_route: "/v1/organizations/workspaces/{workspace_id}/service_accounts",
                 method: :post,
                 path: ["v1/organizations/workspaces/%1$s/service_accounts", workspace_id],

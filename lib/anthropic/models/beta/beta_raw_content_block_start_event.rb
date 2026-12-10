@@ -48,7 +48,8 @@ module Anthropic
 
           variant :code_execution_tool_result, -> { Anthropic::Beta::BetaCodeExecutionToolResultBlock }
 
-          variant :bash_code_execution_tool_result, -> { Anthropic::Beta::BetaBashCodeExecutionToolResultBlock }
+          variant :bash_code_execution_tool_result,
+                  -> { Anthropic::Beta::BetaBashCodeExecutionToolResultBlock }
 
           variant :text_editor_code_execution_tool_result,
                   -> { Anthropic::Beta::BetaTextEditorCodeExecutionToolResultBlock }

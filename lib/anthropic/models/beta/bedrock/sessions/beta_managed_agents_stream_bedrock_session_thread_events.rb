@@ -21,11 +21,15 @@ module Anthropic
 
             # A tool confirmation event that approves or denies a pending tool execution.
             variant :"user.tool_confirmation",
-                    -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserToolConfirmationEvent }
+                    -> {
+                      Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserToolConfirmationEvent
+                    }
 
             # Event sent by the client providing the result of a custom tool execution.
             variant :"user.custom_tool_result",
-                    -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserCustomToolResultEvent }
+                    -> {
+                      Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserCustomToolResultEvent
+                    }
 
             # A stored `user.define_outcome` event. It holds the server-generated `outcome_id` that the `span.outcome_evaluation_*` events reference. Amazon Bedrock does not support outcomes: a request that sends this event fails with a 400 error. When the error has details, `error.details.error_code` is `feature_unsupported_on_platform`.
             variant :"user.define_outcome",
@@ -35,7 +39,8 @@ module Anthropic
             variant :"user.tool_result", -> { Anthropic::Beta::BetaManagedAgentsUserToolResultEvent }
 
             # A mid-conversation system message event. Carries system-role content that is appended to the session as a `role: "system"` turn.
-            variant :"system.message", -> { Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSystemMessageEvent }
+            variant :"system.message",
+                    -> { Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSystemMessageEvent }
 
             # Event emitted when the agent calls a custom tool. When `evaluated_permission` is present, act on it as soon as this event arrives, without waiting for `session.status_idle`: on `allow`, run the tool and send `user.custom_tool_result`; on `ask`, send `user.tool_confirmation`; on `deny`, do not run the tool. The session stays `running` while it has other work to do, so an idle event for this call can come much later, or never. When `evaluated_permission` is absent, no decision is shown and the server may have refused the call: run it only once a `session.status_idle` lists its id in `stop_reason.event_ids`, even if that takes a long time or never happens. In either case, the server can close a call before the client answers it, for example at an interrupt: a result for this event's id that the client did not send then appears on the thread that made the call. The call is then over: do not start the tool, stop it if it is running, and send nothing more for this id.
             variant :"agent.custom_tool_use",
@@ -48,7 +53,8 @@ module Anthropic
             variant :"agent.thinking", -> { Anthropic::Beta::Sessions::BetaManagedAgentsAgentThinkingEvent }
 
             # Event emitted when the agent invokes a tool provided by an MCP server.
-            variant :"agent.mcp_tool_use", -> { Anthropic::Beta::Sessions::BetaManagedAgentsAgentMCPToolUseEvent }
+            variant :"agent.mcp_tool_use",
+                    -> { Anthropic::Beta::Sessions::BetaManagedAgentsAgentMCPToolUseEvent }
 
             # Event representing the result of an MCP tool execution.
             variant :"agent.mcp_tool_result",
@@ -86,7 +92,8 @@ module Anthropic
                     -> { Anthropic::Beta::Sessions::BetaManagedAgentsSessionStatusRunningEvent }
 
             # Indicates the agent has paused and is awaiting user input.
-            variant :"session.status_idle", -> { Anthropic::Beta::Sessions::BetaManagedAgentsSessionStatusIdleEvent }
+            variant :"session.status_idle",
+                    -> { Anthropic::Beta::Sessions::BetaManagedAgentsSessionStatusIdleEvent }
 
             # Indicates the session has terminated, either due to an error or completion.
             variant :"session.status_terminated",
@@ -113,7 +120,8 @@ module Anthropic
                     -> { Anthropic::Beta::Sessions::BetaManagedAgentsSessionThreadStatusRescheduledEvent }
 
             # Emitted when a session update changed at least one field. The new configuration applies from the next turn.
-            variant :"session.updated", -> { Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionUpdatedEvent }
+            variant :"session.updated",
+                    -> { Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionUpdatedEvent }
 
             # Emitted when a session has been deleted. Terminates any active event stream — no further events will be emitted for this session.
             variant :"session.deleted", -> { Anthropic::Beta::Sessions::BetaManagedAgentsSessionDeletedEvent }
@@ -127,11 +135,15 @@ module Anthropic
             #
             # Act on this event when it arrives. Do not wait for `session.status_idle`, which comes only when every thread is idle. The `session.thread_status_idle` event of the waiting thread has `stop_reason.type` `requires_action`, and its `stop_reason.event_ids` holds this event's id.
             variant :"agent.mcp_elicitation",
-                    -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockAgentMCPElicitationEvent }
+                    -> {
+                      Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockAgentMCPElicitationEvent
+                    }
 
             # An answer to an `agent.mcp_elicitation`, as the service returns it. The event list holds only the answer that the service applied. The response to your send-events request holds this event for every answer, even for an answer that the service did not apply.
             variant :"user.mcp_elicitation_response",
-                    -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMCPElicitationResponseEvent }
+                    -> {
+                      Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMCPElicitationResponseEvent
+                    }
 
             # Emitted when a model request is initiated by the agent.
             variant :"span.model_request_start",
@@ -319,9 +331,13 @@ module Anthropic
               when :"user.interrupt"
                 Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserInterruptEvent.new(**args)
               when :"user.tool_confirmation"
-                Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserToolConfirmationEvent.new(**args)
+                Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserToolConfirmationEvent.new(
+                  **args
+                )
               when :"user.custom_tool_result"
-                Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserCustomToolResultEvent.new(**args)
+                Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserCustomToolResultEvent.new(
+                  **args
+                )
               when :"user.define_outcome"
                 Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserDefineOutcomeEvent.new(**args)
               when :"user.tool_result"
@@ -337,7 +353,9 @@ module Anthropic
               when :"agent.mcp_tool_use"
                 Anthropic::Beta::Sessions::BetaManagedAgentsAgentMCPToolUseEvent.new(**args)
               when :"agent.mcp_tool_result"
-                Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockAgentMCPToolResultEvent.new(**args)
+                Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockAgentMCPToolResultEvent.new(
+                  **args
+                )
               when :"agent.tool_use"
                 Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolUseEvent.new(**args)
               when :"agent.tool_result"
@@ -375,9 +393,13 @@ module Anthropic
               when :"session.usage"
                 Anthropic::Beta::BetaManagedAgentsSessionUsageEvent.new(**args)
               when :"agent.mcp_elicitation"
-                Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockAgentMCPElicitationEvent.new(**args)
+                Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockAgentMCPElicitationEvent.new(
+                  **args
+                )
               when :"user.mcp_elicitation_response"
-                Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMCPElicitationResponseEvent.new(**args)
+                Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMCPElicitationResponseEvent.new(
+                  **args
+                )
               when :"span.model_request_start"
                 Anthropic::Beta::Sessions::BetaManagedAgentsSpanModelRequestStartEvent.new(**args)
               when :"span.model_request_end"

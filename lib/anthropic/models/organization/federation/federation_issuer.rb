@@ -88,9 +88,7 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Organization::Federation::FederationIssuerPollStatus, nil]
           required :poll_status,
-                   -> {
-                     Anthropic::Organization::Federation::FederationIssuerPollStatus
-                   },
+                   -> { Anthropic::Organization::Federation::FederationIssuerPollStatus },
                    nil?: true
 
           # @!attribute type

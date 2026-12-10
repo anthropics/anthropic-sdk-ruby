@@ -9,7 +9,8 @@ module Anthropic
         #   or except list of client tool names from tools[].
         #
         #   @return [Anthropic::Models::Beta::BetaWebFetchURLSourceAll, Anthropic::Models::Beta::BetaWebFetchURLSourceNone, Anthropic::Models::Beta::BetaWebFetchURLSourceOnly, Anthropic::Models::Beta::BetaWebFetchURLSourceExcept, nil]
-        optional :client_tool_results, union: -> { Anthropic::Beta::BetaWebFetchURLSources::ClientToolResults }
+        optional :client_tool_results,
+                 union: -> { Anthropic::Beta::BetaWebFetchURLSources::ClientToolResults }
 
         # @!attribute server_tool_results
         #   Which server tools' results contribute fetchable URLs: "all", "none", or an only
@@ -17,7 +18,8 @@ module Anthropic
         #   results ever contribute.
         #
         #   @return [Anthropic::Models::Beta::BetaWebFetchURLSourceAll, Anthropic::Models::Beta::BetaWebFetchURLSourceNone, Anthropic::Models::Beta::BetaWebFetchURLSourceOnly, Anthropic::Models::Beta::BetaWebFetchURLSourceExcept, nil]
-        optional :server_tool_results, union: -> { Anthropic::Beta::BetaWebFetchURLSources::ServerToolResults }
+        optional :server_tool_results,
+                 union: -> { Anthropic::Beta::BetaWebFetchURLSources::ServerToolResults }
 
         # @!attribute user_input
         #   Whether URLs in user messages are fetchable: "all" or "none".

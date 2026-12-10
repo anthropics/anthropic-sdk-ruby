@@ -14,7 +14,11 @@ module Anthropic
           #
           #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::WebhookCreateParams::EnabledEvent>]
           required :enabled_events,
-                   -> { Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::WebhookCreateParams::EnabledEvent] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       enum: Anthropic::Beta::Organization::WebhookCreateParams::EnabledEvent
+                     ]
+                   }
 
           # @!attribute url
           #   The HTTPS URL that deliveries are sent to.

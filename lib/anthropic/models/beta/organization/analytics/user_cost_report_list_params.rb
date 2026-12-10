@@ -41,7 +41,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsClaudeTagCategory>, nil]
             optional :claude_tag_categories,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaAnalyticsClaudeTagCategory]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::BetaAnalyticsClaudeTagCategory
+                       ]
                      },
                      nil?: true
 
@@ -61,7 +63,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsContextWindow>, nil]
             optional :context_windows,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaAnalyticsContextWindow]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::BetaAnalyticsContextWindow
+                       ]
                      },
                      nil?: true
 
@@ -94,7 +98,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::Analytics::UserCostReportListParams::GroupBy>, nil]
             optional :group_by,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::Analytics::UserCostReportListParams::GroupBy]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::Analytics::UserCostReportListParams::GroupBy
+                       ]
                      },
                      nil?: true
 
@@ -105,7 +111,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsInferenceGeoFilter>, nil]
             optional :inference_geos,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaAnalyticsInferenceGeoFilter]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::BetaAnalyticsInferenceGeoFilter
+                       ]
                      },
                      nil?: true
 
@@ -129,7 +137,8 @@ module Anthropic
             #   Sort direction. Defaults to `desc`.
             #
             #   @return [Symbol, Anthropic::Models::Beta::Organization::Analytics::UserCostReportListParams::Order, nil]
-            optional :order, enum: -> { Anthropic::Beta::Organization::Analytics::UserCostReportListParams::Order }
+            optional :order,
+                     enum: -> { Anthropic::Beta::Organization::Analytics::UserCostReportListParams::Order }
 
             # @!attribute order_by
             #   Metric to rank actors by. Defaults to `amount`.
@@ -150,7 +159,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsProductFilter>, nil]
             optional :products,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaAnalyticsProductFilter]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::BetaAnalyticsProductFilter
+                       ]
                      },
                      nil?: true
 
@@ -177,7 +188,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::Analytics::UserCostReportListParams::Speed>, nil]
             optional :speeds,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::Analytics::UserCostReportListParams::Speed]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::Analytics::UserCostReportListParams::Speed
+                       ]
                      },
                      nil?: true
 

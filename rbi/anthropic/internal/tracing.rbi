@@ -797,12 +797,9 @@ module Anthropic
         sig do
           params(
             span: T.anything,
-            stream:
-              Anthropic::Internal::Type::BaseStream[T.noreturn, T.anything],
+            stream: Internal::Type::BaseStream[T.noreturn, T.anything],
             result: T::Hash[Symbol, T.anything]
-          ).returns(
-            Anthropic::Internal::Type::BaseStream[T.noreturn, T.anything]
-          )
+          ).returns(Internal::Type::BaseStream[T.noreturn, T.anything])
         end
         def end_api_call_span_when_stream_ends(span, stream, result)
         end

@@ -46,7 +46,8 @@ module Anthropic
                   headers: parsed.transform_keys(betas: "anthropic-beta"),
                   model: Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeManagedSettingsConfiguration,
                   options: {
-                    extra_headers: {"anthropic-beta" => "ce-claude-code-managed-settings-2026-10-06"}, **options
+                    extra_headers: {"anthropic-beta" => "ce-claude-code-managed-settings-2026-10-06"},
+                    **options
                   }
                 )
               end
@@ -109,7 +110,9 @@ module Anthropic
               # @see Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::ConfigurationUpdateParams
               def update(params = {})
                 parsed, options =
-                  Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::ConfigurationUpdateParams.dump_request(params)
+                  Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::ConfigurationUpdateParams.dump_request(
+                    params
+                  )
                 header_params = {betas: "anthropic-beta"}
                 @client.request(
                   qualifiers: {beta: "true"},
@@ -121,7 +124,8 @@ module Anthropic
                   body: parsed.except(*header_params.keys),
                   model: Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeManagedSettingsConfiguration,
                   options: {
-                    extra_headers: {"anthropic-beta" => "ce-claude-code-managed-settings-2026-10-06"}, **options
+                    extra_headers: {"anthropic-beta" => "ce-claude-code-managed-settings-2026-10-06"},
+                    **options
                   }
                 )
               end

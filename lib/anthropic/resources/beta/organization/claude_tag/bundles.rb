@@ -139,7 +139,8 @@ module Anthropic
             # @see Anthropic::Models::Beta::Organization::ClaudeTag::BundleListParams
             def list(params = {})
               query_params = [:limit, :page]
-              parsed, options = Anthropic::Beta::Organization::ClaudeTag::BundleListParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::ClaudeTag::BundleListParams.dump_request(params)
               query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true"},
@@ -164,10 +165,12 @@ module Anthropic
             # @param client [Anthropic::Client]
             def initialize(client:)
               @client = client
-              @plugins = Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Plugins.new(client: client)
+              @plugins =
+                Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Plugins.new(client: client)
               @repositories =
                 Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Repositories.new(client: client)
-              @targets = Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Targets.new(client: client)
+              @targets =
+                Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Targets.new(client: client)
             end
           end
         end

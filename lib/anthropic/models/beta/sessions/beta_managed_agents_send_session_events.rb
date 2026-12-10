@@ -11,7 +11,11 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserMessageEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserInterruptEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEvent, Anthropic::Models::Beta::BetaManagedAgentsUserToolResultEvent, Anthropic::Models::Beta::BetaManagedAgentsSystemMessageEvent>, nil]
           optional :data,
-                   -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Sessions::BetaManagedAgentsSendSessionEvents::Data] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       union: Anthropic::Beta::Sessions::BetaManagedAgentsSendSessionEvents::Data
+                     ]
+                   }
 
           # @!method initialize(data: nil)
           #   Events that were successfully sent to the session.
@@ -39,7 +43,8 @@ module Anthropic
                     -> { Anthropic::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEvent }
 
             # Echo of a `user.define_outcome` input event. Carries the server-generated `outcome_id` that subsequent `span.outcome_evaluation_*` events reference.
-            variant :"user.define_outcome", -> { Anthropic::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEvent }
+            variant :"user.define_outcome",
+                    -> { Anthropic::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEvent }
 
             # Event sent by the client providing the result of an agent-toolset tool execution. Only valid on `self_hosted` environments, where sandbox-routed tools are executed by the client rather than the server.
             variant :"user.tool_result", -> { Anthropic::Beta::BetaManagedAgentsUserToolResultEvent }

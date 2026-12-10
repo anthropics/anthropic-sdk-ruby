@@ -12,9 +12,7 @@ module Anthropic
       #
       #   @return [Array<Anthropic::Models::CitationCharLocation, Anthropic::Models::CitationPageLocation, Anthropic::Models::CitationContentBlockLocation, Anthropic::Models::CitationsWebSearchResultLocation, Anthropic::Models::CitationsSearchResultLocation>, nil]
       required :citations,
-               -> {
-                 Anthropic::Internal::Type::ArrayOf[union: Anthropic::TextCitation]
-               },
+               -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::TextCitation] },
                nil?: true
 
       # @!attribute text

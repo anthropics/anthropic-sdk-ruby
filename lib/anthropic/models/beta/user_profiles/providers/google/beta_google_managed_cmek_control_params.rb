@@ -14,11 +14,15 @@ module Anthropic
 
               # Turns the control off and removes every region's key.
               variant :disabled,
-                      -> { Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKDisabledParams }
+                      -> {
+                        Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKDisabledParams
+                      }
 
               # Turns the control on, or changes its keys while it is on.
               variant :enabled,
-                      -> { Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKEnabledParams }
+                      -> {
+                        Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKEnabledParams
+                      }
 
               module Type
                 extend Anthropic::Internal::Type::Enum
@@ -51,9 +55,13 @@ module Anthropic
               def self.new(type:, **args)
                 case type.to_sym
                 when :disabled
-                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKDisabledParams.new(**args)
+                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKDisabledParams.new(
+                    **args
+                  )
                 when :enabled
-                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKEnabledParams.new(**args)
+                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKEnabledParams.new(
+                    **args
+                  )
                 else
                   raise ArgumentError, "unknown type: #{type}"
                 end

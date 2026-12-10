@@ -21,7 +21,11 @@ module Anthropic
         #
         #   @return [Array<Symbol, Anthropic::Models::Beta::BetaWebSearchTool20260209::AllowedCaller>, nil]
         optional :allowed_callers,
-                 -> { Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::BetaWebSearchTool20260209::AllowedCaller] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[
+                     enum: Anthropic::Beta::BetaWebSearchTool20260209::AllowedCaller
+                   ]
+                 }
 
         # @!attribute allowed_domains
         #   If provided, only these domains will be included in results. Cannot be used

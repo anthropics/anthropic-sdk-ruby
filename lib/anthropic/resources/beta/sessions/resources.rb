@@ -26,10 +26,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Sessions::ResourceRetrieveParams
           def retrieve(resource_id, params)
-            parsed, options = Anthropic::Beta::Sessions::ResourceRetrieveParams.dump_request(
-              params,
-              :resource_id
-            )
+            parsed, options =
+              Anthropic::Beta::Sessions::ResourceRetrieveParams.dump_request(params, :resource_id)
             session_id =
               parsed.delete(:session_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
@@ -73,10 +71,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Sessions::ResourceUpdateParams
           def update(resource_id, params)
-            parsed, options = Anthropic::Beta::Sessions::ResourceUpdateParams.dump_request(
-              params,
-              :resource_id
-            )
+            parsed, options =
+              Anthropic::Beta::Sessions::ResourceUpdateParams.dump_request(params, :resource_id)
             session_id =
               parsed.delete(:session_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
@@ -135,8 +131,7 @@ module Anthropic
               path: ["v1/sessions/%1$s/resources", session_id],
               query: query,
               headers: parsed.except(*query_params).transform_keys(
-                betas: "anthropic-beta",
-                workspace_id: "anthropic-workspace-id"
+                betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
               ),
               page: Anthropic::Internal::PageCursor,
               model: Anthropic::Beta::Sessions::BetaManagedAgentsSessionResource,
@@ -165,10 +160,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Sessions::ResourceDeleteParams
           def delete(resource_id, params)
-            parsed, options = Anthropic::Beta::Sessions::ResourceDeleteParams.dump_request(
-              params,
-              :resource_id
-            )
+            parsed, options =
+              Anthropic::Beta::Sessions::ResourceDeleteParams.dump_request(params, :resource_id)
             session_id =
               parsed.delete(:session_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")

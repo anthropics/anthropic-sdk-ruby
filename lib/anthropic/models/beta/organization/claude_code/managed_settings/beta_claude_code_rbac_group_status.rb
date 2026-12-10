@@ -12,13 +12,19 @@ module Anthropic
               discriminator :type
 
               variant :active,
-                      -> { Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupStatusActive }
+                      -> {
+                        Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupStatusActive
+                      }
 
               variant :deleted,
-                      -> { Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupStatusDeleted }
+                      -> {
+                        Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupStatusDeleted
+                      }
 
               variant :unknown,
-                      -> { Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupStatusUnknown }
+                      -> {
+                        Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupStatusUnknown
+                      }
 
               module Type
                 extend Anthropic::Internal::Type::Enum

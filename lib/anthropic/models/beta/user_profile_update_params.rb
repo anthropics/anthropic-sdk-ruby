@@ -57,7 +57,12 @@ module Anthropic
         #
         #   @return [Hash{Symbol=>Anthropic::Models::Beta::BetaUserProfilePolicyAttestationListMatch, Anthropic::Models::Beta::BetaUserProfilePolicyAttestationDefinition, nil}, nil]
         optional :policy_attestations,
-                 -> { Anthropic::Internal::Type::HashOf[union: Anthropic::Beta::BetaUserProfilePolicyAttestationParams, nil?: true] }
+                 -> {
+                   Anthropic::Internal::Type::HashOf[
+                     union: Anthropic::Beta::BetaUserProfilePolicyAttestationParams,
+                     nil?: true
+                   ]
+                 }
 
         # @!attribute betas
         #   Optional header to specify the beta version(s) you want to use.

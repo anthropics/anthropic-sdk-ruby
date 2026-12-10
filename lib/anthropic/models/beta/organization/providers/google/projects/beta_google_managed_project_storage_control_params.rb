@@ -16,11 +16,15 @@ module Anthropic
 
                 # Turns the control off and removes every region's bucket.
                 variant :disabled,
-                        -> { Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageDisabledParams }
+                        -> {
+                          Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageDisabledParams
+                        }
 
                 # Turns the control on, or changes its buckets while it is on.
                 variant :enabled,
-                        -> { Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageEnabledParams }
+                        -> {
+                          Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageEnabledParams
+                        }
 
                 module Type
                   extend Anthropic::Internal::Type::Enum

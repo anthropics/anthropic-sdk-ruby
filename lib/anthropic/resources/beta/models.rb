@@ -86,8 +86,7 @@ module Anthropic
             path: "v1/models",
             query: query,
             headers: parsed.except(*query_params).transform_keys(
-              betas: "anthropic-beta",
-              workspace_id: "anthropic-workspace-id"
+              betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
             ),
             page: Anthropic::Internal::Page,
             model: Anthropic::Beta::BetaModelInfo,

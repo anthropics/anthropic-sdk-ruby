@@ -59,7 +59,11 @@ module Anthropic
         #
         #   @return [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserMessageEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams>, nil]
         optional :initial_events,
-                 -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaManagedAgentsDeploymentInitialEventParams] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[
+                     union: Anthropic::Beta::BetaManagedAgentsDeploymentInitialEventParams
+                   ]
+                 }
 
         # @!attribute metadata
         #   Metadata patch. Set a key to a string to upsert it, or to null to delete it.
@@ -82,7 +86,9 @@ module Anthropic
         #   @return [Array<Anthropic::Models::Beta::BetaManagedAgentsGitHubRepositoryResourceParams, Anthropic::Models::Beta::BetaManagedAgentsFileResourceParams, Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreResourceParam>, nil]
         optional :resources,
                  -> {
-                   Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::DeploymentUpdateParams::Resource]
+                   Anthropic::Internal::Type::ArrayOf[
+                     union: Anthropic::Beta::DeploymentUpdateParams::Resource
+                   ]
                  },
                  nil?: true
 

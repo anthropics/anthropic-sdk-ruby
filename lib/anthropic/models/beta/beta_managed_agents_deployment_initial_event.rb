@@ -14,7 +14,8 @@ module Anthropic
         variant :"user.message", -> { Anthropic::Beta::BetaManagedAgentsDeploymentUserMessageEvent }
 
         # An outcome the agent should work toward. The agent begins work on receipt.
-        variant :"user.define_outcome", -> { Anthropic::Beta::BetaManagedAgentsDeploymentUserDefineOutcomeEvent }
+        variant :"user.define_outcome",
+                -> { Anthropic::Beta::BetaManagedAgentsDeploymentUserDefineOutcomeEvent }
 
         # Privileged context for the accompanying turn and all subsequent turns, appended to the session's system context as a `role: "system"` turn rather than replacing the top-level system prompt.
         variant :"system.message", -> { Anthropic::Beta::BetaManagedAgentsDeploymentSystemMessageEvent }

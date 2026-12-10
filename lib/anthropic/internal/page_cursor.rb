@@ -5,7 +5,7 @@ module Anthropic
     # @generic Elem
     #
     # @example
-    #   if page_cursor.has_next?
+    #   if page_cursor.next_page?
     #     page_cursor = page_cursor.next_page
     #   end
     #

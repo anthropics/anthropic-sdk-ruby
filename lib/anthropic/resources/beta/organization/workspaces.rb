@@ -280,7 +280,8 @@ module Anthropic
           # @param client [Anthropic::Client]
           def initialize(client:)
             @client = client
-            @rate_limits = Anthropic::Resources::Beta::Organization::Workspaces::RateLimits.new(client: client)
+            @rate_limits =
+              Anthropic::Resources::Beta::Organization::Workspaces::RateLimits.new(client: client)
             @members = Anthropic::Resources::Beta::Organization::Workspaces::Members.new(client: client)
             @service_accounts =
               Anthropic::Resources::Beta::Organization::Workspaces::ServiceAccounts.new(client: client)

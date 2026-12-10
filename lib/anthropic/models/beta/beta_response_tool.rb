@@ -25,7 +25,9 @@ module Anthropic
         #
         #   @return [Array<Symbol, Anthropic::Models::Beta::BetaResponseTool::AllowedCaller>, nil]
         optional :allowed_callers,
-                 -> { Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::BetaResponseTool::AllowedCaller] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::BetaResponseTool::AllowedCaller]
+                 }
 
         # @!attribute defer_loading
         #   If true, tool will not be included in initial system prompt. Only loaded when
@@ -59,7 +61,9 @@ module Anthropic
         #
         #   @return [Array<Hash{Symbol=>Object}>, nil]
         optional :input_examples,
-                 Anthropic::Internal::Type::ArrayOf[Anthropic::Internal::Type::HashOf[Anthropic::Internal::Type::Unknown]]
+                 Anthropic::Internal::Type::ArrayOf[
+                   Anthropic::Internal::Type::HashOf[Anthropic::Internal::Type::Unknown]
+                 ]
 
         # @!attribute strict
         #   When true, guarantees schema validation on tool names and inputs

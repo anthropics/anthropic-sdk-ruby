@@ -67,15 +67,19 @@ module Anthropic
 
             discriminator :type
 
-            variant :organization, -> { Anthropic::Organization::RBACRoles::RBACOrganizationPermissionResource }
+            variant :organization,
+                    -> { Anthropic::Organization::RBACRoles::RBACOrganizationPermissionResource }
 
-            variant :connector_tool, -> { Anthropic::Organization::RBACRoles::RBACConnectorToolPermissionResource }
+            variant :connector_tool,
+                    -> { Anthropic::Organization::RBACRoles::RBACConnectorToolPermissionResource }
 
-            variant :connector_scope, -> { Anthropic::Organization::RBACRoles::RBACConnectorScopePermissionResource }
+            variant :connector_scope,
+                    -> { Anthropic::Organization::RBACRoles::RBACConnectorScopePermissionResource }
 
             variant :connector, -> { Anthropic::Organization::RBACRoles::RBACConnectorPermissionResource }
 
-            variant :all_connectors, -> { Anthropic::Organization::RBACRoles::RBACAllConnectorsPermissionResource }
+            variant :all_connectors,
+                    -> { Anthropic::Organization::RBACRoles::RBACAllConnectorsPermissionResource }
 
             module Type
               extend Anthropic::Internal::Type::Enum

@@ -42,20 +42,29 @@ module Anthropic
             #
             #   @return [Array<Symbol, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewPolicyCategory>]
             required :policy_categories,
-                     -> { Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Compliance::Review::BetaComplianceReviewPolicyCategory] }
+                     -> {
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Compliance::Review::BetaComplianceReviewPolicyCategory
+                       ]
+                     }
 
             # @!attribute status
             #   Whether Anthropic is still waiting for a response.
             #
             #   @return [Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewCaseOpen, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewCaseClosed]
-            required :status, union: -> { Anthropic::Beta::Compliance::Review::BetaComplianceReviewCaseStatus }
+            required :status,
+                     union: -> { Anthropic::Beta::Compliance::Review::BetaComplianceReviewCaseStatus }
 
             # @!attribute transcripts
             #   The flagged messages. There is at least one, and the list isn't paginated.
             #
             #   @return [Array<Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewTranscript>]
             required :transcripts,
-                     -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Compliance::Review::BetaComplianceReviewTranscript] }
+                     -> {
+                       Anthropic::Internal::Type::ArrayOf[
+                         Anthropic::Beta::Compliance::Review::BetaComplianceReviewTranscript
+                       ]
+                     }
 
             # @!attribute type
             #   The object type, always `compliance_review_case`.
