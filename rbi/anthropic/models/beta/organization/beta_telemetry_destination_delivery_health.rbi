@@ -13,8 +13,6 @@ module Anthropic
               )
             end
 
-          # Deprecated: read `delivery_health.traces.last_error` instead.
-          #
           # A message that describes the most recent failed delivery to the destination, or
           # `null` if no delivery has failed yet.
           #
@@ -35,15 +33,11 @@ module Anthropic
           sig { returns(T.nilable(String)) }
           attr_accessor :last_error
 
-          # Deprecated: read `delivery_health.traces.last_error_at` instead.
-          #
           # Time of the failure that `last_error` describes. Changes together with
           # `last_error`. Null until a delivery first fails.
           sig { returns(T.nilable(Time)) }
           attr_accessor :last_error_at
 
-          # Deprecated: read `delivery_health.traces.last_success_at` instead.
-          #
           # Time of the most recent successful delivery to the destination, or `null` if no
           # delivery has succeeded yet.
           sig { returns(T.nilable(Time)) }
@@ -85,8 +79,6 @@ module Anthropic
             ).returns(T.attached_class)
           end
           def self.new(
-            # Deprecated: read `delivery_health.traces.last_error` instead.
-            #
             # A message that describes the most recent failed delivery to the destination, or
             # `null` if no delivery has failed yet.
             #
@@ -105,13 +97,9 @@ module Anthropic
             # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-errors)
             # to learn the likely cause of each error.
             last_error:,
-            # Deprecated: read `delivery_health.traces.last_error_at` instead.
-            #
             # Time of the failure that `last_error` describes. Changes together with
             # `last_error`. Null until a delivery first fails.
             last_error_at:,
-            # Deprecated: read `delivery_health.traces.last_success_at` instead.
-            #
             # Time of the most recent successful delivery to the destination, or `null` if no
             # delivery has succeeded yet.
             last_success_at:,
