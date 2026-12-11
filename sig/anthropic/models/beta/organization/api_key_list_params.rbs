@@ -7,7 +7,9 @@ module Anthropic
             after_id: String,
             before_id: String,
             created_by_user_id: String?,
+            key_types: ::Array[Anthropic::Models::Beta::Organization::beta_api_key_type],
             limit: Integer,
+            principal_ids: ::Array[String],
             status: Anthropic::Models::Beta::Organization::APIKeyListParams::status?,
             workspace_id: String?
           }
@@ -27,9 +29,19 @@ module Anthropic
 
           attr_accessor created_by_user_id: String?
 
+          attr_reader key_types: ::Array[Anthropic::Models::Beta::Organization::beta_api_key_type]?
+
+          def key_types=: (
+            ::Array[Anthropic::Models::Beta::Organization::beta_api_key_type]
+          ) -> ::Array[Anthropic::Models::Beta::Organization::beta_api_key_type]
+
           attr_reader limit: Integer?
 
           def limit=: (Integer) -> Integer
+
+          attr_reader principal_ids: ::Array[String]?
+
+          def principal_ids=: (::Array[String]) -> ::Array[String]
 
           attr_accessor status: Anthropic::Models::Beta::Organization::APIKeyListParams::status?
 
@@ -39,7 +51,9 @@ module Anthropic
             ?after_id: String,
             ?before_id: String,
             ?created_by_user_id: String?,
+            ?key_types: ::Array[Anthropic::Models::Beta::Organization::beta_api_key_type],
             ?limit: Integer,
+            ?principal_ids: ::Array[String],
             ?status: Anthropic::Models::Beta::Organization::APIKeyListParams::status?,
             ?workspace_id: String?,
             ?request_options: Anthropic::request_opts
@@ -49,7 +63,9 @@ module Anthropic
             after_id: String,
             before_id: String,
             created_by_user_id: String?,
+            key_types: ::Array[Anthropic::Models::Beta::Organization::beta_api_key_type],
             limit: Integer,
+            principal_ids: ::Array[String],
             status: Anthropic::Models::Beta::Organization::APIKeyListParams::status?,
             workspace_id: String?,
             request_options: Anthropic::RequestOptions

@@ -29,6 +29,15 @@ module Anthropic
           #   @return [String, nil]
           optional :created_by_user_id, String, nil?: true
 
+          # @!attribute key_types
+          #   Filter by type of API key. Admin API keys are listed only if you ask for them.
+          #
+          #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAPIKeyType>, nil]
+          optional :key_types,
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaAPIKeyType]
+                   }
+
           # @!attribute limit
           #   Number of items to return per page.
           #
@@ -36,6 +45,13 @@ module Anthropic
           #
           #   @return [Integer, nil]
           optional :limit, Integer
+
+          # @!attribute principal_ids
+          #   Filter by the ID of the user or service account that the API key acts as. An
+          #   empty value matches the API keys that act as neither.
+          #
+          #   @return [Array<String>, nil]
+          optional :principal_ids, Anthropic::Internal::Type::ArrayOf[String]
 
           # @!attribute status
           #   Filter by API key status.
@@ -49,7 +65,7 @@ module Anthropic
           #   @return [String, nil]
           optional :workspace_id, String, nil?: true
 
-          # @!method initialize(after_id: nil, before_id: nil, created_by_user_id: nil, limit: nil, status: nil, workspace_id: nil, request_options: {})
+          # @!method initialize(after_id: nil, before_id: nil, created_by_user_id: nil, key_types: nil, limit: nil, principal_ids: nil, status: nil, workspace_id: nil, request_options: {})
           #   Some parameter documentations has been truncated, see
           #   {Anthropic::Models::Beta::Organization::APIKeyListParams} for more details.
           #
@@ -59,7 +75,11 @@ module Anthropic
           #
           #   @param created_by_user_id [String, nil] Filter by the ID of the User who created the object.
           #
+          #   @param key_types [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAPIKeyType>] Filter by type of API key. Admin API keys are listed only if you ask for them.
+          #
           #   @param limit [Integer] Number of items to return per page.
+          #
+          #   @param principal_ids [Array<String>] Filter by the ID of the user or service account that the API key acts as.
           #
           #   @param status [Symbol, Anthropic::Models::Beta::Organization::APIKeyListParams::Status, nil] Filter by API key status.
           #

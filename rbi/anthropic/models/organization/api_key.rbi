@@ -36,6 +36,17 @@ module Anthropic
         sig { returns(T.nilable(Time)) }
         attr_accessor :expires_at
 
+        # Type of the API key.
+        #
+        # - `"user"` or `"service_account"`: acts as the user or service account in
+        #   `principal`.
+        # - `"legacy_workspace"`: has a Workspace and no `principal`.
+        # - `"legacy_admin"`: an Admin API key, which has no Workspace and no `principal`.
+        #
+        # No type will ever need more data, because `principal` and `scope` hold it.
+        sig { returns(Anthropic::Organization::APIKeyType::TaggedSymbol) }
+        attr_accessor :key_type
+
         # Name of the API key.
         sig { returns(String) }
         attr_accessor :name
@@ -56,8 +67,8 @@ module Anthropic
         # Where the API key belongs: its Workspace
         # (`{"type": "workspace", "workspace_id": "wrkspc_..."}`, with the Workspace's
         # real ID even when it is the organization's default Workspace), or the
-        # organization (`{"type": "organization"}`) for a principal-bound API key that has
-        # no Workspace.
+        # organization (`{"type": "organization"}`) for an Admin API key or a
+        # principal-bound API key that has no Workspace.
         sig { returns(Anthropic::Organization::APIKey::Scope::Variants) }
         attr_accessor :scope
 
@@ -78,6 +89,7 @@ module Anthropic
             created_by:
               T.nilable(Anthropic::Organization::APIKeyCreatedBy::OrHash),
             expires_at: T.nilable(Time),
+            key_type: Anthropic::Organization::APIKeyType::OrSymbol,
             name: String,
             partial_key_hint: T.nilable(String),
             principal:
@@ -108,6 +120,15 @@ module Anthropic
           # RFC 3339 datetime string indicating when the API Key expires, or `null` if it
           # never expires.
           expires_at:,
+          # Type of the API key.
+          #
+          # - `"user"` or `"service_account"`: acts as the user or service account in
+          #   `principal`.
+          # - `"legacy_workspace"`: has a Workspace and no `principal`.
+          # - `"legacy_admin"`: an Admin API key, which has no Workspace and no `principal`.
+          #
+          # No type will ever need more data, because `principal` and `scope` hold it.
+          key_type:,
           # Name of the API key.
           name:,
           # Partially redacted hint for the API key.
@@ -118,8 +139,8 @@ module Anthropic
           # Where the API key belongs: its Workspace
           # (`{"type": "workspace", "workspace_id": "wrkspc_..."}`, with the Workspace's
           # real ID even when it is the organization's default Workspace), or the
-          # organization (`{"type": "organization"}`) for a principal-bound API key that has
-          # no Workspace.
+          # organization (`{"type": "organization"}`) for an Admin API key or a
+          # principal-bound API key that has no Workspace.
           scope:,
           # Status of the API key.
           status:,
@@ -137,6 +158,7 @@ module Anthropic
               created_at: Time,
               created_by: T.nilable(Anthropic::Organization::APIKeyCreatedBy),
               expires_at: T.nilable(Time),
+              key_type: Anthropic::Organization::APIKeyType::TaggedSymbol,
               name: String,
               partial_key_hint: T.nilable(String),
               principal:
@@ -224,8 +246,8 @@ module Anthropic
         # Where the API key belongs: its Workspace
         # (`{"type": "workspace", "workspace_id": "wrkspc_..."}`, with the Workspace's
         # real ID even when it is the organization's default Workspace), or the
-        # organization (`{"type": "organization"}`) for a principal-bound API key that has
-        # no Workspace.
+        # organization (`{"type": "organization"}`) for an Admin API key or a
+        # principal-bound API key that has no Workspace.
         module Scope
           extend Anthropic::Internal::Type::Union
 

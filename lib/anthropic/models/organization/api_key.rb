@@ -32,6 +32,19 @@ module Anthropic
         #   @return [Time, nil]
         required :expires_at, Time, nil?: true
 
+        # @!attribute key_type
+        #   Type of the API key.
+        #
+        #   - `"user"` or `"service_account"`: acts as the user or service account in
+        #     `principal`.
+        #   - `"legacy_workspace"`: has a Workspace and no `principal`.
+        #   - `"legacy_admin"`: an Admin API key, which has no Workspace and no `principal`.
+        #
+        #   No type will ever need more data, because `principal` and `scope` hold it.
+        #
+        #   @return [Symbol, Anthropic::Models::Organization::APIKeyType]
+        required :key_type, enum: -> { Anthropic::Organization::APIKeyType }
+
         # @!attribute name
         #   Name of the API key.
         #
@@ -55,8 +68,8 @@ module Anthropic
         #   Where the API key belongs: its Workspace
         #   (`{"type": "workspace", "workspace_id": "wrkspc_..."}`, with the Workspace's
         #   real ID even when it is the organization's default Workspace), or the
-        #   organization (`{"type": "organization"}`) for a principal-bound API key that has
-        #   no Workspace.
+        #   organization (`{"type": "organization"}`) for an Admin API key or a
+        #   principal-bound API key that has no Workspace.
         #
         #   @return [Anthropic::Models::Organization::APIKeyOrganizationScope, Anthropic::Models::Organization::APIKeyWorkspaceScope]
         required :scope, union: -> { Anthropic::Organization::APIKey::Scope }
@@ -75,7 +88,7 @@ module Anthropic
         #   @return [Symbol, :api_key]
         required :type, const: :api_key
 
-        # @!method initialize(id:, created_at:, created_by:, expires_at:, name:, partial_key_hint:, principal:, scope:, status:, type: :api_key)
+        # @!method initialize(id:, created_at:, created_by:, expires_at:, key_type:, name:, partial_key_hint:, principal:, scope:, status:, type: :api_key)
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Organization::APIKey} for more details.
         #
@@ -86,6 +99,8 @@ module Anthropic
         #   @param created_by [Anthropic::Models::Organization::APIKeyCreatedBy, nil] The ID and type of the actor that created the API key, or `null` when the…
         #
         #   @param expires_at [Time, nil] RFC 3339 datetime string indicating when the API Key expires, or `null` if it…
+        #
+        #   @param key_type [Symbol, Anthropic::Models::Organization::APIKeyType] Type of the API key.
         #
         #   @param name [String] Name of the API key.
         #
@@ -153,8 +168,8 @@ module Anthropic
         # Where the API key belongs: its Workspace
         # (`{"type": "workspace", "workspace_id": "wrkspc_..."}`, with the Workspace's
         # real ID even when it is the organization's default Workspace), or the
-        # organization (`{"type": "organization"}`) for a principal-bound API key that has
-        # no Workspace.
+        # organization (`{"type": "organization"}`) for an Admin API key or a
+        # principal-bound API key that has no Workspace.
         #
         # @see Anthropic::Models::Organization::APIKey#scope
         module Scope
