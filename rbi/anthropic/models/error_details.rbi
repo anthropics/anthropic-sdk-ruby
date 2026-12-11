@@ -195,7 +195,8 @@ module Anthropic
             Anthropic::Beta::Organization::BetaRepositoryLimitExceededErrorDetails,
             Anthropic::Beta::Organization::BetaRepositoryNotAvailableErrorDetails,
             Anthropic::Beta::Organization::BetaRepositoryReadOnlyErrorDetails,
-            Anthropic::Beta::Organization::BetaRepositoryRenamedErrorDetails
+            Anthropic::Beta::Organization::BetaRepositoryRenamedErrorDetails,
+            Anthropic::Beta::Organization::BetaRepositoryWritableErrorDetails
           )
         end
 
@@ -1135,6 +1136,11 @@ module Anthropic
         REPOSITORY_RENAMED =
           T.let(
             :repository_renamed,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        REPOSITORY_WRITABLE =
+          T.let(
+            :repository_writable,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
 

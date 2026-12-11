@@ -1,0 +1,13 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        class BetaRepositoryWritableError < Anthropic::Errors::BadRequestError
+          def error_code: -> :repository_writable
+
+          def details: -> Anthropic::Beta::Organization::BetaRepositoryWritableErrorDetails
+        end
+      end
+    end
+  end
+end

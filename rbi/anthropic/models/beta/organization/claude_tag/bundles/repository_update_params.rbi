@@ -22,6 +22,12 @@ module Anthropic
               sig { returns(String) }
               attr_accessor :bundle_id
 
+              # The whole list of repositories with read-only access. Each entry the update adds
+              # has the form `owner/repo`. Order and letter case are ignored. At most 1,000
+              # distinct entries when the update adds one. Null or an empty list clears it.
+              sig { returns(T.nilable(T::Array[String])) }
+              attr_accessor :read_only_repositories
+
               # The whole list, in the forms a read returns. Order and letter case are ignored.
               # At most 1,000 distinct entries when the update adds one. Null or an empty list
               # clears it.
@@ -50,6 +56,7 @@ module Anthropic
               sig do
                 params(
                   bundle_id: String,
+                  read_only_repositories: T.nilable(T::Array[String]),
                   repositories: T.nilable(T::Array[String]),
                   betas:
                     T::Array[T.any(Anthropic::AnthropicBeta::OrSymbol, String)],
@@ -59,6 +66,10 @@ module Anthropic
               def self.new(
                 # The Bundle's identifier, starting with `capp_`.
                 bundle_id:,
+                # The whole list of repositories with read-only access. Each entry the update adds
+                # has the form `owner/repo`. Order and letter case are ignored. At most 1,000
+                # distinct entries when the update adds one. Null or an empty list clears it.
+                read_only_repositories: nil,
                 # The whole list, in the forms a read returns. Order and letter case are ignored.
                 # At most 1,000 distinct entries when the update adds one. Null or an empty list
                 # clears it.
@@ -74,6 +85,7 @@ module Anthropic
                 override.returns(
                   {
                     bundle_id: String,
+                    read_only_repositories: T.nilable(T::Array[String]),
                     repositories: T.nilable(T::Array[String]),
                     betas:
                       T::Array[

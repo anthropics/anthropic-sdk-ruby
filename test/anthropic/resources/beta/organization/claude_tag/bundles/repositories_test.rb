@@ -17,6 +17,7 @@ class Anthropic::Test::Resources::Beta::Organization::ClaudeTag::Bundles::Reposi
     assert_pattern do
       response => {
         bundle_id: String,
+        read_only_repositories: ^(Anthropic::Internal::Type::ArrayOf[String]),
         repositories: ^(Anthropic::Internal::Type::ArrayOf[String]),
         type: Symbol
       }
@@ -37,6 +38,7 @@ class Anthropic::Test::Resources::Beta::Organization::ClaudeTag::Bundles::Reposi
     assert_pattern do
       response => {
         bundle_id: String,
+        read_only_repositories: ^(Anthropic::Internal::Type::ArrayOf[String]),
         repositories: ^(Anthropic::Internal::Type::ArrayOf[String]),
         type: Symbol
       }

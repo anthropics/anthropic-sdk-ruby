@@ -189,6 +189,7 @@ module Anthropic
       | Anthropic::Beta::Organization::BetaRepositoryNotAvailableErrorDetails
       | Anthropic::Beta::Organization::BetaRepositoryReadOnlyErrorDetails
       | Anthropic::Beta::Organization::BetaRepositoryRenamedErrorDetails
+      | Anthropic::Beta::Organization::BetaRepositoryWritableErrorDetails
 
     module ErrorDetails
       extend Anthropic::Internal::Type::Union
@@ -382,6 +383,7 @@ module Anthropic
         | :repository_not_available
         | :repository_read_only
         | :repository_renamed
+        | :repository_writable
 
       module ErrorCode
         extend Anthropic::Internal::Type::Enum
@@ -574,6 +576,7 @@ module Anthropic
         REPOSITORY_NOT_AVAILABLE: :repository_not_available
         REPOSITORY_READ_ONLY: :repository_read_only
         REPOSITORY_RENAMED: :repository_renamed
+        REPOSITORY_WRITABLE: :repository_writable
 
         def self?.values: -> ::Array[Anthropic::Models::ErrorDetails::error_code]
       end
@@ -1268,6 +1271,10 @@ module Anthropic
           error_code: :repository_renamed | "repository_renamed",
           current_names: ::Hash[Symbol, String]
         ) -> Anthropic::Beta::Organization::BetaRepositoryRenamedErrorDetails
+        | (
+          error_code: :repository_writable | "repository_writable",
+          repositories: ::Array[String]
+        ) -> Anthropic::Beta::Organization::BetaRepositoryWritableErrorDetails
         | (
           error_code: Anthropic::Models::ErrorDetails::error_code | String,
           ?max_side_length_pixels: Integer,

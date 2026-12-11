@@ -13,6 +13,7 @@ module Anthropic
 
               def update: (
                 String bundle_id,
+                ?read_only_repositories: ::Array[String]?,
                 ?repositories: ::Array[String]?,
                 ?betas: ::Array[Anthropic::Models::anthropic_beta],
                 ?request_options: Anthropic::request_opts

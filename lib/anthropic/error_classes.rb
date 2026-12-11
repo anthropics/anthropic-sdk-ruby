@@ -110,6 +110,7 @@ module Anthropic
         [400, "repository_not_available"] => Anthropic::Models::Beta::Organization::BetaRepositoryNotAvailableError,
         [400, "repository_read_only"] => Anthropic::Models::Beta::Organization::BetaRepositoryReadOnlyError,
         [400, "repository_renamed"] => Anthropic::Models::Beta::Organization::BetaRepositoryRenamedError,
+        [400, "repository_writable"] => Anthropic::Models::Beta::Organization::BetaRepositoryWritableError,
         [400, "request_body_encoding_invalid"] => Anthropic::Models::RequestBodyEncodingInvalidError,
         [400, "request_body_encoding_unsupported"] => Anthropic::Models::RequestBodyEncodingUnsupportedError,
         [400, "request_body_timeout"] => Anthropic::Models::BetaRequestBodyTimeoutError,
