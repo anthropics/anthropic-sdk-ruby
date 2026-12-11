@@ -59,7 +59,9 @@ module Anthropic
           #   every setting takes its default.
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationTracesParams, nil]
-          optional :traces, -> { Anthropic::Beta::Organization::BetaTelemetryDestinationTracesParams }
+          optional :traces,
+                   -> { Anthropic::Beta::Organization::BetaTelemetryDestinationTracesParams },
+                   nil?: true
 
           # @!attribute betas
           #   This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11`
@@ -81,7 +83,7 @@ module Anthropic
           #
           #   @param headers [Hash{Symbol=>String}] Request headers that the API sends with every delivery, typically your…
           #
-          #   @param traces [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationTracesParams] The settings for the traces that the destination receives.
+          #   @param traces [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationTracesParams, nil] The settings for the traces that the destination receives.
           #
           #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
           #

@@ -31,7 +31,7 @@ module Anthropic
           #
           # @param headers [Hash{Symbol=>String}] Body param: Request headers that the API sends with every delivery, typically…
           #
-          # @param traces [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationTracesParams] Body param: The settings for the traces that the destination receives.
+          # @param traces [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationTracesParams, nil] Body param: The settings for the traces that the destination receives.
           #
           # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #

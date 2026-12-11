@@ -32,7 +32,9 @@ module Anthropic
               display_name: T.nilable(String),
               headers: T::Hash[Symbol, String],
               traces:
-                Anthropic::Beta::Organization::BetaTelemetryDestinationTracesParams::OrHash,
+                T.nilable(
+                  Anthropic::Beta::Organization::BetaTelemetryDestinationTracesParams::OrHash
+                ),
               betas:
                 T::Array[T.any(Anthropic::AnthropicBeta::OrSymbol, String)],
               request_options: Anthropic::RequestOptions::OrHash
