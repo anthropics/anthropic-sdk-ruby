@@ -27,6 +27,11 @@ module Anthropic
             ?request_options: Anthropic::request_opts
           ) -> Anthropic::Internal::Page[Anthropic::Beta::Organization::BetaAPIKey]
 
+          def delete: (
+            String api_key_id,
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Beta::Organization::BetaDeletedAPIKey
+
           def initialize: (client: Anthropic::Client) -> void
         end
       end

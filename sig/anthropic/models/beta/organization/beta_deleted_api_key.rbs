@@ -1,0 +1,20 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_deleted_api_key =
+          { api_key_id: String, type: :api_key_deleted }
+
+        class BetaDeletedAPIKey < Anthropic::Internal::Type::BaseModel
+          attr_accessor api_key_id: String
+
+          attr_accessor type: :api_key_deleted
+
+          def initialize: (api_key_id: String, ?type: :api_key_deleted) -> void
+
+          def to_hash: -> { api_key_id: String, type: :api_key_deleted }
+        end
+      end
+    end
+  end
+end

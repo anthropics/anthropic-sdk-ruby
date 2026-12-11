@@ -81,4 +81,19 @@ class Anthropic::Test::Resources::Organization::APIKeysTest < Anthropic::Test::R
       }
     end
   end
+
+  def test_delete
+    response = @anthropic.organization.api_keys.delete("api_key_id")
+
+    assert_pattern do
+      response => Anthropic::Organization::DeletedAPIKey
+    end
+
+    assert_pattern do
+      response => {
+        api_key_id: String,
+        type: Symbol
+      }
+    end
+  end
 end
