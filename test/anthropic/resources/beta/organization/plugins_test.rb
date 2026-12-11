@@ -170,6 +170,7 @@ class Anthropic::Test::Resources::Beta::Organization::PluginsTest < Anthropic::T
     assert_pattern do
       response => {
         id: String,
+        plugin_id: String,
         type: Symbol
       }
     end

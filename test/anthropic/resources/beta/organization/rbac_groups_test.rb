@@ -116,6 +116,7 @@ class Anthropic::Test::Resources::Beta::Organization::RBACGroupsTest < Anthropic
     assert_pattern do
       response => {
         id: String,
+        rbac_group_id: String,
         type: Symbol
       }
     end

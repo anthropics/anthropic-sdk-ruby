@@ -86,6 +86,7 @@ class Anthropic::Test::Resources::Organization::InvitesTest < Anthropic::Test::R
     assert_pattern do
       response => {
         id: String,
+        invite_id: String,
         type: Symbol
       }
     end

@@ -13,9 +13,15 @@ module Anthropic
               )
             end
 
+          # @deprecated Use `invite_id` instead; `id` always has the same value.
+          #
           # ID of the Invite.
           sig { returns(String) }
           attr_accessor :id
+
+          # ID of the Invite.
+          sig { returns(String) }
+          attr_accessor :invite_id
 
           # Deleted object type.
           #
@@ -23,10 +29,16 @@ module Anthropic
           sig { returns(Symbol) }
           attr_accessor :type
 
-          sig { params(id: String, type: Symbol).returns(T.attached_class) }
+          sig do
+            params(id: String, invite_id: String, type: Symbol).returns(
+              T.attached_class
+            )
+          end
           def self.new(
             # ID of the Invite.
             id:,
+            # ID of the Invite.
+            invite_id:,
             # Deleted object type.
             #
             # For Invites, this is always `"invite_deleted"`.
@@ -34,7 +46,9 @@ module Anthropic
           )
           end
 
-          sig { override.returns({ id: String, type: Symbol }) }
+          sig do
+            override.returns({ id: String, invite_id: String, type: Symbol })
+          end
           def to_hash
           end
         end

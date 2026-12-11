@@ -127,6 +127,7 @@ class Anthropic::Test::Resources::Beta::Organization::ExternalKeysTest < Anthrop
     assert_pattern do
       response => {
         id: String,
+        external_key_id: String,
         type: Symbol
       }
     end

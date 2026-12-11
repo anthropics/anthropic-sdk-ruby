@@ -3,16 +3,23 @@ module Anthropic
     class BetaDeletedSkill = Beta::BetaDeletedSkill
 
     module Beta
-      type beta_deleted_skill = { id: String, type: :skill_deleted }
+      type beta_deleted_skill =
+        { id: String, skill_id: String, type: :skill_deleted }
 
       class BetaDeletedSkill < Anthropic::Internal::Type::BaseModel
         attr_accessor id: String
 
+        attr_accessor skill_id: String
+
         attr_accessor type: :skill_deleted
 
-        def initialize: (id: String, ?type: :skill_deleted) -> void
+        def initialize: (
+          id: String,
+          skill_id: String,
+          ?type: :skill_deleted
+        ) -> void
 
-        def to_hash: -> { id: String, type: :skill_deleted }
+        def to_hash: -> { id: String, skill_id: String, type: :skill_deleted }
       end
     end
   end

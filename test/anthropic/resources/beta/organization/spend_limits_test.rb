@@ -74,6 +74,7 @@ class Anthropic::Test::Resources::Beta::Organization::SpendLimitsTest < Anthropi
     assert_pattern do
       response => {
         id: String,
+        spend_limit_id: String,
         type: Symbol
       }
     end

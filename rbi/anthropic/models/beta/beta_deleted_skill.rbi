@@ -14,11 +14,17 @@ module Anthropic
             )
           end
 
+        # @deprecated Use `skill_id` instead; `id` always has the same value.
+        #
         # Unique identifier for the skill.
         #
         # The format and length of IDs may change over time.
         sig { returns(String) }
         attr_accessor :id
+
+        # ID of the deleted Skill.
+        sig { returns(String) }
+        attr_accessor :skill_id
 
         # Deleted object type.
         #
@@ -26,12 +32,18 @@ module Anthropic
         sig { returns(Symbol) }
         attr_accessor :type
 
-        sig { params(id: String, type: Symbol).returns(T.attached_class) }
+        sig do
+          params(id: String, skill_id: String, type: Symbol).returns(
+            T.attached_class
+          )
+        end
         def self.new(
           # Unique identifier for the skill.
           #
           # The format and length of IDs may change over time.
           id:,
+          # ID of the deleted Skill.
+          skill_id:,
           # Deleted object type.
           #
           # For Skills, this is always `"skill_deleted"`.
@@ -39,7 +51,7 @@ module Anthropic
         )
         end
 
-        sig { override.returns({ id: String, type: Symbol }) }
+        sig { override.returns({ id: String, skill_id: String, type: Symbol }) }
         def to_hash
         end
       end

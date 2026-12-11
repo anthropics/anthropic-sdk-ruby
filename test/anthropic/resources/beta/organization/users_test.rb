@@ -84,7 +84,8 @@ class Anthropic::Test::Resources::Beta::Organization::UsersTest < Anthropic::Tes
     assert_pattern do
       response => {
         id: String,
-        type: Symbol
+        type: Symbol,
+        user_id: String
       }
     end
   end
