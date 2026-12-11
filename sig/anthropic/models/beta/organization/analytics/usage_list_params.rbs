@@ -210,9 +210,19 @@ module Anthropic
               def self?.variants: -> ::Array[Anthropic::Models::Beta::Organization::Analytics::UsageListParams::group_by]
             end
 
-            type tags = { claude_project: ::Hash[Symbol, ::Array[String]] }
+            type tags =
+              {
+                claude_apps: ::Hash[Symbol, ::Array[String]],
+                claude_project: ::Hash[Symbol, ::Array[String]]
+              }
 
             class Tags < Anthropic::Internal::Type::BaseModel
+              attr_reader claude_apps: ::Hash[Symbol, ::Array[String]]?
+
+              def claude_apps=: (
+                ::Hash[Symbol, ::Array[String]]
+              ) -> ::Hash[Symbol, ::Array[String]]
+
               attr_reader claude_project: ::Hash[Symbol, ::Array[String]]?
 
               def claude_project=: (
@@ -220,10 +230,12 @@ module Anthropic
               ) -> ::Hash[Symbol, ::Array[String]]
 
               def initialize: (
+                ?claude_apps: ::Hash[Symbol, ::Array[String]],
                 ?claude_project: ::Hash[Symbol, ::Array[String]]
               ) -> void
 
               def to_hash: -> {
+                claude_apps: ::Hash[Symbol, ::Array[String]],
                 claude_project: ::Hash[Symbol, ::Array[String]]
               }
             end

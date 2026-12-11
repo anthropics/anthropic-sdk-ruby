@@ -81,7 +81,7 @@ module Anthropic
             #
             # @param speeds [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsSpeed>, nil] Query param: Filter to fast or standard inference mode.
             #
-            # @param tags [Anthropic::Models::Beta::Organization::Analytics::CostListParams::Tags] Query param: Filters by the tags of the claude.ai Project the usage ran in…
+            # @param tags [Anthropic::Models::Beta::Organization::Analytics::CostListParams::Tags] Query param: Filters by tag value.
             #
             # @param time_bucket_width [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsTimeBucketWidth, nil] Query param: Time-bucket granularity.
             #
