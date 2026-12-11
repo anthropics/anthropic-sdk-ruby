@@ -18,6 +18,7 @@ class Anthropic::Test::Resources::Beta::Organization::Apps::ProjectTagKeysTest <
       response => {
         id: String,
         allow_any_value: Anthropic::Internal::Type::Boolean,
+        allow_on_chats_and_sessions: Anthropic::Internal::Type::Boolean,
         archived_at: Time | nil,
         created_at: Time,
         key: String,
@@ -45,6 +46,7 @@ class Anthropic::Test::Resources::Beta::Organization::Apps::ProjectTagKeysTest <
       row => {
         id: String,
         allow_any_value: Anthropic::Internal::Type::Boolean,
+        allow_on_chats_and_sessions: Anthropic::Internal::Type::Boolean,
         archived_at: Time | nil,
         created_at: Time,
         key: String,

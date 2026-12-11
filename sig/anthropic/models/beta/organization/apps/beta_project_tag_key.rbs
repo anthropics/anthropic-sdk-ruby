@@ -7,6 +7,7 @@ module Anthropic
             {
               id: String,
               allow_any_value: bool,
+              allow_on_chats_and_sessions: bool,
               archived_at: Time?,
               created_at: Time,
               key: String,
@@ -17,6 +18,8 @@ module Anthropic
             attr_accessor id: String
 
             attr_accessor allow_any_value: bool
+
+            attr_accessor allow_on_chats_and_sessions: bool
 
             attr_accessor archived_at: Time?
 
@@ -29,6 +32,7 @@ module Anthropic
             def initialize: (
               id: String,
               allow_any_value: bool,
+              allow_on_chats_and_sessions: bool,
               archived_at: Time?,
               created_at: Time,
               key: String,
@@ -38,6 +42,7 @@ module Anthropic
             def to_hash: -> {
               id: String,
               allow_any_value: bool,
+              allow_on_chats_and_sessions: bool,
               archived_at: Time?,
               created_at: Time,
               key: String,
