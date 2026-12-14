@@ -236,7 +236,7 @@ module Anthropic
           Anthropic::Internal::Util.dig(body, [:error, :message]),
           body
         )&.chomp
-        details = Anthropic::Internal::Util.dig(body, [:error, :details]) if text
+        details = text && Anthropic::Internal::Util.dig(body, [:error, :details])
         text ||= JSON.generate(body) unless body.nil? || body == ""
         full_message = text && status < 400 ? text : "#{status} #{text || 'status code (no body)'}"
         items =
