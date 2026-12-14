@@ -32,7 +32,8 @@ module Anthropic
 
             # @!method initialize(source:, context: nil, title: nil, type: :document)
             #   Document content, specified directly as base64 data or as text. Amazon Bedrock
-            #   does not take a document by URL or by file ID. A base64 document must be a PDF.
+            #   does not take a document by URL or by file ID. A base64 document must be a PDF,
+            #   with `media_type` set to `application/pdf`.
             #
             #   @param source [Anthropic::Models::Beta::Sessions::BetaManagedAgentsBase64DocumentSource, Anthropic::Models::Beta::Sessions::BetaManagedAgentsPlainTextDocumentSource] The source of the document data.
             #
