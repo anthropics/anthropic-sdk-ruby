@@ -1,5 +1,78 @@
 # Changelog
 
+## [2.21.0](https://github.com/anthropics/anthropic-sdk-ruby/compare/v2.20.0...v2.21.0) (2026-12-14)
+
+### Features
+
+* **api:** add `skill_id`, `message_batch_id` and similar fields to delete responses and deprecate their `id`
+* **api:** add allow_on_chats_and_sessions to Project tag keys
+* **api:** add chat and session tags to the usage and cost reports
+* **api:** add Claude Meetings to the product filter of the usage and cost reports
+* **api:** add named resource IDs such as session_id to webhook event data and deprecate data.id
+* **api:** add read-only repositories to Claude Tag Bundles
+* **api:** add support for plugins and plugin marketplaces outside beta
+
+  The beta plugins methods and commands no longer send the
+  ce-plugins-2026-09-01 beta header, which the API no longer needs.
+
+  In the SDK libraries, for beta callers: the errors and details types for
+  plugin_name_taken, registration_pending, scan_failed, scan_pending,
+  skill_name_taken and unsupported_charset lose their Beta prefix and move out of
+  the beta namespace. Plugin types that were nested under each use are now shared
+  named types. An installation setting's target no longer has an
+  organization_member variant. Names for the gitlab
+  marketplace source and the cli component type now follow each language's
+  spelling of GitLab and CLI.
+
+  content_scan.reason is now an enum, and its values change from kebab-case to
+  snake_case: credential-exposure becomes credential_exposure. Code that
+  compares the old strings stops matching, with no error.
+
+  In the SDK libraries and the CLI, the beta method and command that write a
+  plugin's installation setting are renamed from set to update, the name they
+  have outside beta.
+
+  Names with the word sha now follow each language's spelling of SHA: commit_sha
+  and last_sync_read_sha on plugin marketplaces, and sha on the beta Managed
+  Agents commit checkout.
+
+* **api:** add telemetry_destination_id to the telemetry destination delete response and deprecate id
+* **api:** add the mcp_server_name_invalid error code
+* **api:** filter the API key list by type and principal, list Admin API keys, and add `key_type`
+* **api:** read, update and delete Admin API keys
+* **api:** report automatic approvals of spend-limit increases
+* **client:** add the refusal category to OpenTelemetry spans
+
+
+### Bug Fixes
+
+* **api:** accept null traces when creating telemetry destinations
+* **api:** document the storage_quota_exceeded error on Skills uploads
+* **tools:** accept `Anthropic::BaseTool` instances in the Sorbet signature of `tool_runner`
+
+  The signature also accepts every tool type that `create` accepts.
+
+
+### Performance Improvements
+
+* **helpers:** conform a model class's output schema once
+
+  The schema sent for a model class given as `output_config[:format]`, or as the deprecated `output_format`, is now exactly what `Model.to_json_schema` returns.
+  A class that overrides `to_json_schema` has its result sent as returned.
+  A schema that a second pass used to change again is sent after one pass: that takes a structural keyword written by hand, such as `all_of:` or `type:` in a field's options, or a field type of your own.
+
+
+### Chores
+
+* **api:** deprecate three delivery_health fields on telemetry destinations
+* **docs:** clarify when thinking deltas include estimated_tokens
+* **docs:** end shortened parameter descriptions at a sentence
+* **docs:** note deprecated fields in doc comments and help text
+* **internal:** read boolean client options from the environment in one way
+* **internal:** reword how error details are read
+* **internal:** use newer TLS settings in CI
+* **internal:** use relative constant names
+
 ## [2.20.0](https://github.com/anthropics/anthropic-sdk-ruby/compare/v2.19.0...v2.20.0) (2026-12-10)
 
 ### Features
