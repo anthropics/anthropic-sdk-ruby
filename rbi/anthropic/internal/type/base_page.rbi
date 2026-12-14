@@ -30,8 +30,8 @@ module Anthropic
         # @api private
         sig do
           params(
-            client: Anthropic::Internal::Transport::BaseClient,
-            req: Anthropic::Internal::Transport::BaseClient::RequestComponents,
+            client: Internal::Transport::BaseClient,
+            req: Internal::Transport::BaseClient::RequestComponents,
             headers: T::Hash[String, String],
             page_data: T.anything
           ).void

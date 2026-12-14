@@ -413,7 +413,7 @@ module Anthropic
 
       interface _Recorder
         def start_attributes: (
-          Anthropic::Internal::Transport::BaseClient client,
+          Internal::Transport::BaseClient client,
           ::Hash[Symbol, top] req
         ) -> ::Hash[String, top]?
 
@@ -450,13 +450,13 @@ module Anthropic
       ) -> void
 
       def self.api_call_span_attributes: (
-        Anthropic::Internal::Transport::BaseClient client,
+        Internal::Transport::BaseClient client,
         ::Hash[Symbol, top] req
       ) -> ::Hash[String, top]
 
       def self.record_send: (
         top span,
-        Anthropic::Internal::Transport::BaseClient client,
+        Internal::Transport::BaseClient client,
         ::Hash[Symbol, top] request,
         URI::Generic url
       ) -> void
@@ -464,7 +464,7 @@ module Anthropic
       def self.set_response_attributes: (
         top span,
         String? span_name,
-        Anthropic::Internal::Type::BaseModel | ::Hash[Symbol, top] response
+        Internal::Type::BaseModel | ::Hash[Symbol, top] response
       ) -> void
 
       def self.inject: (top span) -> ::Hash[String, String]
@@ -475,9 +475,9 @@ module Anthropic
 
       def self.end_api_call_span_when_stream_ends: (
         top span,
-        Anthropic::Internal::Type::BaseStream[bot, top] stream,
+        Internal::Type::BaseStream[bot, top] stream,
         ::Hash[Symbol, top] result
-      ) -> Anthropic::Internal::Type::BaseStream[bot, top]
+      ) -> Internal::Type::BaseStream[bot, top]
 
       def self.set_error_status: (top span, Exception error) -> void
 
@@ -521,14 +521,14 @@ module Anthropic
       private def self.recording: (String? span_name) { -> top } -> top
 
       private def self.url_attributes: (
-        Anthropic::Internal::Transport::BaseClient client,
+        Internal::Transport::BaseClient client,
         URI::Generic url,
         ::Array[String] query_names,
         ::Array[String] content_names
       ) -> ::Hash[String, String]
 
       private def self.request_attributes: (
-        Anthropic::Internal::Transport::BaseClient client,
+        Internal::Transport::BaseClient client,
         ::Hash[Symbol, top] req
       ) -> ::Hash[String, top]
 

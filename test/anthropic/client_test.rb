@@ -6,6 +6,8 @@ class AnthropicTest < Minitest::Test
   extend Minitest::Serial
   include WebMock::API
 
+  Client = Anthropic::Client
+
   def before_all
     super
     WebMock.enable!
@@ -211,7 +213,7 @@ class AnthropicTest < Minitest::Test
     Thread.current.thread_variable_set(:time_now, nil)
 
     assert_requested(:any, /./, times: 2)
-    delay = [Anthropic::Client::DEFAULT_INITIAL_RETRY_DELAY, Anthropic::Client::DEFAULT_MAX_RETRY_DELAY].min
+    delay = [Client::DEFAULT_INITIAL_RETRY_DELAY, Client::DEFAULT_MAX_RETRY_DELAY].min
     assert_includes((delay * 0.75)..delay, Thread.current.thread_variable_get(:mock_sleep).last)
   end
 
@@ -238,7 +240,7 @@ class AnthropicTest < Minitest::Test
     end
 
     assert_requested(:any, /./, times: 3)
-    delay = [Anthropic::Client::DEFAULT_INITIAL_RETRY_DELAY * 2, Anthropic::Client::DEFAULT_MAX_RETRY_DELAY].min
+    delay = [Client::DEFAULT_INITIAL_RETRY_DELAY * 2, Client::DEFAULT_MAX_RETRY_DELAY].min
     assert_includes((delay * 0.75)..delay, Thread.current.thread_variable_get(:mock_sleep).last)
   end
 
@@ -566,7 +568,7 @@ class AnthropicTest < Minitest::Test
 
     recorded, = WebMock::RequestRegistry.instance.requested_signatures.hash.first
 
-    assert_requested(:any, "http://localhost/redirected", times: Anthropic::Client::MAX_REDIRECTS) do
+    assert_requested(:any, "http://localhost/redirected", times: Client::MAX_REDIRECTS) do
       assert_equal(recorded.method, _1.method)
       assert_equal(recorded.body, _1.body)
       assert_equal(
@@ -589,7 +591,7 @@ class AnthropicTest < Minitest::Test
       example_request(client, extra_headers: {})
     end
 
-    assert_requested(:get, "http://localhost/redirected", times: Anthropic::Client::MAX_REDIRECTS) do
+    assert_requested(:get, "http://localhost/redirected", times: Client::MAX_REDIRECTS) do
       headers = _1.headers.keys.map(&:downcase)
       refute_includes(headers, "content-type")
       assert_nil(_1.body)
@@ -628,7 +630,7 @@ class AnthropicTest < Minitest::Test
     auth_header = recorded.headers.transform_keys(&:downcase).fetch("authorization")
 
     assert_equal("Bearer xyz", auth_header)
-    assert_requested(:any, "http://localhost/redirected", times: Anthropic::Client::MAX_REDIRECTS) do
+    assert_requested(:any, "http://localhost/redirected", times: Client::MAX_REDIRECTS) do
       auth_header = _1.headers.transform_keys(&:downcase).fetch("authorization")
       assert_equal("Bearer xyz", auth_header)
     end
@@ -651,7 +653,7 @@ class AnthropicTest < Minitest::Test
       example_request(client, extra_headers: {"authorization" => "Bearer xyz"})
     end
 
-    assert_requested(:any, "https://example.com/redirected", times: Anthropic::Client::MAX_REDIRECTS) do
+    assert_requested(:any, "https://example.com/redirected", times: Client::MAX_REDIRECTS) do
       headers = _1.headers.keys.map(&:downcase)
       refute_includes(headers, "authorization")
     end

@@ -13,8 +13,8 @@ module Anthropic
         alias enum_for to_enum
 
         def initialize: (
-          client: Anthropic::Internal::Transport::BaseClient,
-          req: Anthropic::Internal::Transport::BaseClient::request_components,
+          client: Internal::Transport::BaseClient,
+          req: Internal::Transport::BaseClient::request_components,
           headers: ::Hash[String, String],
           page_data: top
         ) -> void

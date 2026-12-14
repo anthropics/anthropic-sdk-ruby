@@ -15,40 +15,40 @@ module Anthropic
 
         def self.inherited: (self child) -> void
 
-        def self.known_fields: -> ::Hash[Symbol, (Anthropic::Internal::Type::BaseModel::known_field
-        & { type_fn: (^-> Anthropic::Internal::Type::Converter::input) })]
+        def self.known_fields: -> ::Hash[Symbol, (Internal::Type::BaseModel::known_field
+        & { type_fn: (^-> Internal::Type::Converter::input) })]
 
-        def self.fields: -> ::Hash[Symbol, (Anthropic::Internal::Type::BaseModel::known_field
-        & { type: Anthropic::Internal::Type::Converter::input })]
+        def self.fields: -> ::Hash[Symbol, (Internal::Type::BaseModel::known_field
+        & { type: Internal::Type::Converter::input })]
 
         private def self.add_field: (
           Symbol name_sym,
           required: bool,
           type_info: {
             const: (nil | bool | Integer | Float | Symbol)?,
-            enum: ^-> Anthropic::Internal::Type::Converter::input?,
-            union: ^-> Anthropic::Internal::Type::Converter::input?,
+            enum: ^-> Internal::Type::Converter::input?,
+            union: ^-> Internal::Type::Converter::input?,
             api_name: Symbol,
             sensitive: bool
           }
-          | ^-> Anthropic::Internal::Type::Converter::input
-          | Anthropic::Internal::Type::Converter::input,
+          | ^-> Internal::Type::Converter::input
+          | Internal::Type::Converter::input,
           spec: ::Hash[Symbol, top]
         ) -> void
 
         def self.required: (
           Symbol name_sym,
           ::Hash[Symbol, top]
-          | ^-> Anthropic::Internal::Type::Converter::input
-          | Anthropic::Internal::Type::Converter::input type_info,
+          | ^-> Internal::Type::Converter::input
+          | Internal::Type::Converter::input type_info,
           ?::Hash[Symbol, top] spec
         ) -> void
 
         def self.optional: (
           Symbol name_sym,
           ::Hash[Symbol, top]
-          | ^-> Anthropic::Internal::Type::Converter::input
-          | Anthropic::Internal::Type::Converter::input type_info,
+          | ^-> Internal::Type::Converter::input
+          | Internal::Type::Converter::input type_info,
           ?::Hash[Symbol, top] spec
         ) -> void
 
@@ -65,19 +65,19 @@ module Anthropic
         def hash: -> Integer
 
         def self.coerce: (
-          Anthropic::Internal::Type::BaseModel | ::Hash[top, top] | top value,
-          state: Anthropic::Internal::Type::Converter::coerce_state
+          Internal::Type::BaseModel | ::Hash[top, top] | top value,
+          state: Internal::Type::Converter::coerce_state
         ) -> (instance | top)
 
         def self.dump: (
           instance | top value,
-          state: Anthropic::Internal::Type::Converter::dump_state
+          state: Internal::Type::Converter::dump_state
         ) -> (::Hash[top, top] | top)
 
         def self.to_sorbet_type: -> top
 
         def self.recursively_to_h: (
-          Anthropic::Internal::Type::BaseModel model,
+          Internal::Type::BaseModel model,
           convert: bool,
           redact: bool
         ) -> ::Hash[Symbol, top]

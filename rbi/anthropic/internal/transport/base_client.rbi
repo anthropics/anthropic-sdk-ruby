@@ -43,22 +43,18 @@ module Anthropic
                 ),
               page:
                 T.nilable(
-                  T::Class[
-                    Anthropic::Internal::Type::BasePage[
-                      Anthropic::Internal::Type::BaseModel
-                    ]
-                  ]
+                  T::Class[Internal::Type::BasePage[Internal::Type::BaseModel]]
                 ),
               stream:
                 T.nilable(
                   T::Class[
-                    Anthropic::Internal::Type::BaseStream[
+                    Internal::Type::BaseStream[
                       T.anything,
-                      Anthropic::Internal::Type::BaseModel
+                      Internal::Type::BaseModel
                     ]
                   ]
                 ),
-              model: T.nilable(Anthropic::Internal::Type::Converter::Input),
+              model: T.nilable(Internal::Type::Converter::Input),
               qualifiers: T.nilable(T::Hash[Symbol, String]),
               span_name: T.nilable(String),
               span_attributes: T.nilable(T::Hash[String, T.anything]),
@@ -67,7 +63,7 @@ module Anthropic
               span_route: T.nilable(String),
               span_query: T.nilable(T::Array[String]),
               span_content_query: T.nilable(T::Array[String]),
-              options: T.nilable(Anthropic::RequestOptions::OrHash)
+              options: T.nilable(RequestOptions::OrHash)
             }
           end
 
@@ -82,7 +78,7 @@ module Anthropic
               timeout: Float,
               qualifiers: T.nilable(T::Hash[Symbol, String]),
               user_header_keys: T::Array[String],
-              cast_to: T.nilable(Anthropic::Internal::Type::Converter::Input),
+              cast_to: T.nilable(Internal::Type::Converter::Input),
               stream: T.nilable(T::Class[T.anything]),
               unwrap:
                 T.nilable(
@@ -96,7 +92,7 @@ module Anthropic
               span_query: T.nilable(T::Array[String]),
               span_content_query: T.nilable(T::Array[String]),
               options: T::Hash[Symbol, T.anything],
-              middleware: T::Array[Anthropic::Middleware::Entry],
+              middleware: T::Array[Middleware::Entry],
               metadata: T::Hash[Symbol, T.anything]
             }
           end
@@ -108,11 +104,7 @@ module Anthropic
 
         class << self
           # @api private
-          sig do
-            params(
-              req: Anthropic::Internal::Transport::BaseClient::RequestComponents
-            ).void
-          end
+          sig { params(req: BaseClient::RequestComponents).void }
           def validate!(req)
           end
 
@@ -128,11 +120,11 @@ module Anthropic
           # @api private
           sig do
             params(
-              request: Anthropic::Internal::Transport::BaseClient::RequestInput,
+              request: Internal::Transport::BaseClient::RequestInput,
               status: Integer,
               response_headers: T::Hash[String, String],
               span: T.nilable(T.anything)
-            ).returns(Anthropic::Internal::Transport::BaseClient::RequestInput)
+            ).returns(Internal::Transport::BaseClient::RequestInput)
           end
           def follow_redirect(
             request,
@@ -146,7 +138,7 @@ module Anthropic
           # @api private
           sig do
             params(
-              status: T.any(Integer, Anthropic::Errors::APIConnectionError),
+              status: T.any(Integer, Errors::APIConnectionError),
               stream: T.nilable(T::Enumerable[String])
             ).void
           end
@@ -176,10 +168,10 @@ module Anthropic
         attr_reader :idempotency_header
 
         # @api private
-        sig { returns(Anthropic::Internal::Transport::PooledNetRequester) }
+        sig { returns(Internal::Transport::PooledNetRequester) }
         attr_reader :requester
 
-        sig { returns(T::Array[Anthropic::Middleware::Entry]) }
+        sig { returns(T::Array[Middleware::Entry]) }
         attr_reader :middleware
 
         # @api private
@@ -192,9 +184,8 @@ module Anthropic
             max_retries: Integer,
             initial_retry_delay: Float,
             max_retry_delay: Float,
-            open_telemetry:
-              T.nilable(T.any(T::Boolean, Anthropic::Internal::AnyHash)),
-            middleware: T.nilable(Anthropic::Middleware::EntryOrArray),
+            open_telemetry: T.nilable(T.any(T::Boolean, Internal::AnyHash)),
+            middleware: T.nilable(Middleware::EntryOrArray),
             headers:
               T::Hash[
                 String,
@@ -237,7 +228,7 @@ module Anthropic
         # The innermost middleware, inside the client's and the request's. A client for
         # another platform overrides it to adapt and authenticate each attempt. It must
         # not change the request it gets, which later attempts reuse.
-        sig { overridable.returns(T.nilable(Anthropic::Middleware::Entry)) }
+        sig { overridable.returns(T.nilable(Middleware::Entry)) }
         private def provider_middleware
         end
 
@@ -307,11 +298,8 @@ module Anthropic
         # @api private
         sig do
           overridable
-            .params(
-              req: BaseClient::RequestComponents,
-              opts: Anthropic::Internal::AnyHash
-            )
-            .returns(Anthropic::Internal::Transport::BaseClient::RequestInput)
+            .params(req: BaseClient::RequestComponents, opts: Internal::AnyHash)
+            .returns(Internal::Transport::BaseClient::RequestInput)
         end
         private def build_request(req, opts)
         end
@@ -329,7 +317,7 @@ module Anthropic
         # @api private
         sig do
           params(
-            request: Anthropic::Internal::Transport::BaseClient::RequestInput,
+            request: Internal::Transport::BaseClient::RequestInput,
             redirect_count: Integer,
             retry_count: Integer,
             send_retry_header: T::Boolean,
@@ -391,22 +379,18 @@ module Anthropic
               ),
             page:
               T.nilable(
-                T::Class[
-                  Anthropic::Internal::Type::BasePage[
-                    Anthropic::Internal::Type::BaseModel
-                  ]
-                ]
+                T::Class[Internal::Type::BasePage[Internal::Type::BaseModel]]
               ),
             stream:
               T.nilable(
                 T::Class[
-                  Anthropic::Internal::Type::BaseStream[
+                  Internal::Type::BaseStream[
                     T.anything,
-                    Anthropic::Internal::Type::BaseModel
+                    Internal::Type::BaseModel
                   ]
                 ]
               ),
-            model: T.nilable(Anthropic::Internal::Type::Converter::Input),
+            model: T.nilable(Internal::Type::Converter::Input),
             qualifiers: T.nilable(T::Hash[Symbol, String]),
             span_name: T.nilable(String),
             span_attributes: T.nilable(T::Hash[String, T.anything]),
@@ -414,7 +398,7 @@ module Anthropic
             span_route: T.nilable(String),
             span_query: T.nilable(T::Array[String]),
             span_content_query: T.nilable(T::Array[String]),
-            options: T.nilable(Anthropic::RequestOptions::OrHash)
+            options: T.nilable(RequestOptions::OrHash)
           ).returns(T.anything)
         end
         def request(
@@ -426,7 +410,7 @@ module Anthropic
           unwrap: nil,
           page: nil,
           stream: nil,
-          model: Anthropic::Internal::Type::Unknown,
+          model: Internal::Type::Unknown,
           qualifiers: nil,
           span_name: nil,
           span_attributes: nil,
@@ -443,7 +427,7 @@ module Anthropic
         # Yields the final response's status and headers before the body is decoded.
         sig do
           params(
-            req: Anthropic::Internal::Transport::BaseClient::RequestComponents,
+            req: BaseClient::RequestComponents,
             span: T.nilable(T.anything),
             blk:
               T.nilable(

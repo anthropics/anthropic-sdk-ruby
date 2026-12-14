@@ -1230,7 +1230,8 @@ module Anthropic
           in Anthropic::Errors::APIConnectionError
             "connection_error"
           in Anthropic::Errors::APIError if error.status
-            type = Anthropic::Internal::Util.dig(error.body, [:error, :type])
+            path = [:error, :type]
+            type = Internal::Util.dig(error.body, path)
             type.is_a?(String) ? type : error.status.to_s
           else
             "client_error"

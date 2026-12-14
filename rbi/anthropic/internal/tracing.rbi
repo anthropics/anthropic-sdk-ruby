@@ -721,7 +721,7 @@ module Anthropic
         # before the first attempt is here.
         sig do
           params(
-            client: Anthropic::Internal::Transport::BaseClient,
+            client: Internal::Transport::BaseClient,
             req: T::Hash[Symbol, T.anything]
           ).returns(T::Hash[String, T.anything])
         end
@@ -737,7 +737,7 @@ module Anthropic
         sig do
           params(
             span: T.anything,
-            client: Anthropic::Internal::Transport::BaseClient,
+            client: Internal::Transport::BaseClient,
             request: T::Hash[Symbol, T.anything],
             url: URI::Generic
           ).void
@@ -758,10 +758,7 @@ module Anthropic
             span: T.anything,
             span_name: T.nilable(String),
             response:
-              T.any(
-                Anthropic::Internal::Type::BaseModel,
-                T::Hash[Symbol, T.anything]
-              )
+              T.any(Internal::Type::BaseModel, T::Hash[Symbol, T.anything])
           ).void
         end
         def set_response_attributes(span, span_name, response)
@@ -918,7 +915,7 @@ module Anthropic
         # ({CONTENT_QUERY_PARAMETERS}, `content_names`) and the client's spans have none.
         sig do
           params(
-            client: Anthropic::Internal::Transport::BaseClient,
+            client: Internal::Transport::BaseClient,
             url: URI::Generic,
             query_names: T::Array[String],
             content_names: T::Array[String]
@@ -930,7 +927,7 @@ module Anthropic
         # @api private
         sig do
           params(
-            client: Anthropic::Internal::Transport::BaseClient,
+            client: Internal::Transport::BaseClient,
             req: T::Hash[Symbol, T.anything]
           ).returns(T::Hash[String, T.anything])
         end

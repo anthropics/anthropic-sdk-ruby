@@ -17,7 +17,7 @@ module Anthropic
               [
                 T.nilable(Symbol),
                 T.proc.returns(Converter::Input),
-                Anthropic::Internal::AnyHash
+                Internal::AnyHash
               ]
             ]
           )
@@ -48,16 +48,12 @@ module Anthropic
             key:
               T.any(
                 Symbol,
-                Anthropic::Internal::AnyHash,
+                Internal::AnyHash,
                 T.proc.returns(T.anything),
                 T.anything
               ),
             spec:
-              T.any(
-                Anthropic::Internal::AnyHash,
-                T.proc.returns(T.anything),
-                T.anything
-              )
+              T.any(Internal::AnyHash, T.proc.returns(T.anything), T.anything)
           ).void
         end
         private def variant(key, spec = nil)
@@ -95,7 +91,7 @@ module Anthropic
           override
             .params(
               value: T.anything,
-              state: Anthropic::Internal::Type::Converter::CoerceState
+              state: Internal::Type::Converter::CoerceState
             )
             .returns(T.anything)
         end
@@ -107,7 +103,7 @@ module Anthropic
           override
             .params(
               value: T.anything,
-              state: Anthropic::Internal::Type::Converter::DumpState
+              state: Internal::Type::Converter::DumpState
             )
             .returns(T.anything)
         end

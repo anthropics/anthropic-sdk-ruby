@@ -286,7 +286,7 @@ module Anthropic
             in Anthropic::Internal::Type::Converter
               target.dump(value, state: state)
             else
-              Anthropic::Internal::Type::Unknown.dump(value, state: state)
+              Internal::Type::Unknown.dump(value, state: state)
             end
           end
 
@@ -307,7 +307,7 @@ module Anthropic
         end
 
         define_sorbet_constant!(:Input) do
-          T.type_alias { T.any(Anthropic::Internal::Type::Converter, T::Class[T.anything]) }
+          T.type_alias { T.any(Internal::Type::Converter, T::Class[T.anything]) }
         end
         define_sorbet_constant!(:CoerceState) do
           T.type_alias do

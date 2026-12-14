@@ -2,7 +2,7 @@ module Anthropic
   module Internal
     extend Anthropic::Internal::Util::SorbetRuntimeSupport
 
-    type file_input = Pathname | StringIO | IO | String | Anthropic::FilePart
+    type file_input = Pathname | StringIO | IO | String | FilePart
 
     OMIT: Object
   end

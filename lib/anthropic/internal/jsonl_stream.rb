@@ -17,7 +17,7 @@ module Anthropic
       private def iterator
         @iterator ||= Anthropic::Internal::Util.chain_fused(@stream) do |y|
           @stream.each do
-            y << Anthropic::Internal::Type::Converter.coerce(@model, _1)
+            y << Internal::Type::Converter.coerce(@model, _1)
           end
         end
       end

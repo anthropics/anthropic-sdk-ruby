@@ -5,8 +5,10 @@ require "open3"
 require_relative "../../test_helper"
 
 class Anthropic::Test::PrimitiveModelTest < Minitest::Test
-  A = Anthropic::Internal::Type::ArrayOf[-> { Integer }]
-  H = Anthropic::Internal::Type::HashOf[-> { Integer }, nil?: true]
+  Internal = Anthropic::Internal
+
+  A = Internal::Type::ArrayOf[-> { Integer }]
+  H = Internal::Type::HashOf[-> { Integer }, nil?: true]
 
   module E
     extend Anthropic::Internal::Type::Enum
@@ -41,11 +43,11 @@ class Anthropic::Test::PrimitiveModelTest < Minitest::Test
 
   def test_coerce
     cases = {
-      [Anthropic::Internal::Type::Unknown, :a] => [{yes: 1}, :a],
+      [Internal::Type::Unknown, :a] => [{yes: 1}, :a],
       [NilClass, :a] => [{maybe: 1}, nil],
       [NilClass, nil] => [{yes: 1}, nil],
-      [Anthropic::Internal::Type::Boolean, true] => [{yes: 1}, true],
-      [Anthropic::Internal::Type::Boolean, "true"] => [{no: 1}, "true"],
+      [Internal::Type::Boolean, true] => [{yes: 1}, true],
+      [Internal::Type::Boolean, "true"] => [{no: 1}, "true"],
       [Integer, 1] => [{yes: 1}, 1],
       [Integer, 1.0] => [{maybe: 1}, 1],
       [Integer, "1"] => [{maybe: 1}, 1],
@@ -70,7 +72,7 @@ class Anthropic::Test::PrimitiveModelTest < Minitest::Test
       exactness, expect = rhs
       state = Anthropic::Internal::Type::Converter.new_coerce_state
       assert_pattern do
-        Anthropic::Internal::Type::Converter.coerce(target, input, state: state) => ^expect
+        Internal::Type::Converter.coerce(target, input, state: state) => ^expect
         state.fetch(:exactness).filter { _2.nonzero? }.to_h => ^exactness
       end
     end
@@ -78,7 +80,7 @@ class Anthropic::Test::PrimitiveModelTest < Minitest::Test
 
   def test_dump
     cases = {
-      [Anthropic::Internal::Type::Unknown, B.new(a: "one", b: B.new(a: 1.0))] => {a: "one", b: {a: 1}},
+      [Internal::Type::Unknown, B.new(a: "one", b: B.new(a: 1.0))] => {a: "one", b: {a: 1}},
       [A, B.new(a: "one", b: B.new(a: 1.0))] => {a: "one", b: {a: 1}},
       [H, B.new(a: "one", b: B.new(a: 1.0))] => {a: "one", b: {a: 1}},
       [E, B.new(a: "one", b: B.new(a: 1.0))] => {a: "one", b: {a: 1}},
@@ -87,8 +89,8 @@ class Anthropic::Test::PrimitiveModelTest < Minitest::Test
       [String, B.new(a: "one", b: B.new(a: 1.0))] => {a: "one", b: {a: 1}},
       [:b, B.new(a: "one", b: B.new(a: 1.0))] => {a: "one", b: {a: 1}},
       [nil, B.new(a: "one", b: B.new(a: 1.0))] => {a: "one", b: {a: 1}},
-      [Anthropic::Internal::Type::Boolean, true] => true,
-      [Anthropic::Internal::Type::Boolean, "true"] => "true",
+      [Internal::Type::Boolean, true] => true,
+      [Internal::Type::Boolean, "true"] => "true",
       [Integer, "1"] => "1",
       [Float, 1] => 1,
       [String, "one"] => "one",
@@ -101,15 +103,15 @@ class Anthropic::Test::PrimitiveModelTest < Minitest::Test
       [Time, Time.utc(2024, 1, 2, 3, 4, 5, 117_000)] => "2024-01-02T03:04:05.117000Z",
       [Time, Time.utc(2024, 1, 2, 3, 4, 5, 123_456.999r)] => "2024-01-02T03:04:05.123456Z",
       [Time, Time.new(2024, 1, 2, 3, 4, 5, "+07:00")] => "2024-01-02T03:04:05+07:00",
-      [Anthropic::Internal::Type::Unknown, {t: Time.utc(2024, 1, 2, 3, 4, 5)}] => {t: "2024-01-02T03:04:05Z"},
-      [Anthropic::Internal::Type::Unknown, [Time.utc(2024, 1, 2, 3, 4, 5)]] => ["2024-01-02T03:04:05Z"]
+      [Internal::Type::Unknown, {t: Time.utc(2024, 1, 2, 3, 4, 5)}] => {t: "2024-01-02T03:04:05Z"},
+      [Internal::Type::Unknown, [Time.utc(2024, 1, 2, 3, 4, 5)]] => ["2024-01-02T03:04:05Z"]
     }
 
     cases.each do
       target, input = _1
       expect = _2
       assert_pattern do
-        Anthropic::Internal::Type::Converter.dump(target, input) => ^expect
+        Internal::Type::Converter.dump(target, input) => ^expect
       end
     end
   end
@@ -126,7 +128,7 @@ class Anthropic::Test::PrimitiveModelTest < Minitest::Test
     cases.each do |testcase, expect|
       target, input = testcase
       state = Anthropic::Internal::Type::Converter.new_coerce_state
-      Anthropic::Internal::Type::Converter.coerce(target, input, state: state)
+      Internal::Type::Converter.coerce(target, input, state: state)
       assert_pattern do
         state => {error: ^expect}
       end
@@ -152,7 +154,7 @@ class Anthropic::Test::PrimitiveModelTest < Minitest::Test
       ]
       types.product(cases).each do |target, input|
         state = {can_retry: true}
-        Anthropic::Internal::Type::Converter.dump(target, input, state: state)
+        Internal::Type::Converter.dump(target, input, state: state)
 
         assert_pattern do
           state => {can_retry: false}
@@ -163,6 +165,8 @@ class Anthropic::Test::PrimitiveModelTest < Minitest::Test
 end
 
 class Anthropic::Test::EnumModelTest < Minitest::Test
+  Internal = Anthropic::Internal
+
   class E0
     include Anthropic::Internal::Type::Enum
 
@@ -229,7 +233,7 @@ class Anthropic::Test::EnumModelTest < Minitest::Test
       exactness, expect = rhs
       state = Anthropic::Internal::Type::Converter.new_coerce_state
       assert_pattern do
-        Anthropic::Internal::Type::Converter.coerce(target, input, state: state) => ^expect
+        Internal::Type::Converter.coerce(target, input, state: state) => ^expect
         state.fetch(:exactness).filter { _2.nonzero? }.to_h => ^exactness
       end
     end
@@ -257,21 +261,23 @@ class Anthropic::Test::EnumModelTest < Minitest::Test
       target, input = _1
       expect = _2
       assert_pattern do
-        Anthropic::Internal::Type::Converter.dump(target, input) => ^expect
+        Internal::Type::Converter.dump(target, input) => ^expect
       end
     end
   end
 end
 
 class Anthropic::Test::CollectionModelTest < Minitest::Test
-  A1 = Anthropic::Internal::Type::ArrayOf[-> { Integer }]
+  Internal = Anthropic::Internal
+
+  A1 = Internal::Type::ArrayOf[-> { Integer }]
   H1 = Anthropic::Internal::Type::HashOf[Integer]
 
   A2 = Anthropic::Internal::Type::ArrayOf[H1]
-  H2 = Anthropic::Internal::Type::HashOf[-> { A1 }]
+  H2 = Internal::Type::HashOf[-> { A1 }]
 
-  A3 = Anthropic::Internal::Type::ArrayOf[Integer, nil?: true]
-  H3 = Anthropic::Internal::Type::HashOf[Integer, nil?: true]
+  A3 = Internal::Type::ArrayOf[Integer, nil?: true]
+  H3 = Internal::Type::HashOf[Integer, nil?: true]
 
   def test_coerce
     cases = {
@@ -303,7 +309,7 @@ class Anthropic::Test::CollectionModelTest < Minitest::Test
       exactness, expect = rhs
       state = Anthropic::Internal::Type::Converter.new_coerce_state
       assert_pattern do
-        Anthropic::Internal::Type::Converter.coerce(target, input, state: state) => ^expect
+        Internal::Type::Converter.coerce(target, input, state: state) => ^expect
         state.fetch(:exactness).filter { _2.nonzero? }.to_h => ^exactness
       end
     end
@@ -311,6 +317,8 @@ class Anthropic::Test::CollectionModelTest < Minitest::Test
 end
 
 class Anthropic::Test::BaseModelTest < Minitest::Test
+  Internal = Anthropic::Internal
+
   class M1 < Anthropic::Internal::Type::BaseModel
     required :a, Integer
   end
@@ -391,7 +399,7 @@ class Anthropic::Test::BaseModelTest < Minitest::Test
       exactness, expect = rhs
       state = Anthropic::Internal::Type::Converter.new_coerce_state
       assert_pattern do
-        coerced = Anthropic::Internal::Type::Converter.coerce(target, input, state: state)
+        coerced = Internal::Type::Converter.coerce(target, input, state: state)
         assert_equal(coerced, coerced)
         if coerced.is_a?(Anthropic::Internal::Type::BaseModel)
           coerced.to_h => ^expect
@@ -421,7 +429,7 @@ class Anthropic::Test::BaseModelTest < Minitest::Test
       target, input = _1
       expect = _2
       assert_pattern do
-        Anthropic::Internal::Type::Converter.dump(target, input) => ^expect
+        Internal::Type::Converter.dump(target, input) => ^expect
       end
     end
   end
@@ -435,7 +443,8 @@ class Anthropic::Test::BaseModelTest < Minitest::Test
       print(M1.new(a: 1).to_yaml)
     RUBY
 
-    yaml, err = Open3.capture3(RbConfig.ruby, "-r./lib/anthropic", "-e", program)
+    lib = "./lib/anthropic"
+    yaml, err = Open3.capture3(RbConfig.ruby, "-r", lib, "-e", program)
 
     assert_equal(M1.new(a: 1).to_yaml, yaml, err)
   end
@@ -517,6 +526,8 @@ class Anthropic::Test::BaseModelTest < Minitest::Test
 end
 
 class Anthropic::Test::UnionTest < Minitest::Test
+  Internal = Anthropic::Internal
+
   class U0
     include Anthropic::Internal::Type::Union
 
@@ -574,12 +585,12 @@ class Anthropic::Test::UnionTest < Minitest::Test
 
   class M4 < Anthropic::Internal::Type::BaseModel
     optional :recur, -> { U5 }
-    required :a, Anthropic::Internal::Type::ArrayOf[-> { U5 }]
+    required :a, Internal::Type::ArrayOf[-> { U5 }]
   end
 
   class M5 < Anthropic::Internal::Type::BaseModel
     optional :recur, -> { U5 }
-    required :b, Anthropic::Internal::Type::ArrayOf[-> { U5 }]
+    required :b, Internal::Type::ArrayOf[-> { U5 }]
   end
 
   module U5
@@ -626,7 +637,7 @@ class Anthropic::Test::UnionTest < Minitest::Test
     variant -> { M7 }
     variant -> { M9 }
     variant -> { M8 }
-    variant Anthropic::Internal::Type::ArrayOf[-> { M8 }]
+    variant Internal::Type::ArrayOf[-> { M8 }]
     variant String
   end
 
@@ -647,7 +658,7 @@ class Anthropic::Test::UnionTest < Minitest::Test
     }
 
     cases.each do |input, expect|
-      model = Anthropic::Internal::Type::Converter.coerce(M6, {a: input})
+      model = Internal::Type::Converter.coerce(M6, {a: input})
       assert_pattern { model.a => ^expect }
     end
   end
@@ -683,7 +694,7 @@ class Anthropic::Test::UnionTest < Minitest::Test
       exactness, branched, expect = rhs
       state = Anthropic::Internal::Type::Converter.new_coerce_state
       assert_pattern do
-        coerced = Anthropic::Internal::Type::Converter.coerce(target, input, state: state)
+        coerced = Internal::Type::Converter.coerce(target, input, state: state)
         assert_equal(coerced, coerced)
         if coerced.is_a?(Anthropic::Internal::Type::BaseModel)
           coerced.to_h => ^expect
@@ -709,13 +720,13 @@ class Anthropic::Test::UnionTest < Minitest::Test
     }
 
     cases.each do |input, expect|
-      assert_equal(expect, Anthropic::Internal::Type::Converter.dump(U8, input))
+      assert_equal(expect, Internal::Type::Converter.dump(U8, input))
     end
   end
 
   def test_discriminated_coerce_preserves_strictness
     state = Anthropic::Internal::Type::Converter.new_coerce_state
-    Anthropic::Internal::Type::Converter.coerce(U2, {type: :a}, state: state)
+    Internal::Type::Converter.coerce(U2, {type: :a}, state: state)
     # the shared state feeds every later coercion in the same response, so the
     # discriminator fast path must not clobber `:strictness`
     assert_equal(true, state.fetch(:strictness))
@@ -723,6 +734,8 @@ class Anthropic::Test::UnionTest < Minitest::Test
 end
 
 class Anthropic::Test::BaseModelQoLTest < Minitest::Test
+  Internal = Anthropic::Internal
+
   class E0
     include Anthropic::Internal::Type::Enum
 
@@ -784,9 +797,9 @@ class Anthropic::Test::BaseModelQoLTest < Minitest::Test
 
   def test_equality
     cases = {
-      [Anthropic::Internal::Type::Unknown, Anthropic::Internal::Type::Unknown] => true,
-      [Anthropic::Internal::Type::Boolean, Anthropic::Internal::Type::Boolean] => true,
-      [Anthropic::Internal::Type::Unknown, Anthropic::Internal::Type::Boolean] => false,
+      [Internal::Type::Unknown, Internal::Type::Unknown] => true,
+      [Internal::Type::Boolean, Internal::Type::Boolean] => true,
+      [Internal::Type::Unknown, Internal::Type::Boolean] => false,
       [E0.new(:a, :b), E0.new(:a, :b)] => true,
       [E0.new(:a, :b), E0.new(:b, :a)] => true,
       [E0.new(:a, :b), E0.new(:b, :c)] => false,
@@ -826,8 +839,10 @@ class Anthropic::Test::BaseModelQoLTest < Minitest::Test
 end
 
 class Anthropic::Test::MetaInfoTest < Minitest::Test
-  A1 = Anthropic::Internal::Type::ArrayOf[Integer, nil?: true, doc: "dog"]
-  H1 = Anthropic::Internal::Type::HashOf[-> { String }, nil?: true, doc: "dawg"]
+  Internal = Anthropic::Internal
+
+  A1 = Internal::Type::ArrayOf[Integer, nil?: true, doc: "dog"]
+  H1 = Internal::Type::HashOf[-> { String }, nil?: true, doc: "dawg"]
 
   class M1 < Anthropic::Internal::Type::BaseModel
     required :a, Integer, doc: "dog"

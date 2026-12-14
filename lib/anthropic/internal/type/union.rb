@@ -76,13 +76,13 @@ module Anthropic
         #
         #   @option spec [Boolean] :"nil?"
         private def variant(key, spec = nil)
-          meta = Anthropic::Internal::Type::Converter.meta_info(nil, spec)
+          meta = Internal::Type::Converter.meta_info(nil, spec)
           variant_info =
             case key
             in Symbol
-              [key, Anthropic::Internal::Type::Converter.type_info(spec), meta]
+              [key, Internal::Type::Converter.type_info(spec), meta]
             in Proc | Anthropic::Internal::Type::Converter | Class | Hash
-              [nil, Anthropic::Internal::Type::Converter.type_info(key), meta]
+              [nil, Internal::Type::Converter.type_info(key), meta]
             end
 
           known_variants << variant_info
@@ -189,7 +189,7 @@ module Anthropic
           strictness = state.fetch(:strictness)
 
           if (target = resolve_variant(value))
-            return Anthropic::Internal::Type::Converter.coerce(target, value, state: state)
+            return Internal::Type::Converter.coerce(target, value, state: state)
           end
 
           exactness = state.fetch(:exactness)
@@ -203,7 +203,7 @@ module Anthropic
             # a variant that was tried and passed over must not leave its error behind
             state[:error] = error
 
-            coerced = Anthropic::Internal::Type::Converter.coerce(target, value, state: state)
+            coerced = Internal::Type::Converter.coerce(target, value, state: state)
             yes, no, maybe = exact.values
             if (no + maybe).zero? || (!strictness && yes.positive?)
               exact.each { exactness[_1] += _2 }
@@ -240,16 +240,16 @@ module Anthropic
         # @return [Object]
         def dump(value, state:)
           if (target = resolve_variant(value))
-            return Anthropic::Internal::Type::Converter.dump(target, value, state: state)
+            return Internal::Type::Converter.dump(target, value, state: state)
           end
 
           known_variants.each do
             target = _2.call
-            return Anthropic::Internal::Type::Converter.dump(target, value, state: state) if target === value
+            return Internal::Type::Converter.dump(target, value, state: state) if target === value
           end
 
           if (target = resolve_untagged_variant(value))
-            return Anthropic::Internal::Type::Converter.dump(target, value, state: state)
+            return Internal::Type::Converter.dump(target, value, state: state)
           end
 
           super
@@ -259,7 +259,7 @@ module Anthropic
         #
         # @return [Object]
         def to_sorbet_type
-          types = variants.map { Anthropic::Internal::Util::SorbetRuntimeSupport.to_sorbet_type(_1) }.uniq
+          types = variants.map { Internal::Util::SorbetRuntimeSupport.to_sorbet_type(_1) }.uniq
           case types
           in []
             T.noreturn

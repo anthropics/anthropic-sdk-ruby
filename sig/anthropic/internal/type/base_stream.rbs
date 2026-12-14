@@ -23,7 +23,7 @@ module Anthropic
         alias enum_for to_enum
 
         def initialize: (
-          model: Class | Anthropic::Internal::Type::Converter,
+          model: Class | Internal::Type::Converter,
           url: URI::Generic,
           status: Integer,
           headers: ::Hash[String, String],

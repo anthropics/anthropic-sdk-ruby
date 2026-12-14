@@ -89,7 +89,7 @@ module Anthropic
                 exactness[:yes] += 1
                 nil
               else
-                Anthropic::Internal::Type::Converter.coerce(target, item, state: state)
+                Internal::Type::Converter.coerce(target, item, state: state)
               end
             end
         end
@@ -107,7 +107,7 @@ module Anthropic
           target = item_type
           if value.is_a?(Array)
             value.map do
-              Anthropic::Internal::Type::Converter.dump(target, _1, state: state)
+              Internal::Type::Converter.dump(target, _1, state: state)
             end
           else
             super
@@ -146,7 +146,7 @@ module Anthropic
         #   @option spec [Boolean] :"nil?"
         def initialize(type_info, spec = {})
           @item_type_fn = Anthropic::Internal::Type::Converter.type_info(type_info || spec)
-          @meta = Anthropic::Internal::Type::Converter.meta_info(type_info, spec)
+          @meta = Internal::Type::Converter.meta_info(type_info, spec)
           @nilable = spec.fetch(:nil?, false)
         end
 
@@ -156,7 +156,7 @@ module Anthropic
         #
         # @return [String]
         def inspect(depth: 0)
-          items = Anthropic::Internal::Type::Converter.inspect(item_type, depth: depth.succ)
+          items = Internal::Type::Converter.inspect(item_type, depth: depth.succ)
 
           "#{self.class}[#{[items, nilable? ? 'nil' : nil].compact.join(' | ')}]"
         end

@@ -83,7 +83,7 @@ module Anthropic
         # @api private
         sig do
           params(
-            request: Anthropic::Internal::Transport::PooledNetRequester::Request
+            request: Internal::Transport::PooledNetRequester::Request
           ).returns([Integer, Net::HTTPResponse, T::Enumerable[String]])
         end
         def execute(request)
@@ -97,7 +97,7 @@ module Anthropic
           ).returns(T.attached_class)
         end
         def self.new(
-          size: Anthropic::Internal::Transport::PooledNetRequester::DEFAULT_MAX_CONNECTIONS,
+          size: Internal::Transport::PooledNetRequester::DEFAULT_MAX_CONNECTIONS,
           proxy: nil
         )
         end

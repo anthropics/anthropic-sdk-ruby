@@ -1,10 +1,10 @@
 module Anthropic
   module Internal
     module Type
-      type request_parameters = { request_options: Anthropic::request_opts }
+      type request_parameters = { request_options: request_opts }
 
       module RequestParameters
-        attr_reader request_options: Anthropic::request_opts
+        attr_reader request_options: request_opts
 
         def request_options=: (request_opts) -> request_opts
 

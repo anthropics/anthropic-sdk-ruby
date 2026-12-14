@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Anthropic
-  [Anthropic::Internal::Type::BaseModel, *Anthropic::Internal::Type::BaseModel.subclasses].each do |cls|
+  [Internal::Type::BaseModel, *Internal::Type::BaseModel.subclasses].each do |cls|
     cls.define_sorbet_constant!(:OrHash) { T.type_alias { T.any(cls, Anthropic::Internal::AnyHash) } }
   end
 
