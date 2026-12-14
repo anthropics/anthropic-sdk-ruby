@@ -1,0 +1,33 @@
+module Anthropic
+  module Resources
+    class Organization
+      class Plugins
+        class InstallationSettings
+          def update: (
+            String target,
+            plugin_id: String,
+            installation_preference: Anthropic::Models::Organization::plugin_installation_preference,
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Organization::Plugins::PluginInstallationSetting
+
+          def list: (
+            String plugin_id,
+            ?limit: Integer,
+            ?organization_id: String?,
+            ?page: String?,
+            ?target_type: Anthropic::Models::Organization::Plugins::InstallationSettingListParams::target_type?,
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Internal::PageCursor[Anthropic::Organization::Plugins::PluginInstallationSetting]
+
+          def remove: (
+            String target,
+            plugin_id: String,
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Organization::Plugins::DeletedPluginInstallationSetting
+
+          def initialize: (client: Anthropic::Client) -> void
+        end
+      end
+    end
+  end
+end

@@ -6,9 +6,9 @@ module Anthropic
           {
             limit: Integer,
             organization_id: String?,
-            owner_type: Anthropic::Models::Beta::Organization::PluginMarketplaceListParams::owner_type?,
+            owner_type: Anthropic::Models::Beta::Organization::beta_plugin_owner_type?,
             page: String?,
-            source: Anthropic::Models::Beta::Organization::PluginMarketplaceListParams::source?,
+            source: Anthropic::Models::Beta::Organization::beta_plugin_marketplace_source?,
             betas: ::Array[Anthropic::Models::anthropic_beta]
           }
           & Anthropic::Internal::Type::request_parameters
@@ -23,11 +23,11 @@ module Anthropic
 
           attr_accessor organization_id: String?
 
-          attr_accessor owner_type: Anthropic::Models::Beta::Organization::PluginMarketplaceListParams::owner_type?
+          attr_accessor owner_type: Anthropic::Models::Beta::Organization::beta_plugin_owner_type?
 
           attr_accessor page: String?
 
-          attr_accessor source: Anthropic::Models::Beta::Organization::PluginMarketplaceListParams::source?
+          attr_accessor source: Anthropic::Models::Beta::Organization::beta_plugin_marketplace_source?
 
           attr_reader betas: ::Array[Anthropic::Models::anthropic_beta]?
 
@@ -38,9 +38,9 @@ module Anthropic
           def initialize: (
             ?limit: Integer,
             ?organization_id: String?,
-            ?owner_type: Anthropic::Models::Beta::Organization::PluginMarketplaceListParams::owner_type?,
+            ?owner_type: Anthropic::Models::Beta::Organization::beta_plugin_owner_type?,
             ?page: String?,
-            ?source: Anthropic::Models::Beta::Organization::PluginMarketplaceListParams::source?,
+            ?source: Anthropic::Models::Beta::Organization::beta_plugin_marketplace_source?,
             ?betas: ::Array[Anthropic::Models::anthropic_beta],
             ?request_options: Anthropic::request_opts
           ) -> void
@@ -48,37 +48,12 @@ module Anthropic
           def to_hash: -> {
             limit: Integer,
             organization_id: String?,
-            owner_type: Anthropic::Models::Beta::Organization::PluginMarketplaceListParams::owner_type?,
+            owner_type: Anthropic::Models::Beta::Organization::beta_plugin_owner_type?,
             page: String?,
-            source: Anthropic::Models::Beta::Organization::PluginMarketplaceListParams::source?,
+            source: Anthropic::Models::Beta::Organization::beta_plugin_marketplace_source?,
             betas: ::Array[Anthropic::Models::anthropic_beta],
             request_options: Anthropic::RequestOptions
           }
-
-          type owner_type = :organization | :user
-
-          module OwnerType
-            extend Anthropic::Internal::Type::Enum
-
-            ORGANIZATION: :organization
-            USER: :user
-
-            def self?.values: -> ::Array[Anthropic::Models::Beta::Organization::PluginMarketplaceListParams::owner_type]
-          end
-
-          type source = :directory | :github | :gitlab | :manual | :public_git
-
-          module Source
-            extend Anthropic::Internal::Type::Enum
-
-            DIRECTORY: :directory
-            GITHUB: :github
-            GITLAB: :gitlab
-            MANUAL: :manual
-            PUBLIC_GIT: :public_git
-
-            def self?.values: -> ::Array[Anthropic::Models::Beta::Organization::PluginMarketplaceListParams::source]
-          end
         end
       end
     end

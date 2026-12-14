@@ -1,0 +1,42 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_plugin_installation_target =
+          Anthropic::Beta::Organization::BetaPluginTargetOrganization
+          | Anthropic::Beta::Organization::BetaPluginTargetRBACGroup
+
+        module BetaPluginInstallationTarget
+          extend Anthropic::Internal::Type::Union
+
+          type type_ = :organization | :rbac_group
+
+          module Type
+            extend Anthropic::Internal::Type::Enum
+
+            ORGANIZATION: :organization
+            RBAC_GROUP: :rbac_group
+
+            def self?.values: -> ::Array[Anthropic::Models::Beta::Organization::BetaPluginInstallationTarget::type_]
+          end
+
+          def self?.variants: -> ::Array[Anthropic::Models::Beta::Organization::beta_plugin_installation_target]
+
+          def self.new:
+            (
+              type: :organization | "organization"
+            ) -> Anthropic::Beta::Organization::BetaPluginTargetOrganization
+            | (
+              type: :rbac_group | "rbac_group",
+              rbac_group_id: String
+            ) -> Anthropic::Beta::Organization::BetaPluginTargetRBACGroup
+            | (
+              type: Anthropic::Models::Beta::Organization::BetaPluginInstallationTarget::type_
+              | String,
+              ?rbac_group_id: String
+            ) -> Anthropic::Models::Beta::Organization::beta_plugin_installation_target
+        end
+      end
+    end
+  end
+end

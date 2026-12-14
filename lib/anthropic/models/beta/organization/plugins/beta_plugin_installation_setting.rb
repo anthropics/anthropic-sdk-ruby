@@ -5,7 +5,7 @@ module Anthropic
     module Beta
       module Organization
         module Plugins
-          # @see Anthropic::Resources::Beta::Organization::Plugins::InstallationSettings#list
+          # @see Anthropic::Resources::Beta::Organization::Plugins::InstallationSettings#update
           class BetaPluginInstallationSetting < Anthropic::Internal::Type::BaseModel
             # @!attribute created_at
             #   When the target was first given a setting for this Plugin.
@@ -18,11 +18,9 @@ module Anthropic
             #   `available`, `not_available`; a value this API does not yet name is returned as
             #   stored.
             #
-            #   @return [Symbol, Anthropic::Models::Beta::Organization::Plugins::BetaPluginInstallationSetting::InstallationPreference]
+            #   @return [Symbol, Anthropic::Models::Beta::Organization::BetaPluginInstallationPreference]
             required :installation_preference,
-                     enum: -> {
-                       Anthropic::Beta::Organization::Plugins::BetaPluginInstallationSetting::InstallationPreference
-                     }
+                     enum: -> { Anthropic::Beta::Organization::BetaPluginInstallationPreference }
 
             # @!attribute plugin_id
             #   The Plugin's ID.
@@ -32,14 +30,10 @@ module Anthropic
 
             # @!attribute target
             #   Whose setting this is: `organization` (the Plugin's own organization-wide
-            #   setting) or `rbac_group` (one RBAC Group's own setting); `organization_member`
-            #   does not occur here.
+            #   setting) or `rbac_group` (one RBAC Group's own setting).
             #
-            #   @return [Anthropic::Models::Beta::Organization::BetaPluginTargetOrganization, Anthropic::Models::Beta::Organization::BetaPluginTargetRBACGroup, Anthropic::Models::Beta::Organization::BetaPluginTargetOrganizationMember]
-            required :target,
-                     union: -> {
-                       Anthropic::Beta::Organization::Plugins::BetaPluginInstallationSetting::Target
-                     }
+            #   @return [Anthropic::Models::Beta::Organization::BetaPluginTargetOrganization, Anthropic::Models::Beta::Organization::BetaPluginTargetRBACGroup]
+            required :target, union: -> { Anthropic::Beta::Organization::BetaPluginInstallationTarget }
 
             # @!attribute type
             #   Always `plugin_installation_setting`.
@@ -63,90 +57,15 @@ module Anthropic
             #
             #   @param created_at [Time] When the target was first given a setting for this Plugin.
             #
-            #   @param installation_preference [Symbol, Anthropic::Models::Beta::Organization::Plugins::BetaPluginInstallationSetting::InstallationPreference] The setting the target holds for this Plugin.
+            #   @param installation_preference [Symbol, Anthropic::Models::Beta::Organization::BetaPluginInstallationPreference] The setting the target holds for this Plugin.
             #
             #   @param plugin_id [String] The Plugin's ID.
             #
-            #   @param target [Anthropic::Models::Beta::Organization::BetaPluginTargetOrganization, Anthropic::Models::Beta::Organization::BetaPluginTargetRBACGroup, Anthropic::Models::Beta::Organization::BetaPluginTargetOrganizationMember] Whose setting this is: `organization` (the Plugin's own organization-wide…
+            #   @param target [Anthropic::Models::Beta::Organization::BetaPluginTargetOrganization, Anthropic::Models::Beta::Organization::BetaPluginTargetRBACGroup] Whose setting this is: `organization` (the Plugin's own organization-wide…
             #
             #   @param updated_at [Time] When its setting last changed.
             #
             #   @param type [Symbol, :plugin_installation_setting] Always `plugin_installation_setting`.
-
-            # The setting the target holds for this Plugin. One of `required`, `auto_install`,
-            # `available`, `not_available`; a value this API does not yet name is returned as
-            # stored.
-            #
-            # @see Anthropic::Models::Beta::Organization::Plugins::BetaPluginInstallationSetting#installation_preference
-            module InstallationPreference
-              extend Anthropic::Internal::Type::Enum
-
-              AUTO_INSTALL = :auto_install
-              AVAILABLE = :available
-              NOT_AVAILABLE = :not_available
-              REQUIRED = :required
-
-              # @!method self.values
-              #   @return [Array<Symbol>]
-            end
-
-            # Whose setting this is: `organization` (the Plugin's own organization-wide
-            # setting) or `rbac_group` (one RBAC Group's own setting); `organization_member`
-            # does not occur here.
-            #
-            # @see Anthropic::Models::Beta::Organization::Plugins::BetaPluginInstallationSetting#target
-            module Target
-              extend Anthropic::Internal::Type::Union
-
-              discriminator :type
-
-              variant :organization, -> { Anthropic::Beta::Organization::BetaPluginTargetOrganization }
-
-              variant :rbac_group, -> { Anthropic::Beta::Organization::BetaPluginTargetRBACGroup }
-
-              variant :organization_member,
-                      -> { Anthropic::Beta::Organization::BetaPluginTargetOrganizationMember }
-
-              module Type
-                extend Anthropic::Internal::Type::Enum
-
-                ORGANIZATION = :organization
-                RBAC_GROUP = :rbac_group
-                ORGANIZATION_MEMBER = :organization_member
-
-                # @!method self.values
-                #   @return [Array<Symbol>]
-              end
-
-              # @!method self.variants
-              #   @return [Array(Anthropic::Models::Beta::Organization::BetaPluginTargetOrganization, Anthropic::Models::Beta::Organization::BetaPluginTargetRBACGroup, Anthropic::Models::Beta::Organization::BetaPluginTargetOrganizationMember)]
-
-              # Creates a new instance of the variant class whose `type` matches the given
-              # value, passing the remaining arguments to its constructor.
-              #
-              # @param type [Symbol, Anthropic::Models::Beta::Organization::Plugins::BetaPluginInstallationSetting::Target::Type, String]
-              #
-              # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
-              #
-              #   @option args [String] :rbac_group_id The RBAC Group's ID.
-              #
-              #   @option args [String] :user_id The member's User ID.
-              #
-              # @raise [ArgumentError]
-              # @return [Anthropic::Models::Beta::Organization::BetaPluginTargetOrganization, Anthropic::Models::Beta::Organization::BetaPluginTargetRBACGroup, Anthropic::Models::Beta::Organization::BetaPluginTargetOrganizationMember]
-              def self.new(type:, **args)
-                case type.to_sym
-                when :organization
-                  Anthropic::Beta::Organization::BetaPluginTargetOrganization.new(**args)
-                when :rbac_group
-                  Anthropic::Beta::Organization::BetaPluginTargetRBACGroup.new(**args)
-                when :organization_member
-                  Anthropic::Beta::Organization::BetaPluginTargetOrganizationMember.new(**args)
-                else
-                  raise ArgumentError, "unknown type: #{type}"
-                end
-              end
-            end
           end
         end
       end

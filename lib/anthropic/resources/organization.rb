@@ -42,6 +42,12 @@ module Anthropic
       # @return [Anthropic::Resources::Organization::RBACRoles]
       attr_reader :rbac_roles
 
+      # @return [Anthropic::Resources::Organization::Plugins]
+      attr_reader :plugins
+
+      # @return [Anthropic::Resources::Organization::PluginMarketplaces]
+      attr_reader :plugin_marketplaces
+
       # Retrieve information about the organization associated with the authenticated
       # API key.
       #
@@ -81,6 +87,8 @@ module Anthropic
         @spend_limits = Anthropic::Resources::Organization::SpendLimits.new(client: client)
         @rbac_groups = Anthropic::Resources::Organization::RBACGroups.new(client: client)
         @rbac_roles = Anthropic::Resources::Organization::RBACRoles.new(client: client)
+        @plugins = Anthropic::Resources::Organization::Plugins.new(client: client)
+        @plugin_marketplaces = Anthropic::Resources::Organization::PluginMarketplaces.new(client: client)
       end
     end
   end

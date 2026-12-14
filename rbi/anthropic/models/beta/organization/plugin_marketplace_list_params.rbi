@@ -41,7 +41,7 @@ module Anthropic
           sig do
             returns(
               T.nilable(
-                Anthropic::Beta::Organization::PluginMarketplaceListParams::OwnerType::OrSymbol
+                Anthropic::Beta::Organization::BetaPluginOwnerType::OrSymbol
               )
             )
           end
@@ -57,14 +57,13 @@ module Anthropic
           sig do
             returns(
               T.nilable(
-                Anthropic::Beta::Organization::PluginMarketplaceListParams::Source::OrSymbol
+                Anthropic::Beta::Organization::BetaPluginMarketplaceSource::OrSymbol
               )
             )
           end
           attr_accessor :source
 
-          # This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this
-          # header.
+          # Optional header to specify the beta version(s) you want to use.
           sig do
             returns(
               T.nilable(
@@ -87,12 +86,12 @@ module Anthropic
               organization_id: T.nilable(String),
               owner_type:
                 T.nilable(
-                  Anthropic::Beta::Organization::PluginMarketplaceListParams::OwnerType::OrSymbol
+                  Anthropic::Beta::Organization::BetaPluginOwnerType::OrSymbol
                 ),
               page: T.nilable(String),
               source:
                 T.nilable(
-                  Anthropic::Beta::Organization::PluginMarketplaceListParams::Source::OrSymbol
+                  Anthropic::Beta::Organization::BetaPluginMarketplaceSource::OrSymbol
                 ),
               betas:
                 T::Array[T.any(Anthropic::AnthropicBeta::OrSymbol, String)],
@@ -122,8 +121,7 @@ module Anthropic
             # are uploaded; `github`, `gitlab` or `public_git` for those synchronized from a
             # Git repository. `directory` (Anthropic's catalog) is never listed here.
             source: nil,
-            # This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this
-            # header.
+            # Optional header to specify the beta version(s) you want to use.
             betas: nil,
             request_options: {}
           )
@@ -136,12 +134,12 @@ module Anthropic
                 organization_id: T.nilable(String),
                 owner_type:
                   T.nilable(
-                    Anthropic::Beta::Organization::PluginMarketplaceListParams::OwnerType::OrSymbol
+                    Anthropic::Beta::Organization::BetaPluginOwnerType::OrSymbol
                   ),
                 page: T.nilable(String),
                 source:
                   T.nilable(
-                    Anthropic::Beta::Organization::PluginMarketplaceListParams::Source::OrSymbol
+                    Anthropic::Beta::Organization::BetaPluginMarketplaceSource::OrSymbol
                   ),
                 betas:
                   T::Array[T.any(Anthropic::AnthropicBeta::OrSymbol, String)],
@@ -150,94 +148,6 @@ module Anthropic
             )
           end
           def to_hash
-          end
-
-          # `organization` for the organization's plugin marketplaces, `user` for members'
-          # personal plugin marketplaces.
-          module OwnerType
-            extend Anthropic::Internal::Type::Enum
-
-            TaggedSymbol =
-              T.type_alias do
-                T.all(
-                  Symbol,
-                  Anthropic::Beta::Organization::PluginMarketplaceListParams::OwnerType
-                )
-              end
-            OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-            ORGANIZATION =
-              T.let(
-                :organization,
-                Anthropic::Beta::Organization::PluginMarketplaceListParams::OwnerType::TaggedSymbol
-              )
-            USER =
-              T.let(
-                :user,
-                Anthropic::Beta::Organization::PluginMarketplaceListParams::OwnerType::TaggedSymbol
-              )
-
-            sig do
-              override.returns(
-                T::Array[
-                  Anthropic::Beta::Organization::PluginMarketplaceListParams::OwnerType::TaggedSymbol
-                ]
-              )
-            end
-            def self.values
-            end
-          end
-
-          # Only plugin marketplaces with this `source`: `manual` for those whose Plugins
-          # are uploaded; `github`, `gitlab` or `public_git` for those synchronized from a
-          # Git repository. `directory` (Anthropic's catalog) is never listed here.
-          module Source
-            extend Anthropic::Internal::Type::Enum
-
-            TaggedSymbol =
-              T.type_alias do
-                T.all(
-                  Symbol,
-                  Anthropic::Beta::Organization::PluginMarketplaceListParams::Source
-                )
-              end
-            OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-            DIRECTORY =
-              T.let(
-                :directory,
-                Anthropic::Beta::Organization::PluginMarketplaceListParams::Source::TaggedSymbol
-              )
-            GITHUB =
-              T.let(
-                :github,
-                Anthropic::Beta::Organization::PluginMarketplaceListParams::Source::TaggedSymbol
-              )
-            GITLAB =
-              T.let(
-                :gitlab,
-                Anthropic::Beta::Organization::PluginMarketplaceListParams::Source::TaggedSymbol
-              )
-            MANUAL =
-              T.let(
-                :manual,
-                Anthropic::Beta::Organization::PluginMarketplaceListParams::Source::TaggedSymbol
-              )
-            PUBLIC_GIT =
-              T.let(
-                :public_git,
-                Anthropic::Beta::Organization::PluginMarketplaceListParams::Source::TaggedSymbol
-              )
-
-            sig do
-              override.returns(
-                T::Array[
-                  Anthropic::Beta::Organization::PluginMarketplaceListParams::Source::TaggedSymbol
-                ]
-              )
-            end
-            def self.values
-            end
           end
         end
       end

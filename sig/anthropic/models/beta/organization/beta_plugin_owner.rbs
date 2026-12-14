@@ -1,0 +1,42 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_plugin_owner =
+          Anthropic::Beta::Organization::BetaPluginOwnerOrganization
+          | Anthropic::Beta::Organization::BetaPluginOwnerUser
+
+        module BetaPluginOwner
+          extend Anthropic::Internal::Type::Union
+
+          type type_ = :organization | :user
+
+          module Type
+            extend Anthropic::Internal::Type::Enum
+
+            ORGANIZATION: :organization
+            USER: :user
+
+            def self?.values: -> ::Array[Anthropic::Models::Beta::Organization::BetaPluginOwner::type_]
+          end
+
+          def self?.variants: -> ::Array[Anthropic::Models::Beta::Organization::beta_plugin_owner]
+
+          def self.new:
+            (
+              type: :organization | "organization"
+            ) -> Anthropic::Beta::Organization::BetaPluginOwnerOrganization
+            | (
+              type: :user | "user",
+              user_id: String
+            ) -> Anthropic::Beta::Organization::BetaPluginOwnerUser
+            | (
+              type: Anthropic::Models::Beta::Organization::BetaPluginOwner::type_
+              | String,
+              ?user_id: String
+            ) -> Anthropic::Models::Beta::Organization::beta_plugin_owner
+        end
+      end
+    end
+  end
+end

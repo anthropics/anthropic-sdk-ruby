@@ -1,0 +1,19 @@
+module Anthropic
+  module Models
+    type skill_name_taken_error_details =
+      { error_code: :skill_name_taken, skill_name: String }
+
+    class SkillNameTakenErrorDetails < Anthropic::Internal::Type::BaseModel
+      attr_accessor error_code: :skill_name_taken
+
+      attr_accessor skill_name: String
+
+      def initialize: (
+        skill_name: String,
+        ?error_code: :skill_name_taken
+      ) -> void
+
+      def to_hash: -> { error_code: :skill_name_taken, skill_name: String }
+    end
+  end
+end

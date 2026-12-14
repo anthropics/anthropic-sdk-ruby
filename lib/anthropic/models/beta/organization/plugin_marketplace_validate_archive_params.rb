@@ -20,8 +20,7 @@ module Anthropic
           required :archive, Anthropic::Internal::Type::FileInput
 
           # @!attribute betas
-          #   This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this
-          #   header.
+          #   Optional header to specify the beta version(s) you want to use.
           #
           #   @return [Array<Symbol, String, Anthropic::Models::AnthropicBeta>, nil]
           optional :betas, -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::AnthropicBeta] }
@@ -33,7 +32,7 @@ module Anthropic
           #
           #   @param archive [Pathname, StringIO, IO, String, Anthropic::FilePart] A .zip of the marketplace directory (its contents at the root, or wrapped in…
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this…
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
         end

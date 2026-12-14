@@ -1,0 +1,19 @@
+module Anthropic
+  module Models
+    module Organization
+      type plugin_installation_preference =
+        :auto_install | :available | :not_available | :required
+
+      module PluginInstallationPreference
+        extend Anthropic::Internal::Type::Enum
+
+        AUTO_INSTALL: :auto_install
+        AVAILABLE: :available
+        NOT_AVAILABLE: :not_available
+        REQUIRED: :required
+
+        def self?.values: -> ::Array[Anthropic::Models::Organization::plugin_installation_preference]
+      end
+    end
+  end
+end

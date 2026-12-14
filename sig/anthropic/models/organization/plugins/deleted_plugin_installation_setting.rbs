@@ -1,0 +1,34 @@
+module Anthropic
+  module Models
+    module Organization
+      module Plugins
+        type deleted_plugin_installation_setting =
+          {
+            plugin_id: String,
+            target: Anthropic::Models::Organization::plugin_installation_target,
+            type: :plugin_installation_setting_deleted
+          }
+
+        class DeletedPluginInstallationSetting < Anthropic::Internal::Type::BaseModel
+          attr_accessor plugin_id: String
+
+          attr_accessor target: Anthropic::Models::Organization::plugin_installation_target
+
+          attr_accessor type: :plugin_installation_setting_deleted
+
+          def initialize: (
+            plugin_id: String,
+            target: Anthropic::Models::Organization::plugin_installation_target,
+            ?type: :plugin_installation_setting_deleted
+          ) -> void
+
+          def to_hash: -> {
+            plugin_id: String,
+            target: Anthropic::Models::Organization::plugin_installation_target,
+            type: :plugin_installation_setting_deleted
+          }
+        end
+      end
+    end
+  end
+end

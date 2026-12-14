@@ -149,10 +149,6 @@ module Anthropic
 
   class BetaStorageNotApprovedErrorDetails = Anthropic::Models::BetaStorageNotApprovedErrorDetails
 
-  class BetaUnsupportedCharsetError = Anthropic::Models::BetaUnsupportedCharsetError
-
-  class BetaUnsupportedCharsetErrorDetails = Anthropic::Models::BetaUnsupportedCharsetErrorDetails
-
   class BillingError = Anthropic::Models::BillingError
 
   class BillingErrorObject = Anthropic::Models::BillingErrorObject
@@ -921,6 +917,10 @@ module Anthropic
 
   class SkillListParams = Anthropic::Models::SkillListParams
 
+  class SkillNameTakenError = Anthropic::Models::SkillNameTakenError
+
+  class SkillNameTakenErrorDetails = Anthropic::Models::SkillNameTakenErrorDetails
+
   class SkillParams = Anthropic::Models::SkillParams
 
   class SkillReadBlockedUndecryptableError = Anthropic::Models::SkillReadBlockedUndecryptableError
@@ -1084,6 +1084,10 @@ module Anthropic
   class ToolUseBlockParam = Anthropic::Models::ToolUseBlockParam
 
   module ToolUseCaller = Anthropic::Models::ToolUseCaller
+
+  class UnsupportedCharsetError = Anthropic::Models::UnsupportedCharsetError
+
+  class UnsupportedCharsetErrorDetails = Anthropic::Models::UnsupportedCharsetErrorDetails
 
   class URLImageSource = Anthropic::Models::URLImageSource
 

@@ -1,0 +1,160 @@
+# frozen_string_literal: true
+
+require_relative "../../test_helper"
+
+class Anthropic::Test::Resources::Organization::PluginsTest < Anthropic::Test::ResourceTest
+  def test_create_required_params
+    response = @anthropic.organization.plugins.create(files: [StringIO.new("Example data")])
+
+    assert_pattern do
+      response => Anthropic::Organization::Plugin
+    end
+
+    assert_pattern do
+      response => {
+        id: String,
+        components: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Organization::PluginComponent]) | nil,
+        content_scan: Anthropic::Organization::PluginContentScan | nil,
+        created_at: Time,
+        created_by: Anthropic::Organization::PluginActor | nil,
+        description: String | nil,
+        display_name: String | nil,
+        latest_version_id: String,
+        manifest_version: String | nil,
+        marketplace_id: String,
+        name: String,
+        organization_installation_preference: Anthropic::Organization::PluginInstallationPreference | nil,
+        organization_installation_preference_inherited: Anthropic::Internal::Type::Boolean | nil,
+        owner: Anthropic::Organization::PluginOwner,
+        reach: Anthropic::Organization::PluginReach | nil,
+        served_version_id: String,
+        served_version_pinned: Anthropic::Internal::Type::Boolean,
+        type: Symbol,
+        updated_at: Time
+      }
+    end
+  end
+
+  def test_retrieve
+    response = @anthropic.organization.plugins.retrieve("plugin_id")
+
+    assert_pattern do
+      response => Anthropic::Organization::Plugin
+    end
+
+    assert_pattern do
+      response => {
+        id: String,
+        components: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Organization::PluginComponent]) | nil,
+        content_scan: Anthropic::Organization::PluginContentScan | nil,
+        created_at: Time,
+        created_by: Anthropic::Organization::PluginActor | nil,
+        description: String | nil,
+        display_name: String | nil,
+        latest_version_id: String,
+        manifest_version: String | nil,
+        marketplace_id: String,
+        name: String,
+        organization_installation_preference: Anthropic::Organization::PluginInstallationPreference | nil,
+        organization_installation_preference_inherited: Anthropic::Internal::Type::Boolean | nil,
+        owner: Anthropic::Organization::PluginOwner,
+        reach: Anthropic::Organization::PluginReach | nil,
+        served_version_id: String,
+        served_version_pinned: Anthropic::Internal::Type::Boolean,
+        type: Symbol,
+        updated_at: Time
+      }
+    end
+  end
+
+  def test_update_required_params
+    response =
+      @anthropic.organization.plugins.update(
+        "plugin_id",
+        served_version_id: "pluginver_01KaZmQpRsTuVwXyZ2b4c6d8"
+      )
+
+    assert_pattern do
+      response => Anthropic::Organization::Plugin
+    end
+
+    assert_pattern do
+      response => {
+        id: String,
+        components: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Organization::PluginComponent]) | nil,
+        content_scan: Anthropic::Organization::PluginContentScan | nil,
+        created_at: Time,
+        created_by: Anthropic::Organization::PluginActor | nil,
+        description: String | nil,
+        display_name: String | nil,
+        latest_version_id: String,
+        manifest_version: String | nil,
+        marketplace_id: String,
+        name: String,
+        organization_installation_preference: Anthropic::Organization::PluginInstallationPreference | nil,
+        organization_installation_preference_inherited: Anthropic::Internal::Type::Boolean | nil,
+        owner: Anthropic::Organization::PluginOwner,
+        reach: Anthropic::Organization::PluginReach | nil,
+        served_version_id: String,
+        served_version_pinned: Anthropic::Internal::Type::Boolean,
+        type: Symbol,
+        updated_at: Time
+      }
+    end
+  end
+
+  def test_list
+    response = @anthropic.organization.plugins.list
+
+    assert_pattern do
+      response => Anthropic::Internal::PageCursor
+    end
+
+    row = response.to_enum.first
+    return if row.nil?
+
+    assert_pattern do
+      row => Anthropic::Organization::Plugin
+    end
+
+    assert_pattern do
+      row => {
+        id: String,
+        components: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Organization::PluginComponent]) | nil,
+        content_scan: Anthropic::Organization::PluginContentScan | nil,
+        created_at: Time,
+        created_by: Anthropic::Organization::PluginActor | nil,
+        description: String | nil,
+        display_name: String | nil,
+        latest_version_id: String,
+        manifest_version: String | nil,
+        marketplace_id: String,
+        name: String,
+        organization_installation_preference: Anthropic::Organization::PluginInstallationPreference | nil,
+        organization_installation_preference_inherited: Anthropic::Internal::Type::Boolean | nil,
+        owner: Anthropic::Organization::PluginOwner,
+        reach: Anthropic::Organization::PluginReach | nil,
+        served_version_id: String,
+        served_version_pinned: Anthropic::Internal::Type::Boolean,
+        type: Symbol,
+        updated_at: Time
+      }
+    end
+  end
+
+  def test_delete
+    response = @anthropic.organization.plugins.delete("plugin_id")
+
+    assert_pattern do
+      response => Anthropic::Organization::DeletedPlugin
+    end
+
+    assert_pattern do
+      response => {
+        id: String,
+        plugin_id: String,
+        type: Symbol
+      }
+    end
+  end
+end

@@ -1,0 +1,50 @@
+module Anthropic
+  module Models
+    module Organization
+      type plugin_marketplace_list_params =
+        {
+          limit: Integer,
+          organization_id: String?,
+          owner_type: Anthropic::Models::Organization::plugin_owner_type?,
+          page: String?,
+          source: Anthropic::Models::Organization::plugin_marketplace_source?
+        }
+        & Anthropic::Internal::Type::request_parameters
+
+      class PluginMarketplaceListParams < Anthropic::Internal::Type::BaseModel
+        extend Anthropic::Internal::Type::RequestParameters::Converter
+        include Anthropic::Internal::Type::RequestParameters
+
+        attr_reader limit: Integer?
+
+        def limit=: (Integer) -> Integer
+
+        attr_accessor organization_id: String?
+
+        attr_accessor owner_type: Anthropic::Models::Organization::plugin_owner_type?
+
+        attr_accessor page: String?
+
+        attr_accessor source: Anthropic::Models::Organization::plugin_marketplace_source?
+
+        def initialize: (
+          ?limit: Integer,
+          ?organization_id: String?,
+          ?owner_type: Anthropic::Models::Organization::plugin_owner_type?,
+          ?page: String?,
+          ?source: Anthropic::Models::Organization::plugin_marketplace_source?,
+          ?request_options: Anthropic::request_opts
+        ) -> void
+
+        def to_hash: -> {
+          limit: Integer,
+          organization_id: String?,
+          owner_type: Anthropic::Models::Organization::plugin_owner_type?,
+          page: String?,
+          source: Anthropic::Models::Organization::plugin_marketplace_source?,
+          request_options: Anthropic::RequestOptions
+        }
+      end
+    end
+  end
+end

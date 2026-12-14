@@ -1,0 +1,47 @@
+module Anthropic
+  module Models
+    module Organization
+      type plugin_share_target =
+        Anthropic::Organization::PluginTargetOrganization
+        | Anthropic::Organization::PluginTargetRBACGroup
+        | Anthropic::Organization::PluginTargetOrganizationMember
+
+      module PluginShareTarget
+        extend Anthropic::Internal::Type::Union
+
+        type type_ = :organization | :rbac_group | :organization_member
+
+        module Type
+          extend Anthropic::Internal::Type::Enum
+
+          ORGANIZATION: :organization
+          RBAC_GROUP: :rbac_group
+          ORGANIZATION_MEMBER: :organization_member
+
+          def self?.values: -> ::Array[Anthropic::Models::Organization::PluginShareTarget::type_]
+        end
+
+        def self?.variants: -> ::Array[Anthropic::Models::Organization::plugin_share_target]
+
+        def self.new:
+          (
+            type: :organization | "organization"
+          ) -> Anthropic::Organization::PluginTargetOrganization
+          | (
+            type: :rbac_group | "rbac_group",
+            rbac_group_id: String
+          ) -> Anthropic::Organization::PluginTargetRBACGroup
+          | (
+            type: :organization_member | "organization_member",
+            user_id: String
+          ) -> Anthropic::Organization::PluginTargetOrganizationMember
+          | (
+            type: Anthropic::Models::Organization::PluginShareTarget::type_
+            | String,
+            ?rbac_group_id: String,
+            ?user_id: String
+          ) -> Anthropic::Models::Organization::plugin_share_target
+      end
+    end
+  end
+end

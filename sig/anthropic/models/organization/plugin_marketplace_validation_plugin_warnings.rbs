@@ -1,0 +1,27 @@
+module Anthropic
+  module Models
+    module Organization
+      type plugin_marketplace_validation_plugin_warnings =
+        {
+          name: String,
+          warnings: ::Array[Anthropic::Organization::PluginMarketplaceValidationPluginWarning]
+        }
+
+      class PluginMarketplaceValidationPluginWarnings < Anthropic::Internal::Type::BaseModel
+        attr_accessor name: String
+
+        attr_accessor warnings: ::Array[Anthropic::Organization::PluginMarketplaceValidationPluginWarning]
+
+        def initialize: (
+          name: String,
+          warnings: ::Array[Anthropic::Organization::PluginMarketplaceValidationPluginWarning]
+        ) -> void
+
+        def to_hash: -> {
+          name: String,
+          warnings: ::Array[Anthropic::Organization::PluginMarketplaceValidationPluginWarning]
+        }
+      end
+    end
+  end
+end

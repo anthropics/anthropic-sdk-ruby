@@ -33,8 +33,7 @@ module Anthropic
           optional :ref, String, nil?: true
 
           # @!attribute betas
-          #   This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this
-          #   header.
+          #   Optional header to specify the beta version(s) you want to use.
           #
           #   @return [Array<Symbol, String, Anthropic::Models::AnthropicBeta>, nil]
           optional :betas, -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::AnthropicBeta] }
@@ -48,7 +47,7 @@ module Anthropic
           #
           #   @param ref [String, nil] The branch to validate the tip of, or the full 40-character SHA of the commit…
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this…
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
         end

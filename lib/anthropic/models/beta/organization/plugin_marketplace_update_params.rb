@@ -20,15 +20,12 @@ module Anthropic
           #   without one of its own gets: one of `required`, `auto_install`, `available`,
           #   `not_available`. Once set it can be changed but not removed.
           #
-          #   @return [Symbol, Anthropic::Models::Beta::Organization::PluginMarketplaceUpdateParams::DefaultInstallationPreference]
+          #   @return [Symbol, Anthropic::Models::Beta::Organization::BetaPluginInstallationPreference]
           required :default_installation_preference,
-                   enum: -> {
-                     Anthropic::Beta::Organization::PluginMarketplaceUpdateParams::DefaultInstallationPreference
-                   }
+                   enum: -> { Anthropic::Beta::Organization::BetaPluginInstallationPreference }
 
           # @!attribute betas
-          #   This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this
-          #   header.
+          #   Optional header to specify the beta version(s) you want to use.
           #
           #   @return [Array<Symbol, String, Anthropic::Models::AnthropicBeta>, nil]
           optional :betas, -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::AnthropicBeta] }
@@ -40,26 +37,11 @@ module Anthropic
           #
           #   @param marketplace_id [String] ID of the plugin marketplace (prefixed `marketplace_`).
           #
-          #   @param default_installation_preference [Symbol, Anthropic::Models::Beta::Organization::PluginMarketplaceUpdateParams::DefaultInstallationPreference] The organization-wide installation setting every Plugin in the marketplace…
+          #   @param default_installation_preference [Symbol, Anthropic::Models::Beta::Organization::BetaPluginInstallationPreference] The organization-wide installation setting every Plugin in the marketplace…
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this…
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
-
-          # The organization-wide installation setting every Plugin in the marketplace
-          # without one of its own gets: one of `required`, `auto_install`, `available`,
-          # `not_available`. Once set it can be changed but not removed.
-          module DefaultInstallationPreference
-            extend Anthropic::Internal::Type::Enum
-
-            AUTO_INSTALL = :auto_install
-            AVAILABLE = :available
-            NOT_AVAILABLE = :not_available
-            REQUIRED = :required
-
-            # @!method self.values
-            #   @return [Array<Symbol>]
-          end
         end
       end
     end

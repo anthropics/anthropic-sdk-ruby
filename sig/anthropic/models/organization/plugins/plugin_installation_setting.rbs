@@ -1,0 +1,51 @@
+module Anthropic
+  module Models
+    module Organization
+      class PluginInstallationSetting = Plugins::PluginInstallationSetting
+
+      module Plugins
+        type plugin_installation_setting =
+          {
+            created_at: Time,
+            installation_preference: Anthropic::Models::Organization::plugin_installation_preference,
+            plugin_id: String,
+            target: Anthropic::Models::Organization::plugin_installation_target,
+            type: :plugin_installation_setting,
+            updated_at: Time
+          }
+
+        class PluginInstallationSetting < Anthropic::Internal::Type::BaseModel
+          attr_accessor created_at: Time
+
+          attr_accessor installation_preference: Anthropic::Models::Organization::plugin_installation_preference
+
+          attr_accessor plugin_id: String
+
+          attr_accessor target: Anthropic::Models::Organization::plugin_installation_target
+
+          attr_accessor type: :plugin_installation_setting
+
+          attr_accessor updated_at: Time
+
+          def initialize: (
+            created_at: Time,
+            installation_preference: Anthropic::Models::Organization::plugin_installation_preference,
+            plugin_id: String,
+            target: Anthropic::Models::Organization::plugin_installation_target,
+            updated_at: Time,
+            ?type: :plugin_installation_setting
+          ) -> void
+
+          def to_hash: -> {
+            created_at: Time,
+            installation_preference: Anthropic::Models::Organization::plugin_installation_preference,
+            plugin_id: String,
+            target: Anthropic::Models::Organization::plugin_installation_target,
+            type: :plugin_installation_setting,
+            updated_at: Time
+          }
+        end
+      end
+    end
+  end
+end

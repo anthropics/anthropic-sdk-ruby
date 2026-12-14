@@ -25,7 +25,7 @@ class Anthropic::Test::Resources::Beta::Organization::Plugins::SharesTest < Anth
       row => {
         granted_at: Time,
         plugin_id: String,
-        target: Anthropic::Beta::Organization::Plugins::BetaPluginShare::Target,
+        target: Anthropic::Beta::Organization::BetaPluginShareTarget,
         type: Symbol
       }
     end

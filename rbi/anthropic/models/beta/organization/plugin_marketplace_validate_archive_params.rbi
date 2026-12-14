@@ -24,8 +24,7 @@ module Anthropic
           sig { returns(Anthropic::Internal::FileInput) }
           attr_accessor :archive
 
-          # This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this
-          # header.
+          # Optional header to specify the beta version(s) you want to use.
           sig do
             returns(
               T.nilable(
@@ -57,8 +56,7 @@ module Anthropic
             # second archive part, or any other form field is a 400; a larger archive is
             # a 413.
             archive:,
-            # This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this
-            # header.
+            # Optional header to specify the beta version(s) you want to use.
             betas: nil,
             request_options: {}
           )

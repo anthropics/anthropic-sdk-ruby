@@ -1,0 +1,20 @@
+module Anthropic
+  module Models
+    module Organization
+      type plugin_marketplace_source =
+        :directory | :github | :gitlab | :manual | :public_git
+
+      module PluginMarketplaceSource
+        extend Anthropic::Internal::Type::Enum
+
+        DIRECTORY: :directory
+        GITHUB: :github
+        GITLAB: :gitlab
+        MANUAL: :manual
+        PUBLIC_GIT: :public_git
+
+        def self?.values: -> ::Array[Anthropic::Models::Organization::plugin_marketplace_source]
+      end
+    end
+  end
+end

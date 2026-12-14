@@ -1,0 +1,21 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_plugin_installation_preference =
+          :auto_install | :available | :not_available | :required
+
+        module BetaPluginInstallationPreference
+          extend Anthropic::Internal::Type::Enum
+
+          AUTO_INSTALL: :auto_install
+          AVAILABLE: :available
+          NOT_AVAILABLE: :not_available
+          REQUIRED: :required
+
+          def self?.values: -> ::Array[Anthropic::Models::Beta::Organization::beta_plugin_installation_preference]
+        end
+      end
+    end
+  end
+end
