@@ -131,10 +131,6 @@ module Anthropic
               # Creates a new instance of the variant class whose `type` matches the given
               # value, passing the remaining arguments to its constructor.
               #
-              # Some parameter documentations has been truncated, see
-              # {Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockSessionErrorEvent::Error}
-              # for more details.
-              #
               # @param type [Symbol, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockSessionErrorEvent::Error::Type, String]
               #
               # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.

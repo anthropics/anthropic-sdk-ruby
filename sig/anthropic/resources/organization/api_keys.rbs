@@ -18,11 +18,18 @@ module Anthropic
           ?after_id: String,
           ?before_id: String,
           ?created_by_user_id: String?,
+          ?key_types: ::Array[Anthropic::Models::Organization::api_key_type],
           ?limit: Integer,
+          ?principal_ids: ::Array[String],
           ?status: Anthropic::Models::Organization::APIKeyListParams::status?,
           ?workspace_id: String?,
           ?request_options: Anthropic::request_opts
         ) -> Anthropic::Internal::Page[Anthropic::Organization::APIKey]
+
+        def delete: (
+          String api_key_id,
+          ?request_options: Anthropic::request_opts
+        ) -> Anthropic::Organization::DeletedAPIKey
 
         def initialize: (client: Anthropic::Client) -> void
       end

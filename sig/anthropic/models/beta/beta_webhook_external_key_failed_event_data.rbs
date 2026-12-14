@@ -4,10 +4,17 @@ module Anthropic
 
     module Beta
       type beta_webhook_external_key_failed_event_data =
-        { id: String, organization_id: String, type: :"external_key.failed" }
+        {
+          id: String,
+          external_key_id: String,
+          organization_id: String,
+          type: :"external_key.failed"
+        }
 
       class BetaWebhookExternalKeyFailedEventData < Anthropic::Internal::Type::BaseModel
         attr_accessor id: String
+
+        attr_accessor external_key_id: String
 
         attr_accessor organization_id: String
 
@@ -15,12 +22,14 @@ module Anthropic
 
         def initialize: (
           id: String,
+          external_key_id: String,
           organization_id: String,
           ?type: :"external_key.failed"
         ) -> void
 
         def to_hash: -> {
           id: String,
+          external_key_id: String,
           organization_id: String,
           type: :"external_key.failed"
         }

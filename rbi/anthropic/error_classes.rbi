@@ -6,10 +6,7 @@ module Anthropic
     ERROR_CLASSES =
       T.let(
         T.unsafe(nil),
-        T::Hash[
-          [Integer, T.nilable(String)],
-          T::Class[Anthropic::Errors::APIStatusError]
-        ]
+        T::Hash[[Integer, T.nilable(String)], T::Class[APIStatusError]]
       )
   end
 end

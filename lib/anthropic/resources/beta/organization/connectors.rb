@@ -31,9 +31,9 @@ module Anthropic
           #
           # @param connector_id [String] Path param: ID of the Connector (prefixed `mcpsrv_`).
           #
-          # @param organization_id [String, nil] Query param: For a `read:compliance_org_data` or `read:org_audit` key created fo
+          # @param organization_id [String, nil] Query param: For a `read:compliance_org_data` or `read:org_audit` key created…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -94,7 +94,7 @@ module Anthropic
           #
           # @param created_at_lte [Time, nil] Query param: RFC 3339 timestamp bound; combine [gte], [gt], [lte], [lt].
           #
-          # @param directory_connector_ids [Array<String>, nil] Query param: Only connectors added from these directory listings (prefixed
+          # @param directory_connector_ids [Array<String>, nil] Query param: Only connectors added from these directory listings (prefixed…
           #
           # @param enabled [Boolean, nil] Query param: Only connectors whose `enabled` switch has this value.
           #
@@ -102,11 +102,11 @@ module Anthropic
           #
           # @param limit [Integer] Query param: Page size; default 20, max 100.
           #
-          # @param organization_id [String, nil] Query param: For a `read:compliance_org_data` or `read:org_audit` key created fo
+          # @param organization_id [String, nil] Query param: For a `read:compliance_org_data` or `read:org_audit` key created…
           #
           # @param page [String, nil] Query param: Opaque cursor from a previous response's `next_page`.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #

@@ -81,6 +81,13 @@ module Anthropic
       | Anthropic::OrganizationTypeNotSupportedErrorDetails
       | Anthropic::ParentOrganizationRequiredErrorDetails
       | Anthropic::RBACRoleNotFoundErrorDetails
+      | Anthropic::UnsupportedCharsetErrorDetails
+      | Anthropic::Organization::PluginNameTakenErrorDetails
+      | Anthropic::SkillNameTakenErrorDetails
+      | Anthropic::Organization::RegistrationPendingErrorDetails
+      | Anthropic::Organization::ScanFailedErrorDetails
+      | Anthropic::Organization::ScanPendingErrorDetails
+      | Anthropic::BetaMCPServerNameInvalidErrorDetails
       | Anthropic::Beta::BetaEnvironmentCreateDisabledErrorDetails
       | Anthropic::Beta::BetaEnvironmentArchivedErrorDetails
       | Anthropic::Beta::BetaInvalidConfigTypeChangeErrorDetails
@@ -138,12 +145,6 @@ module Anthropic
       | Anthropic::Beta::BetaReportPageTooLargeErrorDetails
       | Anthropic::Beta::BetaTooManyReportGroupsErrorDetails
       | Anthropic::Beta::Organization::BetaSpendLimitsAdminAPIWritesNotEnabledErrorDetails
-      | Anthropic::BetaUnsupportedCharsetErrorDetails
-      | Anthropic::Beta::Organization::BetaPluginNameTakenErrorDetails
-      | Anthropic::Beta::Organization::BetaSkillNameTakenErrorDetails
-      | Anthropic::Beta::Organization::BetaRegistrationPendingErrorDetails
-      | Anthropic::Beta::Organization::BetaScanFailedErrorDetails
-      | Anthropic::Beta::Organization::BetaScanPendingErrorDetails
       | Anthropic::Beta::Organization::BetaTooManyConnectorsErrorDetails
       | Anthropic::Beta::Organization::BetaTooManyConnectorRequestsErrorDetails
       | Anthropic::Beta::Organization::BetaConnectorPreviouslyRemovedErrorDetails
@@ -188,6 +189,7 @@ module Anthropic
       | Anthropic::Beta::Organization::BetaRepositoryNotAvailableErrorDetails
       | Anthropic::Beta::Organization::BetaRepositoryReadOnlyErrorDetails
       | Anthropic::Beta::Organization::BetaRepositoryRenamedErrorDetails
+      | Anthropic::Beta::Organization::BetaRepositoryWritableErrorDetails
 
     module ErrorDetails
       extend Anthropic::Internal::Type::Union
@@ -273,6 +275,13 @@ module Anthropic
         | :organization_type_not_supported
         | :parent_organization_required
         | :rbac_role_not_found
+        | :unsupported_charset
+        | :plugin_name_taken
+        | :skill_name_taken
+        | :registration_pending
+        | :scan_failed
+        | :scan_pending
+        | :mcp_server_name_invalid
         | :environment_create_disabled
         | :environment_archived
         | :invalid_config_type_change
@@ -330,12 +339,6 @@ module Anthropic
         | :report_page_too_large
         | :too_many_report_groups
         | :spend_limits_admin_api_writes_not_enabled
-        | :unsupported_charset
-        | :plugin_name_taken
-        | :skill_name_taken
-        | :registration_pending
-        | :scan_failed
-        | :scan_pending
         | :too_many_connectors
         | :too_many_connector_requests
         | :connector_previously_removed
@@ -380,6 +383,7 @@ module Anthropic
         | :repository_not_available
         | :repository_read_only
         | :repository_renamed
+        | :repository_writable
 
       module ErrorCode
         extend Anthropic::Internal::Type::Enum
@@ -464,6 +468,13 @@ module Anthropic
         ORGANIZATION_TYPE_NOT_SUPPORTED: :organization_type_not_supported
         PARENT_ORGANIZATION_REQUIRED: :parent_organization_required
         RBAC_ROLE_NOT_FOUND: :rbac_role_not_found
+        UNSUPPORTED_CHARSET: :unsupported_charset
+        PLUGIN_NAME_TAKEN: :plugin_name_taken
+        SKILL_NAME_TAKEN: :skill_name_taken
+        REGISTRATION_PENDING: :registration_pending
+        SCAN_FAILED: :scan_failed
+        SCAN_PENDING: :scan_pending
+        MCP_SERVER_NAME_INVALID: :mcp_server_name_invalid
         ENVIRONMENT_CREATE_DISABLED: :environment_create_disabled
         ENVIRONMENT_ARCHIVED: :environment_archived
         INVALID_CONFIG_TYPE_CHANGE: :invalid_config_type_change
@@ -521,12 +532,6 @@ module Anthropic
         REPORT_PAGE_TOO_LARGE: :report_page_too_large
         TOO_MANY_REPORT_GROUPS: :too_many_report_groups
         SPEND_LIMITS_ADMIN_API_WRITES_NOT_ENABLED: :spend_limits_admin_api_writes_not_enabled
-        UNSUPPORTED_CHARSET: :unsupported_charset
-        PLUGIN_NAME_TAKEN: :plugin_name_taken
-        SKILL_NAME_TAKEN: :skill_name_taken
-        REGISTRATION_PENDING: :registration_pending
-        SCAN_FAILED: :scan_failed
-        SCAN_PENDING: :scan_pending
         TOO_MANY_CONNECTORS: :too_many_connectors
         TOO_MANY_CONNECTOR_REQUESTS: :too_many_connector_requests
         CONNECTOR_PREVIOUSLY_REMOVED: :connector_previously_removed
@@ -571,6 +576,7 @@ module Anthropic
         REPOSITORY_NOT_AVAILABLE: :repository_not_available
         REPOSITORY_READ_ONLY: :repository_read_only
         REPOSITORY_RENAMED: :repository_renamed
+        REPOSITORY_WRITABLE: :repository_writable
 
         def self?.values: -> ::Array[Anthropic::Models::ErrorDetails::error_code]
       end
@@ -867,6 +873,33 @@ module Anthropic
           error_code: :rbac_role_not_found | "rbac_role_not_found"
         ) -> Anthropic::RBACRoleNotFoundErrorDetails
         | (
+          error_code: :unsupported_charset | "unsupported_charset"
+        ) -> Anthropic::UnsupportedCharsetErrorDetails
+        | (
+          error_code: :plugin_name_taken | "plugin_name_taken",
+          ?plugin_id: String?
+        ) -> Anthropic::Organization::PluginNameTakenErrorDetails
+        | (
+          error_code: :skill_name_taken | "skill_name_taken",
+          skill_name: String
+        ) -> Anthropic::SkillNameTakenErrorDetails
+        | (
+          error_code: :registration_pending | "registration_pending",
+          plugin_id: String,
+          plugin_version_id: String
+        ) -> Anthropic::Organization::RegistrationPendingErrorDetails
+        | (
+          error_code: :scan_failed | "scan_failed",
+          plugin_version_id: String
+        ) -> Anthropic::Organization::ScanFailedErrorDetails
+        | (
+          error_code: :scan_pending | "scan_pending",
+          plugin_version_id: String
+        ) -> Anthropic::Organization::ScanPendingErrorDetails
+        | (
+          error_code: :mcp_server_name_invalid | "mcp_server_name_invalid"
+        ) -> Anthropic::BetaMCPServerNameInvalidErrorDetails
+        | (
           error_code: :environment_create_disabled
           | "environment_create_disabled"
         ) -> Anthropic::Beta::BetaEnvironmentCreateDisabledErrorDetails
@@ -1084,30 +1117,6 @@ module Anthropic
           | "spend_limits_admin_api_writes_not_enabled"
         ) -> Anthropic::Beta::Organization::BetaSpendLimitsAdminAPIWritesNotEnabledErrorDetails
         | (
-          error_code: :unsupported_charset | "unsupported_charset"
-        ) -> Anthropic::BetaUnsupportedCharsetErrorDetails
-        | (
-          error_code: :plugin_name_taken | "plugin_name_taken",
-          ?plugin_id: String?
-        ) -> Anthropic::Beta::Organization::BetaPluginNameTakenErrorDetails
-        | (
-          error_code: :skill_name_taken | "skill_name_taken",
-          skill_name: String
-        ) -> Anthropic::Beta::Organization::BetaSkillNameTakenErrorDetails
-        | (
-          error_code: :registration_pending | "registration_pending",
-          plugin_id: String,
-          plugin_version_id: String
-        ) -> Anthropic::Beta::Organization::BetaRegistrationPendingErrorDetails
-        | (
-          error_code: :scan_failed | "scan_failed",
-          plugin_version_id: String
-        ) -> Anthropic::Beta::Organization::BetaScanFailedErrorDetails
-        | (
-          error_code: :scan_pending | "scan_pending",
-          plugin_version_id: String
-        ) -> Anthropic::Beta::Organization::BetaScanPendingErrorDetails
-        | (
           error_code: :too_many_connectors | "too_many_connectors"
         ) -> Anthropic::Beta::Organization::BetaTooManyConnectorsErrorDetails
         | (
@@ -1263,6 +1272,10 @@ module Anthropic
           current_names: ::Hash[Symbol, String]
         ) -> Anthropic::Beta::Organization::BetaRepositoryRenamedErrorDetails
         | (
+          error_code: :repository_writable | "repository_writable",
+          repositories: ::Array[String]
+        ) -> Anthropic::Beta::Organization::BetaRepositoryWritableErrorDetails
+        | (
           error_code: Anthropic::Models::ErrorDetails::error_code | String,
           ?max_side_length_pixels: Integer,
           ?paths: ::Array[String],
@@ -1273,6 +1286,9 @@ module Anthropic
           | String?
           | Anthropic::Models::Beta::Organization::beta_workspace_changed_concurrently_field,
           ?workspace_id: String,
+          ?plugin_id: String? | String,
+          ?skill_name: String,
+          ?plugin_version_id: String,
           ?current_state: Anthropic::Beta::Environments::BetaWorkLeaseState,
           ?failed_checks: ::Array[Anthropic::Beta::Organization::BetaExternalStorageFailedCheck],
           ?ip_range: String,
@@ -1282,9 +1298,6 @@ module Anthropic
           ?removed: Integer,
           ?max_ranges: Integer,
           ?current_ip: String,
-          ?plugin_id: String? | String,
-          ?skill_name: String,
-          ?plugin_version_id: String,
           ?setup: Anthropic::Models::Beta::Organization::BetaConnectorRequiresSetupErrorDetails::setup,
           ?slack_channel_id: String,
           ?plugin_ids: ::Array[String],

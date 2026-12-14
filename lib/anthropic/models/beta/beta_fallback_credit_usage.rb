@@ -68,7 +68,7 @@ module Anthropic
           #
           #   @option args [Symbol, Anthropic::Models::Beta::BetaFallbackCreditNotApplied::Reason] :reason Why the reprice was not applied.
           #
-          #   @option args [Array<String>, nil] :remove_to_redeem Request fields to remove before retrying, so the retry can redeem this
+          #   @option args [Array<String>, nil] :remove_to_redeem Request fields to remove before retrying, so the retry can redeem this token.
           #
           # @raise [ArgumentError]
           # @return [Anthropic::Models::Beta::BetaFallbackCreditRedeemed, Anthropic::Models::Beta::BetaFallbackCreditNotApplied]

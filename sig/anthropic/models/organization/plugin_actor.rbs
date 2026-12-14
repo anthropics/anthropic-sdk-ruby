@@ -1,0 +1,43 @@
+module Anthropic
+  module Models
+    module Organization
+      type plugin_actor =
+        Anthropic::Organization::PluginUserActor
+        | Anthropic::Organization::PluginAPIActor
+
+      module PluginActor
+        extend Anthropic::Internal::Type::Union
+
+        type type_ = :user_actor | :api_actor
+
+        module Type
+          extend Anthropic::Internal::Type::Enum
+
+          USER_ACTOR: :user_actor
+          API_ACTOR: :api_actor
+
+          def self?.values: -> ::Array[Anthropic::Models::Organization::PluginActor::type_]
+        end
+
+        def self?.variants: -> ::Array[Anthropic::Models::Organization::plugin_actor]
+
+        def self.new:
+          (
+            type: :user_actor | "user_actor",
+            email_address: String?,
+            user_id: String
+          ) -> Anthropic::Organization::PluginUserActor
+          | (
+            type: :api_actor | "api_actor",
+            api_key_id: String
+          ) -> Anthropic::Organization::PluginAPIActor
+          | (
+            type: Anthropic::Models::Organization::PluginActor::type_ | String,
+            ?email_address: String?,
+            ?user_id: String,
+            ?api_key_id: String
+          ) -> Anthropic::Models::Organization::plugin_actor
+      end
+    end
+  end
+end

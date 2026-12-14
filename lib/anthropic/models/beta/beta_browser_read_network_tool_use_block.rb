@@ -45,9 +45,9 @@ module Anthropic
         #
         #   @param id [String]
         #
-        #   @param input [Anthropic::Models::Beta::BetaBrowserReadNetworkInput] Return the network requests (method, URL, status, MIME type, timing) recorded
+        #   @param input [Anthropic::Models::Beta::BetaBrowserReadNetworkInput] Return the network requests (method, URL, status, MIME type, timing) recorded…
         #
-        #   @param caller_ [Anthropic::Models::Beta::BetaDirectCaller, Anthropic::Models::Beta::BetaServerToolCaller, Anthropic::Models::Beta::BetaServerToolCaller20260120] Which party invoked the tool call: the model directly, or a server tool on its b
+        #   @param caller_ [Anthropic::Models::Beta::BetaDirectCaller, Anthropic::Models::Beta::BetaServerToolCaller, Anthropic::Models::Beta::BetaServerToolCaller20260120] Which party invoked the tool call: the model directly, or a server tool on its…
         #
         #   @param name [Symbol, :read_network]
         #

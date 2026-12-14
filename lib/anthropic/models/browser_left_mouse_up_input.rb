@@ -22,7 +22,7 @@ module Anthropic
       #   Some parameter documentations has been truncated, see
       #   {Anthropic::Models::BrowserLeftMouseUpInput} for more details.
       #
-      #   @param target [Anthropic::Models::BrowserCoordinateTarget] A point in the browser viewport, in viewport pixels (the same frame as a
+      #   @param target [Anthropic::Models::BrowserCoordinateTarget] A point in the browser viewport, in viewport pixels (the same frame as a…
       #
       #   @param tab_id [String, nil] Tab to act on. Defaults to the active tab when omitted.
     end

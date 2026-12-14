@@ -28,9 +28,9 @@ module Anthropic
               #
               # @overload retrieve(claude_project_id, betas: nil, request_options: {})
               #
-              # @param claude_project_id [String] ID of the project. Treat it as an opaque string. These endpoints don't list proj
+              # @param claude_project_id [String] ID of the project. Treat it as an opaque string.
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-project-tags-2026-10-09` in thi
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-project-tags-2026-10-09` in…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #
@@ -89,11 +89,11 @@ module Anthropic
               #
               # @overload update(claude_project_id, tags:, betas: nil, request_options: {})
               #
-              # @param claude_project_id [String] Path param: ID of the project. Treat it as an opaque string. These endpoints don
+              # @param claude_project_id [String] Path param: ID of the project. Treat it as an opaque string.
               #
-              # @param tags [Hash{Symbol=>String, nil}] Body param: Changes to merge into the project's tags, at most 64 tag keys. Each
+              # @param tags [Hash{Symbol=>String, nil}] Body param: Changes to merge into the project's tags, at most 64 tag keys.
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #

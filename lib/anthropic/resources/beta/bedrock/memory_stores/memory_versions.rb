@@ -18,9 +18,9 @@ module Anthropic
             #
             # @param memory_store_id [String] Path param: The ID of the memory store that holds the version (`memstore_...`).
             #
-            # @param view [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryView] Query param: Whether a `memory` or `memory_version` in the response includes its
+            # @param view [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryView] Query param: Whether a `memory` or `memory_version` in the response includes…
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -65,31 +65,31 @@ module Anthropic
             #
             # @overload list(memory_store_id, created_at_gte: nil, created_at_lte: nil, created_by_me: nil, limit: nil, memory_id: nil, operation: nil, page: nil, session_id: nil, session_thread_id: nil, tool_use_id: nil, view: nil, betas: nil, request_options: {})
             #
-            # @param memory_store_id [String] Path param: The ID of the memory store whose version history to list (
+            # @param memory_store_id [String] Path param: The ID of the memory store whose version history to list…
             #
             # @param created_at_gte [Time] Query param: Return versions created at or after this time (inclusive).
             #
             # @param created_at_lte [Time] Query param: Return versions created at or before this time (inclusive).
             #
-            # @param created_by_me [Boolean] Query param: When true, returns only versions that the caller wrote through the
+            # @param created_by_me [Boolean] Query param: When true, returns only versions that the caller wrote through the…
             #
-            # @param limit [Integer] Query param: The maximum number of versions to return per page, from 1 to 100. D
+            # @param limit [Integer] Query param: The maximum number of versions to return per page, from 1 to 100.
             #
-            # @param memory_id [String] Query param: Return only versions of the memory with this ID (`mem_...`). The fi
+            # @param memory_id [String] Query param: Return only versions of the memory with this ID (`mem_...`).
             #
             # @param operation [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryVersionOperation] Query param: Return only versions that record this kind of change.
             #
             # @param page [String] Query param: Opaque pagination cursor from a previous response.
             #
-            # @param session_id [String] Query param: Return only versions that an agent of the session with this ID wrot
+            # @param session_id [String] Query param: Return only versions that an agent of the session with this ID…
             #
-            # @param session_thread_id [String] Query param: Return only versions that the agent of the thread with this ID wrot
+            # @param session_thread_id [String] Query param: Return only versions that the agent of the thread with this ID…
             #
-            # @param tool_use_id [String] Query param: Return only the version that the tool call with this
+            # @param tool_use_id [String] Query param: Return only the version that the tool call with this…
             #
-            # @param view [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryView] Query param: Whether a `memory` or `memory_version` in the response includes its
+            # @param view [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryView] Query param: Whether a `memory` or `memory_version` in the response includes…
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -159,7 +159,7 @@ module Anthropic
             #
             # @param memory_store_id [String] Path param: The ID of the memory store that holds the version (`memstore_...`).
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #

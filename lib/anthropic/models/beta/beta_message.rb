@@ -209,7 +209,7 @@ module Anthropic
         #
         #   @param context_management [Anthropic::Models::Beta::BetaContextManagementResponse, nil] Context management response.
         #
-        #   @param diagnostics [Anthropic::Models::Beta::BetaDiagnostics, nil] Request-level diagnostics. `null` when the request did not supply `diagnostics`,
+        #   @param diagnostics [Anthropic::Models::Beta::BetaDiagnostics, nil] Request-level diagnostics.
         #
         #   @param model [Symbol, String, Anthropic::Models::Model] The model that will complete your prompt.
         #
@@ -221,7 +221,7 @@ module Anthropic
         #
         #   @param usage [Anthropic::Models::Beta::BetaUsage] Billing and rate-limit usage.
         #
-        #   @param input_transformations [Array<Anthropic::Models::Beta::BetaThinkingDroppedInputTransformation, Anthropic::Models::Beta::BetaThinkingMismatchAllowedInputTransformation>, nil] Changes the API made to the request's input before showing it to the model,
+        #   @param input_transformations [Array<Anthropic::Models::Beta::BetaThinkingDroppedInputTransformation, Anthropic::Models::Beta::BetaThinkingMismatchAllowedInputTransformation>, nil] Changes the API made to the request's input before showing it to the model, and…
         #
         #   @param role [Symbol, :assistant] Conversational role of the generated message.
         #

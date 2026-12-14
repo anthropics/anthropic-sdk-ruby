@@ -48,7 +48,7 @@ module Anthropic
           override
             .params(
               value: T.any(String, Symbol, T.anything),
-              state: Anthropic::Internal::Type::Converter::CoerceState
+              state: Internal::Type::Converter::CoerceState
             )
             .returns(T.any(Symbol, T.anything))
         end
@@ -60,7 +60,7 @@ module Anthropic
           override
             .params(
               value: T.any(Symbol, T.anything),
-              state: Anthropic::Internal::Type::Converter::DumpState
+              state: Internal::Type::Converter::DumpState
             )
             .returns(T.any(Symbol, T.anything))
         end

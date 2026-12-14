@@ -74,19 +74,19 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::UserProfileListParams} for more details.
         #
-        #   @param enforcement_status [Array<Symbol, Anthropic::Models::Beta::BetaUserProfileEnforcementStatus>] Return only the user profiles whose `enforcement_status` is one of these values:
+        #   @param enforcement_status [Array<Symbol, Anthropic::Models::Beta::BetaUserProfileEnforcementStatus>] Return only the user profiles whose `enforcement_status` is one of these…
         #
         #   @param limit [Integer] The maximum number of user profiles to return, from 1 to 100. Defaults to 20.
         #
-        #   @param order [Symbol, Anthropic::Models::Beta::UserProfileListParams::Order] The sort direction, applied to the field that `order_by` selects. Defaults to
+        #   @param order [Symbol, Anthropic::Models::Beta::UserProfileListParams::Order] The sort direction, applied to the field that `order_by` selects.
         #
-        #   @param order_by [Symbol, Anthropic::Models::Beta::UserProfileListParams::OrderBy] The field to sort user profiles by, in the direction that `order` sets. Defaults
+        #   @param order_by [Symbol, Anthropic::Models::Beta::UserProfileListParams::OrderBy] The field to sort user profiles by, in the direction that `order` sets.
         #
-        #   @param page [String] The cursor for the page to return, taken from `next_page` in a previous response
+        #   @param page [String] The cursor for the page to return, taken from `next_page` in a previous…
         #
         #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
         #
-        #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        #   @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
 

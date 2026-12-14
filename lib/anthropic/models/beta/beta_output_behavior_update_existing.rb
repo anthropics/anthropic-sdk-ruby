@@ -27,7 +27,7 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaOutputBehaviorUpdateExisting} for more details.
         #
-        #   @param memory_store_id [String] The ID of the memory store for the dream to write its result to (`memstore_...`)
+        #   @param memory_store_id [String] The ID of the memory store for the dream to write its result to…
         #
         #   @param type [Symbol, :update_existing]
       end

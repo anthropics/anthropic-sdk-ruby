@@ -34,9 +34,9 @@ module Anthropic
               #   {Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::RBACGroupDefaultUpdateParams}
               #   for more details.
               #
-              #   @param settings [Hash{Symbol=>Object}, nil] The whole settings document, a JSON object of Claude Code managed settings. It r
+              #   @param settings [Hash{Symbol=>Object}, nil] The whole settings document, a JSON object of Claude Code managed settings.
               #
-              #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+              #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
               #
               #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
             end

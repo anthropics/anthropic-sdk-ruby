@@ -243,7 +243,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaAnalyticsSkillActivity} for more
           #   details.
           #
-          #   @param attributed_list_price [String, nil] List-price (rate-card) value of the member requests attributed to this skill, as
+          #   @param attributed_list_price [String, nil] List-price (rate-card) value of the member requests attributed to this skill…
           #
           #   @param chat_metrics [Anthropic::Models::Beta::Organization::BetaAnalyticsSkillChatMetrics] Claude.ai activity metrics for a single skill on a given day.
           #
@@ -251,35 +251,35 @@ module Anthropic
           #
           #   @param cowork_metrics [Anthropic::Models::Beta::Organization::BetaAnalyticsSkillCoworkMetrics] Cowork activity metrics for a single skill on a given day.
           #
-          #   @param currency [String, nil] Currency for this row's monetary fields (`estimated_overage_spend` and
+          #   @param currency [String, nil] Currency for this row's monetary fields (`estimated_overage_spend` and…
           #
-          #   @param distinct_user_count [Integer] Number of distinct users who used the skill on the requested day, or, in date-ra
+          #   @param distinct_user_count [Integer] Number of distinct users who used the skill on the requested day, or, in…
           #
-          #   @param enable_count [Integer, nil] Distinct accounts that enabled this skill on the requested day (claude.ai only —
+          #   @param enable_count [Integer, nil] Distinct accounts that enabled this skill on the requested day (claude.ai only…
           #
-          #   @param estimated_overage_spend [String, nil] Estimated overage spend attributed to this skill, as a decimal string in the min
+          #   @param estimated_overage_spend [String, nil] Estimated overage spend attributed to this skill, as a decimal string in the…
           #
-          #   @param invocation_count [Integer, nil] Total number of times this skill was invoked on the requested day (the skill ana
+          #   @param invocation_count [Integer, nil] Total number of times this skill was invoked on the requested day (the skill…
           #
-          #   @param office_metrics [Anthropic::Models::Beta::Organization::BetaAnalyticsSkillOfficeMetrics] Office Agent activity metrics for a single skill on a given day, broken out by O
+          #   @param office_metrics [Anthropic::Models::Beta::Organization::BetaAnalyticsSkillOfficeMetrics] Office Agent activity metrics for a single skill on a given day, broken out by…
           #
-          #   @param plugin_id [String, nil] ID of the plugin recorded as having delivered the skill (for example
+          #   @param plugin_id [String, nil] ID of the plugin recorded as having delivered the skill (for example…
           #
-          #   @param share_status [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsSkillActivity::ShareStatus, nil] Skill share status (claude.ai only): one of `private`, `organization`, or
+          #   @param share_status [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsSkillActivity::ShareStatus, nil] Skill share status (claude.ai only): one of `private`, `organization`, or…
           #
-          #   @param skill_display_name [String, nil] Human-readable display name for rows whose `skill_name` is an opaque skill id (u
+          #   @param skill_display_name [String, nil] Human-readable display name for rows whose `skill_name` is an opaque skill id…
           #
           #   @param skill_name [String] Name of the skill
           #
-          #   @param chat_cowork_unified_metrics [Anthropic::Models::Beta::Organization::BetaAnalyticsSkillChatCoworkUnifiedMetrics, nil] Skill use recorded while members had Chat and Cowork unified (Cowork's features
+          #   @param chat_cowork_unified_metrics [Anthropic::Models::Beta::Organization::BetaAnalyticsSkillChatCoworkUnifiedMetrics, nil] Skill use recorded while members had Chat and Cowork unified (Cowork's features…
           #
-          #   @param product [String, nil] Product that produced this row's activity: one of `chat`, `claude_code`,
+          #   @param product [String, nil] Product that produced this row's activity: one of `chat`, `claude_code`…
           #
-          #   @param rbac_group_id [String, nil] Tagged RBAC group identifier (`rbac_group_...`), matching the spend-limits API s
+          #   @param rbac_group_id [String, nil] Tagged RBAC group identifier (`rbac_group_...`), matching the spend-limits API…
           #
-          #   @param rbac_group_name [String, nil] Resolved RBAC group display name, alongside `rbac_group_id` when name resolution
+          #   @param rbac_group_name [String, nil] Resolved RBAC group display name, alongside `rbac_group_id` when name…
           #
-          #   @param user_id [String, nil] Tagged user identifier (e.g. `user_...`). Present only when the request grouped
+          #   @param user_id [String, nil] Tagged user identifier (e.g. `user_...`).
 
           # Skill share status (claude.ai only): one of `private`, `organization`, or
           # `public`. Null for skills used only in Claude Code or Office (no per-skill

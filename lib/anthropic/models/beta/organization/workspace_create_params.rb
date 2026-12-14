@@ -89,17 +89,17 @@ module Anthropic
           #
           #   @param name [String] Name of the Workspace.
           #
-          #   @param data_residency [Anthropic::Models::Beta::Organization::BetaDataResidencyCreateConfig, nil] Data residency configuration for the workspace. If omitted, defaults to
+          #   @param data_residency [Anthropic::Models::Beta::Organization::BetaDataResidencyCreateConfig, nil] Data residency configuration for the workspace.
           #
           #   @param display_color [String, nil] Hex color code representing the Workspace in the Anthropic Console.
           #
-          #   @param external_key_id [String, nil] ID of the customer-managed encryption key (CMEK) configuration to use for this
+          #   @param external_key_id [String, nil] ID of the customer-managed encryption key (CMEK) configuration to use for this…
           #
-          #   @param inference_data_privacy [Anthropic::Models::Beta::Organization::BetaInferenceDataPrivacyCreateParam, nil] Where the Workspace's retained inference data and transcript copies go, and whet
+          #   @param inference_data_privacy [Anthropic::Models::Beta::Organization::BetaInferenceDataPrivacyCreateParam, nil] Where the Workspace's retained inference data and transcript copies go, and…
           #
-          #   @param tags [Hash{Symbol=>String}, nil] User-defined tags as string key-value pairs. Keys may not begin with `anthropic`
+          #   @param tags [Hash{Symbol=>String}, nil] User-defined tags as string key-value pairs.
           #
-          #   @param user_profile_id [String, nil] ID of a user profile to attach to the Workspace. Every inference request through
+          #   @param user_profile_id [String, nil] ID of a user profile to attach to the Workspace.
           #
           #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
           #

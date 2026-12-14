@@ -28,7 +28,7 @@ module Anthropic
           sig do
             returns(
               T.nilable(
-                Anthropic::Beta::Organization::BetaPluginMarketplace::DefaultInstallationPreference::TaggedSymbol
+                Anthropic::Beta::Organization::BetaPluginInstallationPreference::TaggedSymbol
               )
             )
           end
@@ -55,9 +55,7 @@ module Anthropic
 
           # The organization, or the member whose personal plugin marketplace it is.
           sig do
-            returns(
-              Anthropic::Beta::Organization::BetaPluginMarketplace::Owner::Variants
-            )
+            returns(Anthropic::Beta::Organization::BetaPluginOwner::Variants)
           end
           attr_accessor :owner
 
@@ -68,7 +66,7 @@ module Anthropic
           # this API does not yet name is returned as stored.
           sig do
             returns(
-              Anthropic::Beta::Organization::BetaPluginMarketplace::Source::TaggedSymbol
+              Anthropic::Beta::Organization::BetaPluginMarketplaceSource::TaggedSymbol
             )
           end
           attr_accessor :source
@@ -97,7 +95,7 @@ module Anthropic
               created_at: Time,
               default_installation_preference:
                 T.nilable(
-                  Anthropic::Beta::Organization::BetaPluginMarketplace::DefaultInstallationPreference::OrSymbol
+                  Anthropic::Beta::Organization::BetaPluginInstallationPreference::OrSymbol
                 ),
               last_sync_ended_at: T.nilable(Time),
               last_sync_read_sha: T.nilable(String),
@@ -108,7 +106,7 @@ module Anthropic
                   Anthropic::Beta::Organization::BetaPluginOwnerUser::OrHash
                 ),
               source:
-                Anthropic::Beta::Organization::BetaPluginMarketplace::Source::OrSymbol,
+                Anthropic::Beta::Organization::BetaPluginMarketplaceSource::OrSymbol,
               sync_status:
                 T.nilable(
                   Anthropic::Beta::Organization::BetaPluginMarketplace::SyncStatus::OrSymbol
@@ -165,15 +163,14 @@ module Anthropic
                 created_at: Time,
                 default_installation_preference:
                   T.nilable(
-                    Anthropic::Beta::Organization::BetaPluginMarketplace::DefaultInstallationPreference::TaggedSymbol
+                    Anthropic::Beta::Organization::BetaPluginInstallationPreference::TaggedSymbol
                   ),
                 last_sync_ended_at: T.nilable(Time),
                 last_sync_read_sha: T.nilable(String),
                 name: String,
-                owner:
-                  Anthropic::Beta::Organization::BetaPluginMarketplace::Owner::Variants,
+                owner: Anthropic::Beta::Organization::BetaPluginOwner::Variants,
                 source:
-                  Anthropic::Beta::Organization::BetaPluginMarketplace::Source::TaggedSymbol,
+                  Anthropic::Beta::Organization::BetaPluginMarketplaceSource::TaggedSymbol,
                 sync_status:
                   T.nilable(
                     Anthropic::Beta::Organization::BetaPluginMarketplace::SyncStatus::TaggedSymbol
@@ -183,183 +180,6 @@ module Anthropic
             )
           end
           def to_hash
-          end
-
-          # Organization plugin marketplace: the organization-wide setting every Plugin in
-          # it with no setting of its own gets. Null for a member's personal plugin
-          # marketplace. One of `required`, `auto_install`, `available`, `not_available`; a
-          # value this API does not yet name is returned as stored.
-          module DefaultInstallationPreference
-            extend Anthropic::Internal::Type::Enum
-
-            TaggedSymbol =
-              T.type_alias do
-                T.all(
-                  Symbol,
-                  Anthropic::Beta::Organization::BetaPluginMarketplace::DefaultInstallationPreference
-                )
-              end
-            OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-            AUTO_INSTALL =
-              T.let(
-                :auto_install,
-                Anthropic::Beta::Organization::BetaPluginMarketplace::DefaultInstallationPreference::TaggedSymbol
-              )
-            AVAILABLE =
-              T.let(
-                :available,
-                Anthropic::Beta::Organization::BetaPluginMarketplace::DefaultInstallationPreference::TaggedSymbol
-              )
-            NOT_AVAILABLE =
-              T.let(
-                :not_available,
-                Anthropic::Beta::Organization::BetaPluginMarketplace::DefaultInstallationPreference::TaggedSymbol
-              )
-            REQUIRED =
-              T.let(
-                :required,
-                Anthropic::Beta::Organization::BetaPluginMarketplace::DefaultInstallationPreference::TaggedSymbol
-              )
-
-            sig do
-              override.returns(
-                T::Array[
-                  Anthropic::Beta::Organization::BetaPluginMarketplace::DefaultInstallationPreference::TaggedSymbol
-                ]
-              )
-            end
-            def self.values
-            end
-          end
-
-          # The organization, or the member whose personal plugin marketplace it is.
-          module Owner
-            extend Anthropic::Internal::Type::Union
-
-            Variants =
-              T.type_alias do
-                T.any(
-                  Anthropic::Beta::Organization::BetaPluginOwnerOrganization,
-                  Anthropic::Beta::Organization::BetaPluginOwnerUser
-                )
-              end
-
-            module Type
-              extend Anthropic::Internal::Type::Enum
-
-              TaggedSymbol =
-                T.type_alias do
-                  T.all(
-                    Symbol,
-                    Anthropic::Beta::Organization::BetaPluginMarketplace::Owner::Type
-                  )
-                end
-              OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-              ORGANIZATION =
-                T.let(
-                  :organization,
-                  Anthropic::Beta::Organization::BetaPluginMarketplace::Owner::Type::TaggedSymbol
-                )
-              USER =
-                T.let(
-                  :user,
-                  Anthropic::Beta::Organization::BetaPluginMarketplace::Owner::Type::TaggedSymbol
-                )
-
-              sig do
-                override.returns(
-                  T::Array[
-                    Anthropic::Beta::Organization::BetaPluginMarketplace::Owner::Type::TaggedSymbol
-                  ]
-                )
-              end
-              def self.values
-              end
-            end
-
-            sig do
-              override.returns(
-                T::Array[
-                  Anthropic::Beta::Organization::BetaPluginMarketplace::Owner::Variants
-                ]
-              )
-            end
-            def self.variants
-            end
-
-            # Creates a new instance of the variant class whose `type` matches the given
-            # value, passing the remaining arguments to its constructor.
-            sig do
-              params(
-                type:
-                  Anthropic::Beta::Organization::BetaPluginMarketplace::Owner::Type::OrSymbol,
-                user_id: String
-              ).returns(
-                Anthropic::Beta::Organization::BetaPluginMarketplace::Owner::Variants
-              )
-            end
-            def self.new(
-              type:,
-              # The member's User ID.
-              user_id: nil
-            )
-            end
-          end
-
-          # Where the plugin marketplace's Plugins come from: `manual` when they are
-          # uploaded; `github`, `gitlab` or `public_git` when they are synchronized from the
-          # Git repository the owner connected, into which nothing can be uploaded;
-          # `directory` is Anthropic's own catalog, which this API does not list. A value
-          # this API does not yet name is returned as stored.
-          module Source
-            extend Anthropic::Internal::Type::Enum
-
-            TaggedSymbol =
-              T.type_alias do
-                T.all(
-                  Symbol,
-                  Anthropic::Beta::Organization::BetaPluginMarketplace::Source
-                )
-              end
-            OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-            DIRECTORY =
-              T.let(
-                :directory,
-                Anthropic::Beta::Organization::BetaPluginMarketplace::Source::TaggedSymbol
-              )
-            GITHUB =
-              T.let(
-                :github,
-                Anthropic::Beta::Organization::BetaPluginMarketplace::Source::TaggedSymbol
-              )
-            GITLAB =
-              T.let(
-                :gitlab,
-                Anthropic::Beta::Organization::BetaPluginMarketplace::Source::TaggedSymbol
-              )
-            MANUAL =
-              T.let(
-                :manual,
-                Anthropic::Beta::Organization::BetaPluginMarketplace::Source::TaggedSymbol
-              )
-            PUBLIC_GIT =
-              T.let(
-                :public_git,
-                Anthropic::Beta::Organization::BetaPluginMarketplace::Source::TaggedSymbol
-              )
-
-            sig do
-              override.returns(
-                T::Array[
-                  Anthropic::Beta::Organization::BetaPluginMarketplace::Source::TaggedSymbol
-                ]
-              )
-            end
-            def self.values
-            end
           end
 
           # Outcome of the plugin marketplace's most recent synchronization: one of

@@ -133,25 +133,25 @@ module Anthropic
           #
           #   @param description [String, nil] Description. Omit to preserve; send null to clear.
           #
-          #   @param mcp_servers [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServerParams>, nil] MCP servers. Full replacement. Omit to preserve; send empty array or `null` to c
+          #   @param mcp_servers [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServerParams>, nil] MCP servers. Full replacement.
           #
-          #   @param metadata [Hash{Symbol=>String, nil}, nil] Changes to the metadata. Set a key to a string to add or replace it, or to null
+          #   @param metadata [Hash{Symbol=>String, nil}, nil] Changes to the metadata.
           #
-          #   @param model [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockModelConfigParams, String] Model identifier. Amazon Bedrock takes an inference profile ID, such as
+          #   @param model [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockModelConfigParams, String] Model identifier.
           #
-          #   @param multiagent [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockMultiagentCoordinatorParams, nil] Multiagent orchestration configuration. Amazon Bedrock supports only the
+          #   @param multiagent [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockMultiagentCoordinatorParams, nil] Multiagent orchestration configuration.
           #
           #   @param name [String] Human-readable name. Must be non-empty. Omit to preserve. Cannot be cleared.
           #
-          #   @param skills [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxPathSkillParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountSkillParams>, nil] Folders of skills. Full replacement. Omit to preserve; send empty array or null
+          #   @param skills [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxPathSkillParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountSkillParams>, nil] Folders of skills. Full replacement.
           #
           #   @param system_ [String, nil] System prompt. Omit to preserve; send null to clear.
           #
-          #   @param tools [Array<Anthropic::Models::Beta::BetaManagedAgentsAgentToolset20260401Params, Anthropic::Models::Beta::BetaManagedAgentsMCPToolsetParams, Anthropic::Models::Beta::BetaManagedAgentsCustomToolParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsMemoryToolset20261030Params>, nil] Tool configurations available to the agent. Full replacement. Omit to preserve;
+          #   @param tools [Array<Anthropic::Models::Beta::BetaManagedAgentsAgentToolset20260401Params, Anthropic::Models::Beta::BetaManagedAgentsMCPToolsetParams, Anthropic::Models::Beta::BetaManagedAgentsCustomToolParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsMemoryToolset20261030Params>, nil] Tool configurations available to the agent. Full replacement.
           #
-          #   @param version [Integer, nil] The agent's current version, used to prevent concurrent overwrites. Obtain this
+          #   @param version [Integer, nil] The agent's current version, used to prevent concurrent overwrites.
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
 

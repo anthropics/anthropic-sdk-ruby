@@ -51,7 +51,7 @@ module Anthropic
           #
           #   @param desired_ttl_seconds [Integer, nil] Desired TTL in seconds
           #
-          #   @param expected_last_heartbeat [String, nil] Expected last_heartbeat for conditional update (optimistic concurrency). Use lit
+          #   @param expected_last_heartbeat [String, nil] Expected last_heartbeat for conditional update (optimistic concurrency).
           #
           #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
           #

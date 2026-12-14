@@ -24,7 +24,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaIPAllowlistEnforcementEnabled} for
           #   more details.
           #
-          #   @param admin_access [Anthropic::Models::Beta::Organization::BetaIPAllowlistAdminAccessAnyAddress, Anthropic::Models::Beta::Organization::BetaIPAllowlistAdminAccessListedAddressesOnly] Whether people who manage the list may open its settings page from an address ou
+          #   @param admin_access [Anthropic::Models::Beta::Organization::BetaIPAllowlistAdminAccessAnyAddress, Anthropic::Models::Beta::Organization::BetaIPAllowlistAdminAccessListedAddressesOnly] Whether people who manage the list may open its settings page from an address…
           #
           #   @param type [Symbol, :enabled]
         end

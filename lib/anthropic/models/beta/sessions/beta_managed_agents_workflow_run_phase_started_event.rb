@@ -47,9 +47,9 @@ module Anthropic
           #
           #   @param processed_at [Time] Timestamp when this event was processed.
           #
-          #   @param workflow_run_id [String] Identifier of the run. The same value is on all of the run's `workflow_run.*` ev
+          #   @param workflow_run_id [String] Identifier of the run.
           #
-          #   @param workflow_run_phase_id [String] Identifier of the phase, as in `phases` on the run's `workflow_run.created` even
+          #   @param workflow_run_phase_id [String] Identifier of the phase, as in `phases` on the run's `workflow_run.created`…
           #
           #   @param type [Symbol, :"workflow_run.phase_started"]
         end

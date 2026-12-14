@@ -10,7 +10,7 @@ module Anthropic
     OrHash = T.type_alias { T.any(RequestOptions, Internal::AnyHash) }
 
     # @api private
-    sig { params(opts: Anthropic::RequestOptions::OrHash).void }
+    sig { params(opts: RequestOptions::OrHash).void }
     def self.validate!(opts)
     end
 
@@ -49,7 +49,7 @@ module Anthropic
 
     # Middleware for this request: a `#call(req, nxt)` callable or an array of them.
     # It runs inside the client's middleware. See {Anthropic::Middleware}.
-    sig { returns(T.nilable(Anthropic::Middleware::EntryOrArray)) }
+    sig { returns(T.nilable(Middleware::EntryOrArray)) }
     attr_accessor :middleware
 
     # Maximum number of retries to attempt after a failed initial request.

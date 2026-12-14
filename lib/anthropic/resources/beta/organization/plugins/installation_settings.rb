@@ -6,6 +6,77 @@ module Anthropic
       class Organization
         class Plugins
           class InstallationSettings
+            # Set or change an organization-owned Plugin's installation setting for the whole
+            # organization or for one RBAC Group.
+            #
+            # Writing the value a target already holds of its own changes nothing.
+            #
+            # A member-owned Plugin has shares instead of installation settings, so this path
+            # returns 404 for one.
+            #
+            # Send a Plugin's installation-setting writes one at a time. If several writes for
+            # the same Plugin arrive at the same time, the server handles them one after
+            # another and can answer some of them with `503` instead of applying them. That
+            # `503` carries `x-should-retry: true`, and the write is safe to repeat: wait a
+            # second or two, then send it again.
+            #
+            # **Accepted credentials:** an Admin API key with the `write:plugins` scope.
+            #
+            # The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
+            # A request without it must send `anthropic-version`. The Plugins API is available
+            # to Claude Enterprise organizations only. It is not available to Claude Platform
+            # (Claude Console) organizations, or to organizations with HIPAA readiness
+            # enabled.
+            #
+            # Some parameter documentations has been truncated, see
+            # {Anthropic::Models::Beta::Organization::Plugins::InstallationSettingUpdateParams}
+            # for more details.
+            #
+            # @overload update(target, plugin_id:, installation_preference:, betas: nil, request_options: {})
+            #
+            # @param target [String] Path param: The target whose setting is written: the literal `organization` for…
+            #
+            # @param plugin_id [String] Path param: ID of the Plugin (prefixed `plugin_`).
+            #
+            # @param installation_preference [Symbol, Anthropic::Models::Beta::Organization::BetaPluginInstallationPreference] Body param: The installation setting the target is to hold for this Plugin: one…
+            #
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
+            #
+            # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
+            #
+            # @raise [Anthropic::Models::SandboxEgressRestrictedError]
+            #
+            # @return [Anthropic::Models::Beta::Organization::Plugins::BetaPluginInstallationSetting]
+            #
+            # @see Anthropic::Models::Beta::Organization::Plugins::InstallationSettingUpdateParams
+            def update(target, params)
+              parsed, options =
+                Anthropic::Beta::Organization::Plugins::InstallationSettingUpdateParams.dump_request(
+                  params,
+                  :target
+                )
+              plugin_id =
+                parsed.delete(:plugin_id) do
+                  raise ArgumentError.new("missing required path argument #{_1}")
+                end
+              header_params = {betas: "anthropic-beta"}
+              @client.request(
+                qualifiers: {beta: "true"},
+                span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_PLUGINS_INSTALLATION_SETTINGS_UPDATE,
+                span_attributes: {
+                  "anthropic.organization.plugin.id" => plugin_id,
+                  "anthropic.organization.plugin.installation_setting.id" => target
+                },
+                span_route: "/v1/organizations/plugins/{plugin_id}/installation_settings/{target}",
+                method: :post,
+                path: ["v1/organizations/plugins/%1$s/installation_settings/%2$s", plugin_id, target],
+                headers: parsed.slice(*header_params.keys).transform_keys(header_params),
+                body: parsed.except(*header_params.keys),
+                model: Anthropic::Beta::Organization::Plugins::BetaPluginInstallationSetting,
+                options: options
+              )
+            end
+
             # List an organization-owned Plugin's installation settings, which say which
             # members it is for, most recently created first.
             #
@@ -17,12 +88,11 @@ module Anthropic
             # `read:org_audit` scope, or a Compliance Access Key with the
             # `read:compliance_org_data` scope.
             #
-            # Every request must include the beta header
-            # `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`,
-            # exactly as if the endpoint did not exist. The Plugins API is in beta and is
-            # available to Claude Enterprise organizations only. It is not available to Claude
-            # Platform (Claude Console) organizations, or to organizations with HIPAA
-            # readiness enabled.
+            # The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
+            # A request without it must send `anthropic-version`. The Plugins API is available
+            # to Claude Enterprise organizations only. It is not available to Claude Platform
+            # (Claude Console) organizations, or to organizations with HIPAA readiness
+            # enabled.
             #
             # Some parameter documentations has been truncated, see
             # {Anthropic::Models::Beta::Organization::Plugins::InstallationSettingListParams}
@@ -34,13 +104,13 @@ module Anthropic
             #
             # @param limit [Integer] Query param: Number of items to return per page.
             #
-            # @param organization_id [String, nil] Query param: For a `read:org_audit` or `read:compliance_org_data` key created fo
+            # @param organization_id [String, nil] Query param: For a `read:org_audit` or `read:compliance_org_data` key created…
             #
             # @param page [String, nil] Query param: Optionally set to the `next_page` token from the previous response.
             #
-            # @param target_type [Symbol, Anthropic::Models::Beta::Organization::Plugins::InstallationSettingListParams::TargetType, nil] Query param: Only settings for this kind of target: `organization` (the organiza
+            # @param target_type [Symbol, Anthropic::Models::Beta::Organization::Plugins::InstallationSettingListParams::TargetType, nil] Query param: Only settings for this kind of target: `organization` (the…
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -67,7 +137,7 @@ module Anthropic
                 headers: parsed.except(*query_params).transform_keys(betas: "anthropic-beta"),
                 page: Anthropic::Internal::PageCursor,
                 model: Anthropic::Beta::Organization::Plugins::BetaPluginInstallationSetting,
-                options: {extra_headers: {"anthropic-beta" => "ce-plugins-2026-09-01"}, **options}
+                options: options
               )
             end
 
@@ -92,12 +162,11 @@ module Anthropic
             #
             # **Accepted credentials:** an Admin API key with the `write:plugins` scope.
             #
-            # Every request must include the beta header
-            # `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`,
-            # exactly as if the endpoint did not exist. The Plugins API is in beta and is
-            # available to Claude Enterprise organizations only. It is not available to Claude
-            # Platform (Claude Console) organizations, or to organizations with HIPAA
-            # readiness enabled.
+            # The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
+            # A request without it must send `anthropic-version`. The Plugins API is available
+            # to Claude Enterprise organizations only. It is not available to Claude Platform
+            # (Claude Console) organizations, or to organizations with HIPAA readiness
+            # enabled.
             #
             # Some parameter documentations has been truncated, see
             # {Anthropic::Models::Beta::Organization::Plugins::InstallationSettingRemoveParams}
@@ -105,11 +174,11 @@ module Anthropic
             #
             # @overload remove(target, plugin_id:, betas: nil, request_options: {})
             #
-            # @param target [String] Path param: The target whose own setting is removed: the literal `organization`
+            # @param target [String] Path param: The target whose own setting is removed: the literal `organization`…
             #
             # @param plugin_id [String] Path param: ID of the Plugin (prefixed `plugin_`).
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -140,79 +209,7 @@ module Anthropic
                 path: ["v1/organizations/plugins/%1$s/installation_settings/%2$s", plugin_id, target],
                 headers: parsed.transform_keys(betas: "anthropic-beta"),
                 model: Anthropic::Beta::Organization::Plugins::BetaDeletedPluginInstallationSetting,
-                options: {extra_headers: {"anthropic-beta" => "ce-plugins-2026-09-01"}, **options}
-              )
-            end
-
-            # Set or change an organization-owned Plugin's installation setting for the whole
-            # organization or for one RBAC Group.
-            #
-            # Writing the value a target already holds of its own changes nothing.
-            #
-            # A member-owned Plugin has shares instead of installation settings, so this path
-            # returns 404 for one.
-            #
-            # Send a Plugin's installation-setting writes one at a time. If several writes for
-            # the same Plugin arrive at the same time, the server handles them one after
-            # another and can answer some of them with `503` instead of applying them. That
-            # `503` carries `x-should-retry: true`, and the write is safe to repeat: wait a
-            # second or two, then send it again.
-            #
-            # **Accepted credentials:** an Admin API key with the `write:plugins` scope.
-            #
-            # Every request must include the beta header
-            # `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`,
-            # exactly as if the endpoint did not exist. The Plugins API is in beta and is
-            # available to Claude Enterprise organizations only. It is not available to Claude
-            # Platform (Claude Console) organizations, or to organizations with HIPAA
-            # readiness enabled.
-            #
-            # Some parameter documentations has been truncated, see
-            # {Anthropic::Models::Beta::Organization::Plugins::InstallationSettingSetParams}
-            # for more details.
-            #
-            # @overload set(target, plugin_id:, installation_preference:, betas: nil, request_options: {})
-            #
-            # @param target [String] Path param: The target whose setting is written: the literal `organization` for
-            #
-            # @param plugin_id [String] Path param: ID of the Plugin (prefixed `plugin_`).
-            #
-            # @param installation_preference [Symbol, Anthropic::Models::Beta::Organization::Plugins::InstallationSettingSetParams::InstallationPreference] Body param: The installation setting the target is to hold for this Plugin: one
-            #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
-            #
-            # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
-            #
-            # @raise [Anthropic::Models::SandboxEgressRestrictedError]
-            #
-            # @return [Anthropic::Models::Beta::Organization::Plugins::BetaPluginInstallationSetting]
-            #
-            # @see Anthropic::Models::Beta::Organization::Plugins::InstallationSettingSetParams
-            def set(target, params)
-              parsed, options =
-                Anthropic::Beta::Organization::Plugins::InstallationSettingSetParams.dump_request(
-                  params,
-                  :target
-                )
-              plugin_id =
-                parsed.delete(:plugin_id) do
-                  raise ArgumentError.new("missing required path argument #{_1}")
-                end
-              header_params = {betas: "anthropic-beta"}
-              @client.request(
-                qualifiers: {beta: "true"},
-                span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_PLUGINS_INSTALLATION_SETTINGS_SET,
-                span_attributes: {
-                  "anthropic.organization.plugin.id" => plugin_id,
-                  "anthropic.organization.plugin.installation_setting.id" => target
-                },
-                span_route: "/v1/organizations/plugins/{plugin_id}/installation_settings/{target}",
-                method: :post,
-                path: ["v1/organizations/plugins/%1$s/installation_settings/%2$s", plugin_id, target],
-                headers: parsed.slice(*header_params.keys).transform_keys(header_params),
-                body: parsed.except(*header_params.keys),
-                model: Anthropic::Beta::Organization::Plugins::BetaPluginInstallationSetting,
-                options: {extra_headers: {"anthropic-beta" => "ce-plugins-2026-09-01"}, **options}
+                options: options
               )
             end
 

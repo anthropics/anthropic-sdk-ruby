@@ -63,9 +63,9 @@ module Anthropic
         #
         #   @param cited_text [String] The full text of the cited block range, concatenated.
         #
-        #   @param end_block_index [Integer] Exclusive 0-based end index of the cited block range in the source's `content` a
+        #   @param end_block_index [Integer] Exclusive 0-based end index of the cited block range in the source's `content`…
         #
-        #   @param search_result_index [Integer] 0-based index of the cited search result among all `search_result` content block
+        #   @param search_result_index [Integer] 0-based index of the cited search result among all `search_result` content…
         #
         #   @param source [String]
         #

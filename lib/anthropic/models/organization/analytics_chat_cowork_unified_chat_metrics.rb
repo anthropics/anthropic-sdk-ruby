@@ -117,29 +117,29 @@ module Anthropic
         #   {Anthropic::Models::Organization::AnalyticsChatCoworkUnifiedChatMetrics} for
         #   more details.
         #
-        #   @param connectors_used_count [Integer] Same measure as `chat_metrics.connectors_used_count`, for activity recorded whil
+        #   @param connectors_used_count [Integer] Same measure as `chat_metrics.connectors_used_count`, for activity recorded…
         #
-        #   @param distinct_artifacts_created_count [Integer] Same measure as `chat_metrics.distinct_artifacts_created_count`, for activity re
+        #   @param distinct_artifacts_created_count [Integer] Same measure as `chat_metrics.distinct_artifacts_created_count`, for activity…
         #
-        #   @param distinct_connectors_used_count [Integer, nil] Same measure as `chat_metrics.distinct_connectors_used_count`, for activity reco
+        #   @param distinct_connectors_used_count [Integer, nil] Same measure as `chat_metrics.distinct_connectors_used_count`, for activity…
         #
-        #   @param distinct_conversation_count [Integer, nil] Number of distinct chat conversations the user participated in while they had Ch
+        #   @param distinct_conversation_count [Integer, nil] Number of distinct chat conversations the user participated in while they had…
         #
-        #   @param distinct_files_uploaded_count [Integer, nil] Number of distinct files linked to the user while they had Chat and Cowork unifi
+        #   @param distinct_files_uploaded_count [Integer, nil] Number of distinct files linked to the user while they had Chat and Cowork…
         #
-        #   @param distinct_projects_created_count [Integer] Same measure as `chat_metrics.distinct_projects_created_count`, for activity rec
+        #   @param distinct_projects_created_count [Integer] Same measure as `chat_metrics.distinct_projects_created_count`, for activity…
         #
-        #   @param distinct_projects_used_count [Integer, nil] Same measure as `chat_metrics.distinct_projects_used_count`, for activity record
+        #   @param distinct_projects_used_count [Integer, nil] Same measure as `chat_metrics.distinct_projects_used_count`, for activity…
         #
         #   @param distinct_shared_artifacts_viewed_count [Integer, nil] Always null: shared-artifact views are not currently measured.
         #
-        #   @param distinct_skills_used_count [Integer, nil] Same measure as `chat_metrics.distinct_skills_used_count`, for activity recorded
+        #   @param distinct_skills_used_count [Integer, nil] Same measure as `chat_metrics.distinct_skills_used_count`, for activity…
         #
-        #   @param message_count [Integer] Number of chat messages sent while members had Chat and Cowork unified
+        #   @param message_count [Integer] Number of chat messages sent while members had Chat and Cowork unified turned…
         #
-        #   @param shared_conversations_viewed_count [Integer] Same measure as `chat_metrics.shared_conversations_viewed_count`, for activity r
+        #   @param shared_conversations_viewed_count [Integer] Same measure as `chat_metrics.shared_conversations_viewed_count`, for activity…
         #
-        #   @param thinking_message_count [Integer] Number of chat messages that used extended thinking while members had
+        #   @param thinking_message_count [Integer] Number of chat messages that used extended thinking while members had Chat and…
       end
     end
   end

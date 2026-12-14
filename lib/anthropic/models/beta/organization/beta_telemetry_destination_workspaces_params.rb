@@ -49,7 +49,7 @@ module Anthropic
           #
           # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
           #
-          #   @option args [Array<String>] :workspace_ids The IDs of the workspaces on the destination's list (`wrkspc_...`). At most 100
+          #   @option args [Array<String>] :workspace_ids The IDs of the workspaces on the destination's list (`wrkspc_...`).
           #
           # @raise [ArgumentError]
           # @return [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationWorkspacesAllParams, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationWorkspacesIncludeParams, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationWorkspacesExcludeParams]

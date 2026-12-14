@@ -13,6 +13,8 @@ module Anthropic
               )
             end
 
+          # @deprecated Use `user_id` instead; `id` always has the same value.
+          #
           # ID of the User.
           sig { returns(String) }
           attr_accessor :id
@@ -23,10 +25,20 @@ module Anthropic
           sig { returns(Symbol) }
           attr_accessor :type
 
-          sig { params(id: String, type: Symbol).returns(T.attached_class) }
+          # ID of the User.
+          sig { returns(String) }
+          attr_accessor :user_id
+
+          sig do
+            params(id: String, user_id: String, type: Symbol).returns(
+              T.attached_class
+            )
+          end
           def self.new(
             # ID of the User.
             id:,
+            # ID of the User.
+            user_id:,
             # Deleted object type.
             #
             # For Users, this is always `"user_deleted"`.
@@ -34,7 +46,9 @@ module Anthropic
           )
           end
 
-          sig { override.returns({ id: String, type: Symbol }) }
+          sig do
+            override.returns({ id: String, type: Symbol, user_id: String })
+          end
           def to_hash
           end
         end

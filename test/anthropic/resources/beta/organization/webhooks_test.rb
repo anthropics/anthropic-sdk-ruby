@@ -137,7 +137,8 @@ class Anthropic::Test::Resources::Beta::Organization::WebhooksTest < Anthropic::
     assert_pattern do
       response => {
         id: String,
-        type: Symbol
+        type: Symbol,
+        webhook_endpoint_id: String
       }
     end
   end

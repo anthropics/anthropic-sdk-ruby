@@ -39,7 +39,7 @@ module Anthropic
           #
           # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
           #
-          #   @option args [Anthropic::Models::Beta::Organization::BetaIPAllowlistAdminAccessAnyAddress, Anthropic::Models::Beta::Organization::BetaIPAllowlistAdminAccessListedAddressesOnly] :admin_access Whether people who manage the list may open its settings page from an address ou
+          #   @option args [Anthropic::Models::Beta::Organization::BetaIPAllowlistAdminAccessAnyAddress, Anthropic::Models::Beta::Organization::BetaIPAllowlistAdminAccessListedAddressesOnly] :admin_access Whether people who manage the list may open its settings page from an address…
           #
           # @raise [ArgumentError]
           # @return [Anthropic::Models::Beta::Organization::BetaIPAllowlistEnforcementEnabled, Anthropic::Models::Beta::Organization::BetaIPAllowlistEnforcementDisabled]

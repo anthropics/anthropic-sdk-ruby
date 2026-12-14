@@ -16,9 +16,9 @@ module Anthropic
           #
           # @param eligibility_list_id [String] The ID of the version to read (`elst_...`).
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+          # @param workspace_id [String] Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -58,15 +58,15 @@ module Anthropic
           #
           # @overload list(policy:, limit: nil, page: nil, betas: nil, workspace_id: nil, request_options: {})
           #
-          # @param policy [String] Query param: The policy attestation key that names the list. A value that names
+          # @param policy [String] Query param: The policy attestation key that names the list.
           #
-          # @param limit [Integer] Query param: The maximum number of versions to return, from 1 to 1000. Defaults
+          # @param limit [Integer] Query param: The maximum number of versions to return, from 1 to 1000.
           #
-          # @param page [String] Query param: The cursor for the page to return, taken from `next_page` in a prev
+          # @param page [String] Query param: The cursor for the page to return, taken from `next_page` in a…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -109,9 +109,9 @@ module Anthropic
           #
           # @param eligibility_list_id [String] The ID of the version whose file to download (`elst_...`).
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+          # @param workspace_id [String] Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #

@@ -119,7 +119,7 @@ module Anthropic
               #
               #   @option args [String] :tool_name Published name of the connector tool the permission applies to.
               #
-              #   @option args [String] :scope OAuth scope the permission names — the role may receive this scope when
+              #   @option args [String] :scope OAuth scope the permission names — the role may receive this scope when tokens…
               #
               # @raise [ArgumentError]
               # @return [Anthropic::Models::Beta::Organization::RBACRoles::BetaRBACOrganizationPermissionResource, Anthropic::Models::Beta::Organization::RBACRoles::BetaRBACConnectorToolPermissionResource, Anthropic::Models::Beta::Organization::RBACRoles::BetaRBACConnectorScopePermissionResource, Anthropic::Models::Beta::Organization::RBACRoles::BetaRBACConnectorPermissionResource, Anthropic::Models::Beta::Organization::RBACRoles::BetaRBACAllConnectorsPermissionResource]

@@ -22,11 +22,11 @@ module Anthropic
         #
         # @param metadata [Hash{Symbol=>String}] Body param: User-provided metadata key-value pairs
         #
-        # @param scope [Symbol, Anthropic::Models::Beta::EnvironmentCreateParams::Scope, nil] Body param: The visibility scope for this environment. 'organization' makes the
+        # @param scope [Symbol, Anthropic::Models::Beta::EnvironmentCreateParams::Scope, nil] Body param: The visibility scope for this environment.
         #
         # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -65,7 +65,7 @@ module Anthropic
         #
         # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
         #
-        # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        # @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -101,17 +101,17 @@ module Anthropic
         #
         # @param config [Anthropic::Models::Beta::BetaCloudConfigParams, Anthropic::Models::Beta::BetaSelfHostedConfigParams, nil] Body param: Updated environment configuration
         #
-        # @param description [String, nil] Body param: Updated description of the environment. Omit to preserve; null clear
+        # @param description [String, nil] Body param: Updated description of the environment.
         #
-        # @param metadata [Hash{Symbol=>String, nil}] Body param: User-provided metadata key-value pairs. Set a value to null or empty
+        # @param metadata [Hash{Symbol=>String, nil}] Body param: User-provided metadata key-value pairs.
         #
         # @param name [String, nil] Body param: Updated name for the environment
         #
-        # @param scope [Symbol, Anthropic::Models::Beta::EnvironmentUpdateParams::Scope, nil] Body param: The visibility scope for this environment. 'organization' makes the
+        # @param scope [Symbol, Anthropic::Models::Beta::EnvironmentUpdateParams::Scope, nil] Body param: The visibility scope for this environment.
         #
         # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -152,11 +152,11 @@ module Anthropic
         #
         # @param limit [Integer] Query param: Maximum number of environments to return
         #
-        # @param page [String, nil] Query param: Opaque cursor from previous response for pagination. Pass the
+        # @param page [String, nil] Query param: Opaque cursor from previous response for pagination.
         #
         # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -198,7 +198,7 @@ module Anthropic
         #
         # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
         #
-        # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        # @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -235,7 +235,7 @@ module Anthropic
         #
         # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
         #
-        # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        # @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #

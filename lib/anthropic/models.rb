@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Anthropic
-  [Anthropic::Internal::Type::BaseModel, *Anthropic::Internal::Type::BaseModel.subclasses].each do |cls|
+  [Internal::Type::BaseModel, *Internal::Type::BaseModel.subclasses].each do |cls|
     cls.define_sorbet_constant!(:OrHash) { T.type_alias { T.any(cls, Anthropic::Internal::AnyHash) } }
   end
 
@@ -146,6 +146,10 @@ module Anthropic
 
   BetaIPNotInAllowedRangeErrorDetails = Anthropic::Models::BetaIPNotInAllowedRangeErrorDetails
 
+  BetaMCPServerNameInvalidError = Anthropic::Models::BetaMCPServerNameInvalidError
+
+  BetaMCPServerNameInvalidErrorDetails = Anthropic::Models::BetaMCPServerNameInvalidErrorDetails
+
   BetaMonetaryAmount = Anthropic::Models::BetaMonetaryAmount
 
   BetaNotFoundError = Anthropic::Models::BetaNotFoundError
@@ -188,10 +192,6 @@ module Anthropic
   BetaStorageNotApprovedError = Anthropic::Models::BetaStorageNotApprovedError
 
   BetaStorageNotApprovedErrorDetails = Anthropic::Models::BetaStorageNotApprovedErrorDetails
-
-  BetaUnsupportedCharsetError = Anthropic::Models::BetaUnsupportedCharsetError
-
-  BetaUnsupportedCharsetErrorDetails = Anthropic::Models::BetaUnsupportedCharsetErrorDetails
 
   BillingError = Anthropic::Models::BillingError
 
@@ -964,6 +964,10 @@ module Anthropic
 
   SkillListParams = Anthropic::Models::SkillListParams
 
+  SkillNameTakenError = Anthropic::Models::SkillNameTakenError
+
+  SkillNameTakenErrorDetails = Anthropic::Models::SkillNameTakenErrorDetails
+
   SkillParams = Anthropic::Models::SkillParams
 
   SkillReadBlockedUndecryptableError = Anthropic::Models::SkillReadBlockedUndecryptableError
@@ -1131,6 +1135,10 @@ module Anthropic
   ToolUseBlockParam = Anthropic::Models::ToolUseBlockParam
 
   ToolUseCaller = Anthropic::Models::ToolUseCaller
+
+  UnsupportedCharsetError = Anthropic::Models::UnsupportedCharsetError
+
+  UnsupportedCharsetErrorDetails = Anthropic::Models::UnsupportedCharsetErrorDetails
 
   URLImageSource = Anthropic::Models::URLImageSource
 

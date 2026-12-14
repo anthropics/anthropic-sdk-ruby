@@ -63,15 +63,15 @@ module Anthropic
         #
         # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
         #
-        #   @option args [Boolean, nil] :enabled Whether this tool is enabled and available to Claude. Overrides the default_conf
+        #   @option args [Boolean, nil] :enabled Whether this tool is enabled and available to Claude.
         #
-        #   @option args [Anthropic::Models::Beta::BetaManagedAgentsAlwaysAllowPolicy, Anthropic::Models::Beta::BetaManagedAgentsAlwaysAskPolicy, Anthropic::Models::Beta::BetaManagedAgentsAutoPolicy, nil] :permission_policy Permission policy for this tool. Controls whether tool calls are auto-approved o
+        #   @option args [Anthropic::Models::Beta::BetaManagedAgentsAlwaysAllowPolicy, Anthropic::Models::Beta::BetaManagedAgentsAlwaysAskPolicy, Anthropic::Models::Beta::BetaManagedAgentsAutoPolicy, nil] :permission_policy Permission policy for this tool.
         #
         #   @option args [Symbol, :bash, Symbol, :edit, Symbol, :read, Symbol, :write, Symbol, :glob, Symbol, :grep, Symbol, :web_fetch, Symbol, :web_search] :name Must be "bash".
         #
-        #   @option args [Array<String>] :allowed_domains Only fetch URLs whose host is one of these domains or a subdomain of one. Each e
+        #   @option args [Array<String>] :allowed_domains Only fetch URLs whose host is one of these domains or a subdomain of one.
         #
-        #   @option args [Array<String>] :blocked_domains Never fetch URLs whose host is one of these domains or a subdomain of one. Each
+        #   @option args [Array<String>] :blocked_domains Never fetch URLs whose host is one of these domains or a subdomain of one.
         #
         #   @option args [Integer, nil] :max_content_tokens Maximum number of tokens of fetched text content to include in context per call.
         #

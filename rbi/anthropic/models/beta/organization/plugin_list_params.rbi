@@ -61,7 +61,7 @@ module Anthropic
           sig do
             returns(
               T.nilable(
-                Anthropic::Beta::Organization::PluginListParams::OwnerType::OrSymbol
+                Anthropic::Beta::Organization::BetaPluginOwnerType::OrSymbol
               )
             )
           end
@@ -76,8 +76,7 @@ module Anthropic
           sig { returns(T.nilable(String)) }
           attr_accessor :page
 
-          # This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this
-          # header.
+          # Optional header to specify the beta version(s) you want to use.
           sig do
             returns(
               T.nilable(
@@ -105,7 +104,7 @@ module Anthropic
               organization_id: T.nilable(String),
               owner_type:
                 T.nilable(
-                  Anthropic::Beta::Organization::PluginListParams::OwnerType::OrSymbol
+                  Anthropic::Beta::Organization::BetaPluginOwnerType::OrSymbol
                 ),
               owner_user_id: T.nilable(String),
               page: T.nilable(String),
@@ -146,8 +145,7 @@ module Anthropic
             owner_user_id: nil,
             # Optionally set to the `next_page` token from the previous response.
             page: nil,
-            # This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this
-            # header.
+            # Optional header to specify the beta version(s) you want to use.
             betas: nil,
             request_options: {}
           )
@@ -165,7 +163,7 @@ module Anthropic
                 organization_id: T.nilable(String),
                 owner_type:
                   T.nilable(
-                    Anthropic::Beta::Organization::PluginListParams::OwnerType::OrSymbol
+                    Anthropic::Beta::Organization::BetaPluginOwnerType::OrSymbol
                   ),
                 owner_user_id: T.nilable(String),
                 page: T.nilable(String),
@@ -176,42 +174,6 @@ module Anthropic
             )
           end
           def to_hash
-          end
-
-          # `organization` for Plugins in the organization's plugin marketplaces, `user` for
-          # Plugins in members' personal plugin marketplaces.
-          module OwnerType
-            extend Anthropic::Internal::Type::Enum
-
-            TaggedSymbol =
-              T.type_alias do
-                T.all(
-                  Symbol,
-                  Anthropic::Beta::Organization::PluginListParams::OwnerType
-                )
-              end
-            OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-            ORGANIZATION =
-              T.let(
-                :organization,
-                Anthropic::Beta::Organization::PluginListParams::OwnerType::TaggedSymbol
-              )
-            USER =
-              T.let(
-                :user,
-                Anthropic::Beta::Organization::PluginListParams::OwnerType::TaggedSymbol
-              )
-
-            sig do
-              override.returns(
-                T::Array[
-                  Anthropic::Beta::Organization::PluginListParams::OwnerType::TaggedSymbol
-                ]
-              )
-            end
-            def self.values
-            end
           end
         end
       end

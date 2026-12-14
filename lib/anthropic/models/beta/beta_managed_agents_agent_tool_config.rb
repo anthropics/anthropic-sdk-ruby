@@ -68,7 +68,7 @@ module Anthropic
         #
         #   @option args [Symbol, :bash, Symbol, :edit, Symbol, :read, Symbol, :write, Symbol, :glob, Symbol, :grep, Symbol, :web_fetch, Symbol, :web_search] :name
         #
-        #   @option args [Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSources, nil] :url_sources Which sources contribute URLs the tool may fetch, always in the object form. Nul
+        #   @option args [Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSources, nil] :url_sources Which sources contribute URLs the tool may fetch, always in the object form.
         #
         #   @option args [Array<String>] :allowed_domains
         #

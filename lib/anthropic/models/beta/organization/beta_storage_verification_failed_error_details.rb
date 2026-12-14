@@ -38,7 +38,7 @@ module Anthropic
           #
           #   @param failed_checks [Array<Anthropic::Models::Beta::Organization::BetaExternalStorageFailedCheck>] One entry for each check that failed.
           #
-          #   @param field [String, nil] The request field at fault. Sent when the refused request is a Workspace's creat
+          #   @param field [String, nil] The request field at fault.
           #
           #   @param error_code [Symbol, :storage_verification_failed]
         end

@@ -44,9 +44,9 @@ module Anthropic
         #
         #   @param id [String]
         #
-        #   @param input [Anthropic::Models::Beta::BetaBrowserFileUploadInput] Set the value of a file-input element to one or more files. The target must be a
+        #   @param input [Anthropic::Models::Beta::BetaBrowserFileUploadInput] Set the value of a file-input element to one or more files.
         #
-        #   @param caller_ [Anthropic::Models::Beta::BetaDirectCaller, Anthropic::Models::Beta::BetaServerToolCaller, Anthropic::Models::Beta::BetaServerToolCaller20260120] Which party invoked the tool call: the model directly, or a server tool on its b
+        #   @param caller_ [Anthropic::Models::Beta::BetaDirectCaller, Anthropic::Models::Beta::BetaServerToolCaller, Anthropic::Models::Beta::BetaServerToolCaller20260120] Which party invoked the tool call: the model directly, or a server tool on its…
         #
         #   @param name [Symbol, :file_upload]
         #

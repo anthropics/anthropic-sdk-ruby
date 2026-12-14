@@ -22,7 +22,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaAnalyticsSkillChatCoworkUnifiedSessionsMetrics}
           #   for more details.
           #
-          #   @param distinct_session_skill_used_count [Integer, nil] Same measure as `cowork_metrics.distinct_session_skill_used_count`, for activity
+          #   @param distinct_session_skill_used_count [Integer, nil] Same measure as `cowork_metrics.distinct_session_skill_used_count`, for…
         end
       end
     end

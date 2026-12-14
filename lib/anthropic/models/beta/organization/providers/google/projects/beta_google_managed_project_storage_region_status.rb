@@ -69,9 +69,9 @@ module Anthropic
                 #
                 # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
                 #
-                #   @option args [Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectEffectiveBucket, nil] :effective_bucket The bucket that the region applies now. While a replacement bucket is `pending`
+                #   @option args [Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectEffectiveBucket, nil] :effective_bucket The bucket that the region applies now.
                 #
-                #   @option args [Array<Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageFailedCheck>] :failed_checks The checks that the latest reported verification attempt failed. Empty when none
+                #   @option args [Array<Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageFailedCheck>] :failed_checks The checks that the latest reported verification attempt failed.
                 #
                 #   @option args [Time] :validated_at When the status last became `active`, in RFC 3339 format.
                 #

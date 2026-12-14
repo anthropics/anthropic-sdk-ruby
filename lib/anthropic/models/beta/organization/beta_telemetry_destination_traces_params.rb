@@ -59,11 +59,11 @@ module Anthropic
           #
           #   @param content_mode [Symbol, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationContentMode, nil] What the exported spans contain. Defaults to `metadata_only` on create.
           #
-          #   @param enabled [Boolean] Whether the destination receives traces. Defaults to true on create. It cannot b
+          #   @param enabled [Boolean] Whether the destination receives traces. Defaults to true on create.
           #
-          #   @param endpoint_url [String, nil] The full URL of your collector's traces endpoint, for a collector that takes tra
+          #   @param endpoint_url [String, nil] The full URL of your collector's traces endpoint, for a collector that takes…
           #
-          #   @param max_content_bytes [Integer, nil] The most bytes of content that one exported span can contain, from 1 up to the A
+          #   @param max_content_bytes [Integer, nil] The most bytes of content that one exported span can contain, from 1 up to the…
         end
       end
     end

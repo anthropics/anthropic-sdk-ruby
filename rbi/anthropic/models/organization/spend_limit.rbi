@@ -22,6 +22,26 @@ module Anthropic
         sig { returns(T.nilable(String)) }
         attr_accessor :amount
 
+        # Read-only. The automatic raise on this limit, or `null` if it has none. Only a
+        # Claude Enterprise member's per-user limit can have one. The raise is set when
+        # the member's spend-limit increase request is approved automatically, and
+        # Anthropic reverts the limit some time after the raise's `expires_at`. Setting
+        # the limit to a different amount before the revert, through this API or in
+        # claude.ai, ends the raise for good: this field becomes `null` and the limit is
+        # not reverted, even if a later write sets the raised amount again. Setting the
+        # same amount leaves the raise in place, and the limit still reverts. A later
+        # period's automatic approval can start a new raise on the same limit.
+        sig { returns(T.nilable(Anthropic::Organization::SpendLimitAutoRaise)) }
+        attr_reader :auto_raise
+
+        sig do
+          params(
+            auto_raise:
+              T.nilable(Anthropic::Organization::SpendLimitAutoRaise::OrHash)
+          ).void
+        end
+        attr_writer :auto_raise
+
         # RFC 3339 datetime at which the spend limit was created.
         sig { returns(Time) }
         attr_accessor :created_at
@@ -59,6 +79,8 @@ module Anthropic
           params(
             id: String,
             amount: T.nilable(String),
+            auto_raise:
+              T.nilable(Anthropic::Organization::SpendLimitAutoRaise::OrHash),
             created_at: Time,
             currency: String,
             is_enabled: T::Boolean,
@@ -84,6 +106,16 @@ module Anthropic
           # `currency` (cents for USD): "50000" is $500.00. `null` means no numeric cap is
           # configured at this scope — see the effective report for whether a limit applies.
           amount:,
+          # Read-only. The automatic raise on this limit, or `null` if it has none. Only a
+          # Claude Enterprise member's per-user limit can have one. The raise is set when
+          # the member's spend-limit increase request is approved automatically, and
+          # Anthropic reverts the limit some time after the raise's `expires_at`. Setting
+          # the limit to a different amount before the revert, through this API or in
+          # claude.ai, ends the raise for good: this field becomes `null` and the limit is
+          # not reverted, even if a later write sets the raised amount again. Setting the
+          # same amount leaves the raise in place, and the limit still reverts. A later
+          # period's automatic approval can start a new raise on the same limit.
+          auto_raise:,
           # RFC 3339 datetime at which the spend limit was created.
           created_at:,
           # ISO 4217 code of the organization's billing currency; the unit for `amount`.
@@ -110,6 +142,8 @@ module Anthropic
             {
               id: String,
               amount: T.nilable(String),
+              auto_raise:
+                T.nilable(Anthropic::Organization::SpendLimitAutoRaise),
               created_at: Time,
               currency: String,
               is_enabled: T::Boolean,

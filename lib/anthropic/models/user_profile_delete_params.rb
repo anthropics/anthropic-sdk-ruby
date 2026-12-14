@@ -30,7 +30,7 @@ module Anthropic
       #
       #   @param user_profile_id [String] The ID of the user profile to delete (`uprof_...`).
       #
-      #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+      #   @param workspace_id [String] Optional header to select the Workspace for this request.
       #
       #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
     end

@@ -20,7 +20,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaOrganizationWebhookEndpointSigningSecret}
           #   for more details.
           #
-          #   @param signing_secret [String] The new signing secret. Deliveries are signed with it from now on, and no other
+          #   @param signing_secret [String] The new signing secret.
         end
       end
     end

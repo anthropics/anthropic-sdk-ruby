@@ -1,0 +1,123 @@
+# typed: strong
+
+module Anthropic
+  module Models
+    module Organization
+      class PluginMarketplaceListParams < Anthropic::Internal::Type::BaseModel
+        extend Anthropic::Internal::Type::RequestParameters::Converter
+        include Anthropic::Internal::Type::RequestParameters
+
+        OrHash =
+          T.type_alias do
+            T.any(
+              Anthropic::Organization::PluginMarketplaceListParams,
+              Anthropic::Internal::AnyHash
+            )
+          end
+
+        # Number of items to return per page.
+        #
+        # Defaults to `20`. Ranges from `1` to `1000`.
+        sig { returns(T.nilable(Integer)) }
+        attr_reader :limit
+
+        sig { params(limit: Integer).void }
+        attr_writer :limit
+
+        # For a `read:org_audit` or `read:compliance_org_data` key created for all of a
+        # parent organization's linked organizations: a child organization of that parent
+        # to read instead of the organization the key was created in, given as the
+        # organization's UUID or its `org_`-prefixed ID. A value that is neither returns a
+        # 400; an organization that is not a child of the key's parent, or where the
+        # Plugins API is not available, returns a 404. Any other key may pass only its own
+        # organization's ID here; another organization returns a 404. A key with no
+        # organization of its own must always pass `organization_id`.
+        sig { returns(T.nilable(String)) }
+        attr_accessor :organization_id
+
+        # `organization` for the organization's plugin marketplaces, `user` for members'
+        # personal plugin marketplaces.
+        sig do
+          returns(T.nilable(Anthropic::Organization::PluginOwnerType::OrSymbol))
+        end
+        attr_accessor :owner_type
+
+        # Optionally set to the `next_page` token from the previous response.
+        sig { returns(T.nilable(String)) }
+        attr_accessor :page
+
+        # Only plugin marketplaces with this `source`: `manual` for those whose Plugins
+        # are uploaded; `github`, `gitlab` or `public_git` for those synchronized from a
+        # Git repository. `directory` (Anthropic's catalog) is never listed here.
+        sig do
+          returns(
+            T.nilable(
+              Anthropic::Organization::PluginMarketplaceSource::OrSymbol
+            )
+          )
+        end
+        attr_accessor :source
+
+        sig do
+          params(
+            limit: Integer,
+            organization_id: T.nilable(String),
+            owner_type:
+              T.nilable(Anthropic::Organization::PluginOwnerType::OrSymbol),
+            page: T.nilable(String),
+            source:
+              T.nilable(
+                Anthropic::Organization::PluginMarketplaceSource::OrSymbol
+              ),
+            request_options: Anthropic::RequestOptions::OrHash
+          ).returns(T.attached_class)
+        end
+        def self.new(
+          # Number of items to return per page.
+          #
+          # Defaults to `20`. Ranges from `1` to `1000`.
+          limit: nil,
+          # For a `read:org_audit` or `read:compliance_org_data` key created for all of a
+          # parent organization's linked organizations: a child organization of that parent
+          # to read instead of the organization the key was created in, given as the
+          # organization's UUID or its `org_`-prefixed ID. A value that is neither returns a
+          # 400; an organization that is not a child of the key's parent, or where the
+          # Plugins API is not available, returns a 404. Any other key may pass only its own
+          # organization's ID here; another organization returns a 404. A key with no
+          # organization of its own must always pass `organization_id`.
+          organization_id: nil,
+          # `organization` for the organization's plugin marketplaces, `user` for members'
+          # personal plugin marketplaces.
+          owner_type: nil,
+          # Optionally set to the `next_page` token from the previous response.
+          page: nil,
+          # Only plugin marketplaces with this `source`: `manual` for those whose Plugins
+          # are uploaded; `github`, `gitlab` or `public_git` for those synchronized from a
+          # Git repository. `directory` (Anthropic's catalog) is never listed here.
+          source: nil,
+          request_options: {}
+        )
+        end
+
+        sig do
+          override.returns(
+            {
+              limit: Integer,
+              organization_id: T.nilable(String),
+              owner_type:
+                T.nilable(Anthropic::Organization::PluginOwnerType::OrSymbol),
+              page: T.nilable(String),
+              source:
+                T.nilable(
+                  Anthropic::Organization::PluginMarketplaceSource::OrSymbol
+                ),
+              request_options: Anthropic::RequestOptions
+            }
+          )
+        end
+        def to_hash
+        end
+      end
+    end
+  end
+end

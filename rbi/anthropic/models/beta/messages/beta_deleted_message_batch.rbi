@@ -13,9 +13,15 @@ module Anthropic
               )
             end
 
+          # @deprecated Use `message_batch_id` instead; `id` always has the same value.
+          #
           # ID of the Message Batch.
           sig { returns(String) }
           attr_accessor :id
+
+          # ID of the Message Batch.
+          sig { returns(String) }
+          attr_accessor :message_batch_id
 
           # Deleted object type.
           #
@@ -23,10 +29,16 @@ module Anthropic
           sig { returns(Symbol) }
           attr_accessor :type
 
-          sig { params(id: String, type: Symbol).returns(T.attached_class) }
+          sig do
+            params(id: String, message_batch_id: String, type: Symbol).returns(
+              T.attached_class
+            )
+          end
           def self.new(
             # ID of the Message Batch.
             id:,
+            # ID of the Message Batch.
+            message_batch_id:,
             # Deleted object type.
             #
             # For Message Batches, this is always `"message_batch_deleted"`.
@@ -34,7 +46,11 @@ module Anthropic
           )
           end
 
-          sig { override.returns({ id: String, type: Symbol }) }
+          sig do
+            override.returns(
+              { id: String, message_batch_id: String, type: Symbol }
+            )
+          end
           def to_hash
           end
         end

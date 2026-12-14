@@ -80,9 +80,9 @@ module Anthropic
           #
           #   @param evaluated_permission [Symbol, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentEvaluatedPermission] The evaluated permission policy for this tool invocation.
           #
-          #   @param evaluation [Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAllow, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAsk, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAuto] Which resolved permission_policy produced evaluated_permission: always_allow, al
+          #   @param evaluation [Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAllow, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAsk, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAuto] Which resolved permission_policy produced evaluated_permission: always_allow…
           #
-          #   @param session_thread_id [String, nil] When set, this event was cross-posted from a subagent's thread to surface its pe
+          #   @param session_thread_id [String, nil] When set, this event was cross-posted from a subagent's thread to surface its…
           #
           #   @param type [Symbol, :"agent.tool_use"]
         end

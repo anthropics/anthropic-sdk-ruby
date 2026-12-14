@@ -44,7 +44,7 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaDreamUsage} for more details.
         #
-        #   @param cache_creation_input_tokens [Integer] The dream's input tokens that were written to the prompt cache, for both the 5-m
+        #   @param cache_creation_input_tokens [Integer] The dream's input tokens that were written to the prompt cache, for both the…
         #
         #   @param cache_read_input_tokens [Integer] The dream's input tokens that were read from the prompt cache.
         #

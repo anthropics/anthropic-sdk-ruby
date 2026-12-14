@@ -27,7 +27,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaConnectorSystemActor} for more
           #   details.
           #
-          #   @param service [String, nil] Which Anthropic process acted: `default-connectors`, which adds an organization'
+          #   @param service [String, nil] Which Anthropic process acted: `default-connectors`, which adds an…
           #
           #   @param type [Symbol, :system_actor] Actor type. Always `system_actor`.
         end

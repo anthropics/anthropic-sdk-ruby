@@ -29,7 +29,7 @@ module Anthropic
             #
             # @param project_tag_key_id [String] ID of the tag key (prefixed `tkey_`).
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-project-tags-2026-10-09` in thi
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-project-tags-2026-10-09` in…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -79,9 +79,9 @@ module Anthropic
             #
             # @param limit [Integer] Query param: Number of items to return per page.
             #
-            # @param page [String, nil] Query param: Cursor from the previous response's `next_page`. Send it with the s
+            # @param page [String, nil] Query param: Cursor from the previous response's `next_page`.
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #

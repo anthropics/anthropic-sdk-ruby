@@ -146,7 +146,7 @@ module Anthropic
         #
         #   @param created_at [Time] When the dream was created, in RFC 3339.
         #
-        #   @param ended_at [Time, nil] When the dream reached `completed`, `failed`, or `canceled`, in RFC 3339, or
+        #   @param ended_at [Time, nil] When the dream reached `completed`, `failed`, or `canceled`, in RFC 3339, or…
         #
         #   @param error [Anthropic::Models::Beta::BetaDreamErrorObject, nil] Why the dream failed, or `null` if `status` isn't `failed`.
         #
@@ -158,13 +158,13 @@ module Anthropic
         #
         #   @param output_behavior [Anthropic::Models::Beta::BetaOutputBehaviorCreateNew, Anthropic::Models::Beta::BetaOutputBehaviorUpdateExisting] Where the dream writes its result, as set in the request that created the dream.
         #
-        #   @param outputs [Array<Anthropic::Models::Beta::BetaDreamOutput>] The memory store that holds the dream's result, as a one-item array, or an empty
+        #   @param outputs [Array<Anthropic::Models::Beta::BetaDreamOutput>] The memory store that holds the dream's result, as a one-item array, or an…
         #
-        #   @param session_id [String, nil] The ID of the session that runs the dream (`sesn_...`), or `null` if that sessio
+        #   @param session_id [String, nil] The ID of the session that runs the dream (`sesn_...`), or `null` if that…
         #
         #   @param status [Symbol, Anthropic::Models::Beta::BetaDreamStatus] Where a dream is in its lifecycle.
         #
-        #   @param usage [Anthropic::Models::Beta::BetaDreamUsage] The dream's token counts, which stop changing once its `status` is `completed` o
+        #   @param usage [Anthropic::Models::Beta::BetaDreamUsage] The dream's token counts, which stop changing once its `status` is `completed`…
         #
         #   @param type [Symbol, :dream]
       end

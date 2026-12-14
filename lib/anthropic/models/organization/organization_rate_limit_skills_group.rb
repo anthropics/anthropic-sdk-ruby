@@ -23,7 +23,7 @@ module Anthropic
         #   {Anthropic::Models::Organization::OrganizationRateLimitSkillsGroup} for more
         #   details.
         #
-        #   @param id [String] Opaque identifier of the rate-limit group (for example,
+        #   @param id [String] Opaque identifier of the rate-limit group (for example…
         #
         #   @param type [Symbol, :skills] Always `skills`: the Skills API.
       end

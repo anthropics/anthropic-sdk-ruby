@@ -49,7 +49,7 @@ module Anthropic
         #
         #   @param from [Anthropic::Models::Beta::BetaFallbackInfo] The model whose output ends at this point — the model that declined at this hop.
         #
-        #   @param to [Anthropic::Models::Beta::BetaFallbackInfo] The fallback model producing the content that follows this block. Its `model` is
+        #   @param to [Anthropic::Models::Beta::BetaFallbackInfo] The fallback model producing the content that follows this block.
         #
         #   @param trigger [Anthropic::Models::Beta::BetaFallbackRefusalTrigger] What caused the `from` model to hand over at this hop.
         #

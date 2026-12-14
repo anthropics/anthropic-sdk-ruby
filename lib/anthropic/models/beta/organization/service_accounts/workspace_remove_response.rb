@@ -30,7 +30,7 @@ module Anthropic
             #   {Anthropic::Models::Beta::Organization::ServiceAccounts::WorkspaceRemoveResponse}
             #   for more details.
             #
-            #   @param service_account_id [String] Tagged service account ID (`svac_...`) named in the delete request. Removal is i
+            #   @param service_account_id [String] Tagged service account ID (`svac_...`) named in the delete request.
             #
             #   @param workspace_id [String] Tagged workspace ID (`wrkspc_...`) named in the delete request.
             #

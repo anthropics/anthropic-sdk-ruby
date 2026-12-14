@@ -22,15 +22,15 @@ module Anthropic
         #
         # @param name [String] Name of the Workspace.
         #
-        # @param data_residency [Anthropic::Models::Organization::DataResidencyCreateConfig, nil] Data residency configuration for the workspace. If omitted, defaults to
+        # @param data_residency [Anthropic::Models::Organization::DataResidencyCreateConfig, nil] Data residency configuration for the workspace.
         #
         # @param display_color [String, nil] Hex color code representing the Workspace in the Anthropic Console.
         #
-        # @param external_key_id [String, nil] ID of the customer-managed encryption key (CMEK) configuration to use for this
+        # @param external_key_id [String, nil] ID of the customer-managed encryption key (CMEK) configuration to use for this…
         #
-        # @param tags [Hash{Symbol=>String}, nil] User-defined tags as string key-value pairs. Keys may not begin with `anthropic`
+        # @param tags [Hash{Symbol=>String}, nil] User-defined tags as string key-value pairs.
         #
-        # @param user_profile_id [String, nil] ID of a user profile to attach to the Workspace. Every inference request through
+        # @param user_profile_id [String, nil] ID of a user profile to attach to the Workspace.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -96,13 +96,13 @@ module Anthropic
         #
         # @param display_color [String] Hex color code representing the Workspace in the Anthropic Console.
         #
-        # @param external_key_id [String] ID of the customer-managed encryption key (CMEK) configuration to use for this
+        # @param external_key_id [String] ID of the customer-managed encryption key (CMEK) configuration to use for this…
         #
         # @param name [String] Name of the Workspace.
         #
-        # @param tags [Hash{Symbol=>String, nil}, nil] User-defined tags as string key-value pairs. Keys may not begin with `anthropic`
+        # @param tags [Hash{Symbol=>String, nil}, nil] User-defined tags as string key-value pairs.
         #
-        # @param user_profile_id [String] ID of a user profile to attach to the Workspace. Every inference request through
+        # @param user_profile_id [String] ID of a user profile to attach to the Workspace.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -142,11 +142,11 @@ module Anthropic
         #
         # @overload list(after_id: nil, before_id: nil, ids: nil, include_archived: nil, include_default: nil, limit: nil, user_profile_ids: nil, request_options: {})
         #
-        # @param after_id [String] ID of the object to use as a cursor for pagination. When provided, returns the p
+        # @param after_id [String] ID of the object to use as a cursor for pagination.
         #
-        # @param before_id [String] ID of the object to use as a cursor for pagination. When provided, returns the p
+        # @param before_id [String] ID of the object to use as a cursor for pagination.
         #
-        # @param ids [Array<String>] Only the Workspaces with these IDs, at most 100. `include_archived` and
+        # @param ids [Array<String>] Only the Workspaces with these IDs, at most 100.
         #
         # @param include_archived [Boolean] Whether to include Workspaces that have been archived in the response
         #
@@ -154,7 +154,7 @@ module Anthropic
         #
         # @param limit [Integer] Number of items to return per page.
         #
-        # @param user_profile_ids [Array<String>] Only the Workspaces with one of these user profiles (`uprof_...`) attached. At m
+        # @param user_profile_ids [Array<String>] Only the Workspaces with one of these user profiles (`uprof_...`) attached.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #

@@ -43,9 +43,9 @@ module Anthropic
           #   Some parameter documentations has been truncated, see
           #   {Anthropic::Models::Beta::Organization::SpendLimitSetParams} for more details.
           #
-          #   @param amount [String, nil] Limit amount as a non-negative integer decimal string in the minor unit of the o
+          #   @param amount [String, nil] Limit amount as a non-negative integer decimal string in the minor unit of the…
           #
-          #   @param scope [Anthropic::Models::Beta::Organization::BetaSpendLimitUserScope, Anthropic::Models::Beta::Organization::BetaSpendLimitOrganizationScope, Anthropic::Models::Beta::Organization::BetaSpendLimitWorkspaceScope] What the limit applies to. Claude Enterprise organizations set `user` limits. Cl
+          #   @param scope [Anthropic::Models::Beta::Organization::BetaSpendLimitUserScope, Anthropic::Models::Beta::Organization::BetaSpendLimitOrganizationScope, Anthropic::Models::Beta::Organization::BetaSpendLimitWorkspaceScope] What the limit applies to. Claude Enterprise organizations set `user` limits.
           #
           #   @param period [Symbol, Anthropic::Models::Beta::Organization::BetaSpendLimitPeriod]
           #

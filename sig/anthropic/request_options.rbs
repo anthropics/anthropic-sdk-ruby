@@ -1,6 +1,5 @@
 module Anthropic
-  type request_opts =
-    Anthropic::RequestOptions | Anthropic::request_options | ::Hash[Symbol, top]
+  type request_opts = RequestOptions | request_options | ::Hash[Symbol, top]
 
   type request_options =
     {
@@ -10,14 +9,14 @@ module Anthropic
       extra_body: top?,
       open_telemetry: { conversation_id: String? }?,
       stream_idle_timeout: Float?,
-      middleware: Anthropic::Middleware::entry_or_array?,
+      middleware: Middleware::entry_or_array?,
       max_retries: Integer?,
       timeout: Float?,
       fallback_state: Anthropic::BetaFallbackState?
     }
 
   class RequestOptions < Anthropic::Internal::Type::BaseModel
-    def self.validate!: (Anthropic::request_opts opts) -> void
+    def self.validate!: (request_opts opts) -> void
 
     attr_accessor idempotency_key: String?
 
@@ -31,7 +30,7 @@ module Anthropic
 
     attr_accessor stream_idle_timeout: Float?
 
-    attr_accessor middleware: Anthropic::Middleware::entry_or_array?
+    attr_accessor middleware: Middleware::entry_or_array?
 
     attr_accessor max_retries: Integer?
 
@@ -39,8 +38,6 @@ module Anthropic
 
     attr_accessor fallback_state: Anthropic::BetaFallbackState?
 
-    def initialize: (
-      ?Anthropic::request_options | ::Hash[Symbol, top] values
-    ) -> void
+    def initialize: (?request_options | ::Hash[Symbol, top] values) -> void
   end
 end

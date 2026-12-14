@@ -15,9 +15,9 @@ module Anthropic
       #
       # @param files [Array<Pathname, StringIO, IO, String, Anthropic::FilePart>] Body param: Files to upload for the skill.
       #
-      # @param display_name [String, nil] Body param: Human-readable, single-line label for the Skill. Maximum 255 charact
+      # @param display_name [String, nil] Body param: Human-readable, single-line label for the Skill.
       #
-      # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+      # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
       #
       # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -25,6 +25,7 @@ module Anthropic
       # @raise [Anthropic::Models::CMEKKeyDisabledError]
       # @raise [Anthropic::Models::CMEKKeyNetworkBlockedError]
       # @raise [Anthropic::Models::OrganizationOnHoldError]
+      # @raise [Anthropic::Models::StorageQuotaExceededError]
       # @raise [Anthropic::Models::CMEKContextUnavailableError]
       #
       # @return [Anthropic::Models::Skill]
@@ -58,7 +59,7 @@ module Anthropic
       #
       # @param skill_id [String] Unique identifier for the skill.
       #
-      # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+      # @param workspace_id [String] Optional header to select the Workspace for this request.
       #
       # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -95,7 +96,7 @@ module Anthropic
       #
       # @param source [String, nil] Query param: Filter skills by source.
       #
-      # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+      # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
       #
       # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -132,7 +133,7 @@ module Anthropic
       #
       # @param skill_id [String] Unique identifier for the skill.
       #
-      # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+      # @param workspace_id [String] Optional header to select the Workspace for this request.
       #
       # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
       #

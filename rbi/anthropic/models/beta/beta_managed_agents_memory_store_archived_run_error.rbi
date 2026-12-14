@@ -6,6 +6,8 @@ module Anthropic
       Beta::BetaManagedAgentsMemoryStoreArchivedRunError
 
     module Beta
+      # @deprecated BetaManagedAgentsMemoryStoreArchivedRunError has been renamed to
+      # BetaManagedAgentsMemoryStoreArchivedRunErrorObject
       BetaManagedAgentsMemoryStoreArchivedRunError =
         Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreArchivedRunErrorObject
     end

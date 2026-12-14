@@ -4,6 +4,14 @@ module Anthropic
       class Organization
         class Plugins
           class InstallationSettings
+            def update: (
+              String target,
+              plugin_id: String,
+              installation_preference: Anthropic::Models::Beta::Organization::beta_plugin_installation_preference,
+              ?betas: ::Array[Anthropic::Models::anthropic_beta],
+              ?request_options: Anthropic::request_opts
+            ) -> Anthropic::Beta::Organization::Plugins::BetaPluginInstallationSetting
+
             def list: (
               String plugin_id,
               ?limit: Integer,
@@ -20,14 +28,6 @@ module Anthropic
               ?betas: ::Array[Anthropic::Models::anthropic_beta],
               ?request_options: Anthropic::request_opts
             ) -> Anthropic::Beta::Organization::Plugins::BetaDeletedPluginInstallationSetting
-
-            def set: (
-              String target,
-              plugin_id: String,
-              installation_preference: Anthropic::Models::Beta::Organization::Plugins::InstallationSettingSetParams::installation_preference,
-              ?betas: ::Array[Anthropic::Models::anthropic_beta],
-              ?request_options: Anthropic::request_opts
-            ) -> Anthropic::Beta::Organization::Plugins::BetaPluginInstallationSetting
 
             def initialize: (client: Anthropic::Client) -> void
           end

@@ -7,6 +7,7 @@ module Anthropic
             type beta_claude_tag_bundle_repositories =
               {
                 bundle_id: String,
+                read_only_repositories: ::Array[String],
                 repositories: ::Array[String],
                 type: :bundle_repositories
               }
@@ -14,18 +15,22 @@ module Anthropic
             class BetaClaudeTagBundleRepositories < Anthropic::Internal::Type::BaseModel
               attr_accessor bundle_id: String
 
+              attr_accessor read_only_repositories: ::Array[String]
+
               attr_accessor repositories: ::Array[String]
 
               attr_accessor type: :bundle_repositories
 
               def initialize: (
                 bundle_id: String,
+                read_only_repositories: ::Array[String],
                 repositories: ::Array[String],
                 ?type: :bundle_repositories
               ) -> void
 
               def to_hash: -> {
                 bundle_id: String,
+                read_only_repositories: ::Array[String],
                 repositories: ::Array[String],
                 type: :bundle_repositories
               }

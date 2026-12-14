@@ -30,11 +30,11 @@ module Anthropic
           #
           # @overload retrieve(directory_connector_id, organization_id: nil, betas: nil, request_options: {})
           #
-          # @param directory_connector_id [String] Path param: ID of the connector's listing in the connector directory (prefixed
+          # @param directory_connector_id [String] Path param: ID of the connector's listing in the connector directory (prefixed…
           #
-          # @param organization_id [String, nil] Query param: For a `read:compliance_org_data` or `read:org_audit` key created fo
+          # @param organization_id [String, nil] Query param: For a `read:compliance_org_data` or `read:org_audit` key created…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -101,19 +101,19 @@ module Anthropic
           #
           # @overload list(actor_ids: nil, directory_connector_ids: nil, limit: nil, organization_id: nil, page: nil, status: nil, betas: nil, request_options: {})
           #
-          # @param actor_ids [Array<String>, nil] Query param: Only the Connector Requests these members asked for (user IDs, pref
+          # @param actor_ids [Array<String>, nil] Query param: Only the Connector Requests these members asked for (user IDs…
           #
-          # @param directory_connector_ids [Array<String>, nil] Query param: Only the Connector Requests for these directory connectors (prefixe
+          # @param directory_connector_ids [Array<String>, nil] Query param: Only the Connector Requests for these directory connectors…
           #
           # @param limit [Integer] Query param: Page size; default 20, max 100.
           #
-          # @param organization_id [String, nil] Query param: For a `read:compliance_org_data` or `read:org_audit` key created fo
+          # @param organization_id [String, nil] Query param: For a `read:compliance_org_data` or `read:org_audit` key created…
           #
           # @param page [String, nil] Query param: Opaque cursor from a previous response's `next_page`.
           #
           # @param status [Array<Symbol, Anthropic::Models::Beta::Organization::BetaConnectorRequestStatus>, nil] Query param: Only Connector Requests with these statuses. Omit for all.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -196,9 +196,9 @@ module Anthropic
           #
           # @overload approve(directory_connector_id, betas: nil, request_options: {})
           #
-          # @param directory_connector_id [String] ID of the connector's listing in the connector directory (prefixed `mcpd_`), the
+          # @param directory_connector_id [String] ID of the connector's listing in the connector directory (prefixed `mcpd_`)…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -268,11 +268,11 @@ module Anthropic
           #
           # @overload deny(directory_connector_id, block: nil, betas: nil, request_options: {})
           #
-          # @param directory_connector_id [String] Path param: ID of the connector's listing in the connector directory (prefixed
+          # @param directory_connector_id [String] Path param: ID of the connector's listing in the connector directory (prefixed…
           #
-          # @param block [Boolean] Body param: Also set a Connector Request Block on the connector, so that members
+          # @param block [Boolean] Body param: Also set a Connector Request Block on the connector, so that…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #

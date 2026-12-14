@@ -78,19 +78,19 @@ module Anthropic
         #
         #   @param session_id [String]
         #
-        #   @param agent [Anthropic::Models::Beta::BetaManagedAgentsSessionAgentUpdate] Agent configuration update. Only `tools` and `mcp_servers` are updatable mid-ses
+        #   @param agent [Anthropic::Models::Beta::BetaManagedAgentsSessionAgentUpdate] Agent configuration update.
         #
-        #   @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit, nil] Enforced spend ceiling for the session. Set an object to replace the budget of a
+        #   @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit, nil] Enforced spend ceiling for the session.
         #
-        #   @param metadata [Hash{Symbol=>String, nil}, nil] Metadata patch. Set a key to a string to upsert it, or to null to delete it. Omi
+        #   @param metadata [Hash{Symbol=>String, nil}, nil] Metadata patch. Set a key to a string to upsert it, or to null to delete it.
         #
         #   @param title [String, nil] Human-readable session title.
         #
-        #   @param vault_ids [Array<String>] Vault IDs (`vlt_*`) to attach to the session. Not yet supported; requests settin
+        #   @param vault_ids [Array<String>] Vault IDs (`vlt_*`) to attach to the session.
         #
-        #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+        #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
         #
-        #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        #   @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
       end

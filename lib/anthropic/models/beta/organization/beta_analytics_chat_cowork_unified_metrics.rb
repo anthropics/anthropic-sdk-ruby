@@ -27,9 +27,9 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaAnalyticsChatCoworkUnifiedMetrics}
           #   for more details.
           #
-          #   @param chat [Anthropic::Models::Beta::Organization::BetaAnalyticsChatCoworkUnifiedChatMetrics] Chat activity recorded while members had Chat and Cowork unified turned
+          #   @param chat [Anthropic::Models::Beta::Organization::BetaAnalyticsChatCoworkUnifiedChatMetrics] Chat activity recorded while members had Chat and Cowork unified turned on.
           #
-          #   @param sessions [Anthropic::Models::Beta::Organization::BetaAnalyticsChatCoworkUnifiedSessionsMetrics] Cowork session activity recorded while members had Chat and Cowork
+          #   @param sessions [Anthropic::Models::Beta::Organization::BetaAnalyticsChatCoworkUnifiedSessionsMetrics] Cowork session activity recorded while members had Chat and Cowork unified…
         end
       end
     end

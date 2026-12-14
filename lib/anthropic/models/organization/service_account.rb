@@ -94,7 +94,7 @@ module Anthropic
         #
         #   @param name [String] Admin-chosen slug identifier.
         #
-        #   @param organization_role [Symbol, Anthropic::Models::Organization::ServiceAccount::OrganizationRole] Org-level role. A token with `org:admin` scope can do only what the service acco
+        #   @param organization_role [Symbol, Anthropic::Models::Organization::ServiceAccount::OrganizationRole] Org-level role.
         #
         #   @param updated_at [Time] When this service account was last updated.
         #

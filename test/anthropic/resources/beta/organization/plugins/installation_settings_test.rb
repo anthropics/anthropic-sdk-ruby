@@ -3,6 +3,31 @@
 require_relative "../../../../test_helper"
 
 class Anthropic::Test::Resources::Beta::Organization::Plugins::InstallationSettingsTest < Anthropic::Test::ResourceTest
+  def test_update_required_params
+    response =
+      @anthropic.beta.organization.plugins.installation_settings.update(
+        "target",
+        plugin_id: "plugin_id",
+        installation_preference: :required,
+        request_options: {extra_query: {beta: "true"}}
+      )
+
+    assert_pattern do
+      response => Anthropic::Beta::Organization::Plugins::BetaPluginInstallationSetting
+    end
+
+    assert_pattern do
+      response => {
+        created_at: Time,
+        installation_preference: Anthropic::Beta::Organization::BetaPluginInstallationPreference,
+        plugin_id: String,
+        target: Anthropic::Beta::Organization::BetaPluginInstallationTarget,
+        type: Symbol,
+        updated_at: Time
+      }
+    end
+  end
+
   def test_list
     response =
       @anthropic.beta.organization.plugins.installation_settings.list(
@@ -24,9 +49,9 @@ class Anthropic::Test::Resources::Beta::Organization::Plugins::InstallationSetti
     assert_pattern do
       row => {
         created_at: Time,
-        installation_preference: Anthropic::Beta::Organization::Plugins::BetaPluginInstallationSetting::InstallationPreference,
+        installation_preference: Anthropic::Beta::Organization::BetaPluginInstallationPreference,
         plugin_id: String,
-        target: Anthropic::Beta::Organization::Plugins::BetaPluginInstallationSetting::Target,
+        target: Anthropic::Beta::Organization::BetaPluginInstallationTarget,
         type: Symbol,
         updated_at: Time
       }
@@ -48,33 +73,8 @@ class Anthropic::Test::Resources::Beta::Organization::Plugins::InstallationSetti
     assert_pattern do
       response => {
         plugin_id: String,
-        target: Anthropic::Beta::Organization::Plugins::BetaDeletedPluginInstallationSetting::Target,
+        target: Anthropic::Beta::Organization::BetaPluginInstallationTarget,
         type: Symbol
-      }
-    end
-  end
-
-  def test_set_required_params
-    response =
-      @anthropic.beta.organization.plugins.installation_settings.set(
-        "target",
-        plugin_id: "plugin_id",
-        installation_preference: :required,
-        request_options: {extra_query: {beta: "true"}}
-      )
-
-    assert_pattern do
-      response => Anthropic::Beta::Organization::Plugins::BetaPluginInstallationSetting
-    end
-
-    assert_pattern do
-      response => {
-        created_at: Time,
-        installation_preference: Anthropic::Beta::Organization::Plugins::BetaPluginInstallationSetting::InstallationPreference,
-        plugin_id: String,
-        target: Anthropic::Beta::Organization::Plugins::BetaPluginInstallationSetting::Target,
-        type: Symbol,
-        updated_at: Time
       }
     end
   end

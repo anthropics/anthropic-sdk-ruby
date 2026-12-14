@@ -1,0 +1,18 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_spend_limit_auto_raise_reverts_to_inherited =
+          { type: :inherited }
+
+        class BetaSpendLimitAutoRaiseRevertsToInherited < Anthropic::Internal::Type::BaseModel
+          attr_accessor type: :inherited
+
+          def initialize: (?type: :inherited) -> void
+
+          def to_hash: -> { type: :inherited }
+        end
+      end
+    end
+  end
+end

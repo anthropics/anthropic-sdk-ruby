@@ -57,15 +57,15 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaDirectoryConnector} for more
           #   details.
           #
-          #   @param id [String] Tagged ID of the directory listing (`mcpd_` prefix). The same for every organiza
+          #   @param id [String] Tagged ID of the directory listing (`mcpd_` prefix).
           #
-          #   @param description [String, nil] The listing's one-line description; null when the listing gives none, or once de
+          #   @param description [String, nil] The listing's one-line description; null when the listing gives none, or once…
           #
-          #   @param directory_url [String, nil] The listing's page in the connector directory on claude.ai; null when the listin
+          #   @param directory_url [String, nil] The listing's page in the connector directory on claude.ai; null when the…
           #
-          #   @param name [String, nil] The listing's display name as members see it; when the directory no longer lists
+          #   @param name [String, nil] The listing's display name as members see it; when the directory no longer…
           #
-          #   @param url [String, nil] The origin (scheme://host[:port]) of the server's URL, never its path or query;
+          #   @param url [String, nil] The origin (scheme://host[:port]) of the server's URL, never its path or query…
           #
           #   @param type [Symbol, :directory_connector] Object type. Always `directory_connector`.
         end

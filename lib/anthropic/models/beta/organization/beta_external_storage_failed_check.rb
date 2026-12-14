@@ -37,11 +37,11 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaExternalStorageFailedCheck} for more
           #   details.
           #
-          #   @param check [Symbol, Anthropic::Models::Beta::Organization::BetaExternalStorageFailedCheck::Check] Name of the check that failed, such as `versioning`, for code to branch on. New
+          #   @param check [Symbol, Anthropic::Models::Beta::Organization::BetaExternalStorageFailedCheck::Check] Name of the check that failed, such as `versioning`, for code to branch on.
           #
           #   @param message [String] What failed and how to fix it, in plain words.
           #
-          #   @param role [Symbol, Anthropic::Models::Beta::Organization::BetaExternalStorageFailedCheck::Role, nil] The part of your access grant that the check is about, such as `ingest`: on AWS,
+          #   @param role [Symbol, Anthropic::Models::Beta::Organization::BetaExternalStorageFailedCheck::Role, nil] The part of your access grant that the check is about, such as `ingest`: on…
 
           # Name of the check that failed, such as `versioning`, for code to branch on. New
           # names may be added; `other` is a check this API does not name. The value is a

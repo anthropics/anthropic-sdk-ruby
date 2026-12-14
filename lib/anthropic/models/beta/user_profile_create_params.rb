@@ -82,19 +82,19 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::UserProfileCreateParams} for more details.
         #
-        #   @param access_type [Symbol, Anthropic::Models::Beta::UserProfileCreateParams::AccessType] How the platform uses the API for this entity. `application` (default): the prof
+        #   @param access_type [Symbol, Anthropic::Models::Beta::UserProfileCreateParams::AccessType] How the platform uses the API for this entity.
         #
-        #   @param external_user_details [Anthropic::Models::Beta::BetaUserProfileExternalUserDetailsParams] Details about the entity this profile represents, as the platform states them. E
+        #   @param external_user_details [Anthropic::Models::Beta::BetaUserProfileExternalUserDetailsParams] Details about the entity this profile represents, as the platform states them.
         #
-        #   @param metadata [Hash{Symbol=>String}] Free-form key-value data to attach to this user profile. Maximum 16 keys, with k
+        #   @param metadata [Hash{Symbol=>String}] Free-form key-value data to attach to this user profile.
         #
-        #   @param name [String, nil] Optional for all profiles. Real-world name of the entity this profile represents
+        #   @param name [String, nil] Optional for all profiles.
         #
-        #   @param policy_attestations [Hash{Symbol=>Anthropic::Models::Beta::BetaUserProfilePolicyAttestationListMatch, Anthropic::Models::Beta::BetaUserProfilePolicyAttestationDefinition, nil}] Policy attestations to record on the new profile, keyed by attestation key (for
+        #   @param policy_attestations [Hash{Symbol=>Anthropic::Models::Beta::BetaUserProfilePolicyAttestationListMatch, Anthropic::Models::Beta::BetaUserProfilePolicyAttestationDefinition, nil}] Policy attestations to record on the new profile, keyed by attestation key (for…
         #
         #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
         #
-        #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        #   @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
 

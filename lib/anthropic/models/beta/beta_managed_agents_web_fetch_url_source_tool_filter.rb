@@ -47,7 +47,7 @@ module Anthropic
         #
         # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
         #
-        #   @option args [Array<Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceToolReference>] :tools The tools whose results contribute. Between 1 and 128 entries, each with a diffe
+        #   @option args [Array<Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceToolReference>] :tools The tools whose results contribute.
         #
         # @raise [ArgumentError]
         # @return [Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceAll, Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceNone, Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceOnly, Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceExcept]

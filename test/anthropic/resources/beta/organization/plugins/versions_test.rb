@@ -23,12 +23,12 @@ class Anthropic::Test::Resources::Beta::Organization::Plugins::VersionsTest < An
         ]) | nil,
         content_scan: Anthropic::Beta::Organization::BetaPluginContentScan | nil,
         created_at: Time,
-        created_by: Anthropic::Beta::Organization::Plugins::BetaPluginVersion::CreatedBy | nil,
+        created_by: Anthropic::Beta::Organization::BetaPluginActor | nil,
         description: String | nil,
         display_name: String | nil,
         manifest_version: String | nil,
         plugin_id: String,
-        reach: Anthropic::Beta::Organization::Plugins::BetaPluginVersion::Reach | nil,
+        reach: Anthropic::Beta::Organization::BetaPluginReach | nil,
         release_notes: String | nil,
         type: Symbol
       }
@@ -55,12 +55,12 @@ class Anthropic::Test::Resources::Beta::Organization::Plugins::VersionsTest < An
         ]) | nil,
         content_scan: Anthropic::Beta::Organization::BetaPluginContentScan | nil,
         created_at: Time,
-        created_by: Anthropic::Beta::Organization::Plugins::BetaPluginVersion::CreatedBy | nil,
+        created_by: Anthropic::Beta::Organization::BetaPluginActor | nil,
         description: String | nil,
         display_name: String | nil,
         manifest_version: String | nil,
         plugin_id: String,
-        reach: Anthropic::Beta::Organization::Plugins::BetaPluginVersion::Reach | nil,
+        reach: Anthropic::Beta::Organization::BetaPluginReach | nil,
         release_notes: String | nil,
         type: Symbol
       }
@@ -93,12 +93,12 @@ class Anthropic::Test::Resources::Beta::Organization::Plugins::VersionsTest < An
         ]) | nil,
         content_scan: Anthropic::Beta::Organization::BetaPluginContentScan | nil,
         created_at: Time,
-        created_by: Anthropic::Beta::Organization::Plugins::BetaPluginVersion::CreatedBy | nil,
+        created_by: Anthropic::Beta::Organization::BetaPluginActor | nil,
         description: String | nil,
         display_name: String | nil,
         manifest_version: String | nil,
         plugin_id: String,
-        reach: Anthropic::Beta::Organization::Plugins::BetaPluginVersion::Reach | nil,
+        reach: Anthropic::Beta::Organization::BetaPluginReach | nil,
         release_notes: String | nil,
         type: Symbol
       }

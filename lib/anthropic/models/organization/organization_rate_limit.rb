@@ -46,13 +46,13 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Organization::OrganizationRateLimit} for more details.
         #
-        #   @param id [String] Identifier of this rate-limit entry. It is stable within the organization and di
+        #   @param id [String] Identifier of this rate-limit entry.
         #
         #   @param group [Anthropic::Models::Organization::OrganizationRateLimitModelGroup, Anthropic::Models::Organization::OrganizationRateLimitBatchGroup, Anthropic::Models::Organization::OrganizationRateLimitTokenCountGroup, Anthropic::Models::Organization::OrganizationRateLimitFilesGroup, Anthropic::Models::Organization::OrganizationRateLimitSkillsGroup, Anthropic::Models::Organization::OrganizationRateLimitWebSearchGroup] The rate-limit group this entry's limits apply to.
         #
         #   @param limits [Array<Anthropic::Models::Organization::OrganizationRateLimitValue>] The limiter values that apply to this group.
         #
-        #   @param models [Array<String>, nil] Model names this entry's limits apply to, including aliases. `null` when
+        #   @param models [Array<String>, nil] Model names this entry's limits apply to, including aliases.
         #
         #   @param type [Symbol, :rate_limit] Object type. Always `rate_limit` for organization rate-limit entries.
 
@@ -104,9 +104,9 @@ module Anthropic
           #
           # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
           #
-          #   @option args [String] :id Opaque identifier of the rate-limit group (for example,
+          #   @option args [String] :id Opaque identifier of the rate-limit group (for example…
           #
-          #   @option args [String] :display_name Human-readable name of the model group (for example, `Claude Sonnet 4.x`). For d
+          #   @option args [String] :display_name Human-readable name of the model group (for example, `Claude Sonnet 4.x`).
           #
           # @raise [ArgumentError]
           # @return [Anthropic::Models::Organization::OrganizationRateLimitModelGroup, Anthropic::Models::Organization::OrganizationRateLimitBatchGroup, Anthropic::Models::Organization::OrganizationRateLimitTokenCountGroup, Anthropic::Models::Organization::OrganizationRateLimitFilesGroup, Anthropic::Models::Organization::OrganizationRateLimitSkillsGroup, Anthropic::Models::Organization::OrganizationRateLimitWebSearchGroup]

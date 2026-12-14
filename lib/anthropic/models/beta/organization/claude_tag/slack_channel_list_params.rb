@@ -58,17 +58,17 @@ module Anthropic
             #   {Anthropic::Models::Beta::Organization::ClaudeTag::SlackChannelListParams} for
             #   more details.
             #
-            #   @param slack_workspace_id [String] The Slack workspace whose channels to list: Slack's identifier for it, as in the
+            #   @param slack_workspace_id [String] The Slack workspace whose channels to list: Slack's identifier for it, as in…
             #
-            #   @param include_inherited [Boolean] When `true`, `settings` holds what applies in each channel once the settings lev
+            #   @param include_inherited [Boolean] When `true`, `settings` holds what applies in each channel once the settings…
             #
             #   @param limit [Integer] Number of items to return per page, between 1 and 100. Defaults to 20.
             #
             #   @param page [String] Opaque cursor from a previous response's `next_page`.
             #
-            #   @param slack_channel_id [String] Slack's identifier for one channel of that workspace, as in the channel object's
+            #   @param slack_channel_id [String] Slack's identifier for one channel of that workspace, as in the channel…
             #
-            #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+            #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
             #
             #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
           end

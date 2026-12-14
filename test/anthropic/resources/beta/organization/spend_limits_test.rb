@@ -18,6 +18,7 @@ class Anthropic::Test::Resources::Beta::Organization::SpendLimitsTest < Anthropi
       response => {
         id: String,
         amount: String | nil,
+        auto_raise: Anthropic::Beta::Organization::BetaSpendLimitAutoRaise | nil,
         created_at: Time,
         currency: String,
         is_enabled: Anthropic::Internal::Type::Boolean,
@@ -47,6 +48,7 @@ class Anthropic::Test::Resources::Beta::Organization::SpendLimitsTest < Anthropi
       row => {
         id: String,
         amount: String | nil,
+        auto_raise: Anthropic::Beta::Organization::BetaSpendLimitAutoRaise | nil,
         created_at: Time,
         currency: String,
         is_enabled: Anthropic::Internal::Type::Boolean,
@@ -72,6 +74,7 @@ class Anthropic::Test::Resources::Beta::Organization::SpendLimitsTest < Anthropi
     assert_pattern do
       response => {
         id: String,
+        spend_limit_id: String,
         type: Symbol
       }
     end
@@ -93,6 +96,7 @@ class Anthropic::Test::Resources::Beta::Organization::SpendLimitsTest < Anthropi
       response => {
         id: String,
         amount: String | nil,
+        auto_raise: Anthropic::Beta::Organization::BetaSpendLimitAutoRaise | nil,
         created_at: Time,
         currency: String,
         is_enabled: Anthropic::Internal::Type::Boolean,

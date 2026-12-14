@@ -29,7 +29,7 @@ module Anthropic
       #
       #   @param data_retention [Boolean] Whether Anthropic must be able to retain the request's inference data.
       #
-      #   @param human_review [Boolean] Whether Anthropic personnel must be allowed to review the data retained from the
+      #   @param human_review [Boolean] Whether Anthropic personnel must be allowed to review the data retained from…
     end
   end
 end

@@ -80,7 +80,7 @@ module Anthropic
           #
           #   @param description [String] Notes about the endpoint. An empty string when none were given.
           #
-          #   @param disabled_reason [String] Why Anthropic disabled the endpoint automatically. An empty string when the endp
+          #   @param disabled_reason [String] Why Anthropic disabled the endpoint automatically.
           #
           #   @param enabled_events [Array<Symbol, Anthropic::Models::Beta::Organization::BetaOrganizationWebhookEndpoint::EnabledEvent>] The event types delivered to the endpoint.
           #

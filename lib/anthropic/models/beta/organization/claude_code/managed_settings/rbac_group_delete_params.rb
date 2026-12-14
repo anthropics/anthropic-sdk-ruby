@@ -31,7 +31,7 @@ module Anthropic
               #
               #   @param rbac_group_id [String] The RBAC Group's ID, prefixed `rbac_group_`.
               #
-              #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+              #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
               #
               #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
             end

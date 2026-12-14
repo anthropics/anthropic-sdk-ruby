@@ -45,9 +45,9 @@ module Anthropic
         #
         #   @param id [String]
         #
-        #   @param input [Anthropic::Models::Beta::BetaComputerScrollInput] Scroll the screen at the specified (x, y) pixel coordinate, or the current curso
+        #   @param input [Anthropic::Models::Beta::BetaComputerScrollInput] Scroll the screen at the specified (x, y) pixel coordinate, or the current…
         #
-        #   @param caller_ [Anthropic::Models::Beta::BetaDirectCaller, Anthropic::Models::Beta::BetaServerToolCaller, Anthropic::Models::Beta::BetaServerToolCaller20260120] Which party invoked the tool call: the model directly, or a server tool on its b
+        #   @param caller_ [Anthropic::Models::Beta::BetaDirectCaller, Anthropic::Models::Beta::BetaServerToolCaller, Anthropic::Models::Beta::BetaServerToolCaller20260120] Which party invoked the tool call: the model directly, or a server tool on its…
         #
         #   @param name [Symbol, :scroll]
         #

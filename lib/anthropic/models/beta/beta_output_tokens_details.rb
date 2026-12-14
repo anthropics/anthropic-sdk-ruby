@@ -21,7 +21,7 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaOutputTokensDetails} for more details.
         #
-        #   @param thinking_tokens [Integer] Number of output tokens the model generated as internal reasoning, including
+        #   @param thinking_tokens [Integer] Number of output tokens the model generated as internal reasoning, including…
       end
     end
 

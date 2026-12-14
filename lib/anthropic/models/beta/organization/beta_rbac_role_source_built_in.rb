@@ -17,7 +17,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaRBACRoleSourceBuiltIn} for more
           #   details.
           #
-          #   @param type [Symbol, :built_in] Anthropic provisions the RBAC Role, and the organization's administrators cannot
+          #   @param type [Symbol, :built_in] Anthropic provisions the RBAC Role, and the organization's administrators…
         end
       end
     end

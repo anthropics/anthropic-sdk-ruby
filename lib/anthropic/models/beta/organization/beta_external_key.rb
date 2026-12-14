@@ -75,9 +75,9 @@ module Anthropic
           #   Some parameter documentations has been truncated, see
           #   {Anthropic::Models::Beta::Organization::BetaExternalKey} for more details.
           #
-          #   @param id [String] Identifier of the external key config: a tagged ID prefixed `ekey_`, or, on Clau
+          #   @param id [String] Identifier of the external key config: a tagged ID prefixed `ekey_`, or, on…
           #
-          #   @param attachment [Anthropic::Models::Beta::Organization::BetaExternalKeyAttachedAttachment, Anthropic::Models::Beta::Organization::BetaExternalKeyUnattachedAttachment] Whether any workspace uses this config to encrypt its data — counting live and a
+          #   @param attachment [Anthropic::Models::Beta::Organization::BetaExternalKeyAttachedAttachment, Anthropic::Models::Beta::Organization::BetaExternalKeyUnattachedAttachment] Whether any workspace uses this config to encrypt its data — counting live and…
           #
           #   @param created_at [Time]
           #
@@ -89,7 +89,7 @@ module Anthropic
           #
           #   @param updated_at [Time]
           #
-          #   @param user_profile_id [String, nil] ID of the user profile the key is bound to, or null if the key is not bound to o
+          #   @param user_profile_id [String, nil] ID of the user profile the key is bound to, or null if the key is not bound to…
           #
           #   @param type [Symbol, :external_key]
 
@@ -181,7 +181,7 @@ module Anthropic
             #
             # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
             #
-            #   @option args [String] :kms_arn Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected,
+            #   @option args [String] :kms_arn Full ARN of the AWS KMS key.
             #
             #   @option args [String, nil] :region AWS region. Derived from `kms_arn` if omitted.
             #
@@ -191,9 +191,9 @@ module Anthropic
             #
             #   @option args [String] :tenant_id Azure AD tenant ID.
             #
-            #   @option args [String] :vault_uri Key Vault data-plane URI — `https://{vault-name}.vault.azure.net` or
+            #   @option args [String] :vault_uri Key Vault data-plane URI — `https://{vault-name}.vault.azure.net` or…
             #
-            #   @option args [String, nil] :client_id Azure AD application (client) ID. Omit to use Anthropic's multitenant app. Provi
+            #   @option args [String, nil] :client_id Azure AD application (client) ID. Omit to use Anthropic's multitenant app.
             #
             # @raise [ArgumentError]
             # @return [Anthropic::Models::Beta::Organization::BetaAWSExternalKeyConfig, Anthropic::Models::Beta::Organization::BetaGCPExternalKeyConfig, Anthropic::Models::Beta::Organization::BetaAzureExternalKeyConfig]

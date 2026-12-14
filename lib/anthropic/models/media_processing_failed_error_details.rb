@@ -26,7 +26,7 @@ module Anthropic
       #   Some parameter documentations has been truncated, see
       #   {Anthropic::Models::MediaProcessingFailedErrorDetails} for more details.
       #
-      #   @param paths [Array<String>] The position of every image or document block you sent that failed with this cod
+      #   @param paths [Array<String>] The position of every image or document block you sent that failed with this…
       #
       #   @param error_code [Symbol, :media_processing_failed]
     end

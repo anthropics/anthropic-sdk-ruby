@@ -33,9 +33,9 @@ module Anthropic
             #   {Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewCreateMessageContent}
             #   for more details.
             #
-            #   @param request [Hash{Symbol=>Object}] The `POST /v1/messages` request body, without thinking blocks or unpublished fie
+            #   @param request [Hash{Symbol=>Object}] The `POST /v1/messages` request body, without thinking blocks or unpublished…
             #
-            #   @param response [Anthropic::Models::Beta::BetaMessage, nil] The model's `Message`, without thinking blocks or unpublished fields. Null when
+            #   @param response [Anthropic::Models::Beta::BetaMessage, nil] The model's `Message`, without thinking blocks or unpublished fields.
             #
             #   @param type [Symbol, :create_message]
           end

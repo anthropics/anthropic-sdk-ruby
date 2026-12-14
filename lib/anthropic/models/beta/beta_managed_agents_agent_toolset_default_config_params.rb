@@ -29,9 +29,9 @@ module Anthropic
         #   {Anthropic::Models::Beta::BetaManagedAgentsAgentToolsetDefaultConfigParams} for
         #   more details.
         #
-        #   @param enabled [Boolean, nil] Whether tools are enabled and available to Claude by default. Defaults to true i
+        #   @param enabled [Boolean, nil] Whether tools are enabled and available to Claude by default.
         #
-        #   @param permission_policy [Anthropic::Models::Beta::BetaManagedAgentsAlwaysAllowPolicy, Anthropic::Models::Beta::BetaManagedAgentsAlwaysAskPolicy, Anthropic::Models::Beta::BetaManagedAgentsAutoPolicy, nil] Default permission policy for tools. Controls whether tool calls are auto-approv
+        #   @param permission_policy [Anthropic::Models::Beta::BetaManagedAgentsAlwaysAllowPolicy, Anthropic::Models::Beta::BetaManagedAgentsAlwaysAskPolicy, Anthropic::Models::Beta::BetaManagedAgentsAutoPolicy, nil] Default permission policy for tools.
 
         # Default permission policy for tools. Controls whether tool calls are
         # auto-approved or require confirmation.

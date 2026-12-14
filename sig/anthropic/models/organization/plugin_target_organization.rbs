@@ -1,0 +1,17 @@
+module Anthropic
+  module Models
+    class PluginTargetOrganization = Organization::PluginTargetOrganization
+
+    module Organization
+      type plugin_target_organization = { type: :organization }
+
+      class PluginTargetOrganization < Anthropic::Internal::Type::BaseModel
+        attr_accessor type: :organization
+
+        def initialize: (?type: :organization) -> void
+
+        def to_hash: -> { type: :organization }
+      end
+    end
+  end
+end

@@ -25,7 +25,7 @@ module Anthropic
         #   {Anthropic::Models::Organization::AnalyticsSkillOfficeProductMetrics} for more
         #   details.
         #
-        #   @param distinct_session_skill_used_count [Integer, nil] Number of distinct Office Agent sessions in which the skill was used. A skill co
+        #   @param distinct_session_skill_used_count [Integer, nil] Number of distinct Office Agent sessions in which the skill was used.
       end
     end
   end

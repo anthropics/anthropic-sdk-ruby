@@ -37,11 +37,11 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Organization::DataResidencyCreateConfig} for more details.
         #
-        #   @param allowed_inference_geos [Symbol, :unrestricted, Array<Symbol, Anthropic::Models::Organization::AllowedInferenceGeo>, nil] Permitted inference geo values. Defaults to 'unrestricted' if omitted, which all
+        #   @param allowed_inference_geos [Symbol, :unrestricted, Array<Symbol, Anthropic::Models::Organization::AllowedInferenceGeo>, nil] Permitted inference geo values.
         #
-        #   @param default_inference_geo [Symbol, Anthropic::Models::Organization::DataResidencyCreateConfig::DefaultInferenceGeo, nil] Default inference geo applied when requests omit the parameter. Defaults to 'glo
+        #   @param default_inference_geo [Symbol, Anthropic::Models::Organization::DataResidencyCreateConfig::DefaultInferenceGeo, nil] Default inference geo applied when requests omit the parameter.
         #
-        #   @param workspace_geo [Symbol, Anthropic::Models::Organization::DataResidencyCreateConfig::WorkspaceGeo, nil] Geographic region for workspace data storage. Immutable after creation. Defaults
+        #   @param workspace_geo [Symbol, Anthropic::Models::Organization::DataResidencyCreateConfig::WorkspaceGeo, nil] Geographic region for workspace data storage. Immutable after creation.
 
         # Permitted inference geo values. Defaults to 'unrestricted' if omitted, which
         # allows all geos. Use the string 'unrestricted' to allow all geos, or a list of

@@ -78,6 +78,7 @@ module Anthropic
       GEN_AI_USAGE_OUTPUT_TOKENS = "gen_ai.usage.output_tokens"
       GEN_AI_USAGE_REASONING_OUTPUT_TOKENS = "gen_ai.usage.reasoning.output_tokens"
       ANTHROPIC_MESSAGE_STOP_REASON = "anthropic.message.stop_reason"
+      ANTHROPIC_MESSAGE_STOP_DETAILS_CATEGORY = "anthropic.message.stop_details.category"
       ANTHROPIC_MESSAGE_COUNT_TOKENS_INPUT_TOKENS = "anthropic.message.count_tokens.input_tokens"
       ANTHROPIC_SESSION_ENVIRONMENT_ID = "anthropic.session.environment.id"
       GEN_AI_AGENT_NAME = "gen_ai.agent.name"
@@ -120,6 +121,7 @@ module Anthropic
         ORGANIZATION_API_KEYS_RETRIEVE = "anthropic.organization.api_keys.retrieve"
         ORGANIZATION_API_KEYS_UPDATE = "anthropic.organization.api_keys.update"
         ORGANIZATION_API_KEYS_LIST = "anthropic.organization.api_keys.list"
+        ORGANIZATION_API_KEYS_DELETE = "anthropic.organization.api_keys.delete"
         ORGANIZATION_EXTERNAL_KEYS_CREATE = "anthropic.organization.external_keys.create"
         ORGANIZATION_EXTERNAL_KEYS_RETRIEVE = "anthropic.organization.external_keys.retrieve"
         ORGANIZATION_EXTERNAL_KEYS_UPDATE = "anthropic.organization.external_keys.update"
@@ -214,6 +216,29 @@ module Anthropic
         ORGANIZATION_RBAC_ROLES_RETRIEVE = "anthropic.organization.rbac_roles.retrieve"
         ORGANIZATION_RBAC_ROLES_LIST = "anthropic.organization.rbac_roles.list"
         ORGANIZATION_RBAC_ROLES_PERMISSIONS_LIST = "anthropic.organization.rbac_roles.permissions.list"
+        ORGANIZATION_PLUGINS_CREATE = "anthropic.organization.plugins.create"
+        ORGANIZATION_PLUGINS_RETRIEVE = "anthropic.organization.plugins.retrieve"
+        ORGANIZATION_PLUGINS_UPDATE = "anthropic.organization.plugins.update"
+        ORGANIZATION_PLUGINS_LIST = "anthropic.organization.plugins.list"
+        ORGANIZATION_PLUGINS_DELETE = "anthropic.organization.plugins.delete"
+        ORGANIZATION_PLUGINS_VERSIONS_CREATE = "anthropic.organization.plugins.versions.create"
+        ORGANIZATION_PLUGINS_VERSIONS_RETRIEVE = "anthropic.organization.plugins.versions.retrieve"
+        ORGANIZATION_PLUGINS_VERSIONS_LIST = "anthropic.organization.plugins.versions.list"
+        ORGANIZATION_PLUGINS_VERSIONS_DOWNLOAD = "anthropic.organization.plugins.versions.download"
+        ORGANIZATION_PLUGINS_INSTALLATION_SETTINGS_UPDATE =
+          "anthropic.organization.plugins.installation_settings.update"
+        ORGANIZATION_PLUGINS_INSTALLATION_SETTINGS_LIST =
+          "anthropic.organization.plugins.installation_settings.list"
+        ORGANIZATION_PLUGINS_INSTALLATION_SETTINGS_REMOVE =
+          "anthropic.organization.plugins.installation_settings.remove"
+        ORGANIZATION_PLUGINS_SHARES_LIST = "anthropic.organization.plugins.shares.list"
+        ORGANIZATION_PLUGIN_MARKETPLACES_RETRIEVE = "anthropic.organization.plugin_marketplaces.retrieve"
+        ORGANIZATION_PLUGIN_MARKETPLACES_UPDATE = "anthropic.organization.plugin_marketplaces.update"
+        ORGANIZATION_PLUGIN_MARKETPLACES_LIST = "anthropic.organization.plugin_marketplaces.list"
+        ORGANIZATION_PLUGIN_MARKETPLACES_VALIDATE_ARCHIVE =
+          "anthropic.organization.plugin_marketplaces.validate_archive"
+        ORGANIZATION_PLUGIN_MARKETPLACES_VALIDATE_REPOSITORY =
+          "anthropic.organization.plugin_marketplaces.validate_repository"
         AGENTS_CREATE = "anthropic.agents.create"
         AGENTS_RETRIEVE = "anthropic.agents.retrieve"
         AGENTS_UPDATE = "anthropic.agents.update"
@@ -345,29 +370,6 @@ module Anthropic
         ORGANIZATION_SPEND_LIMITS_LIST = "anthropic.organization.spend_limits.list"
         ORGANIZATION_SPEND_LIMITS_DELETE = "anthropic.organization.spend_limits.delete"
         ORGANIZATION_SPEND_LIMITS_SET = "anthropic.organization.spend_limits.set"
-        ORGANIZATION_PLUGINS_CREATE = "anthropic.organization.plugins.create"
-        ORGANIZATION_PLUGINS_RETRIEVE = "anthropic.organization.plugins.retrieve"
-        ORGANIZATION_PLUGINS_UPDATE = "anthropic.organization.plugins.update"
-        ORGANIZATION_PLUGINS_LIST = "anthropic.organization.plugins.list"
-        ORGANIZATION_PLUGINS_DELETE = "anthropic.organization.plugins.delete"
-        ORGANIZATION_PLUGINS_VERSIONS_CREATE = "anthropic.organization.plugins.versions.create"
-        ORGANIZATION_PLUGINS_VERSIONS_RETRIEVE = "anthropic.organization.plugins.versions.retrieve"
-        ORGANIZATION_PLUGINS_VERSIONS_LIST = "anthropic.organization.plugins.versions.list"
-        ORGANIZATION_PLUGINS_VERSIONS_DOWNLOAD = "anthropic.organization.plugins.versions.download"
-        ORGANIZATION_PLUGINS_INSTALLATION_SETTINGS_LIST =
-          "anthropic.organization.plugins.installation_settings.list"
-        ORGANIZATION_PLUGINS_INSTALLATION_SETTINGS_REMOVE =
-          "anthropic.organization.plugins.installation_settings.remove"
-        ORGANIZATION_PLUGINS_INSTALLATION_SETTINGS_SET =
-          "anthropic.organization.plugins.installation_settings.set"
-        ORGANIZATION_PLUGINS_SHARES_LIST = "anthropic.organization.plugins.shares.list"
-        ORGANIZATION_PLUGIN_MARKETPLACES_RETRIEVE = "anthropic.organization.plugin_marketplaces.retrieve"
-        ORGANIZATION_PLUGIN_MARKETPLACES_UPDATE = "anthropic.organization.plugin_marketplaces.update"
-        ORGANIZATION_PLUGIN_MARKETPLACES_LIST = "anthropic.organization.plugin_marketplaces.list"
-        ORGANIZATION_PLUGIN_MARKETPLACES_VALIDATE_ARCHIVE =
-          "anthropic.organization.plugin_marketplaces.validate_archive"
-        ORGANIZATION_PLUGIN_MARKETPLACES_VALIDATE_REPOSITORY =
-          "anthropic.organization.plugin_marketplaces.validate_repository"
         ORGANIZATION_CONNECTORS_RETRIEVE = "anthropic.organization.connectors.retrieve"
         ORGANIZATION_CONNECTORS_LIST = "anthropic.organization.connectors.list"
         ORGANIZATION_CONNECTORS_RBAC_ROLES_LIST = "anthropic.organization.connectors.rbac_roles.list"
@@ -541,7 +543,8 @@ module Anthropic
                 [:usage, :output_tokens_details, :thinking_tokens],
                 :integer
               ],
-              ANTHROPIC_MESSAGE_STOP_REASON => [[:stop_reason], :string]
+              ANTHROPIC_MESSAGE_STOP_REASON => [[:stop_reason], :string],
+              ANTHROPIC_MESSAGE_STOP_DETAILS_CATEGORY => [[:stop_details, :category], :string]
             }
           },
           SpanName::MESSAGES_COUNT_TOKENS => {
@@ -1227,7 +1230,8 @@ module Anthropic
           in Anthropic::Errors::APIConnectionError
             "connection_error"
           in Anthropic::Errors::APIError if error.status
-            type = Anthropic::Internal::Util.dig(error.body, [:error, :type])
+            path = [:error, :type]
+            type = Internal::Util.dig(error.body, path)
             type.is_a?(String) ? type : error.status.to_s
           else
             "client_error"

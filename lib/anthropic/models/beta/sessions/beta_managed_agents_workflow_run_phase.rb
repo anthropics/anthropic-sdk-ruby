@@ -33,7 +33,7 @@ module Anthropic
           #
           #   @param id [String] Unique identifier for the phase.
           #
-          #   @param description [String, nil] Description that the agent gave the phase, passed on as written, or `null` if it
+          #   @param description [String, nil] Description that the agent gave the phase, passed on as written, or `null` if…
           #
           #   @param name [String] Name that the agent gave the phase, passed on as written.
         end

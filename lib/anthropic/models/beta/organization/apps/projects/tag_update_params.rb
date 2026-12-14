@@ -40,11 +40,11 @@ module Anthropic
               #   {Anthropic::Models::Beta::Organization::Apps::Projects::TagUpdateParams} for
               #   more details.
               #
-              #   @param claude_project_id [String] ID of the project. Treat it as an opaque string. These endpoints don't list proj
+              #   @param claude_project_id [String] ID of the project. Treat it as an opaque string.
               #
-              #   @param tags [Hash{Symbol=>String, nil}] Changes to merge into the project's tags, at most 64 tag keys. Each name must ma
+              #   @param tags [Hash{Symbol=>String, nil}] Changes to merge into the project's tags, at most 64 tag keys.
               #
-              #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-project-tags-2026-10-09` in thi
+              #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-project-tags-2026-10-09` in…
               #
               #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
             end

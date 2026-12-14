@@ -37,9 +37,9 @@ module Anthropic
             #
             #   @param bundle_id [String] The Bundle's identifier, starting with `capp_`.
             #
-            #   @param instructions [String, nil] Instructions for Claude, up to 10,000 bytes (UTF-8), added to the instructions o
+            #   @param instructions [String, nil] Instructions for Claude, up to 10,000 bytes (UTF-8), added to the instructions…
             #
-            #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+            #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
             #
             #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
           end

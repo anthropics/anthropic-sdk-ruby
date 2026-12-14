@@ -20,7 +20,7 @@ module Anthropic
           #
           # @param user_profile_id [String, nil] Body param: The user profile to bind the storage to. It can't be changed later.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send `efs-2026-10-01` in t
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send `efs-2026-10-01` in…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -61,7 +61,7 @@ module Anthropic
           #
           # @overload retrieve(external_storage_id, betas: nil, request_options: {})
           #
-          # @param external_storage_id [String] The External Storage ID, which starts with `estrg_`. Through Claude Platform on
+          # @param external_storage_id [String] The External Storage ID, which starts with `estrg_`.
           #
           # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `efs-2026-10-01` in this header.
           #
@@ -99,11 +99,11 @@ module Anthropic
           #
           # @overload update(external_storage_id, display_name:, betas: nil, request_options: {})
           #
-          # @param external_storage_id [String] Path param: The External Storage ID, which starts with `estrg_`. Through Claude
+          # @param external_storage_id [String] Path param: The External Storage ID, which starts with `estrg_`.
           #
           # @param display_name [String, nil] Body param: Human-friendly display name; null clears it.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send `efs-2026-10-01` in t
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send `efs-2026-10-01` in…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -146,9 +146,9 @@ module Anthropic
           #
           # @param page [String, nil] Query param: Opaque cursor from a previous response's `next_page`.
           #
-          # @param user_profile_ids [Array<String>, nil] Query param: Returns only External Storage bound to one of these user profile ID
+          # @param user_profile_ids [Array<String>, nil] Query param: Returns only External Storage bound to one of these user profile…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send `efs-2026-10-01` in t
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send `efs-2026-10-01` in…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -187,7 +187,7 @@ module Anthropic
           #
           # @overload delete(external_storage_id, betas: nil, request_options: {})
           #
-          # @param external_storage_id [String] The External Storage ID, which starts with `estrg_`. Through Claude Platform on
+          # @param external_storage_id [String] The External Storage ID, which starts with `estrg_`.
           #
           # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `efs-2026-10-01` in this header.
           #
@@ -229,7 +229,7 @@ module Anthropic
           #
           # @overload activate(external_storage_id, betas: nil, request_options: {})
           #
-          # @param external_storage_id [String] The External Storage ID, which starts with `estrg_`. Through Claude Platform on
+          # @param external_storage_id [String] The External Storage ID, which starts with `estrg_`.
           #
           # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `efs-2026-10-01` in this header.
           #

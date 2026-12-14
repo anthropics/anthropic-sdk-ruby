@@ -19,9 +19,9 @@ module Anthropic
           #
           # @param session_id [String] Path param
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -61,13 +61,13 @@ module Anthropic
           #
           # @param limit [Integer] Query param: Maximum results per page. Defaults to 1000.
           #
-          # @param page [String] Query param: Opaque pagination cursor from a previous response's `next_page`. Fo
+          # @param page [String] Query param: Opaque pagination cursor from a previous response's `next_page`.
           #
           # @param statuses [Array<Symbol, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionThreadStatus>] Query param: Return only threads that have one of these statuses.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -107,9 +107,9 @@ module Anthropic
           #
           # @param session_id [String] Path param
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #

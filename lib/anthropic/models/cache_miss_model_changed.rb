@@ -26,7 +26,7 @@ module Anthropic
       #   Some parameter documentations has been truncated, see
       #   {Anthropic::Models::CacheMissModelChanged} for more details.
       #
-      #   @param cache_missed_input_tokens [Integer] Approximate number of input tokens that would have been read from cache had the
+      #   @param cache_missed_input_tokens [Integer] Approximate number of input tokens that would have been read from cache had the…
       #
       #   @param type [Symbol, :model_changed]
     end

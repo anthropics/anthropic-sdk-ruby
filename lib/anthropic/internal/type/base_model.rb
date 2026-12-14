@@ -57,9 +57,9 @@ module Anthropic
             type_fn, info =
               case type_info
               in Proc | Anthropic::Internal::Type::Converter | Class
-                [Anthropic::Internal::Type::Converter.type_info({**spec, union: type_info}), spec]
+                [Internal::Type::Converter.type_info({**spec, union: type_info}), spec]
               in Hash
-                [Anthropic::Internal::Type::Converter.type_info(type_info), type_info]
+                [Internal::Type::Converter.type_info(type_info), type_info]
               end
             meta = Anthropic::Internal::Type::Converter.meta_info(type_info, spec)
 
@@ -67,7 +67,7 @@ module Anthropic
             api_name = info.fetch(:api_name, name_sym)
             nilable = info.fetch(:nil?, false)
             sensitive = info.fetch(:sensitive, false)
-            const = required && !nilable ? info.fetch(:const, Anthropic::Internal::OMIT) : Anthropic::Internal::OMIT
+            const = required && !nilable ? info.fetch(:const, Internal::OMIT) : Internal::OMIT
 
             [name_sym, setter].each { undef_method(_1) } if known_fields.key?(name_sym)
 
@@ -86,7 +86,7 @@ module Anthropic
             define_method(setter) do |value|
               target = type_fn.call
               state = Anthropic::Internal::Type::Converter.new_coerce_state(translate_names: false)
-              coerced = Anthropic::Internal::Type::Converter.coerce(target, value, state: state)
+              coerced = Internal::Type::Converter.coerce(target, value, state: state)
               status = @coerced.store(name_sym, state.fetch(:error) || true)
               stored =
                 case [target, status]
@@ -121,7 +121,7 @@ module Anthropic
                   if (nilable || !required) && value.nil?
                     nil
                   else
-                    Anthropic::Internal::Type::Converter.coerce(target, value, state: state)
+                    Internal::Type::Converter.coerce(target, value, state: state)
                   end
                 rescue StandardError => e
                   raise Anthropic::Errors::ConversionError.new(
@@ -298,7 +298,7 @@ module Anthropic
                   exactness[nilable ? :yes : :maybe] += 1
                   nil
                 else
-                  coerced = Anthropic::Internal::Type::Converter.coerce(target, item, state: state)
+                  coerced = Internal::Type::Converter.coerce(target, item, state: state)
                   case target
                   in Anthropic::Internal::Type::Converter | Symbol
                     coerced
@@ -344,7 +344,7 @@ module Anthropic
                   next
                 else
                   target = type_fn.call
-                  acc.store(api_name, Anthropic::Internal::Type::Converter.dump(target, val, state: state))
+                  acc.store(api_name, Internal::Type::Converter.dump(target, val, state: state))
                 end
               end
             end
@@ -469,14 +469,14 @@ module Anthropic
         # @param a [Object]
         #
         # @return [String]
-        def to_json(*a) = Anthropic::Internal::Type::Converter.dump(self.class, self).to_json(*a)
+        def to_json(*a) = Internal::Type::Converter.dump(self.class, self).to_json(*a)
 
         # @api public
         #
         # @param a [Object]
         #
         # @return [String]
-        def to_yaml(*a) = Anthropic::Internal::Type::Converter.dump(self.class, self).to_yaml(*a)
+        def to_yaml(*a) = Internal::Type::Converter.dump(self.class, self).to_yaml(*a)
 
         # Create a new instance of a model.
         #
@@ -507,7 +507,7 @@ module Anthropic
             deferred = fields.transform_values do |field|
               type, required, nilable = field.fetch_values(:type, :required, :nilable)
               inspected = [
-                Anthropic::Internal::Type::Converter.inspect(type, depth: depth),
+                Internal::Type::Converter.inspect(type, depth: depth),
                 !required || nilable ? "nil" : nil
               ].compact.join(" | ")
               -> { inspected }.tap { _1.define_singleton_method(:inspect) { call } }

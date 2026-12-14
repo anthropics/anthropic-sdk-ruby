@@ -21,7 +21,7 @@ module Anthropic
         #   {Anthropic::Models::Organization::AnalyticsConnectorChatCoworkUnifiedChatMetrics}
         #   for more details.
         #
-        #   @param distinct_conversation_connector_used_count [Integer, nil] Same measure as `chat_metrics.distinct_conversation_connector_used_count`, for a
+        #   @param distinct_conversation_connector_used_count [Integer, nil] Same measure as `chat_metrics.distinct_conversation_connector_used_count`, for…
       end
     end
   end

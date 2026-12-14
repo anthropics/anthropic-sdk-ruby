@@ -30,7 +30,7 @@ module Anthropic
           #
           # @overload retrieve(betas: nil, request_options: {})
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `admin-ip-allowlist-2026-10-22` in
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `admin-ip-allowlist-2026-10-22` in…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -99,11 +99,11 @@ module Anthropic
           #
           # @overload update(ip_ranges:, ip_ranges_version:, betas: nil, request_options: {})
           #
-          # @param ip_ranges [Array<String>] Body param: Every range the list should hold, each an IPv4 or IPv6 range in CIDR
+          # @param ip_ranges [Array<String>] Body param: Every range the list should hold, each an IPv4 or IPv6 range in…
           #
-          # @param ip_ranges_version [String] Body param: The `ip_ranges_version` from the read or replace this change is base
+          # @param ip_ranges_version [String] Body param: The `ip_ranges_version` from the read or replace this change is…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #

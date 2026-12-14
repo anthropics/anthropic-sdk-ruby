@@ -62,11 +62,11 @@ module Anthropic
           #
           #   @param display_name [String, nil] Human-readable name for the credential. Up to 255 characters.
           #
-          #   @param metadata [Hash{Symbol=>String}] Arbitrary key-value metadata to attach to the credential. Maximum 16 pairs, keys
+          #   @param metadata [Hash{Symbol=>String}] Arbitrary key-value metadata to attach to the credential.
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
           #
-          #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+          #   @param workspace_id [String] Optional header to select the Workspace for this request.
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
 
@@ -119,13 +119,13 @@ module Anthropic
             #
             #   @option args [Anthropic::Models::Beta::Vaults::BetaManagedAgentsMCPOAuthRefreshParams, nil] :refresh Refresh token configuration, if the credential supports token refresh.
             #
-            #   @option args [String] :token The static bearer token to send to the MCP server, such as an API key or persona
+            #   @option args [String] :token The static bearer token to send to the MCP server, such as an API key or…
             #
             #   @option args [Anthropic::Models::Beta::Vaults::BetaManagedAgentsUnrestrictedCredentialNetworkingParams, Anthropic::Models::Beta::Vaults::BetaManagedAgentsLimitedCredentialNetworkingParams] :networking Outbound hosts the secret value is substituted on.
             #
             #   @option args [String] :secret_name Name of the environment variable. Immutable after create.
             #
-            #   @option args [String] :secret_value The secret to substitute into the agent's outbound requests. It's write-only and
+            #   @option args [String] :secret_value The secret to substitute into the agent's outbound requests.
             #
             #   @option args [Anthropic::Models::Beta::Vaults::BetaManagedAgentsInjectionLocationParams] :injection_location Where in the outbound request the secret value may be substituted.
             #

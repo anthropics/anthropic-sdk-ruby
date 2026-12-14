@@ -54,7 +54,7 @@ module Anthropic
           #
           #   @param sent_by [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, nil] The caller that sent this event. Null when no sender was recorded.
           #
-          #   @param processed_at [Time] Timestamp when this system message was processed. Omitted while the event is que
+          #   @param processed_at [Time] Timestamp when this system message was processed.
           #
           #   @param type [Symbol, :"system.message"]
         end

@@ -36,11 +36,11 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaInferenceDataPrivacy} for more
           #   details.
           #
-          #   @param human_review [Anthropic::Models::Beta::Organization::BetaAnthropicHumanReview] The Workspace's human review setting. Human review is off only while this is
+          #   @param human_review [Anthropic::Models::Beta::Organization::BetaAnthropicHumanReview] The Workspace's human review setting.
           #
           #   @param safeguards_storage [Anthropic::Models::Beta::Organization::BetaInternalStorage, Anthropic::Models::Beta::Organization::BetaExternalStorageMember] Where the data Anthropic's safeguards systems retain for the Workspace goes.
           #
-          #   @param transcripts_storage [Anthropic::Models::Beta::Organization::BetaInternalStorage, Anthropic::Models::Beta::Organization::BetaExternalStorageMember] Where copies of the Workspace's transcripts and its cases (Anthropic's safety fi
+          #   @param transcripts_storage [Anthropic::Models::Beta::Organization::BetaInternalStorage, Anthropic::Models::Beta::Organization::BetaExternalStorageMember] Where copies of the Workspace's transcripts and its cases (Anthropic's safety…
         end
       end
     end

@@ -75,15 +75,15 @@ module Anthropic
           #
           #   @param session_id [String] Unique identifier of the session to update.
           #
-          #   @param agent [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionAgentUpdate, nil] Agent configuration update. Only `tools` and `mcp_servers` are updatable mid-ses
+          #   @param agent [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionAgentUpdate, nil] Agent configuration update.
           #
-          #   @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit, nil] Enforced spend ceiling for the session. Set an object to replace the budget of a
+          #   @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit, nil] Enforced spend ceiling for the session.
           #
-          #   @param metadata [Hash{Symbol=>String, nil}, nil] Changes to the metadata. Set a key to a string to add or replace it, or to null
+          #   @param metadata [Hash{Symbol=>String, nil}, nil] Changes to the metadata.
           #
           #   @param title [String, nil] Human-readable session title.
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
         end

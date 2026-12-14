@@ -41,13 +41,13 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaAnalyticsOfficeMetrics} for more
           #   details.
           #
-          #   @param excel [Anthropic::Models::Beta::Organization::BetaAnalyticsOfficeProductMetrics] Office Agent activity metrics for a single user on a given day within one Office
+          #   @param excel [Anthropic::Models::Beta::Organization::BetaAnalyticsOfficeProductMetrics] Office Agent activity metrics for a single user on a given day within one…
           #
-          #   @param outlook [Anthropic::Models::Beta::Organization::BetaAnalyticsOfficeProductMetrics] Office Agent activity metrics for a single user on a given day within one Office
+          #   @param outlook [Anthropic::Models::Beta::Organization::BetaAnalyticsOfficeProductMetrics] Office Agent activity metrics for a single user on a given day within one…
           #
-          #   @param powerpoint [Anthropic::Models::Beta::Organization::BetaAnalyticsOfficeProductMetrics] Office Agent activity metrics for a single user on a given day within one Office
+          #   @param powerpoint [Anthropic::Models::Beta::Organization::BetaAnalyticsOfficeProductMetrics] Office Agent activity metrics for a single user on a given day within one…
           #
-          #   @param word [Anthropic::Models::Beta::Organization::BetaAnalyticsOfficeProductMetrics] Office Agent activity metrics for a single user on a given day within one Office
+          #   @param word [Anthropic::Models::Beta::Organization::BetaAnalyticsOfficeProductMetrics] Office Agent activity metrics for a single user on a given day within one…
         end
       end
     end

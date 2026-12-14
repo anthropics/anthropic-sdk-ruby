@@ -22,7 +22,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaAnalyticsSkillChatCoworkUnifiedChatMetrics}
           #   for more details.
           #
-          #   @param distinct_conversation_skill_used_count [Integer, nil] Same measure as `chat_metrics.distinct_conversation_skill_used_count`, for activ
+          #   @param distinct_conversation_skill_used_count [Integer, nil] Same measure as `chat_metrics.distinct_conversation_skill_used_count`, for…
         end
       end
     end

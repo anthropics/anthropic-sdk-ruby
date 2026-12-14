@@ -4,6 +4,8 @@ module Anthropic
   module Models
     module Beta
       module Sessions
+        # @deprecated BetaManagedAgentsRepositoryNotFoundError has been renamed to
+        # BetaManagedAgentsRepositoryNotFoundErrorObject
         BetaManagedAgentsRepositoryNotFoundError =
           Anthropic::Models::Beta::Sessions::BetaManagedAgentsRepositoryNotFoundErrorObject
       end

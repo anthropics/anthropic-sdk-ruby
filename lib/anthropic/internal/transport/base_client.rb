@@ -285,7 +285,7 @@ module Anthropic
           @initial_retry_delay = initial_retry_delay
           @max_retry_delay = max_retry_delay
           open_telemetry = Anthropic::Internal::Tracing.client_option(open_telemetry)
-          @tracer = Anthropic::Internal::Tracing.tracer(open_telemetry, open_telemetry_scope)
+          @tracer = Internal::Tracing.tracer(open_telemetry, open_telemetry_scope)
           @open_telemetry_content = Anthropic::Internal::Tracing.content?(open_telemetry)
           @open_telemetry_max_content_bytes = Anthropic::Internal::Tracing.max_content_bytes(open_telemetry)
           @open_telemetry_propagation = Anthropic::Internal::Tracing.propagation?(open_telemetry)
@@ -446,7 +446,7 @@ module Anthropic
           # resolve under the base URL's path: `./` replaces their leading slashes so `/https://x` is not read as a URL.
           path = path.sub(%r{\A/*}, "./") unless path.match?(/\A[a-z][a-z0-9+.-]*:/i)
 
-          query = Anthropic::Internal::Util.deep_merge(req[:query].to_h, opts[:extra_query].to_h)
+          query = Internal::Util.deep_merge(req[:query].to_h, opts[:extra_query].to_h)
 
           user_header_keys = Anthropic::Internal::Util
                              .normalized_headers(req[:headers].to_h, opts[:extra_headers].to_h)
@@ -481,7 +481,7 @@ module Anthropic
             in :get | :head | :options | :trace
               nil
             else
-              Anthropic::Internal::Util.deep_merge(*[req[:body], opts[:extra_body]].compact)
+              Internal::Util.deep_merge(*[req[:body], opts[:extra_body]].compact)
             end
 
           headers.delete("content-type") if body.nil?
@@ -628,12 +628,12 @@ module Anthropic
             attempt_headers = nil
             adapted_url = r.url
             adapted_body = r.body
-            Anthropic::Internal::Tracing.record_send(span, self, request, r.url) if span
+            Internal::Tracing.record_send(span, self, request, r.url) if span
             # A body that is sent again keeps its encoding: a new one would send an IO that was read as an empty file.
             sent = [r.headers["content-type"], r.body]
             unless request[:encoded]&.first == sent
               request[:encoded] =
-                [freeze.call(sent), *Anthropic::Internal::Util.encode_content(r.headers, r.body)]
+                [freeze.call(sent), *Internal::Util.encode_content(r.headers, r.body)]
             end
             _, enc_headers, encoded = request[:encoded]
             input = {
@@ -647,7 +647,7 @@ module Anthropic
             }
             http_status, raw, body = @requester.execute(input)
             attempt_bodies << body
-            res = Anthropic::APIResponse.wrap(http_status, raw, body, request: r)
+            res = APIResponse.wrap(http_status, raw, body, request: r)
             attempt_headers = res.headers
             res
           end
@@ -714,7 +714,7 @@ module Anthropic
             raise status
           in (400..) if retry_count >= max_retries || !retry_request?(status, headers: headers)
             decoded = Kernel.then do
-              Anthropic::Internal::Util.decode_content(headers, stream: stream, suppress_error: true)
+              Internal::Util.decode_content(headers, stream: stream, suppress_error: true)
             rescue Anthropic::Errors::APIConnectionError => e
               # The body was cut off, but the status arrived.
               raise if e.is_a?(Anthropic::Errors::APITimeoutError)
@@ -822,7 +822,7 @@ module Anthropic
           return execute_request(req) if @tracer.nil?
 
           start_time = Anthropic::Internal::Util.monotonic_secs
-          attributes = Anthropic::Internal::Tracing.api_call_span_attributes(self, req)
+          attributes = Internal::Tracing.api_call_span_attributes(self, req)
           span = Anthropic::Internal::Tracing.start_api_call_span(
             @tracer,
             {**req, span_attributes: attributes},
@@ -841,13 +841,13 @@ module Anthropic
             raise
           ensure
             unless result[:data].is_a?(Anthropic::Internal::Type::BaseStream)
-              Anthropic::Internal::Tracing.end_api_call_span(span, result)
+              Internal::Tracing.end_api_call_span(span, result)
             end
           end
           return data unless data.is_a?(Anthropic::Internal::Type::BaseStream)
 
           # The stream that the application gets reads `data`, and ends the span once read or closed.
-          Anthropic::Internal::Tracing.end_api_call_span_when_stream_ends(span, data, result)
+          Internal::Tracing.end_api_call_span_when_stream_ends(span, data, result)
         end
 
         # @api private
@@ -901,8 +901,8 @@ module Anthropic
           in {page: Class => page}
             page.new(client: self, req: req, headers: headers, page_data: decoded)
           else
-            unwrapped = Anthropic::Internal::Util.dig(decoded, unwrap)
-            Anthropic::Internal::Type::Converter.coerce(model, unwrapped)
+            unwrapped = Internal::Util.dig(decoded, unwrap)
+            Internal::Type::Converter.coerce(model, unwrapped)
           end
         end
 
@@ -940,7 +940,7 @@ module Anthropic
               ),
               page: T.nilable(T::Class[Anthropic::Internal::Type::BasePage[Anthropic::Internal::Type::BaseModel]]),
               stream: T.nilable(
-                T::Class[Anthropic::Internal::Type::BaseStream[T.anything, Anthropic::Internal::Type::BaseModel]]
+                T::Class[Internal::Type::BaseStream[T.anything, Internal::Type::BaseModel]]
               ),
               model: T.nilable(Anthropic::Internal::Type::Converter::Input),
               qualifiers: T.nilable(T::Hash[Symbol, String]),

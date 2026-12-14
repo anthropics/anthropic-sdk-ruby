@@ -33,9 +33,9 @@ module Anthropic
         #   {Anthropic::Models::Beta::BetaManagedAgentsSessionMultiagentSubagentsEnabled}
         #   for more details.
         #
-        #   @param inline_agents [Anthropic::Models::Beta::BetaManagedAgentsMultiagentInlineAgentsEnabled, Anthropic::Models::Beta::BetaManagedAgentsMultiagentInlineAgentsDisabled] Whether the agent can define inline agents, which are not saved, when it spawns
+        #   @param inline_agents [Anthropic::Models::Beta::BetaManagedAgentsMultiagentInlineAgentsEnabled, Anthropic::Models::Beta::BetaManagedAgentsMultiagentInlineAgentsDisabled] Whether the agent can define inline agents, which are not saved, when it spawns…
         #
-        #   @param predefined_agents [Array<Anthropic::Models::Beta::BetaManagedAgentsSessionThreadAgent>] Full `agent` definitions of the predefined agents, which are saved agents that t
+        #   @param predefined_agents [Array<Anthropic::Models::Beta::BetaManagedAgentsSessionThreadAgent>] Full `agent` definitions of the predefined agents, which are saved agents that…
         #
         #   @param type [Symbol, :enabled]
       end

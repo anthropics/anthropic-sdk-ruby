@@ -66,15 +66,19 @@ module Anthropic
         # Some parameter documentations has been truncated, see
         # {Anthropic::Models::Organization::APIKeyListParams} for more details.
         #
-        # @overload list(after_id: nil, before_id: nil, created_by_user_id: nil, limit: nil, status: nil, workspace_id: nil, request_options: {})
+        # @overload list(after_id: nil, before_id: nil, created_by_user_id: nil, key_types: nil, limit: nil, principal_ids: nil, status: nil, workspace_id: nil, request_options: {})
         #
-        # @param after_id [String] ID of the object to use as a cursor for pagination. When provided, returns the p
+        # @param after_id [String] ID of the object to use as a cursor for pagination.
         #
-        # @param before_id [String] ID of the object to use as a cursor for pagination. When provided, returns the p
+        # @param before_id [String] ID of the object to use as a cursor for pagination.
         #
         # @param created_by_user_id [String, nil] Filter by the ID of the User who created the object.
         #
+        # @param key_types [Array<Symbol, Anthropic::Models::Organization::APIKeyType>] Filter by type of API key. Admin API keys are listed only if you ask for them.
+        #
         # @param limit [Integer] Number of items to return per page.
+        #
+        # @param principal_ids [Array<String>] Filter by the ID of the user or service account that the API key acts as.
         #
         # @param status [Symbol, Anthropic::Models::Organization::APIKeyListParams::Status, nil] Filter by API key status.
         #
@@ -91,13 +95,49 @@ module Anthropic
           @client.request(
             span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_API_KEYS_LIST,
             span_route: "/v1/organizations/api_keys",
-            span_query: %w[after_id before_id created_by_user_id limit status workspace_id],
+            span_query: %w[
+              after_id
+              before_id
+              created_by_user_id
+              key_types
+              limit
+              principal_ids
+              status
+              workspace_id
+            ],
             method: :get,
             path: "v1/organizations/api_keys",
             query: query,
             page: Anthropic::Internal::Page,
             model: Anthropic::Organization::APIKey,
             options: options
+          )
+        end
+
+        # Only an Admin API key can be deleted. Archive any other API key instead.
+        #
+        # Requires an API key that acts as a user or service account.
+        #
+        # @overload delete(api_key_id, request_options: {})
+        #
+        # @param api_key_id [String] ID of the API key.
+        #
+        # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
+        #
+        # @raise [Anthropic::Models::SandboxEgressRestrictedError]
+        #
+        # @return [Anthropic::Models::Organization::DeletedAPIKey]
+        #
+        # @see Anthropic::Models::Organization::APIKeyDeleteParams
+        def delete(api_key_id, params = {})
+          @client.request(
+            span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_API_KEYS_DELETE,
+            span_attributes: {"anthropic.organization.api_key.id" => api_key_id},
+            span_route: "/v1/organizations/api_keys/{api_key_id}",
+            method: :delete,
+            path: ["v1/organizations/api_keys/%1$s", api_key_id],
+            model: Anthropic::Organization::DeletedAPIKey,
+            options: params[:request_options]
           )
         end
 

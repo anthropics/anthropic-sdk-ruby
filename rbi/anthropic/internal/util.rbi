@@ -209,7 +209,7 @@ module Anthropic
         # @api private
         sig do
           params(url: T.any(URI::Generic, String)).returns(
-            Anthropic::Internal::Util::ParsedUri
+            Internal::Util::ParsedUri
           )
         end
         def parse_uri(url)
@@ -223,8 +223,8 @@ module Anthropic
         # @api private
         sig do
           params(
-            lhs: Anthropic::Internal::Util::ParsedUri,
-            rhs: Anthropic::Internal::Util::ParsedUri
+            lhs: Internal::Util::ParsedUri,
+            rhs: Internal::Util::ParsedUri
           ).returns(URI::Generic)
         end
         def join_parsed_uri(lhs, rhs)
@@ -314,18 +314,14 @@ module Anthropic
 
       class << self
         # @api private
-        sig do
-          params(query: Anthropic::Internal::AnyHash).returns(
-            Anthropic::Internal::AnyHash
-          )
-        end
+        sig { params(query: Internal::AnyHash).returns(Internal::AnyHash) }
         def encode_query_params(query)
         end
 
         # @api private
         sig do
           params(
-            collection: Anthropic::Internal::AnyHash,
+            collection: Internal::AnyHash,
             key: String,
             element: T.anything
           ).void
@@ -473,7 +469,7 @@ module Anthropic
         # Assumes that `lines` has been decoded with `#decode_lines`.
         sig do
           params(lines: T::Enumerable[String]).returns(
-            T::Enumerable[Anthropic::Internal::Util::ServerSentEvent]
+            T::Enumerable[Internal::Util::ServerSentEvent]
           )
         end
         def decode_sse(lines)

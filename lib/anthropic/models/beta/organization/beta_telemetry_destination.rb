@@ -102,13 +102,13 @@ module Anthropic
           #
           #   @param endpoint_url [String] The base URL of the destination's OTLP/HTTP endpoint, exactly as registered.
           #
-          #   @param header_names [Array<String>] Names of the registered request headers. Header values are write-only and are ne
+          #   @param header_names [Array<String>] Names of the registered request headers.
           #
           #   @param state [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationStateEnabled, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationStateDisabled] Whether the destination receives deliveries.
           #
           #   @param traces [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationTraces] The destination's settings for the traces it receives.
           #
-          #   @param updated_at [Time] Time of the last change to the destination's configuration or state. Changes to
+          #   @param updated_at [Time] Time of the last change to the destination's configuration or state.
           #
           #   @param workspaces [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationWorkspacesAll, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationWorkspacesInclude, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationWorkspacesExclude] Which of the organization's workspaces the destination covers.
           #

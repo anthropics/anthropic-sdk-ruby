@@ -69,15 +69,15 @@ module Anthropic
         #   {Anthropic::Models::Beta::BetaManagedAgentsWebFetchToolConfigParams} for more
         #   details.
         #
-        #   @param allowed_domains [Array<String>] Only fetch URLs whose host is one of these domains or a subdomain of one. Each e
+        #   @param allowed_domains [Array<String>] Only fetch URLs whose host is one of these domains or a subdomain of one.
         #
-        #   @param blocked_domains [Array<String>] Never fetch URLs whose host is one of these domains or a subdomain of one. Each
+        #   @param blocked_domains [Array<String>] Never fetch URLs whose host is one of these domains or a subdomain of one.
         #
-        #   @param enabled [Boolean, nil] Whether this tool is enabled and available to Claude. Overrides the default_conf
+        #   @param enabled [Boolean, nil] Whether this tool is enabled and available to Claude.
         #
         #   @param max_content_tokens [Integer, nil] Maximum number of tokens of fetched text content to include in context per call.
         #
-        #   @param permission_policy [Anthropic::Models::Beta::BetaManagedAgentsAlwaysAllowPolicy, Anthropic::Models::Beta::BetaManagedAgentsAlwaysAskPolicy, Anthropic::Models::Beta::BetaManagedAgentsAutoPolicy, nil] Permission policy for this tool. Controls whether tool calls are auto-approved o
+        #   @param permission_policy [Anthropic::Models::Beta::BetaManagedAgentsAlwaysAllowPolicy, Anthropic::Models::Beta::BetaManagedAgentsAlwaysAskPolicy, Anthropic::Models::Beta::BetaManagedAgentsAutoPolicy, nil] Permission policy for this tool.
         #
         #   @param type [Symbol, Anthropic::Models::Beta::BetaManagedAgentsWebFetchToolConfigParams::Type]
         #

@@ -50,6 +50,11 @@ TEST_PATHS=(
 	test/anthropic/resources/organization/rbac_groups/members_test.rb
 	test/anthropic/resources/organization/rbac_roles_test.rb
 	test/anthropic/resources/organization/rbac_roles/permissions_test.rb
+	test/anthropic/resources/organization/plugins_test.rb
+	test/anthropic/resources/organization/plugins/versions_test.rb
+	test/anthropic/resources/organization/plugins/installation_settings_test.rb
+	test/anthropic/resources/organization/plugins/shares_test.rb
+	test/anthropic/resources/organization/plugin_marketplaces_test.rb
 	test/anthropic/resources/beta_test.rb
 	test/anthropic/resources/beta/models_test.rb
 	test/anthropic/resources/beta/messages_test.rb

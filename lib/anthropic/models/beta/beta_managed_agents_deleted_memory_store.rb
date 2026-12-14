@@ -23,7 +23,7 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaManagedAgentsDeletedMemoryStore} for more details.
         #
-        #   @param id [String] ID of the deleted memory store (a `memstore_...` identifier). The store and all
+        #   @param id [String] ID of the deleted memory store (a `memstore_...` identifier).
         #
         #   @param type [Symbol, :memory_store_deleted]
       end

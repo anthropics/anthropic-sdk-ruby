@@ -49,11 +49,11 @@ module Anthropic
               #
               #   @param archived_at [Time, nil] RFC 3339 datetime at which the value was archived, or `null` while it is active.
               #
-              #   @param created_at [Time] RFC 3339 datetime at which the tag key first had this value, whether it was adde
+              #   @param created_at [Time] RFC 3339 datetime at which the tag key first had this value, whether it was…
               #
               #   @param project_tag_key_id [String] ID of the tag key the value belongs to (prefixed `tkey_`).
               #
-              #   @param value [String] The value's text. Unique within its tag key and matched exactly, including lette
+              #   @param value [String] The value's text.
               #
               #   @param type [Symbol, :project_tag_value] Object type. Always `project_tag_value`.
             end

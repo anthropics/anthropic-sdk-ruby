@@ -64,15 +64,15 @@ module Anthropic
         #
         #   @param id [String] Unique identifier for this run (`drun_...`).
         #
-        #   @param agent [Anthropic::Models::Beta::BetaManagedAgentsAgentReference] Snapshot of the agent at fire time. Always fully resolved — deployments pin agen
+        #   @param agent [Anthropic::Models::Beta::BetaManagedAgentsAgentReference] Snapshot of the agent at fire time.
         #
         #   @param created_at [Time] Time this run record was persisted.
         #
         #   @param deployment_id [String] ID of the deployment that produced this run.
         #
-        #   @param error [Anthropic::Models::Beta::BetaManagedAgentsEnvironmentArchivedRunErrorObject, Anthropic::Models::Beta::BetaManagedAgentsAgentArchivedRunErrorObject, Anthropic::Models::Beta::BetaManagedAgentsEnvironmentNotFoundRunErrorObject, Anthropic::Models::Beta::BetaManagedAgentsVaultNotFoundRunErrorObject, Anthropic::Models::Beta::BetaManagedAgentsVaultArchivedRunErrorObject, Anthropic::Models::Beta::BetaManagedAgentsFileNotFoundRunErrorObject, Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreArchivedRunErrorObject, Anthropic::Models::Beta::BetaManagedAgentsSkillNotFoundRunErrorObject, Anthropic::Models::Beta::BetaManagedAgentsSessionResourceNotFoundRunErrorObject, Anthropic::Models::Beta::BetaManagedAgentsWorkspaceArchivedRunErrorObject, Anthropic::Models::Beta::BetaManagedAgentsOrganizationDisabledRunErrorObject, Anthropic::Models::Beta::BetaManagedAgentsSessionRateLimitedRunErrorObject, Anthropic::Models::Beta::BetaManagedAgentsSessionCreationRejectedRunErrorObject, Anthropic::Models::Beta::BetaManagedAgentsUnknownRunErrorObject, Anthropic::Models::Beta::BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorObject, Anthropic::Models::Beta::BetaManagedAgentsMCPEgressBlockedRunErrorObject, nil] Populated on creation failure. Null on success. Exactly one of `session_id` or
+        #   @param error [Anthropic::Models::Beta::BetaManagedAgentsEnvironmentArchivedRunErrorObject, Anthropic::Models::Beta::BetaManagedAgentsAgentArchivedRunErrorObject, Anthropic::Models::Beta::BetaManagedAgentsEnvironmentNotFoundRunErrorObject, Anthropic::Models::Beta::BetaManagedAgentsVaultNotFoundRunErrorObject, Anthropic::Models::Beta::BetaManagedAgentsVaultArchivedRunErrorObject, Anthropic::Models::Beta::BetaManagedAgentsFileNotFoundRunErrorObject, Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreArchivedRunErrorObject, Anthropic::Models::Beta::BetaManagedAgentsSkillNotFoundRunErrorObject, Anthropic::Models::Beta::BetaManagedAgentsSessionResourceNotFoundRunErrorObject, Anthropic::Models::Beta::BetaManagedAgentsWorkspaceArchivedRunErrorObject, Anthropic::Models::Beta::BetaManagedAgentsOrganizationDisabledRunErrorObject, Anthropic::Models::Beta::BetaManagedAgentsSessionRateLimitedRunErrorObject, Anthropic::Models::Beta::BetaManagedAgentsSessionCreationRejectedRunErrorObject, Anthropic::Models::Beta::BetaManagedAgentsUnknownRunErrorObject, Anthropic::Models::Beta::BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorObject, Anthropic::Models::Beta::BetaManagedAgentsMCPEgressBlockedRunErrorObject, nil] Populated on creation failure. Null on success.
         #
-        #   @param session_id [String, nil] Populated on success. Null on creation failure. Exactly one of `session_id` or
+        #   @param session_id [String, nil] Populated on success. Null on creation failure.
         #
         #   @param trigger_context [Anthropic::Models::Beta::BetaManagedAgentsScheduleTriggerContext, Anthropic::Models::Beta::BetaManagedAgentsManualTriggerContext] What triggered this run and trigger-specific metadata.
         #

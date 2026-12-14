@@ -73,11 +73,11 @@ module Anthropic
             #   {Anthropic::Models::Beta::Compliance::Review::NoticeListParams} for more
             #   details.
             #
-            #   @param case_id [String] Return only notices whose `case_ids` include this case (`rvc_...`). A case that
+            #   @param case_id [String] Return only notices whose `case_ids` include this case (`rvc_...`).
             #
             #   @param created_at_gt [Time] Return only notices whose `created_at` is after this time.
             #
-            #   @param created_at_gte [Time] Return notices whose `created_at` is at or after this time. Notices slightly old
+            #   @param created_at_gte [Time] Return notices whose `created_at` is at or after this time.
             #
             #   @param created_at_lt [Time] Return only notices whose `created_at` is before this time.
             #
@@ -87,7 +87,7 @@ module Anthropic
             #
             #   @param order [Symbol, Anthropic::Models::Beta::Compliance::BetaComplianceReviewOrder] Sort direction, by `created_at` and then by `id`. Defaults to `desc`.
             #
-            #   @param page [String] Opaque cursor from a previous response's `next_page`. Leave it out to get the fi
+            #   @param page [String] Opaque cursor from a previous response's `next_page`.
             #
             #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
             #

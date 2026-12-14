@@ -21,7 +21,7 @@ module Anthropic
         #   {Anthropic::Models::Beta::BetaManagedAgentsAgentMessagePreview} for more
         #   details.
         #
-        #   @param id [String] The id the buffered agent.message will carry if it is emitted. Matches the event
+        #   @param id [String] The id the buffered agent.message will carry if it is emitted.
         #
         #   @param type [Symbol, :"agent.message"]
       end

@@ -114,23 +114,23 @@ module Anthropic
           #   Some parameter documentations has been truncated, see
           #   {Anthropic::Models::Organization::Analytics::SkillListParams} for more details.
           #
-          #   @param date [Date, nil] UTC date in YYYY-MM-DD format. The day to get skill usage for. Data is typically
+          #   @param date [Date, nil] UTC date in YYYY-MM-DD format. The day to get skill usage for.
           #
-          #   @param ending_date [Date, nil] UTC date in YYYY-MM-DD format. End of the date range (exclusive); only valid wit
+          #   @param ending_date [Date, nil] UTC date in YYYY-MM-DD format.
           #
-          #   @param filter [Array<String>, nil] Filters as `dimension:value`, e.g. `filter[]=rbac_group_id:{id}`. Repeat the par
+          #   @param filter [Array<String>, nil] Filters as `dimension:value`, e.g. `filter[]=rbac_group_id:{id}`.
           #
-          #   @param group_by [Array<Symbol, Anthropic::Models::Organization::AnalyticsSkillGroupBy>, nil] Dimensions to break results out by (e.g. `group_by[]=user_id`). Supported on thi
+          #   @param group_by [Array<Symbol, Anthropic::Models::Organization::AnalyticsSkillGroupBy>, nil] Dimensions to break results out by (e.g. `group_by[]=user_id`).
           #
           #   @param limit [Integer, nil] Number of results per page (1-1000, default 100).
           #
-          #   @param order [Symbol, Anthropic::Models::Organization::AnalyticsOrder, nil] Sort direction: `asc` or `desc`. Defaults to `asc` for the endpoint's sort colum
+          #   @param order [Symbol, Anthropic::Models::Organization::AnalyticsOrder, nil] Sort direction: `asc` or `desc`.
           #
-          #   @param order_by [String, nil] Sort field. Supported on this endpoint: `skill_name`, `attributed_list_price`,
+          #   @param order_by [String, nil] Sort field.
           #
           #   @param page [String, nil] Opaque cursor from a previous response's `next_page` field.
           #
-          #   @param starting_date [Date, nil] UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup
+          #   @param starting_date [Date, nil] UTC date in YYYY-MM-DD format. Start of a date range (inclusive).
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
         end

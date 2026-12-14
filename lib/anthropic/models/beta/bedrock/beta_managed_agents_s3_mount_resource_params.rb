@@ -93,19 +93,19 @@ module Anthropic
           #   {Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResourceParams} for
           #   more details.
           #
-          #   @param mount_as [Symbol, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResourceParams::MountAs] The mode the folder is mounted in each time the sandbox starts. Required, so no
+          #   @param mount_as [Symbol, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResourceParams::MountAs] The mode the folder is mounted in each time the sandbox starts.
           #
-          #   @param mount_path [String] Where the folder is mounted in the sandbox: a path under `/mnt/` of letters, dig
+          #   @param mount_path [String] Where the folder is mounted in the sandbox: a path under `/mnt/` of letters…
           #
           #   @param region [String] AWS Region of the bucket, such as `us-east-1`.
           #
-          #   @param s3_uri [String] The S3 folder, as `s3://bucket/folder/` with one or more folder names. Up to 102
+          #   @param s3_uri [String] The S3 folder, as `s3://bucket/folder/` with one or more folder names.
           #
           #   @param description [String, nil] What the folder holds. Given to the model as context. Up to 1024 characters.
           #
-          #   @param instructions [String, nil] How the agent should use the folder. Given to the model as context. Up to 4096 c
+          #   @param instructions [String, nil] How the agent should use the folder. Given to the model as context.
           #
-          #   @param is_output [Boolean, nil] Whether the agent writes finished work here. If true, the model is told to put f
+          #   @param is_output [Boolean, nil] Whether the agent writes finished work here.
           #
           #   @param type [Symbol, :s3_mount]
 

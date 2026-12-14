@@ -7,10 +7,9 @@ module Anthropic
         class ClaudeTag
           class Bundles
             class Repositories
-              # Get the GitHub repositories a Bundle grants Claude read and write access to, by
-              # their current names. Read-only access, access to a personal account's
-              # repositories, and access that Claude's GitHub App cannot use now are not
-              # returned.
+              # Get the GitHub repositories a Bundle grants Claude write access or read-only
+              # access to, by their current names. Access to a personal account's repositories
+              # and access that Claude's GitHub App cannot use now are not returned.
               #
               # Some parameter documentations has been truncated, see
               # {Anthropic::Models::Beta::Organization::ClaudeTag::Bundles::RepositoryRetrieveParams}
@@ -20,7 +19,7 @@ module Anthropic
               #
               # @param bundle_id [String] The Bundle's identifier, starting with `capp_`.
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #
@@ -54,25 +53,28 @@ module Anthropic
                 )
               end
 
-              # Replace the GitHub repositories a Bundle grants Claude read and write access to.
-              # `repositories` left out changes nothing, and null or an empty list clears them.
-              # An entry the Bundle does not hold must be available to the organization. Access
-              # that a read does not return is left as it is, except that adding `owner/*`
-              # removes access to a repository that Claude's GitHub App no longer reaches in
-              # that GitHub organization. The later of two updates wins. Some Bundles are
-              # managed in claude.ai, and an update of one returns 400.
+              # Replace the GitHub repositories a Bundle grants Claude write access or read-only
+              # access to. A list left out is unchanged, and null or an empty list clears it. To
+              # move a repository from one list to the other, send both lists. An entry the list
+              # does not hold must be available to the organization. Access that a read does not
+              # return is left as it is, except that adding `owner/*` removes access to a
+              # repository that Claude's GitHub App no longer reaches in that GitHub
+              # organization. The later of two updates wins. Some Bundles are managed in
+              # claude.ai, and an update of one returns 400.
               #
               # Some parameter documentations has been truncated, see
               # {Anthropic::Models::Beta::Organization::ClaudeTag::Bundles::RepositoryUpdateParams}
               # for more details.
               #
-              # @overload update(bundle_id, repositories: nil, betas: nil, request_options: {})
+              # @overload update(bundle_id, read_only_repositories: nil, repositories: nil, betas: nil, request_options: {})
               #
               # @param bundle_id [String] Path param: The Bundle's identifier, starting with `capp_`.
               #
-              # @param repositories [Array<String>, nil] Body param: The whole list, in the forms a read returns. Order and letter case a
+              # @param read_only_repositories [Array<String>, nil] Body param: The whole list of repositories with read-only access.
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+              # @param repositories [Array<String>, nil] Body param: The whole list, in the forms a read returns.
+              #
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #
@@ -84,6 +86,7 @@ module Anthropic
               # @raise [Anthropic::Models::Beta::Organization::BetaRepositoryNotAvailableError]
               # @raise [Anthropic::Models::Beta::Organization::BetaRepositoryReadOnlyError]
               # @raise [Anthropic::Models::Beta::Organization::BetaRepositoryRenamedError]
+              # @raise [Anthropic::Models::Beta::Organization::BetaRepositoryWritableError]
               # @raise [Anthropic::Models::Beta::Organization::BetaAPIKeyScopeMissingError]
               # @raise [Anthropic::Models::Beta::Organization::BetaClaudeTagWritesNotEnabledError]
               # @raise [Anthropic::Models::Beta::Organization::BetaComplianceConfigurationRestrictedError]

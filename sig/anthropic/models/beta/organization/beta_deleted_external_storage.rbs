@@ -3,16 +3,30 @@ module Anthropic
     module Beta
       module Organization
         type beta_deleted_external_storage =
-          { id: String, type: :external_storage_deleted }
+          {
+            id: String,
+            external_storage_id: String,
+            type: :external_storage_deleted
+          }
 
         class BetaDeletedExternalStorage < Anthropic::Internal::Type::BaseModel
           attr_accessor id: String
 
+          attr_accessor external_storage_id: String
+
           attr_accessor type: :external_storage_deleted
 
-          def initialize: (id: String, ?type: :external_storage_deleted) -> void
+          def initialize: (
+            id: String,
+            external_storage_id: String,
+            ?type: :external_storage_deleted
+          ) -> void
 
-          def to_hash: -> { id: String, type: :external_storage_deleted }
+          def to_hash: -> {
+            id: String,
+            external_storage_id: String,
+            type: :external_storage_deleted
+          }
         end
       end
     end

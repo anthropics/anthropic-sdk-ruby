@@ -42,11 +42,11 @@ module Anthropic
       #   Some parameter documentations has been truncated, see
       #   {Anthropic::Models::UserProfileCyberProgram} for more details.
       #
-      #   @param requirements [Anthropic::Models::UserProfileCyberRequirements, nil] What a request that names the profile must allow to get the relaxed safeguards o
+      #   @param requirements [Anthropic::Models::UserProfileCyberRequirements, nil] What a request that names the profile must allow to get the relaxed safeguards…
       #
-      #   @param status [Symbol, Anthropic::Models::UserProfileProgramStatus] `active` when at least one tier is `active`, or when the profile has the program
+      #   @param status [Symbol, Anthropic::Models::UserProfileProgramStatus] `active` when at least one tier is `active`, or when the profile has the…
       #
-      #   @param tiers [Hash{Symbol=>Anthropic::Models::UserProfileCyberTier}] The program's tiers, keyed by tier: `a` (Specialized Access), `b` (Red Team Acce
+      #   @param tiers [Hash{Symbol=>Anthropic::Models::UserProfileCyberTier}] The program's tiers, keyed by tier: `a` (Specialized Access), `b` (Red Team…
     end
   end
 end

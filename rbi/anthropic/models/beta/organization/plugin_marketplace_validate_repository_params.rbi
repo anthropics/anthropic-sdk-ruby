@@ -35,8 +35,7 @@ module Anthropic
           sig { returns(T.nilable(String)) }
           attr_accessor :ref
 
-          # This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this
-          # header.
+          # Optional header to specify the beta version(s) you want to use.
           sig do
             returns(
               T.nilable(
@@ -78,8 +77,7 @@ module Anthropic
             # 40-character SHA is read as a branch name; if the repository has no such branch,
             # the response is a report with `valid: false`, not a 400.
             ref: nil,
-            # This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this
-            # header.
+            # Optional header to specify the beta version(s) you want to use.
             betas: nil,
             request_options: {}
           )

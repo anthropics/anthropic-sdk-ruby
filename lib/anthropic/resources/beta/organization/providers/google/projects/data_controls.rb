@@ -21,7 +21,7 @@ module Anthropic
                 #
                 # @param project_number [String] The Google Cloud project's number, such as `123456789012`, not its project ID.
                 #
-                # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+                # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
                 #
                 # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
                 #
@@ -68,13 +68,13 @@ module Anthropic
                 #
                 # @overload update(project_number, cmek: nil, storage: nil, betas: nil, request_options: {})
                 #
-                # @param project_number [String] Path param: The Google Cloud project's number, such as `123456789012`, not its p
+                # @param project_number [String] Path param: The Google Cloud project's number, such as `123456789012`, not its…
                 #
-                # @param cmek [Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKDisabledParams, Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKEnabledParams] Body param: The customer-managed encryption key control. Leave it out to keep th
+                # @param cmek [Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKDisabledParams, Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKEnabledParams] Body param: The customer-managed encryption key control.
                 #
-                # @param storage [Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageDisabledParams, Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageEnabledParams] Body param: The customer-owned storage control. Leave it out to keep the control
+                # @param storage [Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageDisabledParams, Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageEnabledParams] Body param: The customer-owned storage control.
                 #
-                # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+                # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
                 #
                 # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
                 #

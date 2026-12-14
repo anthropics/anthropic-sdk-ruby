@@ -31,6 +31,16 @@ module Anthropic
             #   @return [Symbol, Anthropic::Models::Beta::Organization::BetaSpendLimitPeriod]
             required :period, enum: -> { Anthropic::Beta::Organization::BetaSpendLimitPeriod }
 
+            # @!attribute resolution
+            #   How the request was resolved, or `null` while it is pending.
+            #
+            #   @return [Anthropic::Models::Beta::Organization::SpendLimits::BetaSpendLimitIncreaseRequestDecisionResolution, Anthropic::Models::Beta::Organization::SpendLimits::BetaSpendLimitIncreaseRequestAutoApprovalResolution, nil]
+            required :resolution,
+                     union: -> {
+                       Anthropic::Beta::Organization::SpendLimits::BetaSpendLimitIncreaseRequestResolution
+                     },
+                     nil?: true
+
             # @!attribute resolved_at
             #
             #   @return [Time, nil]
@@ -65,7 +75,7 @@ module Anthropic
             #   @return [Symbol, :spend_limit_increase_request]
             required :type, const: :spend_limit_increase_request
 
-            # @!method initialize(id:, actor:, created_at:, period:, resolved_at:, resolved_by:, spend_summary:, status:, type: :spend_limit_increase_request)
+            # @!method initialize(id:, actor:, created_at:, period:, resolution:, resolved_at:, resolved_by:, spend_summary:, status:, type: :spend_limit_increase_request)
             #   @param id [String]
             #
             #   @param actor [Anthropic::Models::Beta::Organization::BetaSpendLimitUserActor, Anthropic::Models::Beta::Organization::BetaSpendLimitScopedAPIKeyActor] Who submitted the increase request.
@@ -73,6 +83,8 @@ module Anthropic
             #   @param created_at [Time]
             #
             #   @param period [Symbol, Anthropic::Models::Beta::Organization::BetaSpendLimitPeriod]
+            #
+            #   @param resolution [Anthropic::Models::Beta::Organization::SpendLimits::BetaSpendLimitIncreaseRequestDecisionResolution, Anthropic::Models::Beta::Organization::SpendLimits::BetaSpendLimitIncreaseRequestAutoApprovalResolution, nil] How the request was resolved, or `null` while it is pending.
             #
             #   @param resolved_at [Time, nil]
             #

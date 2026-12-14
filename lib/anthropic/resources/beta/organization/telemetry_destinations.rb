@@ -23,17 +23,17 @@ module Anthropic
           #
           # @overload create(endpoint_url:, workspaces:, display_name: nil, headers: nil, traces: nil, betas: nil, request_options: {})
           #
-          # @param endpoint_url [String] Body param: The base URL of your collector's OTLP/HTTP endpoint, for example
+          # @param endpoint_url [String] Body param: The base URL of your collector's OTLP/HTTP endpoint, for example…
           #
           # @param workspaces [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationWorkspacesAllParams, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationWorkspacesIncludeParams, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationWorkspacesExcludeParams] Body param: Which of the organization's workspaces the destination covers.
           #
-          # @param display_name [String, nil] Body param: Human-readable name for the destination. Optional. 1 to 255 characte
+          # @param display_name [String, nil] Body param: Human-readable name for the destination. Optional.
           #
-          # @param headers [Hash{Symbol=>String}] Body param: Request headers that the API sends with every delivery, typically yo
+          # @param headers [Hash{Symbol=>String}] Body param: Request headers that the API sends with every delivery, typically…
           #
-          # @param traces [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationTracesParams] Body param: The settings for the traces that the destination receives. If you le
+          # @param traces [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationTracesParams, nil] Body param: The settings for the traces that the destination receives.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -72,7 +72,7 @@ module Anthropic
           #
           # @param destination_id [String] ID of the destination (`tdst_...`).
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11`
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -124,17 +124,17 @@ module Anthropic
           #
           # @param display_name [String, nil] Body param: New human-readable name, 1 to 255 characters. Null clears it.
           #
-          # @param endpoint_url [String] Body param: The new base URL of the destination's OTLP/HTTP endpoint. The same r
+          # @param endpoint_url [String] Body param: The new base URL of the destination's OTLP/HTTP endpoint.
           #
-          # @param headers [Hash{Symbol=>String, nil}, nil] Body param: Headers to set or remove. The API merges them into the destination's
+          # @param headers [Hash{Symbol=>String, nil}, nil] Body param: Headers to set or remove.
           #
-          # @param state [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationStateEnabledParams, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationStateDisabledParams] Body param: Whether the destination receives deliveries after the update. The fi
+          # @param state [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationStateEnabledParams, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationStateDisabledParams] Body param: Whether the destination receives deliveries after the update.
           #
-          # @param traces [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationTracesParams, nil] Body param: The traces settings to change. Omitted settings keep their stored va
+          # @param traces [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationTracesParams, nil] Body param: The traces settings to change.
           #
-          # @param workspaces [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationWorkspacesAllParams, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationWorkspacesIncludeParams, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationWorkspacesExcludeParams] Body param: The new workspace scope, in the same form as on create. The field ca
+          # @param workspaces [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationWorkspacesAllParams, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationWorkspacesIncludeParams, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationWorkspacesExcludeParams] Body param: The new workspace scope, in the same form as on create.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -175,13 +175,13 @@ module Anthropic
           #
           # @overload list(limit: nil, page: nil, workspace_ids: nil, betas: nil, request_options: {})
           #
-          # @param limit [Integer] Query param: Number of destinations to return per page, between 1 and 1,000. Def
+          # @param limit [Integer] Query param: Number of destinations to return per page, between 1 and 1,000.
           #
-          # @param page [String] Query param: Opaque cursor from a previous response's `next_page`. Leave it out
+          # @param page [String] Query param: Opaque cursor from a previous response's `next_page`.
           #
-          # @param workspace_ids [Array<String>] Query param: Return only the destinations that cover at least one of these works
+          # @param workspace_ids [Array<String>] Query param: Return only the destinations that cover at least one of these…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -226,7 +226,7 @@ module Anthropic
           #
           # @param destination_id [String] ID of the destination (`tdst_...`).
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11`
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -269,7 +269,7 @@ module Anthropic
           #
           # @param destination_id [String] ID of the destination to test (starts with `tdst_`).
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11`
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #

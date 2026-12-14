@@ -59,9 +59,9 @@ module Anthropic
               #
               #   @param thread_id [String] Thread ID to stream events from.
               #
-              #   @param event_deltas [Array<Symbol, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockDeltaType>] When set, this connection also receives streaming deltas (`event_start`,
+              #   @param event_deltas [Array<Symbol, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockDeltaType>] When set, this connection also receives streaming deltas (`event_start`…
               #
-              #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+              #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
               #
               #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
             end

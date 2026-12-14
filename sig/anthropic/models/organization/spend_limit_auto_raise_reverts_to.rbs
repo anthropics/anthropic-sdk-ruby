@@ -1,0 +1,40 @@
+module Anthropic
+  module Models
+    module Organization
+      type spend_limit_auto_raise_reverts_to =
+        Anthropic::Organization::SpendLimitAutoRaiseRevertsToAmount
+        | Anthropic::Organization::SpendLimitAutoRaiseRevertsToInherited
+
+      module SpendLimitAutoRaiseRevertsTo
+        extend Anthropic::Internal::Type::Union
+
+        type type_ = :amount | :inherited
+
+        module Type
+          extend Anthropic::Internal::Type::Enum
+
+          AMOUNT: :amount
+          INHERITED: :inherited
+
+          def self?.values: -> ::Array[Anthropic::Models::Organization::SpendLimitAutoRaiseRevertsTo::type_]
+        end
+
+        def self?.variants: -> ::Array[Anthropic::Models::Organization::spend_limit_auto_raise_reverts_to]
+
+        def self.new:
+          (
+            type: :amount | "amount",
+            amount: String
+          ) -> Anthropic::Organization::SpendLimitAutoRaiseRevertsToAmount
+          | (
+            type: :inherited | "inherited"
+          ) -> Anthropic::Organization::SpendLimitAutoRaiseRevertsToInherited
+          | (
+            type: Anthropic::Models::Organization::SpendLimitAutoRaiseRevertsTo::type_
+            | String,
+            ?amount: String
+          ) -> Anthropic::Models::Organization::spend_limit_auto_raise_reverts_to
+      end
+    end
+  end
+end

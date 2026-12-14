@@ -19,6 +19,14 @@ module Anthropic
           #   @return [String, nil]
           required :amount, String, nil?: true
 
+          # @!attribute auto_raise
+          #   The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless
+          #   `source` is the member's own per-user limit (type `user`) and that limit has an
+          #   automatic raise.
+          #
+          #   @return [Anthropic::Models::Beta::Organization::BetaSpendLimitAutoRaise, nil]
+          required :auto_raise, -> { Anthropic::Beta::Organization::BetaSpendLimitAutoRaise }, nil?: true
+
           # @!attribute currency
           #   ISO 4217 code of the organization's billing currency; the unit for `amount` and
           #   `period_to_date_spend`.
@@ -57,7 +65,7 @@ module Anthropic
           #   @return [String]
           required :spend_limit_id, String
 
-          # @!method initialize(actor:, amount:, currency:, period:, period_to_date_spend:, scope:, source:, spend_limit_id:)
+          # @!method initialize(actor:, amount:, auto_raise:, currency:, period:, period_to_date_spend:, scope:, source:, spend_limit_id:)
           #   Per-member effective-limit report row (`GET /spend_limits/effective`).
           #
           #   Some parameter documentations has been truncated, see
@@ -65,13 +73,15 @@ module Anthropic
           #
           #   @param actor [Anthropic::Models::Beta::Organization::BetaSpendLimitUserActor, Anthropic::Models::Beta::Organization::BetaSpendLimitScopedAPIKeyActor]
           #
-          #   @param amount [String, nil] Effective limit amount as a non-negative integer decimal string in the minor uni
+          #   @param amount [String, nil] Effective limit amount as a non-negative integer decimal string in the minor…
           #
-          #   @param currency [String] ISO 4217 code of the organization's billing currency; the unit for `amount` and
+          #   @param auto_raise [Anthropic::Models::Beta::Organization::BetaSpendLimitAutoRaise, nil] The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless…
+          #
+          #   @param currency [String] ISO 4217 code of the organization's billing currency; the unit for `amount` and…
           #
           #   @param period [Symbol, Anthropic::Models::Beta::Organization::BetaSpendLimitPeriod] Period this row's effective limit and spend are reported for.
           #
-          #   @param period_to_date_spend [String] The member's spend so far in the current period, as a non-negative decimal strin
+          #   @param period_to_date_spend [String] The member's spend so far in the current period, as a non-negative decimal…
           #
           #   @param scope [Anthropic::Models::Beta::Organization::BetaSpendLimitUserScope, Anthropic::Models::Beta::Organization::BetaSpendLimitSeatTierScope, Anthropic::Models::Beta::Organization::BetaSpendLimitRBACGroupScope, Anthropic::Models::Beta::Organization::BetaSpendLimitOrganizationServiceScope, Anthropic::Models::Beta::Organization::BetaSpendLimitOrganizationScope, Anthropic::Models::Beta::Organization::BetaSpendLimitWorkspaceScope, Anthropic::Models::Beta::Organization::BetaSpendLimitUsageTierScope]
           #
@@ -120,9 +130,9 @@ module Anthropic
             #
             #   @option args [Boolean] :deleted True only when the underlying account has been deleted.
             #
-            #   @option args [String, nil] :email_address The user's email address. Null when the account is unavailable or has been delet
+            #   @option args [String, nil] :email_address The user's email address.
             #
-            #   @option args [String, nil] :name The user's current display name. Null when the account is unavailable, has been
+            #   @option args [String, nil] :name The user's current display name.
             #
             #   @option args [String] :user_id Tagged ID of the user.
             #

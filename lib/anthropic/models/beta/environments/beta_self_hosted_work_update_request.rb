@@ -19,7 +19,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Environments::BetaSelfHostedWorkUpdateRequest} for
           #   more details.
           #
-          #   @param metadata [Hash{Symbol=>String, nil}] Metadata patch. Set a key to a string to upsert it, or to null to delete it. Omi
+          #   @param metadata [Hash{Symbol=>String, nil}] Metadata patch. Set a key to a string to upsert it, or to null to delete it.
         end
       end
     end

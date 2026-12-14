@@ -19,7 +19,7 @@ module Anthropic
         #   {Anthropic::Models::Organization::AnalyticsConnectorChatMetrics} for more
         #   details.
         #
-        #   @param distinct_conversation_connector_used_count [Integer, nil] Number of distinct conversations in which the connector was used. Approximate (t
+        #   @param distinct_conversation_connector_used_count [Integer, nil] Number of distinct conversations in which the connector was used.
       end
     end
   end

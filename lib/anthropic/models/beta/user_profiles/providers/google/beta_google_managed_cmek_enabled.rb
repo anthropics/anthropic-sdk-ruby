@@ -49,11 +49,11 @@ module Anthropic
               #   {Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKEnabled}
               #   for more details.
               #
-              #   @param external_key_ids [Hash{Symbol=>String}] The ID of the External Key configured for each region (`ekey_...`), keyed by reg
+              #   @param external_key_ids [Hash{Symbol=>String}] The ID of the External Key configured for each region (`ekey_...`), keyed by…
               #
               #   @param retired_keys [Array<Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedRetiredKey>] Keys that a region has retired, earliest `expires_at` first.
               #
-              #   @param status [Hash{Symbol=>Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKRegionNotConfigured, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKRegionPending, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKRegionActive, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKRegionFailed, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKRegionSuspended}] Each region's status for the control, keyed by region code. A region that your o
+              #   @param status [Hash{Symbol=>Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKRegionNotConfigured, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKRegionPending, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKRegionActive, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKRegionFailed, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKRegionSuspended}] Each region's status for the control, keyed by region code.
               #
               #   @param type [Symbol, :enabled]
             end

@@ -84,6 +84,8 @@ module Anthropic
       GEN_AI_USAGE_REASONING_OUTPUT_TOKENS =
         "gen_ai.usage.reasoning.output_tokens"
       ANTHROPIC_MESSAGE_STOP_REASON = "anthropic.message.stop_reason"
+      ANTHROPIC_MESSAGE_STOP_DETAILS_CATEGORY =
+        "anthropic.message.stop_details.category"
       ANTHROPIC_MESSAGE_COUNT_TOKENS_INPUT_TOKENS =
         "anthropic.message.count_tokens.input_tokens"
       ANTHROPIC_SESSION_ENVIRONMENT_ID = "anthropic.session.environment.id"
@@ -129,6 +131,7 @@ module Anthropic
           "anthropic.organization.api_keys.retrieve"
         ORGANIZATION_API_KEYS_UPDATE = "anthropic.organization.api_keys.update"
         ORGANIZATION_API_KEYS_LIST = "anthropic.organization.api_keys.list"
+        ORGANIZATION_API_KEYS_DELETE = "anthropic.organization.api_keys.delete"
         ORGANIZATION_EXTERNAL_KEYS_CREATE =
           "anthropic.organization.external_keys.create"
         ORGANIZATION_EXTERNAL_KEYS_RETRIEVE =
@@ -276,6 +279,38 @@ module Anthropic
         ORGANIZATION_RBAC_ROLES_LIST = "anthropic.organization.rbac_roles.list"
         ORGANIZATION_RBAC_ROLES_PERMISSIONS_LIST =
           "anthropic.organization.rbac_roles.permissions.list"
+        ORGANIZATION_PLUGINS_CREATE = "anthropic.organization.plugins.create"
+        ORGANIZATION_PLUGINS_RETRIEVE =
+          "anthropic.organization.plugins.retrieve"
+        ORGANIZATION_PLUGINS_UPDATE = "anthropic.organization.plugins.update"
+        ORGANIZATION_PLUGINS_LIST = "anthropic.organization.plugins.list"
+        ORGANIZATION_PLUGINS_DELETE = "anthropic.organization.plugins.delete"
+        ORGANIZATION_PLUGINS_VERSIONS_CREATE =
+          "anthropic.organization.plugins.versions.create"
+        ORGANIZATION_PLUGINS_VERSIONS_RETRIEVE =
+          "anthropic.organization.plugins.versions.retrieve"
+        ORGANIZATION_PLUGINS_VERSIONS_LIST =
+          "anthropic.organization.plugins.versions.list"
+        ORGANIZATION_PLUGINS_VERSIONS_DOWNLOAD =
+          "anthropic.organization.plugins.versions.download"
+        ORGANIZATION_PLUGINS_INSTALLATION_SETTINGS_UPDATE =
+          "anthropic.organization.plugins.installation_settings.update"
+        ORGANIZATION_PLUGINS_INSTALLATION_SETTINGS_LIST =
+          "anthropic.organization.plugins.installation_settings.list"
+        ORGANIZATION_PLUGINS_INSTALLATION_SETTINGS_REMOVE =
+          "anthropic.organization.plugins.installation_settings.remove"
+        ORGANIZATION_PLUGINS_SHARES_LIST =
+          "anthropic.organization.plugins.shares.list"
+        ORGANIZATION_PLUGIN_MARKETPLACES_RETRIEVE =
+          "anthropic.organization.plugin_marketplaces.retrieve"
+        ORGANIZATION_PLUGIN_MARKETPLACES_UPDATE =
+          "anthropic.organization.plugin_marketplaces.update"
+        ORGANIZATION_PLUGIN_MARKETPLACES_LIST =
+          "anthropic.organization.plugin_marketplaces.list"
+        ORGANIZATION_PLUGIN_MARKETPLACES_VALIDATE_ARCHIVE =
+          "anthropic.organization.plugin_marketplaces.validate_archive"
+        ORGANIZATION_PLUGIN_MARKETPLACES_VALIDATE_REPOSITORY =
+          "anthropic.organization.plugin_marketplaces.validate_repository"
         AGENTS_CREATE = "anthropic.agents.create"
         AGENTS_RETRIEVE = "anthropic.agents.retrieve"
         AGENTS_UPDATE = "anthropic.agents.update"
@@ -442,38 +477,6 @@ module Anthropic
           "anthropic.organization.spend_limits.delete"
         ORGANIZATION_SPEND_LIMITS_SET =
           "anthropic.organization.spend_limits.set"
-        ORGANIZATION_PLUGINS_CREATE = "anthropic.organization.plugins.create"
-        ORGANIZATION_PLUGINS_RETRIEVE =
-          "anthropic.organization.plugins.retrieve"
-        ORGANIZATION_PLUGINS_UPDATE = "anthropic.organization.plugins.update"
-        ORGANIZATION_PLUGINS_LIST = "anthropic.organization.plugins.list"
-        ORGANIZATION_PLUGINS_DELETE = "anthropic.organization.plugins.delete"
-        ORGANIZATION_PLUGINS_VERSIONS_CREATE =
-          "anthropic.organization.plugins.versions.create"
-        ORGANIZATION_PLUGINS_VERSIONS_RETRIEVE =
-          "anthropic.organization.plugins.versions.retrieve"
-        ORGANIZATION_PLUGINS_VERSIONS_LIST =
-          "anthropic.organization.plugins.versions.list"
-        ORGANIZATION_PLUGINS_VERSIONS_DOWNLOAD =
-          "anthropic.organization.plugins.versions.download"
-        ORGANIZATION_PLUGINS_INSTALLATION_SETTINGS_LIST =
-          "anthropic.organization.plugins.installation_settings.list"
-        ORGANIZATION_PLUGINS_INSTALLATION_SETTINGS_REMOVE =
-          "anthropic.organization.plugins.installation_settings.remove"
-        ORGANIZATION_PLUGINS_INSTALLATION_SETTINGS_SET =
-          "anthropic.organization.plugins.installation_settings.set"
-        ORGANIZATION_PLUGINS_SHARES_LIST =
-          "anthropic.organization.plugins.shares.list"
-        ORGANIZATION_PLUGIN_MARKETPLACES_RETRIEVE =
-          "anthropic.organization.plugin_marketplaces.retrieve"
-        ORGANIZATION_PLUGIN_MARKETPLACES_UPDATE =
-          "anthropic.organization.plugin_marketplaces.update"
-        ORGANIZATION_PLUGIN_MARKETPLACES_LIST =
-          "anthropic.organization.plugin_marketplaces.list"
-        ORGANIZATION_PLUGIN_MARKETPLACES_VALIDATE_ARCHIVE =
-          "anthropic.organization.plugin_marketplaces.validate_archive"
-        ORGANIZATION_PLUGIN_MARKETPLACES_VALIDATE_REPOSITORY =
-          "anthropic.organization.plugin_marketplaces.validate_repository"
         ORGANIZATION_CONNECTORS_RETRIEVE =
           "anthropic.organization.connectors.retrieve"
         ORGANIZATION_CONNECTORS_LIST = "anthropic.organization.connectors.list"
@@ -718,7 +721,7 @@ module Anthropic
         # before the first attempt is here.
         sig do
           params(
-            client: Anthropic::Internal::Transport::BaseClient,
+            client: Internal::Transport::BaseClient,
             req: T::Hash[Symbol, T.anything]
           ).returns(T::Hash[String, T.anything])
         end
@@ -734,7 +737,7 @@ module Anthropic
         sig do
           params(
             span: T.anything,
-            client: Anthropic::Internal::Transport::BaseClient,
+            client: Internal::Transport::BaseClient,
             request: T::Hash[Symbol, T.anything],
             url: URI::Generic
           ).void
@@ -755,10 +758,7 @@ module Anthropic
             span: T.anything,
             span_name: T.nilable(String),
             response:
-              T.any(
-                Anthropic::Internal::Type::BaseModel,
-                T::Hash[Symbol, T.anything]
-              )
+              T.any(Internal::Type::BaseModel, T::Hash[Symbol, T.anything])
           ).void
         end
         def set_response_attributes(span, span_name, response)
@@ -915,7 +915,7 @@ module Anthropic
         # ({CONTENT_QUERY_PARAMETERS}, `content_names`) and the client's spans have none.
         sig do
           params(
-            client: Anthropic::Internal::Transport::BaseClient,
+            client: Internal::Transport::BaseClient,
             url: URI::Generic,
             query_names: T::Array[String],
             content_names: T::Array[String]
@@ -927,7 +927,7 @@ module Anthropic
         # @api private
         sig do
           params(
-            client: Anthropic::Internal::Transport::BaseClient,
+            client: Internal::Transport::BaseClient,
             req: T::Hash[Symbol, T.anything]
           ).returns(T::Hash[String, T.anything])
         end

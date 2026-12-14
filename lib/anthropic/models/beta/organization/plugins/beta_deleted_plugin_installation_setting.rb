@@ -16,11 +16,8 @@ module Anthropic
             # @!attribute target
             #   Whose setting was removed.
             #
-            #   @return [Anthropic::Models::Beta::Organization::BetaPluginTargetOrganization, Anthropic::Models::Beta::Organization::BetaPluginTargetRBACGroup, Anthropic::Models::Beta::Organization::BetaPluginTargetOrganizationMember]
-            required :target,
-                     union: -> {
-                       Anthropic::Beta::Organization::Plugins::BetaDeletedPluginInstallationSetting::Target
-                     }
+            #   @return [Anthropic::Models::Beta::Organization::BetaPluginTargetOrganization, Anthropic::Models::Beta::Organization::BetaPluginTargetRBACGroup]
+            required :target, union: -> { Anthropic::Beta::Organization::BetaPluginInstallationTarget }
 
             # @!attribute type
             #   Always `plugin_installation_setting_deleted`.
@@ -34,65 +31,9 @@ module Anthropic
             #
             #   @param plugin_id [String] The Plugin's ID.
             #
-            #   @param target [Anthropic::Models::Beta::Organization::BetaPluginTargetOrganization, Anthropic::Models::Beta::Organization::BetaPluginTargetRBACGroup, Anthropic::Models::Beta::Organization::BetaPluginTargetOrganizationMember] Whose setting was removed.
+            #   @param target [Anthropic::Models::Beta::Organization::BetaPluginTargetOrganization, Anthropic::Models::Beta::Organization::BetaPluginTargetRBACGroup] Whose setting was removed.
             #
             #   @param type [Symbol, :plugin_installation_setting_deleted] Always `plugin_installation_setting_deleted`.
-
-            # Whose setting was removed.
-            #
-            # @see Anthropic::Models::Beta::Organization::Plugins::BetaDeletedPluginInstallationSetting#target
-            module Target
-              extend Anthropic::Internal::Type::Union
-
-              discriminator :type
-
-              variant :organization, -> { Anthropic::Beta::Organization::BetaPluginTargetOrganization }
-
-              variant :rbac_group, -> { Anthropic::Beta::Organization::BetaPluginTargetRBACGroup }
-
-              variant :organization_member,
-                      -> { Anthropic::Beta::Organization::BetaPluginTargetOrganizationMember }
-
-              module Type
-                extend Anthropic::Internal::Type::Enum
-
-                ORGANIZATION = :organization
-                RBAC_GROUP = :rbac_group
-                ORGANIZATION_MEMBER = :organization_member
-
-                # @!method self.values
-                #   @return [Array<Symbol>]
-              end
-
-              # @!method self.variants
-              #   @return [Array(Anthropic::Models::Beta::Organization::BetaPluginTargetOrganization, Anthropic::Models::Beta::Organization::BetaPluginTargetRBACGroup, Anthropic::Models::Beta::Organization::BetaPluginTargetOrganizationMember)]
-
-              # Creates a new instance of the variant class whose `type` matches the given
-              # value, passing the remaining arguments to its constructor.
-              #
-              # @param type [Symbol, Anthropic::Models::Beta::Organization::Plugins::BetaDeletedPluginInstallationSetting::Target::Type, String]
-              #
-              # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
-              #
-              #   @option args [String] :rbac_group_id The RBAC Group's ID.
-              #
-              #   @option args [String] :user_id The member's User ID.
-              #
-              # @raise [ArgumentError]
-              # @return [Anthropic::Models::Beta::Organization::BetaPluginTargetOrganization, Anthropic::Models::Beta::Organization::BetaPluginTargetRBACGroup, Anthropic::Models::Beta::Organization::BetaPluginTargetOrganizationMember]
-              def self.new(type:, **args)
-                case type.to_sym
-                when :organization
-                  Anthropic::Beta::Organization::BetaPluginTargetOrganization.new(**args)
-                when :rbac_group
-                  Anthropic::Beta::Organization::BetaPluginTargetRBACGroup.new(**args)
-                when :organization_member
-                  Anthropic::Beta::Organization::BetaPluginTargetOrganizationMember.new(**args)
-                else
-                  raise ArgumentError, "unknown type: #{type}"
-                end
-              end
-            end
           end
         end
       end

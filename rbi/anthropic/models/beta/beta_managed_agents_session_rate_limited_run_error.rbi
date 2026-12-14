@@ -6,6 +6,8 @@ module Anthropic
       Beta::BetaManagedAgentsSessionRateLimitedRunError
 
     module Beta
+      # @deprecated BetaManagedAgentsSessionRateLimitedRunError has been renamed to
+      # BetaManagedAgentsSessionRateLimitedRunErrorObject
       BetaManagedAgentsSessionRateLimitedRunError =
         Anthropic::Models::Beta::BetaManagedAgentsSessionRateLimitedRunErrorObject
     end

@@ -49,9 +49,9 @@ module Anthropic
               #   {Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionActive}
               #   for more details.
               #
-              #   @param effective_bucket [Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedBucketReference, nil] The bucket that the region applies now. While a replacement bucket is `pending`
+              #   @param effective_bucket [Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedBucketReference, nil] The bucket that the region applies now.
               #
-              #   @param failed_checks [Array<Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageFailedCheck>] The checks that the latest reported daily verification failed. Empty when it pas
+              #   @param failed_checks [Array<Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageFailedCheck>] The checks that the latest reported daily verification failed.
               #
               #   @param validated_at [Time] When the status last became `active`, in RFC 3339 format.
               #

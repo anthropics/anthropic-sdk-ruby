@@ -17,7 +17,7 @@ module Anthropic
       #   Some parameter documentations has been truncated, see
       #   {Anthropic::Models::UserProfileCyberTier} for more details.
       #
-      #   @param status [Symbol, Anthropic::Models::UserProfileCyberTier::Status] `active` when the tier applies to the profile, otherwise `inactive`. The respons
+      #   @param status [Symbol, Anthropic::Models::UserProfileCyberTier::Status] `active` when the tier applies to the profile, otherwise `inactive`.
 
       # `active` when the tier applies to the profile, otherwise `inactive`. The
       # response does not say why a tier is `inactive`: it can be in review, declined,

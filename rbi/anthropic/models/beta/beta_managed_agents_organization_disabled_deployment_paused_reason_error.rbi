@@ -6,6 +6,9 @@ module Anthropic
       Beta::BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonError
 
     module Beta
+      # @deprecated BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonError has been
+      # renamed to
+      # BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonErrorObject
       BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonError =
         Anthropic::Models::Beta::BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonErrorObject
     end

@@ -40,11 +40,11 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Organization::AnalyticsDesignMetrics} for more details.
         #
-        #   @param distinct_projects_created_count [Integer] Number of distinct Claude Design projects created. Exact in date-range mode: a c
+        #   @param distinct_projects_created_count [Integer] Number of distinct Claude Design projects created.
         #
-        #   @param distinct_projects_used_count [Integer, nil] Number of distinct Claude Design projects the user worked in. Approximate (typic
+        #   @param distinct_projects_used_count [Integer, nil] Number of distinct Claude Design projects the user worked in.
         #
-        #   @param distinct_session_count [Integer, nil] Number of distinct Claude Design sessions. Approximate (typical error <2%) in da
+        #   @param distinct_session_count [Integer, nil] Number of distinct Claude Design sessions.
         #
         #   @param message_count [Integer] Number of messages sent in Claude Design sessions
       end

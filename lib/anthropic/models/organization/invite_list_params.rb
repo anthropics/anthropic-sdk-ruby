@@ -63,17 +63,17 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Organization::InviteListParams} for more details.
         #
-        #   @param after_id [String] ID of the object to use as a cursor for pagination. When provided, returns the p
+        #   @param after_id [String] ID of the object to use as a cursor for pagination.
         #
-        #   @param before_id [String] ID of the object to use as a cursor for pagination. When provided, returns the p
+        #   @param before_id [String] ID of the object to use as a cursor for pagination.
         #
-        #   @param email [String] Filter by the email address the Invite was sent to. Matches the same way as the
+        #   @param email [String] Filter by the email address the Invite was sent to.
         #
         #   @param limit [Integer] Number of items to return per page.
         #
-        #   @param roles [Array<String>] Filter to items whose `role` equals one of the supplied values. Repeatable; valu
+        #   @param roles [Array<String>] Filter to items whose `role` equals one of the supplied values.
         #
-        #   @param statuses [Array<Symbol, Anthropic::Models::Organization::InviteListParams::Status>] Filter by Invite status. Repeatable; values are OR'ed together. Omit to return
+        #   @param statuses [Array<Symbol, Anthropic::Models::Organization::InviteListParams::Status>] Filter by Invite status. Repeatable; values are OR'ed together.
         #
         #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
 

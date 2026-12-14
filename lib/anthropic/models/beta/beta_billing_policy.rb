@@ -25,7 +25,7 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaBillingPolicy} for more details.
         #
-        #   @param bill_to [Symbol, Anthropic::Models::Beta::BetaBillTo] Who is billed. `self`, the default, bills your organization, as if
+        #   @param bill_to [Symbol, Anthropic::Models::Beta::BetaBillTo] Who is billed.
         #
         #   @param type [Symbol, :billing_policy]
       end

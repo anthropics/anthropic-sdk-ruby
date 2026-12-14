@@ -69,7 +69,7 @@ module Anthropic
             #
             #   @param id [String] The unique ID of the notice (`rvn_...`).
             #
-            #   @param case_ids [Array<String>] The IDs of the cases that the notice is about (`rvc_...`). Empty when the notice
+            #   @param case_ids [Array<String>] The IDs of the cases that the notice is about (`rvc_...`).
             #
             #   @param created_at [Time] When Anthropic sent the notice.
             #

@@ -1,0 +1,18 @@
+module Anthropic
+  module Models
+    module Organization
+      type spend_limit_auto_raise_reverts_to_amount =
+        { amount: String, type: :amount }
+
+      class SpendLimitAutoRaiseRevertsToAmount < Anthropic::Internal::Type::BaseModel
+        attr_accessor amount: String
+
+        attr_accessor type: :amount
+
+        def initialize: (amount: String, ?type: :amount) -> void
+
+        def to_hash: -> { amount: String, type: :amount }
+      end
+    end
+  end
+end

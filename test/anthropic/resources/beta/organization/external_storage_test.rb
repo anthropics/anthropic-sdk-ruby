@@ -131,6 +131,7 @@ class Anthropic::Test::Resources::Beta::Organization::ExternalStorageTest < Anth
     assert_pattern do
       response => {
         id: String,
+        external_storage_id: String,
         type: Symbol
       }
     end

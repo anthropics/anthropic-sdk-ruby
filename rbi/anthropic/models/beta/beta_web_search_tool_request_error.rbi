@@ -5,6 +5,8 @@ module Anthropic
     BetaWebSearchToolRequestError = Beta::BetaWebSearchToolRequestError
 
     module Beta
+      # @deprecated BetaWebSearchToolRequestError has been renamed to
+      # BetaWebSearchToolRequestErrorObject
       BetaWebSearchToolRequestError =
         Anthropic::Models::Beta::BetaWebSearchToolRequestErrorObject
     end

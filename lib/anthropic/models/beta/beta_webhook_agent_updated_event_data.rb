@@ -5,10 +5,19 @@ module Anthropic
     module Beta
       class BetaWebhookAgentUpdatedEventData < Anthropic::Internal::Type::BaseModel
         # @!attribute id
-        #   ID of the agent that triggered the event.
+        #   @deprecated Use the field named for the event's resource instead, such as `session_id` on a
+        #   session event.
+        #
+        #   ID of the resource named by the prefix of `type`.
         #
         #   @return [String]
         required :id, String
+
+        # @!attribute agent_id
+        #   ID of the agent that triggered the event.
+        #
+        #   @return [String]
+        required :agent_id, String
 
         # @!attribute organization_id
         #
@@ -25,8 +34,10 @@ module Anthropic
         #   @return [String]
         required :workspace_id, String
 
-        # @!method initialize(id:, organization_id:, workspace_id:, type: :"agent.updated")
-        #   @param id [String] ID of the agent that triggered the event.
+        # @!method initialize(id:, agent_id:, organization_id:, workspace_id:, type: :"agent.updated")
+        #   @param id [String] ID of the resource named by the prefix of `type`.
+        #
+        #   @param agent_id [String] ID of the agent that triggered the event.
         #
         #   @param organization_id [String]
         #

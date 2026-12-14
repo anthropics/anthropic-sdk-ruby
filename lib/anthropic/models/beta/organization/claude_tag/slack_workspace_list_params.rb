@@ -51,15 +51,15 @@ module Anthropic
             #   {Anthropic::Models::Beta::Organization::ClaudeTag::SlackWorkspaceListParams} for
             #   more details.
             #
-            #   @param include_inherited [Boolean] When `true`, `settings` holds what applies in each workspace once the organizati
+            #   @param include_inherited [Boolean] When `true`, `settings` holds what applies in each workspace once the…
             #
             #   @param limit [Integer] Number of items to return per page, between 1 and 100. Defaults to 20.
             #
             #   @param page [String] Opaque cursor from a previous response's `next_page`.
             #
-            #   @param slack_workspace_id [String] Slack's identifier for one workspace, as in the workspace object's
+            #   @param slack_workspace_id [String] Slack's identifier for one workspace, as in the workspace object's…
             #
-            #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+            #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
             #
             #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
           end

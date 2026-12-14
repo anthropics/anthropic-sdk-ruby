@@ -46,11 +46,11 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Organization::AnalyticsCoreCodeMetrics} for more details.
         #
-        #   @param artifacts_created_count [Integer] Number of artifacts created in Claude Code sessions: an artifact counts once, on
+        #   @param artifacts_created_count [Integer] Number of artifacts created in Claude Code sessions: an artifact counts once…
         #
         #   @param commit_count [Integer] Number of commits made via Claude Code
         #
-        #   @param distinct_session_count [Integer, nil] Number of distinct Claude Code sessions. On aggregated rows and in date-range mo
+        #   @param distinct_session_count [Integer, nil] Number of distinct Claude Code sessions.
         #
         #   @param lines_of_code [Anthropic::Models::Organization::AnalyticsLinesOfCode] Lines of code added and removed via Claude Code.
         #

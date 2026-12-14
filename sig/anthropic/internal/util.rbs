@@ -72,15 +72,13 @@ module Anthropic
 
       def self?.parse_uri: (
         URI::Generic | String url
-      ) -> Anthropic::Internal::Util::parsed_uri
+      ) -> Internal::Util::parsed_uri
 
-      def self?.unparse_uri: (
-        Anthropic::Internal::Util::parsed_uri parsed
-      ) -> URI::Generic
+      def self?.unparse_uri: (Internal::Util::parsed_uri parsed) -> URI::Generic
 
       def self?.join_parsed_uri: (
-        Anthropic::Internal::Util::parsed_uri lhs,
-        Anthropic::Internal::Util::parsed_uri rhs
+        Internal::Util::parsed_uri lhs,
+        Internal::Util::parsed_uri rhs
       ) -> URI::Generic
 
       def self?.normalized_headers: (
@@ -181,7 +179,7 @@ module Anthropic
 
       def self?.decode_sse: (
         Enumerable[String] lines
-      ) -> Enumerable[Anthropic::Internal::Util::server_sent_event]
+      ) -> Enumerable[Internal::Util::server_sent_event]
 
       module SorbetRuntimeSupport
         class MissingSorbetRuntimeError < ::RuntimeError
@@ -198,7 +196,7 @@ module Anthropic
         def to_sorbet_type: -> top
 
         def self.to_sorbet_type: (
-          Anthropic::Internal::Util::SorbetRuntimeSupport | top `type`
+          Internal::Util::SorbetRuntimeSupport | top `type`
         ) -> top
       end
     end

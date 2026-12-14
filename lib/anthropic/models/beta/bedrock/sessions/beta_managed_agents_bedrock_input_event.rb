@@ -76,23 +76,23 @@ module Anthropic
             #
             #   @option args [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, nil] :sent_by The caller that sent this event. Null when no sender was recorded.
             #
-            #   @option args [Time, Time, nil] :processed_at Timestamp when the agent finished processing this message. Omitted while the eve
+            #   @option args [Time, Time, nil] :processed_at Timestamp when the agent finished processing this message.
             #
-            #   @option args [String, String, nil] :session_thread_id If absent, interrupts every non-archived thread in a multiagent session (or the
+            #   @option args [String, String, nil] :session_thread_id If absent, interrupts every non-archived thread in a multiagent session (or the…
             #
             #   @option args [Symbol, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserToolConfirmationEvent::Result] :result The confirmation result: 'allow' or 'deny'.
             #
-            #   @option args [String] :tool_use_id The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use`
+            #   @option args [String] :tool_use_id The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use`…
             #
             #   @option args [String] :deny_message Message providing context for a 'deny' decision.
             #
-            #   @option args [String] :custom_tool_use_id The id of the `agent.custom_tool_use` event this result corresponds to. A
+            #   @option args [String] :custom_tool_use_id The id of the `agent.custom_tool_use` event this result corresponds to.
             #
             #   @option args [Boolean] :is_error Whether the tool execution resulted in an error.
             #
             #   @option args [String] :mcp_elicitation_id The id of the `agent.mcp_elicitation` event that this answers.
             #
-            #   @option args [Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationAccept, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationDecline, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationCancel] :response The answer. More types can be added: if you read a type that you do not recogniz
+            #   @option args [Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationAccept, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationDecline, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationCancel] :response The answer.
             #
             # @raise [ArgumentError]
             # @return [Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMessageEvent, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserInterruptEvent, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserToolConfirmationEvent, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserCustomToolResultEvent, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSystemMessageEvent, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMCPElicitationResponseEvent]

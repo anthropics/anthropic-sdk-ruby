@@ -89,17 +89,17 @@ module Anthropic
         #
         #   @param access_type [Symbol, Anthropic::Models::Beta::UserProfileUpdateParams::AccessType, nil] If present, replaces the stored access type. Omit to leave unchanged.
         #
-        #   @param external_user_details [Anthropic::Models::Beta::BetaUserProfileExternalUserDetailsParams] Details about the entity this profile represents, as the platform states them. E
+        #   @param external_user_details [Anthropic::Models::Beta::BetaUserProfileExternalUserDetailsParams] Details about the entity this profile represents, as the platform states them.
         #
-        #   @param metadata [Hash{Symbol=>String}] Key-value pairs to merge into the stored metadata. Keys provided overwrite exist
+        #   @param metadata [Hash{Symbol=>String}] Key-value pairs to merge into the stored metadata.
         #
-        #   @param name [String, nil] If present, replaces the stored name. Omit to leave unchanged. Maximum 255 chara
+        #   @param name [String, nil] If present, replaces the stored name. Omit to leave unchanged.
         #
-        #   @param policy_attestations [Hash{Symbol=>Anthropic::Models::Beta::BetaUserProfilePolicyAttestationListMatch, Anthropic::Models::Beta::BetaUserProfilePolicyAttestationDefinition, nil}] Policy attestations to merge into the stored set, keyed by attestation key (for
+        #   @param policy_attestations [Hash{Symbol=>Anthropic::Models::Beta::BetaUserProfilePolicyAttestationListMatch, Anthropic::Models::Beta::BetaUserProfilePolicyAttestationDefinition, nil}] Policy attestations to merge into the stored set, keyed by attestation key (for…
         #
         #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
         #
-        #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        #   @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
 

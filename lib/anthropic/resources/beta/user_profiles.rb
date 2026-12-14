@@ -28,19 +28,19 @@ module Anthropic
         #
         # @overload create(access_type: nil, external_user_details: nil, metadata: nil, name: nil, policy_attestations: nil, betas: nil, workspace_id: nil, request_options: {})
         #
-        # @param access_type [Symbol, Anthropic::Models::Beta::UserProfileCreateParams::AccessType] Body param: How the platform uses the API for this entity. `application` (defaul
+        # @param access_type [Symbol, Anthropic::Models::Beta::UserProfileCreateParams::AccessType] Body param: How the platform uses the API for this entity.
         #
-        # @param external_user_details [Anthropic::Models::Beta::BetaUserProfileExternalUserDetailsParams] Body param: Details about the entity this profile represents, as the platform st
+        # @param external_user_details [Anthropic::Models::Beta::BetaUserProfileExternalUserDetailsParams] Body param: Details about the entity this profile represents, as the platform…
         #
-        # @param metadata [Hash{Symbol=>String}] Body param: Free-form key-value data to attach to this user profile. Maximum 16
+        # @param metadata [Hash{Symbol=>String}] Body param: Free-form key-value data to attach to this user profile.
         #
-        # @param name [String, nil] Body param: Optional for all profiles. Real-world name of the entity this profil
+        # @param name [String, nil] Body param: Optional for all profiles.
         #
-        # @param policy_attestations [Hash{Symbol=>Anthropic::Models::Beta::BetaUserProfilePolicyAttestationListMatch, Anthropic::Models::Beta::BetaUserProfilePolicyAttestationDefinition, nil}] Body param: Policy attestations to record on the new profile, keyed by attestati
+        # @param policy_attestations [Hash{Symbol=>Anthropic::Models::Beta::BetaUserProfilePolicyAttestationListMatch, Anthropic::Models::Beta::BetaUserProfilePolicyAttestationDefinition, nil}] Body param: Policy attestations to record on the new profile, keyed by…
         #
         # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -79,7 +79,7 @@ module Anthropic
         #
         # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
         #
-        # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        # @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -115,19 +115,19 @@ module Anthropic
         #
         # @param user_profile_id [String] Path param: The ID of the user profile to update (`uprof_...`).
         #
-        # @param access_type [Symbol, Anthropic::Models::Beta::UserProfileUpdateParams::AccessType, nil] Body param: If present, replaces the stored access type. Omit to leave unchanged
+        # @param access_type [Symbol, Anthropic::Models::Beta::UserProfileUpdateParams::AccessType, nil] Body param: If present, replaces the stored access type.
         #
-        # @param external_user_details [Anthropic::Models::Beta::BetaUserProfileExternalUserDetailsParams] Body param: Details about the entity this profile represents, as the platform st
+        # @param external_user_details [Anthropic::Models::Beta::BetaUserProfileExternalUserDetailsParams] Body param: Details about the entity this profile represents, as the platform…
         #
-        # @param metadata [Hash{Symbol=>String}] Body param: Key-value pairs to merge into the stored metadata. Keys provided ove
+        # @param metadata [Hash{Symbol=>String}] Body param: Key-value pairs to merge into the stored metadata.
         #
-        # @param name [String, nil] Body param: If present, replaces the stored name. Omit to leave unchanged. Maxim
+        # @param name [String, nil] Body param: If present, replaces the stored name. Omit to leave unchanged.
         #
-        # @param policy_attestations [Hash{Symbol=>Anthropic::Models::Beta::BetaUserProfilePolicyAttestationListMatch, Anthropic::Models::Beta::BetaUserProfilePolicyAttestationDefinition, nil}] Body param: Policy attestations to merge into the stored set, keyed by attestati
+        # @param policy_attestations [Hash{Symbol=>Anthropic::Models::Beta::BetaUserProfilePolicyAttestationListMatch, Anthropic::Models::Beta::BetaUserProfilePolicyAttestationDefinition, nil}] Body param: Policy attestations to merge into the stored set, keyed by…
         #
         # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -162,19 +162,19 @@ module Anthropic
         #
         # @overload list(enforcement_status: nil, limit: nil, order: nil, order_by: nil, page: nil, betas: nil, workspace_id: nil, request_options: {})
         #
-        # @param enforcement_status [Array<Symbol, Anthropic::Models::Beta::BetaUserProfileEnforcementStatus>] Query param: Return only the user profiles whose `enforcement_status` is one of
+        # @param enforcement_status [Array<Symbol, Anthropic::Models::Beta::BetaUserProfileEnforcementStatus>] Query param: Return only the user profiles whose `enforcement_status` is one of…
         #
-        # @param limit [Integer] Query param: The maximum number of user profiles to return, from 1 to 100. Defau
+        # @param limit [Integer] Query param: The maximum number of user profiles to return, from 1 to 100.
         #
-        # @param order [Symbol, Anthropic::Models::Beta::UserProfileListParams::Order] Query param: The sort direction, applied to the field that `order_by` selects. D
+        # @param order [Symbol, Anthropic::Models::Beta::UserProfileListParams::Order] Query param: The sort direction, applied to the field that `order_by` selects.
         #
-        # @param order_by [Symbol, Anthropic::Models::Beta::UserProfileListParams::OrderBy] Query param: The field to sort user profiles by, in the direction that `order` s
+        # @param order_by [Symbol, Anthropic::Models::Beta::UserProfileListParams::OrderBy] Query param: The field to sort user profiles by, in the direction that `order`…
         #
-        # @param page [String] Query param: The cursor for the page to return, taken from `next_page` in a prev
+        # @param page [String] Query param: The cursor for the page to return, taken from `next_page` in a…
         #
         # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -217,7 +217,7 @@ module Anthropic
         #
         # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
         #
-        # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        # @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -256,7 +256,7 @@ module Anthropic
         #
         # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
         #
-        # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        # @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #

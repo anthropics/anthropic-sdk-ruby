@@ -24,6 +24,11 @@ module Anthropic
             sig { returns(T::Boolean) }
             attr_accessor :allow_any_value
 
+            # Whether the tag key is also allowed on chats and sessions. Always `false` while
+            # the key is archived.
+            sig { returns(T::Boolean) }
+            attr_accessor :allow_on_chats_and_sessions
+
             # RFC 3339 datetime at which the tag key was archived, or `null` while it is
             # active.
             sig { returns(T.nilable(Time)) }
@@ -46,6 +51,7 @@ module Anthropic
               params(
                 id: String,
                 allow_any_value: T::Boolean,
+                allow_on_chats_and_sessions: T::Boolean,
                 archived_at: T.nilable(Time),
                 created_at: Time,
                 key: String,
@@ -59,6 +65,9 @@ module Anthropic
               # it can be given any valid value except the key's archived listed values. If
               # `false`, it can be given only the key's active listed values.
               allow_any_value:,
+              # Whether the tag key is also allowed on chats and sessions. Always `false` while
+              # the key is archived.
+              allow_on_chats_and_sessions:,
               # RFC 3339 datetime at which the tag key was archived, or `null` while it is
               # active.
               archived_at:,
@@ -76,6 +85,7 @@ module Anthropic
                 {
                   id: String,
                   allow_any_value: T::Boolean,
+                  allow_on_chats_and_sessions: T::Boolean,
                   archived_at: T.nilable(Time),
                   created_at: Time,
                   key: String,

@@ -32,7 +32,7 @@ module Anthropic
             #   {Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewUserActor} for
             #   more details.
             #
-            #   @param email_address [String, nil] The user's email address. Set only for a current member of an organization that
+            #   @param email_address [String, nil] The user's email address.
             #
             #   @param user_id [String] The ID of the user (`user_...`).
             #

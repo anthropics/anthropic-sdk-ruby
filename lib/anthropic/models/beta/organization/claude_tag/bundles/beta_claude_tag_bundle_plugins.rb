@@ -36,7 +36,7 @@ module Anthropic
               #
               #   @param bundle_id [String] The Bundle's identifier. Starts with `capp_`.
               #
-              #   @param plugin_ids [Array<String>] The Plugins' identifiers, in the order the Bundle holds them. Each starts with
+              #   @param plugin_ids [Array<String>] The Plugins' identifiers, in the order the Bundle holds them.
               #
               #   @param type [Symbol, :bundle_plugins]
             end

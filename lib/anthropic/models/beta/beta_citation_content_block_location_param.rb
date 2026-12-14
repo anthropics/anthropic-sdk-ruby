@@ -57,7 +57,7 @@ module Anthropic
         #
         #   @param document_title [String, nil]
         #
-        #   @param end_block_index [Integer] Exclusive 0-based end index of the cited block range in the source's `content` a
+        #   @param end_block_index [Integer] Exclusive 0-based end index of the cited block range in the source's `content`…
         #
         #   @param start_block_index [Integer] 0-based index of the first cited block in the source's `content` array.
         #

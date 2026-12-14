@@ -98,11 +98,11 @@ module Anthropic
           #
           #   @param processed_at [Time] Timestamp when this tool use was processed.
           #
-          #   @param evaluated_permission [Symbol, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentEvaluatedPermission] The server's permission decision for this call. allow: the call waits for the cl
+          #   @param evaluated_permission [Symbol, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentEvaluatedPermission] The server's permission decision for this call.
           #
-          #   @param evaluation [Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAllow, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAsk, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAuto] Which resolved permission_policy produced evaluated_permission: always_allow, al
+          #   @param evaluation [Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAllow, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAsk, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAuto] Which resolved permission_policy produced evaluated_permission: always_allow…
           #
-          #   @param session_thread_id [String, nil] When set, this event was cross-posted from a subagent's thread to surface its cu
+          #   @param session_thread_id [String, nil] When set, this event was cross-posted from a subagent's thread to surface its…
           #
           #   @param type [Symbol, :"agent.custom_tool_use"]
         end

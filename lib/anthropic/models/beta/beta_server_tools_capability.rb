@@ -30,11 +30,11 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaServerToolsCapability} for more details.
         #
-        #   @param code_execution [Anthropic::Models::Beta::BetaCapabilitySupport] Whether the model supports the code execution tool: true when the model supports
+        #   @param code_execution [Anthropic::Models::Beta::BetaCapabilitySupport] Whether the model supports the code execution tool: true when the model…
         #
         #   @param supported [Boolean] Whether this capability is supported by the model.
         #
-        #   @param web_search [Anthropic::Models::Beta::BetaCapabilitySupport] Whether the model supports the web search tool: true when the model supports at
+        #   @param web_search [Anthropic::Models::Beta::BetaCapabilitySupport] Whether the model supports the web search tool: true when the model supports at…
       end
     end
 

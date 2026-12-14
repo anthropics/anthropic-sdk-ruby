@@ -23,7 +23,7 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit} for more details.
         #
-        #   @param max_list_cost [Anthropic::Models::BetaMonetaryAmount] Maximum list cost the session may accrue. List price is used regardless of any n
+        #   @param max_list_cost [Anthropic::Models::BetaMonetaryAmount] Maximum list cost the session may accrue.
         #
         #   @param type [Symbol, :limit]
       end

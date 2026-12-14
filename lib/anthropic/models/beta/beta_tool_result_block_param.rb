@@ -61,7 +61,7 @@ module Anthropic
         #
         #   @param is_error [Boolean]
         #
-        #   @param status [Symbol, Anthropic::Models::Beta::BetaToolResultBlockParam::Status] The state of the tool call after this result. `running` keeps the call open, so
+        #   @param status [Symbol, Anthropic::Models::Beta::BetaToolResultBlockParam::Status] The state of the tool call after this result.
         #
         #   @param toolset_name [String, nil] For a toolset member tool_result, the toolset family of the paired tool_use.
         #
@@ -136,7 +136,7 @@ module Anthropic
             #
             #   @option args [Anthropic::Models::Beta::BetaBase64ImageSource, Anthropic::Models::Beta::BetaURLImageSource, Anthropic::Models::Beta::BetaFileImageSource, String, Anthropic::Models::Beta::BetaBase64PDFSource, Anthropic::Models::Beta::BetaPlainTextSource, Anthropic::Models::Beta::BetaContentBlockSource, Anthropic::Models::Beta::BetaURLPDFSource, Anthropic::Models::Beta::BetaFileDocumentSource] :source
             #
-            #   @option args [Anthropic::Models::Beta::BetaImageTransformationsParam, nil] :transformations Configures the transformations the server applies to this image before the model
+            #   @option args [Anthropic::Models::Beta::BetaImageTransformationsParam, nil] :transformations Configures the transformations the server applies to this image before the…
             #
             #   @option args [Array<Anthropic::Models::Beta::BetaTextBlockParam>] :content
             #
@@ -148,7 +148,7 @@ module Anthropic
             #
             #   @option args [Array<Anthropic::Models::Beta::BetaBrowserStateTabEntry>] :tabs All tabs open in the browser after this call — the full inventory, not a delta.
             #
-            #   @option args [Array<Anthropic::Models::Beta::BetaBrowserStateChangeTabOpened, Anthropic::Models::Beta::BetaBrowserStateChangeDownloadStarted, Anthropic::Models::Beta::BetaBrowserStateChangeDownloadCompleted, Anthropic::Models::Beta::BetaBrowserStateChangeDownloadFailed>, nil] :state_changes Tabs opened and download state changes during this call. "Nothing to report" is
+            #   @option args [Array<Anthropic::Models::Beta::BetaBrowserStateChangeTabOpened, Anthropic::Models::Beta::BetaBrowserStateChangeDownloadStarted, Anthropic::Models::Beta::BetaBrowserStateChangeDownloadCompleted, Anthropic::Models::Beta::BetaBrowserStateChangeDownloadFailed>, nil] :state_changes Tabs opened and download state changes during this call.
             #
             # @raise [ArgumentError]
             # @return [Anthropic::Models::Beta::BetaTextBlockParam, Anthropic::Models::Beta::BetaImageBlockParam, Anthropic::Models::Beta::BetaSearchResultBlockParam, Anthropic::Models::Beta::BetaRequestDocumentBlock, Anthropic::Models::Beta::BetaToolReferenceBlockParam, Anthropic::Models::Beta::BetaBrowserStateBlockParam]

@@ -27,7 +27,7 @@ module Anthropic
       #   Some parameter documentations has been truncated, see
       #   {Anthropic::Models::RedactedThinkingBlock} for more details.
       #
-      #   @param data [String] The contents of this redacted thinking block, returned when portions of the mode
+      #   @param data [String] The contents of this redacted thinking block, returned when portions of the…
       #
       #   @param type [Symbol, :redacted_thinking]
     end

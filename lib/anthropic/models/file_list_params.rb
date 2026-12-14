@@ -47,13 +47,13 @@ module Anthropic
       #   Some parameter documentations has been truncated, see
       #   {Anthropic::Models::FileListParams} for more details.
       #
-      #   @param ids [Array<String>, nil] Restrict the result set to Files whose `id` is in this list. At most 100 entries
+      #   @param ids [Array<String>, nil] Restrict the result set to Files whose `id` is in this list.
       #
       #   @param limit [Integer] Number of items to return per page.
       #
-      #   @param page [String, nil] Opaque page cursor returned in a prior list response's `next_page`. Prefixed
+      #   @param page [String, nil] Opaque page cursor returned in a prior list response's `next_page`.
       #
-      #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+      #   @param workspace_id [String] Optional header to select the Workspace for this request.
       #
       #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
     end

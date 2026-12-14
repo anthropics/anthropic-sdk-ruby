@@ -19,15 +19,15 @@ module Anthropic
           #
           # @overload create(name:, backend: nil, description: nil, metadata: nil, betas: nil, request_options: {})
           #
-          # @param name [String] Body param: The name of the memory store, 1 to 255 characters long, without cont
+          # @param name [String] Body param: The name of the memory store, 1 to 255 characters long, without…
           #
-          # @param backend [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsManagedMemoryStoreBackend, nil] Body param: Where the store's memories are kept. Omitted and null mean
+          # @param backend [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsManagedMemoryStoreBackend, nil] Body param: Where the store's memories are kept.
           #
-          # @param description [String] Body param: Free-text description of what the store contains, up to 1,024 charac
+          # @param description [String] Body param: Free-text description of what the store contains, up to 1,024…
           #
-          # @param metadata [Hash{Symbol=>String}] Body param: Key-value pairs for your own use. At most 16 pairs, keys up to 64 ch
+          # @param metadata [Hash{Symbol=>String}] Body param: Key-value pairs for your own use.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -61,7 +61,7 @@ module Anthropic
           #
           # @param memory_store_id [String] The ID of the memory store to retrieve (`memstore_...`).
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -95,15 +95,15 @@ module Anthropic
           #
           # @overload update(memory_store_id, description: nil, metadata: nil, name: nil, betas: nil, request_options: {})
           #
-          # @param memory_store_id [String] Path param: The ID of the memory store to update (`memstore_...`). The request f
+          # @param memory_store_id [String] Path param: The ID of the memory store to update (`memstore_...`).
           #
-          # @param description [String, nil] Body param: New description for the store, up to 1,024 characters. Pass an empty
+          # @param description [String, nil] Body param: New description for the store, up to 1,024 characters.
           #
-          # @param metadata [Hash{Symbol=>String, nil}, nil] Body param: Changes to apply to the memory store's metadata. Keys you leave out
+          # @param metadata [Hash{Symbol=>String, nil}, nil] Body param: Changes to apply to the memory store's metadata.
           #
-          # @param name [String, nil] Body param: The new name of the memory store, 1 to 255 characters long, without
+          # @param name [String, nil] Body param: The new name of the memory store, 1 to 255 characters long, without…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -136,19 +136,19 @@ module Anthropic
           #
           # @overload list(created_at_gte: nil, created_at_lte: nil, created_by_me: nil, include_archived: nil, limit: nil, page: nil, betas: nil, request_options: {})
           #
-          # @param created_at_gte [Time] Query param: Return only memory stores created at or after this time (inclusive)
+          # @param created_at_gte [Time] Query param: Return only memory stores created at or after this time…
           #
           # @param created_at_lte [Time] Query param: Return only memory stores created at or before this time.
           #
-          # @param created_by_me [Boolean] Query param: When true, returns only memory stores that the caller created. Defa
+          # @param created_by_me [Boolean] Query param: When true, returns only memory stores that the caller created.
           #
           # @param include_archived [Boolean] Query param: Include archived stores in results. Defaults to false.
           #
-          # @param limit [Integer] Query param: Maximum number of stores to return per page. Default 20, maximum 10
+          # @param limit [Integer] Query param: Maximum number of stores to return per page.
           #
-          # @param page [String] Query param: Opaque pagination cursor from a previous response. It doesn't carry
+          # @param page [String] Query param: Opaque pagination cursor from a previous response.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -185,9 +185,9 @@ module Anthropic
           #
           # @overload delete(memory_store_id, betas: nil, request_options: {})
           #
-          # @param memory_store_id [String] The ID of the memory store to delete (`memstore_...`). Deleting a store can't be
+          # @param memory_store_id [String] The ID of the memory store to delete (`memstore_...`).
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -218,9 +218,9 @@ module Anthropic
           #
           # @overload archive(memory_store_id, betas: nil, request_options: {})
           #
-          # @param memory_store_id [String] The ID of the memory store to archive (`memstore_...`). Archiving can't be undon
+          # @param memory_store_id [String] The ID of the memory store to archive (`memstore_...`).
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #

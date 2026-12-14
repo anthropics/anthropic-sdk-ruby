@@ -66,7 +66,7 @@ module Anthropic
             #
             #   @param display_name [String] The Bundle's name. Always set. Read-only.
             #
-            #   @param instructions [String, nil] Instructions for Claude, added to the instructions of every session that can use
+            #   @param instructions [String, nil] Instructions for Claude, added to the instructions of every session that can…
             #
             #   @param updated_at [Time] Time of the last change to the Bundle.
             #

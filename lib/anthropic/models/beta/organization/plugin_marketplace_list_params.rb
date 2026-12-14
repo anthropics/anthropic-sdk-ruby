@@ -34,10 +34,8 @@ module Anthropic
           #   `organization` for the organization's plugin marketplaces, `user` for members'
           #   personal plugin marketplaces.
           #
-          #   @return [Symbol, Anthropic::Models::Beta::Organization::PluginMarketplaceListParams::OwnerType, nil]
-          optional :owner_type,
-                   enum: -> { Anthropic::Beta::Organization::PluginMarketplaceListParams::OwnerType },
-                   nil?: true
+          #   @return [Symbol, Anthropic::Models::Beta::Organization::BetaPluginOwnerType, nil]
+          optional :owner_type, enum: -> { Anthropic::Beta::Organization::BetaPluginOwnerType }, nil?: true
 
           # @!attribute page
           #   Optionally set to the `next_page` token from the previous response.
@@ -50,14 +48,13 @@ module Anthropic
           #   are uploaded; `github`, `gitlab` or `public_git` for those synchronized from a
           #   Git repository. `directory` (Anthropic's catalog) is never listed here.
           #
-          #   @return [Symbol, Anthropic::Models::Beta::Organization::PluginMarketplaceListParams::Source, nil]
+          #   @return [Symbol, Anthropic::Models::Beta::Organization::BetaPluginMarketplaceSource, nil]
           optional :source,
-                   enum: -> { Anthropic::Beta::Organization::PluginMarketplaceListParams::Source },
+                   enum: -> { Anthropic::Beta::Organization::BetaPluginMarketplaceSource },
                    nil?: true
 
           # @!attribute betas
-          #   This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this
-          #   header.
+          #   Optional header to specify the beta version(s) you want to use.
           #
           #   @return [Array<Symbol, String, Anthropic::Models::AnthropicBeta>, nil]
           optional :betas, -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::AnthropicBeta] }
@@ -69,45 +66,17 @@ module Anthropic
           #
           #   @param limit [Integer] Number of items to return per page.
           #
-          #   @param organization_id [String, nil] For a `read:org_audit` or `read:compliance_org_data` key created for all of a pa
+          #   @param organization_id [String, nil] For a `read:org_audit` or `read:compliance_org_data` key created for all of a…
           #
-          #   @param owner_type [Symbol, Anthropic::Models::Beta::Organization::PluginMarketplaceListParams::OwnerType, nil] `organization` for the organization's plugin marketplaces, `user` for members' p
+          #   @param owner_type [Symbol, Anthropic::Models::Beta::Organization::BetaPluginOwnerType, nil] `organization` for the organization's plugin marketplaces, `user` for members'…
           #
           #   @param page [String, nil] Optionally set to the `next_page` token from the previous response.
           #
-          #   @param source [Symbol, Anthropic::Models::Beta::Organization::PluginMarketplaceListParams::Source, nil] Only plugin marketplaces with this `source`: `manual` for those whose Plugins ar
+          #   @param source [Symbol, Anthropic::Models::Beta::Organization::BetaPluginMarketplaceSource, nil] Only plugin marketplaces with this `source`: `manual` for those whose Plugins…
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this hea
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
-
-          # `organization` for the organization's plugin marketplaces, `user` for members'
-          # personal plugin marketplaces.
-          module OwnerType
-            extend Anthropic::Internal::Type::Enum
-
-            ORGANIZATION = :organization
-            USER = :user
-
-            # @!method self.values
-            #   @return [Array<Symbol>]
-          end
-
-          # Only plugin marketplaces with this `source`: `manual` for those whose Plugins
-          # are uploaded; `github`, `gitlab` or `public_git` for those synchronized from a
-          # Git repository. `directory` (Anthropic's catalog) is never listed here.
-          module Source
-            extend Anthropic::Internal::Type::Enum
-
-            DIRECTORY = :directory
-            GITHUB = :github
-            GITLAB = :gitlab
-            MANUAL = :manual
-            PUBLIC_GIT = :public_git
-
-            # @!method self.values
-            #   @return [Array<Symbol>]
-          end
         end
       end
     end

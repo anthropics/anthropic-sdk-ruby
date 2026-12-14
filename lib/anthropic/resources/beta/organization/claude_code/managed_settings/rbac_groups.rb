@@ -26,7 +26,7 @@ module Anthropic
               #
               # @param rbac_group_id [String] The RBAC Group's ID, prefixed `rbac_group_`.
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #
@@ -88,7 +88,7 @@ module Anthropic
               #
               # @param page [String, nil] Query param: Optionally set to the `next_page` token from the previous response.
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #
@@ -146,7 +146,7 @@ module Anthropic
               #
               # @param rbac_group_id [String] The RBAC Group's ID, prefixed `rbac_group_`.
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #
@@ -214,9 +214,9 @@ module Anthropic
               #
               # @param rbac_group_id [String] Path param: The RBAC Group's ID, prefixed `rbac_group_`.
               #
-              # @param settings [Hash{Symbol=>Object}] Body param: The whole settings document, a JSON object of Claude Code managed se
+              # @param settings [Hash{Symbol=>Object}] Body param: The whole settings document, a JSON object of Claude Code managed…
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #

@@ -17,11 +17,11 @@ module Anthropic
           #
           # @param memory_store_id [String] Path param: The ID of the memory store that holds the version (`memstore_...`).
           #
-          # @param view [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryView] Query param: Whether a `memory` or `memory_version` in the response includes its
+          # @param view [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryView] Query param: Whether a `memory` or `memory_version` in the response includes…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -68,7 +68,7 @@ module Anthropic
           #
           # @overload list(memory_store_id, api_key_id: nil, created_at_gte: nil, created_at_lte: nil, limit: nil, memory_id: nil, operation: nil, page: nil, service_account_id: nil, session_id: nil, view: nil, betas: nil, workspace_id: nil, request_options: {})
           #
-          # @param memory_store_id [String] Path param: The ID of the memory store whose version history to list (
+          # @param memory_store_id [String] Path param: The ID of the memory store whose version history to list…
           #
           # @param api_key_id [String] Query param: Return only versions written with the API key that has this ID.
           #
@@ -76,23 +76,23 @@ module Anthropic
           #
           # @param created_at_lte [Time] Query param: Return versions created at or before this time (inclusive).
           #
-          # @param limit [Integer] Query param: The maximum number of versions to return per page, from 1 to 100. D
+          # @param limit [Integer] Query param: The maximum number of versions to return per page, from 1 to 100.
           #
           # @param memory_id [String] Query param: Return only versions of the memory with this ID (`mem_...`).
           #
           # @param operation [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryVersionOperation] Query param: Return only versions that record this kind of change.
           #
-          # @param page [String] Query param: The `next_page` value from a previous response, to get the next pag
+          # @param page [String] Query param: The `next_page` value from a previous response, to get the next…
           #
-          # @param service_account_id [String] Query param: Return only versions written by the service account with this ID (
+          # @param service_account_id [String] Query param: Return only versions written by the service account with this ID…
           #
           # @param session_id [String] Query param: Return only versions written by the session with this ID.
           #
-          # @param view [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryView] Query param: Whether a `memory` or `memory_version` in the response includes its
+          # @param view [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryView] Query param: Whether a `memory` or `memory_version` in the response includes…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -159,9 +159,9 @@ module Anthropic
           #
           # @param memory_store_id [String] Path param: The ID of the memory store that holds the version (`memstore_...`).
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #

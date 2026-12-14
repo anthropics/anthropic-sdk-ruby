@@ -39,7 +39,7 @@ module Anthropic
             ?limit: Integer,
             ?marketplace_id: String?,
             ?organization_id: String?,
-            ?owner_type: Anthropic::Models::Beta::Organization::PluginListParams::owner_type?,
+            ?owner_type: Anthropic::Models::Beta::Organization::beta_plugin_owner_type?,
             ?owner_user_id: String?,
             ?page: String?,
             ?betas: ::Array[Anthropic::Models::anthropic_beta],

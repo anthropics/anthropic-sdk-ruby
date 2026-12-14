@@ -55,7 +55,7 @@ module Anthropic
       #
       # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
       #
-      #   @option args [String] :message A human-readable explanation of the error. Its wording can change, so don't matc
+      #   @option args [String] :message A human-readable explanation of the error.
       #
       # @raise [ArgumentError]
       # @return [Anthropic::Models::BetaInvalidRequestErrorObject, Anthropic::Models::BetaAuthenticationErrorObject, Anthropic::Models::BetaBillingErrorObject, Anthropic::Models::BetaPermissionErrorObject, Anthropic::Models::BetaNotFoundErrorObject, Anthropic::Models::BetaRateLimitErrorObject, Anthropic::Models::BetaGatewayTimeoutErrorObject, Anthropic::Models::BetaAPIErrorObject, Anthropic::Models::BetaOverloadedErrorObject]

@@ -42,7 +42,7 @@ module Anthropic
           #
           #   @param processed_at [Time] Timestamp when this event was processed.
           #
-          #   @param workflow_run_id [String] Identifier of the run. The same value is on all of the run's `workflow_run.*` ev
+          #   @param workflow_run_id [String] Identifier of the run.
           #
           #   @param type [Symbol, :"workflow_run.status_idle"]
         end

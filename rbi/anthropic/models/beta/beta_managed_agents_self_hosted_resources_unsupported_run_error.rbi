@@ -6,6 +6,8 @@ module Anthropic
       Beta::BetaManagedAgentsSelfHostedResourcesUnsupportedRunError
 
     module Beta
+      # @deprecated BetaManagedAgentsSelfHostedResourcesUnsupportedRunError has been renamed to
+      # BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorObject
       BetaManagedAgentsSelfHostedResourcesUnsupportedRunError =
         Anthropic::Models::Beta::BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorObject
     end

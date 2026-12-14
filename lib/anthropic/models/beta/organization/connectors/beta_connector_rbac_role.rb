@@ -63,11 +63,11 @@ module Anthropic
             #
             #   @param connector_id [String] Tagged ID of the connector (`mcpsrv_` prefix).
             #
-            #   @param granted_via [Symbol, Anthropic::Models::Beta::Organization::Connectors::BetaConnectorRBACRole::GrantedVia, nil] null when `permission` is `blocked` or `unknown`; otherwise `connector` when a t
+            #   @param granted_via [Symbol, Anthropic::Models::Beta::Organization::Connectors::BetaConnectorRBACRole::GrantedVia, nil] null when `permission` is `blocked` or `unknown`; otherwise `connector` when a…
             #
-            #   @param permission [Symbol, Anthropic::Models::Beta::Organization::Connectors::BetaConnectorRBACRole::Permission] `allow` (members need not approve each tool call), `ask` (members approve tool c
+            #   @param permission [Symbol, Anthropic::Models::Beta::Organization::Connectors::BetaConnectorRBACRole::Permission] `allow` (members need not approve each tool call), `ask` (members approve tool…
             #
-            #   @param rbac_role_id [String] Tagged ID of the RBAC Role (`rbac_role_` prefix), as the RBAC Roles endpoints li
+            #   @param rbac_role_id [String] Tagged ID of the RBAC Role (`rbac_role_` prefix), as the RBAC Roles endpoints…
             #
             #   @param type [Symbol, :connector_rbac_role] Object type. Always `connector_rbac_role`.
 

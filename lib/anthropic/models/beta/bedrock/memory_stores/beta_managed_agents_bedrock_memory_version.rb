@@ -109,17 +109,17 @@ module Anthropic
             #
             #   @param id [String] Unique identifier for this version (a `memver_...` value).
             #
-            #   @param content [String, nil] The memory's UTF-8 text content as of this version. `null` when `view=basic`, wh
+            #   @param content [String, nil] The memory's UTF-8 text content as of this version.
             #
             #   @param content_sha256 [String, nil] Lowercase hex SHA-256 digest of `content` as of this version (64 characters).
             #
-            #   @param content_size_bytes [Integer, nil] Size of `content` in bytes as of this version. `null` when `operation` is
+            #   @param content_size_bytes [Integer, nil] Size of `content` in bytes as of this version.
             #
             #   @param created_at [Time] When this version was written.
             #
-            #   @param created_by [Anthropic::Models::Beta::Bedrock::MemoryStores::BetaManagedAgentsBedrockSessionActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor] Who made this change to the memory. Redacting the version doesn't change this fi
+            #   @param created_by [Anthropic::Models::Beta::Bedrock::MemoryStores::BetaManagedAgentsBedrockSessionActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor] Who made this change to the memory.
             #
-            #   @param memory_id [String] The ID of the memory that this version belongs to (`mem_...`). It stays valid as
+            #   @param memory_id [String] The ID of the memory that this version belongs to (`mem_...`).
             #
             #   @param memory_store_id [String] ID of the memory store this version belongs to (a `memstore_...` value).
             #
@@ -129,7 +129,7 @@ module Anthropic
             #
             #   @param redacted_at [Time, nil] When the version was redacted, or `null` if it hasn't been.
             #
-            #   @param redacted_by [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, nil] The caller that redacted this version, or `null` if it has not been redacted. Ne
+            #   @param redacted_by [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, nil] The caller that redacted this version, or `null` if it has not been redacted.
             #
             #   @param type [Symbol, :memory_version]
           end

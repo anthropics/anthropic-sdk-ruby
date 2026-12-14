@@ -1,0 +1,41 @@
+module Anthropic
+  module Models
+    module Organization
+      class PluginShare = Plugins::PluginShare
+
+      module Plugins
+        type plugin_share =
+          {
+            granted_at: Time,
+            plugin_id: String,
+            target: Anthropic::Models::Organization::plugin_share_target,
+            type: :plugin_share
+          }
+
+        class PluginShare < Anthropic::Internal::Type::BaseModel
+          attr_accessor granted_at: Time
+
+          attr_accessor plugin_id: String
+
+          attr_accessor target: Anthropic::Models::Organization::plugin_share_target
+
+          attr_accessor type: :plugin_share
+
+          def initialize: (
+            granted_at: Time,
+            plugin_id: String,
+            target: Anthropic::Models::Organization::plugin_share_target,
+            ?type: :plugin_share
+          ) -> void
+
+          def to_hash: -> {
+            granted_at: Time,
+            plugin_id: String,
+            target: Anthropic::Models::Organization::plugin_share_target,
+            type: :plugin_share
+          }
+        end
+      end
+    end
+  end
+end

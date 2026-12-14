@@ -46,7 +46,7 @@ module Anthropic
           #
           # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
           #
-          #   @option args [String] :reason_code The judgement's grounds in registry-bound terms, for client branching and audit
+          #   @option args [String] :reason_code The judgement's grounds in registry-bound terms, for client branching and audit…
           #
           # @raise [ArgumentError]
           # @return [Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentAutoEvaluatedPermissionAllow, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentAutoEvaluatedPermissionAsk, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentAutoEvaluatedPermissionDeny]

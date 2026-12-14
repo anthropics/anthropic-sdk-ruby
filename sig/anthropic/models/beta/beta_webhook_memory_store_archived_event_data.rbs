@@ -6,6 +6,7 @@ module Anthropic
       type beta_webhook_memory_store_archived_event_data =
         {
           id: String,
+          memory_store_id: String,
           organization_id: String,
           type: :"memory_store.archived",
           workspace_id: String
@@ -13,6 +14,8 @@ module Anthropic
 
       class BetaWebhookMemoryStoreArchivedEventData < Anthropic::Internal::Type::BaseModel
         attr_accessor id: String
+
+        attr_accessor memory_store_id: String
 
         attr_accessor organization_id: String
 
@@ -22,6 +25,7 @@ module Anthropic
 
         def initialize: (
           id: String,
+          memory_store_id: String,
           organization_id: String,
           workspace_id: String,
           ?type: :"memory_store.archived"
@@ -29,6 +33,7 @@ module Anthropic
 
         def to_hash: -> {
           id: String,
+          memory_store_id: String,
           organization_id: String,
           type: :"memory_store.archived",
           workspace_id: String

@@ -109,6 +109,10 @@ module Anthropic
           case coerce_boolean(input)
           in true | false | nil => coerced
             coerced
+          in "1"
+            true
+          in "0"
+            false
           else
             raise ArgumentError.new("Unable to coerce #{input.inspect} into boolean value")
           end
@@ -284,7 +288,7 @@ module Anthropic
         #
         # @return [String]
         def encode_path(path)
-          path.to_s.gsub(Anthropic::Internal::Util::RFC_3986_NOT_PCHARS) { ERB::Util.url_encode(_1) }
+          path.to_s.gsub(Internal::Util::RFC_3986_NOT_PCHARS) { ERB::Util.url_encode(_1) }
         end
 
         # @api private
@@ -756,7 +760,7 @@ module Anthropic
           # rubocop:disable Style/CaseEquality
           content_type = headers["content-type"]
           case [content_type, body]
-          in [Anthropic::Internal::Util::JSON_CONTENT, Hash | Array | -> { primitive?(_1) }]
+          in [Internal::Util::JSON_CONTENT, Hash | Array | -> { primitive?(_1) }]
             [headers, JSON.generate(body)]
           in [Anthropic::Internal::Util::JSONL_CONTENT, Enumerable] unless Anthropic::Internal::Type::FileInput === body
             [headers, body.lazy.map { JSON.generate(_1) }]

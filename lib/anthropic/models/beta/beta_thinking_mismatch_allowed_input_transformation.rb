@@ -37,9 +37,9 @@ module Anthropic
         #   {Anthropic::Models::Beta::BetaThinkingMismatchAllowedInputTransformation} for
         #   more details.
         #
-        #   @param path [String] Where the block is in your request, as `messages.{i}.content.{j}`:
+        #   @param path [String] Where the block is in your request, as `messages.{i}.content.{j}`: `i` indexes…
         #
-        #   @param reason [Symbol, Anthropic::Models::Beta::BetaThinkingMismatchAllowedInputTransformation::Reason] Which binding check the block failed; the block was shown to the model all
+        #   @param reason [Symbol, Anthropic::Models::Beta::BetaThinkingMismatchAllowedInputTransformation::Reason] Which binding check the block failed; the block was shown to the model all the…
         #
         #   @param type [Symbol, :thinking_mismatch_allowed] Always `thinking_mismatch_allowed` for this entry type.
 

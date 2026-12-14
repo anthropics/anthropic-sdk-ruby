@@ -26,11 +26,11 @@ module Anthropic
           #
           # @overload retrieve(directory_connector_id, organization_id: nil, betas: nil, request_options: {})
           #
-          # @param directory_connector_id [String] Path param: ID of the connector's listing in the connector directory (prefixed
+          # @param directory_connector_id [String] Path param: ID of the connector's listing in the connector directory (prefixed…
           #
-          # @param organization_id [String, nil] Query param: For a `read:compliance_org_data` or `read:org_audit` key created fo
+          # @param organization_id [String, nil] Query param: For a `read:compliance_org_data` or `read:org_audit` key created…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -93,11 +93,11 @@ module Anthropic
           #
           # @param limit [Integer] Query param: Page size; default 20, max 1000.
           #
-          # @param organization_id [String, nil] Query param: For a `read:compliance_org_data` or `read:org_audit` key created fo
+          # @param organization_id [String, nil] Query param: For a `read:compliance_org_data` or `read:org_audit` key created…
           #
           # @param page [String, nil] Query param: Opaque cursor from a previous response's `next_page`.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -147,9 +147,9 @@ module Anthropic
           #
           # @overload delete(directory_connector_id, betas: nil, request_options: {})
           #
-          # @param directory_connector_id [String] ID of the connector's listing in the connector directory (prefixed `mcpd_`), the
+          # @param directory_connector_id [String] ID of the connector's listing in the connector directory (prefixed `mcpd_`)…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -215,9 +215,9 @@ module Anthropic
           #
           # @overload set(directory_connector_id, betas: nil, request_options: {})
           #
-          # @param directory_connector_id [String] ID of the connector's listing in the connector directory (prefixed `mcpd_`), the
+          # @param directory_connector_id [String] ID of the connector's listing in the connector directory (prefixed `mcpd_`)…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #

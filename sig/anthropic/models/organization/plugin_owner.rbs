@@ -1,0 +1,39 @@
+module Anthropic
+  module Models
+    module Organization
+      type plugin_owner =
+        Anthropic::Organization::PluginOwnerOrganization
+        | Anthropic::Organization::PluginOwnerUser
+
+      module PluginOwner
+        extend Anthropic::Internal::Type::Union
+
+        type type_ = :organization | :user
+
+        module Type
+          extend Anthropic::Internal::Type::Enum
+
+          ORGANIZATION: :organization
+          USER: :user
+
+          def self?.values: -> ::Array[Anthropic::Models::Organization::PluginOwner::type_]
+        end
+
+        def self?.variants: -> ::Array[Anthropic::Models::Organization::plugin_owner]
+
+        def self.new:
+          (
+            type: :organization | "organization"
+          ) -> Anthropic::Organization::PluginOwnerOrganization
+          | (
+            type: :user | "user",
+            user_id: String
+          ) -> Anthropic::Organization::PluginOwnerUser
+          | (
+            type: Anthropic::Models::Organization::PluginOwner::type_ | String,
+            ?user_id: String
+          ) -> Anthropic::Models::Organization::plugin_owner
+      end
+    end
+  end
+end

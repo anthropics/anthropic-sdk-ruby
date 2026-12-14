@@ -124,7 +124,7 @@ module Anthropic
         #
         # @return [Object]
         def to_sorbet_type
-          types = values.map { Anthropic::Internal::Util::SorbetRuntimeSupport.to_sorbet_type(_1) }.uniq
+          types = values.map { Internal::Util::SorbetRuntimeSupport.to_sorbet_type(_1) }.uniq
           case types
           in []
             T.noreturn

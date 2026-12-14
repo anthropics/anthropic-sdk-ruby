@@ -35,7 +35,7 @@ module Anthropic
                 #   {Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageEnabledParams}
                 #   for more details.
                 #
-                #   @param buckets [Hash{Symbol=>Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectBucketReference, nil}] The bucket to use in each region, keyed by region code, such as `us` or `eu`. An
+                #   @param buckets [Hash{Symbol=>Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectBucketReference, nil}] The bucket to use in each region, keyed by region code, such as `us` or `eu`.
                 #
                 #   @param type [Symbol, :enabled]
               end

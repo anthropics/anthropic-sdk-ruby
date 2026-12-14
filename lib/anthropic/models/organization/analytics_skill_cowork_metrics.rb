@@ -23,7 +23,7 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Organization::AnalyticsSkillCoworkMetrics} for more details.
         #
-        #   @param distinct_session_skill_used_count [Integer, nil] Number of distinct Cowork sessions in which the skill was used. A skill counts a
+        #   @param distinct_session_skill_used_count [Integer, nil] Number of distinct Cowork sessions in which the skill was used.
       end
     end
   end

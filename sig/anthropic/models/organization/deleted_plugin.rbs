@@ -1,0 +1,24 @@
+module Anthropic
+  module Models
+    module Organization
+      type deleted_plugin =
+        { id: String, plugin_id: String, type: :plugin_deleted }
+
+      class DeletedPlugin < Anthropic::Internal::Type::BaseModel
+        attr_accessor id: String
+
+        attr_accessor plugin_id: String
+
+        attr_accessor type: :plugin_deleted
+
+        def initialize: (
+          id: String,
+          plugin_id: String,
+          ?type: :plugin_deleted
+        ) -> void
+
+        def to_hash: -> { id: String, plugin_id: String, type: :plugin_deleted }
+      end
+    end
+  end
+end

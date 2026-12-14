@@ -54,15 +54,15 @@ module Anthropic
           #   {Anthropic::Models::Beta::UserProfiles::EligibilityListListParams} for more
           #   details.
           #
-          #   @param policy [String] The policy attestation key that names the list. A value that names no list retur
+          #   @param policy [String] The policy attestation key that names the list.
           #
           #   @param limit [Integer] The maximum number of versions to return, from 1 to 1000. Defaults to 20.
           #
-          #   @param page [String] The cursor for the page to return, taken from `next_page` in a previous response
+          #   @param page [String] The cursor for the page to return, taken from `next_page` in a previous…
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
           #
-          #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+          #   @param workspace_id [String] Optional header to select the Workspace for this request.
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
         end

@@ -1,0 +1,33 @@
+module Anthropic
+  module Models
+    module Organization
+      type plugin_marketplace_update_params =
+        {
+          marketplace_id: String,
+          default_installation_preference: Anthropic::Models::Organization::plugin_installation_preference
+        }
+        & Anthropic::Internal::Type::request_parameters
+
+      class PluginMarketplaceUpdateParams < Anthropic::Internal::Type::BaseModel
+        extend Anthropic::Internal::Type::RequestParameters::Converter
+        include Anthropic::Internal::Type::RequestParameters
+
+        attr_accessor marketplace_id: String
+
+        attr_accessor default_installation_preference: Anthropic::Models::Organization::plugin_installation_preference
+
+        def initialize: (
+          marketplace_id: String,
+          default_installation_preference: Anthropic::Models::Organization::plugin_installation_preference,
+          ?request_options: Anthropic::request_opts
+        ) -> void
+
+        def to_hash: -> {
+          marketplace_id: String,
+          default_installation_preference: Anthropic::Models::Organization::plugin_installation_preference,
+          request_options: Anthropic::RequestOptions
+        }
+      end
+    end
+  end
+end

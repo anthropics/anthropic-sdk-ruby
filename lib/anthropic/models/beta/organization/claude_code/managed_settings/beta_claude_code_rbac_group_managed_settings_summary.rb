@@ -57,9 +57,9 @@ module Anthropic
               #
               #   @param rbac_group_id [String] The RBAC Group's ID, prefixed `rbac_group_`.
               #
-              #   @param rbac_group_status [Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupStatusActive, Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupStatusDeleted, Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupStatusUnknown] Whether the group is still one of the organization's RBAC Groups. Its `type` is
+              #   @param rbac_group_status [Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupStatusActive, Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupStatusDeleted, Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupStatusUnknown] Whether the group is still one of the organization's RBAC Groups.
               #
-              #   @param updated_at [Time] When this group's settings or its position in the order last changed, in RFC 333
+              #   @param updated_at [Time] When this group's settings or its position in the order last changed, in RFC…
               #
               #   @param type [Symbol, :claude_code_rbac_group_managed_settings_summary] Always `claude_code_rbac_group_managed_settings_summary`.
             end

@@ -29,7 +29,7 @@ module Anthropic
         #   {Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceOnly} for more
         #   details.
         #
-        #   @param tools [Array<Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceToolReference>] The tools whose results contribute. Between 1 and 128 entries, each with a diffe
+        #   @param tools [Array<Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceToolReference>] The tools whose results contribute.
         #
         #   @param type [Symbol, :only]
       end

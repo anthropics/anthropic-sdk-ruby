@@ -8,6 +8,7 @@ module Anthropic
             actor: Anthropic::Models::Organization::SpendLimits::spend_limit_increase_request_actor,
             created_at: Time,
             period: Anthropic::Models::Organization::spend_limit_period,
+            resolution: Anthropic::Models::Organization::SpendLimits::spend_limit_increase_request_resolution?,
             resolved_at: Time?,
             resolved_by: Anthropic::Models::Organization::SpendLimits::spend_limit_increase_request_resolved_by?,
             spend_limit: Anthropic::Organization::SpendLimit?,
@@ -24,6 +25,8 @@ module Anthropic
           attr_accessor created_at: Time
 
           attr_accessor period: Anthropic::Models::Organization::spend_limit_period
+
+          attr_accessor resolution: Anthropic::Models::Organization::SpendLimits::spend_limit_increase_request_resolution?
 
           attr_accessor resolved_at: Time?
 
@@ -42,6 +45,7 @@ module Anthropic
             actor: Anthropic::Models::Organization::SpendLimits::spend_limit_increase_request_actor,
             created_at: Time,
             period: Anthropic::Models::Organization::spend_limit_period,
+            resolution: Anthropic::Models::Organization::SpendLimits::spend_limit_increase_request_resolution?,
             resolved_at: Time?,
             resolved_by: Anthropic::Models::Organization::SpendLimits::spend_limit_increase_request_resolved_by?,
             spend_limit: Anthropic::Organization::SpendLimit?,
@@ -55,6 +59,7 @@ module Anthropic
             actor: Anthropic::Models::Organization::SpendLimits::spend_limit_increase_request_actor,
             created_at: Time,
             period: Anthropic::Models::Organization::spend_limit_period,
+            resolution: Anthropic::Models::Organization::SpendLimits::spend_limit_increase_request_resolution?,
             resolved_at: Time?,
             resolved_by: Anthropic::Models::Organization::SpendLimits::spend_limit_increase_request_resolved_by?,
             spend_limit: Anthropic::Organization::SpendLimit?,

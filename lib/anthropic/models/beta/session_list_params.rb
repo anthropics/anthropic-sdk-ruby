@@ -130,17 +130,17 @@ module Anthropic
         #
         #   @param limit [Integer] Maximum number of results to return.
         #
-        #   @param memory_store_id [String] Filter sessions whose resources contain a `memory_store` with this memory store
+        #   @param memory_store_id [String] Filter sessions whose resources contain a `memory_store` with this memory store…
         #
-        #   @param order [Symbol, Anthropic::Models::Beta::SessionListParams::Order] Sort direction for results, ordered by `created_at`. Defaults to `desc` (newest
+        #   @param order [Symbol, Anthropic::Models::Beta::SessionListParams::Order] Sort direction for results, ordered by `created_at`.
         #
         #   @param page [String] Opaque pagination cursor from a previous response.
         #
-        #   @param statuses [Array<Symbol, Anthropic::Models::Beta::SessionListParams::Status>] Filter by session status. Repeat the parameter to match any of multiple statuses
+        #   @param statuses [Array<Symbol, Anthropic::Models::Beta::SessionListParams::Status>] Filter by session status.
         #
-        #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+        #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
         #
-        #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        #   @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
 

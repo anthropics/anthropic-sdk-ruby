@@ -39,7 +39,7 @@ module Anthropic
           #
           # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
           #
-          #   @option args [String] :external_storage_id The External Storage ID, which starts with `estrg_`. Through Claude Platform on
+          #   @option args [String] :external_storage_id The External Storage ID, which starts with `estrg_`.
           #
           # @raise [ArgumentError]
           # @return [Anthropic::Models::Beta::Organization::BetaInternalStorageParam, Anthropic::Models::Beta::Organization::BetaExternalStorageMemberParam]

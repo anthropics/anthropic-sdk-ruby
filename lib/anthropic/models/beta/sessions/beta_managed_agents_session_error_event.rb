@@ -174,11 +174,11 @@ module Anthropic
             #
             #   @option args [String] :vault_id ID of the vault containing the affected credential.
             #
-            #   @option args [String, nil] :repository_url URL of the repository that could not be cloned. Null when it could not be identi
+            #   @option args [String, nil] :repository_url URL of the repository that could not be cloned.
             #
-            #   @option args [Integer, nil] :content_index The block's zero-based position in that event's `content`. Null when the positio
+            #   @option args [Integer, nil] :content_index The block's zero-based position in that event's `content`.
             #
-            #   @option args [String, nil] :event_id The `id` of the event whose `content` holds the block. Null when the event is no
+            #   @option args [String, nil] :event_id The `id` of the event whose `content` holds the block.
             #
             # @raise [ArgumentError]
             # @return [Anthropic::Models::Beta::Sessions::BetaManagedAgentsUnknownErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsModelOverloadedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsModelRateLimitedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsModelRequestFailedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsMCPConnectionFailedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsMCPAuthenticationFailedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsBillingErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsCredentialHostUnreachableErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsToolUseLimitReachedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsCompactionLimitReachedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRepositoryAuthenticationErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRepositoryForbiddenErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRepositoryNotFoundErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRepositoryCheckoutErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRepositoryCloneErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsMediaDownloadFailedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsMediaProcessingFailedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsImageDimensionsTooLargeErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsFileNotFoundErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsMediaRejectedErrorObject]

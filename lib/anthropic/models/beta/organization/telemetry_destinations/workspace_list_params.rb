@@ -45,9 +45,9 @@ module Anthropic
             #
             #   @param limit [Integer] Number of entries to return per page, between 1 and 1,000. Defaults to 20.
             #
-            #   @param page [String] Opaque cursor from a previous response's `next_page`. Leave it out to get the fi
+            #   @param page [String] Opaque cursor from a previous response's `next_page`.
             #
-            #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11`
+            #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
             #
             #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
           end

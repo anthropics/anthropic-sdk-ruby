@@ -18,12 +18,11 @@ module Anthropic
             # `read:org_audit` scope, or a Compliance Access Key with the
             # `read:compliance_org_data` scope.
             #
-            # Every request must include the beta header
-            # `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`,
-            # exactly as if the endpoint did not exist. The Plugins API is in beta and is
-            # available to Claude Enterprise organizations only. It is not available to Claude
-            # Platform (Claude Console) organizations, or to organizations with HIPAA
-            # readiness enabled.
+            # The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
+            # A request without it must send `anthropic-version`. The Plugins API is available
+            # to Claude Enterprise organizations only. It is not available to Claude Platform
+            # (Claude Console) organizations, or to organizations with HIPAA readiness
+            # enabled.
             #
             # Some parameter documentations has been truncated, see
             # {Anthropic::Models::Beta::Organization::Plugins::ShareListParams} for more
@@ -35,13 +34,13 @@ module Anthropic
             #
             # @param limit [Integer] Query param: Number of items to return per page.
             #
-            # @param organization_id [String, nil] Query param: For a `read:org_audit` or `read:compliance_org_data` key created fo
+            # @param organization_id [String, nil] Query param: For a `read:org_audit` or `read:compliance_org_data` key created…
             #
             # @param page [String, nil] Query param: Optionally set to the `next_page` token from the previous response.
             #
-            # @param target_type [Symbol, Anthropic::Models::Beta::Organization::Plugins::ShareListParams::TargetType, nil] Query param: Only shares with this kind of target: `organization` (every member)
+            # @param target_type [Symbol, Anthropic::Models::Beta::Organization::Plugins::ShareListParams::TargetType, nil] Query param: Only shares with this kind of target: `organization` (every…
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -65,7 +64,7 @@ module Anthropic
                 headers: parsed.except(*query_params).transform_keys(betas: "anthropic-beta"),
                 page: Anthropic::Internal::PageCursor,
                 model: Anthropic::Beta::Organization::Plugins::BetaPluginShare,
-                options: {extra_headers: {"anthropic-beta" => "ce-plugins-2026-09-01"}, **options}
+                options: options
               )
             end
 

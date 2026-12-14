@@ -238,7 +238,7 @@ module Anthropic
     #   default policy. Useful for middleware that wants to match the SDK's own
     #   retry decision.
     def retryable?
-      Anthropic::Internal::Transport::BaseClient.should_retry?(@status, headers: @headers)
+      Internal::Transport::BaseClient.should_retry?(@status, headers: @headers)
     end
 
     # Drain the body into memory so it can be re-read. Idempotent once
@@ -321,10 +321,10 @@ module Anthropic
       return @parsed unless Anthropic::Internal::OMIT.equal?(@parsed)
 
       buffer!
-      decoded = Anthropic::Internal::Util.decode_content(@headers, stream: body.each)
-      unwrapped = Anthropic::Internal::Util.dig(decoded, @request&.unwrap)
+      decoded = Internal::Util.decode_content(@headers, stream: body.each)
+      unwrapped = Internal::Util.dig(decoded, @request&.unwrap)
       cast_to = @request&.cast_to || Anthropic::Internal::Type::Unknown
-      @parsed = Anthropic::Internal::Type::Converter.coerce(cast_to, unwrapped)
+      @parsed = Internal::Type::Converter.coerce(cast_to, unwrapped)
     end
 
     # @api private
@@ -351,7 +351,7 @@ module Anthropic
     # @return [Anthropic::Internal::Type::BaseStream, Enumerable]
     def parse_stream
       buffer!(force: true)
-      decoded = Anthropic::Internal::Util.decode_content(@headers, stream: body.each)
+      decoded = Internal::Util.decode_content(@headers, stream: body.each)
       stream = @request&.stream
       return decoded unless stream
 
@@ -413,7 +413,7 @@ module Anthropic
     # @param nxt [#call] invokes the rest of the chain; returns an {APIResponse}
     # @return [Anthropic::APIResponse]
     def call(request, nxt)
-      raise NotImplementedError, "#{self.class} must implement #{Anthropic::Middleware}#call(request, nxt)"
+      raise NotImplementedError, "#{self.class} must implement #{Middleware}#call(request, nxt)"
     end
 
     class << self

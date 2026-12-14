@@ -58,7 +58,7 @@ module Anthropic
         #
         #   @param permission_policy [Anthropic::Models::Beta::BetaManagedAgentsAlwaysAllowPolicy, Anthropic::Models::Beta::BetaManagedAgentsAlwaysAskPolicy, Anthropic::Models::Beta::BetaManagedAgentsAutoPolicy] Permission policy for tool execution.
         #
-        #   @param url_sources [Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSources, nil] Which sources contribute URLs the tool may fetch, always in the object form. Nul
+        #   @param url_sources [Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSources, nil] Which sources contribute URLs the tool may fetch, always in the object form.
         #
         #   @param allowed_domains [Array<String>]
         #

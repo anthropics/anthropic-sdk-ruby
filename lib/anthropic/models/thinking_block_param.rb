@@ -28,7 +28,7 @@ module Anthropic
       #   Some parameter documentations has been truncated, see
       #   {Anthropic::Models::ThinkingBlockParam} for more details.
       #
-      #   @param signature [String] The `signature` value of this thinking block, exactly as returned by the API in
+      #   @param signature [String] The `signature` value of this thinking block, exactly as returned by the API in…
       #
       #   @param thinking [String] The `thinking` text of this block as returned by the API.
       #

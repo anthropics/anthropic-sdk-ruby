@@ -63,9 +63,9 @@ module Anthropic
         #
         #   @param name [String] Name of the RBAC Group. Not uniqueness-enforced.
         #
-        #   @param role_ids [Array<String>, nil] RBAC Role IDs attached to this RBAC Group. Role attachment is managed in the adm
+        #   @param role_ids [Array<String>, nil] RBAC Role IDs attached to this RBAC Group.
         #
-        #   @param source_type [Symbol, Anthropic::Models::Organization::RBACGroup::SourceType] How the RBAC Group was created: `"direct"` for groups created directly (for exam
+        #   @param source_type [Symbol, Anthropic::Models::Organization::RBACGroup::SourceType] How the RBAC Group was created: `"direct"` for groups created directly (for…
         #
         #   @param updated_at [Time] RFC 3339 timestamp of when the RBAC Group was last updated.
         #

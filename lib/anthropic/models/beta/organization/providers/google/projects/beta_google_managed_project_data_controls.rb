@@ -68,13 +68,13 @@ module Anthropic
                 #   {Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectDataControls}
                 #   for more details.
                 #
-                #   @param cmek [Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKDisabled, Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKEnabled] The customer-managed encryption key control: the key in your Google Cloud KMS th
+                #   @param cmek [Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKDisabled, Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKEnabled] The customer-managed encryption key control: the key in your Google Cloud KMS…
                 #
-                #   @param project_number [String] The number of the Google Cloud project that these controls belong to, in decimal
+                #   @param project_number [String] The number of the Google Cloud project that these controls belong to, in…
                 #
-                #   @param storage [Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageDisabled, Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageEnabled] The customer-owned storage control: your Cloud Storage bucket that is set for ea
+                #   @param storage [Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageDisabled, Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageEnabled] The customer-owned storage control: your Cloud Storage bucket that is set for…
                 #
-                #   @param updated_at [Time] When an update last changed a control, or a region's status last changed, in RFC
+                #   @param updated_at [Time] When an update last changed a control, or a region's status last changed, in…
                 #
                 #   @param type [Symbol, :google_managed_project_data_controls] Object type. Always `google_managed_project_data_controls`.
               end

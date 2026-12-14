@@ -27,7 +27,7 @@ module Anthropic
               #   {Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKRegionNotConfigured}
               #   for more details.
               #
-              #   @param effective_external_key_id [String, nil] The ID of the External Key that the region applies now (`ekey_...`). While a rep
+              #   @param effective_external_key_id [String, nil] The ID of the External Key that the region applies now (`ekey_...`).
               #
               #   @param type [Symbol, :not_configured]
             end

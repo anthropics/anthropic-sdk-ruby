@@ -105,21 +105,21 @@ module Anthropic
           #
           #   @param connectors_used_count [Integer] Number of MCP connector invocations.
           #
-          #   @param distinct_artifacts_created_count [Integer] Number of distinct artifacts created. Exact in date-range mode: a creation belon
+          #   @param distinct_artifacts_created_count [Integer] Number of distinct artifacts created.
           #
-          #   @param distinct_connectors_used_count [Integer, nil] Distinct claude.ai connectors this user used. Excludes calls whose connector cou
+          #   @param distinct_connectors_used_count [Integer, nil] Distinct claude.ai connectors this user used.
           #
-          #   @param distinct_conversation_count [Integer, nil] Number of distinct conversations the user participated in. Approximate (typical
+          #   @param distinct_conversation_count [Integer, nil] Number of distinct conversations the user participated in.
           #
-          #   @param distinct_files_uploaded_count [Integer, nil] Number of distinct files linked to the user. This includes files they upload and
+          #   @param distinct_files_uploaded_count [Integer, nil] Number of distinct files linked to the user.
           #
-          #   @param distinct_projects_created_count [Integer] Number of distinct projects created. Exact in date-range mode: a creation belong
+          #   @param distinct_projects_created_count [Integer] Number of distinct projects created.
           #
-          #   @param distinct_projects_used_count [Integer, nil] Number of distinct projects used. Approximate (typical error <2%) in date-range
+          #   @param distinct_projects_used_count [Integer, nil] Number of distinct projects used.
           #
-          #   @param distinct_shared_artifacts_viewed_count [Integer, nil] Number of distinct shared artifacts the user viewed. Approximate (typical error
+          #   @param distinct_shared_artifacts_viewed_count [Integer, nil] Number of distinct shared artifacts the user viewed.
           #
-          #   @param distinct_skills_used_count [Integer, nil] Number of distinct skills used. Approximate (typical error <2%) in date-range mo
+          #   @param distinct_skills_used_count [Integer, nil] Number of distinct skills used.
           #
           #   @param message_count [Integer] Number of messages sent
           #

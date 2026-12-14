@@ -15,27 +15,27 @@ module Anthropic
           #
           # @overload create(execution_identity:, model:, name:, description: nil, mcp_servers: nil, metadata: nil, multiagent: nil, skills: nil, system_: nil, tools: nil, betas: nil, request_options: {})
           #
-          # @param execution_identity [Anthropic::Models::Beta::BetaManagedAgentsAWSRoleExecutionIdentityParams] Body param: The IAM role, in your account, that a session of this agent can take
+          # @param execution_identity [Anthropic::Models::Beta::BetaManagedAgentsAWSRoleExecutionIdentityParams] Body param: The IAM role, in your account, that a session of this agent can…
           #
-          # @param model [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockModelConfigParams, String] Body param: Model identifier. Amazon Bedrock takes an inference profile ID, such
+          # @param model [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockModelConfigParams, String] Body param: Model identifier.
           #
           # @param name [String] Body param: Human-readable name for the agent.
           #
           # @param description [String, nil] Body param: Description of what the agent does.
           #
-          # @param mcp_servers [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServerParams>, nil] Body param: MCP servers this agent connects to. Maximum 20. Names must be unique
+          # @param mcp_servers [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServerParams>, nil] Body param: MCP servers this agent connects to. Maximum 20.
           #
-          # @param metadata [Hash{Symbol=>String}] Body param: Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars,
+          # @param metadata [Hash{Symbol=>String}] Body param: Arbitrary key-value metadata.
           #
-          # @param multiagent [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockMultiagentCoordinatorParams, nil] Body param: Multiagent orchestration configuration. Amazon Bedrock supports only
+          # @param multiagent [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockMultiagentCoordinatorParams, nil] Body param: Multiagent orchestration configuration.
           #
-          # @param skills [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxPathSkillParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountSkillParams>, nil] Body param: Folders of skills available to the agent. Maximum 20. Null is treate
+          # @param skills [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxPathSkillParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountSkillParams>, nil] Body param: Folders of skills available to the agent. Maximum 20.
           #
           # @param system_ [String, nil] Body param: System prompt for the agent.
           #
-          # @param tools [Array<Anthropic::Models::Beta::BetaManagedAgentsAgentToolset20260401Params, Anthropic::Models::Beta::BetaManagedAgentsMCPToolsetParams, Anthropic::Models::Beta::BetaManagedAgentsCustomToolParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsMemoryToolset20261030Params>, nil] Body param: Tool configurations available to the agent. Maximum 128. Null is tre
+          # @param tools [Array<Anthropic::Models::Beta::BetaManagedAgentsAgentToolset20260401Params, Anthropic::Models::Beta::BetaManagedAgentsMCPToolsetParams, Anthropic::Models::Beta::BetaManagedAgentsCustomToolParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsMemoryToolset20261030Params>, nil] Body param: Tool configurations available to the agent. Maximum 128.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -68,9 +68,9 @@ module Anthropic
           #
           # @param agent_id [String] Path param: Unique identifier of the agent to retrieve.
           #
-          # @param version [Integer] Query param: Agent version. Omit for the most recent version. Must be at least 1
+          # @param version [Integer] Query param: Agent version. Omit for the most recent version.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -108,25 +108,25 @@ module Anthropic
           #
           # @param description [String, nil] Body param: Description. Omit to preserve; send null to clear.
           #
-          # @param mcp_servers [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServerParams>, nil] Body param: MCP servers. Full replacement. Omit to preserve; send empty array or
+          # @param mcp_servers [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServerParams>, nil] Body param: MCP servers. Full replacement.
           #
-          # @param metadata [Hash{Symbol=>String, nil}, nil] Body param: Changes to the metadata. Set a key to a string to add or replace it,
+          # @param metadata [Hash{Symbol=>String, nil}, nil] Body param: Changes to the metadata.
           #
-          # @param model [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockModelConfigParams, String] Body param: Model identifier. Amazon Bedrock takes an inference profile ID, such
+          # @param model [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockModelConfigParams, String] Body param: Model identifier.
           #
-          # @param multiagent [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockMultiagentCoordinatorParams, nil] Body param: Multiagent orchestration configuration. Amazon Bedrock supports only
+          # @param multiagent [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockMultiagentCoordinatorParams, nil] Body param: Multiagent orchestration configuration.
           #
-          # @param name [String] Body param: Human-readable name. Must be non-empty. Omit to preserve. Cannot be
+          # @param name [String] Body param: Human-readable name. Must be non-empty. Omit to preserve.
           #
-          # @param skills [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxPathSkillParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountSkillParams>, nil] Body param: Folders of skills. Full replacement. Omit to preserve; send empty ar
+          # @param skills [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxPathSkillParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountSkillParams>, nil] Body param: Folders of skills. Full replacement.
           #
           # @param system_ [String, nil] Body param: System prompt. Omit to preserve; send null to clear.
           #
-          # @param tools [Array<Anthropic::Models::Beta::BetaManagedAgentsAgentToolset20260401Params, Anthropic::Models::Beta::BetaManagedAgentsMCPToolsetParams, Anthropic::Models::Beta::BetaManagedAgentsCustomToolParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsMemoryToolset20261030Params>, nil] Body param: Tool configurations available to the agent. Full replacement. Omit t
+          # @param tools [Array<Anthropic::Models::Beta::BetaManagedAgentsAgentToolset20260401Params, Anthropic::Models::Beta::BetaManagedAgentsMCPToolsetParams, Anthropic::Models::Beta::BetaManagedAgentsCustomToolParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsMemoryToolset20261030Params>, nil] Body param: Tool configurations available to the agent. Full replacement.
           #
           # @param version [Integer, nil] Body param: The agent's current version, used to prevent concurrent overwrites.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -168,7 +168,7 @@ module Anthropic
           #
           # @param page [String] Query param: Opaque pagination cursor from a previous response.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -205,7 +205,7 @@ module Anthropic
           #
           # @param agent_id [String] Unique identifier of the agent to archive.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #

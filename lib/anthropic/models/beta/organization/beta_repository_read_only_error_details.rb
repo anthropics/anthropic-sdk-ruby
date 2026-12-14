@@ -17,8 +17,8 @@ module Anthropic
           required :repositories, Anthropic::Internal::Type::ArrayOf[String]
 
           # @!method initialize(repositories:, error_code: :repository_read_only)
-          #   An added entry would raise read-only access that the Bundle grants. Read-only
-          #   access is changed in claude.ai.
+          #   An added entry of `repositories` would raise read-only access that the Bundle
+          #   grants, and the request leaves `read_only_repositories` out.
           #
           #   @param repositories [Array<String>] Each such entry as sent, in the order sent.
           #

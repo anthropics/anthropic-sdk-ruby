@@ -7,8 +7,8 @@ module Anthropic
 
         def self.[]: (
           ::Hash[Symbol, top]
-          | ^-> Anthropic::Internal::Type::Converter::input
-          | Anthropic::Internal::Type::Converter::input type_info,
+          | ^-> Internal::Type::Converter::input
+          | Internal::Type::Converter::input type_info,
           ?::Hash[Symbol, top] spec
         ) -> instance
 
@@ -20,12 +20,12 @@ module Anthropic
 
         def coerce: (
           ::Hash[top, top] | top value,
-          state: Anthropic::Internal::Type::Converter::coerce_state
+          state: Internal::Type::Converter::coerce_state
         ) -> (::Hash[Symbol, top] | top)
 
         def dump: (
           ::Hash[top, top] | top value,
-          state: Anthropic::Internal::Type::Converter::dump_state
+          state: Internal::Type::Converter::dump_state
         ) -> (::Hash[Symbol, top] | top)
 
         def to_sorbet_type: -> top
@@ -36,8 +36,8 @@ module Anthropic
 
         def initialize: (
           ::Hash[Symbol, top]
-          | ^-> Anthropic::Internal::Type::Converter::input
-          | Anthropic::Internal::Type::Converter::input type_info,
+          | ^-> Internal::Type::Converter::input
+          | Internal::Type::Converter::input type_info,
           ?::Hash[Symbol, top] spec
         ) -> void
 

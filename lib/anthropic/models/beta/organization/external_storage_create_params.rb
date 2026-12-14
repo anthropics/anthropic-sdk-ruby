@@ -44,7 +44,7 @@ module Anthropic
           #
           #   @param display_name [String, nil] Human-friendly display name.
           #
-          #   @param user_profile_id [String, nil] The user profile to bind the storage to. It can't be changed later. The storage
+          #   @param user_profile_id [String, nil] The user profile to bind the storage to. It can't be changed later.
           #
           #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `efs-2026-10-01` in this header.
           #
@@ -87,11 +87,11 @@ module Anthropic
             #
             #   @option args [String] :account_id 12-digit ID of the AWS account that owns the bucket.
             #
-            #   @option args [String] :bucket_name The bucket's name, without `s3://`: 3 to 63 lower-case letters, digits and hyphe
+            #   @option args [String] :bucket_name The bucket's name, without `s3://`: 3 to 63 lower-case letters, digits and…
             #
-            #   @option args [String] :region The bucket's AWS region. Activating the storage fails if Anthropic can't use buc
+            #   @option args [String] :region The bucket's AWS region.
             #
-            #   @option args [String] :project_number Project number, not project ID, of the Google Cloud project that holds the bucke
+            #   @option args [String] :project_number Project number, not project ID, of the Google Cloud project that holds the…
             #
             # @raise [ArgumentError]
             # @return [Anthropic::Models::Beta::Organization::BetaAWSExternalStorageConfigParam, Anthropic::Models::Beta::Organization::BetaGCPExternalStorageConfigParam]

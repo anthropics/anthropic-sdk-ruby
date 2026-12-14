@@ -46,9 +46,9 @@ module Anthropic
             #
             #   @option args [Boolean] :deleted True only when the underlying account has been deleted.
             #
-            #   @option args [String, nil] :email_address The user's email address. Null when the account is unavailable or has been delet
+            #   @option args [String, nil] :email_address The user's email address.
             #
-            #   @option args [String, nil] :name The user's current display name. Null when the account is unavailable, has been
+            #   @option args [String, nil] :name The user's current display name.
             #
             #   @option args [String] :user_id Tagged ID of the user.
             #

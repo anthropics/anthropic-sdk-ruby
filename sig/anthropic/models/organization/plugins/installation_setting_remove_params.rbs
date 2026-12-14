@@ -1,0 +1,32 @@
+module Anthropic
+  module Models
+    module Organization
+      module Plugins
+        type installation_setting_remove_params =
+          { plugin_id: String, target: String }
+          & Anthropic::Internal::Type::request_parameters
+
+        class InstallationSettingRemoveParams < Anthropic::Internal::Type::BaseModel
+          extend Anthropic::Internal::Type::RequestParameters::Converter
+          include Anthropic::Internal::Type::RequestParameters
+
+          attr_accessor plugin_id: String
+
+          attr_accessor target: String
+
+          def initialize: (
+            plugin_id: String,
+            target: String,
+            ?request_options: Anthropic::request_opts
+          ) -> void
+
+          def to_hash: -> {
+            plugin_id: String,
+            target: String,
+            request_options: Anthropic::RequestOptions
+          }
+        end
+      end
+    end
+  end
+end

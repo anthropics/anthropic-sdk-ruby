@@ -46,13 +46,13 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaThinkingTypes} for more details.
         #
-        #   @param adaptive [Anthropic::Models::Beta::BetaCapabilitySupport] Whether the model accepts thinking with type 'adaptive' (the model decides wheth
+        #   @param adaptive [Anthropic::Models::Beta::BetaCapabilitySupport] Whether the model accepts thinking with type 'adaptive' (the model decides…
         #
-        #   @param between_tools [Anthropic::Models::Beta::BetaCapabilitySupport] Whether the model accepts thinking with type 'between_tools' (thinking turned of
+        #   @param between_tools [Anthropic::Models::Beta::BetaCapabilitySupport] Whether the model accepts thinking with type 'between_tools' (thinking turned…
         #
-        #   @param disabled [Anthropic::Models::Beta::BetaCapabilitySupport] Whether the model accepts thinking with type 'disabled' (thinking turned off). F
+        #   @param disabled [Anthropic::Models::Beta::BetaCapabilitySupport] Whether the model accepts thinking with type 'disabled' (thinking turned off).
         #
-        #   @param enabled [Anthropic::Models::Beta::BetaCapabilitySupport] Whether the model accepts thinking with type 'enabled' (extended thinking with a
+        #   @param enabled [Anthropic::Models::Beta::BetaCapabilitySupport] Whether the model accepts thinking with type 'enabled' (extended thinking with…
       end
     end
 

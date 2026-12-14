@@ -23,7 +23,7 @@ module Anthropic
               #   {Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::RBACGroupDefaultRetrieveParams}
               #   for more details.
               #
-              #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+              #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
               #
               #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
             end

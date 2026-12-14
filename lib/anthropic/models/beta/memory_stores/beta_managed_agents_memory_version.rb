@@ -142,19 +142,19 @@ module Anthropic
           #
           #   @param operation [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryVersionOperation] The kind of mutation this version records: `created`, `modified`, or `deleted`.
           #
-          #   @param content [String, nil] The memory's UTF-8 text content as of this version. `null` when `view=basic`, wh
+          #   @param content [String, nil] The memory's UTF-8 text content as of this version.
           #
           #   @param content_sha256 [String, nil] Lowercase hex SHA-256 digest of `content` as of this version (64 characters).
           #
-          #   @param content_size_bytes [Integer, nil] Size of `content` in bytes as of this version. `null` when `redacted_at` is set
+          #   @param content_size_bytes [Integer, nil] Size of `content` in bytes as of this version.
           #
           #   @param created_by [Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsSessionActor, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsAPIActor, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsUserActor, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsServiceAccountActor] Who made this change to the memory, or `null` if the author wasn't recorded.
           #
-          #   @param path [String, nil] The memory's path at the time of this write. `null` if and only if `redacted_at`
+          #   @param path [String, nil] The memory's path at the time of this write.
           #
           #   @param redacted_at [Time, nil] When the version was redacted, in RFC 3339, or `null` if it hasn't been.
           #
-          #   @param redacted_by [Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsSessionActor, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsAPIActor, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsUserActor, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsServiceAccountActor] Who redacted this version, or `null` if it has not been redacted. In practice al
+          #   @param redacted_by [Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsSessionActor, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsAPIActor, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsUserActor, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsServiceAccountActor] Who redacted this version, or `null` if it has not been redacted.
           #
           #   @param type [Symbol, :memory_version]
         end

@@ -38,13 +38,13 @@ module Anthropic
           #   {Anthropic::Models::Organization::Workspaces::WorkspaceRateLimitValue} for more
           #   details.
           #
-          #   @param org_limit [Integer, nil] The organization-level value for the same limiter type, for reference. `null` wh
+          #   @param org_limit [Integer, nil] The organization-level value for the same limiter type, for reference.
           #
-          #   @param source [Anthropic::Models::Organization::Workspaces::WorkspaceRateLimitWorkspaceSource, Anthropic::Models::Organization::Workspaces::WorkspaceRateLimitOrganizationSource] Where `value` comes from. `organization` values are listed only when
+          #   @param source [Anthropic::Models::Organization::Workspaces::WorkspaceRateLimitWorkspaceSource, Anthropic::Models::Organization::Workspaces::WorkspaceRateLimitOrganizationSource] Where `value` comes from.
           #
-          #   @param type [String] The limiter type (for example, `requests_per_minute` or
+          #   @param type [String] The limiter type (for example, `requests_per_minute` or…
           #
-          #   @param value [Integer] The workspace's value for this limiter type: the workspace-level override when
+          #   @param value [Integer] The workspace's value for this limiter type: the workspace-level override when…
 
           # Where `value` comes from. `organization` values are listed only when
           # `include_inherited` is `true`, and then `value` equals `org_limit`.

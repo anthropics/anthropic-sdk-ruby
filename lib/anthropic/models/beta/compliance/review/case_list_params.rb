@@ -128,19 +128,19 @@ module Anthropic
             #
             #   @param order_by [Symbol, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewCaseOrderBy] The field to sort by. Defaults to `created_at`.
             #
-            #   @param page [String] Opaque cursor from a previous response's `next_page`. Leave it out to get the fi
+            #   @param page [String] Opaque cursor from a previous response's `next_page`.
             #
-            #   @param status [Symbol, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewCaseStatusFilter] Return only cases with this status. Leave it out to get both open and closed cas
+            #   @param status [Symbol, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewCaseStatusFilter] Return only cases with this status.
             #
             #   @param updated_at_gt [Time] Return only cases whose `updated_at` is after this time.
             #
-            #   @param updated_at_gte [Time] Return cases whose `updated_at` is at or after this time. Cases slightly older t
+            #   @param updated_at_gte [Time] Return cases whose `updated_at` is at or after this time.
             #
             #   @param updated_at_lt [Time] Return only cases whose `updated_at` is before this time.
             #
             #   @param updated_at_lte [Time] Return only cases whose `updated_at` is at or before this time.
             #
-            #   @param user_profile_id [String] Return only cases where a message's `user_profile_id` is this ID, including case
+            #   @param user_profile_id [String] Return only cases where a message's `user_profile_id` is this ID, including…
             #
             #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
             #

@@ -81,14 +81,19 @@ module Anthropic
           #   Product surface that produced the usage or cost. Null unless product is in
           #   `group_by[]`; it can also be null on grouped rows whose usage cannot be
           #   attributed to a known surface. Values include `chat`, `claude_code`, `cowork`,
-          #   `office_agent`, `claude_in_chrome`, `claude_design`, `claude-tag`, and
-          #   `chat_cowork_unified`. `claude-tag` is Claude Tag, the Claude product in Slack.
-          #   `chat_cowork_unified` is Chat and Cowork unified, Cowork's features inside
-          #   claude.ai chat: chat and Cowork usage by a member who has it turned on is
-          #   reported under this value instead of `chat` or `cowork`. It is accepted as a
-          #   filter only where Chat and Cowork unified is available. `cc_security_autopatch`
-          #   is work that Claude Security runs for the organization. Some unattributed usage
-          #   is reported as "other".
+          #   `office_agent`, `claude_in_chrome`, `claude_design`, `claude-tag`,
+          #   `chat_cowork_unified`, and `claude_meetings`. `claude-tag` is Claude Tag, the
+          #   Claude product in Slack. `chat_cowork_unified` is Chat and Cowork unified,
+          #   Cowork's features inside claude.ai chat: chat and Cowork usage by a member who
+          #   has it turned on is reported under this value instead of `chat` or `cowork`. It
+          #   is accepted as a filter only where Chat and Cowork unified is available.
+          #   `claude_meetings` is work that Claude Meetings runs for the organization rather
+          #   than for a user account. Some of that work is reported under `claude_code`
+          #   instead, including work from before the organization's reports began to show
+          #   `claude_meetings`. Other Claude Meetings usage, such as Claude using a member's
+          #   connectors in a meeting, is reported as a member's own usage and not under
+          #   `claude_meetings`. `cc_security_autopatch` is work that Claude Security runs for
+          #   the organization. Some unattributed usage is reported as "other".
           #
           #   @return [String, nil]
           required :product, String, nil?: true
@@ -154,29 +159,29 @@ module Anthropic
           #
           #   @param cache_read_input_tokens [Integer] The number of input tokens read from the cache.
           #
-          #   @param claude_tag_category [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsClaudeTagCategory, nil] Claude Tag (Claude in Slack) spend category: `engaged` (a person addressed Claud
+          #   @param claude_tag_category [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsClaudeTagCategory, nil] Claude Tag (Claude in Slack) spend category: `engaged` (a person addressed…
           #
-          #   @param claude_tag_user_id [String, nil] Slack user ID (for example `U0123ABCDEF`) of the member the Claude Tag (Claude i
+          #   @param claude_tag_user_id [String, nil] Slack user ID (for example `U0123ABCDEF`) of the member the Claude Tag (Claude…
           #
-          #   @param context_window [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsContextWindow, nil] Context-window pricing tier of the usage or cost. Null unless `context_window` i
+          #   @param context_window [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsContextWindow, nil] Context-window pricing tier of the usage or cost.
           #
-          #   @param inference_geo [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsUsageBucketedResult::InferenceGeo, nil] Inference region of the usage or cost. Null unless `inference_geo` is in
+          #   @param inference_geo [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsUsageBucketedResult::InferenceGeo, nil] Inference region of the usage or cost.
           #
-          #   @param model [String, nil] Model that produced the usage or cost, as a model name in the form the
+          #   @param model [String, nil] Model that produced the usage or cost, as a model name in the form the…
           #
           #   @param output_tokens [Integer] The number of output tokens generated.
           #
-          #   @param product [String, nil] Product surface that produced the usage or cost. Null unless product is in
+          #   @param product [String, nil] Product surface that produced the usage or cost.
           #
-          #   @param rbac_group_id [String, nil] RBAC group (team) the usage is attributed to, in the public tagged
+          #   @param rbac_group_id [String, nil] RBAC group (team) the usage is attributed to, in the public tagged…
           #
-          #   @param requests [Integer, nil] Number of API requests in this row's scope. For sandbox / code-execution events,
+          #   @param requests [Integer, nil] Number of API requests in this row's scope.
           #
           #   @param server_tool_use [Anthropic::Models::Beta::Organization::BetaAnalyticsServerToolUse] Server-side tool usage metrics.
           #
-          #   @param slack_channel_id [String, nil] Slack channel the usage originated from. Populated only when `slack_channel_id`
+          #   @param slack_channel_id [String, nil] Slack channel the usage originated from.
           #
-          #   @param speed [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsUsageBucketedResult::Speed, nil] Inference speed mode of the usage or cost: `fast` or `standard`. Null unless
+          #   @param speed [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsUsageBucketedResult::Speed, nil] Inference speed mode of the usage or cost: `fast` or `standard`.
           #
           #   @param uncached_input_tokens [Integer] The number of uncached input tokens processed.
 

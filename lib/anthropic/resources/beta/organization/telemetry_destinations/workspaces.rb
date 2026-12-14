@@ -23,11 +23,11 @@ module Anthropic
             #
             # @param destination_id [String] Path param: ID of the destination (`tdst_...`).
             #
-            # @param limit [Integer] Query param: Number of entries to return per page, between 1 and 1,000. Defaults
+            # @param limit [Integer] Query param: Number of entries to return per page, between 1 and 1,000.
             #
-            # @param page [String] Query param: Opaque cursor from a previous response's `next_page`. Leave it out
+            # @param page [String] Query param: Opaque cursor from a previous response's `next_page`.
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -83,7 +83,7 @@ module Anthropic
             #
             # @param destination_id [String] Path param: ID of the destination (`tdst_...`).
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -142,7 +142,7 @@ module Anthropic
             #
             # @param destination_id [String] Path param: ID of the destination (`tdst_...`).
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #

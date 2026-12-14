@@ -23,15 +23,15 @@ module Anthropic
           #
           # @overload list(starting_date:, ending_date: nil, filter: nil, limit: nil, page: nil, request_options: {})
           #
-          # @param starting_date [Date] UTC date in YYYY-MM-DD format. Start of the date range (inclusive). Data is typi
+          # @param starting_date [Date] UTC date in YYYY-MM-DD format. Start of the date range (inclusive).
           #
-          # @param ending_date [Date, nil] UTC date in YYYY-MM-DD format. End of the date range (exclusive). Data is typica
+          # @param ending_date [Date, nil] UTC date in YYYY-MM-DD format. End of the date range (exclusive).
           #
-          # @param filter [Array<String>, nil] Filters as `dimension:value`. Only `rbac_group_id` is supported (e.g.
+          # @param filter [Array<String>, nil] Filters as `dimension:value`.
           #
-          # @param limit [Integer, nil] Number of results per page (1-1000, default 100). The day series (at most 366 en
+          # @param limit [Integer, nil] Number of results per page (1-1000, default 100).
           #
-          # @param page [String, nil] Opaque cursor from a previous response's `next_page` field. `next_page` is curre
+          # @param page [String, nil] Opaque cursor from a previous response's `next_page` field.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #

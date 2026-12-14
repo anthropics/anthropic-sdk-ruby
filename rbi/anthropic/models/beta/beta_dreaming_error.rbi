@@ -5,6 +5,7 @@ module Anthropic
     BetaDreamingError = Beta::BetaDreamingError
 
     module Beta
+      # @deprecated BetaDreamingError has been renamed to BetaDreamingErrorObject
       BetaDreamingError = Anthropic::Models::Beta::BetaDreamingErrorObject
     end
   end

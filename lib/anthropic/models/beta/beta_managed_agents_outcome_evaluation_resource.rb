@@ -57,17 +57,17 @@ module Anthropic
         #   {Anthropic::Models::Beta::BetaManagedAgentsOutcomeEvaluationResource} for more
         #   details.
         #
-        #   @param completed_at [Time, nil] When the outcome reached a terminal result. Null while `pending`/`running`/
+        #   @param completed_at [Time, nil] When the outcome reached a terminal result.
         #
         #   @param description [String] What the agent should produce.
         #
-        #   @param explanation [String, nil] Grader's verdict text from the most recent evaluation. For `satisfied`, explains
+        #   @param explanation [String, nil] Grader's verdict text from the most recent evaluation.
         #
         #   @param iteration [Integer] 0-indexed revision cycle the outcome is currently on.
         #
         #   @param outcome_id [String] Server-generated outc_ ID for this outcome.
         #
-        #   @param result [String] Current evaluation state. `pending` before the agent begins work; `running` whil
+        #   @param result [String] Current evaluation state.
         #
         #   @param type [Symbol, :outcome_evaluation]
       end

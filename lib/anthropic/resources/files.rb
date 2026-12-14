@@ -10,13 +10,13 @@ module Anthropic
       #
       # @overload list(ids: nil, limit: nil, page: nil, workspace_id: nil, request_options: {})
       #
-      # @param ids [Array<String>, nil] Query param: Restrict the result set to Files whose `id` is in this list. At mos
+      # @param ids [Array<String>, nil] Query param: Restrict the result set to Files whose `id` is in this list.
       #
       # @param limit [Integer] Query param: Number of items to return per page.
       #
       # @param page [String, nil] Query param: Opaque page cursor returned in a prior list response's `next_page`.
       #
-      # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+      # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
       #
       # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -55,7 +55,7 @@ module Anthropic
       #
       # @param file_id [String] ID of the File.
       #
-      # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+      # @param workspace_id [String] Optional header to select the Workspace for this request.
       #
       # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -90,7 +90,7 @@ module Anthropic
       #
       # @param file_id [String] ID of the File.
       #
-      # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+      # @param workspace_id [String] Optional header to select the Workspace for this request.
       #
       # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -129,7 +129,7 @@ module Anthropic
       #
       # @param file_id [String] ID of the File.
       #
-      # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+      # @param workspace_id [String] Optional header to select the Workspace for this request.
       #
       # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -162,11 +162,11 @@ module Anthropic
       #
       # @overload upload(file:, expires_in_seconds: nil, workspace_id: nil, request_options: {})
       #
-      # @param file [Pathname, StringIO, IO, String, Anthropic::FilePart] Body param: The file to upload. Only the final path component of the part's
+      # @param file [Pathname, StringIO, IO, String, Anthropic::FilePart] Body param: The file to upload.
       #
-      # @param expires_in_seconds [Integer] Body param: Seconds from upload until the file expires and its bytes become perm
+      # @param expires_in_seconds [Integer] Body param: Seconds from upload until the file expires and its bytes become…
       #
-      # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+      # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
       #
       # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
       #

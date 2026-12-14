@@ -7,7 +7,7 @@ module Anthropic
         class BetaAPIKeyOrganizationScope < Anthropic::Internal::Type::BaseModel
           # @!attribute type
           #   Scope type. Always `"organization"`: the API key has no Workspace. Only a
-          #   principal-bound API key can have this scope.
+          #   principal-bound API key or an Admin API key can have this scope.
           #
           #   @return [Symbol, :organization]
           required :type, const: :organization
@@ -17,7 +17,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaAPIKeyOrganizationScope} for more
           #   details.
           #
-          #   @param type [Symbol, :organization] Scope type. Always `"organization"`: the API key has no Workspace. Only a princi
+          #   @param type [Symbol, :organization] Scope type. Always `"organization"`: the API key has no Workspace.
         end
       end
     end

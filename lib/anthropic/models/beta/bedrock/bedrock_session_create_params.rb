@@ -130,27 +130,27 @@ module Anthropic
           #   Some parameter documentations has been truncated, see
           #   {Anthropic::Models::Beta::Bedrock::BedrockSessionCreateParams} for more details.
           #
-          #   @param agent [Anthropic::Models::Beta::BetaManagedAgentsAgentParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockAgentWithOverridesParams, String] Agent identifier. Accepts the `agent` ID string, which pins the latest version f
+          #   @param agent [Anthropic::Models::Beta::BetaManagedAgentsAgentParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockAgentWithOverridesParams, String] Agent identifier.
           #
-          #   @param environment_id [String] ARN of the sandbox where the session's built-in tools run. Up to 2048 printable
+          #   @param environment_id [String] ARN of the sandbox where the session's built-in tools run.
           #
-          #   @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit] Enforced spend ceiling for the session. Omit to create an uncapped session. Ever
+          #   @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit] Enforced spend ceiling for the session. Omit to create an uncapped session.
           #
-          #   @param execution_identity [Anthropic::Models::Beta::BetaManagedAgentsAWSRoleExecutionIdentityParams] The IAM role that the session runs as, in your account, as an object:
+          #   @param execution_identity [Anthropic::Models::Beta::BetaManagedAgentsAWSRoleExecutionIdentityParams] The IAM role that the session runs as, in your account, as an object…
           #
-          #   @param initial_events [Array<Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMessageEventParams>, nil] Initial events to send to the `session` at creation, processed in order. Support
+          #   @param initial_events [Array<Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMessageEventParams>, nil] Initial events to send to the `session` at creation, processed in order.
           #
-          #   @param metadata [Hash{Symbol=>String}] Arbitrary key-value metadata attached to the session. Maximum 16 pairs, keys up
+          #   @param metadata [Hash{Symbol=>String}] Arbitrary key-value metadata attached to the session.
           #
-          #   @param resources [Array<Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreResourceParam, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResourceParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3ObjectResourceParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxPathResourceParams>, nil] Resources for the session's sandbox. Maximum 8 `memory_store` entries, and 20 of
+          #   @param resources [Array<Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreResourceParam, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResourceParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3ObjectResourceParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxPathResourceParams>, nil] Resources for the session's sandbox.
           #
-          #   @param role_arn [String] IAM role the session runs as, in your account. Up to 2048 characters. This is th
+          #   @param role_arn [String] IAM role the session runs as, in your account. Up to 2048 characters.
           #
           #   @param title [String, nil] Human-readable session title.
           #
-          #   @param working_directory [String, nil] Absolute path in the sandbox where the session's built-in tools start. Up to 102
+          #   @param working_directory [String, nil] Absolute path in the sandbox where the session's built-in tools start.
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
 

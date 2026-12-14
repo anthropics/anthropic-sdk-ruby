@@ -37,9 +37,9 @@ module Anthropic
       #   Some parameter documentations has been truncated, see
       #   {Anthropic::Models::BrowserFileUploadInput} for more details.
       #
-      #   @param target [Anthropic::Models::BrowserRefTarget] An element on the page, identified by a reference from a prior `read_page` or
+      #   @param target [Anthropic::Models::BrowserRefTarget] An element on the page, identified by a reference from a prior `read_page` or…
       #
-      #   @param document_ids [Array<String>, nil] References to files the harness has staged, for deployments where the browser ex
+      #   @param document_ids [Array<String>, nil] References to files the harness has staged, for deployments where the browser…
       #
       #   @param paths [Array<String>, nil] File paths on the browser executor's filesystem.
       #

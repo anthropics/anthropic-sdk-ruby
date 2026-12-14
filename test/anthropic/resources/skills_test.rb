@@ -80,6 +80,7 @@ class Anthropic::Test::Resources::SkillsTest < Anthropic::Test::ResourceTest
     assert_pattern do
       response => {
         id: String,
+        skill_id: String,
         type: Symbol
       }
     end

@@ -23,17 +23,17 @@ module Anthropic
           #
           # @param name [String] Body param: Name of the Workspace.
           #
-          # @param data_residency [Anthropic::Models::Beta::Organization::BetaDataResidencyCreateConfig, nil] Body param: Data residency configuration for the workspace. If omitted, defaults
+          # @param data_residency [Anthropic::Models::Beta::Organization::BetaDataResidencyCreateConfig, nil] Body param: Data residency configuration for the workspace.
           #
           # @param display_color [String, nil] Body param: Hex color code representing the Workspace in the Anthropic Console.
           #
-          # @param external_key_id [String, nil] Body param: ID of the customer-managed encryption key (CMEK) configuration to us
+          # @param external_key_id [String, nil] Body param: ID of the customer-managed encryption key (CMEK) configuration to…
           #
-          # @param inference_data_privacy [Anthropic::Models::Beta::Organization::BetaInferenceDataPrivacyCreateParam, nil] Body param: Where the Workspace's retained inference data and transcript copies
+          # @param inference_data_privacy [Anthropic::Models::Beta::Organization::BetaInferenceDataPrivacyCreateParam, nil] Body param: Where the Workspace's retained inference data and transcript copies…
           #
-          # @param tags [Hash{Symbol=>String}, nil] Body param: User-defined tags as string key-value pairs. Keys may not begin with
+          # @param tags [Hash{Symbol=>String}, nil] Body param: User-defined tags as string key-value pairs.
           #
-          # @param user_profile_id [String, nil] Body param: ID of a user profile to attach to the Workspace. Every inference req
+          # @param user_profile_id [String, nil] Body param: ID of a user profile to attach to the Workspace.
           #
           # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
           #
@@ -92,7 +92,7 @@ module Anthropic
           #
           # @param workspace_id [String] ID of the Workspace.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional. Send `efs-2026-10-01` in this header to use this endpoint's beta featu
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -128,17 +128,17 @@ module Anthropic
           #
           # @param display_color [String] Body param: Hex color code representing the Workspace in the Anthropic Console.
           #
-          # @param external_key_id [String] Body param: ID of the customer-managed encryption key (CMEK) configuration to us
+          # @param external_key_id [String] Body param: ID of the customer-managed encryption key (CMEK) configuration to…
           #
-          # @param inference_data_privacy [Anthropic::Models::Beta::Organization::BetaInferenceDataPrivacyUpdateParam, nil] Body param: Changes to where the Workspace's retained inference data and transcr
+          # @param inference_data_privacy [Anthropic::Models::Beta::Organization::BetaInferenceDataPrivacyUpdateParam, nil] Body param: Changes to where the Workspace's retained inference data and…
           #
           # @param name [String] Body param: Name of the Workspace.
           #
-          # @param tags [Hash{Symbol=>String, nil}, nil] Body param: User-defined tags as string key-value pairs. Keys may not begin with
+          # @param tags [Hash{Symbol=>String, nil}, nil] Body param: User-defined tags as string key-value pairs.
           #
-          # @param user_profile_id [String] Body param: ID of a user profile to attach to the Workspace. Every inference req
+          # @param user_profile_id [String] Body param: ID of a user profile to attach to the Workspace.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional. Send `efs-2026-10-01` in this header to use this endpoin
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -198,21 +198,21 @@ module Anthropic
           #
           # @overload list(after_id: nil, before_id: nil, ids: nil, include_archived: nil, include_default: nil, limit: nil, user_profile_ids: nil, betas: nil, request_options: {})
           #
-          # @param after_id [String] Query param: ID of the object to use as a cursor for pagination. When provided,
+          # @param after_id [String] Query param: ID of the object to use as a cursor for pagination.
           #
-          # @param before_id [String] Query param: ID of the object to use as a cursor for pagination. When provided,
+          # @param before_id [String] Query param: ID of the object to use as a cursor for pagination.
           #
-          # @param ids [Array<String>] Query param: Only the Workspaces with these IDs, at most 100. `include_archived`
+          # @param ids [Array<String>] Query param: Only the Workspaces with these IDs, at most 100.
           #
-          # @param include_archived [Boolean] Query param: Whether to include Workspaces that have been archived in the respon
+          # @param include_archived [Boolean] Query param: Whether to include Workspaces that have been archived in the…
           #
-          # @param include_default [Boolean] Query param: Whether to include the organization's default Workspace in the resp
+          # @param include_default [Boolean] Query param: Whether to include the organization's default Workspace in the…
           #
           # @param limit [Integer] Query param: Number of items to return per page.
           #
-          # @param user_profile_ids [Array<String>] Query param: Only the Workspaces with one of these user profiles (`uprof_...`) a
+          # @param user_profile_ids [Array<String>] Query param: Only the Workspaces with one of these user profiles (`uprof_...`)…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional. Send `efs-2026-10-01` in this header to use this endpoin
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -249,7 +249,7 @@ module Anthropic
           #
           # @param workspace_id [String]
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional. Send `efs-2026-10-01` in this header to use this endpoint's beta featu
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #

@@ -1,0 +1,18 @@
+module Anthropic
+  module Models
+    module Organization
+      type plugin_target_organization_member =
+        { type: :organization_member, user_id: String }
+
+      class PluginTargetOrganizationMember < Anthropic::Internal::Type::BaseModel
+        attr_accessor type: :organization_member
+
+        attr_accessor user_id: String
+
+        def initialize: (user_id: String, ?type: :organization_member) -> void
+
+        def to_hash: -> { type: :organization_member, user_id: String }
+      end
+    end
+  end
+end

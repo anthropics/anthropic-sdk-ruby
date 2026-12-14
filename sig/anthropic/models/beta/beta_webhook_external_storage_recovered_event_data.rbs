@@ -6,6 +6,7 @@ module Anthropic
       type beta_webhook_external_storage_recovered_event_data =
         {
           id: String,
+          external_storage_id: String,
           organization_id: String,
           type: :"external_storage.recovered"
         }
@@ -13,18 +14,22 @@ module Anthropic
       class BetaWebhookExternalStorageRecoveredEventData < Anthropic::Internal::Type::BaseModel
         attr_accessor id: String
 
+        attr_accessor external_storage_id: String
+
         attr_accessor organization_id: String
 
         attr_accessor type: :"external_storage.recovered"
 
         def initialize: (
           id: String,
+          external_storage_id: String,
           organization_id: String,
           ?type: :"external_storage.recovered"
         ) -> void
 
         def to_hash: -> {
           id: String,
+          external_storage_id: String,
           organization_id: String,
           type: :"external_storage.recovered"
         }

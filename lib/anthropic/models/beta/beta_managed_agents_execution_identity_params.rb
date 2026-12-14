@@ -41,7 +41,7 @@ module Anthropic
         #
         # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
         #
-        #   @option args [String] :role_arn The IAM role's ARN, e.g. "arn:aws:iam::123456789012:role/my-agent-runner". Maxim
+        #   @option args [String] :role_arn The IAM role's ARN, e.g. "arn:aws:iam::123456789012:role/my-agent-runner".
         #
         # @raise [ArgumentError]
         # @return [Anthropic::Models::Beta::BetaManagedAgentsAWSRoleExecutionIdentityParams, Anthropic::Models::Beta::BetaManagedAgentsServiceAccountExecutionIdentityParams]

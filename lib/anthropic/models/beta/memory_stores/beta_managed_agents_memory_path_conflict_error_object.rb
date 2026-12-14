@@ -48,9 +48,9 @@ module Anthropic
           #   {Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryPathConflictErrorObject}
           #   for more details.
           #
-          #   @param conflicting_memory_id [String] The ID of the memory that blocked the write (`mem_...`), or an empty string if t
+          #   @param conflicting_memory_id [String] The ID of the memory that blocked the write (`mem_...`), or an empty string if…
           #
-          #   @param conflicting_path [String] The path that blocked the write: the requested path, or the path of a memory tha
+          #   @param conflicting_path [String] The path that blocked the write: the requested path, or the path of a memory…
           #
           #   @param message [String]
           #

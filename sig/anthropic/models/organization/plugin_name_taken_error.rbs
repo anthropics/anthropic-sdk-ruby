@@ -1,0 +1,11 @@
+module Anthropic
+  module Models
+    module Organization
+      class PluginNameTakenError < Anthropic::Errors::ConflictError
+        def error_code: -> :plugin_name_taken
+
+        def details: -> Anthropic::Organization::PluginNameTakenErrorDetails
+      end
+    end
+  end
+end

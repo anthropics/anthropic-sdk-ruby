@@ -43,7 +43,7 @@ module Anthropic
           #
           #   @param name [Symbol, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsMemoryToolName] The memory tool this entry configures. At most one entry per tool.
           #
-          #   @param enabled [Boolean, nil] Whether this tool is enabled and available to Claude. Overrides the default_conf
+          #   @param enabled [Boolean, nil] Whether this tool is enabled and available to Claude.
           #
           #   @param permission_policy [Anthropic::Models::Beta::BetaManagedAgentsAlwaysAllowPolicy, Anthropic::Models::Beta::BetaManagedAgentsAlwaysAskPolicy, Anthropic::Models::Beta::BetaManagedAgentsAutoPolicy, nil] Permission policy for this tool. Overrides the default_config setting.
           #

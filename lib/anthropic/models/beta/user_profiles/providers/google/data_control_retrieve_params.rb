@@ -41,11 +41,11 @@ module Anthropic
               #   {Anthropic::Models::Beta::UserProfiles::Providers::Google::DataControlRetrieveParams}
               #   for more details.
               #
-              #   @param user_profile_id [String] The ID of the user profile whose Google-managed data controls to retrieve (
+              #   @param user_profile_id [String] The ID of the user profile whose Google-managed data controls to retrieve…
               #
-              #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+              #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
               #
-              #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+              #   @param workspace_id [String] Optional header to select the Workspace for this request.
               #
               #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
             end

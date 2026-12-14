@@ -18,11 +18,11 @@ module Anthropic
           params(
             type_info:
               T.any(
-                Anthropic::Internal::AnyHash,
+                Internal::AnyHash,
                 T.proc.returns(Converter::Input),
-                Anthropic::Internal::Type::Converter::Input
+                Converter::Input
               ),
-            spec: Anthropic::Internal::AnyHash
+            spec: Internal::AnyHash
           ).returns(T.attached_class)
         end
         def self.[](type_info, spec = {})
@@ -45,9 +45,9 @@ module Anthropic
           override
             .params(
               value: T.any(T::Hash[T.anything, T.anything], T.anything),
-              state: Anthropic::Internal::Type::Converter::CoerceState
+              state: Internal::Type::Converter::CoerceState
             )
-            .returns(T.any(Anthropic::Internal::AnyHash, T.anything))
+            .returns(T.any(Internal::AnyHash, T.anything))
         end
         def coerce(value, state:)
         end
@@ -57,9 +57,9 @@ module Anthropic
           override
             .params(
               value: T.any(T::Hash[T.anything, T.anything], T.anything),
-              state: Anthropic::Internal::Type::Converter::DumpState
+              state: Internal::Type::Converter::DumpState
             )
-            .returns(T.any(Anthropic::Internal::AnyHash, T.anything))
+            .returns(T.any(Internal::AnyHash, T.anything))
         end
         def dump(value, state:)
         end
@@ -84,11 +84,11 @@ module Anthropic
           params(
             type_info:
               T.any(
-                Anthropic::Internal::AnyHash,
+                Internal::AnyHash,
                 T.proc.returns(Converter::Input),
-                Anthropic::Internal::Type::Converter::Input
+                Converter::Input
               ),
-            spec: Anthropic::Internal::AnyHash
+            spec: Internal::AnyHash
           ).void
         end
         def initialize(type_info, spec = {})

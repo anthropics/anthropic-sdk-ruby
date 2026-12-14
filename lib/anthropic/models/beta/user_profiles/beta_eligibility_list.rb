@@ -45,7 +45,7 @@ module Anthropic
           #   Some parameter documentations has been truncated, see
           #   {Anthropic::Models::Beta::UserProfiles::BetaEligibilityList} for more details.
           #
-          #   @param id [String] Unique identifier for this version, prefixed `elst_`. Each version of a list has
+          #   @param id [String] Unique identifier for this version, prefixed `elst_`.
           #
           #   @param created_at [Time] When Anthropic published this version, in RFC 3339 format.
           #

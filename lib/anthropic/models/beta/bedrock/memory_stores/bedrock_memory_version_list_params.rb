@@ -109,11 +109,11 @@ module Anthropic
             #
             #   @param created_at_lte [Time] Return versions created at or before this time (inclusive).
             #
-            #   @param created_by_me [Boolean] When true, returns only versions that the caller wrote through the API. Default:
+            #   @param created_by_me [Boolean] When true, returns only versions that the caller wrote through the API.
             #
-            #   @param limit [Integer] The maximum number of versions to return per page, from 1 to 100. Defaults to 20
+            #   @param limit [Integer] The maximum number of versions to return per page, from 1 to 100.
             #
-            #   @param memory_id [String] Return only versions of the memory with this ID (`mem_...`). The filter follows
+            #   @param memory_id [String] Return only versions of the memory with this ID (`mem_...`).
             #
             #   @param operation [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryVersionOperation] Return only versions that record this kind of change.
             #
@@ -123,11 +123,11 @@ module Anthropic
             #
             #   @param session_thread_id [String] Return only versions that the agent of the thread with this ID wrote.
             #
-            #   @param tool_use_id [String] Return only the version that the tool call with this `agent.tool_use` event ID a
+            #   @param tool_use_id [String] Return only the version that the tool call with this `agent.tool_use` event ID…
             #
-            #   @param view [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryView] Whether a `memory` or `memory_version` in the response includes its `content`. D
+            #   @param view [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryView] Whether a `memory` or `memory_version` in the response includes its `content`.
             #
-            #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+            #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
             #
             #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
           end

@@ -1,0 +1,34 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_spend_limit_auto_raise =
+          {
+            expires_at: Time,
+            reverts_to: Anthropic::Models::Beta::Organization::beta_spend_limit_auto_raise_reverts_to,
+            spend_limit_increase_request_id: String
+          }
+
+        class BetaSpendLimitAutoRaise < Anthropic::Internal::Type::BaseModel
+          attr_accessor expires_at: Time
+
+          attr_accessor reverts_to: Anthropic::Models::Beta::Organization::beta_spend_limit_auto_raise_reverts_to
+
+          attr_accessor spend_limit_increase_request_id: String
+
+          def initialize: (
+            expires_at: Time,
+            reverts_to: Anthropic::Models::Beta::Organization::beta_spend_limit_auto_raise_reverts_to,
+            spend_limit_increase_request_id: String
+          ) -> void
+
+          def to_hash: -> {
+            expires_at: Time,
+            reverts_to: Anthropic::Models::Beta::Organization::beta_spend_limit_auto_raise_reverts_to,
+            spend_limit_increase_request_id: String
+          }
+        end
+      end
+    end
+  end
+end

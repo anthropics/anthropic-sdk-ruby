@@ -42,11 +42,11 @@ module Anthropic
               #   {Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageFailedCheck}
               #   for more details.
               #
-              #   @param check [Symbol, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageFailedCheck::Check] Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may
+              #   @param check [Symbol, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageFailedCheck::Check] Which check failed, such as `label_mismatch` or `grant_mismatch`.
               #
               #   @param message [String] What failed and, where the end customer can fix it, what to change.
               #
-              #   @param role [Symbol, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageFailedCheck::Role, nil] On a check about one of the accounts that Anthropic uses to reach the bucket, th
+              #   @param role [Symbol, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageFailedCheck::Role, nil] On a check about one of the accounts that Anthropic uses to reach the bucket…
 
               # Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may
               # add values.

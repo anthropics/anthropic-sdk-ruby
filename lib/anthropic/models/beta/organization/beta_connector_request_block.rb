@@ -35,9 +35,9 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaConnectorRequestBlock} for more
           #   details.
           #
-          #   @param created_at [Time] RFC 3339 datetime string: when the block was last set. Setting a block through t
+          #   @param created_at [Time] RFC 3339 datetime string: when the block was last set.
           #
-          #   @param directory_connector [Anthropic::Models::Beta::Organization::BetaDirectoryConnector] The blocked directory connector. When the connector directory does not show the
+          #   @param directory_connector [Anthropic::Models::Beta::Organization::BetaDirectoryConnector] The blocked directory connector.
           #
           #   @param type [Symbol, :connector_request_block] Object type. Always `connector_request_block`.
         end

@@ -64,15 +64,15 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::MemoryStoreCreateParams} for more details.
         #
-        #   @param name [String] The name of the memory store, 1 to 255 characters long, without control characte
+        #   @param name [String] The name of the memory store, 1 to 255 characters long, without control…
         #
-        #   @param description [String] Free-text description of what the store contains, up to 1,024 characters. Includ
+        #   @param description [String] Free-text description of what the store contains, up to 1,024 characters.
         #
-        #   @param metadata [Hash{Symbol=>String}] Key-value pairs for your own use, such as the end user that the store belongs to
+        #   @param metadata [Hash{Symbol=>String}] Key-value pairs for your own use, such as the end user that the store belongs…
         #
-        #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `agent-memory-2026-07-22` or
+        #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `agent-memory-2026-07-22` or…
         #
-        #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        #   @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
       end

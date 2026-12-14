@@ -62,13 +62,13 @@ module Anthropic
         #   {Anthropic::Models::Beta::BetaManagedAgentsWebSearchToolConfigParams} for more
         #   details.
         #
-        #   @param allowed_domains [Array<String>] Only return search results whose host is one of these domains or a subdomain of
+        #   @param allowed_domains [Array<String>] Only return search results whose host is one of these domains or a subdomain of…
         #
-        #   @param blocked_domains [Array<String>] Never return search results whose host is one of these domains or a subdomain of
+        #   @param blocked_domains [Array<String>] Never return search results whose host is one of these domains or a subdomain…
         #
-        #   @param enabled [Boolean, nil] Whether this tool is enabled and available to Claude. Overrides the default_conf
+        #   @param enabled [Boolean, nil] Whether this tool is enabled and available to Claude.
         #
-        #   @param permission_policy [Anthropic::Models::Beta::BetaManagedAgentsAlwaysAllowPolicy, Anthropic::Models::Beta::BetaManagedAgentsAlwaysAskPolicy, Anthropic::Models::Beta::BetaManagedAgentsAutoPolicy, nil] Permission policy for this tool. Controls whether tool calls are auto-approved o
+        #   @param permission_policy [Anthropic::Models::Beta::BetaManagedAgentsAlwaysAllowPolicy, Anthropic::Models::Beta::BetaManagedAgentsAlwaysAskPolicy, Anthropic::Models::Beta::BetaManagedAgentsAutoPolicy, nil] Permission policy for this tool.
         #
         #   @param type [Symbol, Anthropic::Models::Beta::BetaManagedAgentsWebSearchToolConfigParams::Type]
         #

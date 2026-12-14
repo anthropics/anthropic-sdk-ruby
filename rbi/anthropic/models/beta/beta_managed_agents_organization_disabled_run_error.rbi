@@ -6,6 +6,8 @@ module Anthropic
       Beta::BetaManagedAgentsOrganizationDisabledRunError
 
     module Beta
+      # @deprecated BetaManagedAgentsOrganizationDisabledRunError has been renamed to
+      # BetaManagedAgentsOrganizationDisabledRunErrorObject
       BetaManagedAgentsOrganizationDisabledRunError =
         Anthropic::Models::Beta::BetaManagedAgentsOrganizationDisabledRunErrorObject
     end

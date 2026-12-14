@@ -67,7 +67,7 @@ module Anthropic
             #
             #   @option args [String] :data Base64-encoded image data.
             #
-            #   @option args [String] :media_type MIME type of the image (e.g., "image/png", "image/jpeg", "image/gif", "image/web
+            #   @option args [String] :media_type MIME type of the image (e.g., "image/png", "image/jpeg", "image/gif"…
             #
             #   @option args [String] :url URL of the image to fetch.
             #

@@ -26,7 +26,7 @@ module Anthropic
             #
             # @param bundle_id [String] The Bundle's identifier, starting with `capp_`.
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -74,9 +74,9 @@ module Anthropic
             #
             # @param bundle_id [String] Path param: The Bundle's identifier, starting with `capp_`.
             #
-            # @param instructions [String, nil] Body param: Instructions for Claude, up to 10,000 bytes (UTF-8), added to the in
+            # @param instructions [String, nil] Body param: Instructions for Claude, up to 10,000 bytes (UTF-8), added to the…
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -121,11 +121,11 @@ module Anthropic
             #
             # @overload list(limit: nil, page: nil, betas: nil, request_options: {})
             #
-            # @param limit [Integer] Query param: Number of items to return per page, between 1 and 100. Defaults to
+            # @param limit [Integer] Query param: Number of items to return per page, between 1 and 100.
             #
             # @param page [String] Query param: Opaque cursor from a previous response's `next_page`.
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #

@@ -1,0 +1,17 @@
+module Anthropic
+  module Models
+    module Organization
+      type plugin_reach = :contained | :privileged | :remote
+
+      module PluginReach
+        extend Anthropic::Internal::Type::Enum
+
+        CONTAINED: :contained
+        PRIVILEGED: :privileged
+        REMOTE: :remote
+
+        def self?.values: -> ::Array[Anthropic::Models::Organization::plugin_reach]
+      end
+    end
+  end
+end

@@ -84,7 +84,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockMemoryStore} for more
           #   details.
           #
-          #   @param id [String] The unique ID of the memory store (`memstore_...`). Use it to attach the store t
+          #   @param id [String] The unique ID of the memory store (`memstore_...`).
           #
           #   @param archived_at [Time, nil] When the memory store was archived. Null if it hasn't been.
           #
@@ -100,9 +100,9 @@ module Anthropic
           #
           #   @param name [String] Human-readable name for the store.
           #
-          #   @param resource_arn [String, nil] ARN of the memory store itself, not of an IAM role. It never changes. Null for a
+          #   @param resource_arn [String, nil] ARN of the memory store itself, not of an IAM role. It never changes.
           #
-          #   @param updated_at [Time] When the memory store was last changed. Archiving the store sets it too, the fir
+          #   @param updated_at [Time] When the memory store was last changed.
           #
           #   @param type [Symbol, :memory_store]
         end

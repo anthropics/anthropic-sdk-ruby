@@ -287,7 +287,7 @@ module Anthropic
         #   {Anthropic::Models::Organization::AnalyticsSingleDayActivitySummary} for more
         #   details.
         #
-        #   @param assigned_seat_count [Integer, nil] Number of seats currently assigned to members. Null when the response is scoped
+        #   @param assigned_seat_count [Integer, nil] Number of seats currently assigned to members.
         #
         #   @param cowork_daily_active_user_count [Integer] Number of users with Cowork activity on the requested day
         #
@@ -297,65 +297,65 @@ module Anthropic
         #
         #   @param daily_active_user_count [Integer] Number of users with token consumption on the requested day
         #
-        #   @param daily_adoption_rate [Float, nil] Percentage of assigned seats with activity on the requested day (
+        #   @param daily_adoption_rate [Float, nil] Percentage of assigned seats with activity on the requested day…
         #
-        #   @param ending_at [Time] End of the aggregation period (exclusive), UTC midnight in RFC 3339 format (e.g.
+        #   @param ending_at [Time] End of the aggregation period (exclusive), UTC midnight in RFC 3339 format…
         #
         #   @param monthly_active_user_count [Integer] Number of users with token consumption in the 30-day rolling window
         #
-        #   @param monthly_adoption_rate [Float, nil] Percentage of assigned seats with activity in the 30-day rolling window (
+        #   @param monthly_adoption_rate [Float, nil] Percentage of assigned seats with activity in the 30-day rolling window…
         #
-        #   @param pending_invite_count [Integer, nil] Number of pending invitations to join the organization. Null when the response i
+        #   @param pending_invite_count [Integer, nil] Number of pending invitations to join the organization.
         #
-        #   @param starting_at [Time] Start of the aggregation period (inclusive), UTC midnight in RFC 3339 format (e.
+        #   @param starting_at [Time] Start of the aggregation period (inclusive), UTC midnight in RFC 3339 format…
         #
         #   @param weekly_active_user_count [Integer] Number of users with token consumption in the 7-day rolling window
         #
-        #   @param weekly_adoption_rate [Float, nil] Percentage of assigned seats with activity in the 7-day rolling window (
+        #   @param weekly_adoption_rate [Float, nil] Percentage of assigned seats with activity in the 7-day rolling window…
         #
-        #   @param chat_cowork_unified_daily_active_user_count [Integer, nil] Number of users with activity in Chat and Cowork unified on the requested day. O
+        #   @param chat_cowork_unified_daily_active_user_count [Integer, nil] Number of users with activity in Chat and Cowork unified on the requested day.
         #
-        #   @param chat_cowork_unified_monthly_active_user_count [Integer, nil] Number of users with activity in Chat and Cowork unified in the 28-day rolling w
+        #   @param chat_cowork_unified_monthly_active_user_count [Integer, nil] Number of users with activity in Chat and Cowork unified in the 28-day rolling…
         #
-        #   @param chat_cowork_unified_weekly_active_user_count [Integer, nil] Number of users with activity in Chat and Cowork unified in the 7-day rolling wi
+        #   @param chat_cowork_unified_weekly_active_user_count [Integer, nil] Number of users with activity in Chat and Cowork unified in the 7-day rolling…
         #
-        #   @param chat_daily_active_user_count [Integer, nil] Number of users with claude.ai (chat) activity on the requested day. Omitted fro
+        #   @param chat_daily_active_user_count [Integer, nil] Number of users with claude.ai (chat) activity on the requested day.
         #
-        #   @param chat_monthly_active_user_count [Integer, nil] Number of users with claude.ai (chat) activity in the 30-day rolling window. Omi
+        #   @param chat_monthly_active_user_count [Integer, nil] Number of users with claude.ai (chat) activity in the 30-day rolling window.
         #
-        #   @param chat_weekly_active_user_count [Integer, nil] Number of users with claude.ai (chat) activity in the 7-day rolling window. Omit
+        #   @param chat_weekly_active_user_count [Integer, nil] Number of users with claude.ai (chat) activity in the 7-day rolling window.
         #
-        #   @param claude_code_daily_active_user_count [Integer, nil] Number of users with Claude Code activity on the requested day. Omitted from the
+        #   @param claude_code_daily_active_user_count [Integer, nil] Number of users with Claude Code activity on the requested day.
         #
-        #   @param claude_code_monthly_active_user_count [Integer, nil] Number of users with Claude Code activity in the 30-day rolling window. Omitted
+        #   @param claude_code_monthly_active_user_count [Integer, nil] Number of users with Claude Code activity in the 30-day rolling window.
         #
-        #   @param claude_code_weekly_active_user_count [Integer, nil] Number of users with Claude Code activity in the 7-day rolling window. Omitted f
+        #   @param claude_code_weekly_active_user_count [Integer, nil] Number of users with Claude Code activity in the 7-day rolling window.
         #
-        #   @param claude_design_daily_active_user_count [Integer, nil] Number of users with Claude Design activity on the requested day. Omitted from t
+        #   @param claude_design_daily_active_user_count [Integer, nil] Number of users with Claude Design activity on the requested day.
         #
-        #   @param claude_design_monthly_active_user_count [Integer, nil] Number of users with Claude Design activity in the 30-day rolling window. Omitte
+        #   @param claude_design_monthly_active_user_count [Integer, nil] Number of users with Claude Design activity in the 30-day rolling window.
         #
-        #   @param claude_design_weekly_active_user_count [Integer, nil] Number of users with Claude Design activity in the 7-day rolling window. Omitted
+        #   @param claude_design_weekly_active_user_count [Integer, nil] Number of users with Claude Design activity in the 7-day rolling window.
         #
-        #   @param claude_tag_daily_active_user_count [Integer, nil] Number of Slack users active in Claude Tag on the requested day. Counts distinct
+        #   @param claude_tag_daily_active_user_count [Integer, nil] Number of Slack users active in Claude Tag on the requested day.
         #
-        #   @param claude_tag_monthly_active_user_count [Integer, nil] Number of Slack users active in Claude Tag in the 28-day rolling window. Counts
+        #   @param claude_tag_monthly_active_user_count [Integer, nil] Number of Slack users active in Claude Tag in the 28-day rolling window.
         #
-        #   @param claude_tag_weekly_active_user_count [Integer, nil] Number of Slack users active in Claude Tag in the 7-day rolling window. Counts d
+        #   @param claude_tag_weekly_active_user_count [Integer, nil] Number of Slack users active in Claude Tag in the 7-day rolling window.
         #
-        #   @param office_agent_daily_active_user_count [Integer, nil] Number of users with Claude in Office activity on the requested day. Omitted fro
+        #   @param office_agent_daily_active_user_count [Integer, nil] Number of users with Claude in Office activity on the requested day.
         #
-        #   @param office_agent_monthly_active_user_count [Integer, nil] Number of users with Claude in Office activity in the 30-day rolling window. Omi
+        #   @param office_agent_monthly_active_user_count [Integer, nil] Number of users with Claude in Office activity in the 30-day rolling window.
         #
-        #   @param office_agent_weekly_active_user_count [Integer, nil] Number of users with Claude in Office activity in the 7-day rolling window. Omit
+        #   @param office_agent_weekly_active_user_count [Integer, nil] Number of users with Claude in Office activity in the 7-day rolling window.
         #
-        #   @param science_daily_active_user_count [Integer, nil] Number of users with Claude Science activity on the requested day. Omitted from
+        #   @param science_daily_active_user_count [Integer, nil] Number of users with Claude Science activity on the requested day.
         #
-        #   @param science_entitled_user_count [Integer, nil] Number of users with a Claude Science seat entitlement (per-seat RBAC) at the ti
+        #   @param science_entitled_user_count [Integer, nil] Number of users with a Claude Science seat entitlement (per-seat RBAC) at the…
         #
-        #   @param science_monthly_active_user_count [Integer, nil] Number of users with Claude Science activity in the 30-day rolling window. Omitt
+        #   @param science_monthly_active_user_count [Integer, nil] Number of users with Claude Science activity in the 30-day rolling window.
         #
-        #   @param science_weekly_active_user_count [Integer, nil] Number of users with Claude Science activity in the 7-day rolling window. Omitte
+        #   @param science_weekly_active_user_count [Integer, nil] Number of users with Claude Science activity in the 7-day rolling window.
       end
     end
   end

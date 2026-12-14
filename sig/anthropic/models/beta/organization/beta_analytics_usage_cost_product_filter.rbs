@@ -9,6 +9,7 @@ module Anthropic
           | :claude_console
           | :claude_design
           | :claude_in_chrome
+          | :claude_meetings
           | :claude_tag
           | :cowork
           | :managed_agents_api
@@ -25,6 +26,7 @@ module Anthropic
           CLAUDE_CONSOLE: :claude_console
           CLAUDE_DESIGN: :claude_design
           CLAUDE_IN_CHROME: :claude_in_chrome
+          CLAUDE_MEETINGS: :claude_meetings
           CLAUDE_TAG: :claude_tag
           COWORK: :cowork
           MANAGED_AGENTS_API: :managed_agents_api

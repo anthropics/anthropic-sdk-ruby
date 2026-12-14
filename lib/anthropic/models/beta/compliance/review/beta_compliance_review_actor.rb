@@ -46,7 +46,7 @@ module Anthropic
             #
             # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
             #
-            #   @option args [String, nil] :email_address The user's email address. Set only for a current member of an organization that
+            #   @option args [String, nil] :email_address The user's email address.
             #
             #   @option args [String] :user_id The ID of the user (`user_...`).
             #

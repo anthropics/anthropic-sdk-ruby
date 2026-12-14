@@ -98,17 +98,17 @@ module Anthropic
           #
           #   @param id [String] The `agent` ID.
           #
-          #   @param mcp_servers [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServerParams>, nil] Replacement MCP server list. Full replacement: the provided array becomes the MC
+          #   @param mcp_servers [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServerParams>, nil] Replacement MCP server list.
           #
-          #   @param model [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockModelConfigParams, String] Replacement model. Amazon Bedrock takes an inference profile ID, such as
+          #   @param model [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockModelConfigParams, String] Replacement model.
           #
-          #   @param skills [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxPathSkillParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountSkillParams>, nil] Replacement list of skills folders. Full replacement: the provided array becomes
+          #   @param skills [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxPathSkillParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountSkillParams>, nil] Replacement list of skills folders.
           #
-          #   @param system_ [String, nil] Replacement system prompt. Up to 100,000 characters. Set to null to clear the ag
+          #   @param system_ [String, nil] Replacement system prompt. Up to 100,000 characters.
           #
-          #   @param tools [Array<Anthropic::Models::Beta::BetaManagedAgentsAgentToolset20260401Params, Anthropic::Models::Beta::BetaManagedAgentsMCPToolsetParams, Anthropic::Models::Beta::BetaManagedAgentsCustomToolParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsMemoryToolset20261030Params>, nil] Replacement tool list. Full replacement: the provided array becomes the tool con
+          #   @param tools [Array<Anthropic::Models::Beta::BetaManagedAgentsAgentToolset20260401Params, Anthropic::Models::Beta::BetaManagedAgentsMCPToolsetParams, Anthropic::Models::Beta::BetaManagedAgentsCustomToolParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsMemoryToolset20261030Params>, nil] Replacement tool list.
           #
-          #   @param version [Integer, nil] The specific `agent` version to use. Omit, or send null, to use the latest versi
+          #   @param version [Integer, nil] The specific `agent` version to use.
           #
           #   @param type [Symbol, :agent_with_overrides]
 

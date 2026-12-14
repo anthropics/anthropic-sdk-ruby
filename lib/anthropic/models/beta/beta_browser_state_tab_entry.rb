@@ -46,7 +46,7 @@ module Anthropic
         #
         #   @param url [String] The URL of the page the tab is showing. May be empty.
         #
-        #   @param active [Boolean] Whether this tab is the active tab after this call. Whenever `tabs` is non-empty
+        #   @param active [Boolean] Whether this tab is the active tab after this call.
       end
     end
 

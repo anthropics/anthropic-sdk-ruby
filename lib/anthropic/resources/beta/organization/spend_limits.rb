@@ -55,11 +55,11 @@ module Anthropic
           #
           # @param page [String, nil] Query param: Opaque cursor from a previous response's `next_page` field.
           #
-          # @param scope_type [Array<Symbol, Anthropic::Models::Beta::Organization::SpendLimitListParams::ScopeType>, nil] Query param: Return only limits with these scope types. Omit for all. A scope ty
+          # @param scope_type [Array<Symbol, Anthropic::Models::Beta::Organization::SpendLimitListParams::ScopeType>, nil] Query param: Return only limits with these scope types. Omit for all.
           #
-          # @param workspace_id [String, nil] Query param: Return only the limits whose `scope.workspace_id` is this workspace
+          # @param workspace_id [String, nil] Query param: Return only the limits whose `scope.workspace_id` is this…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -135,9 +135,9 @@ module Anthropic
           #
           # @overload set(amount:, scope:, period: nil, betas: nil, request_options: {})
           #
-          # @param amount [String, nil] Body param: Limit amount as a non-negative integer decimal string in the minor u
+          # @param amount [String, nil] Body param: Limit amount as a non-negative integer decimal string in the minor…
           #
-          # @param scope [Anthropic::Models::Beta::Organization::BetaSpendLimitUserScope, Anthropic::Models::Beta::Organization::BetaSpendLimitOrganizationScope, Anthropic::Models::Beta::Organization::BetaSpendLimitWorkspaceScope] Body param: What the limit applies to. Claude Enterprise organizations set
+          # @param scope [Anthropic::Models::Beta::Organization::BetaSpendLimitUserScope, Anthropic::Models::Beta::Organization::BetaSpendLimitOrganizationScope, Anthropic::Models::Beta::Organization::BetaSpendLimitWorkspaceScope] Body param: What the limit applies to.
           #
           # @param period [Symbol, Anthropic::Models::Beta::Organization::BetaSpendLimitPeriod] Body param
           #

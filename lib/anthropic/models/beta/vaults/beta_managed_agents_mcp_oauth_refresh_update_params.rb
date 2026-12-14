@@ -35,7 +35,7 @@ module Anthropic
           #
           #   @param refresh_token [String, nil] The new OAuth refresh token to replace the stored one.
           #
-          #   @param scope [String, nil] The new OAuth scope for refresh requests. Send an empty string to clear the stor
+          #   @param scope [String, nil] The new OAuth scope for refresh requests.
           #
           #   @param token_endpoint_auth [Anthropic::Models::Beta::Vaults::BetaManagedAgentsTokenEndpointAuthBasicUpdateParam, Anthropic::Models::Beta::Vaults::BetaManagedAgentsTokenEndpointAuthPostUpdateParam]
 

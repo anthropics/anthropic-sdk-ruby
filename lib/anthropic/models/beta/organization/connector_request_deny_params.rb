@@ -36,11 +36,11 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::ConnectorRequestDenyParams} for more
           #   details.
           #
-          #   @param directory_connector_id [String] ID of the connector's listing in the connector directory (prefixed `mcpd_`), the
+          #   @param directory_connector_id [String] ID of the connector's listing in the connector directory (prefixed `mcpd_`)…
           #
-          #   @param block [Boolean] Also set a Connector Request Block on the connector, so that members can no long
+          #   @param block [Boolean] Also set a Connector Request Block on the connector, so that members can no…
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this…
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
         end

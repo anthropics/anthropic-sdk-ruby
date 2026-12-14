@@ -53,8 +53,7 @@ module Anthropic
                      nil?: true
 
             # @!attribute betas
-            #   This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this
-            #   header.
+            #   Optional header to specify the beta version(s) you want to use.
             #
             #   @return [Array<Symbol, String, Anthropic::Models::AnthropicBeta>, nil]
             optional :betas, -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::AnthropicBeta] }
@@ -68,13 +67,13 @@ module Anthropic
             #
             #   @param limit [Integer] Number of items to return per page.
             #
-            #   @param organization_id [String, nil] For a `read:org_audit` or `read:compliance_org_data` key created for all of a pa
+            #   @param organization_id [String, nil] For a `read:org_audit` or `read:compliance_org_data` key created for all of a…
             #
             #   @param page [String, nil] Optionally set to the `next_page` token from the previous response.
             #
-            #   @param target_type [Symbol, Anthropic::Models::Beta::Organization::Plugins::ShareListParams::TargetType, nil] Only shares with this kind of target: `organization` (every member),
+            #   @param target_type [Symbol, Anthropic::Models::Beta::Organization::Plugins::ShareListParams::TargetType, nil] Only shares with this kind of target: `organization` (every member)…
             #
-            #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this hea
+            #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
             #
             #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
 

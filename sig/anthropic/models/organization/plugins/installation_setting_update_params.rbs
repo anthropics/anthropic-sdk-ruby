@@ -1,0 +1,40 @@
+module Anthropic
+  module Models
+    module Organization
+      module Plugins
+        type installation_setting_update_params =
+          {
+            plugin_id: String,
+            target: String,
+            installation_preference: Anthropic::Models::Organization::plugin_installation_preference
+          }
+          & Anthropic::Internal::Type::request_parameters
+
+        class InstallationSettingUpdateParams < Anthropic::Internal::Type::BaseModel
+          extend Anthropic::Internal::Type::RequestParameters::Converter
+          include Anthropic::Internal::Type::RequestParameters
+
+          attr_accessor plugin_id: String
+
+          attr_accessor target: String
+
+          attr_accessor installation_preference: Anthropic::Models::Organization::plugin_installation_preference
+
+          def initialize: (
+            plugin_id: String,
+            target: String,
+            installation_preference: Anthropic::Models::Organization::plugin_installation_preference,
+            ?request_options: Anthropic::request_opts
+          ) -> void
+
+          def to_hash: -> {
+            plugin_id: String,
+            target: String,
+            installation_preference: Anthropic::Models::Organization::plugin_installation_preference,
+            request_options: Anthropic::RequestOptions
+          }
+        end
+      end
+    end
+  end
+end

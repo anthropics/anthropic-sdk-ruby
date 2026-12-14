@@ -35,9 +35,9 @@ module Anthropic
               #
               # @param project_tag_key_id [String] Path param: ID of the tag key (prefixed `tkey_`).
               #
-              # @param value [String] Body param: The value to add, 1 to 256 characters. A value that's already on the
+              # @param value [String] Body param: The value to add, 1 to 256 characters.
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #
@@ -99,11 +99,11 @@ module Anthropic
               #
               # @param limit [Integer] Query param: Number of items to return per page.
               #
-              # @param page [String, nil] Query param: Cursor from the previous response's `next_page`. Send it with the s
+              # @param page [String, nil] Query param: Cursor from the previous response's `next_page`.
               #
               # @param prefix [String, nil] Query param: Only return values that begin with this text, ignoring letter case.
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #

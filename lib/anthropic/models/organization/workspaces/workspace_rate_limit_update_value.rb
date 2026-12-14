@@ -29,9 +29,9 @@ module Anthropic
           #   {Anthropic::Models::Organization::Workspaces::WorkspaceRateLimitUpdateValue} for
           #   more details.
           #
-          #   @param type [Symbol, Anthropic::Models::Organization::Workspaces::WorkspaceRateLimitType] Rate limiter type. `input_tokens_per_minute` counts every input token, cache rea
+          #   @param type [Symbol, Anthropic::Models::Organization::Workspaces::WorkspaceRateLimitType] Rate limiter type.
           #
-          #   @param value [Integer, nil] New limit value. Set to null to clear the workspace override and fall back to th
+          #   @param value [Integer, nil] New limit value.
         end
       end
 

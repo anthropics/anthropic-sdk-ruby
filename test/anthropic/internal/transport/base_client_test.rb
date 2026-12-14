@@ -8,6 +8,12 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
   extend Minitest::Serial
   include WebMock::API
 
+  APIRequest = Anthropic::APIRequest
+  APIResponse = Anthropic::APIResponse
+  Client = Anthropic::Client
+  Errors = Anthropic::Errors
+  Middleware = Anthropic::Middleware
+
   URL = %r{\Ahttp://localhost/things}
 
   def before_all
@@ -36,7 +42,7 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
     super
   end
 
-  def client(klass = Anthropic::Client, **opts)
+  def client(klass = Client, **opts)
     klass.new(
       base_url: "http://localhost",
       api_key: "my-anthropic-api-key",
@@ -44,7 +50,7 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
     )
   end
 
-  def client_class(&blk) = Class.new(Anthropic::Client, &blk)
+  def client_class(&blk) = Class.new(Client, &blk)
 
   def post(client, **options)
     client.request(method: :post, path: "things", body: {name: "a", tags: ["b"]}, options: options)
@@ -91,11 +97,11 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
 
     post(client(middleware: middleware))
 
-    assert_kind_of(Anthropic::APIRequest, middleware.request)
+    assert_kind_of(APIRequest, middleware.request)
   end
 
   def test_middleware_without_call
-    middleware = Class.new { include Anthropic::Middleware }.new
+    middleware = Class.new { include Middleware }.new
 
     assert_raises(NotImplementedError) { post(client(middleware: middleware)) }
   end
@@ -227,7 +233,7 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
   end
 
   def test_retryable_error_is_retried
-    [Anthropic::Errors::RetryableError.new, wrapped_retryable_error].each do |error|
+    [Errors::RetryableError.new, wrapped_retryable_error].each do |error|
       stub_statuses(200)
       calls = 0
       middleware = lambda do |req, nxt|
@@ -304,7 +310,7 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
     stub_request(:post, "http://localhost/elsewhere").to_return_json(status: 200, body: {id: "elsewhere"})
     middleware = lambda do |req, nxt|
       next nxt.call(req) if req.url.path == "/elsewhere"
-      Anthropic::APIResponse.new(status: 307, headers: {"location" => "/elsewhere"})
+      APIResponse.new(status: 307, headers: {"location" => "/elsewhere"})
     end
 
     assert_equal({id: "elsewhere"}, post(client(middleware: middleware)))
@@ -376,7 +382,7 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
     decoder = lambda do |req, nxt|
       res = nxt.call(req)
       body = Enumerator.new { |y| res.body.each { y << _1 } }
-      Anthropic::APIResponse.new(status: res.status, headers: res.headers, body: body, request: req)
+      APIResponse.new(status: res.status, headers: res.headers, body: body, request: req)
     end
     klass = client_class { define_method(:provider_middleware) { decoder } }
 
@@ -390,7 +396,7 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
     stub_statuses(500)
     replace = lambda do |req, nxt|
       nxt.call(req)
-      Anthropic::APIResponse.new(status: 200, headers: {"content-type" => "application/json"}, body: "{}")
+      APIResponse.new(status: 200, headers: {"content-type" => "application/json"}, body: "{}")
     end
     subject = client(middleware: replace, timeout: 0.5)
 
@@ -413,7 +419,7 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
   end
 
   def test_streaming_response_is_buffered_only_by_force
-    response = Anthropic::APIResponse.new(status: 200, body: %w[a b].each, streaming: true)
+    response = APIResponse.new(status: 200, body: %w[a b].each, streaming: true)
 
     assert_raises(ArgumentError) { response.buffer! }
     assert_equal(%w[a b], response.buffer!(force: true).body)
@@ -421,7 +427,7 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
 
   def test_response_does_not_alias_the_array_it_was_given
     chunks = %w[a b]
-    response = Anthropic::APIResponse.new(status: 200, body: chunks)
+    response = APIResponse.new(status: 200, body: chunks)
     chunks << "c"
 
     assert_equal(%w[a b], response.body)
@@ -439,7 +445,7 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
 
   # Answers one connection with each of `responses` and closes it. WebMock reads a whole body before the client gets
   # the response, so a body that stops midway needs a real server.
-  def serve(*responses, klass: Anthropic::Client, **opts)
+  def serve(*responses, klass: Client, **opts)
     WebMock.disable!
     server = TCPServer.new("127.0.0.1", 0)
     requests = []

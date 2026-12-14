@@ -30,9 +30,9 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Organization::AnalyticsClaudeTagMetrics} for more details.
         #
-        #   @param active_day_count [Integer, nil] 1 on a day the user was active in Claude Tag in Slack, otherwise 0. Summed over
+        #   @param active_day_count [Integer, nil] 1 on a day the user was active in Claude Tag in Slack, otherwise 0.
         #
-        #   @param active_message_count [Integer, nil] Number of the user's Slack messages that made them active: @-mentions, direct me
+        #   @param active_message_count [Integer, nil] Number of the user's Slack messages that made them active: @-mentions, direct…
       end
     end
   end

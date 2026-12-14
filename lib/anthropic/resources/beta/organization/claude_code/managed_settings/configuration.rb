@@ -25,7 +25,7 @@ module Anthropic
               #
               # @overload retrieve(betas: nil, request_options: {})
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #
@@ -91,11 +91,11 @@ module Anthropic
               #
               # @param mode [Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeManagedSettingsOrganizationModeParam, Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeManagedSettingsRBACGroupsModeParam] Body param: The new mode, as an object such as `{"type": "rbac_groups"}`.
               #
-              # @param rbac_group_order [Array<String>] Body param: Every RBAC Group that has settings, each listed once, in the new ord
+              # @param rbac_group_order [Array<String>] Body param: Every RBAC Group that has settings, each listed once, in the new…
               #
-              # @param rbac_group_order_version [String] Body param: The `rbac_group_order_version` from the read this change is based on
+              # @param rbac_group_order_version [String] Body param: The `rbac_group_order_version` from the read this change is based…
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #

@@ -132,6 +132,12 @@ module Anthropic
   BetaIPNotInAllowedRangeErrorDetails =
     Anthropic::Models::BetaIPNotInAllowedRangeErrorDetails
 
+  BetaMCPServerNameInvalidError =
+    Anthropic::Models::BetaMCPServerNameInvalidError
+
+  BetaMCPServerNameInvalidErrorDetails =
+    Anthropic::Models::BetaMCPServerNameInvalidErrorDetails
+
   BetaMonetaryAmount = Anthropic::Models::BetaMonetaryAmount
 
   BetaNotFoundError = Anthropic::Models::BetaNotFoundError
@@ -180,11 +186,6 @@ module Anthropic
 
   BetaStorageNotApprovedErrorDetails =
     Anthropic::Models::BetaStorageNotApprovedErrorDetails
-
-  BetaUnsupportedCharsetError = Anthropic::Models::BetaUnsupportedCharsetError
-
-  BetaUnsupportedCharsetErrorDetails =
-    Anthropic::Models::BetaUnsupportedCharsetErrorDetails
 
   BillingError = Anthropic::Models::BillingError
 
@@ -1057,6 +1058,10 @@ module Anthropic
 
   SkillListParams = Anthropic::Models::SkillListParams
 
+  SkillNameTakenError = Anthropic::Models::SkillNameTakenError
+
+  SkillNameTakenErrorDetails = Anthropic::Models::SkillNameTakenErrorDetails
+
   SkillParams = Anthropic::Models::SkillParams
 
   SkillReadBlockedUndecryptableError =
@@ -1248,6 +1253,11 @@ module Anthropic
   ToolUseBlockParam = Anthropic::Models::ToolUseBlockParam
 
   ToolUseCaller = Anthropic::Models::ToolUseCaller
+
+  UnsupportedCharsetError = Anthropic::Models::UnsupportedCharsetError
+
+  UnsupportedCharsetErrorDetails =
+    Anthropic::Models::UnsupportedCharsetErrorDetails
 
   URLImageSource = Anthropic::Models::URLImageSource
 

@@ -52,7 +52,7 @@ module Anthropic
             #
             #   @param processed_at [Time] Timestamp when the interrupt was processed. Omitted while the event is queued.
             #
-            #   @param session_thread_id [String] If absent, interrupts every non-archived thread in a multiagent session (or the
+            #   @param session_thread_id [String] If absent, interrupts every non-archived thread in a multiagent session (or the…
             #
             #   @param type [Symbol, :"user.interrupt"]
           end

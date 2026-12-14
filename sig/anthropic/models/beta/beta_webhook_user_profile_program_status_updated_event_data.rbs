@@ -7,7 +7,8 @@ module Anthropic
         {
           id: String,
           organization_id: String,
-          type: :"user_profile.program_status_updated"
+          type: :"user_profile.program_status_updated",
+          user_profile_id: String
         }
 
       class BetaWebhookUserProfileProgramStatusUpdatedEventData < Anthropic::Internal::Type::BaseModel
@@ -17,16 +18,20 @@ module Anthropic
 
         attr_accessor type: :"user_profile.program_status_updated"
 
+        attr_accessor user_profile_id: String
+
         def initialize: (
           id: String,
           organization_id: String,
+          user_profile_id: String,
           ?type: :"user_profile.program_status_updated"
         ) -> void
 
         def to_hash: -> {
           id: String,
           organization_id: String,
-          type: :"user_profile.program_status_updated"
+          type: :"user_profile.program_status_updated",
+          user_profile_id: String
         }
       end
     end

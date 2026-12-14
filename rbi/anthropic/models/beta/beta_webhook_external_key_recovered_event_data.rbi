@@ -15,9 +15,16 @@ module Anthropic
             )
           end
 
-        # ID (`ekey_...`) of the external key that stopped working or works again.
+        # @deprecated Use the field named for the event's resource instead, such as `session_id` on a
+        # session event.
+        #
+        # ID of the resource named by the prefix of `type`.
         sig { returns(String) }
         attr_accessor :id
+
+        # ID (`ekey_...`) of the external key that stopped working or works again.
+        sig { returns(String) }
+        attr_accessor :external_key_id
 
         sig { returns(String) }
         attr_accessor :organization_id
@@ -26,13 +33,18 @@ module Anthropic
         attr_accessor :type
 
         sig do
-          params(id: String, organization_id: String, type: Symbol).returns(
-            T.attached_class
-          )
+          params(
+            id: String,
+            external_key_id: String,
+            organization_id: String,
+            type: Symbol
+          ).returns(T.attached_class)
         end
         def self.new(
-          # ID (`ekey_...`) of the external key that stopped working or works again.
+          # ID of the resource named by the prefix of `type`.
           id:,
+          # ID (`ekey_...`) of the external key that stopped working or works again.
+          external_key_id:,
           organization_id:,
           type: :"external_key.recovered"
         )
@@ -40,7 +52,12 @@ module Anthropic
 
         sig do
           override.returns(
-            { id: String, organization_id: String, type: Symbol }
+            {
+              id: String,
+              external_key_id: String,
+              organization_id: String,
+              type: Symbol
+            }
           )
         end
         def to_hash

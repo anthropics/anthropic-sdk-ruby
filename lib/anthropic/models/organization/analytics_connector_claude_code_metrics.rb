@@ -19,7 +19,7 @@ module Anthropic
         #   {Anthropic::Models::Organization::AnalyticsConnectorClaudeCodeMetrics} for more
         #   details.
         #
-        #   @param distinct_session_connector_used_count [Integer, nil] Number of distinct Claude Code sessions in which the connector was used. Approxi
+        #   @param distinct_session_connector_used_count [Integer, nil] Number of distinct Claude Code sessions in which the connector was used.
       end
     end
   end

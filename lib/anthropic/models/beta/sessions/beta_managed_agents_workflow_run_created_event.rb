@@ -65,15 +65,15 @@ module Anthropic
           #
           #   @param id [String] Unique identifier for this event.
           #
-          #   @param description [String, nil] Description that the agent gave the run, passed on as written, or `null` if it g
+          #   @param description [String, nil] Description that the agent gave the run, passed on as written, or `null` if it…
           #
-          #   @param name [String] Name that the agent gave the run, passed on as written, or a name that the serve
+          #   @param name [String] Name that the agent gave the run, passed on as written, or a name that the…
           #
           #   @param phases [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsWorkflowRunPhase>] The phases that the run's plan declares, in the plan's order. Can be empty.
           #
           #   @param processed_at [Time] Timestamp when this event was processed.
           #
-          #   @param workflow_run_id [String] Identifier of the run. The same value is on all of the run's `workflow_run.*` ev
+          #   @param workflow_run_id [String] Identifier of the run.
           #
           #   @param type [Symbol, :"workflow_run.created"]
         end

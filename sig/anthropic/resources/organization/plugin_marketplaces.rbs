@@ -1,0 +1,41 @@
+module Anthropic
+  module Resources
+    class Organization
+      class PluginMarketplaces
+        def retrieve: (
+          String marketplace_id,
+          ?organization_id: String?,
+          ?request_options: Anthropic::request_opts
+        ) -> Anthropic::Organization::PluginMarketplace
+
+        def update: (
+          String marketplace_id,
+          default_installation_preference: Anthropic::Models::Organization::plugin_installation_preference,
+          ?request_options: Anthropic::request_opts
+        ) -> Anthropic::Organization::PluginMarketplace
+
+        def list: (
+          ?limit: Integer,
+          ?organization_id: String?,
+          ?owner_type: Anthropic::Models::Organization::plugin_owner_type?,
+          ?page: String?,
+          ?source: Anthropic::Models::Organization::plugin_marketplace_source?,
+          ?request_options: Anthropic::request_opts
+        ) -> Anthropic::Internal::PageCursor[Anthropic::Organization::PluginMarketplace]
+
+        def validate_archive: (
+          archive: Anthropic::Internal::file_input,
+          ?request_options: Anthropic::request_opts
+        ) -> Anthropic::Organization::PluginMarketplaceValidationReport
+
+        def validate_repository: (
+          repository_url: String,
+          ?ref: String?,
+          ?request_options: Anthropic::request_opts
+        ) -> Anthropic::Organization::PluginMarketplaceValidationReport
+
+        def initialize: (client: Anthropic::Client) -> void
+      end
+    end
+  end
+end

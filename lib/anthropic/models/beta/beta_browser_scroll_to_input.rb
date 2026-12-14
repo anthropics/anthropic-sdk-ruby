@@ -24,7 +24,7 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaBrowserScrollToInput} for more details.
         #
-        #   @param target [Anthropic::Models::Beta::BetaBrowserRefTarget] An element on the page, identified by a reference from a prior `read_page` or
+        #   @param target [Anthropic::Models::Beta::BetaBrowserRefTarget] An element on the page, identified by a reference from a prior `read_page` or…
         #
         #   @param tab_id [String, nil] Tab to act on. Defaults to the active tab when omitted.
       end

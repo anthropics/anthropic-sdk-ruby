@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class SkillNameTakenError < Anthropic::Errors::ConflictError
+      def error_code: -> :skill_name_taken
+
+      def details: -> Anthropic::SkillNameTakenErrorDetails
+    end
+  end
+end

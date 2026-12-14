@@ -4,8 +4,8 @@ module Anthropic
   module Models
     module Beta
       module Organization
-        # An added entry would raise read-only access that the Bundle grants. Read-only
-        # access is changed in claude.ai.
+        # An added entry of `repositories` would raise read-only access that the Bundle
+        # grants, and the request leaves `read_only_repositories` out.
         class BetaRepositoryReadOnlyError < Anthropic::Errors::BadRequestError
           # @!method error_code
           #   @return [Symbol, :repository_read_only]

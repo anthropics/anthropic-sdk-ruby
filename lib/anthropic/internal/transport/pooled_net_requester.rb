@@ -109,7 +109,7 @@ module Anthropic
           # @param deadline [Float, nil]
           # @param idle_timeout [Float, nil]
           def calibrate_socket_timeout(conn, deadline, idle_timeout = nil)
-            timeout = [deadline&.-(Anthropic::Internal::Util.monotonic_secs), idle_timeout].compact.min
+            timeout = [deadline&.-(Internal::Util.monotonic_secs), idle_timeout].compact.min
             conn.open_timeout = conn.read_timeout = conn.write_timeout = conn.continue_timeout = timeout
           end
 
@@ -143,13 +143,13 @@ module Anthropic
               req["content-length"] ||= 0 unless req["transfer-encoding"]
             in String
               req["content-length"] ||= body.bytesize.to_s unless req["transfer-encoding"]
-              req.body_stream = Anthropic::Internal::Util::ReadIOAdapter.new(body, &blk)
+              req.body_stream = Internal::Util::ReadIOAdapter.new(body, &blk)
             in StringIO
               req["content-length"] ||= body.size.to_s unless req["transfer-encoding"]
-              req.body_stream = Anthropic::Internal::Util::ReadIOAdapter.new(body, &blk)
+              req.body_stream = Internal::Util::ReadIOAdapter.new(body, &blk)
             in Pathname | IO | Enumerator
               req["transfer-encoding"] ||= "chunked" unless req["content-length"]
-              req.body_stream = Anthropic::Internal::Util::ReadIOAdapter.new(body, &blk)
+              req.body_stream = Internal::Util::ReadIOAdapter.new(body, &blk)
             end
 
             [req, req.body_stream&.method(:close)]
@@ -262,10 +262,10 @@ module Anthropic
             idle = idle_timeout && (deadline.nil? || Anthropic::Internal::Util.monotonic_secs < deadline)
             limit = (idle ? idle_timeout : timeout).to_s.delete_suffix(".0")
             message = "Request to #{host} timed out after #{limit}s#{' without receiving data' if idle}"
-            raise Anthropic::Errors::APITimeoutError.new(url: url, request: req, message: message)
+            raise Errors::APITimeoutError.new(url: url, request: req, message: message)
           rescue StandardError => e
             if req&.body_stream&.failed?
-              raise Anthropic::Errors::APIConnectionError.new(url: url, request: req)
+              raise Errors::APIConnectionError.new(url: url, request: req)
             end
 
             e = e.cause until e.cause.nil?
@@ -279,7 +279,7 @@ module Anthropic
                 e.class
               end
             message = "Connection#{" to #{host}" unless host.empty?} failed: #{reason}"
-            raise Anthropic::Errors::APIConnectionError.new(url: url, request: req, message: message)
+            raise Errors::APIConnectionError.new(url: url, request: req, message: message)
           ensure
             OpenTelemetry::Context.detach(token) unless token.nil?
           end
@@ -293,7 +293,7 @@ module Anthropic
           end
 
           _, response = enum.next
-          body = Anthropic::Internal::Util.fused_enum(enum, external: true) do
+          body = Internal::Util.fused_enum(enum, external: true) do
             finished = true
             loop { enum.next }
           end

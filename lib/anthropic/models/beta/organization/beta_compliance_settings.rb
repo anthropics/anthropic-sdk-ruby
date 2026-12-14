@@ -35,7 +35,7 @@ module Anthropic
           #
           #   @param state [Anthropic::Models::Beta::Organization::BetaComplianceSettingsStateEnabled, Anthropic::Models::Beta::Organization::BetaComplianceSettingsStateDisabled] Whether the Compliance API is enabled for this organization.
           #
-          #   @param access_transparency [Anthropic::Models::Beta::Organization::BetaAccessTransparency] Read-only. Whether Access Transparency is on for the organization. Returned only
+          #   @param access_transparency [Anthropic::Models::Beta::Organization::BetaAccessTransparency] Read-only. Whether Access Transparency is on for the organization.
           #
           #   @param type [Symbol, :compliance_settings]
         end

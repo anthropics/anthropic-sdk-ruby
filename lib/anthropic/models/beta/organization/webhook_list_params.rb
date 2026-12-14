@@ -46,15 +46,15 @@ module Anthropic
           #   Some parameter documentations has been truncated, see
           #   {Anthropic::Models::Beta::Organization::WebhookListParams} for more details.
           #
-          #   @param after_id [String, nil] ID of the object to use as a cursor for pagination. When provided, returns the p
+          #   @param after_id [String, nil] ID of the object to use as a cursor for pagination.
           #
-          #   @param before_id [String, nil] ID of a webhook endpoint to use as a cursor. Returns the first `limit` endpoints
+          #   @param before_id [String, nil] ID of a webhook endpoint to use as a cursor.
           #
           #   @param limit [Integer] Number of items to return per page, up to `100`. The default, `0`, means `20`.
           #
           #   @param order [Symbol, Anthropic::Models::Beta::Organization::WebhookListParams::Order, nil] Sort order by `created_at`. Defaults to `desc`, newest first.
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `webhooks-2026-10-07` in this heade
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `webhooks-2026-10-07` in this…
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
 

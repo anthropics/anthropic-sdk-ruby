@@ -24,7 +24,7 @@ module Anthropic
         #   {Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceToolReference} for
         #   more details.
         #
-        #   @param name [String] Name of the tool. Compared exactly, so upper and lower case letters are differen
+        #   @param name [String] Name of the tool.
         #
         #   @param type [Symbol, :tool_reference] Must be "tool_reference".
       end

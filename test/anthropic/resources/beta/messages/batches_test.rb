@@ -110,6 +110,7 @@ class Anthropic::Test::Resources::Beta::Messages::BatchesTest < Anthropic::Test:
     assert_pattern do
       response => {
         id: String,
+        message_batch_id: String,
         type: Symbol
       }
     end

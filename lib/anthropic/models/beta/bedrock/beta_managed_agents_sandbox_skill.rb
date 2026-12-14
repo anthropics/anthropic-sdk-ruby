@@ -46,7 +46,7 @@ module Anthropic
           #
           #   @option args [String] :region AWS Region of the bucket.
           #
-          #   @option args [String] :s3_uri The S3 folder, with exactly one trailing `/`. `{session_id}` is returned as writ
+          #   @option args [String] :s3_uri The S3 folder, with exactly one trailing `/`.
           #
           # @raise [ArgumentError]
           # @return [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxPathSkill, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountSkill]

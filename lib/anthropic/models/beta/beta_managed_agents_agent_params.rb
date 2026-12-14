@@ -31,7 +31,7 @@ module Anthropic
         #
         #   @param id [String] The `agent` ID.
         #
-        #   @param version [Integer] The specific `agent` version to use. Omit to use the latest version. Must be at
+        #   @param version [Integer] The specific `agent` version to use. Omit to use the latest version.
         #
         #   @param type [Symbol, :agent]
       end

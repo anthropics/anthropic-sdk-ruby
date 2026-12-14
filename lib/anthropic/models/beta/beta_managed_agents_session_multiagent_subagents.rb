@@ -39,9 +39,9 @@ module Anthropic
         #
         # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
         #
-        #   @option args [Anthropic::Models::Beta::BetaManagedAgentsMultiagentInlineAgentsEnabled, Anthropic::Models::Beta::BetaManagedAgentsMultiagentInlineAgentsDisabled] :inline_agents Whether the agent can define inline agents, which are not saved, when it spawns
+        #   @option args [Anthropic::Models::Beta::BetaManagedAgentsMultiagentInlineAgentsEnabled, Anthropic::Models::Beta::BetaManagedAgentsMultiagentInlineAgentsDisabled] :inline_agents Whether the agent can define inline agents, which are not saved, when it spawns…
         #
-        #   @option args [Array<Anthropic::Models::Beta::BetaManagedAgentsSessionThreadAgent>] :predefined_agents Full `agent` definitions of the predefined agents, which are saved agents that t
+        #   @option args [Array<Anthropic::Models::Beta::BetaManagedAgentsSessionThreadAgent>] :predefined_agents Full `agent` definitions of the predefined agents, which are saved agents that…
         #
         # @raise [ArgumentError]
         # @return [Anthropic::Models::Beta::BetaManagedAgentsSessionMultiagentSubagentsEnabled, Anthropic::Models::Beta::BetaManagedAgentsMultiagentSubagentsDisabled]

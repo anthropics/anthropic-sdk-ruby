@@ -26,7 +26,7 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Organization::AWSExternalKeyConfig} for more details.
         #
-        #   @param kms_arn [String] Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected,
+        #   @param kms_arn [String] Full ARN of the AWS KMS key.
         #
         #   @param region [String, nil] AWS region. Derived from `kms_arn` if omitted.
         #

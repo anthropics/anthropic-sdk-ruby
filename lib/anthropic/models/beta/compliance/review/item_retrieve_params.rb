@@ -36,11 +36,11 @@ module Anthropic
             #   {Anthropic::Models::Beta::Compliance::Review::ItemRetrieveParams} for more
             #   details.
             #
-            #   @param item_id [String] The ID of the item. For a message, its ID as the client received it or as a revi
+            #   @param item_id [String] The ID of the item.
             #
             #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
             #
-            #   @param user_profile_id [String] The ID of the user profile that the message was recorded with (`uprof_...`). Sen
+            #   @param user_profile_id [String] The ID of the user profile that the message was recorded with (`uprof_...`).
             #
             #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
           end

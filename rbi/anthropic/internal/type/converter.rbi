@@ -9,7 +9,7 @@ module Anthropic
 
         Input =
           T.type_alias do
-            T.any(Anthropic::Internal::Type::Converter, T::Class[T.anything])
+            T.any(Internal::Type::Converter, T::Class[T.anything])
           end
 
         CoerceState =
@@ -34,7 +34,7 @@ module Anthropic
           overridable
             .params(
               value: T.anything,
-              state: Anthropic::Internal::Type::Converter::CoerceState
+              state: Internal::Type::Converter::CoerceState
             )
             .returns(T.anything)
         end
@@ -46,7 +46,7 @@ module Anthropic
           overridable
             .params(
               value: T.anything,
-              state: Anthropic::Internal::Type::Converter::DumpState
+              state: Internal::Type::Converter::DumpState
             )
             .returns(T.anything)
         end
@@ -73,7 +73,7 @@ module Anthropic
                     union: T.nilable(T.proc.returns(Converter::Input))
                   },
                   T.proc.returns(Converter::Input),
-                  Anthropic::Internal::Type::Converter::Input
+                  Converter::Input
                 )
             ).returns(T.proc.returns(T.anything))
           end
@@ -94,7 +94,7 @@ module Anthropic
                     union: T.nilable(T.proc.returns(Converter::Input))
                   },
                   T.proc.returns(Converter::Input),
-                  Anthropic::Internal::Type::Converter::Input
+                  Converter::Input
                 ),
               spec:
                 T.any(
@@ -107,9 +107,9 @@ module Anthropic
                     union: T.nilable(T.proc.returns(Converter::Input))
                   },
                   T.proc.returns(Converter::Input),
-                  Anthropic::Internal::Type::Converter::Input
+                  Converter::Input
                 )
-            ).returns(Anthropic::Internal::AnyHash)
+            ).returns(Internal::AnyHash)
           end
           def self.meta_info(type_info, spec)
           end
@@ -117,7 +117,7 @@ module Anthropic
           # @api private
           sig do
             params(translate_names: T::Boolean).returns(
-              Anthropic::Internal::Type::Converter::CoerceState
+              Internal::Type::Converter::CoerceState
             )
           end
           def self.new_coerce_state(translate_names: true)
@@ -136,9 +136,9 @@ module Anthropic
           # See https://docs.pydantic.dev/latest/concepts/unions/#smart-mode
           sig do
             params(
-              target: Anthropic::Internal::Type::Converter::Input,
+              target: Converter::Input,
               value: T.anything,
-              state: Anthropic::Internal::Type::Converter::CoerceState
+              state: Internal::Type::Converter::CoerceState
             ).returns(T.anything)
           end
           def self.coerce(
@@ -160,16 +160,16 @@ module Anthropic
             # - `no`: the value cannot be converted to the target type.
             #
             # See implementation below for more details.
-            state: Anthropic::Internal::Type::Converter.new_coerce_state
+            state: Internal::Type::Converter.new_coerce_state
           )
           end
 
           # @api private
           sig do
             params(
-              target: Anthropic::Internal::Type::Converter::Input,
+              target: Converter::Input,
               value: T.anything,
-              state: Anthropic::Internal::Type::Converter::DumpState
+              state: Internal::Type::Converter::DumpState
             ).returns(T.anything)
           end
           def self.dump(target, value, state: { can_retry: true })

@@ -44,13 +44,13 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::FileUploadParams} for more details.
         #
-        #   @param file [Pathname, StringIO, IO, String, Anthropic::FilePart] The file to upload. Only the final path component of the part's `filename` is ke
+        #   @param file [Pathname, StringIO, IO, String, Anthropic::FilePart] The file to upload.
         #
-        #   @param expires_in_seconds [Integer] Seconds from upload until the file expires and its bytes become permanently unav
+        #   @param expires_in_seconds [Integer] Seconds from upload until the file expires and its bytes become permanently…
         #
         #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
         #
-        #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        #   @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
       end

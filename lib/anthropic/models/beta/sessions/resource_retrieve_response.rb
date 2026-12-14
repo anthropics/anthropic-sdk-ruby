@@ -48,7 +48,7 @@ module Anthropic
           #
           #   @option args [Time] :created_at A timestamp in RFC 3339 format
           #
-          #   @option args [String, String, nil] :mount_path Filesystem path where the store is mounted in the session container, e.g. /mnt/m
+          #   @option args [String, String, nil] :mount_path Filesystem path where the store is mounted in the session container…
           #
           #   @option args [Time] :updated_at A timestamp in RFC 3339 format
           #
@@ -58,15 +58,15 @@ module Anthropic
           #
           #   @option args [String] :file_id
           #
-          #   @option args [String] :memory_store_id The memory store ID (memstore_...). Must belong to the caller's organization and
+          #   @option args [String] :memory_store_id The memory store ID (memstore_...).
           #
-          #   @option args [Symbol, Anthropic::Models::Beta::Sessions::BetaManagedAgentsMemoryStoreResource::Access, nil] :access Access mode for the mounted store. Defaults to `read_write`. `read_only` mounts
+          #   @option args [Symbol, Anthropic::Models::Beta::Sessions::BetaManagedAgentsMemoryStoreResource::Access, nil] :access Access mode for the mounted store. Defaults to `read_write`.
           #
-          #   @option args [String] :description Description of the memory store, snapshotted at attach time. Rendered into the a
+          #   @option args [String] :description Description of the memory store, snapshotted at attach time.
           #
-          #   @option args [String, nil] :instructions Per-attachment guidance for the agent on how to use this store. Rendered into th
+          #   @option args [String, nil] :instructions Per-attachment guidance for the agent on how to use this store.
           #
-          #   @option args [String, nil] :name Display name of the memory store, snapshotted at attach time. Later edits to the
+          #   @option args [String, nil] :name Display name of the memory store, snapshotted at attach time.
           #
           # @raise [ArgumentError]
           # @return [Anthropic::Models::Beta::Sessions::BetaManagedAgentsGitHubRepositoryResource, Anthropic::Models::Beta::Sessions::BetaManagedAgentsFileResource, Anthropic::Models::Beta::Sessions::BetaManagedAgentsMemoryStoreResource]

@@ -25,13 +25,12 @@ module Anthropic
           # `not_available`. Once set it can be changed but not removed.
           sig do
             returns(
-              Anthropic::Beta::Organization::PluginMarketplaceUpdateParams::DefaultInstallationPreference::OrSymbol
+              Anthropic::Beta::Organization::BetaPluginInstallationPreference::OrSymbol
             )
           end
           attr_accessor :default_installation_preference
 
-          # This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this
-          # header.
+          # Optional header to specify the beta version(s) you want to use.
           sig do
             returns(
               T.nilable(
@@ -52,7 +51,7 @@ module Anthropic
             params(
               marketplace_id: String,
               default_installation_preference:
-                Anthropic::Beta::Organization::PluginMarketplaceUpdateParams::DefaultInstallationPreference::OrSymbol,
+                Anthropic::Beta::Organization::BetaPluginInstallationPreference::OrSymbol,
               betas:
                 T::Array[T.any(Anthropic::AnthropicBeta::OrSymbol, String)],
               request_options: Anthropic::RequestOptions::OrHash
@@ -65,8 +64,7 @@ module Anthropic
             # without one of its own gets: one of `required`, `auto_install`, `available`,
             # `not_available`. Once set it can be changed but not removed.
             default_installation_preference:,
-            # This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this
-            # header.
+            # Optional header to specify the beta version(s) you want to use.
             betas: nil,
             request_options: {}
           )
@@ -77,7 +75,7 @@ module Anthropic
               {
                 marketplace_id: String,
                 default_installation_preference:
-                  Anthropic::Beta::Organization::PluginMarketplaceUpdateParams::DefaultInstallationPreference::OrSymbol,
+                  Anthropic::Beta::Organization::BetaPluginInstallationPreference::OrSymbol,
                 betas:
                   T::Array[T.any(Anthropic::AnthropicBeta::OrSymbol, String)],
                 request_options: Anthropic::RequestOptions
@@ -85,53 +83,6 @@ module Anthropic
             )
           end
           def to_hash
-          end
-
-          # The organization-wide installation setting every Plugin in the marketplace
-          # without one of its own gets: one of `required`, `auto_install`, `available`,
-          # `not_available`. Once set it can be changed but not removed.
-          module DefaultInstallationPreference
-            extend Anthropic::Internal::Type::Enum
-
-            TaggedSymbol =
-              T.type_alias do
-                T.all(
-                  Symbol,
-                  Anthropic::Beta::Organization::PluginMarketplaceUpdateParams::DefaultInstallationPreference
-                )
-              end
-            OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-            AUTO_INSTALL =
-              T.let(
-                :auto_install,
-                Anthropic::Beta::Organization::PluginMarketplaceUpdateParams::DefaultInstallationPreference::TaggedSymbol
-              )
-            AVAILABLE =
-              T.let(
-                :available,
-                Anthropic::Beta::Organization::PluginMarketplaceUpdateParams::DefaultInstallationPreference::TaggedSymbol
-              )
-            NOT_AVAILABLE =
-              T.let(
-                :not_available,
-                Anthropic::Beta::Organization::PluginMarketplaceUpdateParams::DefaultInstallationPreference::TaggedSymbol
-              )
-            REQUIRED =
-              T.let(
-                :required,
-                Anthropic::Beta::Organization::PluginMarketplaceUpdateParams::DefaultInstallationPreference::TaggedSymbol
-              )
-
-            sig do
-              override.returns(
-                T::Array[
-                  Anthropic::Beta::Organization::PluginMarketplaceUpdateParams::DefaultInstallationPreference::TaggedSymbol
-                ]
-              )
-            end
-            def self.values
-            end
           end
         end
       end

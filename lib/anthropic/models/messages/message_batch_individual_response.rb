@@ -31,7 +31,7 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Messages::MessageBatchIndividualResponse} for more details.
         #
-        #   @param custom_id [String] Developer-provided ID created for each request in a Message Batch. Useful for ma
+        #   @param custom_id [String] Developer-provided ID created for each request in a Message Batch.
         #
         #   @param result [Anthropic::Models::Messages::MessageBatchSucceededResult, Anthropic::Models::Messages::MessageBatchErroredResult, Anthropic::Models::Messages::MessageBatchCanceledResult, Anthropic::Models::Messages::MessageBatchExpiredResult] Processing result for this request.
       end

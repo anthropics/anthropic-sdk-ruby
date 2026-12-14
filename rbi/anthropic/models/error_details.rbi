@@ -88,6 +88,13 @@ module Anthropic
             Anthropic::OrganizationTypeNotSupportedErrorDetails,
             Anthropic::ParentOrganizationRequiredErrorDetails,
             Anthropic::RBACRoleNotFoundErrorDetails,
+            Anthropic::UnsupportedCharsetErrorDetails,
+            Anthropic::Organization::PluginNameTakenErrorDetails,
+            Anthropic::SkillNameTakenErrorDetails,
+            Anthropic::Organization::RegistrationPendingErrorDetails,
+            Anthropic::Organization::ScanFailedErrorDetails,
+            Anthropic::Organization::ScanPendingErrorDetails,
+            Anthropic::BetaMCPServerNameInvalidErrorDetails,
             Anthropic::Beta::BetaEnvironmentCreateDisabledErrorDetails,
             Anthropic::Beta::BetaEnvironmentArchivedErrorDetails,
             Anthropic::Beta::BetaInvalidConfigTypeChangeErrorDetails,
@@ -145,12 +152,6 @@ module Anthropic
             Anthropic::Beta::BetaReportPageTooLargeErrorDetails,
             Anthropic::Beta::BetaTooManyReportGroupsErrorDetails,
             Anthropic::Beta::Organization::BetaSpendLimitsAdminAPIWritesNotEnabledErrorDetails,
-            Anthropic::BetaUnsupportedCharsetErrorDetails,
-            Anthropic::Beta::Organization::BetaPluginNameTakenErrorDetails,
-            Anthropic::Beta::Organization::BetaSkillNameTakenErrorDetails,
-            Anthropic::Beta::Organization::BetaRegistrationPendingErrorDetails,
-            Anthropic::Beta::Organization::BetaScanFailedErrorDetails,
-            Anthropic::Beta::Organization::BetaScanPendingErrorDetails,
             Anthropic::Beta::Organization::BetaTooManyConnectorsErrorDetails,
             Anthropic::Beta::Organization::BetaTooManyConnectorRequestsErrorDetails,
             Anthropic::Beta::Organization::BetaConnectorPreviouslyRemovedErrorDetails,
@@ -194,7 +195,8 @@ module Anthropic
             Anthropic::Beta::Organization::BetaRepositoryLimitExceededErrorDetails,
             Anthropic::Beta::Organization::BetaRepositoryNotAvailableErrorDetails,
             Anthropic::Beta::Organization::BetaRepositoryReadOnlyErrorDetails,
-            Anthropic::Beta::Organization::BetaRepositoryRenamedErrorDetails
+            Anthropic::Beta::Organization::BetaRepositoryRenamedErrorDetails,
+            Anthropic::Beta::Organization::BetaRepositoryWritableErrorDetails
           )
         end
 
@@ -602,6 +604,35 @@ module Anthropic
             :rbac_role_not_found,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
+        UNSUPPORTED_CHARSET =
+          T.let(
+            :unsupported_charset,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        PLUGIN_NAME_TAKEN =
+          T.let(
+            :plugin_name_taken,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        SKILL_NAME_TAKEN =
+          T.let(
+            :skill_name_taken,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        REGISTRATION_PENDING =
+          T.let(
+            :registration_pending,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        SCAN_FAILED =
+          T.let(:scan_failed, Anthropic::ErrorDetails::ErrorCode::TaggedSymbol)
+        SCAN_PENDING =
+          T.let(:scan_pending, Anthropic::ErrorDetails::ErrorCode::TaggedSymbol)
+        MCP_SERVER_NAME_INVALID =
+          T.let(
+            :mcp_server_name_invalid,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
         ENVIRONMENT_CREATE_DISABLED =
           T.let(
             :environment_create_disabled,
@@ -887,30 +918,6 @@ module Anthropic
             :spend_limits_admin_api_writes_not_enabled,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
-        UNSUPPORTED_CHARSET =
-          T.let(
-            :unsupported_charset,
-            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
-          )
-        PLUGIN_NAME_TAKEN =
-          T.let(
-            :plugin_name_taken,
-            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
-          )
-        SKILL_NAME_TAKEN =
-          T.let(
-            :skill_name_taken,
-            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
-          )
-        REGISTRATION_PENDING =
-          T.let(
-            :registration_pending,
-            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
-          )
-        SCAN_FAILED =
-          T.let(:scan_failed, Anthropic::ErrorDetails::ErrorCode::TaggedSymbol)
-        SCAN_PENDING =
-          T.let(:scan_pending, Anthropic::ErrorDetails::ErrorCode::TaggedSymbol)
         TOO_MANY_CONNECTORS =
           T.let(
             :too_many_connectors,
@@ -1131,6 +1138,11 @@ module Anthropic
             :repository_renamed,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
+        REPOSITORY_WRITABLE =
+          T.let(
+            :repository_writable,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
 
         sig do
           override.returns(
@@ -1165,6 +1177,9 @@ module Anthropic
               Anthropic::Beta::Organization::BetaWorkspaceChangedConcurrentlyField::OrSymbol
             ),
           workspace_id: String,
+          plugin_id: T.any(T.nilable(String), String),
+          skill_name: String,
+          plugin_version_id: String,
           current_state:
             Anthropic::Beta::Environments::BetaWorkLeaseState::OrHash,
           failed_checks:
@@ -1178,9 +1193,6 @@ module Anthropic
           removed: Integer,
           max_ranges: Integer,
           current_ip: String,
-          plugin_id: T.any(T.nilable(String), String),
-          skill_name: String,
-          plugin_version_id: String,
           setup:
             Anthropic::Beta::Organization::BetaConnectorRequiresSetupErrorDetails::Setup::OrSymbol,
           slack_channel_id: String,
@@ -1207,6 +1219,9 @@ module Anthropic
         field: nil,
         # ID of the Workspace the request created.
         workspace_id: nil,
+        plugin_id: nil,
+        skill_name: nil,
+        plugin_version_id: nil,
         # The lease as the server holds it.
         current_state: nil,
         # One entry for each check that failed.
@@ -1225,9 +1240,6 @@ module Anthropic
         max_ranges: nil,
         # The address the request came from.
         current_ip: nil,
-        plugin_id: nil,
-        skill_name: nil,
-        plugin_version_id: nil,
         # The input the connector needs: `url_choice`, a choice of URL;
         # `organization_url`, an organization-specific URL; `oauth_client`, the
         # organization's own OAuth client; `install_settings`, a choice of sign-in method

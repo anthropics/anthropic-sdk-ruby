@@ -56,11 +56,11 @@ module Anthropic
         #
         #   @option args [String] :tab_id The `tab_id` of the opened tab, present in `tabs`.
         #
-        #   @option args [String] :download_id The caller-assigned identifier for this download, stable across the state change
+        #   @option args [String] :download_id The caller-assigned identifier for this download, stable across the state…
         #
         #   @option args [String] :url The final post-redirect URL the download was served from.
         #
-        #   @option args [String, nil] :path Where the executor saved the file, on the executor's filesystem. Only included w
+        #   @option args [String, nil] :path Where the executor saved the file, on the executor's filesystem.
         #
         #   @option args [Integer, nil] :size_bytes The completed download's size.
         #

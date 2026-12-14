@@ -35,9 +35,9 @@ module Anthropic
           #   {Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionRefusalStopDetails}
           #   for more details.
           #
-          #   @param category [Symbol, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionRefusalStopDetails::Category, nil] The policy category that triggered the refusal, or `null` when there is no named
+          #   @param category [Symbol, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionRefusalStopDetails::Category, nil] The policy category that triggered the refusal, or `null` when there is no…
           #
-          #   @param explanation [String, nil] Human-readable explanation of the refusal, or `null` when none is available. The
+          #   @param explanation [String, nil] Human-readable explanation of the refusal, or `null` when none is available.
           #
           #   @param type [Symbol, :refusal]
 

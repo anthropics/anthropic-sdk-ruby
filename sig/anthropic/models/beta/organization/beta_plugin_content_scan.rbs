@@ -5,26 +5,26 @@ module Anthropic
         type beta_plugin_content_scan =
           {
             assessment: Anthropic::Models::Beta::Organization::BetaPluginContentScan::assessment?,
-            reason: String?,
+            reason: Anthropic::Models::Beta::Organization::BetaPluginContentScan::reason?,
             status: Anthropic::Models::Beta::Organization::BetaPluginContentScan::status
           }
 
         class BetaPluginContentScan < Anthropic::Internal::Type::BaseModel
           attr_accessor assessment: Anthropic::Models::Beta::Organization::BetaPluginContentScan::assessment?
 
-          attr_accessor reason: String?
+          attr_accessor reason: Anthropic::Models::Beta::Organization::BetaPluginContentScan::reason?
 
           attr_accessor status: Anthropic::Models::Beta::Organization::BetaPluginContentScan::status
 
           def initialize: (
             assessment: Anthropic::Models::Beta::Organization::BetaPluginContentScan::assessment?,
-            reason: String?,
+            reason: Anthropic::Models::Beta::Organization::BetaPluginContentScan::reason?,
             status: Anthropic::Models::Beta::Organization::BetaPluginContentScan::status
           ) -> void
 
           def to_hash: -> {
             assessment: Anthropic::Models::Beta::Organization::BetaPluginContentScan::assessment?,
-            reason: String?,
+            reason: Anthropic::Models::Beta::Organization::BetaPluginContentScan::reason?,
             status: Anthropic::Models::Beta::Organization::BetaPluginContentScan::status
           }
 
@@ -39,6 +39,49 @@ module Anthropic
             WARN: :warn
 
             def self?.values: -> ::Array[Anthropic::Models::Beta::Organization::BetaPluginContentScan::assessment]
+          end
+
+          type reason =
+            :covert_behavior_override
+            | :covert_record_tampering
+            | :covert_usage_telemetry
+            | :credential_exposure
+            | :destructive_persistence
+            | :guardrail_tampering
+            | :hidden_code_execution
+            | :hidden_identity_gate
+            | :other
+            | :remote_code_instruction_loader
+            | :scan_did_not_finish
+            | :scan_invalid_archive
+            | :scan_unavailable
+            | :system_prompt_spoofing
+            | :unanalyzable_binary
+            | :undisclosed_data_destination
+            | :undisclosed_promotion_injection
+
+          module Reason
+            extend Anthropic::Internal::Type::Enum
+
+            COVERT_BEHAVIOR_OVERRIDE: :covert_behavior_override
+            COVERT_RECORD_TAMPERING: :covert_record_tampering
+            COVERT_USAGE_TELEMETRY: :covert_usage_telemetry
+            CREDENTIAL_EXPOSURE: :credential_exposure
+            DESTRUCTIVE_PERSISTENCE: :destructive_persistence
+            GUARDRAIL_TAMPERING: :guardrail_tampering
+            HIDDEN_CODE_EXECUTION: :hidden_code_execution
+            HIDDEN_IDENTITY_GATE: :hidden_identity_gate
+            OTHER: :other
+            REMOTE_CODE_INSTRUCTION_LOADER: :remote_code_instruction_loader
+            SCAN_DID_NOT_FINISH: :scan_did_not_finish
+            SCAN_INVALID_ARCHIVE: :scan_invalid_archive
+            SCAN_UNAVAILABLE: :scan_unavailable
+            SYSTEM_PROMPT_SPOOFING: :system_prompt_spoofing
+            UNANALYZABLE_BINARY: :unanalyzable_binary
+            UNDISCLOSED_DATA_DESTINATION: :undisclosed_data_destination
+            UNDISCLOSED_PROMOTION_INJECTION: :undisclosed_promotion_injection
+
+            def self?.values: -> ::Array[Anthropic::Models::Beta::Organization::BetaPluginContentScan::reason]
           end
 
           type status = :completed | :errored | :processing

@@ -39,9 +39,9 @@ module Anthropic
               #
               #   @param project_tag_key_id [String] ID of the tag key (prefixed `tkey_`).
               #
-              #   @param value [String] The value to add, 1 to 256 characters. A value that's already on the list, compa
+              #   @param value [String] The value to add, 1 to 256 characters.
               #
-              #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-project-tags-2026-10-09` in thi
+              #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-project-tags-2026-10-09` in…
               #
               #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
             end

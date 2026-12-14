@@ -7,6 +7,7 @@ module Anthropic
             type repository_update_params =
               {
                 bundle_id: String,
+                read_only_repositories: ::Array[String]?,
                 repositories: ::Array[String]?,
                 betas: ::Array[Anthropic::Models::anthropic_beta]
               }
@@ -18,6 +19,8 @@ module Anthropic
 
               attr_accessor bundle_id: String
 
+              attr_accessor read_only_repositories: ::Array[String]?
+
               attr_accessor repositories: ::Array[String]?
 
               attr_reader betas: ::Array[Anthropic::Models::anthropic_beta]?
@@ -28,6 +31,7 @@ module Anthropic
 
               def initialize: (
                 bundle_id: String,
+                ?read_only_repositories: ::Array[String]?,
                 ?repositories: ::Array[String]?,
                 ?betas: ::Array[Anthropic::Models::anthropic_beta],
                 ?request_options: Anthropic::request_opts
@@ -35,6 +39,7 @@ module Anthropic
 
               def to_hash: -> {
                 bundle_id: String,
+                read_only_repositories: ::Array[String]?,
                 repositories: ::Array[String]?,
                 betas: ::Array[Anthropic::Models::anthropic_beta],
                 request_options: Anthropic::RequestOptions

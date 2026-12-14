@@ -43,9 +43,9 @@ module Anthropic
       #
       #   @param id [String]
       #
-      #   @param caller_ [Anthropic::Models::DirectCaller, Anthropic::Models::ServerToolCaller, Anthropic::Models::ServerToolCaller20260120] Which party invoked the tool call: the model directly, or a server tool on its b
+      #   @param caller_ [Anthropic::Models::DirectCaller, Anthropic::Models::ServerToolCaller, Anthropic::Models::ServerToolCaller20260120] Which party invoked the tool call: the model directly, or a server tool on its…
       #
-      #   @param input [Anthropic::Models::BrowserLeftMouseDownInput] Press and hold the left mouse button at a viewport coordinate. Pair with
+      #   @param input [Anthropic::Models::BrowserLeftMouseDownInput] Press and hold the left mouse button at a viewport coordinate.
       #
       #   @param name [Symbol, :left_mouse_down]
       #

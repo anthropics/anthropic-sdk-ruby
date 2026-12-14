@@ -49,7 +49,7 @@ module Anthropic
             #
             #   @param created_at [Time] When this workspace was enabled for the rule.
             #
-            #   @param created_by_actor_id [String, nil] Tagged ID (`user_...` or `svac_...`) of the actor that enabled this workspace fo
+            #   @param created_by_actor_id [String, nil] Tagged ID (`user_...` or `svac_...`) of the actor that enabled this workspace…
             #
             #   @param federation_rule_id [String] Tagged ID of the federation rule.
             #

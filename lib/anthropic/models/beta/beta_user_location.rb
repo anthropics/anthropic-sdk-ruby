@@ -41,7 +41,7 @@ module Anthropic
         #
         #   @param city [String, nil] The city of the user.
         #
-        #   @param country [String, nil] The two letter [ISO country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha
+        #   @param country [String, nil] The two letter ISO country code of the user.
         #
         #   @param region [String, nil] The region of the user.
         #

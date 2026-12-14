@@ -39,7 +39,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaTelemetryDestinationWorkspacesIncludeParams}
           #   for more details.
           #
-          #   @param workspace_ids [Array<String>] The IDs of the workspaces on the destination's list (`wrkspc_...`). At most 100
+          #   @param workspace_ids [Array<String>] The IDs of the workspaces on the destination's list (`wrkspc_...`).
           #
           #   @param type [Symbol, :include]
         end

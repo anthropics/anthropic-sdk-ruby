@@ -69,25 +69,25 @@ module Anthropic
             #
             # @param created_at_lte [Time] Query param: Return only cases whose `created_at` is at or before this time.
             #
-            # @param limit [Integer] Query param: Number of cases to return per page, between 1 and 100. Defaults to
+            # @param limit [Integer] Query param: Number of cases to return per page, between 1 and 100.
             #
             # @param order [Symbol, Anthropic::Models::Beta::Compliance::BetaComplianceReviewOrder] Query param: Sort direction, by `order_by` and then by `id`. Defaults to `desc`.
             #
             # @param order_by [Symbol, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewCaseOrderBy] Query param: The field to sort by. Defaults to `created_at`.
             #
-            # @param page [String] Query param: Opaque cursor from a previous response's `next_page`. Leave it out
+            # @param page [String] Query param: Opaque cursor from a previous response's `next_page`.
             #
-            # @param status [Symbol, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewCaseStatusFilter] Query param: Return only cases with this status. Leave it out to get both open a
+            # @param status [Symbol, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewCaseStatusFilter] Query param: Return only cases with this status.
             #
             # @param updated_at_gt [Time] Query param: Return only cases whose `updated_at` is after this time.
             #
-            # @param updated_at_gte [Time] Query param: Return cases whose `updated_at` is at or after this time. Cases sli
+            # @param updated_at_gte [Time] Query param: Return cases whose `updated_at` is at or after this time.
             #
             # @param updated_at_lt [Time] Query param: Return only cases whose `updated_at` is before this time.
             #
             # @param updated_at_lte [Time] Query param: Return only cases whose `updated_at` is at or before this time.
             #
-            # @param user_profile_id [String] Query param: Return only cases where a message's `user_profile_id` is this ID, i
+            # @param user_profile_id [String] Query param: Return only cases where a message's `user_profile_id` is this ID…
             #
             # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
             #
@@ -177,11 +177,11 @@ module Anthropic
             #
             # @param case_id [String] Path param: The ID of the case (`rvc_...`).
             #
-            # @param determination [Symbol, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewDetermination] Body param: Your conclusion on the case as a whole. Anthropic doesn't check it a
+            # @param determination [Symbol, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewDetermination] Body param: Your conclusion on the case as a whole.
             #
-            # @param policy_categories [Array<Symbol, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewViolatedPolicyCategory>] Body param: The policy categories that you found were violated. Send one to four
+            # @param policy_categories [Array<Symbol, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewViolatedPolicyCategory>] Body param: The policy categories that you found were violated.
             #
-            # @param verdicts [Array<Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewVerdictParam>] Body param: Your conclusions on individual messages of the case. They need not c
+            # @param verdicts [Array<Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewVerdictParam>] Body param: Your conclusions on individual messages of the case.
             #
             # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
             #

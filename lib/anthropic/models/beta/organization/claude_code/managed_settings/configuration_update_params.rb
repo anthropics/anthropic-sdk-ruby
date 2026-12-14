@@ -48,11 +48,11 @@ module Anthropic
               #
               #   @param mode [Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeManagedSettingsOrganizationModeParam, Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeManagedSettingsRBACGroupsModeParam] The new mode, as an object such as `{"type": "rbac_groups"}`.
               #
-              #   @param rbac_group_order [Array<String>] Every RBAC Group that has settings, each listed once, in the new order, highest
+              #   @param rbac_group_order [Array<String>] Every RBAC Group that has settings, each listed once, in the new order, highest…
               #
-              #   @param rbac_group_order_version [String] The `rbac_group_order_version` from the read this change is based on. Requires
+              #   @param rbac_group_order_version [String] The `rbac_group_order_version` from the read this change is based on.
               #
-              #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+              #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
               #
               #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
             end

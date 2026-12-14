@@ -35,9 +35,9 @@ module Anthropic
           #
           #   @param agent_id [String] Unique identifier of the agent to retrieve.
           #
-          #   @param version [Integer] Agent version. Omit for the most recent version. Must be at least 1 if specified
+          #   @param version [Integer] Agent version. Omit for the most recent version.
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
         end

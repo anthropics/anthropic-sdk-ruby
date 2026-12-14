@@ -10,12 +10,12 @@ module Anthropic
 
         def self.coerce: (
           StringIO | String | top value,
-          state: Anthropic::Internal::Type::Converter::coerce_state
+          state: Internal::Type::Converter::coerce_state
         ) -> (StringIO | top)
 
         def self.dump: (
           Pathname | StringIO | IO | String | top value,
-          state: Anthropic::Internal::Type::Converter::dump_state
+          state: Internal::Type::Converter::dump_state
         ) -> (Pathname | StringIO | IO | String | top)
 
         def self.to_sorbet_type: -> top

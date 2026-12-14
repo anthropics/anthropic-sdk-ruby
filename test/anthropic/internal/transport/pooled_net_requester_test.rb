@@ -5,6 +5,8 @@ require "socket"
 require_relative "../../test_helper"
 
 class Anthropic::Test::PooledNetRequesterTest < Minitest::Test
+  Internal = Anthropic::Internal
+
   # Tests run in parallel and another test may have WebMock enabled, so connect with the real client.
   class Requester < Anthropic::Internal::Transport::PooledNetRequester
     def self.connect(url:, **)
@@ -68,7 +70,7 @@ class Anthropic::Test::PooledNetRequesterTest < Minitest::Test
   def test_new_socket_has_tcp_keep_alive
     server = TCPServer.new("127.0.0.1", 0)
     url = URI("http://127.0.0.1:#{server.addr[1]}/")
-    http = Anthropic::Internal::Transport::PooledNetRequester.connect(cert_store: nil, url: url)
+    http = Internal::Transport::PooledNetRequester.connect(cert_store: nil, url: url)
     idle = RUBY_PLATFORM.include?("darwin") ? :KEEPALIVE : :KEEPIDLE
 
     # `net/http` connects and reconnects through this method. WebMock replaces `start`, but not this.

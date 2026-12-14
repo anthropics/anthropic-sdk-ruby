@@ -9,6 +9,7 @@ module Anthropic
           | :claude_code
           | :claude_design
           | :claude_in_chrome
+          | :claude_meetings
           | :cowork
           | :office_agent
 
@@ -21,6 +22,7 @@ module Anthropic
           CLAUDE_CODE: :claude_code
           CLAUDE_DESIGN: :claude_design
           CLAUDE_IN_CHROME: :claude_in_chrome
+          CLAUDE_MEETINGS: :claude_meetings
           COWORK: :cowork
           OFFICE_AGENT: :office_agent
 

@@ -27,6 +27,14 @@ module Anthropic
           #   @return [Symbol, Anthropic::Models::Organization::SpendLimitPeriod]
           required :period, enum: -> { Anthropic::Organization::SpendLimitPeriod }
 
+          # @!attribute resolution
+          #   How the request was resolved, or `null` while it is pending.
+          #
+          #   @return [Anthropic::Models::Organization::SpendLimits::SpendLimitIncreaseRequestDecisionResolution, Anthropic::Models::Organization::SpendLimits::SpendLimitIncreaseRequestAutoApprovalResolution, nil]
+          required :resolution,
+                   union: -> { Anthropic::Organization::SpendLimits::SpendLimitIncreaseRequestResolution },
+                   nil?: true
+
           # @!attribute resolved_at
           #
           #   @return [Time, nil]
@@ -56,7 +64,7 @@ module Anthropic
           #   @return [Symbol, :spend_limit_increase_request]
           required :type, const: :spend_limit_increase_request
 
-          # @!method initialize(id:, actor:, created_at:, period:, resolved_at:, resolved_by:, spend_summary:, status:, type: :spend_limit_increase_request)
+          # @!method initialize(id:, actor:, created_at:, period:, resolution:, resolved_at:, resolved_by:, spend_summary:, status:, type: :spend_limit_increase_request)
           #   @param id [String]
           #
           #   @param actor [Anthropic::Models::Organization::SpendLimitUserActor, Anthropic::Models::Organization::SpendLimitScopedAPIKeyActor] Who submitted the increase request.
@@ -64,6 +72,8 @@ module Anthropic
           #   @param created_at [Time]
           #
           #   @param period [Symbol, Anthropic::Models::Organization::SpendLimitPeriod]
+          #
+          #   @param resolution [Anthropic::Models::Organization::SpendLimits::SpendLimitIncreaseRequestDecisionResolution, Anthropic::Models::Organization::SpendLimits::SpendLimitIncreaseRequestAutoApprovalResolution, nil] How the request was resolved, or `null` while it is pending.
           #
           #   @param resolved_at [Time, nil]
           #

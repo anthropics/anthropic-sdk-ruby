@@ -6,6 +6,8 @@ module Anthropic
       Beta::BetaManagedAgentsFileNotFoundDeploymentPausedReasonError
 
     module Beta
+      # @deprecated BetaManagedAgentsFileNotFoundDeploymentPausedReasonError has been renamed to
+      # BetaManagedAgentsFileNotFoundDeploymentPausedReasonErrorObject
       BetaManagedAgentsFileNotFoundDeploymentPausedReasonError =
         Anthropic::Models::Beta::BetaManagedAgentsFileNotFoundDeploymentPausedReasonErrorObject
     end

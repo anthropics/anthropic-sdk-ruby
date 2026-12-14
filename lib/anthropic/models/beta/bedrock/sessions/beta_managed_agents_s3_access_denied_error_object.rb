@@ -50,7 +50,7 @@ module Anthropic
             #
             #   @param path [String, nil] The `mount_path` of the entry that failed. Null when it could not be identified.
             #
-            #   @param retry_status [Anthropic::Models::Beta::Sessions::BetaManagedAgentsRetryStatusRetrying, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRetryStatusExhausted, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRetryStatusTerminal] What the client should do next. Always `exhausted`. Fix the cause before trying
+            #   @param retry_status [Anthropic::Models::Beta::Sessions::BetaManagedAgentsRetryStatusRetrying, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRetryStatusExhausted, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRetryStatusTerminal] What the client should do next. Always `exhausted`.
             #
             #   @param type [Symbol, :s3_access_denied_error]
 

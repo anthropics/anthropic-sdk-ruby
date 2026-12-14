@@ -23,7 +23,7 @@ module Anthropic
               #
               # @param target [Anthropic::Models::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagSlackChannelBundleTargetCreate, Anthropic::Models::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagSlackWorkspaceBundleTargetCreate] Body param
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #
@@ -68,11 +68,11 @@ module Anthropic
               #
               # @overload retrieve(target_id, bundle_id:, betas: nil, request_options: {})
               #
-              # @param target_id [String] Path param: The Bundle Target's identifier, starting with `btgt_`. Attach Bundle
+              # @param target_id [String] Path param: The Bundle Target's identifier, starting with `btgt_`.
               #
               # @param bundle_id [String] Path param: The Bundle's identifier, starting with `capp_`.
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #
@@ -125,11 +125,11 @@ module Anthropic
               #
               # @param bundle_id [String] Path param: The Bundle's identifier, starting with `capp_`.
               #
-              # @param limit [Integer] Query param: Number of items to return per page, between 1 and 100. Defaults to
+              # @param limit [Integer] Query param: Number of items to return per page, between 1 and 100.
               #
               # @param page [String] Query param: Opaque cursor from a previous response's `next_page`.
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #
@@ -177,11 +177,11 @@ module Anthropic
               #
               # @overload delete(target_id, bundle_id:, betas: nil, request_options: {})
               #
-              # @param target_id [String] Path param: The Bundle Target's identifier, starting with `btgt_`. Attach Bundle
+              # @param target_id [String] Path param: The Bundle Target's identifier, starting with `btgt_`.
               #
               # @param bundle_id [String] Path param: The Bundle's identifier, starting with `capp_`.
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #

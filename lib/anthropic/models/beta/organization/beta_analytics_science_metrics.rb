@@ -45,9 +45,9 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaAnalyticsScienceMetrics} for more
           #   details.
           #
-          #   @param delegation_count [Integer] Number of delegations (handoffs to a specialized agent) in Claude Science sessio
+          #   @param delegation_count [Integer] Number of delegations (handoffs to a specialized agent) in Claude Science…
           #
-          #   @param distinct_session_count [Integer, nil] Number of distinct Claude Science sessions. Approximate (typical error <2%) in d
+          #   @param distinct_session_count [Integer, nil] Number of distinct Claude Science sessions.
           #
           #   @param message_count [Integer] Number of messages sent in Claude Science sessions
           #

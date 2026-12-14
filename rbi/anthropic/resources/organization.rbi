@@ -42,6 +42,12 @@ module Anthropic
       sig { returns(Anthropic::Resources::Organization::RBACRoles) }
       attr_reader :rbac_roles
 
+      sig { returns(Anthropic::Resources::Organization::Plugins) }
+      attr_reader :plugins
+
+      sig { returns(Anthropic::Resources::Organization::PluginMarketplaces) }
+      attr_reader :plugin_marketplaces
+
       # Retrieve information about the organization associated with the authenticated
       # API key.
       sig do

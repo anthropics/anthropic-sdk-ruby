@@ -48,11 +48,11 @@ module Anthropic
                 #   {Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKRegionActive}
                 #   for more details.
                 #
-                #   @param effective_external_key_id [String, nil] The ID of the External Key that the region applies now (`ekey_...`). While a rep
+                #   @param effective_external_key_id [String, nil] The ID of the External Key that the region applies now (`ekey_...`).
                 #
-                #   @param error [String, nil] Why Google Cloud KMS refused the region's latest use of the key. `null` when the
+                #   @param error [String, nil] Why Google Cloud KMS refused the region's latest use of the key.
                 #
-                #   @param last_checked_at [Time, nil] When the region last got a successful answer from Google Cloud KMS for the key,
+                #   @param last_checked_at [Time, nil] When the region last got a successful answer from Google Cloud KMS for the key…
                 #
                 #   @param validated_at [Time] When the status last became `active`, in RFC 3339 format.
                 #

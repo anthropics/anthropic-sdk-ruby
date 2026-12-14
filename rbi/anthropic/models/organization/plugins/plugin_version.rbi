@@ -1,0 +1,190 @@
+# typed: strong
+
+module Anthropic
+  module Models
+    module Organization
+      PluginVersion = Plugins::PluginVersion
+
+      module Plugins
+        class PluginVersion < Anthropic::Internal::Type::BaseModel
+          OrHash =
+            T.type_alias do
+              T.any(
+                Anthropic::Organization::Plugins::PluginVersion,
+                Anthropic::Internal::AnyHash
+              )
+            end
+
+          # The version's ID.
+          sig { returns(String) }
+          attr_accessor :id
+
+          # What the version contains; null when not enumerated.
+          sig do
+            returns(
+              T.nilable(T::Array[Anthropic::Organization::PluginComponent])
+            )
+          end
+          attr_accessor :components
+
+          # This version's content scan; null when it has not been scanned.
+          sig { returns(T.nilable(Anthropic::Organization::PluginContentScan)) }
+          attr_reader :content_scan
+
+          sig do
+            params(
+              content_scan:
+                T.nilable(Anthropic::Organization::PluginContentScan::OrHash)
+            ).void
+          end
+          attr_writer :content_scan
+
+          # RFC 3339.
+          sig { returns(Time) }
+          attr_accessor :created_at
+
+          # Who uploaded this version; null when not recorded.
+          sig do
+            returns(T.nilable(Anthropic::Organization::PluginActor::Variants))
+          end
+          attr_accessor :created_by
+
+          # The manifest's description; null when it declares none. The value can be longer
+          # than 500 characters, the limit on `description` in an uploaded manifest. A
+          # description that the manifest takes from a `SKILL.md` is cut to its first 500
+          # characters. So if the manifest's description is the first 500 characters of
+          # exactly one distinct skill `description` in `components`, that skill
+          # `description` is returned instead.
+          sig { returns(T.nilable(String)) }
+          attr_accessor :description
+
+          # The manifest's display name; null when it declares none.
+          sig { returns(T.nilable(String)) }
+          attr_accessor :display_name
+
+          # The manifest's `version`, normalized for display: one leading `v` or `V` is
+          # dropped, and the result is returned only if it is 1 to 64 characters, starts
+          # with a digit, and uses only ASCII letters, digits, `.`, `+`, and `-`; otherwise
+          # `null`. For example, `"v1.4.0"` is returned as `"1.4.0"`, and `"latest"` as
+          # `null`. For a synchronized plugin, the `version` of its `marketplace.json` entry
+          # can take the place of the manifest's `version`. It is also `null` for a version
+          # stored before claude.ai began recording this field (August 2026).
+          sig { returns(T.nilable(String)) }
+          attr_accessor :manifest_version
+
+          # The Plugin's ID.
+          sig { returns(String) }
+          attr_accessor :plugin_id
+
+          # How far the version reaches: `remote`, `privileged`, `contained`, or `null`, as
+          # defined on the Plugin's `reach`.
+          sig do
+            returns(
+              T.nilable(Anthropic::Organization::PluginReach::TaggedSymbol)
+            )
+          end
+          attr_accessor :reach
+
+          # As supplied with the upload; null when none were supplied.
+          sig { returns(T.nilable(String)) }
+          attr_accessor :release_notes
+
+          # Always `plugin_version`.
+          sig { returns(Symbol) }
+          attr_accessor :type
+
+          sig do
+            params(
+              id: String,
+              components:
+                T.nilable(
+                  T::Array[Anthropic::Organization::PluginComponent::OrHash]
+                ),
+              content_scan:
+                T.nilable(Anthropic::Organization::PluginContentScan::OrHash),
+              created_at: Time,
+              created_by:
+                T.nilable(
+                  T.any(
+                    Anthropic::Organization::PluginUserActor::OrHash,
+                    Anthropic::Organization::PluginAPIActor::OrHash
+                  )
+                ),
+              description: T.nilable(String),
+              display_name: T.nilable(String),
+              manifest_version: T.nilable(String),
+              plugin_id: String,
+              reach: T.nilable(Anthropic::Organization::PluginReach::OrSymbol),
+              release_notes: T.nilable(String),
+              type: Symbol
+            ).returns(T.attached_class)
+          end
+          def self.new(
+            # The version's ID.
+            id:,
+            # What the version contains; null when not enumerated.
+            components:,
+            # This version's content scan; null when it has not been scanned.
+            content_scan:,
+            # RFC 3339.
+            created_at:,
+            # Who uploaded this version; null when not recorded.
+            created_by:,
+            # The manifest's description; null when it declares none. The value can be longer
+            # than 500 characters, the limit on `description` in an uploaded manifest. A
+            # description that the manifest takes from a `SKILL.md` is cut to its first 500
+            # characters. So if the manifest's description is the first 500 characters of
+            # exactly one distinct skill `description` in `components`, that skill
+            # `description` is returned instead.
+            description:,
+            # The manifest's display name; null when it declares none.
+            display_name:,
+            # The manifest's `version`, normalized for display: one leading `v` or `V` is
+            # dropped, and the result is returned only if it is 1 to 64 characters, starts
+            # with a digit, and uses only ASCII letters, digits, `.`, `+`, and `-`; otherwise
+            # `null`. For example, `"v1.4.0"` is returned as `"1.4.0"`, and `"latest"` as
+            # `null`. For a synchronized plugin, the `version` of its `marketplace.json` entry
+            # can take the place of the manifest's `version`. It is also `null` for a version
+            # stored before claude.ai began recording this field (August 2026).
+            manifest_version:,
+            # The Plugin's ID.
+            plugin_id:,
+            # How far the version reaches: `remote`, `privileged`, `contained`, or `null`, as
+            # defined on the Plugin's `reach`.
+            reach:,
+            # As supplied with the upload; null when none were supplied.
+            release_notes:,
+            # Always `plugin_version`.
+            type: :plugin_version
+          )
+          end
+
+          sig do
+            override.returns(
+              {
+                id: String,
+                components:
+                  T.nilable(T::Array[Anthropic::Organization::PluginComponent]),
+                content_scan:
+                  T.nilable(Anthropic::Organization::PluginContentScan),
+                created_at: Time,
+                created_by:
+                  T.nilable(Anthropic::Organization::PluginActor::Variants),
+                description: T.nilable(String),
+                display_name: T.nilable(String),
+                manifest_version: T.nilable(String),
+                plugin_id: String,
+                reach:
+                  T.nilable(Anthropic::Organization::PluginReach::TaggedSymbol),
+                release_notes: T.nilable(String),
+                type: Symbol
+              }
+            )
+          end
+          def to_hash
+          end
+        end
+      end
+    end
+  end
+end

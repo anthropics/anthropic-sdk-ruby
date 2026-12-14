@@ -19,7 +19,7 @@ module Anthropic
       #   Some parameter documentations has been truncated, see
       #   {Anthropic::Models::Diagnostics} for more details.
       #
-      #   @param cache_miss_reason [Anthropic::Models::CacheMissModelChanged, Anthropic::Models::CacheMissSystemChanged, Anthropic::Models::CacheMissToolsChanged, Anthropic::Models::CacheMissMessagesChanged, Anthropic::Models::CacheMissPreviousMessageNotFound, Anthropic::Models::CacheMissUnavailable, nil] Explains why the prompt cache could not fully reuse the prefix from the request
+      #   @param cache_miss_reason [Anthropic::Models::CacheMissModelChanged, Anthropic::Models::CacheMissSystemChanged, Anthropic::Models::CacheMissToolsChanged, Anthropic::Models::CacheMissMessagesChanged, Anthropic::Models::CacheMissPreviousMessageNotFound, Anthropic::Models::CacheMissUnavailable, nil] Explains why the prompt cache could not fully reuse the prefix from the request…
     end
   end
 end

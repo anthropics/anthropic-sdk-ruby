@@ -6,6 +6,8 @@ module Anthropic
       Beta::BetaTextEditorCodeExecutionToolResultError
 
     module Beta
+      # @deprecated BetaTextEditorCodeExecutionToolResultError has been renamed to
+      # BetaTextEditorCodeExecutionToolResultErrorObject
       BetaTextEditorCodeExecutionToolResultError =
         Anthropic::Models::Beta::BetaTextEditorCodeExecutionToolResultErrorObject
     end

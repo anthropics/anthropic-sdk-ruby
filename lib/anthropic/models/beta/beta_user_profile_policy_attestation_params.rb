@@ -40,7 +40,7 @@ module Anthropic
         #
         # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
         #
-        #   @option args [String] :eligibility_list_id ID of the version of the attestation key's eligibility list in which the platfor
+        #   @option args [String] :eligibility_list_id ID of the version of the attestation key's eligibility list in which the…
         #
         # @raise [ArgumentError]
         # @return [Anthropic::Models::Beta::BetaUserProfilePolicyAttestationListMatch, Anthropic::Models::Beta::BetaUserProfilePolicyAttestationDefinition]
