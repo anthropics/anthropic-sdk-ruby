@@ -109,6 +109,10 @@ module Anthropic
           case coerce_boolean(input)
           in true | false | nil => coerced
             coerced
+          in "1"
+            true
+          in "0"
+            false
           else
             raise ArgumentError.new("Unable to coerce #{input.inspect} into boolean value")
           end
