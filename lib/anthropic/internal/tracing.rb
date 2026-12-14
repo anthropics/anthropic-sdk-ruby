@@ -78,6 +78,7 @@ module Anthropic
       GEN_AI_USAGE_OUTPUT_TOKENS = "gen_ai.usage.output_tokens"
       GEN_AI_USAGE_REASONING_OUTPUT_TOKENS = "gen_ai.usage.reasoning.output_tokens"
       ANTHROPIC_MESSAGE_STOP_REASON = "anthropic.message.stop_reason"
+      ANTHROPIC_MESSAGE_STOP_DETAILS_CATEGORY = "anthropic.message.stop_details.category"
       ANTHROPIC_MESSAGE_COUNT_TOKENS_INPUT_TOKENS = "anthropic.message.count_tokens.input_tokens"
       ANTHROPIC_SESSION_ENVIRONMENT_ID = "anthropic.session.environment.id"
       GEN_AI_AGENT_NAME = "gen_ai.agent.name"
@@ -542,7 +543,8 @@ module Anthropic
                 [:usage, :output_tokens_details, :thinking_tokens],
                 :integer
               ],
-              ANTHROPIC_MESSAGE_STOP_REASON => [[:stop_reason], :string]
+              ANTHROPIC_MESSAGE_STOP_REASON => [[:stop_reason], :string],
+              ANTHROPIC_MESSAGE_STOP_DETAILS_CATEGORY => [[:stop_details, :category], :string]
             }
           },
           SpanName::MESSAGES_COUNT_TOKENS => {

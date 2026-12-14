@@ -266,6 +266,17 @@ class Anthropic::Test::OpenTelemetryStreamingTest < Anthropic::Test::OpenTelemet
     end
   end
 
+  def test_the_span_of_a_refused_stream_has_the_refusals_category
+    refused = {stop_reason: "refusal", stop_sequence: nil, stop_details: {type: "refusal", category: "cyber", explanation: nil}}
+    RESOURCES.each do |name, url|
+      @exporter.reset
+      stub_messages(stream_response([*STREAM_EVENTS[0..3], {**STREAM_EVENTS[4], delta: refused}, STREAM_EVENTS[5]]), url: url)
+      messages_resource(client, name).stream_raw(**PARAMS).each {}
+
+      assert_equal("cyber", only_span.attributes["anthropic.message.stop_details.category"])
+    end
+  end
+
   def test_a_read_that_fails_after_message_stop_fails_the_span
     stub_messages(stream_response)
     events = []

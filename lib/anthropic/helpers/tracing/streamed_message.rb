@@ -138,6 +138,8 @@ module Anthropic
             end
             stop_reason = event[:delta][:stop_reason]
             @message[:stop_reason] = stop_reason unless stop_reason.nil?
+            stop_details = event[:delta][:stop_details]
+            @message[:stop_details] = stop_details unless stop_details.nil?
           in :message_stop
             @stopped = true
           else
