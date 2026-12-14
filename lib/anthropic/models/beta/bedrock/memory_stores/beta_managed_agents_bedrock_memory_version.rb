@@ -44,7 +44,7 @@ module Anthropic
             #   Who made this change to the memory. Redacting the version doesn't change this
             #   field.
             #
-            #   @return [Anthropic::Models::Beta::Bedrock::MemoryStores::BetaManagedAgentsBedrockSessionActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor]
+            #   @return [Anthropic::Models::Beta::Bedrock::MemoryStores::BetaManagedAgentsBedrockSessionActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsIAMUserActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRootUserActor]
             required :created_by,
                      union: -> { Anthropic::Beta::Bedrock::MemoryStores::BetaManagedAgentsBedrockMemoryActor }
 
@@ -84,7 +84,7 @@ module Anthropic
             #   The caller that redacted this version, or `null` if it has not been redacted.
             #   Never a session: no memory tool redacts.
             #
-            #   @return [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, nil]
+            #   @return [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsIAMUserActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRootUserActor, nil]
             required :redacted_by,
                      union: -> { Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity },
                      nil?: true
@@ -117,7 +117,7 @@ module Anthropic
             #
             #   @param created_at [Time] When this version was written.
             #
-            #   @param created_by [Anthropic::Models::Beta::Bedrock::MemoryStores::BetaManagedAgentsBedrockSessionActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor] Who made this change to the memory.
+            #   @param created_by [Anthropic::Models::Beta::Bedrock::MemoryStores::BetaManagedAgentsBedrockSessionActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsIAMUserActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRootUserActor] Who made this change to the memory.
             #
             #   @param memory_id [String] The ID of the memory that this version belongs to (`mem_...`).
             #
@@ -129,7 +129,7 @@ module Anthropic
             #
             #   @param redacted_at [Time, nil] When the version was redacted, or `null` if it hasn't been.
             #
-            #   @param redacted_by [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, nil] The caller that redacted this version, or `null` if it has not been redacted.
+            #   @param redacted_by [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsIAMUserActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRootUserActor, nil] The caller that redacted this version, or `null` if it has not been redacted.
             #
             #   @param type [Symbol, :memory_version]
           end

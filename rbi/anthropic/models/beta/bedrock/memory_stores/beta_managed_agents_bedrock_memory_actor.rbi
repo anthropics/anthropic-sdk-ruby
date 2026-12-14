@@ -16,7 +16,9 @@ module Anthropic
                 T.any(
                   Anthropic::Beta::Bedrock::MemoryStores::BetaManagedAgentsBedrockSessionActor,
                   Anthropic::Beta::Bedrock::BetaManagedAgentsPersonActor,
-                  Anthropic::Beta::Bedrock::BetaManagedAgentsRoleActor
+                  Anthropic::Beta::Bedrock::BetaManagedAgentsRoleActor,
+                  Anthropic::Beta::Bedrock::BetaManagedAgentsIAMUserActor,
+                  Anthropic::Beta::Bedrock::BetaManagedAgentsRootUserActor
                 )
               end
 
@@ -45,6 +47,16 @@ module Anthropic
               ROLE_ACTOR =
                 T.let(
                   :role_actor,
+                  Anthropic::Beta::Bedrock::MemoryStores::BetaManagedAgentsBedrockMemoryActor::Type::TaggedSymbol
+                )
+              IAM_USER_ACTOR =
+                T.let(
+                  :iam_user_actor,
+                  Anthropic::Beta::Bedrock::MemoryStores::BetaManagedAgentsBedrockMemoryActor::Type::TaggedSymbol
+                )
+              ROOT_USER_ACTOR =
+                T.let(
+                  :root_user_actor,
                   Anthropic::Beta::Bedrock::MemoryStores::BetaManagedAgentsBedrockMemoryActor::Type::TaggedSymbol
                 )
 
@@ -81,7 +93,8 @@ module Anthropic
                 issuer: String,
                 subject: String,
                 arn: String,
-                role_id: String
+                role_id: String,
+                iam_user_id: String
               ).returns(
                 Anthropic::Beta::Bedrock::MemoryStores::BetaManagedAgentsBedrockMemoryActor::Variants
               )
@@ -101,7 +114,9 @@ module Anthropic
               # The IAM role's ARN.
               arn: nil,
               # The IAM role's unique ID.
-              role_id: nil
+              role_id: nil,
+              # The IAM user's unique ID.
+              iam_user_id: nil
             )
             end
           end
