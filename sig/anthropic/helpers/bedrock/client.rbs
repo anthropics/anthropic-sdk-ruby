@@ -29,7 +29,17 @@ module Anthropic
 
         private def provider_middleware: -> Anthropic::Middleware::entry
 
+        private def adapt_count_tokens_response: (
+          Anthropic::APIResponse res
+        ) -> Anthropic::APIResponse
+
         private def adapt_request: (
+          Anthropic::APIRequest req
+        ) -> Anthropic::APIRequest
+
+        private def count_tokens_request?: (Anthropic::APIRequest req) -> bool
+
+        private def adapt_count_tokens_request: (
           Anthropic::APIRequest req
         ) -> Anthropic::APIRequest
 

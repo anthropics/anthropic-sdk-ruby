@@ -247,7 +247,11 @@ module Anthropic
         # @return [#call]
         private def provider_middleware
           lambda do |req, nxt|
-            req = adapt_request(req) unless req.metadata[:control_plane]
+            unless req.metadata[:control_plane]
+              # In `metadata` because that also reaches the request that follows a redirect.
+              req.metadata[:bedrock_count_tokens] = true if count_tokens_request?(req)
+              req = adapt_request(req)
+            end
             # `follow_redirect` stripped `authorization` for a cross-origin
             # hop — don't re-sign and leak credentials to the new origin.
             req = sign_aws_request(req) if @signer && !req.metadata[:cross_origin_redirect]
@@ -256,6 +260,7 @@ module Anthropic
             # not SSE — transcode so `Util.decode_sse` and the streaming
             # helpers work unchanged.
             res = adapt_stream_response(res) if EventStream::AWS_CONTENT_TYPE.match?(res.headers["content-type"].to_s)
+            res = adapt_count_tokens_response(res) if req.metadata[:bedrock_count_tokens] && res.status < 300
             res
           end
         end
@@ -275,6 +280,24 @@ module Anthropic
             body: EventStream.to_sse(res.body),
             raw: res.raw,
             streaming: true,
+            request: res.request
+          )
+        end
+
+        # @api private
+        #
+        # Renames `inputTokens` in a CountTokens result to the `input_tokens` of
+        # {Anthropic::Models::MessageTokensCount}.
+        #
+        # @param res [Anthropic::APIResponse]
+        # @return [Anthropic::APIResponse]
+        private def adapt_count_tokens_response(res)
+          counted = Anthropic::Internal::Util.decode_content(res.headers, stream: res.buffer!.body)
+          Anthropic::APIResponse.new(
+            status: res.status,
+            headers: res.headers.except("content-length"),
+            body: JSON.generate(counted.transform_keys(inputTokens: :input_tokens)),
+            raw: res.raw,
             request: res.request
           )
         end
@@ -325,9 +348,6 @@ module Anthropic
           in %r{^v1/messages/batches}
             message = "The Batch API is not supported in Bedrock yet"
             raise NotImplementedError.new(message)
-          in %r{v1/messages/count_tokens}
-            message = "Token counting is not supported in Bedrock yet"
-            raise NotImplementedError.new(message)
           in %r{v1/models(\?|\z)} if beta
             # rubocop:disable Layout/LineLength
             message = "Please instead use https://docs.anthropic.com/en/api/claude-on-amazon-bedrock#list-available-models to list available models on Bedrock."
@@ -346,9 +366,11 @@ module Anthropic
         # Rewrites the canonical Anthropic request into Bedrock's shape — moves
         # the `anthropic-version` header into the body, moves the
         # `anthropic-user-profile-id` header of a Messages request into the
-        # body, drops `:model`/`:stream` from the body and retargets the URL to
-        # `/model/{model}/invoke[-with-response-stream]`. Called from
-        # {#provider_middleware}, so user middleware sees the canonical
+        # body and drops it from a token counting request, drops
+        # `:model`/`:stream` from the body and retargets the URL to
+        # `/model/{model}/invoke[-with-response-stream]`, or to
+        # `/model/{model}/count-tokens` with the body wrapped for CountTokens.
+        # Called from {#provider_middleware}, so user middleware sees the canonical
         # request. Pure: the incoming request, its body, and its URI are never
         # mutated (they are reused across retry attempts).
         #
@@ -365,22 +387,31 @@ module Anthropic
 
           path = req.url.path.to_s
           query = req.url.query
+          count_tokens = count_tokens_request?(req)
           messages_route = path.end_with?("/v1/messages") && (query.nil? || query == "beta=true")
 
-          return req.with(body: body) unless req.method == :post && messages_route
+          return req.with(body: body) unless count_tokens || (req.method == :post && messages_route)
 
           profile_headers, headers = req.headers.partition do |name, _|
             name.to_s.casecmp?("anthropic-user-profile-id")
           end
           user_profile_id = profile_headers.last&.last
           unless user_profile_id.to_s.empty?
-            body[:user_profile_id] = user_profile_id unless body.keys.any? { _1.to_s == "user_profile_id" }
+            unless count_tokens || body.keys.any? { _1.to_s == "user_profile_id" }
+              body[:user_profile_id] = user_profile_id
+            end
             req = req.with(headers: headers.to_h)
           end
 
           model = Anthropic::Internal::Util.encode_path(body.delete(:model).to_s)
           stream = body.delete(:stream) || false
-          invoke_path = stream ? "model/#{model}/invoke-with-response-stream" : "model/#{model}/invoke"
+          action =
+            if count_tokens
+              "count-tokens"
+            else
+              stream ? "invoke-with-response-stream" : "invoke"
+            end
+          model_path = "model/#{model}/#{action}"
           # Servers and proxies collapse an empty segment and resolve a dot segment,
           # some of them after dropping the segment's `;` parameters.
           problem =
@@ -391,16 +422,60 @@ module Anthropic
             end
           if problem
             raise ArgumentError.new(
-              "The request was not sent: path #{invoke_path.inspect} has #{problem}, " \
+              "The request was not sent: path #{model_path.inspect} has #{problem}, " \
               "which would send it to a different URL"
             )
           end
 
           url = req.url.dup
-          url.path = path.sub(%r{v1/messages\z}, invoke_path)
+          url.path = path.sub(%r{v1/messages(/count_tokens)?\z}, model_path)
           url.query = nil
 
-          req.with(body: body, url: url)
+          req = req.with(body: body, url: url)
+          count_tokens ? adapt_count_tokens_request(req) : req
+        end
+
+        # @api private
+        #
+        # Whether the request counts tokens, before {#adapt_request} rewrites it.
+        #
+        # @param req [Anthropic::APIRequest]
+        # @return [Boolean]
+        private def count_tokens_request?(req)
+          return false unless req.method == :post && req.body.is_a?(Hash)
+          return false unless req.url.query.nil? || req.url.query == "beta=true"
+
+          req.url.path.to_s.end_with?("/v1/messages/count_tokens")
+        end
+
+        # @api private
+        #
+        # Wraps the InvokeModel body of a token counting request for CountTokens.
+        #
+        # @param req [Anthropic::APIRequest]
+        # @return [Anthropic::APIRequest]
+        private def adapt_count_tokens_request(req)
+          # `extra_body` keeps string keys, which would be sent beside the symbol keys set below.
+          body = req.body.transform_keys(
+            "anthropic_beta" => :anthropic_beta,
+            "max_tokens" => :max_tokens,
+            "thinking" => :thinking
+          )
+          if (betas = req.headers["anthropic-beta"])
+            body[:anthropic_beta] ||= betas.split(",").map(&:strip)
+          end
+          budget_tokens = body.dig(:thinking, :budget_tokens) || body.dig(:thinking, "budget_tokens")
+          # `count_tokens` has no `max_tokens` param, but Bedrock answers 400 when the body has none,
+          # or one that is not above the thinking budget.
+          body[:max_tokens] ||= [1024, budget_tokens.to_i + 1].max
+
+          wrapped = {input: {invokeModel: {body: Base64.strict_encode64(JSON.generate(body))}}}
+          req.with(
+            headers: req.headers.except("anthropic-beta"),
+            # Encoded here, because a redirected leg comes back through
+            # {#adapt_request} and a Hash would gain `anthropic_version` beside `input`.
+            body: StringIO.new(JSON.generate(wrapped))
+          )
         end
       end
     end
