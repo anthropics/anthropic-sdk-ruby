@@ -41,10 +41,17 @@ module Anthropic
           #   @return [Integer]
           required :invocation_count, Integer
 
+          # @!attribute organization_plugin_id
+          #   ID of the organization's own plugin, as the Plugins API returns it. Null for
+          #   other plugins, and if the ID isn't known. A future API version will return it as
+          #   `plugin_id` instead.
+          #
+          #   @return [String, nil]
+          required :organization_plugin_id, String, nil?: true
+
           # @!attribute plugin_id
-          #   Stable plugin identifier when available (e.g. `serena@claude-plugins-official`).
-          #   Null for third-party Claude Code plugins (redacted at the source) and Cowork
-          #   slash commands that carry only a hashed id.
+          #   Same as `qualified_plugin_name`. A future API version will return the plugin's
+          #   ID here instead.
           #
           #   @return [String, nil]
           required :plugin_id, String, nil?: true
@@ -54,6 +61,13 @@ module Anthropic
           #
           #   @return [String]
           required :plugin_name, String
+
+          # @!attribute qualified_plugin_name
+          #   Plugin and marketplace name (e.g. `serena@claude-plugins-official`). Null if it
+          #   isn't known.
+          #
+          #   @return [String, nil]
+          required :qualified_plugin_name, String, nil?: true
 
           # @!attribute chat_cowork_unified_metrics
           #   Plugin use recorded while members had Chat and Cowork unified (Cowork's features
@@ -103,7 +117,7 @@ module Anthropic
           #   @return [String, nil]
           optional :user_id, String, nil?: true
 
-          # @!method initialize(claude_code_metrics:, cowork_metrics:, distinct_user_count:, install_count:, invocation_count:, plugin_id:, plugin_name:, chat_cowork_unified_metrics: nil, product: nil, rbac_group_id: nil, rbac_group_name: nil, user_id: nil)
+          # @!method initialize(claude_code_metrics:, cowork_metrics:, distinct_user_count:, install_count:, invocation_count:, organization_plugin_id:, plugin_id:, plugin_name:, qualified_plugin_name:, chat_cowork_unified_metrics: nil, product: nil, rbac_group_id: nil, rbac_group_name: nil, user_id: nil)
           #   Per-plugin install + invocation activity for a given day.
           #
           #   With `group_by[]=user_id` / `rbac_group_id` / `product` (`cowork`, `claude_code`
@@ -125,9 +139,13 @@ module Anthropic
           #
           #   @param invocation_count [Integer] Number of plugin invocations on the requested day
           #
-          #   @param plugin_id [String, nil] Stable plugin identifier when available (e.g. `serena@claude-plugins-official`).
+          #   @param organization_plugin_id [String, nil] ID of the organization's own plugin, as the Plugins API returns it.
+          #
+          #   @param plugin_id [String, nil] Same as `qualified_plugin_name`.
           #
           #   @param plugin_name [String] Name of the plugin
+          #
+          #   @param qualified_plugin_name [String, nil] Plugin and marketplace name (e.g. `serena@claude-plugins-official`).
           #
           #   @param chat_cowork_unified_metrics [Anthropic::Models::Beta::Organization::BetaAnalyticsPluginChatCoworkUnifiedMetrics, nil] Plugin use recorded while members had Chat and Cowork unified (Cowork's…
           #

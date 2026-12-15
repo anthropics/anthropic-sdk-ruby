@@ -62,15 +62,25 @@ module Anthropic
           sig { returns(Integer) }
           attr_accessor :invocation_count
 
-          # Stable plugin identifier when available (e.g. `serena@claude-plugins-official`).
-          # Null for third-party Claude Code plugins (redacted at the source) and Cowork
-          # slash commands that carry only a hashed id.
+          # ID of the organization's own plugin, as the Plugins API returns it. Null for
+          # other plugins, and if the ID isn't known. A future API version will return it as
+          # `plugin_id` instead.
+          sig { returns(T.nilable(String)) }
+          attr_accessor :organization_plugin_id
+
+          # Same as `qualified_plugin_name`. A future API version will return the plugin's
+          # ID here instead.
           sig { returns(T.nilable(String)) }
           attr_accessor :plugin_id
 
           # Name of the plugin
           sig { returns(String) }
           attr_accessor :plugin_name
+
+          # Plugin and marketplace name (e.g. `serena@claude-plugins-official`). Null if it
+          # isn't known.
+          sig { returns(T.nilable(String)) }
+          attr_accessor :qualified_plugin_name
 
           # Plugin use recorded while members had Chat and Cowork unified (Cowork's features
           # inside claude.ai chat) turned on. A count is null in date-range mode where it
@@ -139,8 +149,10 @@ module Anthropic
               distinct_user_count: Integer,
               install_count: T.nilable(Integer),
               invocation_count: Integer,
+              organization_plugin_id: T.nilable(String),
               plugin_id: T.nilable(String),
               plugin_name: String,
+              qualified_plugin_name: T.nilable(String),
               chat_cowork_unified_metrics:
                 T.nilable(
                   Anthropic::Beta::Organization::BetaAnalyticsPluginChatCoworkUnifiedMetrics::OrHash
@@ -167,12 +179,18 @@ module Anthropic
             install_count:,
             # Number of plugin invocations on the requested day
             invocation_count:,
-            # Stable plugin identifier when available (e.g. `serena@claude-plugins-official`).
-            # Null for third-party Claude Code plugins (redacted at the source) and Cowork
-            # slash commands that carry only a hashed id.
+            # ID of the organization's own plugin, as the Plugins API returns it. Null for
+            # other plugins, and if the ID isn't known. A future API version will return it as
+            # `plugin_id` instead.
+            organization_plugin_id:,
+            # Same as `qualified_plugin_name`. A future API version will return the plugin's
+            # ID here instead.
             plugin_id:,
             # Name of the plugin
             plugin_name:,
+            # Plugin and marketplace name (e.g. `serena@claude-plugins-official`). Null if it
+            # isn't known.
+            qualified_plugin_name:,
             # Plugin use recorded while members had Chat and Cowork unified (Cowork's features
             # inside claude.ai chat) turned on. A count is null in date-range mode where it
             # cannot be computed. Omitted from the response where Chat and Cowork unified is
@@ -212,8 +230,10 @@ module Anthropic
                 distinct_user_count: Integer,
                 install_count: T.nilable(Integer),
                 invocation_count: Integer,
+                organization_plugin_id: T.nilable(String),
                 plugin_id: T.nilable(String),
                 plugin_name: String,
+                qualified_plugin_name: T.nilable(String),
                 chat_cowork_unified_metrics:
                   T.nilable(
                     Anthropic::Beta::Organization::BetaAnalyticsPluginChatCoworkUnifiedMetrics
