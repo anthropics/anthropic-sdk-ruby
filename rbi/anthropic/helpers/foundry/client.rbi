@@ -21,7 +21,7 @@ module Anthropic
         end
 
         # @api private
-        sig { override.returns(T::Boolean) }
+        sig { returns(T::Boolean) }
         private def resolve_default_credentials?
         end
 

@@ -15,20 +15,17 @@ module Anthropic
         # OAuth2 scope required to call the gateway.
         SCOPE = "https://www.googleapis.com/auth/cloud-platform"
 
-        LOCATION_URL_TEMPLATE =
-          "https://claude.googleapis.com/v1/projects/%<project>s/locations/%<location>s"
-
         # Gateway base URL template; override via `base_url` or
         # `ANTHROPIC_GOOGLE_CLOUD_BASE_URL`.
-        URL_TEMPLATE = "#{LOCATION_URL_TEMPLATE}/workspaces/%<workspace_id>s/invoke".freeze
+        URL_TEMPLATE = "https://claude.googleapis.com/v1/projects/%<project>s/locations/%<location>s/workspaces/%<workspace_id>s/invoke"
 
         # Gateway base URL template for organization-level routes, which are
         # served from a base with no workspace in it.
-        ORGANIZATION_URL_TEMPLATE = "#{LOCATION_URL_TEMPLATE}/claudeOrganization/invoke".freeze
+        ORGANIZATION_URL_TEMPLATE = "https://claude.googleapis.com/v1/projects/%<project>s/locations/%<location>s/claudeOrganization/invoke"
 
-        ORGANIZATION_PATH_PATTERN = %r{\A/v1/(?:organizations/|compliance/|user_profiles(?:/|\z))}
+        ORGANIZATION_PATH_PATTERN = %r{\A/v1/(?:compliance/|organizations/|user_profiles(?:/|\z))}
 
-        private_constant :LOCATION_URL_TEMPLATE, :ORGANIZATION_PATH_PATTERN
+        private_constant :ORGANIZATION_PATH_PATTERN
 
         # @return [String, nil]
         attr_reader :project
@@ -157,6 +154,8 @@ module Anthropic
           # one; `base_url` is always resolved by this point, so the parent's
           # `ANTHROPIC_BASE_URL` fallback never applies.
           super(
+            api_key: nil,
+            auth_token: nil,
             base_url: base_url,
             timeout: timeout,
             max_retries: max_retries,

@@ -101,6 +101,7 @@ module Anthropic
           # one route the gateway does not serve.
           super(
             api_key: effective_api_key,
+            auth_token: nil,
             base_url: resolved_base_url,
             timeout: timeout,
             max_retries: max_retries,
@@ -121,7 +122,7 @@ module Anthropic
         private def build_request(req, opts)
           # Id-parameterized routes pass `path` as an Array whose first element
           # is the format string (e.g. `["v1/user_profiles/%1$s/action_urls", id]`).
-          if Array(req[:path]).first.to_s.match?(%r{\Av1/user_profiles/[^/]+/action_urls})
+          if Array(req[:path]).first.to_s.match?(%r{\A(?:v1/user_profiles/[^/]+/action_urls)})
             raise NotImplementedError.new("User profile action URLs are not supported on the AWS gateway.")
           end
 

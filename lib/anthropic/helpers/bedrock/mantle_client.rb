@@ -97,6 +97,7 @@ module Anthropic
 
           super(
             api_key: effective_api_key,
+            auth_token: nil,
             base_url: resolved_base_url,
             max_retries: max_retries,
             timeout: timeout,

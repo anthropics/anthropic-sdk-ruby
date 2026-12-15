@@ -135,6 +135,7 @@ module Anthropic
           # {#resolve_default_credentials?} keeps first-party credential
           # auto-discovery out of the picture when it is absent.
           super(
+            api_key: nil,
             auth_token: @signer ? nil : api_key,
             base_url: base_url,
             timeout: timeout,

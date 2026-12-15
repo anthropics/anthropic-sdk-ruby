@@ -767,9 +767,9 @@ class Anthropic::Test::GoogleCloudClientTest < Minitest::Test
     assert_empty(
       families - ORGANIZATION_ROUTE_FAMILIES - WORKSPACE_ROUTE_FAMILIES,
       "Decide whether Google Cloud serves each of these route families at the organization " \
-      "endpoint or the workspace endpoint. For the organization endpoint, add the family to " \
-      "ORGANIZATION_PATH_PATTERN in lib/anthropic/helpers/google_cloud/client.rb and to " \
-      "ORGANIZATION_ROUTE_FAMILIES in this file. Otherwise add it to WORKSPACE_ROUTE_FAMILIES"
+      "endpoint or the workspace endpoint. For the organization endpoint, add the family to the " \
+      "google_cloud client in the SDK generator's config, and to ORGANIZATION_ROUTE_FAMILIES in " \
+      "the generator's template of this test. Otherwise add it to WORKSPACE_ROUTE_FAMILIES there."
     )
   end
 
