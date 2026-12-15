@@ -15,7 +15,6 @@ module Anthropic
       GEN_AI_TOOL_DESCRIPTION = "gen_ai.tool.description"
       GEN_AI_TOOL_NAME = "gen_ai.tool.name"
       GEN_AI_TOOL_TYPE = "gen_ai.tool.type"
-      GEN_AI_USAGE_INPUT_TOKENS = "gen_ai.usage.input_tokens"
       GEN_AI_OPERATION_NAME_VALUE_EXECUTE_TOOL = "execute_tool"
       GEN_AI_OPERATION_NAME_VALUE_INVOKE_AGENT = "invoke_agent"
       GEN_AI_TOOL_TYPE_VALUE_FUNCTION = "function"
