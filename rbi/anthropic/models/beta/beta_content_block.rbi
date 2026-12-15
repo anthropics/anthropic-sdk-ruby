@@ -279,7 +279,8 @@ module Anthropic
           caller_: nil,
           # For a toolset member tool_use, the toolset family.
           toolset_name: nil,
-          # Summary of compacted content, or null if compaction failed
+          # The summary text, or null when no summary was produced. Never null on a block
+          # that carries a `signature`.
           content: nil,
           tool_use_id: nil,
           # The name of the MCP server
@@ -288,10 +289,13 @@ module Anthropic
           file_id: nil,
           # Opaque metadata from prior compaction, to be round-tripped verbatim
           encrypted_content: nil,
-          # The tool changes of the compacted range: the `tool_addition` and `tool_removal`
-          # blocks that take the request's `tools` to the tool set in effect at the end of
-          # the range, or `[]` when the range changed no tool. Absent when the server did
-          # not compute them. Send the block back unchanged.
+          # Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that
+          # take the request's `tools` to the tool set in effect when the summarized
+          # messages end. Absent, never `[]`, when those messages held no tool block or the
+          # server did not record the changes. The request's `tools` then apply after the
+          # summary, and a caller that still needs the changes sends them itself in a
+          # `role: "system"` message after the block. Send the block back unchanged. `null`
+          # and `[]` sent back mean absent.
           tool_changes: nil,
           # The model whose output ends at this point — the model that declined at this hop.
           # When the declining hop is the requested model, its `model` echoes the top-level
