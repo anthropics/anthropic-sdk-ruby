@@ -652,8 +652,34 @@ module Anthropic
             res
           end
 
+          unless request[:chain]
+            on_send = lambda do |req, nxt|
+              auth = Anthropic::Internal::Util.normalized_headers(auth_headers)
+              unchanged = (request.fetch(:headers).to_a & req.headers.to_a).map(&:first) - request[:user_header_keys].to_a
+              credentials = auth.slice(*unchanged)
+              status, response, headers, stream, = send_request(
+                {
+                  **request.except(:frozen_url, :frozen_body),
+                  method: req.method,
+                  url: req.url,
+                  headers: {**req.headers, **credentials},
+                  body: req.body,
+                  metadata: req.metadata,
+                  user_header_keys: (auth.keys - credentials.keys if credentials.any?),
+                  chain: nxt,
+                  last_headers: -> { attempt_headers }
+                },
+                redirect_count: self.class::MAX_REDIRECTS,
+                retry_count: 0,
+                send_retry_header: send_retry_header
+              )
+              APIResponse.new(status:, headers:, body: stream, raw: response, request: req)
+            end
+            api_req.metadata[:_retry_control] = RetryControl.new(on_send:, on_stop: -> { max_retries = 0 })
+          end
+
           begin
-            chain = Anthropic::Middleware.build_chain(
+            chain = request[:chain] || Anthropic::Middleware.build_chain(
               [*@middleware, *request_middleware, *provider_middleware],
               terminal
             )
@@ -674,7 +700,7 @@ module Anthropic
             raise unless retryable_error?(e)
             status = e
             # The headers of that response, so that the retry waits as long as the server asked.
-            headers = attempt_headers || {}
+            headers = attempt_headers || request[:last_headers]&.call || {}
           end
 
           case status
@@ -982,6 +1008,39 @@ module Anthropic
               metadata: T::Hash[Symbol, T.anything]
             }
           end
+        end
+      end
+
+      # @api private
+      class RetryControl
+        # @api private
+        #
+        # @param req [Anthropic::APIRequest]
+        #
+        # @return [Anthropic::Internal::Transport::RetryControl, nil]
+        def self.of(req) = req.metadata[:_retry_control]
+
+        # @api private
+        #
+        # @param req [Anthropic::APIRequest]
+        # @param nxt [#call]
+        #
+        # @return [Anthropic::APIResponse]
+        def send_with_retries(req, nxt)
+          stop_retries
+          @on_send.call(req, nxt)
+        end
+
+        # @api private
+        def stop_retries = @on_stop.call
+
+        # @api private
+        #
+        # @param on_send [Proc]
+        # @param on_stop [Proc]
+        def initialize(on_send:, on_stop:)
+          @on_send = on_send
+          @on_stop = on_stop
         end
       end
     end

@@ -13,6 +13,7 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
   Client = Anthropic::Client
   Errors = Anthropic::Errors
   Middleware = Anthropic::Middleware
+  RetryControl = Anthropic::Internal::Transport::RetryControl
 
   URL = %r{\Ahttp://localhost/things}
 
@@ -286,6 +287,45 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
     assert_equal([30.0], Thread.current.thread_variable_get(:mock_sleep))
   end
 
+  def test_request_that_a_middleware_sends_is_retried_without_starting_the_call_over
+    stub_statuses(200).then.to_timeout
+    middleware = lambda do |req, nxt|
+      nxt.call(req)
+      RetryControl.of(req).send_with_retries(req.with(body: {name: "b"}), nxt)
+    end
+
+    assert_raises(Anthropic::Errors::APITimeoutError) do
+      post(client(middleware: middleware, max_retries: 2))
+    end
+    assert_equal(%w[a b b b], @sent.map { JSON.parse(_1.body).fetch("name") })
+  end
+
+  def test_redirect_of_a_request_from_a_middleware_is_not_followed
+    stub_statuses(200).then.to_return(status: 307, headers: {"location" => "http://example.com/things"})
+    middleware = lambda do |req, nxt|
+      nxt.call(req)
+      RetryControl.of(req).send_with_retries(req, nxt)
+    end
+
+    assert_raises(Anthropic::Errors::APIConnectionError) { post(client(middleware: middleware)) }
+    assert_equal(%w[localhost localhost], @sent.map { _1.uri.host })
+  end
+
+  def test_middleware_can_stop_retries
+    stub_statuses(503)
+    fail_after = ->(_res) { raise Anthropic::Errors::RetryableError }
+    [:itself.to_proc, fail_after].each do |finish|
+      middleware = lambda do |req, nxt|
+        RetryControl.of(req).stop_retries
+        finish.call(nxt.call(req))
+      end
+
+      assert_raises(Anthropic::Errors::Error) { post(client(middleware: middleware)) }
+      assert_equal(1, @sent.length)
+      @sent.clear
+    end
+  end
+
   def test_middleware_can_answer_without_a_request
     middleware = lambda do |req, _nxt|
       Anthropic::APIResponse.new(
@@ -418,6 +458,20 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
     assert_equal(CALLS * 2, @sent.length)
   end
 
+  def test_unread_stream_of_a_request_from_a_middleware_frees_its_connection
+    stub_statuses(200)
+    middleware = lambda do |req, nxt|
+      RetryControl.of(req).send_with_retries(req, nxt)
+      nxt.call(req)
+    end
+    subject = client(middleware: middleware, timeout: 0.5)
+    stream_class = Class.new { def initialize(**) = nil }
+
+    CALLS.times { subject.request(method: :post, path: "things", stream: stream_class) }
+
+    assert_equal(CALLS * 2, @sent.length)
+  end
+
   def test_streaming_response_is_buffered_only_by_force
     response = APIResponse.new(status: 200, body: %w[a b].each, streaming: true)
 
@@ -526,6 +580,17 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
 
   def test_body_dropped_while_a_middleware_reads_it_is_not_retried_when_the_server_says_so
     middleware = ->(req, nxt) { nxt.call(req).buffer! }
+
+    serve(dropped("x-should-retry: false"), WHOLE) do |client, requests|
+      assert_raises(Anthropic::Errors::APIConnectionError) do
+        client.request(method: :get, path: "things", options: {middleware: middleware})
+      end
+      assert_equal(1, requests.length)
+    end
+  end
+
+  def test_dropped_body_of_a_request_from_a_middleware_is_not_retried_when_the_server_says_so
+    middleware = ->(req, nxt) { RetryControl.of(req).send_with_retries(req, nxt) }
 
     serve(dropped("x-should-retry: false"), WHOLE) do |client, requests|
       assert_raises(Anthropic::Errors::APIConnectionError) do
@@ -710,6 +775,43 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
     post(client(rotating_credentials_class, middleware: clear))
 
     assert_equal(["Bearer first", nil, nil], sent_credentials)
+  end
+
+  def send_again(req, nxt)
+    res = nxt.call(req)
+    res.status == 200 ? RetryControl.of(req).send_with_retries(req, nxt) : res
+  end
+
+  def test_credentials_are_read_again_for_a_request_from_a_middleware
+    stub_statuses(200)
+
+    post(client(rotating_credentials_class, middleware: method(:send_again)))
+
+    assert_equal(["Bearer first", "Bearer second"], sent_credentials)
+  end
+
+  def test_request_from_a_middleware_keeps_the_credentials_of_another_middleware
+    stub_statuses(200, 500, 200)
+    klass = client_class { define_method(:auth_headers) { |**| {"Authorization" => nil} } }
+    authenticate = lambda do |req, nxt|
+      nxt.call(req.with(headers: {**req.headers, "authorization" => "Bearer mine"}))
+    end
+
+    post(client(klass, middleware: [authenticate, method(:send_again)]))
+
+    assert_equal(["Bearer mine"] * 3, sent_credentials)
+  end
+
+  def test_request_from_a_middleware_has_no_credentials_after_a_cross_origin_redirect
+    stub_request(:post, URL).to_return(status: 307, headers: {"location" => "http://example.com/things"})
+    stub_request(:post, "http://example.com/things")
+      .to_return_json({status: 200, body: {}}, {status: 500, body: {}}, {status: 200, body: {}})
+    tokens = [nil, "late", "late"].each
+    klass = client_class { define_method(:auth_headers) { |**| {"Authorization" => tokens.next}.compact } }
+
+    post(client(klass, middleware: method(:send_again)))
+
+    assert_equal([nil] * 4, sent_credentials)
   end
 
   def test_no_header_that_authenticates_follows_a_cross_origin_redirect
