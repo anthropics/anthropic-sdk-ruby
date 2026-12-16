@@ -6,6 +6,7 @@ module Anthropic
       Beta::BetaWebhookSessionRunningEventData
 
     module Beta
+      # @deprecated This event is never sent. Use `session.status_run_started` instead.
       class BetaWebhookSessionRunningEventData < Anthropic::Internal::Type::BaseModel
         OrHash =
           T.type_alias do

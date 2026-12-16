@@ -6,6 +6,7 @@ module Anthropic
       Beta::BetaWebhookSessionCreatedEventData
 
     module Beta
+      # @deprecated This event is never sent, and nothing replaces it.
       class BetaWebhookSessionCreatedEventData < Anthropic::Internal::Type::BaseModel
         OrHash =
           T.type_alias do

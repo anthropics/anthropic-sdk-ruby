@@ -5,6 +5,7 @@ module Anthropic
     BetaWebhookSessionIdledEventData = Beta::BetaWebhookSessionIdledEventData
 
     module Beta
+      # @deprecated This event is never sent. Use `session.status_idled` instead.
       class BetaWebhookSessionIdledEventData < Anthropic::Internal::Type::BaseModel
         OrHash =
           T.type_alias do
