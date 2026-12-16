@@ -15,22 +15,18 @@ module Anthropic
           # The organization's External Storage that `external_storage_id` names.
           variant :external, -> { Anthropic::Beta::Organization::BetaExternalStorageMember }
 
-          # The organization's zero data retention applies. For `safeguards_storage` only.
-          variant :none, -> { Anthropic::Beta::Organization::BetaNoStorage }
-
           module Type
             extend Anthropic::Internal::Type::Enum
 
             INTERNAL = :internal
             EXTERNAL = :external
-            NONE = :none
 
             # @!method self.values
             #   @return [Array<Symbol>]
           end
 
           # @!method self.variants
-          #   @return [Array(Anthropic::Models::Beta::Organization::BetaInternalStorage, Anthropic::Models::Beta::Organization::BetaExternalStorageMember, Anthropic::Models::Beta::Organization::BetaNoStorage)]
+          #   @return [Array(Anthropic::Models::Beta::Organization::BetaInternalStorage, Anthropic::Models::Beta::Organization::BetaExternalStorageMember)]
 
           # Creates a new instance of the variant class whose `type` matches the given
           # value, passing the remaining arguments to its constructor.
@@ -45,15 +41,13 @@ module Anthropic
           #   @option args [String] :external_storage_id The External Storage ID, which starts with `estrg_`.
           #
           # @raise [ArgumentError]
-          # @return [Anthropic::Models::Beta::Organization::BetaInternalStorage, Anthropic::Models::Beta::Organization::BetaExternalStorageMember, Anthropic::Models::Beta::Organization::BetaNoStorage]
+          # @return [Anthropic::Models::Beta::Organization::BetaInternalStorage, Anthropic::Models::Beta::Organization::BetaExternalStorageMember]
           def self.new(type:, **args)
             case type.to_sym
             when :internal
               Anthropic::Beta::Organization::BetaInternalStorage.new(**args)
             when :external
               Anthropic::Beta::Organization::BetaExternalStorageMember.new(**args)
-            when :none
-              Anthropic::Beta::Organization::BetaNoStorage.new(**args)
             else
               raise ArgumentError, "unknown type: #{type}"
             end

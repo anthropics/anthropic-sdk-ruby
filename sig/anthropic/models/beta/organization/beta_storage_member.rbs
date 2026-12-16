@@ -5,19 +5,17 @@ module Anthropic
         type beta_storage_member =
           Anthropic::Beta::Organization::BetaInternalStorage
           | Anthropic::Beta::Organization::BetaExternalStorageMember
-          | Anthropic::Beta::Organization::BetaNoStorage
 
         module BetaStorageMember
           extend Anthropic::Internal::Type::Union
 
-          type type_ = :internal | :external | :none
+          type type_ = :internal | :external
 
           module Type
             extend Anthropic::Internal::Type::Enum
 
             INTERNAL: :internal
             EXTERNAL: :external
-            NONE: :none
 
             def self?.values: -> ::Array[Anthropic::Models::Beta::Organization::BetaStorageMember::type_]
           end
@@ -32,9 +30,6 @@ module Anthropic
               type: :external | "external",
               external_storage_id: String
             ) -> Anthropic::Beta::Organization::BetaExternalStorageMember
-            | (
-              type: :none | "none"
-            ) -> Anthropic::Beta::Organization::BetaNoStorage
             | (
               type: Anthropic::Models::Beta::Organization::BetaStorageMember::type_
               | String,

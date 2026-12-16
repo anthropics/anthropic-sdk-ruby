@@ -33,9 +33,8 @@ module Anthropic
           # Where the data Anthropic's safeguards systems retain for the Workspace goes.
           # `external` sends it to the External Storage that `external_storage_id` names.
           # `internal` means no External Storage: it goes to Anthropic's storage or, on a
-          # cloud provider's platform, to that provider's storage. `none` means that the
-          # organization's zero data retention applies. A recent change may not have taken
-          # effect yet.
+          # cloud provider's platform, to that provider's storage. A recent change may not
+          # have taken effect yet.
           sig do
             returns(
               T.nilable(
@@ -50,8 +49,7 @@ module Anthropic
               safeguards_storage:
                 T.any(
                   Anthropic::Beta::Organization::BetaInternalStorage::OrHash,
-                  Anthropic::Beta::Organization::BetaExternalStorageMember::OrHash,
-                  Anthropic::Beta::Organization::BetaNoStorage::OrHash
+                  Anthropic::Beta::Organization::BetaExternalStorageMember::OrHash
                 )
             ).void
           end
@@ -75,8 +73,7 @@ module Anthropic
               transcripts_storage:
                 T.any(
                   Anthropic::Beta::Organization::BetaInternalStorage::OrHash,
-                  Anthropic::Beta::Organization::BetaExternalStorageMember::OrHash,
-                  Anthropic::Beta::Organization::BetaNoStorage::OrHash
+                  Anthropic::Beta::Organization::BetaExternalStorageMember::OrHash
                 )
             ).void
           end
@@ -89,14 +86,12 @@ module Anthropic
               safeguards_storage:
                 T.any(
                   Anthropic::Beta::Organization::BetaInternalStorage::OrHash,
-                  Anthropic::Beta::Organization::BetaExternalStorageMember::OrHash,
-                  Anthropic::Beta::Organization::BetaNoStorage::OrHash
+                  Anthropic::Beta::Organization::BetaExternalStorageMember::OrHash
                 ),
               transcripts_storage:
                 T.any(
                   Anthropic::Beta::Organization::BetaInternalStorage::OrHash,
-                  Anthropic::Beta::Organization::BetaExternalStorageMember::OrHash,
-                  Anthropic::Beta::Organization::BetaNoStorage::OrHash
+                  Anthropic::Beta::Organization::BetaExternalStorageMember::OrHash
                 )
             ).returns(T.attached_class)
           end
@@ -107,9 +102,8 @@ module Anthropic
             # Where the data Anthropic's safeguards systems retain for the Workspace goes.
             # `external` sends it to the External Storage that `external_storage_id` names.
             # `internal` means no External Storage: it goes to Anthropic's storage or, on a
-            # cloud provider's platform, to that provider's storage. `none` means that the
-            # organization's zero data retention applies. A recent change may not have taken
-            # effect yet.
+            # cloud provider's platform, to that provider's storage. A recent change may not
+            # have taken effect yet.
             safeguards_storage: nil,
             # Where copies of the Workspace's transcripts and its cases (Anthropic's safety
             # findings about those transcripts) go. `external` sends them to the External

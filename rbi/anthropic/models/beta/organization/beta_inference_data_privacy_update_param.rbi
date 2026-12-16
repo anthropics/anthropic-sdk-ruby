@@ -36,16 +36,13 @@ module Anthropic
           # the change takes effect. `external` sends it to the External Storage that
           # `external_storage_id` names. `internal` means no External Storage: it goes to
           # Anthropic's storage or, on a cloud provider's platform, to that provider's
-          # storage. In an organization with zero data retention, `none` keeps the Workspace
-          # on it, a change to `external` turns retention on, and a change to `internal` is
-          # made in the Console. When omitted, unchanged. Cannot be null.
+          # storage. When omitted, unchanged. Cannot be null.
           sig do
             returns(
               T.nilable(
                 T.any(
                   Anthropic::Beta::Organization::BetaInternalStorageParam,
-                  Anthropic::Beta::Organization::BetaExternalStorageMemberParam,
-                  Anthropic::Beta::Organization::BetaNoStorageParam
+                  Anthropic::Beta::Organization::BetaExternalStorageMemberParam
                 )
               )
             )
@@ -57,8 +54,7 @@ module Anthropic
               safeguards_storage:
                 T.any(
                   Anthropic::Beta::Organization::BetaInternalStorageParam::OrHash,
-                  Anthropic::Beta::Organization::BetaExternalStorageMemberParam::OrHash,
-                  Anthropic::Beta::Organization::BetaNoStorageParam::OrHash
+                  Anthropic::Beta::Organization::BetaExternalStorageMemberParam::OrHash
                 )
             ).void
           end
@@ -74,8 +70,7 @@ module Anthropic
               T.nilable(
                 T.any(
                   Anthropic::Beta::Organization::BetaInternalStorageParam,
-                  Anthropic::Beta::Organization::BetaExternalStorageMemberParam,
-                  Anthropic::Beta::Organization::BetaNoStorageParam
+                  Anthropic::Beta::Organization::BetaExternalStorageMemberParam
                 )
               )
             )
@@ -87,8 +82,7 @@ module Anthropic
               transcripts_storage:
                 T.any(
                   Anthropic::Beta::Organization::BetaInternalStorageParam::OrHash,
-                  Anthropic::Beta::Organization::BetaExternalStorageMemberParam::OrHash,
-                  Anthropic::Beta::Organization::BetaNoStorageParam::OrHash
+                  Anthropic::Beta::Organization::BetaExternalStorageMemberParam::OrHash
                 )
             ).void
           end
@@ -104,14 +98,12 @@ module Anthropic
               safeguards_storage:
                 T.any(
                   Anthropic::Beta::Organization::BetaInternalStorageParam::OrHash,
-                  Anthropic::Beta::Organization::BetaExternalStorageMemberParam::OrHash,
-                  Anthropic::Beta::Organization::BetaNoStorageParam::OrHash
+                  Anthropic::Beta::Organization::BetaExternalStorageMemberParam::OrHash
                 ),
               transcripts_storage:
                 T.any(
                   Anthropic::Beta::Organization::BetaInternalStorageParam::OrHash,
-                  Anthropic::Beta::Organization::BetaExternalStorageMemberParam::OrHash,
-                  Anthropic::Beta::Organization::BetaNoStorageParam::OrHash
+                  Anthropic::Beta::Organization::BetaExternalStorageMemberParam::OrHash
                 )
             ).returns(T.attached_class)
           end
@@ -123,9 +115,7 @@ module Anthropic
             # the change takes effect. `external` sends it to the External Storage that
             # `external_storage_id` names. `internal` means no External Storage: it goes to
             # Anthropic's storage or, on a cloud provider's platform, to that provider's
-            # storage. In an organization with zero data retention, `none` keeps the Workspace
-            # on it, a change to `external` turns retention on, and a change to `internal` is
-            # made in the Console. When omitted, unchanged. Cannot be null.
+            # storage. When omitted, unchanged. Cannot be null.
             safeguards_storage: nil,
             # Where copies of the Workspace's transcripts and its cases (Anthropic's safety
             # findings about those transcripts) go once the change takes effect. `external`
@@ -144,14 +134,12 @@ module Anthropic
                 safeguards_storage:
                   T.any(
                     Anthropic::Beta::Organization::BetaInternalStorageParam,
-                    Anthropic::Beta::Organization::BetaExternalStorageMemberParam,
-                    Anthropic::Beta::Organization::BetaNoStorageParam
+                    Anthropic::Beta::Organization::BetaExternalStorageMemberParam
                   ),
                 transcripts_storage:
                   T.any(
                     Anthropic::Beta::Organization::BetaInternalStorageParam,
-                    Anthropic::Beta::Organization::BetaExternalStorageMemberParam,
-                    Anthropic::Beta::Organization::BetaNoStorageParam
+                    Anthropic::Beta::Organization::BetaExternalStorageMemberParam
                   )
               }
             )
