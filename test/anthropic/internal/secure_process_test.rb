@@ -477,6 +477,27 @@ class Anthropic::Test::SecureProcessTest < Minitest::Test
     assert_gone(written("pid"))
   end
 
+  def test_when_another_thread_has_closed_the_watchdog_the_host_process_exits_without_an_error
+    said = ruby(<<~RUBY)
+      S.const_get(:Child).prepend(Module.new { def sweep(table) = [@watchdog.close, super].last })
+      S::Session.start(SH, S.args(""), env: S::Env::HostWithout.new(names: []), cwd: ROOT)
+    RUBY
+
+    assert_empty(said)
+  end
+
+  def test_the_host_process_can_exit_while_another_thread_stops_a_child
+    said = ruby(<<~RUBY)
+      S.const_get(:Child).prepend(Module.new { private def left? = sleep(0.3) && super })
+      argv = S.args("-c {}", "exec /bin/sleep 60")
+      Thread.report_on_exception = false
+      Thread.new { S.run(SH, argv, cwd: ROOT, timeout: 0.1, max_bytes: 0, exits: {}) }
+      sleep(0.25)
+    RUBY
+
+    assert_empty(said)
+  end
+
   def test_a_forked_copy_of_the_host_process_sends_no_signal
     session = shell
     start = now

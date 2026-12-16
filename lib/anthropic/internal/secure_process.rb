@@ -443,7 +443,7 @@ module Anthropic
           # To each by its own number as well, or one that leaves the group right after the listing would get none.
           # One that belongs to another user does not count: it goes on, and so would the listings.
           sent = ours ? [-@pid, *found.keys].select { signal(_1, :KILL) || !signal(_1, 0) } : []
-          signal(@watchdog.pid, :KILL) if @watchdog
+          kill_watchdog
           @is_session && ((sent & found.keys) - before.keys).any?
         end
 
@@ -486,6 +486,12 @@ module Anthropic
           )
         rescue SystemCallError
           nil # the child runs without one
+        end
+
+        def kill_watchdog
+          signal(@watchdog.pid, :KILL) if @watchdog
+        rescue IOError
+          nil # closed: a stop in another thread has killed it
         end
 
         def reap
@@ -557,11 +563,12 @@ module Anthropic
               sleep(POLL) while left? && now < deadline
             ensure
               LIVE_LOCK.synchronize { LIVE.delete(self) }
-              thread { @watchdog.close } if @watchdog # it sets $? for its thread
               synchronize do
                 @stop_is_over = true
                 @changed.broadcast
               end
+              # It sets $? for its thread. Last, because this raises once the host is exiting.
+              thread { @watchdog.close } if @watchdog
             end
           end
         end
