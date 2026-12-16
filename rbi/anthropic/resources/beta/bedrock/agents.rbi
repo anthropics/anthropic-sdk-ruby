@@ -67,11 +67,10 @@ module Anthropic
             # `execution_identity` on create session), as an object:
             # `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field is required: if a
             # create-agent request names no role, or an empty one, Amazon Bedrock refuses it
-            # with a 400 error. The role cannot be set, changed or removed after the agent is
-            # created: a different role needs a new agent. This field does not limit the roles
-            # of the agent's sessions: a create-session request can name another role. It is
-            # not the execution role of the session's sandbox. Only a caller that signs in as
-            # an IAM role can send a role, so only such a caller can create an agent.
+            # with a 400 error. This field does not limit the roles of the agent's sessions: a
+            # create-session request can name another role. It is not the execution role of
+            # the session's sandbox. Only a caller that signs in as an IAM role can send a
+            # role, so only such a caller can create an agent.
             execution_identity:,
             # Body param: Model identifier. Amazon Bedrock takes an inference profile ID, such
             # as `us.anthropic.claude-sonnet-5-5`. The prefix of the ID, such as `us.`, `eu.`
@@ -99,7 +98,7 @@ module Anthropic
             skills: nil,
             # Body param: System prompt for the agent.
             system_: nil,
-            # Body param: Tool configurations available to the agent. Maximum 128. Null is
+            # Body param: Tool configurations available to the agent. Maximum 256. Null is
             # treated as an empty array. `web_fetch` and `web_search` are not supported on
             # Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
             tools: nil,
@@ -220,7 +219,7 @@ module Anthropic
             # Body param: System prompt. Omit to preserve; send null to clear.
             system_: nil,
             # Body param: Tool configurations available to the agent. Full replacement. Omit
-            # to preserve; send empty array or null to clear. Maximum 128. `web_fetch` and
+            # to preserve; send empty array or null to clear. Maximum 256. `web_fetch` and
             # `web_search` are not supported on Amazon Bedrock: a `configs` entry that names
             # either fails with a 400 error.
             tools: nil,

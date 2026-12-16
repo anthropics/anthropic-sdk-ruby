@@ -84,8 +84,7 @@ module Anthropic
           end
           attr_writer :traces
 
-          # This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11`
-          # in this header.
+          # Optional header to specify the beta version(s) you want to use.
           sig do
             returns(
               T.nilable(
@@ -154,8 +153,7 @@ module Anthropic
             # The settings for the traces that the destination receives. If you leave it out,
             # every setting takes its default.
             traces: nil,
-            # This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11`
-            # in this header.
+            # Optional header to specify the beta version(s) you want to use.
             betas: nil,
             request_options: {}
           )

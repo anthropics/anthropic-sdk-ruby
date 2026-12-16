@@ -110,6 +110,7 @@ module Anthropic
 
           super(
             api_key: api_key,
+            auth_token: nil,
             base_url: base_url,
             timeout: timeout,
             max_retries: max_retries,

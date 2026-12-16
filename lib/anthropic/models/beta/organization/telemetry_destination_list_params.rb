@@ -36,8 +36,7 @@ module Anthropic
           optional :workspace_ids, Anthropic::Internal::Type::ArrayOf[String]
 
           # @!attribute betas
-          #   This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11`
-          #   in this header.
+          #   Optional header to specify the beta version(s) you want to use.
           #
           #   @return [Array<Symbol, String, Anthropic::Models::AnthropicBeta>, nil]
           optional :betas, -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::AnthropicBeta] }
@@ -53,7 +52,7 @@ module Anthropic
           #
           #   @param workspace_ids [Array<String>] Return only the destinations that cover at least one of these workspaces…
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
         end

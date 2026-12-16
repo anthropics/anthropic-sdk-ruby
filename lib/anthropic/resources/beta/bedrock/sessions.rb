@@ -118,7 +118,7 @@ module Anthropic
           #
           # @param metadata [Hash{Symbol=>String, nil}, nil] Body param: Changes to the metadata.
           #
-          # @param title [String, nil] Body param: Human-readable session title.
+          # @param title [String, nil] Body param: Human-readable session title. Null leaves the title unchanged.
           #
           # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #

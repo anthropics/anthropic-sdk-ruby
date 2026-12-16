@@ -9,8 +9,10 @@ module Anthropic
             distinct_user_count: Integer,
             install_count: Integer?,
             invocation_count: Integer,
+            organization_plugin_id: String?,
             plugin_id: String?,
             plugin_name: String,
+            qualified_plugin_name: String?,
             chat_cowork_unified_metrics: Anthropic::Beta::Organization::BetaAnalyticsPluginChatCoworkUnifiedMetrics?,
             product: String?,
             rbac_group_id: String?,
@@ -29,9 +31,13 @@ module Anthropic
 
           attr_accessor invocation_count: Integer
 
+          attr_accessor organization_plugin_id: String?
+
           attr_accessor plugin_id: String?
 
           attr_accessor plugin_name: String
+
+          attr_accessor qualified_plugin_name: String?
 
           attr_accessor chat_cowork_unified_metrics: Anthropic::Beta::Organization::BetaAnalyticsPluginChatCoworkUnifiedMetrics?
 
@@ -49,8 +55,10 @@ module Anthropic
             distinct_user_count: Integer,
             install_count: Integer?,
             invocation_count: Integer,
+            organization_plugin_id: String?,
             plugin_id: String?,
             plugin_name: String,
+            qualified_plugin_name: String?,
             ?chat_cowork_unified_metrics: Anthropic::Beta::Organization::BetaAnalyticsPluginChatCoworkUnifiedMetrics?,
             ?product: String?,
             ?rbac_group_id: String?,
@@ -64,8 +72,10 @@ module Anthropic
             distinct_user_count: Integer,
             install_count: Integer?,
             invocation_count: Integer,
+            organization_plugin_id: String?,
             plugin_id: String?,
             plugin_name: String,
+            qualified_plugin_name: String?,
             chat_cowork_unified_metrics: Anthropic::Beta::Organization::BetaAnalyticsPluginChatCoworkUnifiedMetrics?,
             product: String?,
             rbac_group_id: String?,

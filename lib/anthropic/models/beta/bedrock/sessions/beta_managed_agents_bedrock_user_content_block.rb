@@ -17,7 +17,7 @@ module Anthropic
             # Image content, specified directly as base64 data. Amazon Bedrock does not take an image by URL or by file ID.
             variant :image, -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockImageBlock }
 
-            # Document content, specified directly as base64 data or as text. Amazon Bedrock does not take a document by URL or by file ID. A base64 document must be a PDF.
+            # Document content, specified directly as base64 data or as text. Amazon Bedrock does not take a document by URL or by file ID. A base64 document must be a PDF, with `media_type` set to `application/pdf`.
             variant :document,
                     -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockDocumentBlock }
 

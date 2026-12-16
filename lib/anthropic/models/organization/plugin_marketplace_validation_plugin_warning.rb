@@ -5,7 +5,8 @@ module Anthropic
     module Organization
       class PluginMarketplaceValidationPluginWarning < Anthropic::Internal::Type::BaseModel
         # @!attribute error_code
-        #   A stable identifier for the kind of warning.
+        #   A stable identifier for the kind of warning. `message` says what to do, if
+        #   anything. More codes may be added.
         #
         #   @return [String]
         required :error_code, String
@@ -17,6 +18,10 @@ module Anthropic
         required :message, String
 
         # @!method initialize(error_code:, message:)
+        #   Some parameter documentations has been truncated, see
+        #   {Anthropic::Models::Organization::PluginMarketplaceValidationPluginWarning} for
+        #   more details.
+        #
         #   @param error_code [String] A stable identifier for the kind of warning.
         #
         #   @param message [String] What the warning is about, such as what would be left out and why.

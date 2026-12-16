@@ -51,7 +51,7 @@ module Anthropic
           #   The HTTPS URL that deliveries are sent to.
           #
           #   @return [String, nil]
-          optional :url, String
+          optional :url, String, sensitive: true
 
           # @!attribute betas
           #   This endpoint is in beta: requests must send `webhooks-2026-10-07` in this

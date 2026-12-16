@@ -68,17 +68,18 @@ module Anthropic
       GEN_AI_REQUEST_STREAM = "gen_ai.request.stream"
       GEN_AI_RESPONSE_ID = "gen_ai.response.id"
       GEN_AI_RESPONSE_MODEL = "gen_ai.response.model"
-      GEN_AI_USAGE_CACHE_WRITE_INPUT_TOKENS = "gen_ai.usage.cache_write.input_tokens"
+      ANTHROPIC_RESPONSE_SERVICE_TIER = "anthropic.response.service_tier"
+      GEN_AI_USAGE_REASONING_OUTPUT_TOKENS = "gen_ai.usage.reasoning.output_tokens"
+      ANTHROPIC_MESSAGE_STOP_REASON = "anthropic.message.stop_reason"
+      ANTHROPIC_MESSAGE_STOP_DETAILS_CATEGORY = "anthropic.message.stop_details.category"
+      GEN_AI_USAGE_INPUT_TOKENS = "gen_ai.usage.input_tokens"
+      GEN_AI_USAGE_OUTPUT_TOKENS = "gen_ai.usage.output_tokens"
       GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS = "gen_ai.usage.cache_read.input_tokens"
+      GEN_AI_USAGE_CACHE_WRITE_INPUT_TOKENS = "gen_ai.usage.cache_write.input_tokens"
       ANTHROPIC_USAGE_CACHE_CREATION_EPHEMERAL_5M_INPUT_TOKENS =
         "anthropic.usage.cache_creation.ephemeral_5m_input_tokens"
       ANTHROPIC_USAGE_CACHE_CREATION_EPHEMERAL_1H_INPUT_TOKENS =
         "anthropic.usage.cache_creation.ephemeral_1h_input_tokens"
-      ANTHROPIC_RESPONSE_SERVICE_TIER = "anthropic.response.service_tier"
-      GEN_AI_USAGE_OUTPUT_TOKENS = "gen_ai.usage.output_tokens"
-      GEN_AI_USAGE_REASONING_OUTPUT_TOKENS = "gen_ai.usage.reasoning.output_tokens"
-      ANTHROPIC_MESSAGE_STOP_REASON = "anthropic.message.stop_reason"
-      ANTHROPIC_MESSAGE_STOP_DETAILS_CATEGORY = "anthropic.message.stop_details.category"
       ANTHROPIC_MESSAGE_COUNT_TOKENS_INPUT_TOKENS = "anthropic.message.count_tokens.input_tokens"
       ANTHROPIC_SESSION_ENVIRONMENT_ID = "anthropic.session.environment.id"
       GEN_AI_AGENT_NAME = "gen_ai.agent.name"
@@ -239,6 +240,19 @@ module Anthropic
           "anthropic.organization.plugin_marketplaces.validate_archive"
         ORGANIZATION_PLUGIN_MARKETPLACES_VALIDATE_REPOSITORY =
           "anthropic.organization.plugin_marketplaces.validate_repository"
+        ORGANIZATION_TELEMETRY_DESTINATIONS_CREATE = "anthropic.organization.telemetry_destinations.create"
+        ORGANIZATION_TELEMETRY_DESTINATIONS_RETRIEVE =
+          "anthropic.organization.telemetry_destinations.retrieve"
+        ORGANIZATION_TELEMETRY_DESTINATIONS_UPDATE = "anthropic.organization.telemetry_destinations.update"
+        ORGANIZATION_TELEMETRY_DESTINATIONS_LIST = "anthropic.organization.telemetry_destinations.list"
+        ORGANIZATION_TELEMETRY_DESTINATIONS_DELETE = "anthropic.organization.telemetry_destinations.delete"
+        ORGANIZATION_TELEMETRY_DESTINATIONS_TEST = "anthropic.organization.telemetry_destinations.test"
+        ORGANIZATION_TELEMETRY_DESTINATIONS_WORKSPACES_LIST =
+          "anthropic.organization.telemetry_destinations.workspaces.list"
+        ORGANIZATION_TELEMETRY_DESTINATIONS_WORKSPACES_ADD =
+          "anthropic.organization.telemetry_destinations.workspaces.add"
+        ORGANIZATION_TELEMETRY_DESTINATIONS_WORKSPACES_REMOVE =
+          "anthropic.organization.telemetry_destinations.workspaces.remove"
         AGENTS_CREATE = "anthropic.agents.create"
         AGENTS_RETRIEVE = "anthropic.agents.retrieve"
         AGENTS_UPDATE = "anthropic.agents.update"
@@ -385,19 +399,6 @@ module Anthropic
         ORGANIZATION_CONNECTOR_REQUEST_BLOCKS_DELETE =
           "anthropic.organization.connector_request_blocks.delete"
         ORGANIZATION_CONNECTOR_REQUEST_BLOCKS_SET = "anthropic.organization.connector_request_blocks.set"
-        ORGANIZATION_TELEMETRY_DESTINATIONS_CREATE = "anthropic.organization.telemetry_destinations.create"
-        ORGANIZATION_TELEMETRY_DESTINATIONS_RETRIEVE =
-          "anthropic.organization.telemetry_destinations.retrieve"
-        ORGANIZATION_TELEMETRY_DESTINATIONS_UPDATE = "anthropic.organization.telemetry_destinations.update"
-        ORGANIZATION_TELEMETRY_DESTINATIONS_LIST = "anthropic.organization.telemetry_destinations.list"
-        ORGANIZATION_TELEMETRY_DESTINATIONS_DELETE = "anthropic.organization.telemetry_destinations.delete"
-        ORGANIZATION_TELEMETRY_DESTINATIONS_TEST = "anthropic.organization.telemetry_destinations.test"
-        ORGANIZATION_TELEMETRY_DESTINATIONS_WORKSPACES_LIST =
-          "anthropic.organization.telemetry_destinations.workspaces.list"
-        ORGANIZATION_TELEMETRY_DESTINATIONS_WORKSPACES_ADD =
-          "anthropic.organization.telemetry_destinations.workspaces.add"
-        ORGANIZATION_TELEMETRY_DESTINATIONS_WORKSPACES_REMOVE =
-          "anthropic.organization.telemetry_destinations.workspaces.remove"
         ORGANIZATION_WEBHOOKS_CREATE = "anthropic.organization.webhooks.create"
         ORGANIZATION_WEBHOOKS_RETRIEVE = "anthropic.organization.webhooks.retrieve"
         ORGANIZATION_WEBHOOKS_UPDATE = "anthropic.organization.webhooks.update"
@@ -527,24 +528,34 @@ module Anthropic
             response: {
               GEN_AI_RESPONSE_ID => [[:id], :string],
               GEN_AI_RESPONSE_MODEL => [[:model], :string],
-              GEN_AI_USAGE_CACHE_WRITE_INPUT_TOKENS => [[:usage, :cache_creation_input_tokens], :integer],
-              GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS => [[:usage, :cache_read_input_tokens], :integer],
-              ANTHROPIC_USAGE_CACHE_CREATION_EPHEMERAL_5M_INPUT_TOKENS => [
-                [:usage, :cache_creation, :ephemeral_5m_input_tokens],
-                :integer
-              ],
-              ANTHROPIC_USAGE_CACHE_CREATION_EPHEMERAL_1H_INPUT_TOKENS => [
-                [:usage, :cache_creation, :ephemeral_1h_input_tokens],
-                :integer
-              ],
               ANTHROPIC_RESPONSE_SERVICE_TIER => [[:usage, :service_tier], :string],
-              GEN_AI_USAGE_OUTPUT_TOKENS => [[:usage, :output_tokens], :integer],
               GEN_AI_USAGE_REASONING_OUTPUT_TOKENS => [
                 [:usage, :output_tokens_details, :thinking_tokens],
                 :integer
               ],
               ANTHROPIC_MESSAGE_STOP_REASON => [[:stop_reason], :string],
               ANTHROPIC_MESSAGE_STOP_DETAILS_CATEGORY => [[:stop_details, :category], :string]
+            },
+            response_sums: {
+              over: [:usage, :iterations],
+              types: %w[message fallback_message],
+              otherwise: [:usage],
+              attributes: {
+                GEN_AI_USAGE_INPUT_TOKENS => [
+                  [:input_tokens],
+                  [:cache_read_input_tokens],
+                  [:cache_creation_input_tokens]
+                ],
+                GEN_AI_USAGE_OUTPUT_TOKENS => [[:output_tokens]],
+                GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS => [[:cache_read_input_tokens]],
+                GEN_AI_USAGE_CACHE_WRITE_INPUT_TOKENS => [[:cache_creation_input_tokens]],
+                ANTHROPIC_USAGE_CACHE_CREATION_EPHEMERAL_5M_INPUT_TOKENS => [
+                  [:cache_creation, :ephemeral_5m_input_tokens]
+                ],
+                ANTHROPIC_USAGE_CACHE_CREATION_EPHEMERAL_1H_INPUT_TOKENS => [
+                  [:cache_creation, :ephemeral_1h_input_tokens]
+                ]
+              }
             }
           },
           SpanName::MESSAGES_COUNT_TOKENS => {
@@ -765,6 +776,9 @@ module Anthropic
             value = attribute_value(dig(response, path), type)
             span.set_attribute(attribute, value) unless value.nil?
           end
+
+          sums = SPAN_ATTRIBUTES.dig(span_name, :response_sums)
+          set_response_sums(span, sums, response) if sums
         end
 
         # The trace context of `span` as request headers, with lowercase names: none when
@@ -1101,6 +1115,23 @@ module Anthropic
           end
           attributes[table[:stream]] = true if table.key?(:stream) && req[:stream]
           attributes
+        end
+
+        # @api private
+        #
+        # @param span [OpenTelemetry::Trace::Span]
+        # @param sums [Hash{Symbol=>Object}]
+        # @param response [Anthropic::Internal::Type::BaseModel, Hash{Symbol=>Object}]
+        #
+        # @return [void]
+        private def set_response_sums(span, sums, response)
+          entries = Array(dig(response, sums[:over])).select { sums[:types].include?(dig(_1, [:type]).to_s) }
+          entries = [dig(response, sums[:otherwise])] if entries.empty?
+
+          sums[:attributes].each do |attribute, paths|
+            values = entries.product(paths).map { |entry, path| dig(entry, path) }.grep(Integer)
+            span.set_attribute(attribute, values.sum) unless values.empty?
+          end
         end
 
         # @api private

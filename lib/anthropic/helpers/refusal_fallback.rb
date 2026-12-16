@@ -419,7 +419,7 @@ module Anthropic
       refusal_transformations = nil
       has_refusal_transformations = false
 
-      iterations = [iteration_usage("message", a[:model] || "", a.dig(:refused, :usage))]
+      iterations = hop_iterations("message", a[:model] || "", a.dig(:refused, :usage))
 
       (first_hop...@fallbacks.length).each do |hop|
         entry = @fallbacks.fetch(hop)
@@ -441,7 +441,7 @@ module Anthropic
               container: nil,
               stop_details: stop_details
             },
-            usage: last_usage || {}
+            usage: last_usage.merge("iterations" => iterations)
           }
           payload[:input_transformations] = refusal_transformations if has_refusal_transformations
           y << emit("message_delta", payload)
@@ -483,7 +483,7 @@ module Anthropic
         has_refusal_transformations = b.dig(:refused, :has_input_transformations) == true
         base = sent
         partial = b.dig(:refused, :has_prefill_claim) ? to_prefill_blocks(b[:blocks]) : []
-        iterations << iteration_usage("message", model, b.dig(:refused, :usage))
+        iterations += hop_iterations("message", model, b.dig(:refused, :usage))
         last_usage = b.dig(:refused, :usage)
         from_model = model
         next_index = b[:next_index]
@@ -607,7 +607,7 @@ module Anthropic
           if splice
             usage = backfill(p["usage"], start_usage)
             iter_type = refused ? "message" : "fallback_message"
-            usage["iterations"] = splice[:iterations] + [iteration_usage(iter_type, splice[:model], usage)]
+            usage["iterations"] = splice[:iterations] + hop_iterations(iter_type, splice[:model], usage)
             p["usage"] = usage
             # The spliced fallback's `message_start` was not re-emitted, so copy its
             # `input_transformations` onto this message_delta, as a server-side fallback does.
@@ -641,6 +641,19 @@ module Anthropic
         b["input"] = JSON.parse(partial) rescue b["input"] # rubocop:disable Style/RescueModifier
         b
       end
+    end
+
+    # The `usage.iterations` that a hop reported, with its last model call labeled `type`.
+    #
+    # @return [Array<Hash{String=>Object}>]
+    def hop_iterations(type, model, usage)
+      entries = [*usage["iterations"]]
+      last = entries.rindex { %w[message fallback_message].include?(_1["type"]) }
+      # If the hop only compacted, the counts from its `message_start` are the compaction's.
+      return [*entries, iteration_usage(type, model, entries.empty? ? usage : nil)] if last.nil?
+
+      entries[last] = entries[last].merge("type" => type, "model" => entries[last]["model"] || model)
+      entries
     end
 
     # @return [Hash{String=>Object}]

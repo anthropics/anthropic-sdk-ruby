@@ -882,6 +882,34 @@ class AnthropicBetaRefusalFallbackMiddlewareTest < Minitest::Test
     refute(delta.to_h.key?(:input_transformations))
   end
 
+  def with_iterations(stream, types)
+    stream.sub(/^data: (\{"type":"message_delta".*)$/) do
+      delta = JSON.parse(Regexp.last_match(1))
+      counts = {input_tokens: 1, output_tokens: 1, cache_read_input_tokens: 0, cache_creation_input_tokens: 0}
+      delta["usage"]["iterations"] = types.map { {type: _1, **counts} }
+      "data: #{JSON.generate(delta)}"
+    end
+  end
+
+  def test_streaming_keeps_the_iterations_that_each_hop_reports
+    stub_streams(
+      with_iterations(refusal_stream("primary-model", token: "tok-1"), [:compaction]),
+      with_iterations(refusal_stream("second-model", token: "tok-2"), [:message, :advisor_message, :message]),
+      with_iterations(accept_stream("third-model", text: "rest"), [:message, :message, :compaction])
+    )
+    client = make_client([{model: "second-model"}, {model: "third-model"}])
+    state = Anthropic::BetaFallbackState.new
+
+    events = client.beta.messages.stream_raw(**PARAMS, request_options: {fallback_state: state}).to_a
+
+    iterations = events.find { _1.type == :message_delta }.usage.iterations
+    assert_equal(
+      [:compaction, :message, :message, :advisor_message, :message, :message, :fallback_message, :compaction],
+      iterations.map(&:type)
+    )
+    assert_equal(%w[primary-model second-model third-model], iterations.filter_map { _1[:model] })
+  end
+
   INPUT_TRANSFORMATIONS = [
     {type: "thinking_dropped", path: "messages.1.content.0", reason: "model_binding_mismatch"}
   ].freeze

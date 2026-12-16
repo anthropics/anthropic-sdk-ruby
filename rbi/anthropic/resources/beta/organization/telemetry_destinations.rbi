@@ -73,8 +73,7 @@ module Anthropic
             # Body param: The settings for the traces that the destination receives. If you
             # leave it out, every setting takes its default.
             traces: nil,
-            # Header param: This endpoint is in beta: requests must send
-            # `telemetry-destinations-2026-08-11` in this header.
+            # Header param: Optional header to specify the beta version(s) you want to use.
             betas: nil,
             request_options: {}
           )
@@ -96,8 +95,7 @@ module Anthropic
           def retrieve(
             # ID of the destination (`tdst_...`).
             destination_id,
-            # This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11`
-            # in this header.
+            # Optional header to specify the beta version(s) you want to use.
             betas: nil,
             request_options: {}
           )
@@ -188,8 +186,7 @@ module Anthropic
             # The API refuses an update that changes the type or sends `workspace_ids` while
             # the destination's list has more than 750 workspaces.
             workspaces: nil,
-            # Header param: This endpoint is in beta: requests must send
-            # `telemetry-destinations-2026-08-11` in this header.
+            # Header param: Optional header to specify the beta version(s) you want to use.
             betas: nil,
             request_options: {}
           )
@@ -231,8 +228,7 @@ module Anthropic
             # match. An ID that isn't the ID of one of the organization's workspaces doesn't
             # match any destination, not even one whose type is `all`.
             workspace_ids: nil,
-            # Header param: This endpoint is in beta: requests must send
-            # `telemetry-destinations-2026-08-11` in this header.
+            # Header param: Optional header to specify the beta version(s) you want to use.
             betas: nil,
             request_options: {}
           )
@@ -260,8 +256,7 @@ module Anthropic
           def delete(
             # ID of the destination (`tdst_...`).
             destination_id,
-            # This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11`
-            # in this header.
+            # Optional header to specify the beta version(s) you want to use.
             betas: nil,
             request_options: {}
           )
@@ -288,8 +283,7 @@ module Anthropic
           def test_(
             # ID of the destination to test (starts with `tdst_`).
             destination_id,
-            # This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11`
-            # in this header.
+            # Optional header to specify the beta version(s) you want to use.
             betas: nil,
             request_options: {}
           )

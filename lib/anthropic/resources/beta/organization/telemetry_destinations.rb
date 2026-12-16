@@ -33,7 +33,7 @@ module Anthropic
           #
           # @param traces [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationTracesParams, nil] Body param: The settings for the traces that the destination receives.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -54,7 +54,7 @@ module Anthropic
               headers: parsed.slice(*header_params.keys).transform_keys(header_params),
               body: parsed.except(*header_params.keys),
               model: Anthropic::Beta::Organization::BetaTelemetryDestination,
-              options: {extra_headers: {"anthropic-beta" => "telemetry-destinations-2026-08-11"}, **options}
+              options: options
             )
           end
 
@@ -64,15 +64,11 @@ module Anthropic
           # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health)
           # to learn how the API delivers spans and when it disables a destination.
           #
-          # Some parameter documentations has been truncated, see
-          # {Anthropic::Models::Beta::Organization::TelemetryDestinationRetrieveParams} for
-          # more details.
-          #
           # @overload retrieve(destination_id, betas: nil, request_options: {})
           #
           # @param destination_id [String] ID of the destination (`tdst_...`).
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -94,7 +90,7 @@ module Anthropic
               path: ["v1/organizations/telemetry_destinations/%1$s", destination_id],
               headers: parsed.transform_keys(betas: "anthropic-beta"),
               model: Anthropic::Beta::Organization::BetaTelemetryDestination,
-              options: {extra_headers: {"anthropic-beta" => "telemetry-destinations-2026-08-11"}, **options}
+              options: options
             )
           end
 
@@ -134,7 +130,7 @@ module Anthropic
           #
           # @param workspaces [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationWorkspacesAllParams, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationWorkspacesIncludeParams, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationWorkspacesExcludeParams] Body param: The new workspace scope, in the same form as on create.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -158,7 +154,7 @@ module Anthropic
               headers: parsed.slice(*header_params.keys).transform_keys(header_params),
               body: parsed.except(*header_params.keys),
               model: Anthropic::Beta::Organization::BetaTelemetryDestination,
-              options: {extra_headers: {"anthropic-beta" => "telemetry-destinations-2026-08-11"}, **options}
+              options: options
             )
           end
 
@@ -181,7 +177,7 @@ module Anthropic
           #
           # @param workspace_ids [Array<String>] Query param: Return only the destinations that cover at least one of these…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -204,7 +200,7 @@ module Anthropic
               headers: parsed.except(*query_params).transform_keys(betas: "anthropic-beta"),
               page: Anthropic::Internal::PageCursor,
               model: Anthropic::Beta::Organization::BetaTelemetryDestination,
-              options: {extra_headers: {"anthropic-beta" => "telemetry-destinations-2026-08-11"}, **options}
+              options: options
             )
           end
 
@@ -218,15 +214,11 @@ module Anthropic
           # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health)
           # to learn more about managing a destination.
           #
-          # Some parameter documentations has been truncated, see
-          # {Anthropic::Models::Beta::Organization::TelemetryDestinationDeleteParams} for
-          # more details.
-          #
           # @overload delete(destination_id, betas: nil, request_options: {})
           #
           # @param destination_id [String] ID of the destination (`tdst_...`).
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -248,7 +240,7 @@ module Anthropic
               path: ["v1/organizations/telemetry_destinations/%1$s", destination_id],
               headers: parsed.transform_keys(betas: "anthropic-beta"),
               model: Anthropic::Beta::Organization::BetaDeletedTelemetryDestination,
-              options: {extra_headers: {"anthropic-beta" => "telemetry-destinations-2026-08-11"}, **options}
+              options: options
             )
           end
 
@@ -261,15 +253,11 @@ module Anthropic
           # 10 seconds between tests of one destination; a request that comes sooner may be
           # answered with status 429.
           #
-          # Some parameter documentations has been truncated, see
-          # {Anthropic::Models::Beta::Organization::TelemetryDestinationTestParams} for more
-          # details.
-          #
           # @overload test_(destination_id, betas: nil, request_options: {})
           #
           # @param destination_id [String] ID of the destination to test (starts with `tdst_`).
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -291,7 +279,7 @@ module Anthropic
               path: ["v1/organizations/telemetry_destinations/%1$s/test", destination_id],
               headers: parsed.transform_keys(betas: "anthropic-beta"),
               model: Anthropic::Beta::Organization::BetaTelemetryDestinationTestResponse,
-              options: {extra_headers: {"anthropic-beta" => "telemetry-destinations-2026-08-11"}, **options}
+              options: options
             )
           end
 

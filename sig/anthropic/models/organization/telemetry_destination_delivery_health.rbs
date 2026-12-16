@@ -1,0 +1,22 @@
+module Anthropic
+  module Models
+    module Organization
+      type telemetry_destination_delivery_health =
+        {
+          traces: Anthropic::Organization::TelemetryDestinationSignalDeliveryHealth
+        }
+
+      class TelemetryDestinationDeliveryHealth < Anthropic::Internal::Type::BaseModel
+        attr_accessor traces: Anthropic::Organization::TelemetryDestinationSignalDeliveryHealth
+
+        def initialize: (
+          traces: Anthropic::Organization::TelemetryDestinationSignalDeliveryHealth
+        ) -> void
+
+        def to_hash: -> {
+          traces: Anthropic::Organization::TelemetryDestinationSignalDeliveryHealth
+        }
+      end
+    end
+  end
+end

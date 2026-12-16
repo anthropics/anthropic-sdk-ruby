@@ -16,7 +16,12 @@ module Anthropic
         sig { returns(String) }
         attr_accessor :error
 
-        # A stable identifier for the reason — the value to branch on.
+        # A stable identifier for the reason — the value to branch on. For these codes,
+        # try the same request again later: `marketplace_host_rate_limited`,
+        # `marketplace_host_server_error`, `marketplace_host_timeout`,
+        # `marketplace_host_unreachable`, `marketplace_repo_access_denied`,
+        # `marketplace_sync_transient_fetch_budget_exhausted`. Any other code usually
+        # means something to fix, which `error` describes. More codes may be added.
         sig { returns(String) }
         attr_accessor :error_code
 
@@ -32,7 +37,12 @@ module Anthropic
         def self.new(
           # Why the plugin would be skipped by a synchronization.
           error:,
-          # A stable identifier for the reason — the value to branch on.
+          # A stable identifier for the reason — the value to branch on. For these codes,
+          # try the same request again later: `marketplace_host_rate_limited`,
+          # `marketplace_host_server_error`, `marketplace_host_timeout`,
+          # `marketplace_host_unreachable`, `marketplace_repo_access_denied`,
+          # `marketplace_sync_transient_fetch_budget_exhausted`. Any other code usually
+          # means something to fix, which `error` describes. More codes may be added.
           error_code:,
           # The plugin's name, as its entry in marketplace.json declares it.
           name:

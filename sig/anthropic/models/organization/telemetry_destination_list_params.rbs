@@ -1,0 +1,40 @@
+module Anthropic
+  module Models
+    module Organization
+      type telemetry_destination_list_params =
+        { limit: Integer, page: String, workspace_ids: ::Array[String] }
+        & Anthropic::Internal::Type::request_parameters
+
+      class TelemetryDestinationListParams < Anthropic::Internal::Type::BaseModel
+        extend Anthropic::Internal::Type::RequestParameters::Converter
+        include Anthropic::Internal::Type::RequestParameters
+
+        attr_reader limit: Integer?
+
+        def limit=: (Integer) -> Integer
+
+        attr_reader page: String?
+
+        def page=: (String) -> String
+
+        attr_reader workspace_ids: ::Array[String]?
+
+        def workspace_ids=: (::Array[String]) -> ::Array[String]
+
+        def initialize: (
+          ?limit: Integer,
+          ?page: String,
+          ?workspace_ids: ::Array[String],
+          ?request_options: Anthropic::request_opts
+        ) -> void
+
+        def to_hash: -> {
+          limit: Integer,
+          page: String,
+          workspace_ids: ::Array[String],
+          request_options: Anthropic::RequestOptions
+        }
+      end
+    end
+  end
+end

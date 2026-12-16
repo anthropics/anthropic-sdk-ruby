@@ -133,7 +133,6 @@ class Anthropic::Test::Resources::Beta::Organization::TelemetryDestinationsTest 
 
     assert_pattern do
       response => {
-        id: String,
         telemetry_destination_id: String,
         type: Symbol
       }

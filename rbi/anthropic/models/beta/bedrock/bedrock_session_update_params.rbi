@@ -54,10 +54,10 @@ module Anthropic
           # running. If the sandbox does not start, the update still succeeds. In such a
           # session, `session.error` events report a failed mount or copy, or a
           # `working_directory` that cannot be created, and can report other causes. If the
-          # service does not support this field, the request fails, even with `null`, with a
-          # 400 error that says `budget` is an unknown field, and nothing is saved. A retry
-          # does not help. To make the other changes, send the request again without this
-          # field. The session's budget then stays as it was.
+          # service does not support this field, the request fails with a 400 error that
+          # names `budget`, even with `null`, and nothing is saved. A retry does not help.
+          # To make the other changes, send the request again without this field. The
+          # session's budget then stays as it was.
           sig do
             returns(T.nilable(Anthropic::Beta::BetaManagedAgentsBudgetLimit))
           end
@@ -79,7 +79,7 @@ module Anthropic
           sig { returns(T.nilable(T::Hash[Symbol, T.nilable(String)])) }
           attr_accessor :metadata
 
-          # Human-readable session title.
+          # Human-readable session title. Null leaves the title unchanged.
           sig { returns(T.nilable(String)) }
           attr_accessor :title
 
@@ -138,10 +138,10 @@ module Anthropic
             # running. If the sandbox does not start, the update still succeeds. In such a
             # session, `session.error` events report a failed mount or copy, or a
             # `working_directory` that cannot be created, and can report other causes. If the
-            # service does not support this field, the request fails, even with `null`, with a
-            # 400 error that says `budget` is an unknown field, and nothing is saved. A retry
-            # does not help. To make the other changes, send the request again without this
-            # field. The session's budget then stays as it was.
+            # service does not support this field, the request fails with a 400 error that
+            # names `budget`, even with `null`, and nothing is saved. A retry does not help.
+            # To make the other changes, send the request again without this field. The
+            # session's budget then stays as it was.
             budget: nil,
             # Changes to the metadata. Set a key to a string to add or replace it, or to null
             # to delete it. Omit this field to keep the metadata as it is. Do not set the
@@ -149,7 +149,7 @@ module Anthropic
             # the null or fails the request with a 400 error and saves nothing. To clear the
             # metadata, set each key to null.
             metadata: nil,
-            # Human-readable session title.
+            # Human-readable session title. Null leaves the title unchanged.
             title: nil,
             # This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
             # header.

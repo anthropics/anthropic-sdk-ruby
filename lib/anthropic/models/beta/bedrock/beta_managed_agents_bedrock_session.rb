@@ -40,7 +40,7 @@ module Anthropic
           # @!attribute created_by
           #   The caller that created the session. Null when no creator was recorded.
           #
-          #   @return [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, nil]
+          #   @return [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsIAMUserActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRootUserActor, nil]
           required :created_by,
                    union: -> { Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity },
                    nil?: true
@@ -158,7 +158,7 @@ module Anthropic
           #
           #   @param created_at [Time] When the session was created.
           #
-          #   @param created_by [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, nil] The caller that created the session. Null when no creator was recorded.
+          #   @param created_by [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsIAMUserActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRootUserActor, nil] The caller that created the session. Null when no creator was recorded.
           #
           #   @param environment_id [String] ARN of the sandbox where the session's built-in tools run.
           #

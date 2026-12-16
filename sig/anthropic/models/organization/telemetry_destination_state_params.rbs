@@ -1,0 +1,38 @@
+module Anthropic
+  module Models
+    module Organization
+      type telemetry_destination_state_params =
+        Anthropic::Organization::TelemetryDestinationStateEnabledParams
+        | Anthropic::Organization::TelemetryDestinationStateDisabledParams
+
+      module TelemetryDestinationStateParams
+        extend Anthropic::Internal::Type::Union
+
+        type type_ = :enabled | :disabled
+
+        module Type
+          extend Anthropic::Internal::Type::Enum
+
+          ENABLED: :enabled
+          DISABLED: :disabled
+
+          def self?.values: -> ::Array[Anthropic::Models::Organization::TelemetryDestinationStateParams::type_]
+        end
+
+        def self?.variants: -> ::Array[Anthropic::Models::Organization::telemetry_destination_state_params]
+
+        def self.new:
+          (
+            type: :enabled | "enabled"
+          ) -> Anthropic::Organization::TelemetryDestinationStateEnabledParams
+          | (
+            type: :disabled | "disabled"
+          ) -> Anthropic::Organization::TelemetryDestinationStateDisabledParams
+          | (
+            type: Anthropic::Models::Organization::TelemetryDestinationStateParams::type_
+            | String
+          ) -> Anthropic::Models::Organization::telemetry_destination_state_params
+      end
+    end
+  end
+end

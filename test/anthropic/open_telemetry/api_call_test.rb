@@ -347,7 +347,7 @@ class Anthropic::Test::OpenTelemetryApiCallTest < Anthropic::Test::OpenTelemetry
   end
 
   def test_the_tokens_of_compactions_are_counted_apart_from_those_of_the_usage
-    sampling = {**COMPACTION, type: "message", input_tokens: 10, output_tokens: 5}
+    sampling = {**COMPACTION, **MESSAGE[:usage], type: "message"}
     iterations = [COMPACTION, sampling, {**COMPACTION, input_tokens: 1, output_tokens: 2}]
     response = message_with_iterations(iterations)
     stub_messages(response, response, url: MESSAGES_URL)

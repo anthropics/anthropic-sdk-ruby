@@ -7,11 +7,18 @@ module Anthropic
             Anthropic::Beta::Bedrock::MemoryStores::BetaManagedAgentsBedrockSessionActor
             | Anthropic::Beta::Bedrock::BetaManagedAgentsPersonActor
             | Anthropic::Beta::Bedrock::BetaManagedAgentsRoleActor
+            | Anthropic::Beta::Bedrock::BetaManagedAgentsIAMUserActor
+            | Anthropic::Beta::Bedrock::BetaManagedAgentsRootUserActor
 
           module BetaManagedAgentsBedrockMemoryActor
             extend Anthropic::Internal::Type::Union
 
-            type type_ = :session_actor | :person_actor | :role_actor
+            type type_ =
+              :session_actor
+              | :person_actor
+              | :role_actor
+              | :iam_user_actor
+              | :root_user_actor
 
             module Type
               extend Anthropic::Internal::Type::Enum
@@ -19,6 +26,8 @@ module Anthropic
               SESSION_ACTOR: :session_actor
               PERSON_ACTOR: :person_actor
               ROLE_ACTOR: :role_actor
+              IAM_USER_ACTOR: :iam_user_actor
+              ROOT_USER_ACTOR: :root_user_actor
 
               def self?.values: -> ::Array[Anthropic::Models::Beta::Bedrock::MemoryStores::BetaManagedAgentsBedrockMemoryActor::type_]
             end
@@ -43,6 +52,15 @@ module Anthropic
                 role_id: String
               ) -> Anthropic::Beta::Bedrock::BetaManagedAgentsRoleActor
               | (
+                type: :iam_user_actor | "iam_user_actor",
+                arn: String,
+                iam_user_id: String
+              ) -> Anthropic::Beta::Bedrock::BetaManagedAgentsIAMUserActor
+              | (
+                type: :root_user_actor | "root_user_actor",
+                arn: String
+              ) -> Anthropic::Beta::Bedrock::BetaManagedAgentsRootUserActor
+              | (
                 type: Anthropic::Models::Beta::Bedrock::MemoryStores::BetaManagedAgentsBedrockMemoryActor::type_
                 | String,
                 ?session_id: String,
@@ -51,7 +69,8 @@ module Anthropic
                 ?issuer: String,
                 ?subject: String,
                 ?arn: String,
-                ?role_id: String
+                ?role_id: String,
+                ?iam_user_id: String
               ) -> Anthropic::Models::Beta::Bedrock::MemoryStores::beta_managed_agents_bedrock_memory_actor
           end
         end

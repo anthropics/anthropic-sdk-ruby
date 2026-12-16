@@ -98,16 +98,16 @@ module Anthropic
               case @region.to_s
               when "global"
                 "https://aiplatform.googleapis.com/v1"
-              when "us"
-                "https://aiplatform.us.rep.googleapis.com/v1"
-              when "eu"
-                "https://aiplatform.eu.rep.googleapis.com/v1"
+              when "us", "eu"
+                "https://aiplatform.#{@region}.rep.googleapis.com/v1"
               else
                 "https://#{@region}-aiplatform.googleapis.com/v1"
               end
           end
 
           super(
+            api_key: nil,
+            auth_token: nil,
             base_url: base_url,
             timeout: timeout,
             max_retries: max_retries,
@@ -272,6 +272,12 @@ module Anthropic
           path = url.path.to_s
           query_ok = url.query.nil? || url.query == "beta=true"
 
+          publisher_path = ->(resource) do
+            Anthropic::Internal::Util.interpolate_path(
+              ["projects/%1$s/locations/%2$s/publishers/anthropic/%3$s", @project_id, region, resource]
+            )
+          end
+
           version = headers["anthropic-version"]
           headers = headers.except("anthropic-version") if version
 
@@ -284,12 +290,6 @@ module Anthropic
             end
           end
 
-          models_path = -> do
-            Anthropic::Internal::Util.interpolate_path(
-              ["projects/%1$s/locations/%2$s/publishers/anthropic/models", @project_id, region]
-            )
-          end
-
           if req.method == :post && query_ok && path.end_with?("/v1/messages")
             unless body.is_a?(Hash)
               raise ArgumentError.new("Expected json data to be a hash for post /v1/messages")
@@ -297,7 +297,7 @@ module Anthropic
 
             model = Anthropic::Internal::Util.encode_path(body.delete(:model).to_s)
             specifier = body[:stream] ? "streamRawPredict" : "rawPredict"
-            predict_path = ->(name) { "#{models_path.call}/#{name}:#{specifier}" }
+            predict_path = ->(name) { "#{publisher_path.call('models')}/#{name}:#{specifier}" }
             # With its `:specifier` a model of `..` is not a dot segment. Some servers and proxies
             # drop a segment's `;` parameters, though, and here the specifier goes with them.
             problem =
@@ -316,7 +316,7 @@ module Anthropic
             # A server that drops `;` and the rest of a segment would drop the specifier too.
             url = rewrite_path(url, %r{v1/messages\z}, predict_path.call(model.gsub(";", "%3B")))
           elsif req.method == :post && query_ok && path.end_with?("/v1/messages/count_tokens")
-            count_tokens_path = "#{models_path.call}/count-tokens:rawPredict"
+            count_tokens_path = "#{publisher_path.call('models')}/count-tokens:rawPredict"
             url = rewrite_path(url, %r{v1/messages/count_tokens\z}, count_tokens_path)
           end
 

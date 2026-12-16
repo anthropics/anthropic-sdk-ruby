@@ -133,8 +133,7 @@ module Anthropic
           end
           attr_writer :workspaces
 
-          # This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11`
-          # in this header.
+          # Optional header to specify the beta version(s) you want to use.
           sig do
             returns(
               T.nilable(
@@ -220,8 +219,7 @@ module Anthropic
             # The API refuses an update that changes the type or sends `workspace_ids` while
             # the destination's list has more than 750 workspaces.
             workspaces: nil,
-            # This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11`
-            # in this header.
+            # Optional header to specify the beta version(s) you want to use.
             betas: nil,
             request_options: {}
           )

@@ -136,7 +136,7 @@ class Anthropic::Test::OpenTelemetryStreamingTest < Anthropic::Test::OpenTelemet
   end
 
   def test_a_stream_reports_the_tokens_of_compactions_once_it_has_read_them
-    sampling = {**COMPACTION, type: "message"}
+    sampling = {**COMPACTION, type: "message", output_tokens: 5}
     iterations = [COMPACTION, sampling, {**COMPACTION, input_tokens: 1, output_tokens: 2}]
     delta = STREAM_EVENTS[4]
     delta = {**delta, usage: {**delta[:usage], iterations: iterations}}

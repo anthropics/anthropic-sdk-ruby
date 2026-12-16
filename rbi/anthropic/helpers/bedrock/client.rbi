@@ -54,9 +54,28 @@ module Anthropic
 
         # @api private
         sig do
+          params(res: Anthropic::APIResponse).returns(Anthropic::APIResponse)
+        end
+        private def adapt_count_tokens_response(res)
+        end
+
+        # @api private
+        sig do
           params(req: Anthropic::APIRequest).returns(Anthropic::APIRequest)
         end
         private def adapt_request(req)
+        end
+
+        # @api private
+        sig { params(req: Anthropic::APIRequest).returns(T::Boolean) }
+        private def count_tokens_request?(req)
+        end
+
+        # @api private
+        sig do
+          params(req: Anthropic::APIRequest).returns(Anthropic::APIRequest)
+        end
+        private def adapt_count_tokens_request(req)
         end
 
         # @api private

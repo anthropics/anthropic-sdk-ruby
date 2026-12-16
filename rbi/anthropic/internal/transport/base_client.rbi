@@ -446,6 +446,38 @@ module Anthropic
         def inspect
         end
       end
+
+      # @api private
+      class RetryControl
+        # @api private
+        sig { params(req: APIRequest).returns(T.nilable(RetryControl)) }
+        def self.of(req)
+        end
+
+        # @api private
+        sig do
+          params(
+            req: APIRequest,
+            nxt: T.proc.params(req: APIRequest).returns(APIResponse)
+          ).returns(APIResponse)
+        end
+        def send_with_retries(req, nxt)
+        end
+
+        # @api private
+        sig { void }
+        def stop_retries
+        end
+
+        # @api private
+        sig do
+          params(on_send: Middleware::Callable, on_stop: T.proc.void).returns(
+            T.attached_class
+          )
+        end
+        def self.new(on_send:, on_stop:)
+        end
+      end
     end
   end
 end

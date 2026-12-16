@@ -25,8 +25,7 @@ module Anthropic
             sig { returns(String) }
             attr_accessor :workspace_id
 
-            # This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11`
-            # in this header.
+            # Optional header to specify the beta version(s) you want to use.
             sig do
               returns(
                 T.nilable(
@@ -58,8 +57,7 @@ module Anthropic
               destination_id:,
               # ID of the workspace to remove (`wrkspc_...`).
               workspace_id:,
-              # This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11`
-              # in this header.
+              # Optional header to specify the beta version(s) you want to use.
               betas: nil,
               request_options: {}
             )

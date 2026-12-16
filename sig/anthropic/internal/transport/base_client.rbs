@@ -191,6 +191,22 @@ module Anthropic
 
         def inspect: -> String
       end
+
+      class RetryControl
+        def self.of: (APIRequest req) -> RetryControl?
+
+        def send_with_retries: (
+          APIRequest req,
+          Middleware::next_callable nxt
+        ) -> APIResponse
+
+        def stop_retries: -> void
+
+        def initialize: (
+          on_send: Middleware::callable,
+          on_stop: ^-> void
+        ) -> void
+      end
     end
   end
 end

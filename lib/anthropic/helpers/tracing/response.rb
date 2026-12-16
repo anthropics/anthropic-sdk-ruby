@@ -9,11 +9,6 @@ module Anthropic
         def set_computed_usage_attributes(span, usage)
           return if usage.nil?
 
-          unless usage[:input_tokens].nil?
-            # The API's `input_tokens` leaves out the cached tokens, which the attribute counts.
-            cached = usage[:cache_creation_input_tokens].to_i + usage[:cache_read_input_tokens].to_i
-            span.set_attribute(GEN_AI_USAGE_INPUT_TOKENS, usage[:input_tokens] + cached)
-          end
           compactions = usage[:iterations].to_a.select { _1[:type].to_sym == :compaction }
           return if compactions.empty?
 
