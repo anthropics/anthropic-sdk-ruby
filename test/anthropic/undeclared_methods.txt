@@ -240,5 +240,4 @@ sig Anthropic::Models::ToolUseBlock#_json_buf
 sig Anthropic::Models::ToolUseBlock#_json_buf=
 sig Anthropic::Models::ToolUseBlock#parsed
 sig Anthropic::Models::ToolUseBlock#parsed=
-sig Anthropic::Resources::Beta::Messages#tool_runner
 sig Anthropic::Resources::Messages#parse

@@ -7,30 +7,6 @@ module Anthropic
         # @return [Anthropic::Resources::Beta::Messages::Batches]
         attr_reader :batches
 
-        # Runs the tool calls of a conversation until the model gives its final reply.
-        #
-        # The runner sends its requests on a message thread, so that each request after the first
-        # carries only the messages that are new. Pass `thread: false` to send the whole history
-        # with every request instead.
-        #
-        # @param params [Anthropic::Models::Beta::MessageCreateParams]
-        #
-        # @option params [Array<Anthropic::Helpers::Tools::BaseTool, Anthropic::Models::Beta::BetaToolUnion, Hash{Symbol=>Object}>] :tools
-        #   The runner runs the calls to each `Anthropic::BaseTool`, and only sends the other definitions.
-        #
-        # @option params [false, nil] :thread `false` turns the message thread off; `nil` leaves it on.
-        #
-        # @raise [ArgumentError] if `thread` is anything else
-        #
-        # @return [Anthropic::Helpers::Tools::Runner]
-        def tool_runner(params)
-          params = params.to_h.transform_keys(&:to_sym)
-          warn_thinking_enabled(params)
-          max_iterations = params.delete(:max_iterations)
-          thread = runner_thread(params)
-          Anthropic::Helpers::Tools::Runner.new(@client, params:, max_iterations:, thread:)
-        end
-
         # Creates a message thread: a conversation that the API keeps between requests, so that
         # each turn sends only the messages that are new. It sends no request.
         #
@@ -611,6 +587,133 @@ module Anthropic
             is_beta: true
           )
           Anthropic::Streaming::MessageStream.new(raw_stream: stream_raw(params), tools:, models:)
+        end
+
+        # Runs the tool calls of a conversation until the model gives its final reply.
+        # Requests are sent, and API errors raised, only once the returned runner runs.
+        #
+        # The runner runs the calls to each `Anthropic::BaseTool` in `tools`, and only
+        # sends the other definitions.
+        #
+        # The runner sends its requests on a message thread, so that each request after
+        # the first carries only the messages that are new. Pass `thread: false` to send
+        # the whole history with every request instead.
+        #
+        # Some parameter documentations has been truncated, see
+        # {Anthropic::Models::Beta::MessageCreateParams} for more details.
+        #
+        # @overload tool_runner(max_tokens:, messages:, model:, billing_policy: nil, cache_control: nil, container: nil, context_management: nil, diagnostics: nil, fallback_credit_token: nil, fallbacks: nil, inference_geo: nil, mcp_servers: nil, metadata: nil, output_config: nil, output_format: nil, service_tier: nil, speed: nil, stop_sequences: nil, system_: nil, thinking: nil, tool_choice: nil, tools: nil, betas: nil, user_profile_id: nil, workspace_id: nil, max_iterations: nil, thread: nil, request_options: {})
+        #
+        # @param max_tokens [Integer] Body param: The maximum number of tokens to generate before stopping.
+        #
+        # @param messages [Array<Anthropic::Models::Beta::BetaUserMessageParam, Anthropic::Models::Beta::BetaAssistantMessageParam, Anthropic::Models::Beta::BetaSystemMessageParam>] Body param: Input messages.
+        #
+        # @param model [Symbol, String, Anthropic::Models::Model] Body param: The model that will complete your prompt.
+        #
+        # @param billing_policy [Anthropic::Models::Beta::BetaBillingPolicy, nil] Body param: Declares which organization is billed for this request.
+        #
+        # @param cache_control [Anthropic::Models::Beta::BetaCacheControlEphemeral, nil] Body param: Top-level cache control automatically applies a cache_control…
+        #
+        # @param container [Anthropic::Models::Beta::BetaContainerParams, String, nil] Body param: Container identifier for reuse across requests.
+        #
+        # @param context_management [Anthropic::Models::Beta::BetaContextManagementConfig, nil] Body param: Context management configuration.
+        #
+        # @param diagnostics [Anthropic::Models::Beta::BetaDiagnosticsParam, nil] Body param: Request-level diagnostics.
+        #
+        # @param fallback_credit_token [Anthropic::Models::Beta::BetaFallbackCreditTokenParam, String, nil] Body param: The `fallback_credit_token` from a prior refusal's `stop_details`.
+        #
+        # @param fallbacks [Symbol, :default, Array<Anthropic::Models::Beta::BetaFallbackParam>, nil] Body param: Opt-in server-side retry on one or more substitute models when the…
+        #
+        # @param inference_geo [String, nil] Body param: Specifies the geographic region for inference processing.
+        #
+        # @param mcp_servers [Array<Anthropic::Models::Beta::BetaRequestMCPServerURLDefinition>] Body param: MCP servers to be utilized in this request
+        #
+        # @param metadata [Anthropic::Models::Beta::BetaMetadata] Body param: An object describing metadata about the request.
+        #
+        # @param output_config [Anthropic::Models::Beta::BetaOutputConfig] Body param: Configuration options for the model's output, such as the output…
+        #
+        # @param output_format [Anthropic::Models::Beta::BetaJSONOutputFormat, nil] Deprecated: Use `output_config.format` instead.
+        #
+        # @param service_tier [Symbol, Anthropic::Models::Beta::MessageCreateParams::ServiceTier] Body param: Determines whether to use priority capacity (if available) or…
+        #
+        # @param speed [Symbol, Anthropic::Models::Beta::MessageCreateParams::Speed, nil] Body param: The inference speed mode for this request.
+        #
+        # @param stop_sequences [Array<String>] Body param: Custom text sequences that will cause the model to stop generating.
+        #
+        # @param system_ [String, Array<Anthropic::Models::Beta::BetaTextBlockParam>] Body param: System prompt.
+        #
+        # @param thinking [Anthropic::Models::Beta::BetaThinkingConfigEnabled, Anthropic::Models::Beta::BetaThinkingConfigDisabled, Anthropic::Models::Beta::BetaThinkingConfigBetweenTools, Anthropic::Models::Beta::BetaThinkingConfigAdaptive] Body param: Configuration for Claude's thinking.
+        #
+        # @param tool_choice [Anthropic::Models::Beta::BetaToolChoiceAuto, Anthropic::Models::Beta::BetaToolChoiceAny, Anthropic::Models::Beta::BetaToolChoiceTool, Anthropic::Models::Beta::BetaToolChoiceNone] Body param: How the model should use the provided tools.
+        #
+        # @param tools [Array<Anthropic::Helpers::Tools::BaseTool, Anthropic::Models::Beta::BetaTool, Anthropic::Models::Beta::BetaToolBash20241022, Anthropic::Models::Beta::BetaToolBash20250124, Anthropic::Models::Beta::BetaCodeExecutionTool20250522, Anthropic::Models::Beta::BetaCodeExecutionTool20250825, Anthropic::Models::Beta::BetaCodeExecutionTool20260120, Anthropic::Models::Beta::BetaCodeExecutionTool20260521, Anthropic::Models::Beta::BetaBrowserToolset20260801, Anthropic::Models::Beta::BetaToolComputerUse20241022, Anthropic::Models::Beta::BetaMemoryTool20250818, Anthropic::Models::Beta::BetaToolComputerUse20250124, Anthropic::Models::Beta::BetaToolTextEditor20241022, Anthropic::Models::Beta::BetaToolComputerUse20251124, Anthropic::Models::Beta::BetaComputerToolset20260801, Anthropic::Models::Beta::BetaToolTextEditor20250124, Anthropic::Models::Beta::BetaToolTextEditor20250429, Anthropic::Models::Beta::BetaToolTextEditor20250728, Anthropic::Models::Beta::BetaWebSearchTool20250305, Anthropic::Models::Beta::BetaWebFetchTool20250910, Anthropic::Models::Beta::BetaWebSearchTool20260209, Anthropic::Models::Beta::BetaWebFetchTool20260209, Anthropic::Models::Beta::BetaWebFetchTool20260309, Anthropic::Models::Beta::BetaWebSearchTool20260318, Anthropic::Models::Beta::BetaWebFetchTool20260318, Anthropic::Models::Beta::BetaAdvisorTool20260301, Anthropic::Models::Beta::BetaToolSearchToolBm25_20251119, Anthropic::Models::Beta::BetaToolSearchToolRegex20251119, Anthropic::Models::Beta::BetaMCPToolset, Anthropic::Models::Beta::BetaWaitTool20261101>] Body param: Definitions of tools that the model may use.
+        #
+        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
+        #
+        # @param user_profile_id [String] Header param: The user profile ID to attribute this request to.
+        #
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
+        #
+        # @param max_iterations [Integer, nil] The most requests the runner sends before it stops. No limit when `nil`.
+        #
+        # @param thread [FalseClass, nil] Pass `false` to turn off the message thread, or `nil` to leave it on.
+        #
+        # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
+        #
+        # @raise [Anthropic::Models::AvailableToolsLimitExceededError]
+        # @raise [Anthropic::Models::ClaudeCodeKeyCreatorNotMemberError]
+        # @raise [Anthropic::Models::ClaudeCodeVersionTooOldError]
+        # @raise [Anthropic::Models::CMEKKeyDisabledError]
+        # @raise [Anthropic::Models::CMEKKeyNetworkBlockedError]
+        # @raise [Anthropic::Models::CompactionBlockAmbiguousError]
+        # @raise [Anthropic::Models::CompactionBlockMisplacedError]
+        # @raise [Anthropic::Models::CompactionContentMismatchError]
+        # @raise [Anthropic::Models::CompactionIncompleteTurnError]
+        # @raise [Anthropic::Models::CompactionNothingToSummarizeError]
+        # @raise [Anthropic::Models::CompactionSignatureInvalidError]
+        # @raise [Anthropic::Models::CompactionTooManyToolReferencesError]
+        # @raise [Anthropic::Models::CompactionToolChangesMismatchError]
+        # @raise [Anthropic::Models::ImageDimensionsTooLargeError]
+        # @raise [Anthropic::Models::InferenceGeoRequiredError]
+        # @raise [Anthropic::Models::BetaMCPServerNameInvalidError]
+        # @raise [Anthropic::Models::MediaDownloadFailedError]
+        # @raise [Anthropic::Models::MediaProcessingFailedError]
+        # @raise [Anthropic::Models::BetaOrganizationMCPServersDisabledError]
+        # @raise [Anthropic::Models::OrganizationMediaURLsDisabledError]
+        # @raise [Anthropic::Models::OrganizationOnHoldError]
+        # @raise [Anthropic::Models::OrganizationURLFetchDisabledError]
+        # @raise [Anthropic::Models::RequestBodyEncodingInvalidError]
+        # @raise [Anthropic::Models::RequestBodyEncodingUnsupportedError]
+        # @raise [Anthropic::Models::RequestJSONValuesLimitExceededError]
+        # @raise [Anthropic::Models::ThreadAlreadyContinuedError]
+        # @raise [Anthropic::Models::ThreadContinueInFlightError]
+        # @raise [Anthropic::Models::ThreadFingerprintMismatchError]
+        # @raise [Anthropic::Models::ThreadUnsupportedRequestError]
+        # @raise [Anthropic::Models::ToolNameConflictError]
+        # @raise [Anthropic::Models::ToolReferenceUnresolvedError]
+        # @raise [Anthropic::Models::UserProfileRequiredError]
+        # @raise [Anthropic::Models::LinkedOrganizationBillingUnavailableError]
+        # @raise [Anthropic::Models::LinkedOrganizationSpendLimitReachedError]
+        # @raise [Anthropic::Models::LinkedBillingRequiredError]
+        # @raise [Anthropic::Models::UserProfileBillingNotAuthorizedError]
+        # @raise [Anthropic::Models::UserProfileNotBillableError]
+        # @raise [Anthropic::Models::ThreadNotFoundError]
+        # @raise [Anthropic::Models::SkillReadBlockedUndecryptableError]
+        # @raise [Anthropic::Models::RequestBodyTooLargeAfterDecodingError]
+        # @raise [Anthropic::Models::ContractSpendLimitReachedError]
+        # @raise [Anthropic::Models::EnforcedSpendLimitReachedError]
+        # @raise [Anthropic::Models::RampLimitExceededError]
+        # @raise [Anthropic::Models::CMEKKeyUnreachableError]
+        # @raise [Anthropic::Models::StorageNotReadyError]
+        # @raise [Anthropic::Models::CompactionUnavailableError]
+        #
+        # @return [Anthropic::Helpers::Tools::Runner]
+        def tool_runner(params)
+          params = params.to_h.transform_keys(&:to_sym)
+          warn_thinking_enabled(params)
+          max_iterations = params.delete(:max_iterations)
+          thread = runner_thread(params)
+          Anthropic::Helpers::Tools::Runner.new(@client, params:, max_iterations:, thread:)
         end
 
         private
