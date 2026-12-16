@@ -5,6 +5,7 @@ module Anthropic
         type beta_analytics_user_activity =
           {
             chat_metrics: Anthropic::Beta::Organization::BetaAnalyticsChatMetrics,
+            claude_apps_tagged_request_count: Integer?,
             claude_code_metrics: Anthropic::Beta::Organization::BetaAnalyticsClaudeCodeMetrics,
             cowork_metrics: Anthropic::Beta::Organization::BetaAnalyticsCoworkMetrics,
             design_metrics: Anthropic::Beta::Organization::BetaAnalyticsDesignMetrics,
@@ -22,6 +23,8 @@ module Anthropic
 
         class BetaAnalyticsUserActivity < Anthropic::Internal::Type::BaseModel
           attr_accessor chat_metrics: Anthropic::Beta::Organization::BetaAnalyticsChatMetrics
+
+          attr_accessor claude_apps_tagged_request_count: Integer?
 
           attr_accessor claude_code_metrics: Anthropic::Beta::Organization::BetaAnalyticsClaudeCodeMetrics
 
@@ -51,6 +54,7 @@ module Anthropic
 
           def initialize: (
             chat_metrics: Anthropic::Beta::Organization::BetaAnalyticsChatMetrics,
+            claude_apps_tagged_request_count: Integer?,
             claude_code_metrics: Anthropic::Beta::Organization::BetaAnalyticsClaudeCodeMetrics,
             cowork_metrics: Anthropic::Beta::Organization::BetaAnalyticsCoworkMetrics,
             design_metrics: Anthropic::Beta::Organization::BetaAnalyticsDesignMetrics,
@@ -68,6 +72,7 @@ module Anthropic
 
           def to_hash: -> {
             chat_metrics: Anthropic::Beta::Organization::BetaAnalyticsChatMetrics,
+            claude_apps_tagged_request_count: Integer?,
             claude_code_metrics: Anthropic::Beta::Organization::BetaAnalyticsClaudeCodeMetrics,
             cowork_metrics: Anthropic::Beta::Organization::BetaAnalyticsCoworkMetrics,
             design_metrics: Anthropic::Beta::Organization::BetaAnalyticsDesignMetrics,

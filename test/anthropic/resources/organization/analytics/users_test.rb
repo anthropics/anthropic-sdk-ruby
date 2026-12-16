@@ -20,6 +20,7 @@ class Anthropic::Test::Resources::Organization::Analytics::UsersTest < Anthropic
     assert_pattern do
       row => {
         chat_metrics: Anthropic::Organization::AnalyticsChatMetrics,
+        claude_apps_tagged_request_count: Integer | nil,
         claude_code_metrics: Anthropic::Organization::AnalyticsClaudeCodeMetrics,
         cowork_metrics: Anthropic::Organization::AnalyticsCoworkMetrics,
         design_metrics: Anthropic::Organization::AnalyticsDesignMetrics,

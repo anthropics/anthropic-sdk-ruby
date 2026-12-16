@@ -4,6 +4,7 @@ module Anthropic
       type analytics_user_activity =
         {
           chat_metrics: Anthropic::Organization::AnalyticsChatMetrics,
+          claude_apps_tagged_request_count: Integer?,
           claude_code_metrics: Anthropic::Organization::AnalyticsClaudeCodeMetrics,
           cowork_metrics: Anthropic::Organization::AnalyticsCoworkMetrics,
           design_metrics: Anthropic::Organization::AnalyticsDesignMetrics,
@@ -21,6 +22,8 @@ module Anthropic
 
       class AnalyticsUserActivity < Anthropic::Internal::Type::BaseModel
         attr_accessor chat_metrics: Anthropic::Organization::AnalyticsChatMetrics
+
+        attr_accessor claude_apps_tagged_request_count: Integer?
 
         attr_accessor claude_code_metrics: Anthropic::Organization::AnalyticsClaudeCodeMetrics
 
@@ -50,6 +53,7 @@ module Anthropic
 
         def initialize: (
           chat_metrics: Anthropic::Organization::AnalyticsChatMetrics,
+          claude_apps_tagged_request_count: Integer?,
           claude_code_metrics: Anthropic::Organization::AnalyticsClaudeCodeMetrics,
           cowork_metrics: Anthropic::Organization::AnalyticsCoworkMetrics,
           design_metrics: Anthropic::Organization::AnalyticsDesignMetrics,
@@ -67,6 +71,7 @@ module Anthropic
 
         def to_hash: -> {
           chat_metrics: Anthropic::Organization::AnalyticsChatMetrics,
+          claude_apps_tagged_request_count: Integer?,
           claude_code_metrics: Anthropic::Organization::AnalyticsClaudeCodeMetrics,
           cowork_metrics: Anthropic::Organization::AnalyticsCoworkMetrics,
           design_metrics: Anthropic::Organization::AnalyticsDesignMetrics,

@@ -27,6 +27,15 @@ module Anthropic
           end
           attr_writer :chat_metrics
 
+          # Number of the user's requests to Claude models that ran under a tag, across all
+          # products. A request in a project counts if the project has a tag. Any other
+          # request counts if its chat or session has one. A recent day's count can still
+          # grow. Null if tags aren't available to the organization, the date range is over
+          # 31 days, rows are grouped, the request filters by `rbac_group_id` or
+          # `project_id`, or the counts can't be read.
+          sig { returns(T.nilable(Integer)) }
+          attr_accessor :claude_apps_tagged_request_count
+
           # Claude Code activity metrics for a single user on a given day.
           sig do
             returns(
@@ -202,6 +211,7 @@ module Anthropic
             params(
               chat_metrics:
                 Anthropic::Beta::Organization::BetaAnalyticsChatMetrics::OrHash,
+              claude_apps_tagged_request_count: T.nilable(Integer),
               claude_code_metrics:
                 Anthropic::Beta::Organization::BetaAnalyticsClaudeCodeMetrics::OrHash,
               cowork_metrics:
@@ -234,6 +244,13 @@ module Anthropic
           def self.new(
             # Claude.ai activity metrics for a single user on a given day.
             chat_metrics:,
+            # Number of the user's requests to Claude models that ran under a tag, across all
+            # products. A request in a project counts if the project has a tag. Any other
+            # request counts if its chat or session has one. A recent day's count can still
+            # grow. Null if tags aren't available to the organization, the date range is over
+            # 31 days, rows are grouped, the request filters by `rbac_group_id` or
+            # `project_id`, or the counts can't be read.
+            claude_apps_tagged_request_count:,
             # Claude Code activity metrics for a single user on a given day.
             claude_code_metrics:,
             # Cowork activity metrics for a single user on a given day.
@@ -290,6 +307,7 @@ module Anthropic
               {
                 chat_metrics:
                   Anthropic::Beta::Organization::BetaAnalyticsChatMetrics,
+                claude_apps_tagged_request_count: T.nilable(Integer),
                 claude_code_metrics:
                   Anthropic::Beta::Organization::BetaAnalyticsClaudeCodeMetrics,
                 cowork_metrics:

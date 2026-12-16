@@ -21,6 +21,7 @@ class Anthropic::Test::Resources::Beta::Organization::Analytics::UsersTest < Ant
     assert_pattern do
       row => {
         chat_metrics: Anthropic::Beta::Organization::BetaAnalyticsChatMetrics,
+        claude_apps_tagged_request_count: Integer | nil,
         claude_code_metrics: Anthropic::Beta::Organization::BetaAnalyticsClaudeCodeMetrics,
         cowork_metrics: Anthropic::Beta::Organization::BetaAnalyticsCoworkMetrics,
         design_metrics: Anthropic::Beta::Organization::BetaAnalyticsDesignMetrics,
