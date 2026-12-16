@@ -4,26 +4,21 @@ module Anthropic
       module Organization
         type beta_deleted_telemetry_destination =
           {
-            id: String,
             telemetry_destination_id: String,
             type: :telemetry_destination_deleted
           }
 
         class BetaDeletedTelemetryDestination < Anthropic::Internal::Type::BaseModel
-          attr_accessor id: String
-
           attr_accessor telemetry_destination_id: String
 
           attr_accessor type: :telemetry_destination_deleted
 
           def initialize: (
-            id: String,
             telemetry_destination_id: String,
             ?type: :telemetry_destination_deleted
           ) -> void
 
           def to_hash: -> {
-            id: String,
             telemetry_destination_id: String,
             type: :telemetry_destination_deleted
           }

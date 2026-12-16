@@ -54,7 +54,7 @@ module Anthropic
               headers: parsed.slice(*header_params.keys).transform_keys(header_params),
               body: parsed.except(*header_params.keys),
               model: Anthropic::Beta::Organization::BetaTelemetryDestination,
-              options: {extra_headers: {"anthropic-beta" => "telemetry-destinations-2026-08-11"}, **options}
+              options: options
             )
           end
 
@@ -90,7 +90,7 @@ module Anthropic
               path: ["v1/organizations/telemetry_destinations/%1$s", destination_id],
               headers: parsed.transform_keys(betas: "anthropic-beta"),
               model: Anthropic::Beta::Organization::BetaTelemetryDestination,
-              options: {extra_headers: {"anthropic-beta" => "telemetry-destinations-2026-08-11"}, **options}
+              options: options
             )
           end
 
@@ -154,7 +154,7 @@ module Anthropic
               headers: parsed.slice(*header_params.keys).transform_keys(header_params),
               body: parsed.except(*header_params.keys),
               model: Anthropic::Beta::Organization::BetaTelemetryDestination,
-              options: {extra_headers: {"anthropic-beta" => "telemetry-destinations-2026-08-11"}, **options}
+              options: options
             )
           end
 
@@ -200,7 +200,7 @@ module Anthropic
               headers: parsed.except(*query_params).transform_keys(betas: "anthropic-beta"),
               page: Anthropic::Internal::PageCursor,
               model: Anthropic::Beta::Organization::BetaTelemetryDestination,
-              options: {extra_headers: {"anthropic-beta" => "telemetry-destinations-2026-08-11"}, **options}
+              options: options
             )
           end
 
@@ -240,7 +240,7 @@ module Anthropic
               path: ["v1/organizations/telemetry_destinations/%1$s", destination_id],
               headers: parsed.transform_keys(betas: "anthropic-beta"),
               model: Anthropic::Beta::Organization::BetaDeletedTelemetryDestination,
-              options: {extra_headers: {"anthropic-beta" => "telemetry-destinations-2026-08-11"}, **options}
+              options: options
             )
           end
 
@@ -279,7 +279,7 @@ module Anthropic
               path: ["v1/organizations/telemetry_destinations/%1$s/test", destination_id],
               headers: parsed.transform_keys(betas: "anthropic-beta"),
               model: Anthropic::Beta::Organization::BetaTelemetryDestinationTestResponse,
-              options: {extra_headers: {"anthropic-beta" => "telemetry-destinations-2026-08-11"}, **options}
+              options: options
             )
           end
 

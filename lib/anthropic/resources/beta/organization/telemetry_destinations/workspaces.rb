@@ -54,7 +54,7 @@ module Anthropic
                 headers: parsed.except(*query_params).transform_keys(betas: "anthropic-beta"),
                 page: Anthropic::Internal::PageCursor,
                 model: Anthropic::Beta::Organization::TelemetryDestinations::BetaTelemetryDestinationWorkspace,
-                options: {extra_headers: {"anthropic-beta" => "telemetry-destinations-2026-08-11"}, **options}
+                options: options
               )
             end
 
@@ -112,7 +112,7 @@ module Anthropic
                 ],
                 headers: parsed.transform_keys(betas: "anthropic-beta"),
                 model: Anthropic::Beta::Organization::TelemetryDestinations::BetaTelemetryDestinationWorkspace,
-                options: {extra_headers: {"anthropic-beta" => "telemetry-destinations-2026-08-11"}, **options}
+                options: options
               )
             end
 
@@ -167,7 +167,7 @@ module Anthropic
                 ],
                 headers: parsed.transform_keys(betas: "anthropic-beta"),
                 model: Anthropic::Beta::Organization::TelemetryDestinations::BetaDeletedTelemetryDestinationWorkspace,
-                options: {extra_headers: {"anthropic-beta" => "telemetry-destinations-2026-08-11"}, **options}
+                options: options
               )
             end
 
