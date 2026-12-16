@@ -491,8 +491,8 @@ module Anthropic
           )
         end
 
-        # Streams a message like `stream_raw` and returns a MessageStream, which
-        # accumulates the streamed events and parses tool inputs and structured output.
+        # Streams a message through a MessageStream, which accumulates the streamed events
+        # and parses tool inputs and structured output.
         #
         # Some parameter documentations has been truncated, see
         # {Anthropic::Models::Beta::MessageCreateParams} for more details.
