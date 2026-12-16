@@ -1,0 +1,16 @@
+module Anthropic
+  module Models
+    module Organization
+      type telemetry_destination_disabled_reason_sustained_failure =
+        { type: :sustained_failure }
+
+      class TelemetryDestinationDisabledReasonSustainedFailure < Anthropic::Internal::Type::BaseModel
+        attr_accessor type: :sustained_failure
+
+        def initialize: (?type: :sustained_failure) -> void
+
+        def to_hash: -> { type: :sustained_failure }
+      end
+    end
+  end
+end

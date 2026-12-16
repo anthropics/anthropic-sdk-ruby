@@ -1,0 +1,40 @@
+module Anthropic
+  module Models
+    module Organization
+      type telemetry_destination_test_result =
+        Anthropic::Organization::TelemetryDestinationTestSuccess
+        | Anthropic::Organization::TelemetryDestinationTestFailure
+
+      module TelemetryDestinationTestResult
+        extend Anthropic::Internal::Type::Union
+
+        type type_ = :success | :failure
+
+        module Type
+          extend Anthropic::Internal::Type::Enum
+
+          SUCCESS: :success
+          FAILURE: :failure
+
+          def self?.values: -> ::Array[Anthropic::Models::Organization::TelemetryDestinationTestResult::type_]
+        end
+
+        def self?.variants: -> ::Array[Anthropic::Models::Organization::telemetry_destination_test_result]
+
+        def self.new:
+          (
+            type: :success | "success"
+          ) -> Anthropic::Organization::TelemetryDestinationTestSuccess
+          | (
+            type: :failure | "failure",
+            error: String
+          ) -> Anthropic::Organization::TelemetryDestinationTestFailure
+          | (
+            type: Anthropic::Models::Organization::TelemetryDestinationTestResult::type_
+            | String,
+            ?error: String
+          ) -> Anthropic::Models::Organization::telemetry_destination_test_result
+      end
+    end
+  end
+end

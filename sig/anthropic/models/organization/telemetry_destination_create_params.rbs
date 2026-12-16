@@ -1,0 +1,50 @@
+module Anthropic
+  module Models
+    module Organization
+      type telemetry_destination_create_params =
+        {
+          endpoint_url: String,
+          workspaces: Anthropic::Models::Organization::telemetry_destination_workspaces_params,
+          display_name: String?,
+          headers: ::Hash[Symbol, String],
+          traces: Anthropic::Organization::TelemetryDestinationTracesParams?
+        }
+        & Anthropic::Internal::Type::request_parameters
+
+      class TelemetryDestinationCreateParams < Anthropic::Internal::Type::BaseModel
+        extend Anthropic::Internal::Type::RequestParameters::Converter
+        include Anthropic::Internal::Type::RequestParameters
+
+        attr_accessor endpoint_url: String
+
+        attr_accessor workspaces: Anthropic::Models::Organization::telemetry_destination_workspaces_params
+
+        attr_accessor display_name: String?
+
+        attr_reader headers: ::Hash[Symbol, String]?
+
+        def headers=: (::Hash[Symbol, String]) -> ::Hash[Symbol, String]
+
+        attr_accessor traces: Anthropic::Organization::TelemetryDestinationTracesParams?
+
+        def initialize: (
+          endpoint_url: String,
+          workspaces: Anthropic::Models::Organization::telemetry_destination_workspaces_params,
+          ?display_name: String?,
+          ?headers: ::Hash[Symbol, String],
+          ?traces: Anthropic::Organization::TelemetryDestinationTracesParams?,
+          ?request_options: Anthropic::request_opts
+        ) -> void
+
+        def to_hash: -> {
+          endpoint_url: String,
+          workspaces: Anthropic::Models::Organization::telemetry_destination_workspaces_params,
+          display_name: String?,
+          headers: ::Hash[Symbol, String],
+          traces: Anthropic::Organization::TelemetryDestinationTracesParams?,
+          request_options: Anthropic::RequestOptions
+        }
+      end
+    end
+  end
+end

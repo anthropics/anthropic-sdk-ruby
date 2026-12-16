@@ -48,6 +48,9 @@ module Anthropic
       sig { returns(Anthropic::Resources::Organization::PluginMarketplaces) }
       attr_reader :plugin_marketplaces
 
+      sig { returns(Anthropic::Resources::Organization::TelemetryDestinations) }
+      attr_reader :telemetry_destinations
+
       # Retrieve information about the organization associated with the authenticated
       # API key.
       sig do

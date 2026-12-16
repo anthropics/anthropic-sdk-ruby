@@ -1,0 +1,27 @@
+module Anthropic
+  module Models
+    module Organization
+      type deleted_telemetry_destination =
+        {
+          telemetry_destination_id: String,
+          type: :telemetry_destination_deleted
+        }
+
+      class DeletedTelemetryDestination < Anthropic::Internal::Type::BaseModel
+        attr_accessor telemetry_destination_id: String
+
+        attr_accessor type: :telemetry_destination_deleted
+
+        def initialize: (
+          telemetry_destination_id: String,
+          ?type: :telemetry_destination_deleted
+        ) -> void
+
+        def to_hash: -> {
+          telemetry_destination_id: String,
+          type: :telemetry_destination_deleted
+        }
+      end
+    end
+  end
+end

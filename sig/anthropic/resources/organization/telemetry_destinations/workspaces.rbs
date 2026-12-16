@@ -1,0 +1,30 @@
+module Anthropic
+  module Resources
+    class Organization
+      class TelemetryDestinations
+        class Workspaces
+          def list: (
+            String destination_id,
+            ?limit: Integer,
+            ?page: String,
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Internal::PageCursor[Anthropic::Organization::TelemetryDestinations::TelemetryDestinationWorkspace]
+
+          def add: (
+            String workspace_id,
+            destination_id: String,
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Organization::TelemetryDestinations::TelemetryDestinationWorkspace
+
+          def remove: (
+            String workspace_id,
+            destination_id: String,
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Organization::TelemetryDestinations::DeletedTelemetryDestinationWorkspace
+
+          def initialize: (client: Anthropic::Client) -> void
+        end
+      end
+    end
+  end
+end

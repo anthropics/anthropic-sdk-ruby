@@ -312,6 +312,24 @@ module Anthropic
           "anthropic.organization.plugin_marketplaces.validate_archive"
         ORGANIZATION_PLUGIN_MARKETPLACES_VALIDATE_REPOSITORY =
           "anthropic.organization.plugin_marketplaces.validate_repository"
+        ORGANIZATION_TELEMETRY_DESTINATIONS_CREATE =
+          "anthropic.organization.telemetry_destinations.create"
+        ORGANIZATION_TELEMETRY_DESTINATIONS_RETRIEVE =
+          "anthropic.organization.telemetry_destinations.retrieve"
+        ORGANIZATION_TELEMETRY_DESTINATIONS_UPDATE =
+          "anthropic.organization.telemetry_destinations.update"
+        ORGANIZATION_TELEMETRY_DESTINATIONS_LIST =
+          "anthropic.organization.telemetry_destinations.list"
+        ORGANIZATION_TELEMETRY_DESTINATIONS_DELETE =
+          "anthropic.organization.telemetry_destinations.delete"
+        ORGANIZATION_TELEMETRY_DESTINATIONS_TEST =
+          "anthropic.organization.telemetry_destinations.test"
+        ORGANIZATION_TELEMETRY_DESTINATIONS_WORKSPACES_LIST =
+          "anthropic.organization.telemetry_destinations.workspaces.list"
+        ORGANIZATION_TELEMETRY_DESTINATIONS_WORKSPACES_ADD =
+          "anthropic.organization.telemetry_destinations.workspaces.add"
+        ORGANIZATION_TELEMETRY_DESTINATIONS_WORKSPACES_REMOVE =
+          "anthropic.organization.telemetry_destinations.workspaces.remove"
         AGENTS_CREATE = "anthropic.agents.create"
         AGENTS_RETRIEVE = "anthropic.agents.retrieve"
         AGENTS_UPDATE = "anthropic.agents.update"
@@ -501,24 +519,6 @@ module Anthropic
           "anthropic.organization.connector_request_blocks.delete"
         ORGANIZATION_CONNECTOR_REQUEST_BLOCKS_SET =
           "anthropic.organization.connector_request_blocks.set"
-        ORGANIZATION_TELEMETRY_DESTINATIONS_CREATE =
-          "anthropic.organization.telemetry_destinations.create"
-        ORGANIZATION_TELEMETRY_DESTINATIONS_RETRIEVE =
-          "anthropic.organization.telemetry_destinations.retrieve"
-        ORGANIZATION_TELEMETRY_DESTINATIONS_UPDATE =
-          "anthropic.organization.telemetry_destinations.update"
-        ORGANIZATION_TELEMETRY_DESTINATIONS_LIST =
-          "anthropic.organization.telemetry_destinations.list"
-        ORGANIZATION_TELEMETRY_DESTINATIONS_DELETE =
-          "anthropic.organization.telemetry_destinations.delete"
-        ORGANIZATION_TELEMETRY_DESTINATIONS_TEST =
-          "anthropic.organization.telemetry_destinations.test"
-        ORGANIZATION_TELEMETRY_DESTINATIONS_WORKSPACES_LIST =
-          "anthropic.organization.telemetry_destinations.workspaces.list"
-        ORGANIZATION_TELEMETRY_DESTINATIONS_WORKSPACES_ADD =
-          "anthropic.organization.telemetry_destinations.workspaces.add"
-        ORGANIZATION_TELEMETRY_DESTINATIONS_WORKSPACES_REMOVE =
-          "anthropic.organization.telemetry_destinations.workspaces.remove"
         ORGANIZATION_WEBHOOKS_CREATE = "anthropic.organization.webhooks.create"
         ORGANIZATION_WEBHOOKS_RETRIEVE =
           "anthropic.organization.webhooks.retrieve"
