@@ -58,7 +58,7 @@ module Anthropic
         end
 
         @raw_config = config
-        @credentials_path = credentials_path ? Pathname.new(credentials_path).expand_path : nil
+        @credentials_path = credentials_path ? File.expand_path(credentials_path) : nil
         @identity_token_provider_override = identity_token_provider
       end
 

@@ -53,6 +53,16 @@ class Anthropic::Credentials::IdentityTokenFileTest < Minitest::Test
     end
   end
 
+  def test_raises_on_unreadable_file
+    path = File.join(@tmpdir, "loop")
+    File.symlink(path, path)
+
+    error = assert_raises(Anthropic::Errors::ConfigurationError) do
+      Anthropic::Credentials::IdentityTokenFile.new(path).call
+    end
+    assert_includes(error.message, "ELOOP")
+  end
+
   def test_raises_when_no_path_given
     ENV.delete("ANTHROPIC_IDENTITY_TOKEN_FILE")
 

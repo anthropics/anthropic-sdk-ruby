@@ -575,7 +575,8 @@ class Anthropic::ClientCredentialsTest < Minitest::Test
     %w[ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN ANTHROPIC_PROFILE].each { ENV.delete(_1) }
     File.write(
       File.join(@tmpdir, "configs", "#{name}.json"),
-      JSON.generate({"base_url" => base_url, "authentication" => {"type" => "user_oauth"}}.compact)
+      JSON.generate({"base_url" => base_url, "authentication" => {"type" => "user_oauth"}}.compact),
+      perm: 0o600
     )
     creds_path = File.join(@tmpdir, "credentials", "#{name}.json")
     creds = {"access_token" => token, "expires_at" => Time.now.to_i + 3600}

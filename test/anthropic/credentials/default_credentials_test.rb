@@ -141,7 +141,7 @@ class Anthropic::Credentials::DefaultCredentialsTest < Minitest::Test
     # login` (or similar) must NOT preempt env-var WIF. A machine with WIF
     # env vars wired up should use WIF regardless of on-disk state.
     use_tmpdir_as_config
-    File.write(File.join(@tmpdir, "active_config"), "myprofile")
+    File.write(File.join(@tmpdir, "active_config"), "myprofile", perm: 0o600)
     write_config("myprofile", {"authentication" => {"type" => "user_oauth"}})
     # Deliberately DON'T write credentials/myprofile.json -- stale pointer.
 
@@ -159,13 +159,39 @@ class Anthropic::Credentials::DefaultCredentialsTest < Minitest::Test
     # resolves (step 5 fallback). This confirms the move from step 3 to
     # step 5 didn't break the common `ant auth login` case.
     use_tmpdir_as_config
-    File.write(File.join(@tmpdir, "active_config"), "myprofile")
+    File.write(File.join(@tmpdir, "active_config"), "myprofile", perm: 0o600)
     write_config("myprofile", {"authentication" => {"type" => "user_oauth"}})
     write_credentials("myprofile", {"access_token" => "pointer-token", "expires_at" => Time.now.to_i + 3600})
 
     result = Anthropic::Credentials.default_credentials
     assert_instance_of(Anthropic::Credentials::CredentialResult, result)
     assert_instance_of(Anthropic::Credentials::CredentialsFile, result.provider)
+  end
+
+  def test_active_config_pointer_that_others_can_change_is_refused
+    write_config("myprofile", {"authentication" => {"type" => "user_oauth"}})
+    path = File.join(@tmpdir, "active_config")
+    File.write(path, "myprofile")
+    File.chmod(0o620, path)
+
+    error = assert_raises(Anthropic::Errors::ConfigurationError) { Anthropic::Credentials.default_credentials }
+    assert_includes(error.message, "chmod go-w")
+    assert(Anthropic::Credentials.explicit_active_config?)
+  end
+
+  def test_fallback_profile_that_others_can_change_is_refused
+    write_config("default", {"authentication" => {"type" => "user_oauth"}})
+    File.chmod(0o620, File.join(@tmpdir, "configs", "default.json"))
+
+    error = assert_raises(Anthropic::Errors::ConfigurationError) { Anthropic::Credentials.default_credentials }
+    assert_includes(error.message, "chmod go-w")
+  end
+
+  def test_broken_fallback_profile_is_passed_over
+    File.write(File.join(@tmpdir, "configs", "default.json"), "not JSON", perm: 0o600)
+
+    assert(Anthropic::Credentials.active_profile_config?)
+    assert_nil(Anthropic::Credentials.default_credentials)
   end
 
   def test_explicit_profile_beats_federation_env_vars
@@ -185,7 +211,7 @@ class Anthropic::Credentials::DefaultCredentialsTest < Minitest::Test
   private
 
   def write_config(profile, data)
-    File.write(File.join(@tmpdir, "configs", "#{profile}.json"), JSON.generate(data))
+    File.write(File.join(@tmpdir, "configs", "#{profile}.json"), JSON.generate(data), perm: 0o600)
   end
 
   def write_credentials(profile, data)

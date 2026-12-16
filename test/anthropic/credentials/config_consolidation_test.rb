@@ -37,18 +37,22 @@ class Anthropic::Credentials::ConfigConsolidationTest < Minitest::Test
     error = assert_raises(Anthropic::Errors::ConfigurationError) do
       Anthropic::Config.config_file_path("foo/../evil")
     end
-    assert_match(/path separator/, error.message)
+    assert_match(/one file name is expected/, error.message)
   end
 
   def test_credentials_read_active_config_pointer
-    File.write(File.join(@tmpdir, "active_config"), "pointer-profile")
+    File.write(File.join(@tmpdir, "active_config"), "pointer-profile", perm: 0o600)
     assert_equal("pointer-profile", Anthropic::Credentials.read_active_config_pointer)
   end
 
   def test_credentials_explicit_active_config
     refute(Anthropic::Credentials.explicit_active_config?)
 
-    File.write(File.join(@tmpdir, "active_config"), "some-profile")
+    File.write(File.join(@tmpdir, "active_config"), "some-profile", perm: 0o600)
     assert(Anthropic::Credentials.explicit_active_config?)
+
+    ENV.delete("ANTHROPIC_CONFIG_DIR")
+    ENV["HOME"] = ""
+    refute(Anthropic::Credentials.explicit_active_config?)
   end
 end
