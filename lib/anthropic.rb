@@ -1715,6 +1715,8 @@ require_relative "anthropic/models/beta/organization/beta_ip_allowlist_version_m
 require_relative "anthropic/models/beta/organization/beta_ip_allowlist_would_lock_out_error_details"
 require_relative "anthropic/models/beta/organization/beta_new_organization_webhook_endpoint"
 require_relative "anthropic/models/beta/organization/beta_no_billing_workspace_role"
+require_relative "anthropic/models/beta/organization/beta_no_storage"
+require_relative "anthropic/models/beta/organization/beta_no_storage_param"
 require_relative "anthropic/models/beta/organization/beta_organization_invite"
 require_relative "anthropic/models/beta/organization/beta_organization_level_scoped_api_key_required_error_details"
 require_relative "anthropic/models/beta/organization/beta_organization_rate_limit"

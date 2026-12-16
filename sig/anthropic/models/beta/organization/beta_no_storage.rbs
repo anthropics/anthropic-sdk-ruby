@@ -1,0 +1,17 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_no_storage = { type: :none }
+
+        class BetaNoStorage < Anthropic::Internal::Type::BaseModel
+          attr_accessor type: :none
+
+          def initialize: (?type: :none) -> void
+
+          def to_hash: -> { type: :none }
+        end
+      end
+    end
+  end
+end
