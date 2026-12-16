@@ -25,6 +25,7 @@ module Anthropic
             Anthropic::InferenceGeoRequiredErrorDetails,
             Anthropic::MediaDownloadFailedErrorDetails,
             Anthropic::MediaProcessingFailedErrorDetails,
+            Anthropic::OrganizationMediaURLsDisabledErrorDetails,
             Anthropic::OrganizationOnHoldErrorDetails,
             Anthropic::OrganizationURLFetchDisabledErrorDetails,
             Anthropic::RequestBodyEncodingInvalidErrorDetails,
@@ -95,6 +96,7 @@ module Anthropic
             Anthropic::Organization::ScanFailedErrorDetails,
             Anthropic::Organization::ScanPendingErrorDetails,
             Anthropic::BetaMCPServerNameInvalidErrorDetails,
+            Anthropic::BetaOrganizationMCPServersDisabledErrorDetails,
             Anthropic::Beta::BetaEnvironmentCreateDisabledErrorDetails,
             Anthropic::Beta::BetaEnvironmentArchivedErrorDetails,
             Anthropic::Beta::BetaInvalidConfigTypeChangeErrorDetails,
@@ -290,6 +292,11 @@ module Anthropic
         MEDIA_PROCESSING_FAILED =
           T.let(
             :media_processing_failed,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        ORGANIZATION_MEDIA_URLS_DISABLED =
+          T.let(
+            :organization_media_urls_disabled,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         ORGANIZATION_ON_HOLD =
@@ -631,6 +638,11 @@ module Anthropic
         MCP_SERVER_NAME_INVALID =
           T.let(
             :mcp_server_name_invalid,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        ORGANIZATION_MCP_SERVERS_DISABLED =
+          T.let(
+            :organization_mcp_servers_disabled,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         ENVIRONMENT_CREATE_DISABLED =

@@ -92,6 +92,8 @@ module Anthropic
         [400, "media_processing_failed"] => Anthropic::Models::MediaProcessingFailedError,
         [400, "org_api_key_limit_exceeded"] => Anthropic::Models::Organization::OrgAPIKeyLimitExceededError,
         [400, "org_member_limit_exceeded"] => Anthropic::Models::OrgMemberLimitExceededError,
+        [400, "organization_mcp_servers_disabled"] => Anthropic::Models::BetaOrganizationMCPServersDisabledError,
+        [400, "organization_media_urls_disabled"] => Anthropic::Models::OrganizationMediaURLsDisabledError,
         [400, "organization_not_eligible"] => Anthropic::Models::Beta::BetaOrganizationNotEligibleError,
         [400, "organization_not_enrolled_in_beta"] => Anthropic::Models::BetaOrganizationNotEnrolledInBetaError,
         [400, "organization_on_hold"] => Anthropic::Models::OrganizationOnHoldError,

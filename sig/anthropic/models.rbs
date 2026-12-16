@@ -113,6 +113,10 @@ module Anthropic
 
   class BetaNotFoundErrorObject = Anthropic::Models::BetaNotFoundErrorObject
 
+  class BetaOrganizationMCPServersDisabledError = Anthropic::Models::BetaOrganizationMCPServersDisabledError
+
+  class BetaOrganizationMCPServersDisabledErrorDetails = Anthropic::Models::BetaOrganizationMCPServersDisabledErrorDetails
+
   class BetaOrganizationNotEnrolledInBetaError = Anthropic::Models::BetaOrganizationNotEnrolledInBetaError
 
   class BetaOrganizationNotEnrolledInBetaErrorDetails = Anthropic::Models::BetaOrganizationNotEnrolledInBetaErrorDetails
@@ -800,6 +804,10 @@ module Anthropic
   module Organization = Anthropic::Models::Organization
 
   class OrganizationInfo = Anthropic::Models::OrganizationInfo
+
+  class OrganizationMediaURLsDisabledError = Anthropic::Models::OrganizationMediaURLsDisabledError
+
+  class OrganizationMediaURLsDisabledErrorDetails = Anthropic::Models::OrganizationMediaURLsDisabledErrorDetails
 
   class OrganizationOnHoldError = Anthropic::Models::OrganizationOnHoldError
 

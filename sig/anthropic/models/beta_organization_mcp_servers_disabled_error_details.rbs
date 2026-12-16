@@ -1,0 +1,14 @@
+module Anthropic
+  module Models
+    type beta_organization_mcp_servers_disabled_error_details =
+      { error_code: :organization_mcp_servers_disabled }
+
+    class BetaOrganizationMCPServersDisabledErrorDetails < Anthropic::Internal::Type::BaseModel
+      attr_accessor error_code: :organization_mcp_servers_disabled
+
+      def initialize: (?error_code: :organization_mcp_servers_disabled) -> void
+
+      def to_hash: -> { error_code: :organization_mcp_servers_disabled }
+    end
+  end
+end
