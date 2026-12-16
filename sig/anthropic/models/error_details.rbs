@@ -18,7 +18,6 @@ module Anthropic
       | Anthropic::InferenceGeoRequiredErrorDetails
       | Anthropic::MediaDownloadFailedErrorDetails
       | Anthropic::MediaProcessingFailedErrorDetails
-      | Anthropic::OrganizationMediaURLsDisabledErrorDetails
       | Anthropic::OrganizationOnHoldErrorDetails
       | Anthropic::OrganizationURLFetchDisabledErrorDetails
       | Anthropic::RequestBodyEncodingInvalidErrorDetails
@@ -34,6 +33,7 @@ module Anthropic
       | Anthropic::LinkedOrganizationBillingUnavailableErrorDetails
       | Anthropic::LinkedOrganizationSpendLimitReachedErrorDetails
       | Anthropic::LinkedBillingRequiredErrorDetails
+      | Anthropic::OrganizationMediaURLsDisabledErrorDetails
       | Anthropic::UserProfileBillingNotAuthorizedErrorDetails
       | Anthropic::UserProfileNotBillableErrorDetails
       | Anthropic::ThreadNotFoundErrorDetails
@@ -214,7 +214,6 @@ module Anthropic
         | :inference_geo_required
         | :media_download_failed
         | :media_processing_failed
-        | :organization_media_urls_disabled
         | :organization_on_hold
         | :organization_url_fetch_disabled
         | :request_body_encoding_invalid
@@ -230,6 +229,7 @@ module Anthropic
         | :linked_organization_billing_unavailable
         | :linked_organization_spend_limit_reached
         | :linked_billing_required
+        | :organization_media_urls_disabled
         | :user_profile_billing_not_authorized
         | :user_profile_not_billable
         | :thread_not_found
@@ -409,7 +409,6 @@ module Anthropic
         INFERENCE_GEO_REQUIRED: :inference_geo_required
         MEDIA_DOWNLOAD_FAILED: :media_download_failed
         MEDIA_PROCESSING_FAILED: :media_processing_failed
-        ORGANIZATION_MEDIA_URLS_DISABLED: :organization_media_urls_disabled
         ORGANIZATION_ON_HOLD: :organization_on_hold
         ORGANIZATION_URL_FETCH_DISABLED: :organization_url_fetch_disabled
         REQUEST_BODY_ENCODING_INVALID: :request_body_encoding_invalid
@@ -425,6 +424,7 @@ module Anthropic
         LINKED_ORGANIZATION_BILLING_UNAVAILABLE: :linked_organization_billing_unavailable
         LINKED_ORGANIZATION_SPEND_LIMIT_REACHED: :linked_organization_spend_limit_reached
         LINKED_BILLING_REQUIRED: :linked_billing_required
+        ORGANIZATION_MEDIA_URLS_DISABLED: :organization_media_urls_disabled
         USER_PROFILE_BILLING_NOT_AUTHORIZED: :user_profile_billing_not_authorized
         USER_PROFILE_NOT_BILLABLE: :user_profile_not_billable
         THREAD_NOT_FOUND: :thread_not_found
@@ -655,10 +655,6 @@ module Anthropic
           paths: ::Array[String]
         ) -> Anthropic::MediaProcessingFailedErrorDetails
         | (
-          error_code: :organization_media_urls_disabled
-          | "organization_media_urls_disabled"
-        ) -> Anthropic::OrganizationMediaURLsDisabledErrorDetails
-        | (
           error_code: :organization_on_hold | "organization_on_hold",
           ?appeal_url: String?
         ) -> Anthropic::OrganizationOnHoldErrorDetails
@@ -713,6 +709,10 @@ module Anthropic
         | (
           error_code: :linked_billing_required | "linked_billing_required"
         ) -> Anthropic::LinkedBillingRequiredErrorDetails
+        | (
+          error_code: :organization_media_urls_disabled
+          | "organization_media_urls_disabled"
+        ) -> Anthropic::OrganizationMediaURLsDisabledErrorDetails
         | (
           error_code: :user_profile_billing_not_authorized
           | "user_profile_billing_not_authorized"

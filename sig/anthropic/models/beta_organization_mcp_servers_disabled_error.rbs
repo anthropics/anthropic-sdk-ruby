@@ -1,6 +1,6 @@
 module Anthropic
   module Models
-    class BetaOrganizationMCPServersDisabledError < Anthropic::Errors::BadRequestError
+    class BetaOrganizationMCPServersDisabledError < Anthropic::Errors::PermissionDeniedError
       def error_code: -> :organization_mcp_servers_disabled
 
       def details: -> Anthropic::BetaOrganizationMCPServersDisabledErrorDetails

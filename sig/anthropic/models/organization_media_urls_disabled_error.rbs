@@ -1,6 +1,6 @@
 module Anthropic
   module Models
-    class OrganizationMediaURLsDisabledError < Anthropic::Errors::BadRequestError
+    class OrganizationMediaURLsDisabledError < Anthropic::Errors::PermissionDeniedError
       def error_code: -> :organization_media_urls_disabled
 
       def details: -> Anthropic::OrganizationMediaURLsDisabledErrorDetails

@@ -4,7 +4,7 @@ module Anthropic
   module Models
     # An admin of the organization has turned off URL sources in the Console, so the
     # request cannot give an image or document by URL.
-    class OrganizationMediaURLsDisabledError < Anthropic::Errors::BadRequestError
+    class OrganizationMediaURLsDisabledError < Anthropic::Errors::PermissionDeniedError
       # @!method error_code
       #   @return [Symbol, :organization_media_urls_disabled]
 

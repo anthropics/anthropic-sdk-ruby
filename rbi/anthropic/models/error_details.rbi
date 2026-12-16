@@ -25,7 +25,6 @@ module Anthropic
             Anthropic::InferenceGeoRequiredErrorDetails,
             Anthropic::MediaDownloadFailedErrorDetails,
             Anthropic::MediaProcessingFailedErrorDetails,
-            Anthropic::OrganizationMediaURLsDisabledErrorDetails,
             Anthropic::OrganizationOnHoldErrorDetails,
             Anthropic::OrganizationURLFetchDisabledErrorDetails,
             Anthropic::RequestBodyEncodingInvalidErrorDetails,
@@ -41,6 +40,7 @@ module Anthropic
             Anthropic::LinkedOrganizationBillingUnavailableErrorDetails,
             Anthropic::LinkedOrganizationSpendLimitReachedErrorDetails,
             Anthropic::LinkedBillingRequiredErrorDetails,
+            Anthropic::OrganizationMediaURLsDisabledErrorDetails,
             Anthropic::UserProfileBillingNotAuthorizedErrorDetails,
             Anthropic::UserProfileNotBillableErrorDetails,
             Anthropic::ThreadNotFoundErrorDetails,
@@ -294,11 +294,6 @@ module Anthropic
             :media_processing_failed,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
-        ORGANIZATION_MEDIA_URLS_DISABLED =
-          T.let(
-            :organization_media_urls_disabled,
-            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
-          )
         ORGANIZATION_ON_HOLD =
           T.let(
             :organization_on_hold,
@@ -372,6 +367,11 @@ module Anthropic
         LINKED_BILLING_REQUIRED =
           T.let(
             :linked_billing_required,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        ORGANIZATION_MEDIA_URLS_DISABLED =
+          T.let(
+            :organization_media_urls_disabled,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         USER_PROFILE_BILLING_NOT_AUTHORIZED =
