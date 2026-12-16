@@ -6,7 +6,8 @@ module Anthropic
       class Bedrock
         class BedrockSessions
           class BedrockEvents
-            # List Events
+            # Lists the session's events. The result of a built-in tool call can be a
+            # `user.tool_result` event or an `agent.tool_result` event, so handle both.
             sig do
               params(
                 session_id: String,
@@ -67,10 +68,10 @@ module Anthropic
             end
 
             # Sends events to the session. Unless it holds only `user.interrupt` events, the
-            # request starts the session's sandbox if none is running. In a session that has
-            # an `s3_mount` or `s3_object` resource, the request does not wait for the
-            # sandbox: if the sandbox does not start, the request still succeeds. In such a
-            # session, `session.error` events report a failed mount or copy, or a
+            # request tries to start the session's sandbox if none is running. In a session
+            # that has an `s3_mount` or `s3_object` resource, the request does not wait for
+            # the sandbox: if the sandbox does not start, the request still succeeds. In such
+            # a session, `session.error` events report a failed mount or copy, or a
             # `working_directory` that cannot be created, and can report other causes.
             # Messages the session accepted are kept if the sandbox does not start, so do not
             # send them again. In a session with no S3 resource and no S3 skills folder, the
@@ -109,7 +110,8 @@ module Anthropic
             )
             end
 
-            # Stream Events
+            # Streams the session's events. The result of a built-in tool call can be a
+            # `user.tool_result` event or an `agent.tool_result` event, so handle both.
             sig do
               params(
                 session_id: String,

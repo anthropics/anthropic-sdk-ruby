@@ -7,7 +7,8 @@ module Anthropic
         class BedrockSessions
           class BedrockThreads
             class BedrockEvents
-              # List Session Thread Events
+              # Lists the thread's events. The result of a built-in tool call can be a
+              # `user.tool_result` event or an `agent.tool_result` event, so handle both.
               #
               # Some parameter documentations has been truncated, see
               # {Anthropic::Models::Beta::Bedrock::Sessions::Threads::BedrockEventListParams}
@@ -61,7 +62,8 @@ module Anthropic
                 )
               end
 
-              # Stream Session Thread Events
+              # Streams the thread's events. The result of a built-in tool call can be a
+              # `user.tool_result` event or an `agent.tool_result` event, so handle both.
               #
               # Some parameter documentations has been truncated, see
               # {Anthropic::Models::Beta::Bedrock::Sessions::Threads::BedrockEventStreamParams}

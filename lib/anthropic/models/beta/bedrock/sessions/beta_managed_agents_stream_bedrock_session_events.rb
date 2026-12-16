@@ -65,7 +65,7 @@ module Anthropic
             # Event emitted when the agent invokes a built-in agent tool.
             variant :"agent.tool_use", -> { Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolUseEvent }
 
-            # Event representing the result of an agent tool execution.
+            # The result of a tool call that the service ran or ended itself, such as a memory tool call, or a built-in tool call that was interrupted or denied. A call that goes to the sandbox normally gets a `user.tool_result` event instead, even when the sandbox does not start or stops answering. Clients cannot send either event.
             variant :"agent.tool_result",
                     -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockAgentToolResultEvent }
 

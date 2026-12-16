@@ -74,8 +74,8 @@ module Anthropic
           attr_accessor :is_output
 
           # An S3 folder to mount into the session's sandbox. It is mounted each time the
-          # sandbox starts. S3 folders and files must be turned on for your account (ask
-          # your AWS contact), or the create-session request fails with a 400 error. The
+          # sandbox starts. If S3 folders and files are not turned on for your account, the
+          # create-session request fails with a 400 error: ask your AWS contact. The
           # session's `environment_id` must name an AgentCore Runtime on platform version
           # V2, or an endpoint of one, and that runtime's image must be able to mount S3
           # folders (the Claude Managed Agents for Amazon Bedrock guide shows how to build
