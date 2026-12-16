@@ -364,7 +364,7 @@ module Anthropic
         # @api private
         #
         # Rewrites the canonical Anthropic request into Bedrock's shape — moves
-        # the `anthropic-version` header into the body, moves the
+        # the `anthropic-version` and `anthropic-beta` headers into the body, moves the
         # `anthropic-user-profile-id` header of a Messages request into the
         # body and drops it from a token counting request, drops
         # `:model`/`:stream` from the body and retargets the URL to
@@ -384,6 +384,14 @@ module Anthropic
 
           body = body.transform_keys("anthropic-beta": :anthropic_beta)
           body[:anthropic_version] ||= version if version
+
+          beta_headers = req.headers.select { |name, _| name.to_s.casecmp?("anthropic-beta") }
+          req = req.with(headers: req.headers.except(*beta_headers.keys))
+          betas = beta_headers.values.join(",").split(",").map(&:strip).reject(&:empty?).uniq
+          unless betas.empty?
+            body_betas = [*body[:anthropic_beta], *body.delete("anthropic_beta")]
+            body[:anthropic_beta] = body_betas + (betas - body_betas.map(&:to_s))
+          end
 
           path = req.url.path.to_s
           query = req.url.query
@@ -456,14 +464,7 @@ module Anthropic
         # @return [Anthropic::APIRequest]
         private def adapt_count_tokens_request(req)
           # `extra_body` keeps string keys, which would be sent beside the symbol keys set below.
-          body = req.body.transform_keys(
-            "anthropic_beta" => :anthropic_beta,
-            "max_tokens" => :max_tokens,
-            "thinking" => :thinking
-          )
-          if (betas = req.headers["anthropic-beta"])
-            body[:anthropic_beta] ||= betas.split(",").map(&:strip)
-          end
+          body = req.body.transform_keys("max_tokens" => :max_tokens, "thinking" => :thinking)
           budget_tokens = body.dig(:thinking, :budget_tokens) || body.dig(:thinking, "budget_tokens")
           # `count_tokens` has no `max_tokens` param, but Bedrock answers 400 when the body has none,
           # or one that is not above the thinking budget.
@@ -471,7 +472,6 @@ module Anthropic
 
           wrapped = {input: {invokeModel: {body: Base64.strict_encode64(JSON.generate(body))}}}
           req.with(
-            headers: req.headers.except("anthropic-beta"),
             # Encoded here, because a redirected leg comes back through
             # {#adapt_request} and a Hash would gain `anthropic_version` beside `input`.
             body: StringIO.new(JSON.generate(wrapped))

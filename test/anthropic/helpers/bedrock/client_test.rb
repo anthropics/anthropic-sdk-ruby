@@ -247,6 +247,27 @@ class Anthropic::Test::BedrockClientTest < Minitest::Test
     refute(adapted.body.key?(:model))
   end
 
+  def test_create_sends_betas_in_body_instead_of_header
+    uri = "https://bedrock-runtime.us-east-1.amazonaws.com/model/m/invoke"
+    add_beta = ->(req, nxt) { nxt.call(req.with(headers: {**req.headers, "Anthropic-Beta" => "b"})) }
+    [
+      [{}, []],
+      [{request_options: {extra_headers: {"anthropic-beta" => "a, b,,a"}}}, ['["a","b"]']],
+      [{betas: %w[a], request_options: {middleware: [add_beta]}}, ['["a","b"]']],
+      [{betas: %w[a b], request_options: {extra_body: {"anthropic_beta" => [:b]}}}, ['["b","a"]']]
+    ].each do |params, sent|
+      stub_request(:post, uri).to_return_json(status: 200, body: {})
+
+      make_client.beta.messages.create(max_tokens: 1, messages: [], model: "m", **params)
+
+      assert_requested(:post, uri, times: 1) do |req|
+        assert_equal(sent, req.body.scan(/"anthropic_beta":(\[.*?\])/).flatten)
+        assert_nil(req.headers["Anthropic-Beta"])
+      end
+      WebMock.reset!
+    end
+  end
+
   def test_create_sends_user_profile_id_in_body_instead_of_header
     uri = "https://bedrock-runtime.us-east-1.amazonaws.com/model/m/invoke"
     stub_request(:post, uri).to_return_json(status: 200, body: {})
@@ -481,13 +502,14 @@ class Anthropic::Test::BedrockClientTest < Minitest::Test
     assert_equal("/v1/messages/count_tokens", req.url.path)
   end
 
-  def test_count_tokens_moves_header_betas_to_a_body_without_betas
+  def test_count_tokens_adds_header_betas_to_the_body
     betas = %w[a-2025-01-01 b-2025-01-01]
     as_given = ["c-2025-01-01, d-2025-01-01", "a-2025-01-01"]
+    combined = [*as_given, "b-2025-01-01"]
     [
       [{betas: betas}, betas],
-      [{betas: betas, request_options: {extra_body: {anthropic_beta: as_given}}}, as_given],
-      [{betas: betas, request_options: {extra_body: {"anthropic_beta" => as_given}}}, as_given],
+      [{betas: betas, request_options: {extra_body: {anthropic_beta: as_given}}}, combined],
+      [{betas: betas, request_options: {extra_body: {"anthropic_beta" => as_given}}}, combined],
       [{request_options: {extra_body: {anthropic_beta: "c-2025-01-01"}}}, "c-2025-01-01"]
     ].each do |params, anthropic_beta|
       stub_request(:post, COUNT_TOKENS_URI).to_return_json(status: 200, body: {inputTokens: 42})
