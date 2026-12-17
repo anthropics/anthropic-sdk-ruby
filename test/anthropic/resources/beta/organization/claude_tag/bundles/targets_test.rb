@@ -105,6 +105,7 @@ class Anthropic::Test::Resources::Beta::Organization::ClaudeTag::Bundles::Target
     assert_pattern do
       response => {
         id: String,
+        bundle_target_id: String,
         type: Symbol
       }
     end
