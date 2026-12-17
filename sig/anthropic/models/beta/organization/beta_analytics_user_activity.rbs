@@ -7,6 +7,8 @@ module Anthropic
             chat_metrics: Anthropic::Beta::Organization::BetaAnalyticsChatMetrics,
             claude_apps_tagged_request_count: Integer?,
             claude_code_metrics: Anthropic::Beta::Organization::BetaAnalyticsClaudeCodeMetrics,
+            connector_file_download_count: Integer?,
+            connector_file_upload_count: Integer?,
             cowork_metrics: Anthropic::Beta::Organization::BetaAnalyticsCoworkMetrics,
             design_metrics: Anthropic::Beta::Organization::BetaAnalyticsDesignMetrics,
             distinct_user_count: Integer?,
@@ -27,6 +29,10 @@ module Anthropic
           attr_accessor claude_apps_tagged_request_count: Integer?
 
           attr_accessor claude_code_metrics: Anthropic::Beta::Organization::BetaAnalyticsClaudeCodeMetrics
+
+          attr_accessor connector_file_download_count: Integer?
+
+          attr_accessor connector_file_upload_count: Integer?
 
           attr_accessor cowork_metrics: Anthropic::Beta::Organization::BetaAnalyticsCoworkMetrics
 
@@ -56,6 +62,8 @@ module Anthropic
             chat_metrics: Anthropic::Beta::Organization::BetaAnalyticsChatMetrics,
             claude_apps_tagged_request_count: Integer?,
             claude_code_metrics: Anthropic::Beta::Organization::BetaAnalyticsClaudeCodeMetrics,
+            connector_file_download_count: Integer?,
+            connector_file_upload_count: Integer?,
             cowork_metrics: Anthropic::Beta::Organization::BetaAnalyticsCoworkMetrics,
             design_metrics: Anthropic::Beta::Organization::BetaAnalyticsDesignMetrics,
             distinct_user_count: Integer?,
@@ -74,6 +82,8 @@ module Anthropic
             chat_metrics: Anthropic::Beta::Organization::BetaAnalyticsChatMetrics,
             claude_apps_tagged_request_count: Integer?,
             claude_code_metrics: Anthropic::Beta::Organization::BetaAnalyticsClaudeCodeMetrics,
+            connector_file_download_count: Integer?,
+            connector_file_upload_count: Integer?,
             cowork_metrics: Anthropic::Beta::Organization::BetaAnalyticsCoworkMetrics,
             design_metrics: Anthropic::Beta::Organization::BetaAnalyticsDesignMetrics,
             distinct_user_count: Integer?,

@@ -6,6 +6,8 @@ module Anthropic
           chat_metrics: Anthropic::Organization::AnalyticsChatMetrics,
           claude_apps_tagged_request_count: Integer?,
           claude_code_metrics: Anthropic::Organization::AnalyticsClaudeCodeMetrics,
+          connector_file_download_count: Integer?,
+          connector_file_upload_count: Integer?,
           cowork_metrics: Anthropic::Organization::AnalyticsCoworkMetrics,
           design_metrics: Anthropic::Organization::AnalyticsDesignMetrics,
           distinct_user_count: Integer?,
@@ -26,6 +28,10 @@ module Anthropic
         attr_accessor claude_apps_tagged_request_count: Integer?
 
         attr_accessor claude_code_metrics: Anthropic::Organization::AnalyticsClaudeCodeMetrics
+
+        attr_accessor connector_file_download_count: Integer?
+
+        attr_accessor connector_file_upload_count: Integer?
 
         attr_accessor cowork_metrics: Anthropic::Organization::AnalyticsCoworkMetrics
 
@@ -55,6 +61,8 @@ module Anthropic
           chat_metrics: Anthropic::Organization::AnalyticsChatMetrics,
           claude_apps_tagged_request_count: Integer?,
           claude_code_metrics: Anthropic::Organization::AnalyticsClaudeCodeMetrics,
+          connector_file_download_count: Integer?,
+          connector_file_upload_count: Integer?,
           cowork_metrics: Anthropic::Organization::AnalyticsCoworkMetrics,
           design_metrics: Anthropic::Organization::AnalyticsDesignMetrics,
           distinct_user_count: Integer?,
@@ -73,6 +81,8 @@ module Anthropic
           chat_metrics: Anthropic::Organization::AnalyticsChatMetrics,
           claude_apps_tagged_request_count: Integer?,
           claude_code_metrics: Anthropic::Organization::AnalyticsClaudeCodeMetrics,
+          connector_file_download_count: Integer?,
+          connector_file_upload_count: Integer?,
           cowork_metrics: Anthropic::Organization::AnalyticsCoworkMetrics,
           design_metrics: Anthropic::Organization::AnalyticsDesignMetrics,
           distinct_user_count: Integer?,

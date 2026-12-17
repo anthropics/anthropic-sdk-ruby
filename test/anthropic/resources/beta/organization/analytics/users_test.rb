@@ -23,6 +23,8 @@ class Anthropic::Test::Resources::Beta::Organization::Analytics::UsersTest < Ant
         chat_metrics: Anthropic::Beta::Organization::BetaAnalyticsChatMetrics,
         claude_apps_tagged_request_count: Integer | nil,
         claude_code_metrics: Anthropic::Beta::Organization::BetaAnalyticsClaudeCodeMetrics,
+        connector_file_download_count: Integer | nil,
+        connector_file_upload_count: Integer | nil,
         cowork_metrics: Anthropic::Beta::Organization::BetaAnalyticsCoworkMetrics,
         design_metrics: Anthropic::Beta::Organization::BetaAnalyticsDesignMetrics,
         distinct_user_count: Integer | nil,
