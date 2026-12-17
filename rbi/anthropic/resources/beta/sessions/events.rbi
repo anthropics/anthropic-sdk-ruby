@@ -84,7 +84,8 @@ module Anthropic
                     Anthropic::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEventParams::OrHash,
                     Anthropic::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEventParams::OrHash,
                     Anthropic::Beta::Sessions::BetaManagedAgentsUserToolResultEventParams::OrHash,
-                    Anthropic::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams::OrHash
+                    Anthropic::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams::OrHash,
+                    Anthropic::Beta::Sessions::BetaManagedAgentsUserMCPSkillConfirmationEventParams::OrHash
                   )
                 ],
               betas:

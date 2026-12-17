@@ -1,0 +1,17 @@
+module Anthropic
+  module Models
+    module Beta
+      module Sessions
+        type beta_managed_agents_mcp_skill_decision_allow = { type: :allow }
+
+        class BetaManagedAgentsMCPSkillDecisionAllow < Anthropic::Internal::Type::BaseModel
+          attr_accessor type: :allow
+
+          def initialize: (?type: :allow) -> void
+
+          def to_hash: -> { type: :allow }
+        end
+      end
+    end
+  end
+end

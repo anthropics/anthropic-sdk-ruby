@@ -17,7 +17,8 @@ module Anthropic
                 Anthropic::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEventParams,
                 Anthropic::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEventParams,
                 Anthropic::Beta::Sessions::BetaManagedAgentsUserToolResultEventParams,
-                Anthropic::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams
+                Anthropic::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams,
+                Anthropic::Beta::Sessions::BetaManagedAgentsUserMCPSkillConfirmationEventParams
               )
             end
 
@@ -66,6 +67,11 @@ module Anthropic
             SYSTEM_MESSAGE =
               T.let(
                 :"system.message",
+                Anthropic::Beta::Sessions::BetaManagedAgentsEventParams::Type::TaggedSymbol
+              )
+            USER_MCP_SKILL_CONFIRMATION =
+              T.let(
+                :"user.mcp_skill_confirmation",
                 Anthropic::Beta::Sessions::BetaManagedAgentsEventParams::Type::TaggedSymbol
               )
 
@@ -131,7 +137,13 @@ module Anthropic
                   Anthropic::Beta::Sessions::BetaManagedAgentsFileRubricParams::OrHash,
                   Anthropic::Beta::Sessions::BetaManagedAgentsTextRubricParams::OrHash
                 ),
-              max_iterations: T.nilable(Integer)
+              max_iterations: T.nilable(Integer),
+              decision:
+                T.any(
+                  Anthropic::Beta::Sessions::BetaManagedAgentsMCPSkillDecisionAllowParams::OrHash,
+                  Anthropic::Beta::Sessions::BetaManagedAgentsMCPSkillDecisionDenyParams::OrHash
+                ),
+              mcp_skill_read_id: String
             ).returns(
               Anthropic::Beta::Sessions::BetaManagedAgentsEventParams::Variants
             )
@@ -169,7 +181,12 @@ module Anthropic
             # How to grade the outcome. Text or file reference.
             rubric: nil,
             # Eval→revision cycles before giving up. Default 3, max 20.
-            max_iterations: nil
+            max_iterations: nil,
+            # Whether to allow or deny the read.
+            decision: nil,
+            # The id of the `agent.mcp_skill_read` event this confirmation answers. That event
+            # has `evaluated_permission` `ask`.
+            mcp_skill_read_id: nil
           )
           end
         end

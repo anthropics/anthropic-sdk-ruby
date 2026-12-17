@@ -58,6 +58,9 @@ class Anthropic::Test::Resources::Beta::Sessions::EventsTest < Anthropic::Test::
       in Anthropic::Beta::BetaManagedAgentsSessionUpdatedEvent
       in Anthropic::Beta::BetaManagedAgentsSystemMessageEvent
       in Anthropic::Beta::BetaManagedAgentsSessionUsageEvent
+      in Anthropic::Beta::Sessions::BetaManagedAgentsAgentMCPSkillReadEvent
+      in Anthropic::Beta::Sessions::BetaManagedAgentsAgentMCPSkillReadResultEvent
+      in Anthropic::Beta::Sessions::BetaManagedAgentsUserMCPSkillConfirmationEvent
       in Anthropic::Beta::Sessions::BetaManagedAgentsWorkflowRunCreatedEvent
       in Anthropic::Beta::Sessions::BetaManagedAgentsWorkflowRunStatusEndedEvent
       in Anthropic::Beta::Sessions::BetaManagedAgentsWorkflowRunPhaseStartedEvent
@@ -310,6 +313,38 @@ class Anthropic::Test::Resources::Beta::Sessions::EventsTest < Anthropic::Test::
         processed_at: Time,
         usage: Anthropic::Beta::Sessions::BetaManagedAgentsSessionUsageSnapshot,
         budget: Anthropic::Beta::BetaManagedAgentsBudgetLimit | nil
+      }
+      in {
+        type: :"agent.mcp_skill_read",
+        id: String,
+        evaluated_permission: Anthropic::Beta::Sessions::BetaManagedAgentsAgentEvaluatedPermission,
+        evaluation: Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluation | nil,
+        mcp_server_name: String,
+        path: String,
+        processed_at: Time,
+        session_thread_id: String | nil,
+        skill_description: String | nil,
+        skill_name: String | nil,
+        skill_uri: String,
+        skill_version: String | nil
+      }
+      in {
+        type: :"agent.mcp_skill_read_result",
+        id: String,
+        content: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::Sessions::BetaManagedAgentsAgentMCPSkillReadResultEvent::Content
+        ]),
+        is_error: Anthropic::Internal::Type::Boolean,
+        mcp_skill_read_id: String,
+        processed_at: Time
+      }
+      in {
+        type: :"user.mcp_skill_confirmation",
+        id: String,
+        decision: Anthropic::Beta::Sessions::BetaManagedAgentsMCPSkillDecision,
+        mcp_skill_read_id: String,
+        processed_at: Time | nil,
+        session_thread_id: String | nil
       }
       in {
         type: :"workflow_run.created",

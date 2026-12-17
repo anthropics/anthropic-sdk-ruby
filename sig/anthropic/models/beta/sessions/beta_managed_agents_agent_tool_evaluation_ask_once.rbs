@@ -1,0 +1,18 @@
+module Anthropic
+  module Models
+    module Beta
+      module Sessions
+        type beta_managed_agents_agent_tool_evaluation_ask_once =
+          { type: :ask_once }
+
+        class BetaManagedAgentsAgentToolEvaluationAskOnce < Anthropic::Internal::Type::BaseModel
+          attr_accessor type: :ask_once
+
+          def initialize: (?type: :ask_once) -> void
+
+          def to_hash: -> { type: :ask_once }
+        end
+      end
+    end
+  end
+end

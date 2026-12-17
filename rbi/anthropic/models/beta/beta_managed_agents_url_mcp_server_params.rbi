@@ -27,11 +27,33 @@ module Anthropic
         sig { returns(String) }
         attr_accessor :url
 
+        # Whether the agent can read this server's skills. Defaults to disabled.
+        sig do
+          returns(
+            T.nilable(
+              T.any(
+                Anthropic::Beta::BetaManagedAgentsMCPSkillsEnabledParams,
+                Anthropic::Beta::BetaManagedAgentsMCPSkillsDisabledParams
+              )
+            )
+          )
+        end
+        attr_accessor :skills
+
         # URL-based MCP server connection.
         sig do
-          params(name: String, url: String, type: Symbol).returns(
-            T.attached_class
-          )
+          params(
+            name: String,
+            url: String,
+            skills:
+              T.nilable(
+                T.any(
+                  Anthropic::Beta::BetaManagedAgentsMCPSkillsEnabledParams::OrHash,
+                  Anthropic::Beta::BetaManagedAgentsMCPSkillsDisabledParams::OrHash
+                )
+              ),
+            type: Symbol
+          ).returns(T.attached_class)
         end
         def self.new(
           # Unique name for this server, referenced by mcp_toolset configurations. 1-255
@@ -39,11 +61,28 @@ module Anthropic
           name:,
           # Endpoint URL for the MCP server.
           url:,
+          # Whether the agent can read this server's skills. Defaults to disabled.
+          skills: nil,
           type: :url
         )
         end
 
-        sig { override.returns({ name: String, type: Symbol, url: String }) }
+        sig do
+          override.returns(
+            {
+              name: String,
+              type: Symbol,
+              url: String,
+              skills:
+                T.nilable(
+                  T.any(
+                    Anthropic::Beta::BetaManagedAgentsMCPSkillsEnabledParams,
+                    Anthropic::Beta::BetaManagedAgentsMCPSkillsDisabledParams
+                  )
+                )
+            }
+          )
+        end
         def to_hash
         end
       end

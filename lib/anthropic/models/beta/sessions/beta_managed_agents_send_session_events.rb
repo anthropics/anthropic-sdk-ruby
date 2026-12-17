@@ -9,7 +9,7 @@ module Anthropic
           # @!attribute data
           #   Sent events
           #
-          #   @return [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserMessageEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserInterruptEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEvent, Anthropic::Models::Beta::BetaManagedAgentsUserToolResultEvent, Anthropic::Models::Beta::BetaManagedAgentsSystemMessageEvent>, nil]
+          #   @return [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserMessageEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserInterruptEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEvent, Anthropic::Models::Beta::BetaManagedAgentsUserToolResultEvent, Anthropic::Models::Beta::BetaManagedAgentsSystemMessageEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserMCPSkillConfirmationEvent>, nil]
           optional :data,
                    -> {
                      Anthropic::Internal::Type::ArrayOf[
@@ -20,7 +20,7 @@ module Anthropic
           # @!method initialize(data: nil)
           #   Events that were successfully sent to the session.
           #
-          #   @param data [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserMessageEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserInterruptEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEvent, Anthropic::Models::Beta::BetaManagedAgentsUserToolResultEvent, Anthropic::Models::Beta::BetaManagedAgentsSystemMessageEvent>] Sent events
+          #   @param data [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserMessageEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserInterruptEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEvent, Anthropic::Models::Beta::BetaManagedAgentsUserToolResultEvent, Anthropic::Models::Beta::BetaManagedAgentsSystemMessageEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserMCPSkillConfirmationEvent>] Sent events
 
           # Union type for events that can be sent to a session.
           module Data
@@ -52,6 +52,10 @@ module Anthropic
             # A mid-conversation system message event. Carries system-role content that is appended to the session as a `role: "system"` turn.
             variant :"system.message", -> { Anthropic::Beta::BetaManagedAgentsSystemMessageEvent }
 
+            # An event that approves or denies the agent's pending request to read a skill from an MCP server.
+            variant :"user.mcp_skill_confirmation",
+                    -> { Anthropic::Beta::Sessions::BetaManagedAgentsUserMCPSkillConfirmationEvent }
+
             module Type
               extend Anthropic::Internal::Type::Enum
 
@@ -62,13 +66,14 @@ module Anthropic
               USER_DEFINE_OUTCOME = :"user.define_outcome"
               USER_TOOL_RESULT = :"user.tool_result"
               SYSTEM_MESSAGE = :"system.message"
+              USER_MCP_SKILL_CONFIRMATION = :"user.mcp_skill_confirmation"
 
               # @!method self.values
               #   @return [Array<Symbol>]
             end
 
             # @!method self.variants
-            #   @return [Array(Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserMessageEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserInterruptEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEvent, Anthropic::Models::Beta::BetaManagedAgentsUserToolResultEvent, Anthropic::Models::Beta::BetaManagedAgentsSystemMessageEvent)]
+            #   @return [Array(Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserMessageEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserInterruptEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEvent, Anthropic::Models::Beta::BetaManagedAgentsUserToolResultEvent, Anthropic::Models::Beta::BetaManagedAgentsSystemMessageEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserMCPSkillConfirmationEvent)]
 
             # Creates a new instance of the variant class whose `type` matches the given
             # value, passing the remaining arguments to its constructor.
@@ -107,8 +112,12 @@ module Anthropic
             #
             #   @option args [Anthropic::Models::Beta::Sessions::BetaManagedAgentsFileRubric, Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextRubric] :rubric How to grade the outcome.
             #
+            #   @option args [Anthropic::Models::Beta::Sessions::BetaManagedAgentsMCPSkillDecisionAllow, Anthropic::Models::Beta::Sessions::BetaManagedAgentsMCPSkillDecisionDeny] :decision Whether the read was allowed or denied.
+            #
+            #   @option args [String] :mcp_skill_read_id The id of the `agent.mcp_skill_read` event this confirmation answers.
+            #
             # @raise [ArgumentError]
-            # @return [Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserMessageEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserInterruptEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEvent, Anthropic::Models::Beta::BetaManagedAgentsUserToolResultEvent, Anthropic::Models::Beta::BetaManagedAgentsSystemMessageEvent]
+            # @return [Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserMessageEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserInterruptEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEvent, Anthropic::Models::Beta::BetaManagedAgentsUserToolResultEvent, Anthropic::Models::Beta::BetaManagedAgentsSystemMessageEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserMCPSkillConfirmationEvent]
             def self.new(type:, **args)
               case type.to_sym
               when :"user.message"
@@ -125,6 +134,8 @@ module Anthropic
                 Anthropic::Beta::BetaManagedAgentsUserToolResultEvent.new(**args)
               when :"system.message"
                 Anthropic::Beta::BetaManagedAgentsSystemMessageEvent.new(**args)
+              when :"user.mcp_skill_confirmation"
+                Anthropic::Beta::Sessions::BetaManagedAgentsUserMCPSkillConfirmationEvent.new(**args)
               else
                 raise ArgumentError, "unknown type: #{type}"
               end

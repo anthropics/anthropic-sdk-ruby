@@ -48,6 +48,9 @@ module Anthropic
                 Anthropic::Beta::BetaManagedAgentsDeltaEvent,
                 Anthropic::Beta::BetaManagedAgentsSystemMessageEvent,
                 Anthropic::Beta::BetaManagedAgentsSessionUsageEvent,
+                Anthropic::Beta::Sessions::BetaManagedAgentsAgentMCPSkillReadEvent,
+                Anthropic::Beta::Sessions::BetaManagedAgentsAgentMCPSkillReadResultEvent,
+                Anthropic::Beta::Sessions::BetaManagedAgentsUserMCPSkillConfirmationEvent,
                 Anthropic::Beta::Sessions::BetaManagedAgentsWorkflowRunCreatedEvent,
                 Anthropic::Beta::Sessions::BetaManagedAgentsWorkflowRunStatusEndedEvent,
                 Anthropic::Beta::Sessions::BetaManagedAgentsWorkflowRunPhaseStartedEvent,
@@ -255,6 +258,21 @@ module Anthropic
                 :"session.usage",
                 Anthropic::Beta::Sessions::BetaManagedAgentsStreamSessionThreadEvents::Type::TaggedSymbol
               )
+            AGENT_MCP_SKILL_READ =
+              T.let(
+                :"agent.mcp_skill_read",
+                Anthropic::Beta::Sessions::BetaManagedAgentsStreamSessionThreadEvents::Type::TaggedSymbol
+              )
+            AGENT_MCP_SKILL_READ_RESULT =
+              T.let(
+                :"agent.mcp_skill_read_result",
+                Anthropic::Beta::Sessions::BetaManagedAgentsStreamSessionThreadEvents::Type::TaggedSymbol
+              )
+            USER_MCP_SKILL_CONFIRMATION =
+              T.let(
+                :"user.mcp_skill_confirmation",
+                Anthropic::Beta::Sessions::BetaManagedAgentsStreamSessionThreadEvents::Type::TaggedSymbol
+              )
             WORKFLOW_RUN_CREATED =
               T.let(
                 :"workflow_run.created",
@@ -362,16 +380,29 @@ module Anthropic
               tool_use_id: String,
               deny_message: T.nilable(String),
               custom_tool_use_id: String,
-              is_error: T.nilable(T::Boolean),
+              is_error: T.any(T.nilable(T::Boolean), T::Boolean),
               input: T::Hash[Symbol, T.anything],
               name: String,
               evaluated_permission:
                 Anthropic::Beta::Sessions::BetaManagedAgentsAgentEvaluatedPermission::OrSymbol,
               evaluation:
                 T.any(
-                  Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAllow::OrHash,
-                  Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAsk::OrHash,
-                  Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAuto::OrHash
+                  T.any(
+                    Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAllow::OrHash,
+                    Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAsk::OrHash,
+                    Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAuto::OrHash,
+                    Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationPreviouslyConfirmed::OrHash,
+                    Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAskOnce::OrHash
+                  ),
+                  T.nilable(
+                    T.any(
+                      Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAllow::OrHash,
+                      Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAsk::OrHash,
+                      Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAuto::OrHash,
+                      Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationPreviouslyConfirmed::OrHash,
+                      Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAskOnce::OrHash
+                    )
+                  )
                 ),
               mcp_server_name: String,
               mcp_tool_use_id: String,
@@ -401,7 +432,8 @@ module Anthropic
                     Anthropic::Beta::Sessions::BetaManagedAgentsMediaProcessingFailedErrorObject::OrHash,
                     Anthropic::Beta::Sessions::BetaManagedAgentsImageDimensionsTooLargeErrorObject::OrHash,
                     Anthropic::Beta::Sessions::BetaManagedAgentsFileNotFoundErrorObject::OrHash,
-                    Anthropic::Beta::Sessions::BetaManagedAgentsMediaRejectedErrorObject::OrHash
+                    Anthropic::Beta::Sessions::BetaManagedAgentsMediaRejectedErrorObject::OrHash,
+                    Anthropic::Beta::Sessions::BetaManagedAgentsMCPSkillsSkippedErrorObject::OrHash
                   ),
                   T.any(
                     Anthropic::Beta::Sessions::BetaManagedAgentsTimeoutWorkflowRunErrorObject::OrHash,
@@ -461,6 +493,17 @@ module Anthropic
                 ),
               delta: Anthropic::Beta::BetaManagedAgentsDeltaContent::OrHash,
               event_id: String,
+              path: String,
+              skill_description: T.nilable(String),
+              skill_name: T.nilable(String),
+              skill_uri: String,
+              skill_version: T.nilable(String),
+              mcp_skill_read_id: String,
+              decision:
+                T.any(
+                  Anthropic::Beta::Sessions::BetaManagedAgentsMCPSkillDecisionAllow::OrHash,
+                  Anthropic::Beta::Sessions::BetaManagedAgentsMCPSkillDecisionDeny::OrHash
+                ),
               phases:
                 T::Array[
                   Anthropic::Beta::Sessions::BetaManagedAgentsWorkflowRunPhase::OrHash
@@ -599,6 +642,25 @@ module Anthropic
             # The id of the event being previewed. Matches event.id on the corresponding
             # event_start and the buffered event that reconciles the preview.
             event_id: nil,
+            # Path of the file to read, relative to the directory that contains `SKILL.md`.
+            # The file can be `SKILL.md` itself or a supporting file.
+            path: nil,
+            # Skill description provided by the MCP server. This field is null if the server
+            # hasn't listed the skill.
+            skill_description: nil,
+            # Skill name provided by the MCP server. Multiple skills can have the same name.
+            # This field is null if the server hasn't listed the skill.
+            skill_name: nil,
+            # URI of the skill's `SKILL.md`, which identifies the skill on its server.
+            skill_uri: nil,
+            # Opaque value that changes when any file in the skill changes. The agent will
+            # only receive content from this version. This field is null if the version isn't
+            # known yet, such as when the MCP server hasn't listed the skill.
+            skill_version: nil,
+            # The id of the `agent.mcp_skill_read` event this result corresponds to.
+            mcp_skill_read_id: nil,
+            # Whether the read was allowed or denied.
+            decision: nil,
             # The phases that the run's plan declares, in the plan's order. Can be empty.
             phases: nil,
             # Identifier of the phase, as in `phases` on the run's `workflow_run.created`

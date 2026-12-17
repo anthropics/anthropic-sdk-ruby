@@ -1,0 +1,29 @@
+module Anthropic
+  module Models
+    class BetaManagedAgentsMCPSkillsEnabledParams = Beta::BetaManagedAgentsMCPSkillsEnabledParams
+
+    module Beta
+      type beta_managed_agents_mcp_skills_enabled_params =
+        {
+          type: :enabled,
+          default_config: Anthropic::Beta::BetaManagedAgentsMCPSkillsDefaultConfigParams?
+        }
+
+      class BetaManagedAgentsMCPSkillsEnabledParams < Anthropic::Internal::Type::BaseModel
+        attr_accessor type: :enabled
+
+        attr_accessor default_config: Anthropic::Beta::BetaManagedAgentsMCPSkillsDefaultConfigParams?
+
+        def initialize: (
+          ?default_config: Anthropic::Beta::BetaManagedAgentsMCPSkillsDefaultConfigParams?,
+          ?type: :enabled
+        ) -> void
+
+        def to_hash: -> {
+          type: :enabled,
+          default_config: Anthropic::Beta::BetaManagedAgentsMCPSkillsDefaultConfigParams?
+        }
+      end
+    end
+  end
+end

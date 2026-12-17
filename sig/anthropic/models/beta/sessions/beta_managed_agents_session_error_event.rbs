@@ -54,6 +54,7 @@ module Anthropic
             | Anthropic::Beta::Sessions::BetaManagedAgentsImageDimensionsTooLargeErrorObject
             | Anthropic::Beta::Sessions::BetaManagedAgentsFileNotFoundErrorObject
             | Anthropic::Beta::Sessions::BetaManagedAgentsMediaRejectedErrorObject
+            | Anthropic::Beta::Sessions::BetaManagedAgentsMCPSkillsSkippedErrorObject
 
           module Error
             extend Anthropic::Internal::Type::Union
@@ -79,6 +80,7 @@ module Anthropic
               | :image_dimensions_too_large_error
               | :file_not_found_error
               | :media_rejected_error
+              | :mcp_skills_skipped_error
 
             module Type
               extend Anthropic::Internal::Type::Enum
@@ -103,6 +105,7 @@ module Anthropic
               IMAGE_DIMENSIONS_TOO_LARGE_ERROR: :image_dimensions_too_large_error
               FILE_NOT_FOUND_ERROR: :file_not_found_error
               MEDIA_REJECTED_ERROR: :media_rejected_error
+              MCP_SKILLS_SKIPPED_ERROR: :mcp_skills_skipped_error
 
               def self?.values: -> ::Array[Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionErrorEvent::Error::type_]
             end
@@ -242,6 +245,12 @@ module Anthropic
                 retry_status: Anthropic::Models::Beta::Sessions::BetaManagedAgentsMediaRejectedErrorObject::retry_status
               ) -> Anthropic::Beta::Sessions::BetaManagedAgentsMediaRejectedErrorObject
               | (
+                type: :mcp_skills_skipped_error | "mcp_skills_skipped_error",
+                mcp_server_name: String,
+                message: String,
+                retry_status: Anthropic::Models::Beta::Sessions::BetaManagedAgentsMCPSkillsSkippedErrorObject::retry_status
+              ) -> Anthropic::Beta::Sessions::BetaManagedAgentsMCPSkillsSkippedErrorObject
+              | (
                 type: Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionErrorEvent::Error::type_
                 | String,
                 message: String,
@@ -264,7 +273,8 @@ module Anthropic
                 | Anthropic::Models::Beta::Sessions::BetaManagedAgentsMediaProcessingFailedErrorObject::retry_status
                 | Anthropic::Models::Beta::Sessions::BetaManagedAgentsImageDimensionsTooLargeErrorObject::retry_status
                 | Anthropic::Models::Beta::Sessions::BetaManagedAgentsFileNotFoundErrorObject::retry_status
-                | Anthropic::Models::Beta::Sessions::BetaManagedAgentsMediaRejectedErrorObject::retry_status,
+                | Anthropic::Models::Beta::Sessions::BetaManagedAgentsMediaRejectedErrorObject::retry_status
+                | Anthropic::Models::Beta::Sessions::BetaManagedAgentsMCPSkillsSkippedErrorObject::retry_status,
                 ?mcp_server_name: String,
                 ?credential_id: String,
                 ?vault_id: String,

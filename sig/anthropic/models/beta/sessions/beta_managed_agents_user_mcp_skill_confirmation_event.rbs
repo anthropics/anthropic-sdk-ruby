@@ -1,0 +1,49 @@
+module Anthropic
+  module Models
+    module Beta
+      module Sessions
+        type beta_managed_agents_user_mcp_skill_confirmation_event =
+          {
+            id: String,
+            decision: Anthropic::Models::Beta::Sessions::beta_managed_agents_mcp_skill_decision,
+            mcp_skill_read_id: String,
+            processed_at: Time?,
+            session_thread_id: String?,
+            type: :"user.mcp_skill_confirmation"
+          }
+
+        class BetaManagedAgentsUserMCPSkillConfirmationEvent < Anthropic::Internal::Type::BaseModel
+          attr_accessor id: String
+
+          attr_accessor decision: Anthropic::Models::Beta::Sessions::beta_managed_agents_mcp_skill_decision
+
+          attr_accessor mcp_skill_read_id: String
+
+          attr_accessor processed_at: Time?
+
+          attr_accessor session_thread_id: String?
+
+          attr_accessor type: :"user.mcp_skill_confirmation"
+
+          def initialize: (
+            id: String,
+            decision: Anthropic::Models::Beta::Sessions::beta_managed_agents_mcp_skill_decision,
+            mcp_skill_read_id: String,
+            processed_at: Time?,
+            session_thread_id: String?,
+            ?type: :"user.mcp_skill_confirmation"
+          ) -> void
+
+          def to_hash: -> {
+            id: String,
+            decision: Anthropic::Models::Beta::Sessions::beta_managed_agents_mcp_skill_decision,
+            mcp_skill_read_id: String,
+            processed_at: Time?,
+            session_thread_id: String?,
+            type: :"user.mcp_skill_confirmation"
+          }
+        end
+      end
+    end
+  end
+end

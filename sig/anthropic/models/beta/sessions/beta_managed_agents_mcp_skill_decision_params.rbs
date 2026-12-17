@@ -1,0 +1,42 @@
+module Anthropic
+  module Models
+    module Beta
+      module Sessions
+        type beta_managed_agents_mcp_skill_decision_params =
+          Anthropic::Beta::Sessions::BetaManagedAgentsMCPSkillDecisionAllowParams
+          | Anthropic::Beta::Sessions::BetaManagedAgentsMCPSkillDecisionDenyParams
+
+        module BetaManagedAgentsMCPSkillDecisionParams
+          extend Anthropic::Internal::Type::Union
+
+          type type_ = :allow | :deny
+
+          module Type
+            extend Anthropic::Internal::Type::Enum
+
+            ALLOW: :allow
+            DENY: :deny
+
+            def self?.values: -> ::Array[Anthropic::Models::Beta::Sessions::BetaManagedAgentsMCPSkillDecisionParams::type_]
+          end
+
+          def self?.variants: -> ::Array[Anthropic::Models::Beta::Sessions::beta_managed_agents_mcp_skill_decision_params]
+
+          def self.new:
+            (
+              type: :allow | "allow"
+            ) -> Anthropic::Beta::Sessions::BetaManagedAgentsMCPSkillDecisionAllowParams
+            | (
+              type: :deny | "deny",
+              ?message: String?
+            ) -> Anthropic::Beta::Sessions::BetaManagedAgentsMCPSkillDecisionDenyParams
+            | (
+              type: Anthropic::Models::Beta::Sessions::BetaManagedAgentsMCPSkillDecisionParams::type_
+              | String,
+              ?message: String?
+            ) -> Anthropic::Models::Beta::Sessions::beta_managed_agents_mcp_skill_decision_params
+        end
+      end
+    end
+  end
+end
