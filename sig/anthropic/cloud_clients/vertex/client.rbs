@@ -42,15 +42,18 @@ module Anthropic
         ) -> URI::Generic
 
         def initialize: (
-          region: String?,
-          project_id: String?,
-          base_url: String?,
-          max_retries: Integer,
-          timeout: Float?,
-          initial_retry_delay: Float,
-          max_retry_delay: Float,
-          middleware: Anthropic::Middleware::entry_or_array?,
-          ?open_telemetry: Anthropic::Internal::Tracing::client_option?
+          ?region: String?,
+          ?project_id: String?,
+          ?base_url: String?,
+          ?webhook_key: String?,
+          ?proxy: (String | URI::Generic)?,
+          ?max_retries: Integer,
+          ?timeout: Float?,
+          ?stream_idle_timeout: Float?,
+          ?middleware: Anthropic::Middleware::entry_or_array?,
+          ?open_telemetry: Anthropic::Internal::Tracing::client_option?,
+          ?initial_retry_delay: Float,
+          ?max_retry_delay: Float
         ) -> void
       end
     end

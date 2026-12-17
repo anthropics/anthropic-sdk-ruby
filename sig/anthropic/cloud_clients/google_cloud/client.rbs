@@ -41,12 +41,15 @@ module Anthropic
           ?google_credentials: untyped,
           ?token_provider: (^-> String)?,
           ?skip_auth: bool,
+          ?webhook_key: String?,
+          ?proxy: (String | URI::Generic)?,
           ?max_retries: Integer,
           ?timeout: Float?,
-          ?initial_retry_delay: Float,
-          ?max_retry_delay: Float,
+          ?stream_idle_timeout: Float?,
           ?middleware: Anthropic::Middleware::entry_or_array?,
-          ?open_telemetry: Anthropic::Internal::Tracing::client_option?
+          ?open_telemetry: Anthropic::Internal::Tracing::client_option?,
+          ?initial_retry_delay: Float,
+          ?max_retry_delay: Float
         ) -> void
       end
     end

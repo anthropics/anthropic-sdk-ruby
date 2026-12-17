@@ -25,6 +25,8 @@ module Anthropic
         # Authentication is either an API key, sent as `x-api-key`, or a Microsoft
         # Entra ID token from `azure_ad_token_provider`, sent as a bearer token.
         #
+        # `middleware` sees each attempt of a request before the client adds the Entra ID token.
+        #
         # @param resource [String, nil] Foundry resource name, e.g. `"example-resource"` for
         #   `https://example-resource.services.ai.azure.com/anthropic/`. Defaults to
         #   `ENV["ANTHROPIC_FOUNDRY_RESOURCE"]`. Mutually exclusive with `base_url`.
@@ -39,21 +41,59 @@ module Anthropic
         # @param base_url [String, nil] Override the resource-derived base URL, e.g. for a private
         #   link or proxy. Defaults to `ENV["ANTHROPIC_FOUNDRY_BASE_URL"]`.
         #
+        # @param webhook_key [String, nil] Defaults to `ENV["ANTHROPIC_WEBHOOK_SIGNING_KEY"]`
+        #
+        # @param proxy [String, URI::Generic, nil] HTTP proxy URL, e.g., `"http://user:pass@proxy.example.com:8080"`. When `nil`,
+        # `net/http` reads the `http_proxy`, `https_proxy`, and `no_proxy` environment
+        # variables.
+        #
         # @param max_retries [Integer] Max number of retries to attempt after a failed retryable request.
         #
         # @param timeout [Float, nil] Request timeout in seconds. Defaults to
-        #   `Anthropic::Client::DEFAULT_TIMEOUT_IN_SECONDS` when `nil`.
+        # `Anthropic::Client::DEFAULT_TIMEOUT_IN_SECONDS` when `nil`. The default limits a
+        # streaming call until the stream opens, and any other value until the end of the
+        # stream.
+        #
+        # @param stream_idle_timeout [Float, nil] The longest that a stream may go without receiving data, in seconds. `nil` means
+        # no limit.
+        #
+        # @param middleware [Array<#call>, #call, nil] Middleware that runs around each attempt of a request: a `#call(req, nxt)`
+        # callable that returns an `Anthropic::APIResponse`, or an array of them,
+        # outermost first. See {Anthropic::Middleware}.
+        #
+        # @param open_telemetry [Hash{Symbol=>Object}, Boolean, nil] OpenTelemetry tracing of this client's API calls. Each call emits a span when
+        # the application has registered a tracer provider with the OpenTelemetry API.
+        # `true` and `false` are short for `{traces: true}` and `{traces: false}`. Keys
+        # can be Strings, and an unknown key raises `ArgumentError`. A client that is
+        # given no option reads `ENV["ANTHROPIC_OPEN_TELEMETRY"]`, where `false` is
+        # `open_telemetry: false`, `ENV["ANTHROPIC_OPEN_TELEMETRY_PROPAGATION"]`, where
+        # `false` is `propagation: false`,
+        # `ENV["ANTHROPIC_OPEN_TELEMETRY_TRACES_CONTENT_MODE"]` and
+        # `ENV["ANTHROPIC_OPEN_TELEMETRY_TRACES_MAX_CONTENT_BYTES"]`. A client that is
+        # given the option, even `true` or `{}`, reads none of them.
+        #
+        #   @option open_telemetry [#tracer] :tracer_provider Used in place of the registered tracer provider.
+        #
+        #   @option open_telemetry [Boolean] :propagation `false` sends no trace context headers, such as `traceparent`, with this
+        #   client's requests, for an application whose HTTP client instrumentation already
+        #   sends them, so that a request does not carry them twice. The spans are
+        #   unaffected. Defaults to `true`.
+        #
+        #   @option open_telemetry [Hash{Symbol=>Object}, Boolean] :traces The settings of the spans. `true` and `false` are short for `{enabled: true}`
+        #   and `{enabled: false}`. Its keys:
+        #
+        #   - `:enabled` (Boolean): `false` disables the spans, and the other keys are then
+        #     unused. Defaults to `true`.
+        #   - `:content_mode` (Symbol, String): `:content` adds the content of requests and
+        #     responses to the spans, and `:metadata_only` does not. Defaults to
+        #     `:metadata_only`.
+        #   - `:max_content_bytes` (Integer): the most bytes of content that one span holds,
+        #     1 or more. Content over the bound is cut, and the span then has
+        #     `anthropic.content.truncated`. Defaults to 0.75 MB.
         #
         # @param initial_retry_delay [Float]
         #
         # @param max_retry_delay [Float]
-        #
-        # @param middleware [Array<#call>, #call, nil] Per-attempt HTTP around-middleware. See
-        #   {Anthropic::Middleware}. The Entra ID bearer is applied per attempt, after user
-        #   middleware.
-        #
-        # @param open_telemetry [Hash{Symbol=>Object}, Boolean, nil] OpenTelemetry tracing of this
-        #   client's API calls. See {Anthropic::Client#initialize}.
         #
         # @raise [ArgumentError]
         def initialize(
@@ -61,12 +101,15 @@ module Anthropic
           api_key: nil,
           azure_ad_token_provider: nil,
           base_url: nil,
+          webhook_key: ENV["ANTHROPIC_WEBHOOK_SIGNING_KEY"],
+          proxy: nil,
           max_retries: self.class::DEFAULT_MAX_RETRIES,
           timeout: nil,
-          initial_retry_delay: self.class::DEFAULT_INITIAL_RETRY_DELAY,
-          max_retry_delay: self.class::DEFAULT_MAX_RETRY_DELAY,
+          stream_idle_timeout: self.class::DEFAULT_STREAM_IDLE_TIMEOUT_IN_SECONDS,
           middleware: nil,
-          open_telemetry: nil
+          open_telemetry: nil,
+          initial_retry_delay: self.class::DEFAULT_INITIAL_RETRY_DELAY,
+          max_retry_delay: self.class::DEFAULT_MAX_RETRY_DELAY
         )
           if azure_ad_token_provider
             unless api_key.to_s.strip.empty?
@@ -112,12 +155,15 @@ module Anthropic
             api_key: api_key,
             auth_token: nil,
             base_url: base_url,
-            timeout: timeout,
+            webhook_key: webhook_key,
+            proxy: proxy,
             max_retries: max_retries,
-            initial_retry_delay: initial_retry_delay,
-            max_retry_delay: max_retry_delay,
+            timeout: timeout,
+            stream_idle_timeout: stream_idle_timeout,
             middleware: middleware,
-            open_telemetry: open_telemetry
+            open_telemetry: open_telemetry,
+            initial_retry_delay: initial_retry_delay,
+            max_retry_delay: max_retry_delay
           )
 
           @beta.define_singleton_method(:models) do
