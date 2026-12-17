@@ -271,9 +271,11 @@ module Anthropic
         JSON.parse(raw, symbolize_names: true)
       rescue Anthropic::Errors::ConfigurationError
         raise
-      rescue JSON::ParserError => e
+      rescue JSON::ParserError
+        # The parse error can quote a token from the file.
         raise Anthropic::Errors::ConfigurationError,
-              "Credentials file at #{@credentials_path} is not valid JSON: #{e.message}"
+              "Credentials file at #{@credentials_path} is not valid JSON.",
+              cause: nil
       rescue StandardError => e
         raise Anthropic::Errors::ConfigurationError,
               "Credentials file at #{@credentials_path} could not be read: #{e.message}"
