@@ -205,6 +205,7 @@ module Anthropic
         [429, "contract_spend_limit_reached"] => Anthropic::Models::ContractSpendLimitReachedError,
         [429, "enforced_spend_limit_reached"] => Anthropic::Models::EnforcedSpendLimitReachedError,
         [429, "ramp_limit_exceeded"] => Anthropic::Models::RampLimitExceededError,
+        [429, "schema_compilation_rate_limit_exceeded"] => Anthropic::Models::SchemaCompilationRateLimitExceededError,
         [503, "authorization_check_unavailable"] => Anthropic::Models::Beta::BetaAuthorizationCheckUnavailableError,
         [503, "block_not_recorded"] => Anthropic::Models::Beta::Organization::BetaBlockNotRecordedError,
         [503, "block_not_removed"] => Anthropic::Models::Beta::Organization::BetaBlockNotRemovedError,

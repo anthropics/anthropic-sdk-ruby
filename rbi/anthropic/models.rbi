@@ -1046,6 +1046,12 @@ module Anthropic
   SandboxEgressRestrictedErrorDetails =
     Anthropic::Models::SandboxEgressRestrictedErrorDetails
 
+  SchemaCompilationRateLimitExceededError =
+    Anthropic::Models::SchemaCompilationRateLimitExceededError
+
+  SchemaCompilationRateLimitExceededErrorDetails =
+    Anthropic::Models::SchemaCompilationRateLimitExceededErrorDetails
+
   SearchResultBlockParam = Anthropic::Models::SearchResultBlockParam
 
   ServerToolCaller = Anthropic::Models::ServerToolCaller

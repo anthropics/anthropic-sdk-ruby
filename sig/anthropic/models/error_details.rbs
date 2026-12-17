@@ -42,6 +42,7 @@ module Anthropic
       | Anthropic::ContractSpendLimitReachedErrorDetails
       | Anthropic::EnforcedSpendLimitReachedErrorDetails
       | Anthropic::RampLimitExceededErrorDetails
+      | Anthropic::SchemaCompilationRateLimitExceededErrorDetails
       | Anthropic::CMEKKeyUnreachableErrorDetails
       | Anthropic::StorageNotReadyErrorDetails
       | Anthropic::CompactionUnavailableErrorDetails
@@ -238,6 +239,7 @@ module Anthropic
         | :contract_spend_limit_reached
         | :enforced_spend_limit_reached
         | :ramp_limit_exceeded
+        | :schema_compilation_rate_limit_exceeded
         | :cmek_key_unreachable
         | :storage_not_ready
         | :compaction_unavailable
@@ -433,6 +435,7 @@ module Anthropic
         CONTRACT_SPEND_LIMIT_REACHED: :contract_spend_limit_reached
         ENFORCED_SPEND_LIMIT_REACHED: :enforced_spend_limit_reached
         RAMP_LIMIT_EXCEEDED: :ramp_limit_exceeded
+        SCHEMA_COMPILATION_RATE_LIMIT_EXCEEDED: :schema_compilation_rate_limit_exceeded
         CMEK_KEY_UNREACHABLE: :cmek_key_unreachable
         STORAGE_NOT_READY: :storage_not_ready
         COMPACTION_UNAVAILABLE: :compaction_unavailable
@@ -742,6 +745,10 @@ module Anthropic
         | (
           error_code: :ramp_limit_exceeded | "ramp_limit_exceeded"
         ) -> Anthropic::RampLimitExceededErrorDetails
+        | (
+          error_code: :schema_compilation_rate_limit_exceeded
+          | "schema_compilation_rate_limit_exceeded"
+        ) -> Anthropic::SchemaCompilationRateLimitExceededErrorDetails
         | (
           error_code: :cmek_key_unreachable | "cmek_key_unreachable"
         ) -> Anthropic::CMEKKeyUnreachableErrorDetails

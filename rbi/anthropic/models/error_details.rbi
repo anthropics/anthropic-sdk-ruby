@@ -49,6 +49,7 @@ module Anthropic
             Anthropic::ContractSpendLimitReachedErrorDetails,
             Anthropic::EnforcedSpendLimitReachedErrorDetails,
             Anthropic::RampLimitExceededErrorDetails,
+            Anthropic::SchemaCompilationRateLimitExceededErrorDetails,
             Anthropic::CMEKKeyUnreachableErrorDetails,
             Anthropic::StorageNotReadyErrorDetails,
             Anthropic::CompactionUnavailableErrorDetails,
@@ -412,6 +413,11 @@ module Anthropic
         RAMP_LIMIT_EXCEEDED =
           T.let(
             :ramp_limit_exceeded,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        SCHEMA_COMPILATION_RATE_LIMIT_EXCEEDED =
+          T.let(
+            :schema_compilation_rate_limit_exceeded,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         CMEK_KEY_UNREACHABLE =
