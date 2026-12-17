@@ -1,0 +1,46 @@
+module Anthropic
+  module Models
+    module BetaMCPToolResultContent = Beta::BetaMCPToolResultContent
+
+    module Beta
+      type beta_mcp_tool_result_content =
+        Anthropic::Beta::BetaTextBlock
+        | Anthropic::Beta::BetaMCPToolResultImageBlock
+
+      module BetaMCPToolResultContent
+        extend Anthropic::Internal::Type::Union
+
+        type type_ = :text | :image
+
+        module Type
+          extend Anthropic::Internal::Type::Enum
+
+          TEXT: :text
+          IMAGE: :image
+
+          def self?.values: -> ::Array[Anthropic::Models::Beta::BetaMCPToolResultContent::type_]
+        end
+
+        def self?.variants: -> ::Array[Anthropic::Models::Beta::beta_mcp_tool_result_content]
+
+        def self.new:
+          (
+            type: :text | "text",
+            citations: ::Array[Anthropic::Models::Beta::beta_text_citation]?,
+            text: String
+          ) -> Anthropic::Beta::BetaTextBlock
+          | (
+            type: :image | "image",
+            source: Anthropic::Beta::BetaBase64ImageSource
+          ) -> Anthropic::Beta::BetaMCPToolResultImageBlock
+          | (
+            type: Anthropic::Models::Beta::BetaMCPToolResultContent::type_
+            | String,
+            ?citations: ::Array[Anthropic::Models::Beta::beta_text_citation]?,
+            ?text: String,
+            ?source: Anthropic::Beta::BetaBase64ImageSource
+          ) -> Anthropic::Models::Beta::beta_mcp_tool_result_content
+      end
+    end
+  end
+end

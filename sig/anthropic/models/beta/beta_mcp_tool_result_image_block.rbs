@@ -1,0 +1,26 @@
+module Anthropic
+  module Models
+    class BetaMCPToolResultImageBlock = Beta::BetaMCPToolResultImageBlock
+
+    module Beta
+      type beta_mcp_tool_result_image_block =
+        { source: Anthropic::Beta::BetaBase64ImageSource, type: :image }
+
+      class BetaMCPToolResultImageBlock < Anthropic::Internal::Type::BaseModel
+        attr_accessor source: Anthropic::Beta::BetaBase64ImageSource
+
+        attr_accessor type: :image
+
+        def initialize: (
+          source: Anthropic::Beta::BetaBase64ImageSource,
+          ?type: :image
+        ) -> void
+
+        def to_hash: -> {
+          source: Anthropic::Beta::BetaBase64ImageSource,
+          type: :image
+        }
+      end
+    end
+  end
+end

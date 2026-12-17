@@ -1,0 +1,50 @@
+module Anthropic
+  module Models
+    module BetaMCPToolResultContentParam = Beta::BetaMCPToolResultContentParam
+
+    module Beta
+      type beta_mcp_tool_result_content_param =
+        Anthropic::Beta::BetaTextBlockParam
+        | Anthropic::Beta::BetaMCPToolResultImageBlockParam
+
+      module BetaMCPToolResultContentParam
+        extend Anthropic::Internal::Type::Union
+
+        type type_ = :text | :image
+
+        module Type
+          extend Anthropic::Internal::Type::Enum
+
+          TEXT: :text
+          IMAGE: :image
+
+          def self?.values: -> ::Array[Anthropic::Models::Beta::BetaMCPToolResultContentParam::type_]
+        end
+
+        def self?.variants: -> ::Array[Anthropic::Models::Beta::beta_mcp_tool_result_content_param]
+
+        def self.new:
+          (
+            type: :text | "text",
+            text: String,
+            ?cache_control: Anthropic::Beta::BetaCacheControlEphemeral?,
+            ?citations: ::Array[Anthropic::Models::Beta::beta_text_citation_param]?
+          ) -> Anthropic::Beta::BetaTextBlockParam
+          | (
+            type: :image | "image",
+            source: Anthropic::Beta::BetaBase64ImageSource,
+            ?transformations: Anthropic::Beta::BetaImageTransformationsParam?
+          ) -> Anthropic::Beta::BetaMCPToolResultImageBlockParam
+          | (
+            type: Anthropic::Models::Beta::BetaMCPToolResultContentParam::type_
+            | String,
+            ?text: String,
+            ?cache_control: Anthropic::Beta::BetaCacheControlEphemeral?,
+            ?citations: ::Array[Anthropic::Models::Beta::beta_text_citation_param]?,
+            ?source: Anthropic::Beta::BetaBase64ImageSource,
+            ?transformations: Anthropic::Beta::BetaImageTransformationsParam?
+          ) -> Anthropic::Models::Beta::beta_mcp_tool_result_content_param
+      end
+    end
+  end
+end

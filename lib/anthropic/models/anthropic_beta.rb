@@ -113,6 +113,8 @@ module Anthropic
 
       variant const: -> { Anthropic::Models::AnthropicBeta::GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01 }
 
+      variant const: -> { Anthropic::Models::AnthropicBeta::MCP_CLIENT_2026_11_21 }
+
       variant const: -> { Anthropic::Models::AnthropicBeta::PLATFORM_EFS_ATTESTATION_2026_11_05 }
 
       variant const: -> { Anthropic::Models::AnthropicBeta::USER_PROFILES_BILLING_2026_10_01 }
@@ -180,6 +182,7 @@ module Anthropic
       CE_PROJECT_TAGS_2026_10_09 = :"ce-project-tags-2026-10-09"
       EFS_2026_10_01 = :"efs-2026-10-01"
       GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01 = :"google-managed-data-controls-2026-09-01"
+      MCP_CLIENT_2026_11_21 = :"mcp-client-2026-11-21"
       PLATFORM_EFS_ATTESTATION_2026_11_05 = :"platform-efs-attestation-2026-11-05"
       USER_PROFILES_BILLING_2026_10_01 = :"user-profiles-billing-2026-10-01"
 

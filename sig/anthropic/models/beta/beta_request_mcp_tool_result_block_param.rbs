@@ -45,14 +45,16 @@ module Anthropic
           is_error: bool
         }
 
-        type content = String | ::Array[Anthropic::Beta::BetaTextBlockParam]
+        type content =
+          String
+          | ::Array[Anthropic::Models::Beta::beta_mcp_tool_result_content_param]
 
         module Content
           extend Anthropic::Internal::Type::Union
 
           def self?.variants: -> ::Array[Anthropic::Models::Beta::BetaRequestMCPToolResultBlockParam::content]
 
-          BetaTextBlockParamArray: Anthropic::Internal::Type::Converter
+          BetaMCPToolResultContentParamArray: Anthropic::Internal::Type::Converter
         end
       end
     end
