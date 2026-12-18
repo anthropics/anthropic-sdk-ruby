@@ -770,6 +770,11 @@ class Anthropic::Test::AWSClientTest < Minitest::Test
       end
       assert_equal("User profile action URLs are not supported on the AWS gateway.", err.message)
     end
+
+    url = "https://aws-external-anthropic.us-east-1.api.aws/v1/user_profiles/uprof_test/action_urls"
+    stub_request(:post, url).to_return_json(status: 200, body: {})
+    client.request(method: :post, path: "v1/user_profiles/uprof_test/action_urls", body: {})
+    assert_requested(:post, url, times: 1)
   end
 
   # ---------------------------------------------------------------------------

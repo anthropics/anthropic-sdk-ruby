@@ -400,8 +400,6 @@ class Anthropic::Test::BedrockClientTest < Minitest::Test
     end
   end
 
-  # Id-parameterized batch routes pass `path` as an Array — they must still
-  # fail fast client-side rather than reach the network.
   def test_batches_routes_fail_fast
     err = assert_raises(NotImplementedError) { make_client.messages.batches.retrieve("msgbatch_123") }
     assert_match(/Batch API is not supported/, err.message)
@@ -1299,13 +1297,24 @@ class Anthropic::Test::BedrockClientTest < Minitest::Test
   end
 
   def test_beta_models_list_raises_before_sending
+    err = assert_raises(NotImplementedError) { make_client.beta.models.list }
+    assert_match(/list-available-models/, err.message)
+    assert_not_requested(:any, /./)
+  end
+
+  # A request that names no SDK method goes out, also to an endpoint that the platform lacks.
+  def test_raw_requests_are_always_sent
+    stub_request(:any, /./).to_return_json(status: 200, body: {})
     client = make_client
-    [
-      -> { client.beta.models.list },
-      -> { client.request(method: :get, path: "v1/models", qualifiers: {beta: "true"}) }
-    ].each do |call|
-      err = assert_raises(NotImplementedError, &call)
-      assert_match(/list-available-models/, err.message)
+    %w[
+      v1/messages/batches
+      v1/models?beta=true
+      v1/organizations/me
+      v1/user_profiles
+      v1/widgets
+    ].each do |path|
+      [path, "/#{path}"].each { assert_empty(client.request(method: :get, path: _1)) }
+      assert_requested(:get, "https://bedrock-runtime.us-east-1.amazonaws.com/#{path}", times: 2)
     end
   end
 

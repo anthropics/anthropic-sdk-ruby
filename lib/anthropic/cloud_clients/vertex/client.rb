@@ -231,16 +231,15 @@ module Anthropic
         #
         # @return [Hash{Symbol=>Object}]
         private def build_request(req, opts)
-          # Id-parameterized routes pass `path` as an Array whose first element
-          # is the format string (e.g. `["v1/messages/batches/%1$s", id]`).
-          path = Array(req[:path]).first.to_s
-          if path.start_with?("v1/messages/batches")
+          # Only a request of an SDK method has a route. Any other is sent whatever its path.
+          route = req[:span_route].to_s
+          if route.start_with?("/v1/messages/batches")
             raise NotImplementedError.new("The Batch API is not supported in the Vertex client yet")
           end
-          if path.start_with?("v1/user_profiles")
+          if route.start_with?("/v1/user_profiles")
             raise NotImplementedError.new("Managing user profiles is not supported on Vertex.")
           end
-          if path.start_with?("v1/organizations")
+          if route.start_with?("/v1/organizations")
             raise NotImplementedError.new("Managing an organization is not supported on Vertex.")
           end
 
@@ -363,6 +362,10 @@ module Anthropic
           elsif req.method == :post && query_ok && path.end_with?("/v1/messages/count_tokens")
             count_tokens_path = "#{publisher_path.call('models')}/count-tokens:rawPredict"
             url = rewrite_path(url, %r{v1/messages/count_tokens\z}, count_tokens_path)
+          elsif path.include?("/v1/v1/")
+            # The base URL ends with the `/v1` that the path of an API request starts with.
+            url = url.dup
+            url.path = path.sub("/v1/v1/", "/v1/")
           end
 
           return req if body.equal?(req.body) && headers.equal?(req.headers) && url.equal?(req.url)

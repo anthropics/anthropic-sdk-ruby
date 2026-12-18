@@ -166,9 +166,8 @@ module Anthropic
         # @param opts [Hash{Symbol=>Object}]
         # @return [Hash{Symbol=>Object}]
         private def build_request(req, opts)
-          # Id-parameterized routes pass `path` as an Array whose first element
-          # is the format string (e.g. `["v1/user_profiles/%1$s/action_urls", id]`).
-          if Array(req[:path]).first.to_s.match?(%r{\A(?:v1/user_profiles/[^/]+/action_urls)})
+          # Only a request of an SDK method has a route. Any other is sent whatever its path.
+          if req[:span_route].to_s.match?(%r{\A/(?:v1/user_profiles/[^/]+/action_urls)})
             raise NotImplementedError.new("User profile action URLs are not supported on the AWS gateway.")
           end
 
