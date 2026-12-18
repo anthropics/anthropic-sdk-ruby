@@ -89,23 +89,4 @@ class Anthropic::Test::Resources::Beta::Organization::APIKeysTest < Anthropic::T
       }
     end
   end
-
-  def test_delete
-    response =
-      @anthropic.beta.organization.api_keys.delete(
-        "api_key_id",
-        request_options: {extra_query: {beta: "true"}}
-      )
-
-    assert_pattern do
-      response => Anthropic::Beta::Organization::BetaDeletedAPIKey
-    end
-
-    assert_pattern do
-      response => {
-        api_key_id: String,
-        type: Symbol
-      }
-    end
-  end
 end

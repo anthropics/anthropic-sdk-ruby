@@ -114,33 +114,6 @@ module Anthropic
           )
         end
 
-        # Only an Admin API key can be deleted. Archive any other API key instead.
-        #
-        # Requires an API key that acts as a user or service account.
-        #
-        # @overload delete(api_key_id, request_options: {})
-        #
-        # @param api_key_id [String] ID of the API key.
-        #
-        # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
-        #
-        # @raise [Anthropic::Models::SandboxEgressRestrictedError]
-        #
-        # @return [Anthropic::Models::Organization::DeletedAPIKey]
-        #
-        # @see Anthropic::Models::Organization::APIKeyDeleteParams
-        def delete(api_key_id, params = {})
-          @client.request(
-            span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_API_KEYS_DELETE,
-            span_attributes: {"anthropic.organization.api_key.id" => api_key_id},
-            span_route: "/v1/organizations/api_keys/{api_key_id}",
-            method: :delete,
-            path: ["v1/organizations/api_keys/%1$s", api_key_id],
-            model: Anthropic::Organization::DeletedAPIKey,
-            options: params[:request_options]
-          )
-        end
-
         # @api private
         #
         # @param client [Anthropic::Client]

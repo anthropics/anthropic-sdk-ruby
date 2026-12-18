@@ -132,7 +132,6 @@ module Anthropic
           "anthropic.organization.api_keys.retrieve"
         ORGANIZATION_API_KEYS_UPDATE = "anthropic.organization.api_keys.update"
         ORGANIZATION_API_KEYS_LIST = "anthropic.organization.api_keys.list"
-        ORGANIZATION_API_KEYS_DELETE = "anthropic.organization.api_keys.delete"
         ORGANIZATION_EXTERNAL_KEYS_CREATE =
           "anthropic.organization.external_keys.create"
         ORGANIZATION_EXTERNAL_KEYS_RETRIEVE =
