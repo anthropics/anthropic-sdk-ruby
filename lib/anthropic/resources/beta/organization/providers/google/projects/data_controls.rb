@@ -78,7 +78,7 @@ module Anthropic
                 #
                 # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
                 #
-                # @raise [Anthropic::Models::BetaCMEKNotApprovedError]
+                # @raise [Anthropic::Models::CMEKNotApprovedError]
                 # @raise [Anthropic::Models::BetaExternalKeyNotFoundError]
                 # @raise [Anthropic::Models::BetaExternalKeyProviderMismatchError]
                 # @raise [Anthropic::Models::BetaGCPProjectNotVerifiedError]

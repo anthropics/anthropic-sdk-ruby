@@ -2,11 +2,11 @@
 
 module Anthropic
   module Models
-    class BetaCMEKNotApprovedErrorDetails < Anthropic::Internal::Type::BaseModel
+    class CMEKNotApprovedErrorDetails < Anthropic::Internal::Type::BaseModel
       OrHash =
         T.type_alias do
           T.any(
-            Anthropic::BetaCMEKNotApprovedErrorDetails,
+            Anthropic::CMEKNotApprovedErrorDetails,
             Anthropic::Internal::AnyHash
           )
         end

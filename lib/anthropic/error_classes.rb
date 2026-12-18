@@ -39,7 +39,7 @@ module Anthropic
         [400, "cmek_feature_unsupported"] => Anthropic::Models::Beta::Organization::ClaudeCode::BetaCMEKFeatureUnsupportedError,
         [400, "cmek_key_disabled"] => Anthropic::Models::CMEKKeyDisabledError,
         [400, "cmek_key_network_blocked"] => Anthropic::Models::CMEKKeyNetworkBlockedError,
-        [400, "cmek_not_approved"] => Anthropic::Models::BetaCMEKNotApprovedError,
+        [400, "cmek_not_approved"] => Anthropic::Models::CMEKNotApprovedError,
         [400, "cmek_not_ruled_out"] => Anthropic::Models::BetaCMEKNotRuledOutError,
         [400, "cmek_operation_unsupported"] => Anthropic::Models::BetaCMEKOperationUnsupportedError,
         [400, "compaction_block_ambiguous"] => Anthropic::Models::CompactionBlockAmbiguousError,

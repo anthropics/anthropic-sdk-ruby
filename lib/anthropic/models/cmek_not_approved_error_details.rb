@@ -2,7 +2,7 @@
 
 module Anthropic
   module Models
-    class BetaCMEKNotApprovedErrorDetails < Anthropic::Internal::Type::BaseModel
+    class CMEKNotApprovedErrorDetails < Anthropic::Internal::Type::BaseModel
       # @!attribute error_code
       #
       #   @return [Symbol, :cmek_not_approved]
