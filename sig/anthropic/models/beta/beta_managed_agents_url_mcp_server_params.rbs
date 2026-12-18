@@ -4,12 +4,7 @@ module Anthropic
 
     module Beta
       type beta_managed_agents_urlmcp_server_params =
-        {
-          name: String,
-          type: :url,
-          url: String,
-          skills: Anthropic::Models::Beta::beta_managed_agents_mcp_skills_params?
-        }
+        { name: String, type: :url, url: String }
 
       class BetaManagedAgentsURLMCPServerParams < Anthropic::Internal::Type::BaseModel
         attr_accessor name: String
@@ -18,21 +13,9 @@ module Anthropic
 
         attr_accessor url: String
 
-        attr_accessor skills: Anthropic::Models::Beta::beta_managed_agents_mcp_skills_params?
+        def initialize: (name: String, url: String, ?type: :url) -> void
 
-        def initialize: (
-          name: String,
-          url: String,
-          ?skills: Anthropic::Models::Beta::beta_managed_agents_mcp_skills_params?,
-          ?type: :url
-        ) -> void
-
-        def to_hash: -> {
-          name: String,
-          type: :url,
-          url: String,
-          skills: Anthropic::Models::Beta::beta_managed_agents_mcp_skills_params?
-        }
+        def to_hash: -> { name: String, type: :url, url: String }
       end
     end
   end

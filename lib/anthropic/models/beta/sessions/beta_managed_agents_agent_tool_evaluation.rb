@@ -22,28 +22,19 @@ module Anthropic
           # The resolved permission_policy was auto: the server judged this invocation individually.
           variant :auto, -> { Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAuto }
 
-          # The client already approved this version of the MCP skill in this session. The agent can read the skill, and evaluated_permission is "allow".
-          variant :previously_confirmed,
-                  -> { Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationPreviouslyConfirmed }
-
-          # This version of the MCP skill has no current approval in this session. The skill's permission_policy is ask_once, so evaluated_permission is "ask".
-          variant :ask_once, -> { Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAskOnce }
-
           module Type
             extend Anthropic::Internal::Type::Enum
 
             ALWAYS_ALLOW = :always_allow
             ALWAYS_ASK = :always_ask
             AUTO = :auto
-            PREVIOUSLY_CONFIRMED = :previously_confirmed
-            ASK_ONCE = :ask_once
 
             # @!method self.values
             #   @return [Array<Symbol>]
           end
 
           # @!method self.variants
-          #   @return [Array(Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAllow, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAsk, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAuto, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationPreviouslyConfirmed, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAskOnce)]
+          #   @return [Array(Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAllow, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAsk, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAuto)]
 
           # Creates a new instance of the variant class whose `type` matches the given
           # value, passing the remaining arguments to its constructor.
@@ -54,10 +45,8 @@ module Anthropic
           #
           #   @option args [Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentAutoEvaluatedPermissionAllow, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentAutoEvaluatedPermissionAsk, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentAutoEvaluatedPermissionDeny] :evaluated_permission The server's judgement for this invocation.
           #
-          #   @option args [String] :confirmation_id The id of the `user.mcp_skill_confirmation` event that gave the approval.
-          #
           # @raise [ArgumentError]
-          # @return [Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAllow, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAsk, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAuto, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationPreviouslyConfirmed, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAskOnce]
+          # @return [Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAllow, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAsk, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAuto]
           def self.new(type:, **args)
             case type.to_sym
             when :always_allow
@@ -66,10 +55,6 @@ module Anthropic
               Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAsk.new(**args)
             when :auto
               Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAuto.new(**args)
-            when :previously_confirmed
-              Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationPreviouslyConfirmed.new(**args)
-            when :ask_once
-              Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAskOnce.new(**args)
             else
               raise ArgumentError, "unknown type: #{type}"
             end

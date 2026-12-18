@@ -4,35 +4,18 @@ module Anthropic
 
     module Beta
       type beta_managed_agents_mcp_server_url_definition =
-        {
-          name: String,
-          skills: Anthropic::Models::Beta::beta_managed_agents_mcp_skills?,
-          type: :url,
-          url: String
-        }
+        { name: String, type: :url, url: String }
 
       class BetaManagedAgentsMCPServerURLDefinition < Anthropic::Internal::Type::BaseModel
         attr_accessor name: String
-
-        attr_accessor skills: Anthropic::Models::Beta::beta_managed_agents_mcp_skills?
 
         attr_accessor type: :url
 
         attr_accessor url: String
 
-        def initialize: (
-          name: String,
-          skills: Anthropic::Models::Beta::beta_managed_agents_mcp_skills?,
-          url: String,
-          ?type: :url
-        ) -> void
+        def initialize: (name: String, url: String, ?type: :url) -> void
 
-        def to_hash: -> {
-          name: String,
-          skills: Anthropic::Models::Beta::beta_managed_agents_mcp_skills?,
-          type: :url,
-          url: String
-        }
+        def to_hash: -> { name: String, type: :url, url: String }
       end
     end
   end

@@ -30,8 +30,7 @@ module Anthropic
                   Anthropic::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEventParams,
                   Anthropic::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEventParams,
                   Anthropic::Beta::Sessions::BetaManagedAgentsUserToolResultEventParams,
-                  Anthropic::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams,
-                  Anthropic::Beta::Sessions::BetaManagedAgentsUserMCPSkillConfirmationEventParams
+                  Anthropic::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams
                 )
               ]
             )
@@ -80,8 +79,7 @@ module Anthropic
                     Anthropic::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEventParams::OrHash,
                     Anthropic::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEventParams::OrHash,
                     Anthropic::Beta::Sessions::BetaManagedAgentsUserToolResultEventParams::OrHash,
-                    Anthropic::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams::OrHash,
-                    Anthropic::Beta::Sessions::BetaManagedAgentsUserMCPSkillConfirmationEventParams::OrHash
+                    Anthropic::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams::OrHash
                   )
                 ],
               betas:
@@ -121,8 +119,7 @@ module Anthropic
                       Anthropic::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEventParams,
                       Anthropic::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEventParams,
                       Anthropic::Beta::Sessions::BetaManagedAgentsUserToolResultEventParams,
-                      Anthropic::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams,
-                      Anthropic::Beta::Sessions::BetaManagedAgentsUserMCPSkillConfirmationEventParams
+                      Anthropic::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams
                     )
                   ],
                 betas:

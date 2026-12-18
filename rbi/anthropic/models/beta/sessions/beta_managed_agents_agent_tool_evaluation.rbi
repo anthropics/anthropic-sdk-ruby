@@ -15,9 +15,7 @@ module Anthropic
               T.any(
                 Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAllow,
                 Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAsk,
-                Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAuto,
-                Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationPreviouslyConfirmed,
-                Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAskOnce
+                Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAuto
               )
             end
 
@@ -46,16 +44,6 @@ module Anthropic
             AUTO =
               T.let(
                 :auto,
-                Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluation::Type::TaggedSymbol
-              )
-            PREVIOUSLY_CONFIRMED =
-              T.let(
-                :previously_confirmed,
-                Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluation::Type::TaggedSymbol
-              )
-            ASK_ONCE =
-              T.let(
-                :ask_once,
                 Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluation::Type::TaggedSymbol
               )
 
@@ -91,8 +79,7 @@ module Anthropic
                   Anthropic::Beta::Sessions::BetaManagedAgentsAgentAutoEvaluatedPermissionAllow::OrHash,
                   Anthropic::Beta::Sessions::BetaManagedAgentsAgentAutoEvaluatedPermissionAsk::OrHash,
                   Anthropic::Beta::Sessions::BetaManagedAgentsAgentAutoEvaluatedPermissionDeny::OrHash
-                ),
-              confirmation_id: String
+                )
             ).returns(
               Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluation::Variants
             )
@@ -100,9 +87,7 @@ module Anthropic
           def self.new(
             type:,
             # The server's judgement for this invocation.
-            evaluated_permission: nil,
-            # The id of the `user.mcp_skill_confirmation` event that gave the approval.
-            confirmation_id: nil
+            evaluated_permission: nil
           )
           end
         end

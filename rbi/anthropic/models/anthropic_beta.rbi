@@ -237,11 +237,6 @@ module Anthropic
           :"google-managed-data-controls-2026-09-01",
           Anthropic::AnthropicBeta::TaggedSymbol
         )
-      MANAGED_AGENTS_MCP_SKILLS_2026_12_18 =
-        T.let(
-          :"managed-agents-mcp-skills-2026-12-18",
-          Anthropic::AnthropicBeta::TaggedSymbol
-        )
       MCP_CLIENT_2026_11_21 =
         T.let(:"mcp-client-2026-11-21", Anthropic::AnthropicBeta::TaggedSymbol)
       PLATFORM_EFS_ATTESTATION_2026_11_05 =

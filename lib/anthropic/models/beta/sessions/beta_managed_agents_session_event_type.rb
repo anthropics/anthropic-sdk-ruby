@@ -49,9 +49,6 @@ module Anthropic
           WORKFLOW_RUN_ERROR = :"workflow_run.error"
           WORKFLOW_RUN_PHASE_STARTED = :"workflow_run.phase_started"
           WORKFLOW_RUN_PHASE_ENDED = :"workflow_run.phase_ended"
-          AGENT_MCP_SKILL_READ = :"agent.mcp_skill_read"
-          AGENT_MCP_SKILL_READ_RESULT = :"agent.mcp_skill_read_result"
-          USER_MCP_SKILL_CONFIRMATION = :"user.mcp_skill_confirmation"
 
           # @!method self.values
           #   @return [Array<Symbol>]

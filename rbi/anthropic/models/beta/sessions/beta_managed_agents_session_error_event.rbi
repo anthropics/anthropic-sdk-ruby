@@ -56,8 +56,7 @@ module Anthropic
                   Anthropic::Beta::Sessions::BetaManagedAgentsMediaProcessingFailedErrorObject::OrHash,
                   Anthropic::Beta::Sessions::BetaManagedAgentsImageDimensionsTooLargeErrorObject::OrHash,
                   Anthropic::Beta::Sessions::BetaManagedAgentsFileNotFoundErrorObject::OrHash,
-                  Anthropic::Beta::Sessions::BetaManagedAgentsMediaRejectedErrorObject::OrHash,
-                  Anthropic::Beta::Sessions::BetaManagedAgentsMCPSkillsSkippedErrorObject::OrHash
+                  Anthropic::Beta::Sessions::BetaManagedAgentsMediaRejectedErrorObject::OrHash
                 ),
               processed_at: Time,
               type: Symbol
@@ -112,8 +111,7 @@ module Anthropic
                   Anthropic::Beta::Sessions::BetaManagedAgentsMediaProcessingFailedErrorObject,
                   Anthropic::Beta::Sessions::BetaManagedAgentsImageDimensionsTooLargeErrorObject,
                   Anthropic::Beta::Sessions::BetaManagedAgentsFileNotFoundErrorObject,
-                  Anthropic::Beta::Sessions::BetaManagedAgentsMediaRejectedErrorObject,
-                  Anthropic::Beta::Sessions::BetaManagedAgentsMCPSkillsSkippedErrorObject
+                  Anthropic::Beta::Sessions::BetaManagedAgentsMediaRejectedErrorObject
                 )
               end
 
@@ -227,11 +225,6 @@ module Anthropic
               MEDIA_REJECTED_ERROR =
                 T.let(
                   :media_rejected_error,
-                  Anthropic::Beta::Sessions::BetaManagedAgentsSessionErrorEvent::Error::Type::TaggedSymbol
-                )
-              MCP_SKILLS_SKIPPED_ERROR =
-                T.let(
-                  :mcp_skills_skipped_error,
                   Anthropic::Beta::Sessions::BetaManagedAgentsSessionErrorEvent::Error::Type::TaggedSymbol
                 )
 

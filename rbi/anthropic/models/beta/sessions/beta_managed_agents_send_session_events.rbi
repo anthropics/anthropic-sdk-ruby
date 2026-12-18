@@ -36,8 +36,7 @@ module Anthropic
                     Anthropic::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEvent::OrHash,
                     Anthropic::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEvent::OrHash,
                     Anthropic::Beta::BetaManagedAgentsUserToolResultEvent::OrHash,
-                    Anthropic::Beta::BetaManagedAgentsSystemMessageEvent::OrHash,
-                    Anthropic::Beta::Sessions::BetaManagedAgentsUserMCPSkillConfirmationEvent::OrHash
+                    Anthropic::Beta::BetaManagedAgentsSystemMessageEvent::OrHash
                   )
                 ]
             ).void
@@ -56,8 +55,7 @@ module Anthropic
                     Anthropic::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEvent::OrHash,
                     Anthropic::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEvent::OrHash,
                     Anthropic::Beta::BetaManagedAgentsUserToolResultEvent::OrHash,
-                    Anthropic::Beta::BetaManagedAgentsSystemMessageEvent::OrHash,
-                    Anthropic::Beta::Sessions::BetaManagedAgentsUserMCPSkillConfirmationEvent::OrHash
+                    Anthropic::Beta::BetaManagedAgentsSystemMessageEvent::OrHash
                   )
                 ]
             ).returns(T.attached_class)
@@ -94,8 +92,7 @@ module Anthropic
                   Anthropic::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEvent,
                   Anthropic::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEvent,
                   Anthropic::Beta::BetaManagedAgentsUserToolResultEvent,
-                  Anthropic::Beta::BetaManagedAgentsSystemMessageEvent,
-                  Anthropic::Beta::Sessions::BetaManagedAgentsUserMCPSkillConfirmationEvent
+                  Anthropic::Beta::BetaManagedAgentsSystemMessageEvent
                 )
               end
 
@@ -144,11 +141,6 @@ module Anthropic
               SYSTEM_MESSAGE =
                 T.let(
                   :"system.message",
-                  Anthropic::Beta::Sessions::BetaManagedAgentsSendSessionEvents::Data::Type::TaggedSymbol
-                )
-              USER_MCP_SKILL_CONFIRMATION =
-                T.let(
-                  :"user.mcp_skill_confirmation",
                   Anthropic::Beta::Sessions::BetaManagedAgentsSendSessionEvents::Data::Type::TaggedSymbol
                 )
 
@@ -217,13 +209,7 @@ module Anthropic
                   T.any(
                     Anthropic::Beta::Sessions::BetaManagedAgentsFileRubric::OrHash,
                     Anthropic::Beta::Sessions::BetaManagedAgentsTextRubric::OrHash
-                  ),
-                decision:
-                  T.any(
-                    Anthropic::Beta::Sessions::BetaManagedAgentsMCPSkillDecisionAllow::OrHash,
-                    Anthropic::Beta::Sessions::BetaManagedAgentsMCPSkillDecisionDeny::OrHash
-                  ),
-                mcp_skill_read_id: String
+                  )
               ).returns(
                 Anthropic::Beta::Sessions::BetaManagedAgentsSendSessionEvents::Data::Variants
               )
@@ -269,12 +255,7 @@ module Anthropic
               outcome_id: nil,
               # How to grade the outcome. File rubrics are currently resolved to their text
               # content; clients should handle both variants.
-              rubric: nil,
-              # Whether the read was allowed or denied.
-              decision: nil,
-              # The id of the `agent.mcp_skill_read` event this confirmation answers. That event
-              # has `evaluated_permission` `ask`.
-              mcp_skill_read_id: nil
+              rubric: nil
             )
             end
           end

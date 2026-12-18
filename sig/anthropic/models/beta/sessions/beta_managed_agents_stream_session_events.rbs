@@ -40,9 +40,6 @@ module Anthropic
           | Anthropic::Beta::BetaManagedAgentsDeltaEvent
           | Anthropic::Beta::BetaManagedAgentsSystemMessageEvent
           | Anthropic::Beta::BetaManagedAgentsSessionUsageEvent
-          | Anthropic::Beta::Sessions::BetaManagedAgentsAgentMCPSkillReadEvent
-          | Anthropic::Beta::Sessions::BetaManagedAgentsAgentMCPSkillReadResultEvent
-          | Anthropic::Beta::Sessions::BetaManagedAgentsUserMCPSkillConfirmationEvent
           | Anthropic::Beta::Sessions::BetaManagedAgentsWorkflowRunCreatedEvent
           | Anthropic::Beta::Sessions::BetaManagedAgentsWorkflowRunStatusEndedEvent
           | Anthropic::Beta::Sessions::BetaManagedAgentsWorkflowRunPhaseStartedEvent
@@ -92,9 +89,6 @@ module Anthropic
             | :event_delta
             | :"system.message"
             | :"session.usage"
-            | :"agent.mcp_skill_read"
-            | :"agent.mcp_skill_read_result"
-            | :"user.mcp_skill_confirmation"
             | :"workflow_run.created"
             | :"workflow_run.status_ended"
             | :"workflow_run.phase_started"
@@ -143,9 +137,6 @@ module Anthropic
             EVENT_DELTA: :event_delta
             SYSTEM_MESSAGE: :"system.message"
             SESSION_USAGE: :"session.usage"
-            AGENT_MCP_SKILL_READ: :"agent.mcp_skill_read"
-            AGENT_MCP_SKILL_READ_RESULT: :"agent.mcp_skill_read_result"
-            USER_MCP_SKILL_CONFIRMATION: :"user.mcp_skill_confirmation"
             WORKFLOW_RUN_CREATED: :"workflow_run.created"
             WORKFLOW_RUN_STATUS_ENDED: :"workflow_run.status_ended"
             WORKFLOW_RUN_PHASE_STARTED: :"workflow_run.phase_started"
@@ -438,38 +429,6 @@ module Anthropic
               ?budget: Anthropic::Beta::BetaManagedAgentsBudgetLimit?
             ) -> Anthropic::Beta::BetaManagedAgentsSessionUsageEvent
             | (
-              type: :"agent.mcp_skill_read" | "agent.mcp_skill_read",
-              id: String,
-              evaluated_permission: Anthropic::Models::Beta::Sessions::beta_managed_agents_agent_evaluated_permission,
-              evaluation: Anthropic::Models::Beta::Sessions::beta_managed_agents_agent_tool_evaluation?,
-              mcp_server_name: String,
-              path: String,
-              processed_at: Time,
-              session_thread_id: String?,
-              skill_description: String?,
-              skill_name: String?,
-              skill_uri: String,
-              skill_version: String?
-            ) -> Anthropic::Beta::Sessions::BetaManagedAgentsAgentMCPSkillReadEvent
-            | (
-              type: :"agent.mcp_skill_read_result"
-              | "agent.mcp_skill_read_result",
-              id: String,
-              content: ::Array[Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentMCPSkillReadResultEvent::content],
-              is_error: bool,
-              mcp_skill_read_id: String,
-              processed_at: Time
-            ) -> Anthropic::Beta::Sessions::BetaManagedAgentsAgentMCPSkillReadResultEvent
-            | (
-              type: :"user.mcp_skill_confirmation"
-              | "user.mcp_skill_confirmation",
-              id: String,
-              decision: Anthropic::Models::Beta::Sessions::beta_managed_agents_mcp_skill_decision,
-              mcp_skill_read_id: String,
-              processed_at: Time?,
-              session_thread_id: String?
-            ) -> Anthropic::Beta::Sessions::BetaManagedAgentsUserMCPSkillConfirmationEvent
-            | (
               type: :"workflow_run.created" | "workflow_run.created",
               id: String,
               description: String?,
@@ -533,8 +492,7 @@ module Anthropic
               | ::Array[Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentThreadMessageReceivedEvent::content]
               | ::Array[Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentThreadMessageSentEvent::content]
               | ::Array[Anthropic::Models::Beta::BetaManagedAgentsUserToolResultEvent::content]
-              | ::Array[Anthropic::Beta::BetaManagedAgentsSystemContentBlock]
-              | ::Array[Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentMCPSkillReadResultEvent::content],
+              | ::Array[Anthropic::Beta::BetaManagedAgentsSystemContentBlock],
               ?processed_at: Time? | Time,
               ?session_thread_id: String? | String,
               ?result: Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEvent::result
@@ -543,12 +501,11 @@ module Anthropic
               ?tool_use_id: String,
               ?deny_message: String?,
               ?custom_tool_use_id: String,
-              ?is_error: bool? | bool,
+              ?is_error: bool?,
               ?input: ::Hash[Symbol, top],
               ?name: String,
               ?evaluated_permission: Anthropic::Models::Beta::Sessions::beta_managed_agents_agent_evaluated_permission,
-              ?evaluation: Anthropic::Models::Beta::Sessions::beta_managed_agents_agent_tool_evaluation
-              | Anthropic::Models::Beta::Sessions::beta_managed_agents_agent_tool_evaluation?,
+              ?evaluation: Anthropic::Models::Beta::Sessions::beta_managed_agents_agent_tool_evaluation,
               ?mcp_server_name: String,
               ?mcp_tool_use_id: String,
               ?from_session_thread_id: String,
@@ -580,13 +537,6 @@ module Anthropic
               ?event: Anthropic::Models::Beta::beta_managed_agents_start_event_preview,
               ?delta: Anthropic::Beta::BetaManagedAgentsDeltaContent,
               ?event_id: String,
-              ?path: String,
-              ?skill_description: String?,
-              ?skill_name: String?,
-              ?skill_uri: String,
-              ?skill_version: String?,
-              ?mcp_skill_read_id: String,
-              ?decision: Anthropic::Models::Beta::Sessions::beta_managed_agents_mcp_skill_decision,
               ?phases: ::Array[Anthropic::Beta::Sessions::BetaManagedAgentsWorkflowRunPhase],
               ?workflow_run_phase_id: String,
               ?phase_started_id: String

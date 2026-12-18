@@ -6,18 +6,11 @@ module Anthropic
           Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAllow
           | Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAsk
           | Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAuto
-          | Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationPreviouslyConfirmed
-          | Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAskOnce
 
         module BetaManagedAgentsAgentToolEvaluation
           extend Anthropic::Internal::Type::Union
 
-          type type_ =
-            :always_allow
-            | :always_ask
-            | :auto
-            | :previously_confirmed
-            | :ask_once
+          type type_ = :always_allow | :always_ask | :auto
 
           module Type
             extend Anthropic::Internal::Type::Enum
@@ -25,8 +18,6 @@ module Anthropic
             ALWAYS_ALLOW: :always_allow
             ALWAYS_ASK: :always_ask
             AUTO: :auto
-            PREVIOUSLY_CONFIRMED: :previously_confirmed
-            ASK_ONCE: :ask_once
 
             def self?.values: -> ::Array[Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluation::type_]
           end
@@ -45,17 +36,9 @@ module Anthropic
               evaluated_permission: Anthropic::Models::Beta::Sessions::beta_managed_agents_agent_auto_evaluated_permission
             ) -> Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAuto
             | (
-              type: :previously_confirmed | "previously_confirmed",
-              confirmation_id: String
-            ) -> Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationPreviouslyConfirmed
-            | (
-              type: :ask_once | "ask_once"
-            ) -> Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAskOnce
-            | (
               type: Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluation::type_
               | String,
-              ?evaluated_permission: Anthropic::Models::Beta::Sessions::beta_managed_agents_agent_auto_evaluated_permission,
-              ?confirmation_id: String
+              ?evaluated_permission: Anthropic::Models::Beta::Sessions::beta_managed_agents_agent_auto_evaluated_permission
             ) -> Anthropic::Models::Beta::Sessions::beta_managed_agents_agent_tool_evaluation
         end
       end

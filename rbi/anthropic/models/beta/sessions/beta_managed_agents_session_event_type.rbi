@@ -222,21 +222,6 @@ module Anthropic
               :"workflow_run.phase_ended",
               Anthropic::Beta::Sessions::BetaManagedAgentsSessionEventType::TaggedSymbol
             )
-          AGENT_MCP_SKILL_READ =
-            T.let(
-              :"agent.mcp_skill_read",
-              Anthropic::Beta::Sessions::BetaManagedAgentsSessionEventType::TaggedSymbol
-            )
-          AGENT_MCP_SKILL_READ_RESULT =
-            T.let(
-              :"agent.mcp_skill_read_result",
-              Anthropic::Beta::Sessions::BetaManagedAgentsSessionEventType::TaggedSymbol
-            )
-          USER_MCP_SKILL_CONFIRMATION =
-            T.let(
-              :"user.mcp_skill_confirmation",
-              Anthropic::Beta::Sessions::BetaManagedAgentsSessionEventType::TaggedSymbol
-            )
 
           sig do
             override.returns(

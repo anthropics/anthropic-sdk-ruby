@@ -22,13 +22,7 @@ module Anthropic
         #   @return [String]
         required :url, String, sensitive: true
 
-        # @!attribute skills
-        #   Whether the agent can read this server's skills. Defaults to disabled.
-        #
-        #   @return [Anthropic::Models::Beta::BetaManagedAgentsMCPSkillsEnabledParams, Anthropic::Models::Beta::BetaManagedAgentsMCPSkillsDisabledParams, nil]
-        optional :skills, union: -> { Anthropic::Beta::BetaManagedAgentsMCPSkillsParams }, nil?: true
-
-        # @!method initialize(name:, url:, skills: nil, type: :url)
+        # @!method initialize(name:, url:, type: :url)
         #   URL-based MCP server connection.
         #
         #   Some parameter documentations has been truncated, see
@@ -37,8 +31,6 @@ module Anthropic
         #   @param name [String] Unique name for this server, referenced by mcp_toolset configurations.
         #
         #   @param url [String] Endpoint URL for the MCP server.
-        #
-        #   @param skills [Anthropic::Models::Beta::BetaManagedAgentsMCPSkillsEnabledParams, Anthropic::Models::Beta::BetaManagedAgentsMCPSkillsDisabledParams, nil] Whether the agent can read this server's skills. Defaults to disabled.
         #
         #   @param type [Symbol, :url]
       end

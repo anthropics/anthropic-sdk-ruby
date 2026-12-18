@@ -10,7 +10,6 @@ module Anthropic
           | Anthropic::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEventParams
           | Anthropic::Beta::Sessions::BetaManagedAgentsUserToolResultEventParams
           | Anthropic::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams
-          | Anthropic::Beta::Sessions::BetaManagedAgentsUserMCPSkillConfirmationEventParams
 
         module BetaManagedAgentsEventParams
           extend Anthropic::Internal::Type::Union
@@ -23,7 +22,6 @@ module Anthropic
             | :"user.define_outcome"
             | :"user.tool_result"
             | :"system.message"
-            | :"user.mcp_skill_confirmation"
 
           module Type
             extend Anthropic::Internal::Type::Enum
@@ -35,7 +33,6 @@ module Anthropic
             USER_DEFINE_OUTCOME: :"user.define_outcome"
             USER_TOOL_RESULT: :"user.tool_result"
             SYSTEM_MESSAGE: :"system.message"
-            USER_MCP_SKILL_CONFIRMATION: :"user.mcp_skill_confirmation"
 
             def self?.values: -> ::Array[Anthropic::Models::Beta::Sessions::BetaManagedAgentsEventParams::type_]
           end
@@ -80,12 +77,6 @@ module Anthropic
               content: ::Array[Anthropic::Beta::BetaManagedAgentsSystemContentBlock]
             ) -> Anthropic::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams
             | (
-              type: :"user.mcp_skill_confirmation"
-              | "user.mcp_skill_confirmation",
-              decision: Anthropic::Models::Beta::Sessions::beta_managed_agents_mcp_skill_decision_params,
-              mcp_skill_read_id: String
-            ) -> Anthropic::Beta::Sessions::BetaManagedAgentsUserMCPSkillConfirmationEventParams
-            | (
               type: Anthropic::Models::Beta::Sessions::BetaManagedAgentsEventParams::type_
               | String,
               ?content: ::Array[Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserMessageEventParams::content]
@@ -100,9 +91,7 @@ module Anthropic
               ?is_error: bool?,
               ?description: String,
               ?rubric: Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEventParams::rubric,
-              ?max_iterations: Integer?,
-              ?decision: Anthropic::Models::Beta::Sessions::beta_managed_agents_mcp_skill_decision_params,
-              ?mcp_skill_read_id: String
+              ?max_iterations: Integer?
             ) -> Anthropic::Models::Beta::Sessions::beta_managed_agents_event_params
         end
       end

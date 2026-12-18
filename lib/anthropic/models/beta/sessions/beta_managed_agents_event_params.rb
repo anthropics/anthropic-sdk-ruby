@@ -37,10 +37,6 @@ module Anthropic
           variant :"system.message",
                   -> { Anthropic::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams }
 
-          # Parameters for approving or denying a pending request to read a skill. If that request has a `skill_version`, the approval covers every file in that version for this session. The approval expires if the MCP server is removed or its `url` or `skills` field changes. It can also expire once the session has many newer approvals.
-          variant :"user.mcp_skill_confirmation",
-                  -> { Anthropic::Beta::Sessions::BetaManagedAgentsUserMCPSkillConfirmationEventParams }
-
           module Type
             extend Anthropic::Internal::Type::Enum
 
@@ -51,14 +47,13 @@ module Anthropic
             USER_DEFINE_OUTCOME = :"user.define_outcome"
             USER_TOOL_RESULT = :"user.tool_result"
             SYSTEM_MESSAGE = :"system.message"
-            USER_MCP_SKILL_CONFIRMATION = :"user.mcp_skill_confirmation"
 
             # @!method self.values
             #   @return [Array<Symbol>]
           end
 
           # @!method self.variants
-          #   @return [Array(Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserMessageEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserInterruptEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolResultEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserMCPSkillConfirmationEventParams)]
+          #   @return [Array(Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserMessageEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserInterruptEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolResultEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams)]
 
           # Creates a new instance of the variant class whose `type` matches the given
           # value, passing the remaining arguments to its constructor.
@@ -91,12 +86,8 @@ module Anthropic
           #
           #   @option args [Integer, nil] :max_iterations Eval→revision cycles before giving up. Default 3, max 20.
           #
-          #   @option args [Anthropic::Models::Beta::Sessions::BetaManagedAgentsMCPSkillDecisionAllowParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsMCPSkillDecisionDenyParams] :decision Whether to allow or deny the read.
-          #
-          #   @option args [String] :mcp_skill_read_id The id of the `agent.mcp_skill_read` event this confirmation answers.
-          #
           # @raise [ArgumentError]
-          # @return [Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserMessageEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserInterruptEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolResultEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserMCPSkillConfirmationEventParams]
+          # @return [Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserMessageEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserInterruptEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolResultEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams]
           def self.new(type:, **args)
             case type.to_sym
             when :"user.message"
@@ -113,8 +104,6 @@ module Anthropic
               Anthropic::Beta::Sessions::BetaManagedAgentsUserToolResultEventParams.new(**args)
             when :"system.message"
               Anthropic::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams.new(**args)
-            when :"user.mcp_skill_confirmation"
-              Anthropic::Beta::Sessions::BetaManagedAgentsUserMCPSkillConfirmationEventParams.new(**args)
             else
               raise ArgumentError, "unknown type: #{type}"
             end
