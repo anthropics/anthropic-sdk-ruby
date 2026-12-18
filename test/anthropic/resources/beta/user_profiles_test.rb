@@ -148,7 +148,8 @@ class Anthropic::Test::Resources::Beta::UserProfilesTest < Anthropic::Test::Reso
     assert_pattern do
       response => {
         id: String,
-        type: Symbol
+        type: Symbol,
+        user_profile_id: String
       }
     end
   end

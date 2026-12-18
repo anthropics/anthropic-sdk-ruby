@@ -4,16 +4,22 @@ module Anthropic
 
     module Beta
       type beta_managed_agents_deleted_vault =
-        { id: String, type: :vault_deleted }
+        { id: String, type: :vault_deleted, vault_id: String }
 
       class BetaManagedAgentsDeletedVault < Anthropic::Internal::Type::BaseModel
         attr_accessor id: String
 
         attr_accessor type: :vault_deleted
 
-        def initialize: (id: String, ?type: :vault_deleted) -> void
+        attr_accessor vault_id: String
 
-        def to_hash: -> { id: String, type: :vault_deleted }
+        def initialize: (
+          id: String,
+          vault_id: String,
+          ?type: :vault_deleted
+        ) -> void
+
+        def to_hash: -> { id: String, type: :vault_deleted, vault_id: String }
       end
     end
   end

@@ -4,16 +4,26 @@ module Anthropic
 
     module Beta
       type beta_deleted_user_profile =
-        { id: String, type: :user_profile_deleted }
+        { id: String, type: :user_profile_deleted, user_profile_id: String }
 
       class BetaDeletedUserProfile < Anthropic::Internal::Type::BaseModel
         attr_accessor id: String
 
         attr_accessor type: :user_profile_deleted
 
-        def initialize: (id: String, ?type: :user_profile_deleted) -> void
+        attr_accessor user_profile_id: String
 
-        def to_hash: -> { id: String, type: :user_profile_deleted }
+        def initialize: (
+          id: String,
+          user_profile_id: String,
+          ?type: :user_profile_deleted
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          type: :user_profile_deleted,
+          user_profile_id: String
+        }
       end
     end
   end
