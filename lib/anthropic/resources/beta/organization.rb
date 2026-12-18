@@ -58,6 +58,9 @@ module Anthropic
         # @return [Anthropic::Resources::Beta::Organization::PluginMarketplaces]
         attr_reader :plugin_marketplaces
 
+        # @return [Anthropic::Resources::Beta::Organization::Academy]
+        attr_reader :academy
+
         # @return [Anthropic::Resources::Beta::Organization::Connectors]
         attr_reader :connectors
 
@@ -129,6 +132,7 @@ module Anthropic
           @plugins = Anthropic::Resources::Beta::Organization::Plugins.new(client: client)
           @plugin_marketplaces =
             Anthropic::Resources::Beta::Organization::PluginMarketplaces.new(client: client)
+          @academy = Anthropic::Resources::Beta::Organization::Academy.new(client: client)
           @connectors = Anthropic::Resources::Beta::Organization::Connectors.new(client: client)
           @connector_requests =
             Anthropic::Resources::Beta::Organization::ConnectorRequests.new(client: client)

@@ -1,0 +1,54 @@
+module Anthropic
+  module Models
+    module Organization
+      module AcademyEnrollmentStatus = Academy::AcademyEnrollmentStatus
+
+      module Academy
+        type academy_enrollment_status =
+          Anthropic::Organization::Academy::AcademyEnrollmentEnrolledStatus
+          | Anthropic::Organization::Academy::AcademyEnrollmentInProgressStatus
+          | Anthropic::Organization::Academy::AcademyEnrollmentCompletedStatus
+          | Anthropic::Organization::Academy::AcademyEnrollmentWithdrawnStatus
+
+        module AcademyEnrollmentStatus
+          extend Anthropic::Internal::Type::Union
+
+          type type_ = :enrolled | :in_progress | :completed | :withdrawn
+
+          module Type
+            extend Anthropic::Internal::Type::Enum
+
+            ENROLLED: :enrolled
+            IN_PROGRESS: :in_progress
+            COMPLETED: :completed
+            WITHDRAWN: :withdrawn
+
+            def self?.values: -> ::Array[Anthropic::Models::Organization::Academy::AcademyEnrollmentStatus::type_]
+          end
+
+          def self?.variants: -> ::Array[Anthropic::Models::Organization::Academy::academy_enrollment_status]
+
+          def self.new:
+            (
+              type: :enrolled | "enrolled"
+            ) -> Anthropic::Organization::Academy::AcademyEnrollmentEnrolledStatus
+            | (
+              type: :in_progress | "in_progress"
+            ) -> Anthropic::Organization::Academy::AcademyEnrollmentInProgressStatus
+            | (
+              type: :completed | "completed",
+              completed_at: Time?
+            ) -> Anthropic::Organization::Academy::AcademyEnrollmentCompletedStatus
+            | (
+              type: :withdrawn | "withdrawn"
+            ) -> Anthropic::Organization::Academy::AcademyEnrollmentWithdrawnStatus
+            | (
+              type: Anthropic::Models::Organization::Academy::AcademyEnrollmentStatus::type_
+              | String,
+              ?completed_at: Time?
+            ) -> Anthropic::Models::Organization::Academy::academy_enrollment_status
+        end
+      end
+    end
+  end
+end

@@ -1,0 +1,13 @@
+module Anthropic
+  module Resources
+    class Beta
+      class Organization
+        class Academy
+          attr_reader enrollments: Anthropic::Resources::Beta::Organization::Academy::Enrollments
+
+          def initialize: (client: Anthropic::Client) -> void
+        end
+      end
+    end
+  end
+end

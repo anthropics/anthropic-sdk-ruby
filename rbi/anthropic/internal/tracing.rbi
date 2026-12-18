@@ -329,6 +329,8 @@ module Anthropic
           "anthropic.organization.telemetry_destinations.workspaces.add"
         ORGANIZATION_TELEMETRY_DESTINATIONS_WORKSPACES_REMOVE =
           "anthropic.organization.telemetry_destinations.workspaces.remove"
+        ORGANIZATION_ACADEMY_ENROLLMENTS_LIST =
+          "anthropic.organization.academy.enrollments.list"
         AGENTS_CREATE = "anthropic.agents.create"
         AGENTS_RETRIEVE = "anthropic.agents.retrieve"
         AGENTS_UPDATE = "anthropic.agents.update"

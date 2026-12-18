@@ -768,7 +768,7 @@ class Anthropic::Test::AWSClientTest < Minitest::Test
       err = assert_raises(NotImplementedError) do
         profiles.action_urls.create("uprof_test", action: {type: :enroll_end_user})
       end
-      assert_equal("User profile action URLs are not supported on the AWS gateway.", err.message)
+      assert_equal("This endpoint is not supported on the AWS gateway.", err.message)
     end
 
     url = "https://aws-external-anthropic.us-east-1.api.aws/v1/user_profiles/uprof_test/action_urls"
