@@ -1,5 +1,65 @@
 # Changelog
 
+## [2.23.0](https://github.com/anthropics/anthropic-sdk-ruby/compare/v2.22.0...v2.23.0) (2026-12-18)
+
+### Features
+
+* **api:** add Claude Science to the product filter of the usage and cost reports
+* **api:** add connector file upload and download counts to user analytics
+* **api:** add each user's tagged request count to the analytics users report
+* **api:** add images in MCP tool results
+
+  Send `mcp-client-2026-11-21` in place of earlier MCP beta headers. In the beta types, the items of `mcp_tool_result` content are now text or image blocks, so code that assumes text needs to check each item's type.
+
+* **api:** add none to Workspace safeguards_storage for zero data retention
+* **api:** add organization_mcp_servers_disabled and organization_media_urls_disabled error codes
+* **api:** add resource-named ID fields to Claude Tag delete responses and deprecate `id`
+* **api:** add the schema_compilation_rate_limit_exceeded error code
+* **client:** accept `proxy`, `stream_idle_timeout` and `webhook_key` on cloud clients
+
+
+### Bug Fixes
+
+* **api:** declare organization_mcp_servers_disabled and organization_media_urls_disabled as 403 errors
+* **bedrock:** send betas in the request body
+
+  Betas from `betas:`, `extra_headers`, `ANTHROPIC_CUSTOM_HEADERS` and helpers now take effect, so one that Amazon Bedrock doesn't support fails the request.
+
+* **types:** add the missing keyword parameters to the signatures of beta.messages.tool_runner
+
+
+### Chores
+
+* **api:** deprecate five webhook event types that are never sent
+* **api:** remove deprecated beta header values
+
+  Delete `message-batches-2024-09-24`, `prompt-caching-2024-07-31`, `pdfs-2024-09-25`, `token-counting-2024-11-01`, `token-efficient-tools-2025-02-19`, `extended-cache-ttl-2025-04-11`, `cache-diagnosis-2026-04-07` and `ce-user-management-2026-07-13` from your requests. `files-api-2025-04-14` and `skills-2025-10-02` select the beta response shapes, so pass them as strings until you have followed the [Files API](https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14) and [Skills](https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02) migration guides.
+
+* **docs:** clarify sandbox, skill and S3 descriptions on Amazon Bedrock
+* **docs:** reword the transcripts_storage_required error description
+* **internal:** add file system and process modules
+* **internal:** move the clients for other platforms out of `lib/anthropic/helpers`
+* **internal:** remove unreleased code
+* **internal:** update internal modules
+
+
+### Documentation
+
+* **api:** attaching safeguards storage turns retention on with zero data retention
+* improve the documentation of the messages helper methods
+
+
+### Refactors
+
+* **credentials:** read credential and config files through the internal file system module
+
+  A profile name may now contain any character that a file name may, such as a leading dot, and a credentials file may be a symlink.
+  A credentials file is now refused if its group or other users can access it in any way, or if it belongs to another user who is not root.
+  A config file or `active_config` is now refused if other users can change it, or if it belongs to another user who is not root.
+  `Anthropic::Client.new` raises `ConfigurationError` for one that it would use, the default profile's included.
+  Writing a credentials file no longer changes the mode of a directory that already exists.
+  Any file system error on an identity token file now raises `ConfigurationError`.
+
 ## [2.22.0](https://github.com/anthropics/anthropic-sdk-ruby/compare/v2.21.0...v2.22.0) (2026-12-16)
 
 ### Features
