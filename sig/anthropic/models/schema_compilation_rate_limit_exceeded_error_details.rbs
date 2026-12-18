@@ -1,0 +1,16 @@
+module Anthropic
+  module Models
+    type schema_compilation_rate_limit_exceeded_error_details =
+      { error_code: :schema_compilation_rate_limit_exceeded }
+
+    class SchemaCompilationRateLimitExceededErrorDetails < Anthropic::Internal::Type::BaseModel
+      attr_accessor error_code: :schema_compilation_rate_limit_exceeded
+
+      def initialize: (
+        ?error_code: :schema_compilation_rate_limit_exceeded
+      ) -> void
+
+      def to_hash: -> { error_code: :schema_compilation_rate_limit_exceeded }
+    end
+  end
+end

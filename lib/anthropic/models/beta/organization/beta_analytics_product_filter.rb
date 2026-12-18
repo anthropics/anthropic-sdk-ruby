@@ -14,7 +14,9 @@ module Anthropic
         # instead, including work from before the organization's reports began to show
         # `claude_meetings`. Other Claude Meetings usage, such as Claude using a member's
         # connectors in a meeting, is reported as a member's own usage and not under
-        # `claude_meetings`.
+        # `claude_meetings`. `science` is Claude Science. Use of the Claude Science plugin
+        # in chat and Cowork can be reported under `chat`, `cowork`, or
+        # `chat_cowork_unified` instead.
         module BetaAnalyticsProductFilter
           extend Anthropic::Internal::Type::Enum
 
@@ -27,6 +29,7 @@ module Anthropic
           CLAUDE_MEETINGS = :claude_meetings
           COWORK = :cowork
           OFFICE_AGENT = :office_agent
+          SCIENCE = :science
 
           # @!method self.values
           #   @return [Array<Symbol>]

@@ -40,6 +40,7 @@ module Anthropic
             Anthropic::LinkedOrganizationBillingUnavailableErrorDetails,
             Anthropic::LinkedOrganizationSpendLimitReachedErrorDetails,
             Anthropic::LinkedBillingRequiredErrorDetails,
+            Anthropic::OrganizationMediaURLsDisabledErrorDetails,
             Anthropic::UserProfileBillingNotAuthorizedErrorDetails,
             Anthropic::UserProfileNotBillableErrorDetails,
             Anthropic::ThreadNotFoundErrorDetails,
@@ -48,6 +49,7 @@ module Anthropic
             Anthropic::ContractSpendLimitReachedErrorDetails,
             Anthropic::EnforcedSpendLimitReachedErrorDetails,
             Anthropic::RampLimitExceededErrorDetails,
+            Anthropic::SchemaCompilationRateLimitExceededErrorDetails,
             Anthropic::CMEKKeyUnreachableErrorDetails,
             Anthropic::StorageNotReadyErrorDetails,
             Anthropic::CompactionUnavailableErrorDetails,
@@ -95,6 +97,7 @@ module Anthropic
             Anthropic::Organization::ScanFailedErrorDetails,
             Anthropic::Organization::ScanPendingErrorDetails,
             Anthropic::BetaMCPServerNameInvalidErrorDetails,
+            Anthropic::BetaOrganizationMCPServersDisabledErrorDetails,
             Anthropic::Beta::BetaEnvironmentCreateDisabledErrorDetails,
             Anthropic::Beta::BetaEnvironmentArchivedErrorDetails,
             Anthropic::Beta::BetaInvalidConfigTypeChangeErrorDetails,
@@ -367,6 +370,11 @@ module Anthropic
             :linked_billing_required,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
+        ORGANIZATION_MEDIA_URLS_DISABLED =
+          T.let(
+            :organization_media_urls_disabled,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
         USER_PROFILE_BILLING_NOT_AUTHORIZED =
           T.let(
             :user_profile_billing_not_authorized,
@@ -405,6 +413,11 @@ module Anthropic
         RAMP_LIMIT_EXCEEDED =
           T.let(
             :ramp_limit_exceeded,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        SCHEMA_COMPILATION_RATE_LIMIT_EXCEEDED =
+          T.let(
+            :schema_compilation_rate_limit_exceeded,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         CMEK_KEY_UNREACHABLE =
@@ -631,6 +644,11 @@ module Anthropic
         MCP_SERVER_NAME_INVALID =
           T.let(
             :mcp_server_name_invalid,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        ORGANIZATION_MCP_SERVERS_DISABLED =
+          T.let(
+            :organization_mcp_servers_disabled,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         ENVIRONMENT_CREATE_DISABLED =

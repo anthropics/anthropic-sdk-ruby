@@ -22,7 +22,7 @@ module Anthropic
 
         # @!attribute content
         #
-        #   @return [String, Array<Anthropic::Models::Beta::BetaTextBlockParam>, nil]
+        #   @return [String, Array<Anthropic::Models::Beta::BetaTextBlockParam, Anthropic::Models::Beta::BetaMCPToolResultImageBlockParam>, nil]
         optional :content, union: -> { Anthropic::Beta::BetaRequestMCPToolResultBlockParam::Content }
 
         # @!attribute is_error
@@ -35,7 +35,7 @@ module Anthropic
         #
         #   @param cache_control [Anthropic::Models::Beta::BetaCacheControlEphemeral, nil] Create a cache control breakpoint at this content block.
         #
-        #   @param content [String, Array<Anthropic::Models::Beta::BetaTextBlockParam>]
+        #   @param content [String, Array<Anthropic::Models::Beta::BetaTextBlockParam, Anthropic::Models::Beta::BetaMCPToolResultImageBlockParam>]
         #
         #   @param is_error [Boolean]
         #
@@ -48,15 +48,15 @@ module Anthropic
           variant String
 
           variant -> {
-            Anthropic::Models::Beta::BetaRequestMCPToolResultBlockParam::Content::BetaTextBlockParamArray
+            Anthropic::Models::Beta::BetaRequestMCPToolResultBlockParam::Content::BetaMCPToolResultContentParamArray
           }
 
           # @!method self.variants
-          #   @return [Array(String, Array<Anthropic::Models::Beta::BetaTextBlockParam>)]
+          #   @return [Array(String, Array<Anthropic::Models::Beta::BetaTextBlockParam, Anthropic::Models::Beta::BetaMCPToolResultImageBlockParam>)]
 
           # @type [Anthropic::Internal::Type::Converter]
-          BetaTextBlockParamArray =
-            Anthropic::Internal::Type::ArrayOf[-> { Anthropic::Beta::BetaTextBlockParam }]
+          BetaMCPToolResultContentParamArray =
+            Anthropic::Internal::Type::ArrayOf[union: -> { Anthropic::Beta::BetaMCPToolResultContentParam }]
         end
       end
     end

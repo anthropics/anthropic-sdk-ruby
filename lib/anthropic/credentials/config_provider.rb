@@ -257,79 +257,31 @@ module Anthropic
 
       # Reads the credentials file. Re-reads on every call -- daemons rotate it.
       #
-      # On Unix, verifies the file is not group/world-readable. World-readable
-      # credentials files are refused outright; group-readable files log a
-      # warning but are accepted. The check is skipped on Windows where POSIX
-      # mode bits don't carry the same meaning.
-      #
       # @return [Hash] the parsed credentials
-      # @raise [Anthropic::Errors::ConfigurationError] on read or parse errors
+      # @raise [Anthropic::Errors::ConfigurationError] if the file is missing, can
+      #   be accessed by other users, or can't be read or parsed
       def read_credentials
-        validate_credentials_permissions!
-
-        raw = @credentials_path.read
-        JSON.parse(raw, symbolize_names: true)
-      rescue Anthropic::Errors::ConfigurationError
-        raise
-      rescue JSON::ParserError => e
-        raise Anthropic::Errors::ConfigurationError,
-              "Credentials file at #{@credentials_path} is not valid JSON: #{e.message}"
-      rescue StandardError => e
-        raise Anthropic::Errors::ConfigurationError,
-              "Credentials file at #{@credentials_path} could not be read: #{e.message}"
-      end
-
-      # Verifies the credentials file exists, is not a symlink, and has
-      # sufficiently restrictive POSIX permissions.
-      #
-      # @return [void]
-      # @raise [Anthropic::Errors::ConfigurationError] if the file is missing,
-      #   a symlink, or world-readable
-      def validate_credentials_permissions!
-        begin
-          lstat = File.lstat(@credentials_path)
-        rescue Errno::ENOENT
+        trusted = Anthropic::Internal::SecureFS::TrustedPath.trust(@credentials_path)
+        raw = Anthropic::Internal::SecureFS.read_secret_file(trusted)
+        if raw.nil?
           raise Anthropic::Errors::ConfigurationError,
                 "Credentials file not found at #{@credentials_path}."
-        rescue SystemCallError => e
-          raise Anthropic::Errors::ConfigurationError,
-                "Credentials file at #{@credentials_path} could not be accessed: #{e.message}"
         end
 
-        return if windows?
-
-        if lstat.symlink?
-          raise Anthropic::Errors::ConfigurationError,
-                "Credentials file at #{@credentials_path} is a symlink; refusing to follow " \
-                "(move the real file into place to keep secret material on the expected filesystem)."
-        end
-
-        mode = lstat.mode & 0o777
-        if mode.anybits?(0o004)
-          raise Anthropic::Errors::ConfigurationError,
-                "Credentials file at #{@credentials_path} is world-readable " \
-                "(mode 0#{mode.to_s(8)}); run `chmod 600 #{@credentials_path}` before retrying."
-        end
-
-        return if mode.nobits?(0o070)
-
-        warn(
-          "[anthropic-ruby] Credentials file at #{@credentials_path} is group-readable " \
-          "(mode 0#{mode.to_s(8)}); consider `chmod 600 #{@credentials_path}`."
-        )
-      end
-
-      # @return [Boolean] true if running on Windows
-      def windows?
-        Anthropic::Internal::Util.os == "Windows"
+        JSON.parse(raw, symbolize_names: true)
+      rescue Anthropic::Internal::SecureFS::Error => e
+        raise Anthropic::Errors::ConfigurationError, "Credentials file could not be read: #{e.message}"
+      rescue JSON::ParserError
+        # The parse error quotes the file.
+        raise Anthropic::Errors::ConfigurationError,
+              "Credentials file at #{@credentials_path} is not valid JSON.",
+              cause: nil
       end
 
       # Reads the credentials file if it exists.
       #
-      # @return [Hash, nil] the parsed credentials, or +nil+ if not found
+      # @return [Hash, nil] the parsed credentials, or +nil+ if they can't be read
       def read_credentials_if_exists
-        return nil unless @credentials_path&.exist?
-
         read_credentials
       rescue Anthropic::Errors::ConfigurationError
         nil
@@ -340,27 +292,8 @@ module Anthropic
       # @param data [Hash] the data to write
       # @return [void]
       def write_credentials(data)
-        temp_path = nil
-        parent = @credentials_path.parent
-        parent.mkpath
-        parent.chmod(0o700)
-
-        temp_path = @credentials_path.dirname.join(".#{@credentials_path.basename}.tmp#{SecureRandom.hex(8)}")
-
-        File.open(temp_path, "w", 0o600) do |f|
-          f.write(JSON.pretty_generate(data))
-          f.fsync
-        end
-
-        File.rename(temp_path, @credentials_path)
-      ensure
-        unless temp_path.nil?
-          begin
-            File.unlink(temp_path)
-          rescue StandardError
-            # best-effort cleanup; the temp file may already be gone (successful rename or concurrent unlink)
-          end
-        end
+        trusted = Anthropic::Internal::SecureFS::TrustedPath.trust(@credentials_path)
+        Anthropic::Internal::SecureFS.write_secret_file(trusted, JSON.pretty_generate(data))
       end
 
       # Coerces an expires_at value to an Integer.

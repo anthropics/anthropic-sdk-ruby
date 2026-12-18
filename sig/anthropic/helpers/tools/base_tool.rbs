@@ -1,0 +1,8 @@
+module Anthropic
+  module Helpers
+    module Tools
+      class BaseTool
+      end
+    end
+  end
+end

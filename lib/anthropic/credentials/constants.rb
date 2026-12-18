@@ -85,19 +85,16 @@ module Anthropic
       #
       # @return [Pathname] the config directory path
       def config_dir
-        return Pathname.new(ENV[ENV_CONFIG_DIR]) if env_present?(ENV_CONFIG_DIR)
-
-        if RUBY_PLATFORM =~ /mswin|mingw|cygwin/ && env_present?("APPDATA")
-          return Pathname.new(ENV["APPDATA"]).join("Anthropic")
-        end
-
-        begin
-          home = Dir.home
-          return Pathname.new(home).join(".config", "anthropic") unless home.empty?
-        rescue ArgumentError
-          # Dir.home raises when HOME is unset. Fall through to the error below.
-        end
-
+        dir =
+          if env_present?(ENV_CONFIG_DIR)
+            ENV[ENV_CONFIG_DIR]
+          elsif RUBY_PLATFORM =~ /mswin|mingw|cygwin/ && env_present?("APPDATA")
+            File.join(ENV["APPDATA"], "Anthropic")
+          else
+            File.join(Anthropic::Internal::SecureFS::TrustedPath.home.value, ".config", "anthropic")
+          end
+        Pathname.new(dir)
+      rescue Anthropic::Internal::SecureFS::Error
         raise Anthropic::Errors::ConfigurationError,
               "Cannot determine config directory: neither #{ENV_CONFIG_DIR}, APPDATA, nor HOME is set"
       end
@@ -105,13 +102,16 @@ module Anthropic
       # Reads the active config pointer file.
       #
       # @return [String, nil] the profile name from the pointer file, or +nil+ if
-      #   the file doesn't exist or is empty
+      #   the file doesn't exist, can't be read or is empty
+      # @raise [Anthropic::Errors::ConfigurationError] if other users can change the file
       def read_active_config_pointer
-        path = config_dir.join("active_config")
-        content = path.read.strip
-        content.empty? ? nil : content
-      rescue Errno::ENOENT, Errno::EACCES
-        nil
+        path = Anthropic::Internal::SecureFS::TrustedPath.trust(config_dir.join("active_config"))
+        content = Anthropic::Internal::SecureFS.read_config_file(path)&.force_encoding(Encoding::UTF_8)&.strip
+        content unless content.to_s.empty?
+      rescue Anthropic::Internal::SecureFS::Error => e
+        return unless e.code == :insecure_permissions
+
+        raise Anthropic::Errors::ConfigurationError, "Config file could not be read: #{e.message}"
       end
 
       # Returns the active profile name.
@@ -142,18 +142,24 @@ module Anthropic
 
       # Checks if the active profile has a config file.
       #
-      # @return [Boolean] true if the config file exists
+      # @return [Boolean] true if the config file can be read, or is refused
       def active_profile_config?
-        config_file_path(active_profile).file?
+        path = Anthropic::Config.config_file_path(active_profile)
+        trusted = Anthropic::Internal::SecureFS::TrustedPath.trust(path)
+        !Anthropic::Internal::SecureFS.read_config_file(trusted).nil?
+      rescue Anthropic::Internal::SecureFS::Error => e
+        e.code == :insecure_permissions
       rescue StandardError
         false
       end
 
       # Checks if there's an explicit active_config pointer file.
       #
-      # @return [Boolean] true if the pointer file exists and is non-empty
+      # @return [Boolean] true if the pointer file exists and is non-empty, or is refused
       def explicit_active_config?
         !read_active_config_pointer.nil?
+      rescue Anthropic::Errors::ConfigurationError => e
+        e.cause.code == :insecure_permissions
       end
 
       # Resolves an identity token file path.
@@ -161,10 +167,8 @@ module Anthropic
       # @param path [String, nil] explicit path, or +nil+ to use environment variable
       # @return [Pathname, nil] the resolved path, or +nil+ if not available
       def resolve_identity_token_path(path = nil)
-        return Pathname.new(path) if path
-        return Pathname.new(ENV[ENV_IDENTITY_TOKEN_FILE]) if env_present?(ENV_IDENTITY_TOKEN_FILE)
-
-        nil
+        path ||= ENV[ENV_IDENTITY_TOKEN_FILE] if env_present?(ENV_IDENTITY_TOKEN_FILE)
+        Pathname.new(path) if path
       end
 
       # Checks if auto-discoverable credentials are available.

@@ -23,6 +23,15 @@ module Anthropic
         end
         attr_writer :chat_metrics
 
+        # Number of the user's requests to Claude models that ran under a tag, across all
+        # products. A request in a project counts if the project has a tag. Any other
+        # request counts if its chat or session has one. A recent day's count can still
+        # grow. Null if tags aren't available to the organization, the date range is over
+        # 31 days, rows are grouped, the request filters by `rbac_group_id` or
+        # `project_id`, or the counts can't be read.
+        sig { returns(T.nilable(Integer)) }
+        attr_accessor :claude_apps_tagged_request_count
+
         # Claude Code activity metrics for a single user on a given day.
         sig { returns(Anthropic::Organization::AnalyticsClaudeCodeMetrics) }
         attr_reader :claude_code_metrics
@@ -34,6 +43,28 @@ module Anthropic
           ).void
         end
         attr_writer :claude_code_metrics
+
+        # Number of completed connector file downloads by the user, into any product. File
+        # content that a connector takes or returns inside a tool call does not count,
+        # which leaves out the Google Drive, Gmail and Microsoft 365 connectors. A
+        # transfer on a day when the user had no other activity is not reported. Null if
+        # the organization has a customer-managed encryption key, on a row filtered by
+        # project, when no covered day was measured, and when the value cannot be read for
+        # the request. Counted from 2026-12-14; a date range that starts earlier covers
+        # only the days since.
+        sig { returns(T.nilable(Integer)) }
+        attr_accessor :connector_file_download_count
+
+        # Number of completed connector file uploads by the user, from any product. File
+        # content that a connector takes or returns inside a tool call does not count,
+        # which leaves out the Google Drive, Gmail and Microsoft 365 connectors. A
+        # transfer on a day when the user had no other activity is not reported. Null if
+        # the organization has a customer-managed encryption key, on a row filtered by
+        # project, when no covered day was measured, and when the value cannot be read for
+        # the request. Counted from 2026-12-14; a date range that starts earlier covers
+        # only the days since.
+        sig { returns(T.nilable(Integer)) }
+        attr_accessor :connector_file_upload_count
 
         # Cowork activity metrics for a single user on a given day.
         sig { returns(Anthropic::Organization::AnalyticsCoworkMetrics) }
@@ -176,8 +207,11 @@ module Anthropic
         sig do
           params(
             chat_metrics: Anthropic::Organization::AnalyticsChatMetrics::OrHash,
+            claude_apps_tagged_request_count: T.nilable(Integer),
             claude_code_metrics:
               Anthropic::Organization::AnalyticsClaudeCodeMetrics::OrHash,
+            connector_file_download_count: T.nilable(Integer),
+            connector_file_upload_count: T.nilable(Integer),
             cowork_metrics:
               Anthropic::Organization::AnalyticsCoworkMetrics::OrHash,
             design_metrics:
@@ -205,8 +239,33 @@ module Anthropic
         def self.new(
           # Claude.ai activity metrics for a single user on a given day.
           chat_metrics:,
+          # Number of the user's requests to Claude models that ran under a tag, across all
+          # products. A request in a project counts if the project has a tag. Any other
+          # request counts if its chat or session has one. A recent day's count can still
+          # grow. Null if tags aren't available to the organization, the date range is over
+          # 31 days, rows are grouped, the request filters by `rbac_group_id` or
+          # `project_id`, or the counts can't be read.
+          claude_apps_tagged_request_count:,
           # Claude Code activity metrics for a single user on a given day.
           claude_code_metrics:,
+          # Number of completed connector file downloads by the user, into any product. File
+          # content that a connector takes or returns inside a tool call does not count,
+          # which leaves out the Google Drive, Gmail and Microsoft 365 connectors. A
+          # transfer on a day when the user had no other activity is not reported. Null if
+          # the organization has a customer-managed encryption key, on a row filtered by
+          # project, when no covered day was measured, and when the value cannot be read for
+          # the request. Counted from 2026-12-14; a date range that starts earlier covers
+          # only the days since.
+          connector_file_download_count:,
+          # Number of completed connector file uploads by the user, from any product. File
+          # content that a connector takes or returns inside a tool call does not count,
+          # which leaves out the Google Drive, Gmail and Microsoft 365 connectors. A
+          # transfer on a day when the user had no other activity is not reported. Null if
+          # the organization has a customer-managed encryption key, on a row filtered by
+          # project, when no covered day was measured, and when the value cannot be read for
+          # the request. Counted from 2026-12-14; a date range that starts earlier covers
+          # only the days since.
+          connector_file_upload_count:,
           # Cowork activity metrics for a single user on a given day.
           cowork_metrics:,
           # Claude Design activity metrics for a single user on a given day.
@@ -260,8 +319,11 @@ module Anthropic
           override.returns(
             {
               chat_metrics: Anthropic::Organization::AnalyticsChatMetrics,
+              claude_apps_tagged_request_count: T.nilable(Integer),
               claude_code_metrics:
                 Anthropic::Organization::AnalyticsClaudeCodeMetrics,
+              connector_file_download_count: T.nilable(Integer),
+              connector_file_upload_count: T.nilable(Integer),
               cowork_metrics: Anthropic::Organization::AnalyticsCoworkMetrics,
               design_metrics: Anthropic::Organization::AnalyticsDesignMetrics,
               distinct_user_count: T.nilable(Integer),

@@ -1,5 +1,8 @@
 # yaml-language-server: $schema=https://www.rubyschema.org/rubocop.json
 ---
+require:
+  - ./lint/cop/raw_calls.rb
+
 # Explicitly disable pending cops for now. This is the default behaviour but
 # this avoids a large warning every time we run it.
 # Stop RuboCop nagging about rubocop-rake.
@@ -160,6 +163,21 @@ Naming/PredicatePrefix:
 
 Naming/VariableNumber:
   Enabled: false
+
+# Only these files reach the file system themselves.
+SecureFS/RawFileSystem:
+  Exclude:
+    - lib/anthropic/internal/secure_fs.rb
+    - lib/anthropic/internal/secure_process.rb
+  Include:
+    - "lib/**/*.rb"
+
+# Only these files start and signal processes themselves.
+SecureProcess/RawProcess:
+  Exclude:
+    - lib/anthropic/internal/secure_process.rb
+  Include:
+    - "lib/**/*.rb"
 
 # Nothing wrong with inline private methods.
 Style/AccessModifierDeclarations:

@@ -1,0 +1,160 @@
+module Anthropic
+  module Internal
+    module SecureFS
+      class Error < StandardError
+        attr_reader code: Symbol
+
+        attr_reader path: String
+
+        attr_reader errno: String?
+      end
+
+      class TrustedPath
+        def self.trust: (Pathname | String path) -> TrustedPath
+
+        def self.from_env: (String variable) -> TrustedPath?
+
+        def self.home: -> TrustedPath
+
+        def child: (String name) -> TrustedPath
+
+        attr_reader value: String
+      end
+
+      class Stat < Data
+        attr_reader kind: Symbol
+
+        attr_reader size: Integer
+
+        attr_reader mtime_ns: Integer
+
+        attr_reader ctime_ns: Integer
+
+        attr_reader executable: bool
+      end
+
+      class Entry < Data
+        attr_reader path: String
+
+        attr_reader kind: Symbol
+
+        attr_reader size: Integer
+
+        attr_reader mtime_ns: Integer
+
+        attr_reader ctime_ns: Integer
+
+        attr_reader executable: bool
+      end
+
+      class Stream < Data
+        def self.new: (
+          stream: Enumerable[String],
+          max_bytes: Integer?
+        ) -> instance
+      end
+
+      class TreeDir < Data
+        def self.new: (path: String) -> instance
+      end
+
+      class TreeFile < Data
+        def self.new: (
+          path: String,
+          executable: bool,
+          content: String
+        ) -> instance
+      end
+
+      class Root
+        def self.at: (TrustedPath dir, replaced_files: Symbol) -> Root
+
+        def self.ensure: (TrustedPath dir, replaced_files: Symbol) -> Root
+
+        def self.locate: (
+          ::Array[TrustedPath] dirs,
+          String path,
+          replaced_files: Symbol
+        ) -> [Root, String]
+
+        def read: (String path, max_bytes: Integer?) -> String?
+
+        def read_stream: (
+          String path
+        ) {
+          (Integer size, Enumerator[String] chunks) -> top
+        } -> top
+
+        def stat: (String path) -> Stat?
+
+        def walk: (
+          String path,
+          if_unlistable: Symbol,
+          max_entries: Integer?,
+          max_depth: Integer?
+        ) {
+          (Entry entry) -> top
+        } -> void
+
+        def write: (
+          String path,
+          String | Stream data,
+          if_exists: Symbol
+        ) -> void
+
+        def remove: (String path) -> void
+
+        def remove_tree: (String path) -> void
+
+        def rename: (String from, String to) -> void
+
+        def write_tree: (
+          String name,
+          Enumerable[TreeDir | TreeFile] entries,
+          max_entries: Integer?,
+          max_total_bytes: Integer?
+        ) -> OwnedRoot
+
+        def ensure_root: (String name) -> Root
+
+        def create_root: (String name) -> OwnedRoot
+
+        def with_read_only: (::Array[TrustedPath] dirs) -> Root
+
+        def path_for_subprocess: (String path) -> SubprocessPath
+      end
+
+      class OwnedRoot < Root
+        def destroy: -> void
+      end
+
+      class SubprocessPath
+        attr_reader value: String
+      end
+
+      def self.read_secret_file: (TrustedPath path) -> String?
+
+      def self.read_config_file: (TrustedPath path) -> String?
+
+      def self.read_unchecked_file: (TrustedPath path) -> String?
+
+      def self.write_secret_file: (TrustedPath path, String data) -> void
+
+      def self.open_upload_file: (TrustedPath path) -> File
+
+      def self.write_download_file: (
+        TrustedPath path,
+        Enumerable[String] data,
+        if_exists: Symbol
+      ) -> void
+
+      def self.resolve_trusted: (String path) -> ::Array[String]
+
+      def self.inside_any: (
+        ::Array[TrustedPath] dirs
+      ) -> (^(String resolved) -> bool)
+
+      def self.fold_name: (String name, bool windows) -> String
+    end
+  end
+end

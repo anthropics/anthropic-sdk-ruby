@@ -3,6 +3,7 @@
 module Anthropic
   module Models
     module Beta
+      # @deprecated This event is never sent, and nothing replaces it.
       class BetaWebhookSessionPendingEventData < Anthropic::Internal::Type::BaseModel
         # @!attribute id
         #   @deprecated Use the field named for the event's resource instead, such as `session_id` on a

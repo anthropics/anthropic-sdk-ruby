@@ -210,61 +210,6 @@ module Anthropic
           :"experimental-claude-tag-2026-10-21",
           Anthropic::AnthropicBeta::TaggedSymbol
         )
-      # @deprecated This value is no longer needed. Remove it from your requests.
-      MESSAGE_BATCHES_2024_09_24 =
-        T.let(
-          :"message-batches-2024-09-24",
-          Anthropic::AnthropicBeta::TaggedSymbol
-        )
-      # @deprecated This value is no longer needed. Remove it from your requests.
-      PROMPT_CACHING_2024_07_31 =
-        T.let(
-          :"prompt-caching-2024-07-31",
-          Anthropic::AnthropicBeta::TaggedSymbol
-        )
-      # @deprecated This value is no longer needed. Remove it from your requests.
-      PDFS_2024_09_25 =
-        T.let(:"pdfs-2024-09-25", Anthropic::AnthropicBeta::TaggedSymbol)
-      # @deprecated This value is no longer needed. Remove it from your requests.
-      TOKEN_COUNTING_2024_11_01 =
-        T.let(
-          :"token-counting-2024-11-01",
-          Anthropic::AnthropicBeta::TaggedSymbol
-        )
-      # @deprecated This value is no longer needed. Remove it from your requests.
-      TOKEN_EFFICIENT_TOOLS_2025_02_19 =
-        T.let(
-          :"token-efficient-tools-2025-02-19",
-          Anthropic::AnthropicBeta::TaggedSymbol
-        )
-      # @deprecated Sending this value selects the beta response shapes. Removing it moves you to
-      # the current shapes, so follow the migration steps:
-      # https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-      FILES_API_2025_04_14 =
-        T.let(:"files-api-2025-04-14", Anthropic::AnthropicBeta::TaggedSymbol)
-      # @deprecated This value is no longer needed. Remove it from your requests.
-      EXTENDED_CACHE_TTL_2025_04_11 =
-        T.let(
-          :"extended-cache-ttl-2025-04-11",
-          Anthropic::AnthropicBeta::TaggedSymbol
-        )
-      # @deprecated Sending this value selects the beta response shapes. Removing it moves you to
-      # the current shapes, so follow the migration steps:
-      # https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-      SKILLS_2025_10_02 =
-        T.let(:"skills-2025-10-02", Anthropic::AnthropicBeta::TaggedSymbol)
-      # @deprecated This value is no longer needed. Remove it from your requests.
-      CACHE_DIAGNOSIS_2026_04_07 =
-        T.let(
-          :"cache-diagnosis-2026-04-07",
-          Anthropic::AnthropicBeta::TaggedSymbol
-        )
-      # @deprecated This value is no longer needed. Remove it from your requests.
-      CE_USER_MANAGEMENT_2026_07_13 =
-        T.let(
-          :"ce-user-management-2026-07-13",
-          Anthropic::AnthropicBeta::TaggedSymbol
-        )
       ADMIN_IP_ALLOWLIST_2026_10_22 =
         T.let(
           :"admin-ip-allowlist-2026-10-22",
@@ -292,6 +237,8 @@ module Anthropic
           :"google-managed-data-controls-2026-09-01",
           Anthropic::AnthropicBeta::TaggedSymbol
         )
+      MCP_CLIENT_2026_11_21 =
+        T.let(:"mcp-client-2026-11-21", Anthropic::AnthropicBeta::TaggedSymbol)
       PLATFORM_EFS_ATTESTATION_2026_11_05 =
         T.let(
           :"platform-efs-attestation-2026-11-05",

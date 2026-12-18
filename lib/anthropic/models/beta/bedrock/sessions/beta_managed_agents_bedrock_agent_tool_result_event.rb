@@ -47,7 +47,10 @@ module Anthropic
             required :type, const: :"agent.tool_result"
 
             # @!method initialize(id:, content:, is_error:, processed_at:, tool_use_id:, type: :"agent.tool_result")
-            #   Event representing the result of an agent tool execution.
+            #   The result of a tool call that the service ran or ended itself, such as a memory
+            #   tool call, or a built-in tool call that was interrupted or denied. A call that
+            #   goes to the sandbox normally gets a `user.tool_result` event instead, even when
+            #   the sandbox does not start or stops answering. Clients cannot send either event.
             #
             #   @param id [String] Unique identifier for this event.
             #

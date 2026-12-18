@@ -27,9 +27,9 @@ module Anthropic
         #   `tools`. Under the `inline-tools-2026-09-15` beta it may instead be a reference
         #   to a tool defined earlier in `messages`, or a `tool_definition` object that
         #   carries an inline tool definition in `definition` (the same object a `tools`
-        #   entry holds). An `mcp_toolset` definition also requires the
-        #   `mcp-client-2026-09-15` beta. The tool is offered to the model from this point
-        #   in the conversation onward.
+        #   entry holds). An `mcp_toolset` definition also requires `mcp-client-2026-09-15`
+        #   or a later MCP beta. The tool is offered to the model from this point in the
+        #   conversation onward.
         #
         #   @param tool [Anthropic::Models::Beta::BetaToolChangeToolReference, Anthropic::Models::Beta::BetaToolChangeMCPToolReference, Anthropic::Models::Beta::BetaToolChangeMCPToolsetReference, Anthropic::Models::Beta::BetaToolChangeToolDefinitionParam]
         #
@@ -59,7 +59,7 @@ module Anthropic
 
           # A tool defined by value: `definition` is a `tools` entry (any kind
           # `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-          # also requires the `mcp-client-2026-09-15` beta.
+          # also requires `mcp-client-2026-09-15` or a later MCP beta.
           variant :tool_definition, -> { Anthropic::Beta::BetaToolChangeToolDefinitionParam }
 
           module Type

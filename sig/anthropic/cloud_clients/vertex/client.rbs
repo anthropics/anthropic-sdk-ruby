@@ -1,0 +1,61 @@
+module Anthropic
+  module Helpers
+    module Vertex
+      class Client < Anthropic::Client
+        attr_reader region: String
+
+        attr_reader project_id: String
+
+        attr_reader messages: Anthropic::Resources::Messages
+
+        attr_reader beta: Anthropic::Resources::Beta
+
+        private def resolve_default_credentials?: -> bool
+
+        def message_threads?: -> bool
+
+        def files: -> bot
+
+        def skills: -> bot
+
+        def user_profiles: -> bot
+
+        private def build_request: (
+          Anthropic::Internal::Transport::BaseClient::request_components req,
+          Anthropic::request_options opts
+        ) -> Anthropic::Internal::Transport::BaseClient::request_input
+
+        private def provider_middleware: -> Anthropic::Middleware::entry
+
+        private def adapt_request: (
+          Anthropic::APIRequest req
+        ) -> Anthropic::APIRequest
+
+        private def apply_google_auth: (
+          Anthropic::APIRequest req
+        ) -> Anthropic::APIRequest
+
+        private def rewrite_path: (
+          URI::Generic url,
+          Regexp pattern,
+          String replacement
+        ) -> URI::Generic
+
+        def initialize: (
+          ?region: String?,
+          ?project_id: String?,
+          ?base_url: String?,
+          ?webhook_key: String?,
+          ?proxy: (String | URI::Generic)?,
+          ?max_retries: Integer,
+          ?timeout: Float?,
+          ?stream_idle_timeout: Float?,
+          ?middleware: Anthropic::Middleware::entry_or_array?,
+          ?open_telemetry: Anthropic::Internal::Tracing::client_option?,
+          ?initial_retry_delay: Float,
+          ?max_retry_delay: Float
+        ) -> void
+      end
+    end
+  end
+end

@@ -11,9 +11,10 @@ module Anthropic
     #   object (discriminated by its +type+ field), plus top-level
     #   +organization_id+, +workspace_id+, and +base_url+. The +authentication+
     #   object may contain a +credentials_path+ field overriding the credentials
-    #   file location.
+    #   file location. Refused if other users can change it.
     # * +credentials/<profile>.json+ -- secret (0600). Holds +access_token+,
     #   +expires_at+, and (for +user_oauth+ with a +client_id+) +refresh_token+.
+    #   Refused if other users can access it.
     #
     # Dispatches on the +authentication.type+ discriminator:
     #
@@ -57,15 +58,17 @@ module Anthropic
         return @config if @config
 
         begin
-          raw = @config_path.read
-        rescue Errno::ENOENT
+          trusted = Anthropic::Internal::SecureFS::TrustedPath.trust(@config_path)
+          raw = Anthropic::Internal::SecureFS.read_config_file(trusted)
+        rescue Anthropic::Internal::SecureFS::Error => e
+          raise Anthropic::Errors::ConfigurationError, "Config file could not be read: #{e.message}"
+        end
+
+        if raw.nil?
           raise Anthropic::Errors::ConfigurationError,
                 "Config file not found at #{@config_path} (profile #{@profile.inspect}). " \
                 "Set #{ENV_PROFILE} to select a different profile, or set #{ENV_CONFIG_DIR} " \
                 "to relocate the config directory."
-        rescue StandardError => e
-          raise Anthropic::Errors::ConfigurationError,
-                "Config file at #{@config_path} could not be read: #{e.message}"
         end
 
         begin
@@ -95,9 +98,9 @@ module Anthropic
 
         override = auth[:credentials_path]
         @credentials_path = if override
-          Pathname.new(override.to_s).expand_path
+          File.expand_path(override.to_s)
         else
-          credentials_file_path(@profile)
+          credentials_file_path(@profile).to_s
         end
 
         @config = config

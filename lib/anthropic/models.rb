@@ -156,6 +156,11 @@ module Anthropic
 
   BetaNotFoundErrorObject = Anthropic::Models::BetaNotFoundErrorObject
 
+  BetaOrganizationMCPServersDisabledError = Anthropic::Models::BetaOrganizationMCPServersDisabledError
+
+  BetaOrganizationMCPServersDisabledErrorDetails =
+    Anthropic::Models::BetaOrganizationMCPServersDisabledErrorDetails
+
   BetaOrganizationNotEnrolledInBetaError = Anthropic::Models::BetaOrganizationNotEnrolledInBetaError
 
   BetaOrganizationNotEnrolledInBetaErrorDetails =
@@ -847,6 +852,10 @@ module Anthropic
 
   OrganizationInfo = Anthropic::Models::OrganizationInfo
 
+  OrganizationMediaURLsDisabledError = Anthropic::Models::OrganizationMediaURLsDisabledError
+
+  OrganizationMediaURLsDisabledErrorDetails = Anthropic::Models::OrganizationMediaURLsDisabledErrorDetails
+
   OrganizationOnHoldError = Anthropic::Models::OrganizationOnHoldError
 
   OrganizationOnHoldErrorDetails = Anthropic::Models::OrganizationOnHoldErrorDetails
@@ -939,6 +948,11 @@ module Anthropic
   SandboxEgressRestrictedError = Anthropic::Models::SandboxEgressRestrictedError
 
   SandboxEgressRestrictedErrorDetails = Anthropic::Models::SandboxEgressRestrictedErrorDetails
+
+  SchemaCompilationRateLimitExceededError = Anthropic::Models::SchemaCompilationRateLimitExceededError
+
+  SchemaCompilationRateLimitExceededErrorDetails =
+    Anthropic::Models::SchemaCompilationRateLimitExceededErrorDetails
 
   SearchResultBlockParam = Anthropic::Models::SearchResultBlockParam
 

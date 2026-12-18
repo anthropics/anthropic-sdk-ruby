@@ -40,7 +40,8 @@ module Anthropic
       #          or whatever +active_config+ points at). Errors at this step
       #          are swallowed and the chain falls through -- a corrupt
       #          unselected profile shouldn't break an otherwise-explicit
-      #          api_key= path.
+      #          api_key= path. Only a file that other users can change
+      #          raises, because passing it over would also drop its base_url.
       #
       # Returns +nil+ when nothing matches -- the client will fall back to
       # its normal "no auth configured" error.
@@ -81,21 +82,17 @@ module Anthropic
         federation_result = build_federation_result(base_url: base_url)
         return federation_result if federation_result
 
-        # Step 5 -- fallback active profile from disk. Errors are swallowed and
-        # the chain falls through because the user didn't explicitly select
-        # this profile; a corrupt auto-discovered config shouldn't break
-        # construction.
-        #
-        # Resolve the profile once and pass it explicitly: active_profile
-        # reads the active_config pointer file, and handing the result to
-        # CredentialsFile.new avoids a second read inside its constructor.
+        # Step 5 -- fallback active profile from disk.
         profile = Credentials.active_profile
-        if Credentials.config_file_path(profile).file?
+        if Credentials.active_profile_config?
           creds_file = CredentialsFile.new(profile)
           creds_file.bind_base_url(base_url)
           begin
             extra_headers = creds_file.extra_headers
-          rescue Anthropic::Errors::Error
+          rescue Anthropic::Errors::Error => e
+            refused = e.cause.is_a?(Anthropic::Internal::SecureFS::Error) && e.cause.code == :insecure_permissions
+            raise if refused
+
             return nil
           end
           return CredentialResult.new(

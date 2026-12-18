@@ -33,6 +33,7 @@ module Anthropic
       | Anthropic::LinkedOrganizationBillingUnavailableErrorDetails
       | Anthropic::LinkedOrganizationSpendLimitReachedErrorDetails
       | Anthropic::LinkedBillingRequiredErrorDetails
+      | Anthropic::OrganizationMediaURLsDisabledErrorDetails
       | Anthropic::UserProfileBillingNotAuthorizedErrorDetails
       | Anthropic::UserProfileNotBillableErrorDetails
       | Anthropic::ThreadNotFoundErrorDetails
@@ -41,6 +42,7 @@ module Anthropic
       | Anthropic::ContractSpendLimitReachedErrorDetails
       | Anthropic::EnforcedSpendLimitReachedErrorDetails
       | Anthropic::RampLimitExceededErrorDetails
+      | Anthropic::SchemaCompilationRateLimitExceededErrorDetails
       | Anthropic::CMEKKeyUnreachableErrorDetails
       | Anthropic::StorageNotReadyErrorDetails
       | Anthropic::CompactionUnavailableErrorDetails
@@ -88,6 +90,7 @@ module Anthropic
       | Anthropic::Organization::ScanFailedErrorDetails
       | Anthropic::Organization::ScanPendingErrorDetails
       | Anthropic::BetaMCPServerNameInvalidErrorDetails
+      | Anthropic::BetaOrganizationMCPServersDisabledErrorDetails
       | Anthropic::Beta::BetaEnvironmentCreateDisabledErrorDetails
       | Anthropic::Beta::BetaEnvironmentArchivedErrorDetails
       | Anthropic::Beta::BetaInvalidConfigTypeChangeErrorDetails
@@ -227,6 +230,7 @@ module Anthropic
         | :linked_organization_billing_unavailable
         | :linked_organization_spend_limit_reached
         | :linked_billing_required
+        | :organization_media_urls_disabled
         | :user_profile_billing_not_authorized
         | :user_profile_not_billable
         | :thread_not_found
@@ -235,6 +239,7 @@ module Anthropic
         | :contract_spend_limit_reached
         | :enforced_spend_limit_reached
         | :ramp_limit_exceeded
+        | :schema_compilation_rate_limit_exceeded
         | :cmek_key_unreachable
         | :storage_not_ready
         | :compaction_unavailable
@@ -282,6 +287,7 @@ module Anthropic
         | :scan_failed
         | :scan_pending
         | :mcp_server_name_invalid
+        | :organization_mcp_servers_disabled
         | :environment_create_disabled
         | :environment_archived
         | :invalid_config_type_change
@@ -420,6 +426,7 @@ module Anthropic
         LINKED_ORGANIZATION_BILLING_UNAVAILABLE: :linked_organization_billing_unavailable
         LINKED_ORGANIZATION_SPEND_LIMIT_REACHED: :linked_organization_spend_limit_reached
         LINKED_BILLING_REQUIRED: :linked_billing_required
+        ORGANIZATION_MEDIA_URLS_DISABLED: :organization_media_urls_disabled
         USER_PROFILE_BILLING_NOT_AUTHORIZED: :user_profile_billing_not_authorized
         USER_PROFILE_NOT_BILLABLE: :user_profile_not_billable
         THREAD_NOT_FOUND: :thread_not_found
@@ -428,6 +435,7 @@ module Anthropic
         CONTRACT_SPEND_LIMIT_REACHED: :contract_spend_limit_reached
         ENFORCED_SPEND_LIMIT_REACHED: :enforced_spend_limit_reached
         RAMP_LIMIT_EXCEEDED: :ramp_limit_exceeded
+        SCHEMA_COMPILATION_RATE_LIMIT_EXCEEDED: :schema_compilation_rate_limit_exceeded
         CMEK_KEY_UNREACHABLE: :cmek_key_unreachable
         STORAGE_NOT_READY: :storage_not_ready
         COMPACTION_UNAVAILABLE: :compaction_unavailable
@@ -475,6 +483,7 @@ module Anthropic
         SCAN_FAILED: :scan_failed
         SCAN_PENDING: :scan_pending
         MCP_SERVER_NAME_INVALID: :mcp_server_name_invalid
+        ORGANIZATION_MCP_SERVERS_DISABLED: :organization_mcp_servers_disabled
         ENVIRONMENT_CREATE_DISABLED: :environment_create_disabled
         ENVIRONMENT_ARCHIVED: :environment_archived
         INVALID_CONFIG_TYPE_CHANGE: :invalid_config_type_change
@@ -704,6 +713,10 @@ module Anthropic
           error_code: :linked_billing_required | "linked_billing_required"
         ) -> Anthropic::LinkedBillingRequiredErrorDetails
         | (
+          error_code: :organization_media_urls_disabled
+          | "organization_media_urls_disabled"
+        ) -> Anthropic::OrganizationMediaURLsDisabledErrorDetails
+        | (
           error_code: :user_profile_billing_not_authorized
           | "user_profile_billing_not_authorized"
         ) -> Anthropic::UserProfileBillingNotAuthorizedErrorDetails
@@ -732,6 +745,10 @@ module Anthropic
         | (
           error_code: :ramp_limit_exceeded | "ramp_limit_exceeded"
         ) -> Anthropic::RampLimitExceededErrorDetails
+        | (
+          error_code: :schema_compilation_rate_limit_exceeded
+          | "schema_compilation_rate_limit_exceeded"
+        ) -> Anthropic::SchemaCompilationRateLimitExceededErrorDetails
         | (
           error_code: :cmek_key_unreachable | "cmek_key_unreachable"
         ) -> Anthropic::CMEKKeyUnreachableErrorDetails
@@ -899,6 +916,10 @@ module Anthropic
         | (
           error_code: :mcp_server_name_invalid | "mcp_server_name_invalid"
         ) -> Anthropic::BetaMCPServerNameInvalidErrorDetails
+        | (
+          error_code: :organization_mcp_servers_disabled
+          | "organization_mcp_servers_disabled"
+        ) -> Anthropic::BetaOrganizationMCPServersDisabledErrorDetails
         | (
           error_code: :environment_create_disabled
           | "environment_create_disabled"

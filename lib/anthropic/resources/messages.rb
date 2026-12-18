@@ -94,6 +94,7 @@ module Anthropic
       # @raise [Anthropic::Models::LinkedOrganizationBillingUnavailableError]
       # @raise [Anthropic::Models::LinkedOrganizationSpendLimitReachedError]
       # @raise [Anthropic::Models::LinkedBillingRequiredError]
+      # @raise [Anthropic::Models::OrganizationMediaURLsDisabledError]
       # @raise [Anthropic::Models::UserProfileBillingNotAuthorizedError]
       # @raise [Anthropic::Models::UserProfileNotBillableError]
       # @raise [Anthropic::Models::ThreadNotFoundError]
@@ -102,6 +103,7 @@ module Anthropic
       # @raise [Anthropic::Models::ContractSpendLimitReachedError]
       # @raise [Anthropic::Models::EnforcedSpendLimitReachedError]
       # @raise [Anthropic::Models::RampLimitExceededError]
+      # @raise [Anthropic::Models::SchemaCompilationRateLimitExceededError]
       # @raise [Anthropic::Models::CMEKKeyUnreachableError]
       # @raise [Anthropic::Models::StorageNotReadyError]
       # @raise [Anthropic::Models::CompactionUnavailableError]
@@ -234,6 +236,7 @@ module Anthropic
       # @raise [Anthropic::Models::LinkedOrganizationBillingUnavailableError]
       # @raise [Anthropic::Models::LinkedOrganizationSpendLimitReachedError]
       # @raise [Anthropic::Models::LinkedBillingRequiredError]
+      # @raise [Anthropic::Models::OrganizationMediaURLsDisabledError]
       # @raise [Anthropic::Models::UserProfileBillingNotAuthorizedError]
       # @raise [Anthropic::Models::UserProfileNotBillableError]
       # @raise [Anthropic::Models::ThreadNotFoundError]
@@ -242,6 +245,7 @@ module Anthropic
       # @raise [Anthropic::Models::ContractSpendLimitReachedError]
       # @raise [Anthropic::Models::EnforcedSpendLimitReachedError]
       # @raise [Anthropic::Models::RampLimitExceededError]
+      # @raise [Anthropic::Models::SchemaCompilationRateLimitExceededError]
       # @raise [Anthropic::Models::CMEKKeyUnreachableError]
       # @raise [Anthropic::Models::StorageNotReadyError]
       # @raise [Anthropic::Models::CompactionUnavailableError]
@@ -330,6 +334,7 @@ module Anthropic
       # @raise [Anthropic::Models::RequestJSONValuesLimitExceededError]
       # @raise [Anthropic::Models::ToolNameConflictError]
       # @raise [Anthropic::Models::ToolReferenceUnresolvedError]
+      # @raise [Anthropic::Models::OrganizationMediaURLsDisabledError]
       # @raise [Anthropic::Models::RequestBodyTooLargeAfterDecodingError]
       # @raise [Anthropic::Models::EnforcedSpendLimitReachedError]
       # @raise [Anthropic::Models::CompactionUnavailableError]
@@ -353,8 +358,8 @@ module Anthropic
         )
       end
 
-      # Streams a message like `stream_raw` and returns a MessageStream, which
-      # accumulates the streamed events and parses tool inputs and structured output.
+      # Streams a message through a MessageStream, which accumulates the streamed events
+      # and parses tool inputs and structured output.
       #
       # Some parameter documentations has been truncated, see
       # {Anthropic::Models::MessageCreateParams} for more details.
@@ -431,6 +436,7 @@ module Anthropic
       # @raise [Anthropic::Models::LinkedOrganizationBillingUnavailableError]
       # @raise [Anthropic::Models::LinkedOrganizationSpendLimitReachedError]
       # @raise [Anthropic::Models::LinkedBillingRequiredError]
+      # @raise [Anthropic::Models::OrganizationMediaURLsDisabledError]
       # @raise [Anthropic::Models::UserProfileBillingNotAuthorizedError]
       # @raise [Anthropic::Models::UserProfileNotBillableError]
       # @raise [Anthropic::Models::ThreadNotFoundError]
@@ -439,6 +445,7 @@ module Anthropic
       # @raise [Anthropic::Models::ContractSpendLimitReachedError]
       # @raise [Anthropic::Models::EnforcedSpendLimitReachedError]
       # @raise [Anthropic::Models::RampLimitExceededError]
+      # @raise [Anthropic::Models::SchemaCompilationRateLimitExceededError]
       # @raise [Anthropic::Models::CMEKKeyUnreachableError]
       # @raise [Anthropic::Models::StorageNotReadyError]
       # @raise [Anthropic::Models::CompactionUnavailableError]

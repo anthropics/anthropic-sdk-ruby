@@ -113,6 +113,10 @@ module Anthropic
 
   class BetaNotFoundErrorObject = Anthropic::Models::BetaNotFoundErrorObject
 
+  class BetaOrganizationMCPServersDisabledError = Anthropic::Models::BetaOrganizationMCPServersDisabledError
+
+  class BetaOrganizationMCPServersDisabledErrorDetails = Anthropic::Models::BetaOrganizationMCPServersDisabledErrorDetails
+
   class BetaOrganizationNotEnrolledInBetaError = Anthropic::Models::BetaOrganizationNotEnrolledInBetaError
 
   class BetaOrganizationNotEnrolledInBetaErrorDetails = Anthropic::Models::BetaOrganizationNotEnrolledInBetaErrorDetails
@@ -801,6 +805,10 @@ module Anthropic
 
   class OrganizationInfo = Anthropic::Models::OrganizationInfo
 
+  class OrganizationMediaURLsDisabledError = Anthropic::Models::OrganizationMediaURLsDisabledError
+
+  class OrganizationMediaURLsDisabledErrorDetails = Anthropic::Models::OrganizationMediaURLsDisabledErrorDetails
+
   class OrganizationOnHoldError = Anthropic::Models::OrganizationOnHoldError
 
   class OrganizationOnHoldErrorDetails = Anthropic::Models::OrganizationOnHoldErrorDetails
@@ -892,6 +900,10 @@ module Anthropic
   class SandboxEgressRestrictedError = Anthropic::Models::SandboxEgressRestrictedError
 
   class SandboxEgressRestrictedErrorDetails = Anthropic::Models::SandboxEgressRestrictedErrorDetails
+
+  class SchemaCompilationRateLimitExceededError = Anthropic::Models::SchemaCompilationRateLimitExceededError
+
+  class SchemaCompilationRateLimitExceededErrorDetails = Anthropic::Models::SchemaCompilationRateLimitExceededErrorDetails
 
   class SearchResultBlockParam = Anthropic::Models::SearchResultBlockParam
 

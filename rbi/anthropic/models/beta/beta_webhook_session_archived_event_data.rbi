@@ -6,6 +6,7 @@ module Anthropic
       Beta::BetaWebhookSessionArchivedEventData
 
     module Beta
+      # @deprecated This event is never sent. Use `session.status_terminated` instead.
       class BetaWebhookSessionArchivedEventData < Anthropic::Internal::Type::BaseModel
         OrHash =
           T.type_alias do

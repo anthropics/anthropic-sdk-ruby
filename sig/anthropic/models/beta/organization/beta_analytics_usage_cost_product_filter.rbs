@@ -16,6 +16,7 @@ module Anthropic
           | :message_batches_api
           | :messages_api
           | :office_agent
+          | :science
 
         module BetaAnalyticsUsageCostProductFilter
           extend Anthropic::Internal::Type::Enum
@@ -33,6 +34,7 @@ module Anthropic
           MESSAGE_BATCHES_API: :message_batches_api
           MESSAGES_API: :messages_api
           OFFICE_AGENT: :office_agent
+          SCIENCE: :science
 
           def self?.values: -> ::Array[Anthropic::Models::Beta::Organization::beta_analytics_usage_cost_product_filter]
         end

@@ -68,7 +68,8 @@ module Anthropic::Test::PlatformClientEnv
             workspace_id: "wrkspc_fake_store_value",
             base_url: "https://store.example.com"
           }
-        )
+        ),
+        perm: 0o600
       )
       credentials_path = File.join(dir, "credentials", "default.json")
       File.write(

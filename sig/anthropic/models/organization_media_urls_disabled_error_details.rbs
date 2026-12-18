@@ -1,0 +1,14 @@
+module Anthropic
+  module Models
+    type organization_media_urls_disabled_error_details =
+      { error_code: :organization_media_urls_disabled }
+
+    class OrganizationMediaURLsDisabledErrorDetails < Anthropic::Internal::Type::BaseModel
+      attr_accessor error_code: :organization_media_urls_disabled
+
+      def initialize: (?error_code: :organization_media_urls_disabled) -> void
+
+      def to_hash: -> { error_code: :organization_media_urls_disabled }
+    end
+  end
+end

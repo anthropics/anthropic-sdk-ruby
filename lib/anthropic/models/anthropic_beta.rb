@@ -101,26 +101,6 @@ module Anthropic
 
       variant const: -> { Anthropic::Models::AnthropicBeta::EXPERIMENTAL_CLAUDE_TAG_2026_10_21 }
 
-      variant const: -> { Anthropic::Models::AnthropicBeta::MESSAGE_BATCHES_2024_09_24 }
-
-      variant const: -> { Anthropic::Models::AnthropicBeta::PROMPT_CACHING_2024_07_31 }
-
-      variant const: -> { Anthropic::Models::AnthropicBeta::PDFS_2024_09_25 }
-
-      variant const: -> { Anthropic::Models::AnthropicBeta::TOKEN_COUNTING_2024_11_01 }
-
-      variant const: -> { Anthropic::Models::AnthropicBeta::TOKEN_EFFICIENT_TOOLS_2025_02_19 }
-
-      variant const: -> { Anthropic::Models::AnthropicBeta::FILES_API_2025_04_14 }
-
-      variant const: -> { Anthropic::Models::AnthropicBeta::EXTENDED_CACHE_TTL_2025_04_11 }
-
-      variant const: -> { Anthropic::Models::AnthropicBeta::SKILLS_2025_10_02 }
-
-      variant const: -> { Anthropic::Models::AnthropicBeta::CACHE_DIAGNOSIS_2026_04_07 }
-
-      variant const: -> { Anthropic::Models::AnthropicBeta::CE_USER_MANAGEMENT_2026_07_13 }
-
       variant const: -> { Anthropic::Models::AnthropicBeta::ADMIN_IP_ALLOWLIST_2026_10_22 }
 
       variant const: -> { Anthropic::Models::AnthropicBeta::CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06 }
@@ -132,6 +112,8 @@ module Anthropic
       variant const: -> { Anthropic::Models::AnthropicBeta::EFS_2026_10_01 }
 
       variant const: -> { Anthropic::Models::AnthropicBeta::GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01 }
+
+      variant const: -> { Anthropic::Models::AnthropicBeta::MCP_CLIENT_2026_11_21 }
 
       variant const: -> { Anthropic::Models::AnthropicBeta::PLATFORM_EFS_ATTESTATION_2026_11_05 }
 
@@ -194,36 +176,13 @@ module Anthropic
       MESSAGE_THREADS_2026_08_12 = :"message-threads-2026-08-12"
       ANALYTICS_USAGE_COST_2026_08_24 = :"analytics-usage-cost-2026-08-24"
       EXPERIMENTAL_CLAUDE_TAG_2026_10_21 = :"experimental-claude-tag-2026-10-21"
-      # @deprecated This value is no longer needed. Remove it from your requests.
-      MESSAGE_BATCHES_2024_09_24 = :"message-batches-2024-09-24"
-      # @deprecated This value is no longer needed. Remove it from your requests.
-      PROMPT_CACHING_2024_07_31 = :"prompt-caching-2024-07-31"
-      # @deprecated This value is no longer needed. Remove it from your requests.
-      PDFS_2024_09_25 = :"pdfs-2024-09-25"
-      # @deprecated This value is no longer needed. Remove it from your requests.
-      TOKEN_COUNTING_2024_11_01 = :"token-counting-2024-11-01"
-      # @deprecated This value is no longer needed. Remove it from your requests.
-      TOKEN_EFFICIENT_TOOLS_2025_02_19 = :"token-efficient-tools-2025-02-19"
-      # @deprecated Sending this value selects the beta response shapes. Removing it moves you to
-      # the current shapes, so follow the migration steps:
-      # https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-      FILES_API_2025_04_14 = :"files-api-2025-04-14"
-      # @deprecated This value is no longer needed. Remove it from your requests.
-      EXTENDED_CACHE_TTL_2025_04_11 = :"extended-cache-ttl-2025-04-11"
-      # @deprecated Sending this value selects the beta response shapes. Removing it moves you to
-      # the current shapes, so follow the migration steps:
-      # https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-      SKILLS_2025_10_02 = :"skills-2025-10-02"
-      # @deprecated This value is no longer needed. Remove it from your requests.
-      CACHE_DIAGNOSIS_2026_04_07 = :"cache-diagnosis-2026-04-07"
-      # @deprecated This value is no longer needed. Remove it from your requests.
-      CE_USER_MANAGEMENT_2026_07_13 = :"ce-user-management-2026-07-13"
       ADMIN_IP_ALLOWLIST_2026_10_22 = :"admin-ip-allowlist-2026-10-22"
       CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06 = :"ce-claude-code-managed-settings-2026-10-06"
       CE_CONNECTORS_2026_09_16 = :"ce-connectors-2026-09-16"
       CE_PROJECT_TAGS_2026_10_09 = :"ce-project-tags-2026-10-09"
       EFS_2026_10_01 = :"efs-2026-10-01"
       GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01 = :"google-managed-data-controls-2026-09-01"
+      MCP_CLIENT_2026_11_21 = :"mcp-client-2026-11-21"
       PLATFORM_EFS_ATTESTATION_2026_11_05 = :"platform-efs-attestation-2026-11-05"
       USER_PROFILES_BILLING_2026_10_01 = :"user-profiles-billing-2026-10-01"
 

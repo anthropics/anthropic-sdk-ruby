@@ -24,7 +24,8 @@ module Anthropic
             #   `retries_exhausted`. To retry, send a new message, which tries the mounts and
             #   copies again. Messages the session already accepted are kept, so do not send
             #   them again. If the session is already idle, it keeps its stop reason, and no
-            #   `session.status_idle` event follows.
+            #   `session.status_idle` event follows. If the sandbox stopped while a tool call
+            #   was running and the retry fails too, create a new session.
             #
             #   @return [Anthropic::Models::Beta::Sessions::BetaManagedAgentsRetryStatusRetrying, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRetryStatusExhausted, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRetryStatusTerminal]
             required :retry_status,
@@ -59,7 +60,8 @@ module Anthropic
             # `retries_exhausted`. To retry, send a new message, which tries the mounts and
             # copies again. Messages the session already accepted are kept, so do not send
             # them again. If the session is already idle, it keeps its stop reason, and no
-            # `session.status_idle` event follows.
+            # `session.status_idle` event follows. If the sandbox stopped while a tool call
+            # was running and the retry fails too, create a new session.
             #
             # @see Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsS3MountErrorObject#retry_status
             module RetryStatus
