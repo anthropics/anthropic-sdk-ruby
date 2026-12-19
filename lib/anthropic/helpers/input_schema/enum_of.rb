@@ -56,7 +56,11 @@ module Anthropic
         attr_reader :values
 
         # @param values [Array<generic<Value>>]
-        def initialize(*values) = (@values = values.map { _1.is_a?(String) ? _1.to_sym : _1 })
+        def initialize(*values)
+          raise ArgumentError, "EnumOf requires at least one value" if values.empty?
+
+          @values = values.map { _1.is_a?(String) ? _1.to_sym : _1 }.uniq
+        end
       end
     end
   end

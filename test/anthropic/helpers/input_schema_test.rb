@@ -17,6 +17,17 @@ class Anthropic::Test::InputSchemaTest < Minitest::Test
     end
   end
 
+  def test_empty_enum_and_union_raise
+    assert_raises(ArgumentError) { Anthropic::Helpers::InputSchema::EnumOf[] }
+    assert_raises(ArgumentError) { Anthropic::Helpers::InputSchema::UnionOf[] }
+  end
+
+  def test_enum_deduplicates_values
+    enum = Anthropic::Helpers::InputSchema::EnumOf["one", :one, :two]
+    schema = Anthropic::Helpers::InputSchema::JsonSchemaConverter.to_json_schema(enum)
+    assert_equal({type: "string", enum: %w[one two]}, schema)
+  end
+
   A1 = Anthropic::Helpers::InputSchema::ArrayOf[String]
 
   E1 = Anthropic::Helpers::InputSchema::EnumOf[:one]

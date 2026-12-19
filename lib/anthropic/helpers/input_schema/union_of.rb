@@ -48,6 +48,8 @@ module Anthropic
 
         # @param variants [Array<generic<Member>>]
         def initialize(*variants)
+          raise ArgumentError, "UnionOf requires at least one variant" if variants.empty?
+
           variants.each do |v|
             v.is_a?(Proc) ? variant(v) : variant(-> { v })
           end
