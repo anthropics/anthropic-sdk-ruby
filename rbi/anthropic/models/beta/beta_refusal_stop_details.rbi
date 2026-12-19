@@ -202,7 +202,7 @@ module Anthropic
               Anthropic::Beta::BetaRefusalStopDetails::Category::TaggedSymbol
             )
 
-          # The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+          # The request may involve work that could speed up frontier AI development.
           FRONTIER_LLM =
             T.let(
               :frontier_llm,
