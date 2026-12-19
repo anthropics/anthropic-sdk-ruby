@@ -83,7 +83,7 @@ module Anthropic
         # The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.
         BIO = T.let(:bio, Anthropic::RefusalStopDetails::Category::TaggedSymbol)
 
-        # The request may involve work that could speed up frontier AI development.
+        # The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
         FRONTIER_LLM =
           T.let(
             :frontier_llm,

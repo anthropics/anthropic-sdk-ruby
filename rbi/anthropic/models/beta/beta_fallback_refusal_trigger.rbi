@@ -91,7 +91,7 @@ module Anthropic
               Anthropic::Beta::BetaFallbackRefusalTrigger::Category::TaggedSymbol
             )
 
-          # The request may involve work that could speed up frontier AI development.
+          # The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
           FRONTIER_LLM =
             T.let(
               :frontier_llm,
