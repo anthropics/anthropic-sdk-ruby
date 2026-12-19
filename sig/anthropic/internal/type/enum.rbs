@@ -5,6 +5,8 @@ module Anthropic
         include Anthropic::Internal::Type::Converter
         include Anthropic::Internal::Util::SorbetRuntimeSupport
 
+        private def self.extended: (Module mod) -> void
+
         def self.values: -> ::Array[(nil | bool | Integer | Float | Symbol)]
 
         def ===: (top other) -> bool

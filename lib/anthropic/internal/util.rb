@@ -27,61 +27,77 @@ module Anthropic
       end
 
       @sorbet_constants_lock = Mutex.new
+      @loading_sorbet_types = []
+      @pending_sorbet_models = nil
 
       # @api private
       #
-      # Called at the end of `models.rb`, once every model is defined.
-      def self.models_loaded! = @models_loaded = true
+      # Only SDK types loaded before models_loaded! participate in registration.
+      def self.track_sorbet_type!(mod)
+        @loading_sorbet_types&.push(mod)
+      end
 
       # @api private
       #
-      # Registers the Sorbet aliases of every model (`OrHash`, `Tagged*`/`Or*`,
-      # `Variants`) on the first `const_missing` on an SDK module, since walking
-      # the models would be most of what `require` allocates. It does nothing
-      # until `models_loaded!`, so a lookup made while the models are loading
-      # leaves no later model without its aliases.
+      # Share empty registries with copies and snapshot values before apps add constants.
+      def self.models_loaded!
+        return unless @loading_sorbet_types
+
+        base = Anthropic::Internal::Type::BaseModel
+        models = [base, *base.subclasses]
+        models.each { _1.send(:sorbet_runtime_constants) }
+        types = {}.compare_by_identity
+        @loading_sorbet_types.each do |mod|
+          mod.send(:sorbet_runtime_constants)
+          types[mod] = mod.constants.map { mod.const_get(_1) }
+        end
+        @loading_sorbet_types = nil
+        @pending_sorbet_models = [models, types]
+      end
+
+      # @api private
+      #
+      # Defer registration until the first registry access after all models load.
       def self.define_model_sorbet_constants!
-        return if @sorbet_constants_defined || !@models_loaded
+        return unless @pending_sorbet_models
+        return if @sorbet_constants_lock.owned?
 
         # rubocop:disable Metrics/BlockLength
         @sorbet_constants_lock.synchronize do
-          next if @sorbet_constants_defined
+          next unless @pending_sorbet_models
 
-          [Anthropic::Internal::Type::BaseModel, *Anthropic::Internal::Type::BaseModel.subclasses].each do |cls|
+          # Keep the snapshots out of the alias closures.
+          @pending_sorbet_models.first.each do |cls|
             next if cls.sorbet_constant_defined?(:OrHash)
 
             cls.define_sorbet_constant!(:OrHash) { T.type_alias { T.any(cls, Anthropic::Internal::AnyHash) } }
           end
 
-          Anthropic::Internal::Util.walk_namespaces(Anthropic::Models).each do |mod|
-            case mod
-            in Anthropic::Internal::Type::Enum | Anthropic::Internal::Type::Union
-              mod.constants.each do |name|
-                case mod.const_get(name)
-                in true | false
-                  mod.define_sorbet_constant!(:TaggedBoolean) { T.type_alias { T::Boolean } }
-                  mod.define_sorbet_constant!(:OrBoolean) { T.type_alias { T::Boolean } }
-                in Integer
-                  mod.define_sorbet_constant!(:TaggedInteger) { T.type_alias { Integer } }
-                  mod.define_sorbet_constant!(:OrInteger) { T.type_alias { Integer } }
-                in Float
-                  mod.define_sorbet_constant!(:TaggedFloat) { T.type_alias { Float } }
-                  mod.define_sorbet_constant!(:OrFloat) { T.type_alias { Float } }
-                in Symbol
-                  mod.define_sorbet_constant!(:TaggedSymbol) { T.type_alias { Symbol } }
-                  mod.define_sorbet_constant!(:OrSymbol) { T.type_alias { T.any(Symbol, String) } }
-                else
-                end
+          @pending_sorbet_models.last.each_key do |mod|
+            @pending_sorbet_models.last.fetch(mod).each do |value|
+              case value
+              in true | false
+                mod.define_sorbet_constant!(:TaggedBoolean) { T.type_alias { T::Boolean } }
+                mod.define_sorbet_constant!(:OrBoolean) { T.type_alias { T::Boolean } }
+              in Integer
+                mod.define_sorbet_constant!(:TaggedInteger) { T.type_alias { Integer } }
+                mod.define_sorbet_constant!(:OrInteger) { T.type_alias { Integer } }
+              in Float
+                mod.define_sorbet_constant!(:TaggedFloat) { T.type_alias { Float } }
+                mod.define_sorbet_constant!(:OrFloat) { T.type_alias { Float } }
+              in Symbol
+                mod.define_sorbet_constant!(:TaggedSymbol) { T.type_alias { Symbol } }
+                mod.define_sorbet_constant!(:OrSymbol) { T.type_alias { T.any(Symbol, String) } }
+              else
               end
-              next unless mod.is_a?(Anthropic::Internal::Type::Union)
-              next if mod.sorbet_constant_defined?(:Variants)
-
-              mod.define_sorbet_constant!(:Variants) { T.type_alias { mod.to_sorbet_type } }
-            else
             end
+            next unless mod.is_a?(Anthropic::Internal::Type::Union)
+            next if mod.sorbet_constant_defined?(:Variants)
+
+            mod.define_sorbet_constant!(:Variants) { T.type_alias { mod.to_sorbet_type } }
           end
 
-          @sorbet_constants_defined = true
+          @pending_sorbet_models = nil
         end
         # rubocop:enable Metrics/BlockLength
       end
@@ -1063,9 +1079,7 @@ module Anthropic
         #
         # @param name [Symbol]
         def const_missing(name)
-          # first, so this module's aliases are never read while another thread's walk writes them
-          Anthropic::Internal::Util.define_model_sorbet_constants!
-          super unless sorbet_runtime_constants.key?(name)
+          super unless sorbet_constant_defined?(name)
 
           unless Object.const_defined?(:T)
             message = "Trying to access a Sorbet constant #{name.inspect} without `sorbet-runtime`."
@@ -1080,13 +1094,19 @@ module Anthropic
         # @param name [Symbol]
         #
         # @return [Boolean]
-        def sorbet_constant_defined?(name) = sorbet_runtime_constants.key?(name)
+        def sorbet_constant_defined?(name)
+          Anthropic::Internal::Util.define_model_sorbet_constants!
+          sorbet_runtime_constants.key?(name)
+        end
 
         # @api private
         #
         # @param name [Symbol]
         # @param blk [Proc]
-        def define_sorbet_constant!(name, &blk) = sorbet_runtime_constants.store(name, blk)
+        def define_sorbet_constant!(name, &blk)
+          Anthropic::Internal::Util.define_model_sorbet_constants!
+          sorbet_runtime_constants.store(name, blk)
+        end
 
         # @api private
         #

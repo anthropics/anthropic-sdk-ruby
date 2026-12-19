@@ -22,18 +22,21 @@ module Anthropic
 
       # @api private
       #
-      # Called at the end of `models.rb`, once every model is defined.
-      sig { returns(T::Boolean) }
+      # Only SDK types loaded before models_loaded! participate in registration.
+      sig { params(mod: Module).void }
+      def self.track_sorbet_type!(mod)
+      end
+
+      # @api private
+      #
+      # Share empty registries with copies and snapshot values before apps add constants.
+      sig { void }
       def self.models_loaded!
       end
 
       # @api private
       #
-      # Registers the Sorbet aliases of every model (`OrHash`, `Tagged*`/`Or*`,
-      # `Variants`) on the first `const_missing` on an SDK module, since walking
-      # the models would be most of what `require` allocates. It does nothing
-      # until `models_loaded!`, so a lookup made while the models are loading
-      # leaves no later model without its aliases.
+      # Defer registration until the first registry access after all models load.
       sig { void }
       def self.define_model_sorbet_constants!
       end

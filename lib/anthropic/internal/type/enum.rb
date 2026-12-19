@@ -44,6 +44,14 @@ module Anthropic
         include Anthropic::Internal::Type::Converter
         include Anthropic::Internal::Util::SorbetRuntimeSupport
 
+        # @api private
+        #
+        # Collect types as they load instead of walking application namespaces later.
+        private_class_method def self.extended(mod)
+          super
+          Anthropic::Internal::Util.track_sorbet_type!(mod)
+        end
+
         # All of the valid Symbol values for this enum.
         #
         # @return [Array<NilClass, Boolean, Integer, Float, Symbol>]
