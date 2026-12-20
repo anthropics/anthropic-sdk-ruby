@@ -69,6 +69,7 @@ module Anthropic
           SUMMARIZED = :summarized
           OMITTED = :omitted
           UPDATES = :updates
+          TITLES = :titles
 
           # @!method self.values
           #   @return [Array<Symbol>]

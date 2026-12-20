@@ -19,6 +19,8 @@ module Anthropic
           :model_context_window_exceeded,
           Anthropic::StopReason::TaggedSymbol
         )
+      SCHEMA_ENFORCEMENT_FAILED =
+        T.let(:schema_enforcement_failed, Anthropic::StopReason::TaggedSymbol)
 
       sig { override.returns(T::Array[Anthropic::StopReason::TaggedSymbol]) }
       def self.values

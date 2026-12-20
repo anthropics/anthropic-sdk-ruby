@@ -1,7 +1,9 @@
 module Anthropic
   module Models
     type model =
-      :"claude-fable-5-2"
+      :"claude-opus-5-6"
+      | :"claude-sonnet-5-6"
+      | :"claude-fable-5-2"
       | :"claude-mythos-5-2"
       | :"claude-haiku-5-5"
       | :"claude-sonnet-5-5"
@@ -26,6 +28,12 @@ module Anthropic
       extend Anthropic::Internal::Type::Union
 
       def self?.variants: -> ::Array[Anthropic::Models::model]
+
+      # Powerful intelligence for coding, knowledge work, and long-running agents
+      CLAUDE_OPUS_5_6: :"claude-opus-5-6"
+
+      # Efficient model for coding and agents
+      CLAUDE_SONNET_5_6: :"claude-sonnet-5-6"
 
       # Built for the most ambitious work in coding, enterprise workflows, and the sciences
       CLAUDE_FABLE_5_2: :"claude-fable-5-2"

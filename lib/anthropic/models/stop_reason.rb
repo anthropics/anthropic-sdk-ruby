@@ -12,6 +12,7 @@ module Anthropic
       PAUSE_TURN = :pause_turn
       REFUSAL = :refusal
       MODEL_CONTEXT_WINDOW_EXCEEDED = :model_context_window_exceeded
+      SCHEMA_ENFORCEMENT_FAILED = :schema_enforcement_failed
 
       # @!method self.values
       #   @return [Array<Symbol>]

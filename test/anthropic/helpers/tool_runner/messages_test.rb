@@ -552,6 +552,7 @@ class Anthropic::Test::Helpers::ToolRunner::MessagesTest < Minitest::Test
       stop_sequence: :stop,
       max_tokens: :stop,
       model_context_window_exceeded: :stop,
+      schema_enforcement_failed: :stop,
       refusal: :stop
     }
     assert_equal(stop_reasons.to_set, expected.keys.to_set, "every stop reason needs an expected step")

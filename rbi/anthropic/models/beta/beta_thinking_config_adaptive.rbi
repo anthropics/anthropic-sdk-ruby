@@ -119,6 +119,11 @@ module Anthropic
               :updates,
               Anthropic::Beta::BetaThinkingConfigAdaptive::Display::TaggedSymbol
             )
+          TITLES =
+            T.let(
+              :titles,
+              Anthropic::Beta::BetaThinkingConfigAdaptive::Display::TaggedSymbol
+            )
 
           sig do
             override.returns(
