@@ -45,9 +45,9 @@ module Anthropic
           #
           #   @option args [Boolean] :deleted True when the account has been deleted, or when the user is no longer a member…
           #
-          #   @option args [String, nil] :email_address The user's current email address, including for users who are no longer members…
+          #   @option args [String, nil] :email_address The user's current email address, including for most users who are no longer…
           #
-          #   @option args [String, nil] :name The user's current full name. Null when the user has not set one.
+          #   @option args [String, nil] :name The user's current full name.
           #
           #   @option args [String] :user_id Tagged user ID.
           #
