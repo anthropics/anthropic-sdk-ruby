@@ -51,6 +51,9 @@ module Anthropic
       sig { returns(Anthropic::Resources::Organization::TelemetryDestinations) }
       attr_reader :telemetry_destinations
 
+      sig { returns(Anthropic::Resources::Organization::Academy) }
+      attr_reader :academy
+
       # Retrieve information about the organization associated with the authenticated
       # API key.
       sig do

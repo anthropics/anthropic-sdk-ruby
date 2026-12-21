@@ -51,6 +51,9 @@ module Anthropic
       # @return [Anthropic::Resources::Organization::TelemetryDestinations]
       attr_reader :telemetry_destinations
 
+      # @return [Anthropic::Resources::Organization::Academy]
+      attr_reader :academy
+
       # Retrieve information about the organization associated with the authenticated
       # API key.
       #
@@ -94,6 +97,7 @@ module Anthropic
         @plugin_marketplaces = Anthropic::Resources::Organization::PluginMarketplaces.new(client: client)
         @telemetry_destinations =
           Anthropic::Resources::Organization::TelemetryDestinations.new(client: client)
+        @academy = Anthropic::Resources::Organization::Academy.new(client: client)
       end
     end
   end

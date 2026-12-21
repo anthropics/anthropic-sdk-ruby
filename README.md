@@ -33,7 +33,7 @@ anthropic = Anthropic::Client.new(
 message = anthropic.messages.create(
   max_tokens: 1024,
   messages: [{role: "user", content: "Hello, Claude"}],
-  model: Anthropic::Model::CLAUDE_OPUS_5_5
+  model: Anthropic::Model::CLAUDE_OPUS_5_6
 )
 
 puts(message.content)

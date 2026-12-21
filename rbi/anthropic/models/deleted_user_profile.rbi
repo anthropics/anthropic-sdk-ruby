@@ -8,6 +8,8 @@ module Anthropic
           T.any(Anthropic::DeletedUserProfile, Anthropic::Internal::AnyHash)
         end
 
+      # @deprecated Use `user_profile_id` instead; `id` always has the same value.
+      #
       # Identifier of the deleted user profile, prefixed `uprof_`.
       sig { returns(String) }
       attr_accessor :id
@@ -16,16 +18,28 @@ module Anthropic
       sig { returns(Symbol) }
       attr_accessor :type
 
-      sig { params(id: String, type: Symbol).returns(T.attached_class) }
+      # Identifier of the deleted user profile, prefixed `uprof_`.
+      sig { returns(String) }
+      attr_accessor :user_profile_id
+
+      sig do
+        params(id: String, user_profile_id: String, type: Symbol).returns(
+          T.attached_class
+        )
+      end
       def self.new(
         # Identifier of the deleted user profile, prefixed `uprof_`.
         id:,
+        # Identifier of the deleted user profile, prefixed `uprof_`.
+        user_profile_id:,
         # Object type. Always `user_profile_deleted`.
         type: :user_profile_deleted
       )
       end
 
-      sig { override.returns({ id: String, type: Symbol }) }
+      sig do
+        override.returns({ id: String, type: Symbol, user_profile_id: String })
+      end
       def to_hash
       end
     end

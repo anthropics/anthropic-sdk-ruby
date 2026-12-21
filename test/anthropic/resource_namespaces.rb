@@ -3,6 +3,9 @@
 module Anthropic
   module Test
     module Resources
+      module Academy
+      end
+
       module Agents
       end
 
@@ -69,6 +72,9 @@ module Anthropic
         end
 
         module Organization
+          module Academy
+          end
+
           module Analytics
             module Apps
               module Chat
@@ -206,6 +212,9 @@ module Anthropic
       end
 
       module Organization
+        module Academy
+        end
+
         module Analytics
           module Apps
             module Chat

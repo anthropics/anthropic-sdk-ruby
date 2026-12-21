@@ -30,6 +30,11 @@ module Anthropic
             :model_context_window_exceeded,
             Anthropic::Beta::BetaStopReason::TaggedSymbol
           )
+        SCHEMA_ENFORCEMENT_FAILED =
+          T.let(
+            :schema_enforcement_failed,
+            Anthropic::Beta::BetaStopReason::TaggedSymbol
+          )
 
         sig do
           override.returns(

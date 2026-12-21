@@ -244,6 +244,11 @@ module Anthropic
           :"platform-efs-attestation-2026-11-05",
           Anthropic::AnthropicBeta::TaggedSymbol
         )
+      THINKING_DISPLAY_TITLES_2026_12_01 =
+        T.let(
+          :"thinking-display-titles-2026-12-01",
+          Anthropic::AnthropicBeta::TaggedSymbol
+        )
       USER_PROFILES_BILLING_2026_10_01 =
         T.let(
           :"user-profiles-billing-2026-10-01",

@@ -1,0 +1,97 @@
+module Anthropic
+  module Models
+    module Organization
+      module Academy
+        type enrollment_list_params =
+          {
+            limit: Integer,
+            order: Anthropic::Models::Organization::Academy::EnrollmentListParams::order,
+            order_by: Anthropic::Models::Organization::Academy::EnrollmentListParams::order_by,
+            page: String?,
+            updated_at_gt: Time?,
+            updated_at_gte: Time?,
+            updated_at_lt: Time?,
+            updated_at_lte: Time?
+          }
+          & Anthropic::Internal::Type::request_parameters
+
+        class EnrollmentListParams < Anthropic::Internal::Type::BaseModel
+          extend Anthropic::Internal::Type::RequestParameters::Converter
+          include Anthropic::Internal::Type::RequestParameters
+
+          attr_reader limit: Integer?
+
+          def limit=: (Integer) -> Integer
+
+          attr_reader order: Anthropic::Models::Organization::Academy::EnrollmentListParams::order?
+
+          def order=: (
+            Anthropic::Models::Organization::Academy::EnrollmentListParams::order
+          ) -> Anthropic::Models::Organization::Academy::EnrollmentListParams::order
+
+          attr_reader order_by: Anthropic::Models::Organization::Academy::EnrollmentListParams::order_by?
+
+          def order_by=: (
+            Anthropic::Models::Organization::Academy::EnrollmentListParams::order_by
+          ) -> Anthropic::Models::Organization::Academy::EnrollmentListParams::order_by
+
+          attr_accessor page: String?
+
+          attr_accessor updated_at_gt: Time?
+
+          attr_accessor updated_at_gte: Time?
+
+          attr_accessor updated_at_lt: Time?
+
+          attr_accessor updated_at_lte: Time?
+
+          def initialize: (
+            ?limit: Integer,
+            ?order: Anthropic::Models::Organization::Academy::EnrollmentListParams::order,
+            ?order_by: Anthropic::Models::Organization::Academy::EnrollmentListParams::order_by,
+            ?page: String?,
+            ?updated_at_gt: Time?,
+            ?updated_at_gte: Time?,
+            ?updated_at_lt: Time?,
+            ?updated_at_lte: Time?,
+            ?request_options: Anthropic::request_opts
+          ) -> void
+
+          def to_hash: -> {
+            limit: Integer,
+            order: Anthropic::Models::Organization::Academy::EnrollmentListParams::order,
+            order_by: Anthropic::Models::Organization::Academy::EnrollmentListParams::order_by,
+            page: String?,
+            updated_at_gt: Time?,
+            updated_at_gte: Time?,
+            updated_at_lt: Time?,
+            updated_at_lte: Time?,
+            request_options: Anthropic::RequestOptions
+          }
+
+          type order = :asc | :desc
+
+          module Order
+            extend Anthropic::Internal::Type::Enum
+
+            ASC: :asc
+            DESC: :desc
+
+            def self?.values: -> ::Array[Anthropic::Models::Organization::Academy::EnrollmentListParams::order]
+          end
+
+          type order_by = :created_at | :updated_at
+
+          module OrderBy
+            extend Anthropic::Internal::Type::Enum
+
+            CREATED_AT: :created_at
+            UPDATED_AT: :updated_at
+
+            def self?.values: -> ::Array[Anthropic::Models::Organization::Academy::EnrollmentListParams::order_by]
+          end
+        end
+      end
+    end
+  end
+end

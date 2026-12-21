@@ -18,6 +18,14 @@ module Anthropic
       TaggedSymbol = T.type_alias { T.all(Symbol, Anthropic::Model) }
       OrSymbol = T.type_alias { T.any(Symbol, String) }
 
+      # Powerful intelligence for coding, knowledge work, and long-running agents
+      CLAUDE_OPUS_5_6 =
+        T.let(:"claude-opus-5-6", Anthropic::Model::TaggedSymbol)
+
+      # Efficient model for coding and agents
+      CLAUDE_SONNET_5_6 =
+        T.let(:"claude-sonnet-5-6", Anthropic::Model::TaggedSymbol)
+
       # Built for the most ambitious work in coding, enterprise workflows, and the sciences
       CLAUDE_FABLE_5_2 =
         T.let(:"claude-fable-5-2", Anthropic::Model::TaggedSymbol)

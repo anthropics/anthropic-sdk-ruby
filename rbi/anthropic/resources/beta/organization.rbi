@@ -66,6 +66,9 @@ module Anthropic
         end
         attr_reader :plugin_marketplaces
 
+        sig { returns(Anthropic::Resources::Beta::Organization::Academy) }
+        attr_reader :academy
+
         sig { returns(Anthropic::Resources::Beta::Organization::Connectors) }
         attr_reader :connectors
 

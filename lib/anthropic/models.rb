@@ -96,10 +96,6 @@ module Anthropic
 
   BetaBillingErrorObject = Anthropic::Models::BetaBillingErrorObject
 
-  BetaCMEKNotApprovedError = Anthropic::Models::BetaCMEKNotApprovedError
-
-  BetaCMEKNotApprovedErrorDetails = Anthropic::Models::BetaCMEKNotApprovedErrorDetails
-
   BetaCMEKNotRuledOutError = Anthropic::Models::BetaCMEKNotRuledOutError
 
   BetaCMEKNotRuledOutErrorDetails = Anthropic::Models::BetaCMEKNotRuledOutErrorDetails
@@ -493,6 +489,10 @@ module Anthropic
   CMEKKeyUnreachableError = Anthropic::Models::CMEKKeyUnreachableError
 
   CMEKKeyUnreachableErrorDetails = Anthropic::Models::CMEKKeyUnreachableErrorDetails
+
+  CMEKNotApprovedError = Anthropic::Models::CMEKNotApprovedError
+
+  CMEKNotApprovedErrorDetails = Anthropic::Models::CMEKNotApprovedErrorDetails
 
   CodeExecutionOutputBlock = Anthropic::Models::CodeExecutionOutputBlock
 

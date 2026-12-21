@@ -1,0 +1,54 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        module Academy
+          type beta_academy_enrollment_status =
+            Anthropic::Beta::Organization::Academy::BetaAcademyEnrollmentEnrolledStatus
+            | Anthropic::Beta::Organization::Academy::BetaAcademyEnrollmentInProgressStatus
+            | Anthropic::Beta::Organization::Academy::BetaAcademyEnrollmentCompletedStatus
+            | Anthropic::Beta::Organization::Academy::BetaAcademyEnrollmentWithdrawnStatus
+
+          module BetaAcademyEnrollmentStatus
+            extend Anthropic::Internal::Type::Union
+
+            type type_ = :enrolled | :in_progress | :completed | :withdrawn
+
+            module Type
+              extend Anthropic::Internal::Type::Enum
+
+              ENROLLED: :enrolled
+              IN_PROGRESS: :in_progress
+              COMPLETED: :completed
+              WITHDRAWN: :withdrawn
+
+              def self?.values: -> ::Array[Anthropic::Models::Beta::Organization::Academy::BetaAcademyEnrollmentStatus::type_]
+            end
+
+            def self?.variants: -> ::Array[Anthropic::Models::Beta::Organization::Academy::beta_academy_enrollment_status]
+
+            def self.new:
+              (
+                type: :enrolled | "enrolled"
+              ) -> Anthropic::Beta::Organization::Academy::BetaAcademyEnrollmentEnrolledStatus
+              | (
+                type: :in_progress | "in_progress"
+              ) -> Anthropic::Beta::Organization::Academy::BetaAcademyEnrollmentInProgressStatus
+              | (
+                type: :completed | "completed",
+                completed_at: Time?
+              ) -> Anthropic::Beta::Organization::Academy::BetaAcademyEnrollmentCompletedStatus
+              | (
+                type: :withdrawn | "withdrawn"
+              ) -> Anthropic::Beta::Organization::Academy::BetaAcademyEnrollmentWithdrawnStatus
+              | (
+                type: Anthropic::Models::Beta::Organization::Academy::BetaAcademyEnrollmentStatus::type_
+                | String,
+                ?completed_at: Time?
+              ) -> Anthropic::Models::Beta::Organization::Academy::beta_academy_enrollment_status
+          end
+        end
+      end
+    end
+  end
+end

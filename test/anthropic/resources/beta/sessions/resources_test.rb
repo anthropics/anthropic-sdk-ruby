@@ -160,6 +160,7 @@ class Anthropic::Test::Resources::Beta::Sessions::ResourcesTest < Anthropic::Tes
     assert_pattern do
       response => {
         id: String,
+        session_resource_id: String,
         type: Symbol
       }
     end

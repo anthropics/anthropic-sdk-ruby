@@ -33,6 +33,8 @@ module Anthropic
 
       attr_reader telemetry_destinations: Anthropic::Resources::Organization::TelemetryDestinations
 
+      attr_reader academy: Anthropic::Resources::Organization::Academy
+
       def retrieve: (
         ?request_options: Anthropic::request_opts
       ) -> Anthropic::OrganizationInfo

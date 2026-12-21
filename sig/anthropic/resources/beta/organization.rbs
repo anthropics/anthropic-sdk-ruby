@@ -38,6 +38,8 @@ module Anthropic
 
         attr_reader plugin_marketplaces: Anthropic::Resources::Beta::Organization::PluginMarketplaces
 
+        attr_reader academy: Anthropic::Resources::Beta::Organization::Academy
+
         attr_reader connectors: Anthropic::Resources::Beta::Organization::Connectors
 
         attr_reader connector_requests: Anthropic::Resources::Beta::Organization::ConnectorRequests

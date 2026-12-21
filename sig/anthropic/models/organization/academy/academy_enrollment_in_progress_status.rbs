@@ -1,0 +1,19 @@
+module Anthropic
+  module Models
+    module Organization
+      class AcademyEnrollmentInProgressStatus = Academy::AcademyEnrollmentInProgressStatus
+
+      module Academy
+        type academy_enrollment_in_progress_status = { type: :in_progress }
+
+        class AcademyEnrollmentInProgressStatus < Anthropic::Internal::Type::BaseModel
+          attr_accessor type: :in_progress
+
+          def initialize: (?type: :in_progress) -> void
+
+          def to_hash: -> { type: :in_progress }
+        end
+      end
+    end
+  end
+end

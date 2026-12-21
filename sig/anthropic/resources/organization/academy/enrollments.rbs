@@ -1,0 +1,23 @@
+module Anthropic
+  module Resources
+    class Organization
+      class Academy
+        class Enrollments
+          def list: (
+            ?limit: Integer,
+            ?order: Anthropic::Models::Organization::Academy::EnrollmentListParams::order,
+            ?order_by: Anthropic::Models::Organization::Academy::EnrollmentListParams::order_by,
+            ?page: String?,
+            ?updated_at_gt: Time?,
+            ?updated_at_gte: Time?,
+            ?updated_at_lt: Time?,
+            ?updated_at_lte: Time?,
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Internal::PageCursor[Anthropic::Organization::Academy::AcademyEnrollment]
+
+          def initialize: (client: Anthropic::Client) -> void
+        end
+      end
+    end
+  end
+end

@@ -136,7 +136,8 @@ class Anthropic::Test::Resources::Beta::Vaults::CredentialsTest < Anthropic::Tes
     assert_pattern do
       response => {
         id: String,
-        type: Symbol
+        type: Symbol,
+        vault_credential_id: String
       }
     end
   end

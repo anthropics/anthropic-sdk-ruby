@@ -141,7 +141,7 @@ module Anthropic
           # slot; {#resolve_default_credentials?} keeps first-party credential
           # auto-discovery out of the picture when it is absent. Every resource
           # the parent wires up stays available; {#build_request} rejects the
-          # one route the gateway does not serve.
+          # routes the gateway does not serve.
           super(
             api_key: effective_api_key,
             auth_token: nil,
@@ -160,16 +160,15 @@ module Anthropic
 
         # @api private
         #
-        # Fails fast on user profile action URLs, which the gateway does not serve.
+        # Fails fast on routes the gateway does not serve.
         #
         # @param req [Hash{Symbol=>Object}]
         # @param opts [Hash{Symbol=>Object}]
         # @return [Hash{Symbol=>Object}]
         private def build_request(req, opts)
-          # Id-parameterized routes pass `path` as an Array whose first element
-          # is the format string (e.g. `["v1/user_profiles/%1$s/action_urls", id]`).
-          if Array(req[:path]).first.to_s.match?(%r{\A(?:v1/user_profiles/[^/]+/action_urls)})
-            raise NotImplementedError.new("User profile action URLs are not supported on the AWS gateway.")
+          # Only a request of an SDK method has a route. Any other is sent whatever its path.
+          if req[:span_route].to_s.match?(%r{\A/(?:v1/organizations/academy/enrollments|v1/user_profiles/[^/]+/action_urls)})
+            raise NotImplementedError.new("This endpoint is not supported on the AWS gateway.")
           end
 
           super

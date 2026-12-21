@@ -13,6 +13,7 @@ module Anthropic
             Anthropic::ClaudeCodeVersionTooOldErrorDetails,
             Anthropic::CMEKKeyDisabledErrorDetails,
             Anthropic::CMEKKeyNetworkBlockedErrorDetails,
+            Anthropic::CMEKNotApprovedErrorDetails,
             Anthropic::CompactionBlockAmbiguousErrorDetails,
             Anthropic::CompactionBlockMisplacedErrorDetails,
             Anthropic::CompactionContentMismatchErrorDetails,
@@ -116,7 +117,6 @@ module Anthropic
             Anthropic::Beta::Organization::BetaExternalStorageInUseErrorDetails,
             Anthropic::Beta::Organization::BetaExternalStorageInWorkspacePolicyErrorDetails,
             Anthropic::Beta::Organization::BetaStorageVerificationFailedErrorDetails,
-            Anthropic::BetaCMEKNotApprovedErrorDetails,
             Anthropic::BetaExternalKeyNotFoundErrorDetails,
             Anthropic::BetaExternalKeyProviderMismatchErrorDetails,
             Anthropic::BetaGCPProjectNotVerifiedErrorDetails,
@@ -233,6 +233,11 @@ module Anthropic
         CMEK_KEY_NETWORK_BLOCKED =
           T.let(
             :cmek_key_network_blocked,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        CMEK_NOT_APPROVED =
+          T.let(
+            :cmek_not_approved,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         COMPACTION_BLOCK_AMBIGUOUS =
@@ -739,11 +744,6 @@ module Anthropic
         STORAGE_VERIFICATION_FAILED =
           T.let(
             :storage_verification_failed,
-            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
-          )
-        CMEK_NOT_APPROVED =
-          T.let(
-            :cmek_not_approved,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         EXTERNAL_KEY_NOT_FOUND =

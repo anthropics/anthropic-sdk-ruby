@@ -122,7 +122,6 @@ module Anthropic
         ORGANIZATION_API_KEYS_RETRIEVE = "anthropic.organization.api_keys.retrieve"
         ORGANIZATION_API_KEYS_UPDATE = "anthropic.organization.api_keys.update"
         ORGANIZATION_API_KEYS_LIST = "anthropic.organization.api_keys.list"
-        ORGANIZATION_API_KEYS_DELETE = "anthropic.organization.api_keys.delete"
         ORGANIZATION_EXTERNAL_KEYS_CREATE = "anthropic.organization.external_keys.create"
         ORGANIZATION_EXTERNAL_KEYS_RETRIEVE = "anthropic.organization.external_keys.retrieve"
         ORGANIZATION_EXTERNAL_KEYS_UPDATE = "anthropic.organization.external_keys.update"
@@ -253,6 +252,7 @@ module Anthropic
           "anthropic.organization.telemetry_destinations.workspaces.add"
         ORGANIZATION_TELEMETRY_DESTINATIONS_WORKSPACES_REMOVE =
           "anthropic.organization.telemetry_destinations.workspaces.remove"
+        ORGANIZATION_ACADEMY_ENROLLMENTS_LIST = "anthropic.organization.academy.enrollments.list"
         AGENTS_CREATE = "anthropic.agents.create"
         AGENTS_RETRIEVE = "anthropic.agents.retrieve"
         AGENTS_UPDATE = "anthropic.agents.update"

@@ -24,6 +24,7 @@ module Anthropic
           :stop_sequence,
           :max_tokens,
           :model_context_window_exceeded,
+          :schema_enforcement_failed,
           :refusal
         ].freeze
         private_constant :RUN_TOOLS_STOP_REASONS, :RESUME_STOP_REASONS, :STOP_STOP_REASONS

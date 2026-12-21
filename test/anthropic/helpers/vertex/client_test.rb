@@ -691,13 +691,27 @@ class Anthropic::Test::VertexClientTest < Minitest::Test
     end
   end
 
-  # Id-parameterized batch routes pass `path` as an Array — they must still
-  # fail fast client-side rather than reach the network.
   def test_batches_routes_fail_fast
     client = Anthropic::VertexClient.new(region: "us-east5", project_id: "proj")
     err = assert_raises(NotImplementedError) { client.messages.batches.retrieve("msgbatch_123") }
     assert_match(/Batch API is not supported/, err.message)
     assert_not_requested(:any, /./)
+  end
+
+  # A request that names no SDK method goes out, also to an endpoint that the platform lacks.
+  def test_raw_requests_are_always_sent
+    stub_request(:any, /./).to_return_json(status: 200, body: {})
+    client = Anthropic::VertexClient.new(region: "us-east5", project_id: "proj")
+    options = {extra_headers: {"authorization" => "Bearer fake-token"}}
+    %w[
+      v1/messages/batches
+      v1/organizations/me
+      v1/user_profiles
+      v1/widgets
+    ].each do |path|
+      [path, "/#{path}"].each { assert_empty(client.request(method: :get, path: _1, options: options)) }
+      assert_requested(:get, "https://us-east5-aiplatform.googleapis.com/#{path}", times: 2)
+    end
   end
 
   def test_files_raises_not_implemented

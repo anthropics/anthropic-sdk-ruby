@@ -380,27 +380,25 @@ module Anthropic
 
         # @private
         #
-        # Fail fast at request-build time on routes Bedrock does not support.
+        # Fail fast at request-build time on SDK methods that Bedrock does not
+        # support. A request that names no SDK method is sent whatever its path.
         #
         # @param request_components [Hash{Symbol=>Object}]
         # @return [void]
         private def validate_bedrock_request!(request_components)
-          # Id-parameterized routes pass `path` as an Array whose first element
-          # is the format string (e.g. `["v1/messages/batches/%1$s", id]`).
-          path = Array(request_components[:path]).first.to_s
-          beta = request_components.dig(:qualifiers, :beta) == "true" || path.include?("?beta=true")
-          case path
-          in %r{^v1/messages/batches}
+          route = request_components[:span_route].to_s
+          case route
+          in %r{^/v1/messages/batches}
             message = "The Batch API is not supported in Bedrock yet"
             raise NotImplementedError.new(message)
-          in %r{v1/models(\?|\z)} if beta
+          in "/v1/models"
             # rubocop:disable Layout/LineLength
             message = "Please instead use https://docs.anthropic.com/en/api/claude-on-amazon-bedrock#list-available-models to list available models on Bedrock."
             # rubocop:enable Layout/LineLength
             raise NotImplementedError.new(message)
-          in %r{^v1/user_profiles}
+          in %r{^/v1/user_profiles}
             raise NotImplementedError.new("User profiles are not supported on Bedrock.")
-          in %r{^v1/organizations}
+          in %r{^/v1/organizations}
             raise NotImplementedError.new("Managing an organization is not supported on Bedrock.")
           else
           end

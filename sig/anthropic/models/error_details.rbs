@@ -6,6 +6,7 @@ module Anthropic
       | Anthropic::ClaudeCodeVersionTooOldErrorDetails
       | Anthropic::CMEKKeyDisabledErrorDetails
       | Anthropic::CMEKKeyNetworkBlockedErrorDetails
+      | Anthropic::CMEKNotApprovedErrorDetails
       | Anthropic::CompactionBlockAmbiguousErrorDetails
       | Anthropic::CompactionBlockMisplacedErrorDetails
       | Anthropic::CompactionContentMismatchErrorDetails
@@ -109,7 +110,6 @@ module Anthropic
       | Anthropic::Beta::Organization::BetaExternalStorageInUseErrorDetails
       | Anthropic::Beta::Organization::BetaExternalStorageInWorkspacePolicyErrorDetails
       | Anthropic::Beta::Organization::BetaStorageVerificationFailedErrorDetails
-      | Anthropic::BetaCMEKNotApprovedErrorDetails
       | Anthropic::BetaExternalKeyNotFoundErrorDetails
       | Anthropic::BetaExternalKeyProviderMismatchErrorDetails
       | Anthropic::BetaGCPProjectNotVerifiedErrorDetails
@@ -203,6 +203,7 @@ module Anthropic
         | :claude_code_version_too_old
         | :cmek_key_disabled
         | :cmek_key_network_blocked
+        | :cmek_not_approved
         | :compaction_block_ambiguous
         | :compaction_block_misplaced
         | :compaction_content_mismatch
@@ -306,7 +307,6 @@ module Anthropic
         | :external_storage_in_use
         | :external_storage_in_workspace_policy
         | :storage_verification_failed
-        | :cmek_not_approved
         | :external_key_not_found
         | :external_key_provider_mismatch
         | :gcp_project_not_verified
@@ -399,6 +399,7 @@ module Anthropic
         CLAUDE_CODE_VERSION_TOO_OLD: :claude_code_version_too_old
         CMEK_KEY_DISABLED: :cmek_key_disabled
         CMEK_KEY_NETWORK_BLOCKED: :cmek_key_network_blocked
+        CMEK_NOT_APPROVED: :cmek_not_approved
         COMPACTION_BLOCK_AMBIGUOUS: :compaction_block_ambiguous
         COMPACTION_BLOCK_MISPLACED: :compaction_block_misplaced
         COMPACTION_CONTENT_MISMATCH: :compaction_content_mismatch
@@ -502,7 +503,6 @@ module Anthropic
         EXTERNAL_STORAGE_IN_USE: :external_storage_in_use
         EXTERNAL_STORAGE_IN_WORKSPACE_POLICY: :external_storage_in_workspace_policy
         STORAGE_VERIFICATION_FAILED: :storage_verification_failed
-        CMEK_NOT_APPROVED: :cmek_not_approved
         EXTERNAL_KEY_NOT_FOUND: :external_key_not_found
         EXTERNAL_KEY_PROVIDER_MISMATCH: :external_key_provider_mismatch
         GCP_PROJECT_NOT_VERIFIED: :gcp_project_not_verified
@@ -611,6 +611,9 @@ module Anthropic
         | (
           error_code: :cmek_key_network_blocked | "cmek_key_network_blocked"
         ) -> Anthropic::CMEKKeyNetworkBlockedErrorDetails
+        | (
+          error_code: :cmek_not_approved | "cmek_not_approved"
+        ) -> Anthropic::CMEKNotApprovedErrorDetails
         | (
           error_code: :compaction_block_ambiguous | "compaction_block_ambiguous"
         ) -> Anthropic::CompactionBlockAmbiguousErrorDetails
@@ -984,9 +987,6 @@ module Anthropic
           failed_checks: ::Array[Anthropic::Beta::Organization::BetaExternalStorageFailedCheck],
           ?field: String?
         ) -> Anthropic::Beta::Organization::BetaStorageVerificationFailedErrorDetails
-        | (
-          error_code: :cmek_not_approved | "cmek_not_approved"
-        ) -> Anthropic::BetaCMEKNotApprovedErrorDetails
         | (
           error_code: :external_key_not_found | "external_key_not_found"
         ) -> Anthropic::BetaExternalKeyNotFoundErrorDetails
