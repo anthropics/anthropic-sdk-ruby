@@ -101,9 +101,11 @@ module Anthropic
 
           # @!attribute inference_data_privacy
           #   Where the Workspace's retained inference data and transcript copies go, and
-          #   whether Anthropic's human review applies. Returned only to requests that send
-          #   the `efs-2026-10-01` `anthropic-beta` value, and each member only to
-          #   organizations enabled for it.
+          #   whether Anthropic's human review applies. The API returns this object only if
+          #   you send `efs-2026-10-01` in the `anthropic-beta` header. The object includes
+          #   `safeguards_storage` even if your organization doesn't have External Storage
+          #   enabled. Each of the object's other fields appears only if the corresponding
+          #   feature is enabled.
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaInferenceDataPrivacy, nil]
           optional :inference_data_privacy, -> { Anthropic::Beta::Organization::BetaInferenceDataPrivacy }
