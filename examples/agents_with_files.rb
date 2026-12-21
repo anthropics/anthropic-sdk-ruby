@@ -39,7 +39,7 @@ session = client.beta.sessions.create(
     {
       type: :file,
       file_id: file.id,
-      mount_path: "data.csv"
+      mount_path: "/data.csv"
     }
   ]
 )
@@ -48,7 +48,10 @@ puts "Created session: #{session.id}"
 resources = client.beta.sessions.resources.list(session.id)
 puts "Listed session resources: #{resources.data}"
 
-# Send a prompt asking the agent to read the mounted file
+# Open the stream first: it only delivers events emitted after it opens.
+# A mount_path of /data.csv is readable at /mnt/session/uploads/data.csv.
+puts "Streaming events:"
+stream = client.beta.sessions.events.stream_events(session.id)
 client.beta.sessions.events.send_(
   session.id,
   events: [
@@ -57,16 +60,12 @@ client.beta.sessions.events.send_(
       content: [
         {
           type: "text",
-          text: "Read /uploads/data.csv and tell me the column names."
+          text: "Read /mnt/session/uploads/data.csv and tell me the column names."
         }
       ]
     }
   ]
 )
-
-# Stream events until the session goes idle
-puts "Streaming events:"
-stream = client.beta.sessions.events.stream_events(session.id)
 stream.each do |event|
   pp event
   break if event.is_a?(Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionStatusIdleEvent)
