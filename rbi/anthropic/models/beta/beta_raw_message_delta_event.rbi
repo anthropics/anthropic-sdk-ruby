@@ -224,7 +224,8 @@ module Anthropic
                     Anthropic::Beta::BetaToolUseStopDetails::OrHash,
                     Anthropic::Beta::BetaStopSequenceStopDetails::OrHash,
                     Anthropic::Beta::BetaCompactionStopDetails::OrHash,
-                    Anthropic::Beta::BetaModelContextWindowExceededStopDetails::OrHash
+                    Anthropic::Beta::BetaModelContextWindowExceededStopDetails::OrHash,
+                    Anthropic::Beta::BetaSchemaEnforcementFailedStopDetails::OrHash
                   )
                 ),
               stop_reason: T.nilable(Anthropic::Beta::BetaStopReason::OrSymbol),

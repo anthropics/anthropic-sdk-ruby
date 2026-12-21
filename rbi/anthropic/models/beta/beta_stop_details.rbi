@@ -19,7 +19,8 @@ module Anthropic
               Anthropic::Beta::BetaToolUseStopDetails,
               Anthropic::Beta::BetaStopSequenceStopDetails,
               Anthropic::Beta::BetaCompactionStopDetails,
-              Anthropic::Beta::BetaModelContextWindowExceededStopDetails
+              Anthropic::Beta::BetaModelContextWindowExceededStopDetails,
+              Anthropic::Beta::BetaSchemaEnforcementFailedStopDetails
             )
           end
 
@@ -75,6 +76,11 @@ module Anthropic
           MODEL_CONTEXT_WINDOW_EXCEEDED =
             T.let(
               :model_context_window_exceeded,
+              Anthropic::Beta::BetaStopDetails::Type::TaggedSymbol
+            )
+          SCHEMA_ENFORCEMENT_FAILED =
+            T.let(
+              :schema_enforcement_failed,
               Anthropic::Beta::BetaStopDetails::Type::TaggedSymbol
             )
 

@@ -109,7 +109,7 @@ module Anthropic
         #
         #   This is `null` when the `stop_reason` has no additional detail to report.
         #
-        #   @return [Anthropic::Models::Beta::BetaRefusalStopDetails, Anthropic::Models::Beta::BetaPauseStopDetails, Anthropic::Models::Beta::BetaMaxTokensStopDetails, Anthropic::Models::Beta::BetaServerTimeoutStopDetails, Anthropic::Models::Beta::BetaEndTurnStopDetails, Anthropic::Models::Beta::BetaToolUseStopDetails, Anthropic::Models::Beta::BetaStopSequenceStopDetails, Anthropic::Models::Beta::BetaCompactionStopDetails, Anthropic::Models::Beta::BetaModelContextWindowExceededStopDetails, nil]
+        #   @return [Anthropic::Models::Beta::BetaRefusalStopDetails, Anthropic::Models::Beta::BetaPauseStopDetails, Anthropic::Models::Beta::BetaMaxTokensStopDetails, Anthropic::Models::Beta::BetaServerTimeoutStopDetails, Anthropic::Models::Beta::BetaEndTurnStopDetails, Anthropic::Models::Beta::BetaToolUseStopDetails, Anthropic::Models::Beta::BetaStopSequenceStopDetails, Anthropic::Models::Beta::BetaCompactionStopDetails, Anthropic::Models::Beta::BetaModelContextWindowExceededStopDetails, Anthropic::Models::Beta::BetaSchemaEnforcementFailedStopDetails, nil]
         required :stop_details, union: -> { Anthropic::Beta::BetaStopDetails }, nil?: true
 
         # @!attribute stop_reason
@@ -226,7 +226,7 @@ module Anthropic
         #
         #   @param model [Symbol, String, Anthropic::Models::Model] The model that will complete your prompt.
         #
-        #   @param stop_details [Anthropic::Models::Beta::BetaRefusalStopDetails, Anthropic::Models::Beta::BetaPauseStopDetails, Anthropic::Models::Beta::BetaMaxTokensStopDetails, Anthropic::Models::Beta::BetaServerTimeoutStopDetails, Anthropic::Models::Beta::BetaEndTurnStopDetails, Anthropic::Models::Beta::BetaToolUseStopDetails, Anthropic::Models::Beta::BetaStopSequenceStopDetails, Anthropic::Models::Beta::BetaCompactionStopDetails, Anthropic::Models::Beta::BetaModelContextWindowExceededStopDetails, nil] Structured information about why model output stopped.
+        #   @param stop_details [Anthropic::Models::Beta::BetaRefusalStopDetails, Anthropic::Models::Beta::BetaPauseStopDetails, Anthropic::Models::Beta::BetaMaxTokensStopDetails, Anthropic::Models::Beta::BetaServerTimeoutStopDetails, Anthropic::Models::Beta::BetaEndTurnStopDetails, Anthropic::Models::Beta::BetaToolUseStopDetails, Anthropic::Models::Beta::BetaStopSequenceStopDetails, Anthropic::Models::Beta::BetaCompactionStopDetails, Anthropic::Models::Beta::BetaModelContextWindowExceededStopDetails, Anthropic::Models::Beta::BetaSchemaEnforcementFailedStopDetails, nil] Structured information about why model output stopped.
         #
         #   @param stop_reason [Symbol, Anthropic::Models::Beta::BetaStopReason, nil] The reason the response stopped.
         #

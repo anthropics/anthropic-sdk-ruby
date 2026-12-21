@@ -36,6 +36,9 @@ module Anthropic
         variant :model_context_window_exceeded,
                 -> { Anthropic::Beta::BetaModelContextWindowExceededStopDetails }
 
+        # The model's output didn't match your schema.
+        variant :schema_enforcement_failed, -> { Anthropic::Beta::BetaSchemaEnforcementFailedStopDetails }
+
         module Type
           extend Anthropic::Internal::Type::Enum
 
@@ -48,13 +51,14 @@ module Anthropic
           STOP_SEQUENCE = :stop_sequence
           COMPACTION = :compaction
           MODEL_CONTEXT_WINDOW_EXCEEDED = :model_context_window_exceeded
+          SCHEMA_ENFORCEMENT_FAILED = :schema_enforcement_failed
 
           # @!method self.values
           #   @return [Array<Symbol>]
         end
 
         # @!method self.variants
-        #   @return [Array(Anthropic::Models::Beta::BetaRefusalStopDetails, Anthropic::Models::Beta::BetaPauseStopDetails, Anthropic::Models::Beta::BetaMaxTokensStopDetails, Anthropic::Models::Beta::BetaServerTimeoutStopDetails, Anthropic::Models::Beta::BetaEndTurnStopDetails, Anthropic::Models::Beta::BetaToolUseStopDetails, Anthropic::Models::Beta::BetaStopSequenceStopDetails, Anthropic::Models::Beta::BetaCompactionStopDetails, Anthropic::Models::Beta::BetaModelContextWindowExceededStopDetails)]
+        #   @return [Array(Anthropic::Models::Beta::BetaRefusalStopDetails, Anthropic::Models::Beta::BetaPauseStopDetails, Anthropic::Models::Beta::BetaMaxTokensStopDetails, Anthropic::Models::Beta::BetaServerTimeoutStopDetails, Anthropic::Models::Beta::BetaEndTurnStopDetails, Anthropic::Models::Beta::BetaToolUseStopDetails, Anthropic::Models::Beta::BetaStopSequenceStopDetails, Anthropic::Models::Beta::BetaCompactionStopDetails, Anthropic::Models::Beta::BetaModelContextWindowExceededStopDetails, Anthropic::Models::Beta::BetaSchemaEnforcementFailedStopDetails)]
 
         # Creates a new instance of the variant class whose `type` matches the given
         # value, passing the remaining arguments to its constructor.
@@ -79,7 +83,7 @@ module Anthropic
         #   @option args [Anthropic::Models::Beta::BetaResumptionAvailableOnOtherModel, Anthropic::Models::Beta::BetaResumptionUnavailable, nil, Anthropic::Models::Beta::BetaResumptionAvailable, Anthropic::Models::Beta::BetaResumptionUnavailable] :resumption Whether another model can take over the turn with a token.
         #
         # @raise [ArgumentError]
-        # @return [Anthropic::Models::Beta::BetaRefusalStopDetails, Anthropic::Models::Beta::BetaPauseStopDetails, Anthropic::Models::Beta::BetaMaxTokensStopDetails, Anthropic::Models::Beta::BetaServerTimeoutStopDetails, Anthropic::Models::Beta::BetaEndTurnStopDetails, Anthropic::Models::Beta::BetaToolUseStopDetails, Anthropic::Models::Beta::BetaStopSequenceStopDetails, Anthropic::Models::Beta::BetaCompactionStopDetails, Anthropic::Models::Beta::BetaModelContextWindowExceededStopDetails]
+        # @return [Anthropic::Models::Beta::BetaRefusalStopDetails, Anthropic::Models::Beta::BetaPauseStopDetails, Anthropic::Models::Beta::BetaMaxTokensStopDetails, Anthropic::Models::Beta::BetaServerTimeoutStopDetails, Anthropic::Models::Beta::BetaEndTurnStopDetails, Anthropic::Models::Beta::BetaToolUseStopDetails, Anthropic::Models::Beta::BetaStopSequenceStopDetails, Anthropic::Models::Beta::BetaCompactionStopDetails, Anthropic::Models::Beta::BetaModelContextWindowExceededStopDetails, Anthropic::Models::Beta::BetaSchemaEnforcementFailedStopDetails]
         def self.new(type:, **args)
           case type.to_sym
           when :refusal
@@ -100,6 +104,8 @@ module Anthropic
             Anthropic::Beta::BetaCompactionStopDetails.new(**args)
           when :model_context_window_exceeded
             Anthropic::Beta::BetaModelContextWindowExceededStopDetails.new(**args)
+          when :schema_enforcement_failed
+            Anthropic::Beta::BetaSchemaEnforcementFailedStopDetails.new(**args)
           else
             raise ArgumentError, "unknown type: #{type}"
           end

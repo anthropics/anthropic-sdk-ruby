@@ -1185,6 +1185,7 @@ require_relative "anthropic/models/beta/beta_resumption_token_invalid_error_deta
 require_relative "anthropic/models/beta/beta_resumption_token_required_error_details"
 require_relative "anthropic/models/beta/beta_resumption_token_unusable_error_details"
 require_relative "anthropic/models/beta/beta_resumption_unavailable"
+require_relative "anthropic/models/beta/beta_schema_enforcement_failed_stop_details"
 require_relative "anthropic/models/beta/beta_search_result_block_param"
 require_relative "anthropic/models/beta/beta_self_hosted_config"
 require_relative "anthropic/models/beta/beta_self_hosted_config_params"
