@@ -1,0 +1,18 @@
+module Anthropic
+  module Models
+    class BetaModelContextWindowExceededStopDetails = Beta::BetaModelContextWindowExceededStopDetails
+
+    module Beta
+      type beta_model_context_window_exceeded_stop_details =
+        { type: :model_context_window_exceeded }
+
+      class BetaModelContextWindowExceededStopDetails < Anthropic::Internal::Type::BaseModel
+        attr_accessor type: :model_context_window_exceeded
+
+        def initialize: (?type: :model_context_window_exceeded) -> void
+
+        def to_hash: -> { type: :model_context_window_exceeded }
+      end
+    end
+  end
+end

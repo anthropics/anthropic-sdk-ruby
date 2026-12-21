@@ -448,6 +448,17 @@ class Anthropic::Test::Resources::Beta::Messages::StreamingTest < Minitest::Test
     Anthropic::Streaming::MessageStream.new(raw_stream: raw_stream.new(raw_events, 200, {}))
   end
 
+  def test_deltas_of_an_unknown_type_pass_through_unaccumulated
+    known = context_management_sse_response.scan(/^data: (.+)$/).flatten.map do
+      JSON.parse(_1, symbolize_names: true)
+    end
+    unknown = {type: "content_block_delta", index: 0, delta: {type: "unknown_delta", text: "x"}}
+    stream = message_stream(known.dup.insert(2, unknown))
+
+    assert_equal(message_stream(known).map(&:type).insert(2, :content_block_delta), stream.map(&:type))
+    assert_equal(message_stream(known).accumulated_message.to_h, stream.accumulated_message.to_h)
+  end
+
   def test_events_of_an_unknown_type_pass_through_unaccumulated
     known = context_management_sse_response.scan(/^data: (.+)$/).flatten.map do
       JSON.parse(_1, symbolize_names: true)
@@ -468,6 +479,88 @@ class Anthropic::Test::Resources::Beta::Messages::StreamingTest < Minitest::Test
       assert_equal(expected_types, types - ["unknown_event"])
       assert_equal(expected_message, stream.accumulated_message.to_h)
     end
+  end
+
+  def resumption_stream(*block_events)
+    message = {
+      id: "msg_1",
+      type: "message",
+      role: "assistant",
+      content: [],
+      incomplete_content: [],
+      model: "model-a",
+      usage: {input_tokens: 1, output_tokens: 1}
+    }
+    events = [{type: "message_start", message:}, *block_events, {type: "message_stop"}]
+    stub_streaming_response(events.map { "event: #{_1[:type]}\ndata: #{_1.to_json}\n\n" }.join)
+    @client.beta.messages.stream(**compaction_params, resumption: {type: :enabled})
+  end
+
+  def replayed_text_stream
+    resumption_stream(
+      {type: "content_block_start", index: 0, content_block: {type: "text", text: ""}},
+      {type: "content_block_delta", index: 0, delta: {type: "text_delta", text: "old "}, replayed: true},
+      {type: "content_block_delta", index: 0, delta: {type: "text_delta", text: "new"}, replayed: false},
+      {type: "content_block_stop", index: 0, incomplete: false}
+    )
+  end
+
+  def test_incomplete_block_stops_in_its_incomplete_form
+    stream = resumption_stream(
+      {
+        type: "content_block_start",
+        index: 0,
+        content_block: {type: "tool_use", id: "a", name: "get_weather", input: {}}
+      },
+      {type: "content_block_delta", index: 0, delta: {type: "input_json_delta", partial_json: '{"loc'}},
+      {type: "content_block_stop", index: 0, incomplete: true},
+      {type: "content_block_start", index: 0, content_block: {type: "text", text: ""}},
+      {type: "content_block_stop", index: 0, incomplete: false}
+    )
+
+    stop = stream.grep(Anthropic::Streaming::ContentBlockStopEvent).first
+
+    assert_pattern do
+      stop => {incomplete: true, content_block: {type: :incomplete_tool_use, tool_use_id: "a", partial_json: '{"loc'}}
+    end
+    refute_includes(stop.content_block.to_h, :id)
+    assert_empty(stream.accumulated_message.incomplete_content)
+  end
+
+  def test_incomplete_block_of_an_unknown_type_is_left_out
+    message = resumption_stream(
+      {type: "content_block_start", index: 0, content_block: {type: "new_text", text: ""}},
+      {type: "content_block_stop", index: 0, incomplete: true}
+    ).accumulated_message
+
+    assert_equal([[], []], [message.content, message.incomplete_content])
+  end
+
+  def test_incomplete_block_types_are_all_handled
+    assert_equal(
+      [
+        :incomplete_mcp_tool_use,
+        :incomplete_server_tool_use,
+        :incomplete_text,
+        :incomplete_thinking,
+        :incomplete_tool_use
+      ],
+      Anthropic::Beta::BetaIncompleteContentBlock::Type.values.sort,
+      "handle a new type in MessageStream#incomplete_content, then list it here"
+    )
+  end
+
+  def test_text_skips_replayed_text
+    stream = replayed_text_stream
+
+    assert_equal(["new"], stream.text.to_a)
+    assert_equal("old new", stream.accumulated_text)
+  end
+
+  def test_events_carry_replayed
+    events = replayed_text_stream.grep(Anthropic::Streaming::TextEvent)
+
+    assert_equal([["old ", true], ["new", false]], events.map { [_1.text, _1.replayed] })
   end
 
   def test_message_delta_fields_are_all_handled_by_accumulate_event

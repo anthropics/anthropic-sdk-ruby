@@ -1487,6 +1487,25 @@ class Anthropic::Test::Helpers::Threads::BetaMessageThreadTest < Minitest::Test
     end
   end
 
+  def test_partial_reply_does_not_count_an_incomplete_block_as_finished
+    serve(
+      sse(
+        message_start("msg_1"),
+        block_start(0, {type: "thinking", thinking: "", signature: ""}),
+        {**block_stop(0), incomplete: true},
+        block_start(0, {type: "fallback", from: {model: "a"}, to: {model: "b"}}),
+        block_stop(0),
+        block_start(1, {type: "tool_use", id: "toolu_1", name: "lookup", input: {}}),
+        json_delta(1, "{")
+      )
+    )
+    thread = new_thread(tools: TOOLS)
+
+    thread.stream(user("a")).until_done
+
+    assert_equal(%w[fallback], thread.messages.last[:content].map { _1[:type].to_s })
+  end
+
   def test_caller_stops_the_stream_early
     [->(stream) { stream.text.first }, ->(stream) { stream.first(3).then { stream.close } }].each do |stop|
       start_over

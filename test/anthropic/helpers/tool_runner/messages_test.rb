@@ -551,6 +551,7 @@ class Anthropic::Test::Helpers::ToolRunner::MessagesTest < Minitest::Test
       end_turn: :stop,
       stop_sequence: :stop,
       max_tokens: :stop,
+      server_timeout: :stop,
       model_context_window_exceeded: :stop,
       schema_enforcement_failed: :stop,
       refusal: :stop

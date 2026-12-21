@@ -19,6 +19,8 @@ module Anthropic
           metadata: Anthropic::Beta::BetaMetadata,
           output_config: Anthropic::Beta::BetaOutputConfig,
           output_format: Anthropic::Beta::BetaJSONOutputFormat?,
+          resumption: Anthropic::Models::Beta::beta_resumption_param?,
+          server_timeout_minutes: Integer?,
           service_tier: Anthropic::Models::Beta::MessageCreateParams::service_tier,
           speed: Anthropic::Models::Beta::MessageCreateParams::speed?,
           stop_sequences: ::Array[String],
@@ -80,6 +82,10 @@ module Anthropic
         ) -> Anthropic::Beta::BetaOutputConfig
 
         attr_accessor output_format: Anthropic::Beta::BetaJSONOutputFormat?
+
+        attr_accessor resumption: Anthropic::Models::Beta::beta_resumption_param?
+
+        attr_accessor server_timeout_minutes: Integer?
 
         attr_reader service_tier: Anthropic::Models::Beta::MessageCreateParams::service_tier?
 
@@ -150,6 +156,8 @@ module Anthropic
           ?metadata: Anthropic::Beta::BetaMetadata,
           ?output_config: Anthropic::Beta::BetaOutputConfig,
           ?output_format: Anthropic::Beta::BetaJSONOutputFormat?,
+          ?resumption: Anthropic::Models::Beta::beta_resumption_param?,
+          ?server_timeout_minutes: Integer?,
           ?service_tier: Anthropic::Models::Beta::MessageCreateParams::service_tier,
           ?speed: Anthropic::Models::Beta::MessageCreateParams::speed?,
           ?stop_sequences: ::Array[String],
@@ -181,6 +189,8 @@ module Anthropic
           metadata: Anthropic::Beta::BetaMetadata,
           output_config: Anthropic::Beta::BetaOutputConfig,
           output_format: Anthropic::Beta::BetaJSONOutputFormat?,
+          resumption: Anthropic::Models::Beta::beta_resumption_param?,
+          server_timeout_minutes: Integer?,
           service_tier: Anthropic::Models::Beta::MessageCreateParams::service_tier,
           speed: Anthropic::Models::Beta::MessageCreateParams::speed?,
           stop_sequences: ::Array[String],

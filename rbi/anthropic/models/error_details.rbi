@@ -98,7 +98,12 @@ module Anthropic
             Anthropic::Organization::ScanFailedErrorDetails,
             Anthropic::Organization::ScanPendingErrorDetails,
             Anthropic::BetaMCPServerNameInvalidErrorDetails,
+            Anthropic::Beta::BetaResumptionRequestChangedErrorDetails,
+            Anthropic::Beta::BetaResumptionTokenInvalidErrorDetails,
+            Anthropic::Beta::BetaResumptionTokenRequiredErrorDetails,
+            Anthropic::Beta::BetaResumptionTokenUnusableErrorDetails,
             Anthropic::BetaOrganizationMCPServersDisabledErrorDetails,
+            Anthropic::Beta::BetaResumptionTokenCheckUnavailableErrorDetails,
             Anthropic::Beta::BetaEnvironmentCreateDisabledErrorDetails,
             Anthropic::Beta::BetaEnvironmentArchivedErrorDetails,
             Anthropic::Beta::BetaInvalidConfigTypeChangeErrorDetails,
@@ -663,9 +668,34 @@ module Anthropic
             :mcp_server_name_invalid,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
+        RESUMPTION_REQUEST_CHANGED =
+          T.let(
+            :resumption_request_changed,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        RESUMPTION_TOKEN_INVALID =
+          T.let(
+            :resumption_token_invalid,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        RESUMPTION_TOKEN_REQUIRED =
+          T.let(
+            :resumption_token_required,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        RESUMPTION_TOKEN_UNUSABLE =
+          T.let(
+            :resumption_token_unusable,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
         ORGANIZATION_MCP_SERVERS_DISABLED =
           T.let(
             :organization_mcp_servers_disabled,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        RESUMPTION_TOKEN_CHECK_UNAVAILABLE =
+          T.let(
+            :resumption_token_check_unavailable,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         ENVIRONMENT_CREATE_DISABLED =

@@ -79,6 +79,7 @@ class Anthropic::Test::Resources::Messages::StreamingTest < Minitest::Test
       ],
       events.map(&:type)
     )
+    assert_empty(events.flat_map { _1.to_h.keys } & [:replayed, :incomplete])
 
     assert_pattern do
       final_message => {
@@ -755,6 +756,15 @@ class Anthropic::Test::Resources::Messages::StreamingTest < Minitest::Test
     end
     raw_stream = Struct.new(:events, :status, :headers) { def each(&blk) = events.each(&blk) }
     Anthropic::Streaming::MessageStream.new(raw_stream: raw_stream.new(raw_events, 200, {}))
+  end
+
+  def test_deltas_of_an_unknown_type_pass_through_unaccumulated
+    known = basic_sse_response.scan(/^data: (.+)$/).flatten.map { JSON.parse(_1, symbolize_names: true) }
+    unknown = {type: "content_block_delta", index: 0, delta: {type: "unknown_delta", text: "x"}}
+    stream = message_stream(known.dup.insert(2, unknown))
+
+    assert_equal(message_stream(known).map(&:type).insert(2, :content_block_delta), stream.map(&:type))
+    assert_equal(message_stream(known).accumulated_message.to_h, stream.accumulated_message.to_h)
   end
 
   def test_events_of_an_unknown_type_pass_through_unaccumulated

@@ -61,6 +61,10 @@ module Anthropic
         #
         #   @option args [Integer] :index
         #
+        #   @option args [Boolean] :replayed `true` when the response that returned the token already showed this output.
+        #
+        #   @option args [Boolean] :incomplete `true` when the block is left out of `content`, because the response stopped or…
+        #
         # @raise [ArgumentError]
         # @return [Anthropic::Models::Beta::BetaRawMessageStartEvent, Anthropic::Models::Beta::BetaRawMessageDeltaEvent, Anthropic::Models::Beta::BetaRawMessageStopEvent, Anthropic::Models::Beta::BetaRawContentBlockStartEvent, Anthropic::Models::Beta::BetaRawContentBlockDeltaEvent, Anthropic::Models::Beta::BetaRawContentBlockStopEvent]
         def self.new(type:, **args)

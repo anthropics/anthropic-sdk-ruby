@@ -55,7 +55,7 @@ module Anthropic
         # Some parameter documentations has been truncated, see
         # {Anthropic::Models::Beta::MessageCreateParams} for more details.
         #
-        # @overload create(max_tokens:, messages:, model:, billing_policy: nil, cache_control: nil, compaction: nil, container: nil, context_management: nil, diagnostics: nil, fallback_credit_token: nil, fallbacks: nil, inference_geo: nil, mcp_servers: nil, metadata: nil, output_config: nil, output_format: nil, service_tier: nil, speed: nil, stop_sequences: nil, system_: nil, thinking: nil, thread: nil, tool_choice: nil, tools: nil, betas: nil, user_profile_id: nil, workspace_id: nil, request_options: {})
+        # @overload create(max_tokens:, messages:, model:, billing_policy: nil, cache_control: nil, compaction: nil, container: nil, context_management: nil, diagnostics: nil, fallback_credit_token: nil, fallbacks: nil, inference_geo: nil, mcp_servers: nil, metadata: nil, output_config: nil, output_format: nil, resumption: nil, server_timeout_minutes: nil, service_tier: nil, speed: nil, stop_sequences: nil, system_: nil, thinking: nil, thread: nil, tool_choice: nil, tools: nil, betas: nil, user_profile_id: nil, workspace_id: nil, request_options: {})
         #
         # @param max_tokens [Integer] Body param: The maximum number of tokens to generate before stopping.
         #
@@ -88,6 +88,10 @@ module Anthropic
         # @param output_config [Anthropic::Models::Beta::BetaOutputConfig] Body param: Configuration options for the model's output, such as the output…
         #
         # @param output_format [Anthropic::Models::Beta::BetaJSONOutputFormat, nil] Deprecated: Use `output_config.format` instead.
+        #
+        # @param resumption [Anthropic::Models::Beta::BetaResumptionEnabled, Anthropic::Models::Beta::BetaResumptionDisabled, nil] Body param: With `{"type": "enabled"}`, a response that stops at `max_tokens`…
+        #
+        # @param server_timeout_minutes [Integer, nil] Body param: How many minutes the server works on the request: an integer from…
         #
         # @param service_tier [Symbol, Anthropic::Models::Beta::MessageCreateParams::ServiceTier] Body param: Determines whether to use priority capacity (if available) or…
         #
@@ -137,6 +141,10 @@ module Anthropic
         # @raise [Anthropic::Models::RequestBodyEncodingInvalidError]
         # @raise [Anthropic::Models::RequestBodyEncodingUnsupportedError]
         # @raise [Anthropic::Models::RequestJSONValuesLimitExceededError]
+        # @raise [Anthropic::Models::Beta::BetaResumptionRequestChangedError]
+        # @raise [Anthropic::Models::Beta::BetaResumptionTokenInvalidError]
+        # @raise [Anthropic::Models::Beta::BetaResumptionTokenRequiredError]
+        # @raise [Anthropic::Models::Beta::BetaResumptionTokenUnusableError]
         # @raise [Anthropic::Models::ThreadAlreadyContinuedError]
         # @raise [Anthropic::Models::ThreadContinueInFlightError]
         # @raise [Anthropic::Models::ThreadFingerprintMismatchError]
@@ -161,6 +169,7 @@ module Anthropic
         # @raise [Anthropic::Models::CMEKKeyUnreachableError]
         # @raise [Anthropic::Models::StorageNotReadyError]
         # @raise [Anthropic::Models::CompactionUnavailableError]
+        # @raise [Anthropic::Models::Beta::BetaResumptionTokenCheckUnavailableError]
         #
         # @return [Anthropic::Models::Beta::BetaMessage]
         #
@@ -226,7 +235,7 @@ module Anthropic
         # Some parameter documentations has been truncated, see
         # {Anthropic::Models::Beta::MessageCreateParams} for more details.
         #
-        # @overload stream_raw(max_tokens:, messages:, model:, billing_policy: nil, cache_control: nil, compaction: nil, container: nil, context_management: nil, diagnostics: nil, fallback_credit_token: nil, fallbacks: nil, inference_geo: nil, mcp_servers: nil, metadata: nil, output_config: nil, output_format: nil, service_tier: nil, speed: nil, stop_sequences: nil, system_: nil, thinking: nil, thread: nil, tool_choice: nil, tools: nil, betas: nil, user_profile_id: nil, workspace_id: nil, request_options: {})
+        # @overload stream_raw(max_tokens:, messages:, model:, billing_policy: nil, cache_control: nil, compaction: nil, container: nil, context_management: nil, diagnostics: nil, fallback_credit_token: nil, fallbacks: nil, inference_geo: nil, mcp_servers: nil, metadata: nil, output_config: nil, output_format: nil, resumption: nil, server_timeout_minutes: nil, service_tier: nil, speed: nil, stop_sequences: nil, system_: nil, thinking: nil, thread: nil, tool_choice: nil, tools: nil, betas: nil, user_profile_id: nil, workspace_id: nil, request_options: {})
         #
         # @param max_tokens [Integer] Body param: The maximum number of tokens to generate before stopping.
         #
@@ -259,6 +268,10 @@ module Anthropic
         # @param output_config [Anthropic::Models::Beta::BetaOutputConfig] Body param: Configuration options for the model's output, such as the output…
         #
         # @param output_format [Anthropic::Models::Beta::BetaJSONOutputFormat, nil] Deprecated: Use `output_config.format` instead.
+        #
+        # @param resumption [Anthropic::Models::Beta::BetaResumptionEnabled, Anthropic::Models::Beta::BetaResumptionDisabled, nil] Body param: With `{"type": "enabled"}`, a response that stops at `max_tokens`…
+        #
+        # @param server_timeout_minutes [Integer, nil] Body param: How many minutes the server works on the request: an integer from…
         #
         # @param service_tier [Symbol, Anthropic::Models::Beta::MessageCreateParams::ServiceTier] Body param: Determines whether to use priority capacity (if available) or…
         #
@@ -308,6 +321,10 @@ module Anthropic
         # @raise [Anthropic::Models::RequestBodyEncodingInvalidError]
         # @raise [Anthropic::Models::RequestBodyEncodingUnsupportedError]
         # @raise [Anthropic::Models::RequestJSONValuesLimitExceededError]
+        # @raise [Anthropic::Models::Beta::BetaResumptionRequestChangedError]
+        # @raise [Anthropic::Models::Beta::BetaResumptionTokenInvalidError]
+        # @raise [Anthropic::Models::Beta::BetaResumptionTokenRequiredError]
+        # @raise [Anthropic::Models::Beta::BetaResumptionTokenUnusableError]
         # @raise [Anthropic::Models::ThreadAlreadyContinuedError]
         # @raise [Anthropic::Models::ThreadContinueInFlightError]
         # @raise [Anthropic::Models::ThreadFingerprintMismatchError]
@@ -332,6 +349,7 @@ module Anthropic
         # @raise [Anthropic::Models::CMEKKeyUnreachableError]
         # @raise [Anthropic::Models::StorageNotReadyError]
         # @raise [Anthropic::Models::CompactionUnavailableError]
+        # @raise [Anthropic::Models::Beta::BetaResumptionTokenCheckUnavailableError]
         #
         # @return [Anthropic::Internal::Type::BaseStream<Anthropic::Models::Beta::BetaRawMessageStartEvent, Anthropic::Models::Beta::BetaRawMessageDeltaEvent, Anthropic::Models::Beta::BetaRawMessageStopEvent, Anthropic::Models::Beta::BetaRawContentBlockStartEvent, Anthropic::Models::Beta::BetaRawContentBlockDeltaEvent, Anthropic::Models::Beta::BetaRawContentBlockStopEvent>]
         #
@@ -383,7 +401,7 @@ module Anthropic
         # Some parameter documentations has been truncated, see
         # {Anthropic::Models::Beta::MessageCountTokensParams} for more details.
         #
-        # @overload count_tokens(messages:, model:, billing_policy: nil, cache_control: nil, compaction: nil, context_management: nil, mcp_servers: nil, output_config: nil, output_format: nil, speed: nil, system_: nil, thinking: nil, tool_choice: nil, tools: nil, betas: nil, user_profile_id: nil, workspace_id: nil, request_options: {})
+        # @overload count_tokens(messages:, model:, billing_policy: nil, cache_control: nil, compaction: nil, context_management: nil, mcp_servers: nil, output_config: nil, output_format: nil, resumption: nil, speed: nil, system_: nil, thinking: nil, tool_choice: nil, tools: nil, betas: nil, user_profile_id: nil, workspace_id: nil, request_options: {})
         #
         # @param messages [Array<Anthropic::Models::Beta::BetaUserMessageParam, Anthropic::Models::Beta::BetaAssistantMessageParam, Anthropic::Models::Beta::BetaSystemMessageParam>] Body param: Input messages.
         #
@@ -402,6 +420,8 @@ module Anthropic
         # @param output_config [Anthropic::Models::Beta::BetaOutputConfig] Body param: Configuration options for the model's output, such as the output…
         #
         # @param output_format [Anthropic::Models::Beta::BetaJSONOutputFormat, nil] Deprecated: Use `output_config.format` instead.
+        #
+        # @param resumption [Anthropic::Models::Beta::BetaResumptionEnabled, Anthropic::Models::Beta::BetaResumptionDisabled, nil] Body param: Accepted here so that you can count the request that continues a…
         #
         # @param speed [Symbol, Anthropic::Models::Beta::MessageCountTokensParams::Speed, nil] Body param: The inference speed mode for this request.
         #
@@ -437,6 +457,10 @@ module Anthropic
         # @raise [Anthropic::Models::RequestBodyEncodingInvalidError]
         # @raise [Anthropic::Models::RequestBodyEncodingUnsupportedError]
         # @raise [Anthropic::Models::RequestJSONValuesLimitExceededError]
+        # @raise [Anthropic::Models::Beta::BetaResumptionRequestChangedError]
+        # @raise [Anthropic::Models::Beta::BetaResumptionTokenInvalidError]
+        # @raise [Anthropic::Models::Beta::BetaResumptionTokenRequiredError]
+        # @raise [Anthropic::Models::Beta::BetaResumptionTokenUnusableError]
         # @raise [Anthropic::Models::ToolNameConflictError]
         # @raise [Anthropic::Models::ToolReferenceUnresolvedError]
         # @raise [Anthropic::Models::BetaOrganizationMCPServersDisabledError]
@@ -444,6 +468,7 @@ module Anthropic
         # @raise [Anthropic::Models::RequestBodyTooLargeAfterDecodingError]
         # @raise [Anthropic::Models::EnforcedSpendLimitReachedError]
         # @raise [Anthropic::Models::CompactionUnavailableError]
+        # @raise [Anthropic::Models::Beta::BetaResumptionTokenCheckUnavailableError]
         #
         # @return [Anthropic::Models::Beta::BetaMessageTokensCount]
         #
@@ -477,7 +502,7 @@ module Anthropic
         # Some parameter documentations has been truncated, see
         # {Anthropic::Models::Beta::MessageCreateParams} for more details.
         #
-        # @overload stream(max_tokens:, messages:, model:, billing_policy: nil, cache_control: nil, compaction: nil, container: nil, context_management: nil, diagnostics: nil, fallback_credit_token: nil, fallbacks: nil, inference_geo: nil, mcp_servers: nil, metadata: nil, output_config: nil, output_format: nil, service_tier: nil, speed: nil, stop_sequences: nil, system_: nil, thinking: nil, thread: nil, tool_choice: nil, tools: nil, betas: nil, user_profile_id: nil, workspace_id: nil, request_options: {})
+        # @overload stream(max_tokens:, messages:, model:, billing_policy: nil, cache_control: nil, compaction: nil, container: nil, context_management: nil, diagnostics: nil, fallback_credit_token: nil, fallbacks: nil, inference_geo: nil, mcp_servers: nil, metadata: nil, output_config: nil, output_format: nil, resumption: nil, server_timeout_minutes: nil, service_tier: nil, speed: nil, stop_sequences: nil, system_: nil, thinking: nil, thread: nil, tool_choice: nil, tools: nil, betas: nil, user_profile_id: nil, workspace_id: nil, request_options: {})
         #
         # @param max_tokens [Integer] Body param: The maximum number of tokens to generate before stopping.
         #
@@ -510,6 +535,10 @@ module Anthropic
         # @param output_config [Anthropic::Models::Beta::BetaOutputConfig] Body param: Configuration options for the model's output, such as the output…
         #
         # @param output_format [Anthropic::Models::Beta::BetaJSONOutputFormat, nil] Deprecated: Use `output_config.format` instead.
+        #
+        # @param resumption [Anthropic::Models::Beta::BetaResumptionEnabled, Anthropic::Models::Beta::BetaResumptionDisabled, nil] Body param: With `{"type": "enabled"}`, a response that stops at `max_tokens`…
+        #
+        # @param server_timeout_minutes [Integer, nil] Body param: How many minutes the server works on the request: an integer from…
         #
         # @param service_tier [Symbol, Anthropic::Models::Beta::MessageCreateParams::ServiceTier] Body param: Determines whether to use priority capacity (if available) or…
         #
@@ -559,6 +588,10 @@ module Anthropic
         # @raise [Anthropic::Models::RequestBodyEncodingInvalidError]
         # @raise [Anthropic::Models::RequestBodyEncodingUnsupportedError]
         # @raise [Anthropic::Models::RequestJSONValuesLimitExceededError]
+        # @raise [Anthropic::Models::Beta::BetaResumptionRequestChangedError]
+        # @raise [Anthropic::Models::Beta::BetaResumptionTokenInvalidError]
+        # @raise [Anthropic::Models::Beta::BetaResumptionTokenRequiredError]
+        # @raise [Anthropic::Models::Beta::BetaResumptionTokenUnusableError]
         # @raise [Anthropic::Models::ThreadAlreadyContinuedError]
         # @raise [Anthropic::Models::ThreadContinueInFlightError]
         # @raise [Anthropic::Models::ThreadFingerprintMismatchError]
@@ -583,6 +616,7 @@ module Anthropic
         # @raise [Anthropic::Models::CMEKKeyUnreachableError]
         # @raise [Anthropic::Models::StorageNotReadyError]
         # @raise [Anthropic::Models::CompactionUnavailableError]
+        # @raise [Anthropic::Models::Beta::BetaResumptionTokenCheckUnavailableError]
         #
         # @return [Anthropic::Helpers::Streaming::MessageStream]
         def stream(params)
@@ -608,7 +642,7 @@ module Anthropic
         # Some parameter documentations has been truncated, see
         # {Anthropic::Models::Beta::MessageCreateParams} for more details.
         #
-        # @overload tool_runner(max_tokens:, messages:, model:, billing_policy: nil, cache_control: nil, container: nil, context_management: nil, diagnostics: nil, fallback_credit_token: nil, fallbacks: nil, inference_geo: nil, mcp_servers: nil, metadata: nil, output_config: nil, output_format: nil, service_tier: nil, speed: nil, stop_sequences: nil, system_: nil, thinking: nil, tool_choice: nil, tools: nil, betas: nil, user_profile_id: nil, workspace_id: nil, max_iterations: nil, thread: nil, request_options: {})
+        # @overload tool_runner(max_tokens:, messages:, model:, billing_policy: nil, cache_control: nil, container: nil, context_management: nil, diagnostics: nil, fallback_credit_token: nil, fallbacks: nil, inference_geo: nil, mcp_servers: nil, metadata: nil, output_config: nil, output_format: nil, resumption: nil, server_timeout_minutes: nil, service_tier: nil, speed: nil, stop_sequences: nil, system_: nil, thinking: nil, tool_choice: nil, tools: nil, betas: nil, user_profile_id: nil, workspace_id: nil, max_iterations: nil, thread: nil, request_options: {})
         #
         # @param max_tokens [Integer] Body param: The maximum number of tokens to generate before stopping.
         #
@@ -639,6 +673,10 @@ module Anthropic
         # @param output_config [Anthropic::Models::Beta::BetaOutputConfig] Body param: Configuration options for the model's output, such as the output…
         #
         # @param output_format [Anthropic::Models::Beta::BetaJSONOutputFormat, nil] Deprecated: Use `output_config.format` instead.
+        #
+        # @param resumption [Anthropic::Models::Beta::BetaResumptionEnabled, Anthropic::Models::Beta::BetaResumptionDisabled, nil] Body param: With `{"type": "enabled"}`, a response that stops at `max_tokens`…
+        #
+        # @param server_timeout_minutes [Integer, nil] Body param: How many minutes the server works on the request: an integer from…
         #
         # @param service_tier [Symbol, Anthropic::Models::Beta::MessageCreateParams::ServiceTier] Body param: Determines whether to use priority capacity (if available) or…
         #
@@ -690,6 +728,10 @@ module Anthropic
         # @raise [Anthropic::Models::RequestBodyEncodingInvalidError]
         # @raise [Anthropic::Models::RequestBodyEncodingUnsupportedError]
         # @raise [Anthropic::Models::RequestJSONValuesLimitExceededError]
+        # @raise [Anthropic::Models::Beta::BetaResumptionRequestChangedError]
+        # @raise [Anthropic::Models::Beta::BetaResumptionTokenInvalidError]
+        # @raise [Anthropic::Models::Beta::BetaResumptionTokenRequiredError]
+        # @raise [Anthropic::Models::Beta::BetaResumptionTokenUnusableError]
         # @raise [Anthropic::Models::ThreadAlreadyContinuedError]
         # @raise [Anthropic::Models::ThreadContinueInFlightError]
         # @raise [Anthropic::Models::ThreadFingerprintMismatchError]
@@ -714,6 +756,7 @@ module Anthropic
         # @raise [Anthropic::Models::CMEKKeyUnreachableError]
         # @raise [Anthropic::Models::StorageNotReadyError]
         # @raise [Anthropic::Models::CompactionUnavailableError]
+        # @raise [Anthropic::Models::Beta::BetaResumptionTokenCheckUnavailableError]
         #
         # @return [Anthropic::Helpers::Tools::Runner]
         def tool_runner(params)

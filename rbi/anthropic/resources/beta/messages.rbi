@@ -60,6 +60,14 @@ module Anthropic
             output_config: Anthropic::Beta::BetaOutputConfig::OrHash,
             output_format:
               T.nilable(Anthropic::Beta::BetaJSONOutputFormat::OrHash),
+            resumption:
+              T.nilable(
+                T.any(
+                  Anthropic::Beta::BetaResumptionEnabled::OrHash,
+                  Anthropic::Beta::BetaResumptionDisabled::OrHash
+                )
+              ),
+            server_timeout_minutes: T.nilable(Integer),
             service_tier:
               Anthropic::Beta::MessageCreateParams::ServiceTier::OrSymbol,
             speed:
@@ -139,6 +147,8 @@ module Anthropic
           metadata: nil,
           output_config: nil,
           output_format: nil,
+          resumption: nil,
+          server_timeout_minutes: nil,
           service_tier: nil,
           speed: nil,
           stop_sequences: nil,
@@ -216,6 +226,14 @@ module Anthropic
             output_config: Anthropic::Beta::BetaOutputConfig::OrHash,
             output_format:
               T.nilable(Anthropic::Beta::BetaJSONOutputFormat::OrHash),
+            resumption:
+              T.nilable(
+                T.any(
+                  Anthropic::Beta::BetaResumptionEnabled::OrHash,
+                  Anthropic::Beta::BetaResumptionDisabled::OrHash
+                )
+              ),
+            server_timeout_minutes: T.nilable(Integer),
             service_tier:
               Anthropic::Beta::MessageCreateParams::ServiceTier::OrSymbol,
             speed:
@@ -456,6 +474,19 @@ module Anthropic
           # responses. `output_config.format` replaces this parameter. See
           # [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
           output_format: nil,
+          # Body param: With `{"type": "enabled"}`, a response that stops at `max_tokens`,
+          # the server timeout, `pause_turn` or a refusal leaves any incomplete block out of
+          # `content`, and `stop_details.resumption` says whether a token continues the
+          # turn. After a refusal, the token is for another model. `{"type": "disabled"}`,
+          # the default, returns no token.
+          resumption: nil,
+          # Body param: How many minutes the server works on the request: an integer from 15
+          # to 60. The default is 60. The value is an upper bound and is not precise. A
+          # request that is still running at the timeout ends in a `timeout_error`. With
+          # `resumption` enabled, it ends with `stop_reason: "server_timeout"` instead,
+          # unless it has no new output or the server cannot stop it cleanly. A client that
+          # enables `resumption` can set its own timeout to the same value.
+          server_timeout_minutes: nil,
           # Body param: Determines whether to use priority capacity (if available) or
           # standard capacity for this request.
           #
@@ -663,6 +694,14 @@ module Anthropic
             output_config: Anthropic::Beta::BetaOutputConfig::OrHash,
             output_format:
               T.nilable(Anthropic::Beta::BetaJSONOutputFormat::OrHash),
+            resumption:
+              T.nilable(
+                T.any(
+                  Anthropic::Beta::BetaResumptionEnabled::OrHash,
+                  Anthropic::Beta::BetaResumptionDisabled::OrHash
+                )
+              ),
+            server_timeout_minutes: T.nilable(Integer),
             service_tier:
               Anthropic::Beta::MessageCreateParams::ServiceTier::OrSymbol,
             speed:
@@ -908,6 +947,19 @@ module Anthropic
           # responses. `output_config.format` replaces this parameter. See
           # [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
           output_format: nil,
+          # Body param: With `{"type": "enabled"}`, a response that stops at `max_tokens`,
+          # the server timeout, `pause_turn` or a refusal leaves any incomplete block out of
+          # `content`, and `stop_details.resumption` says whether a token continues the
+          # turn. After a refusal, the token is for another model. `{"type": "disabled"}`,
+          # the default, returns no token.
+          resumption: nil,
+          # Body param: How many minutes the server works on the request: an integer from 15
+          # to 60. The default is 60. The value is an upper bound and is not precise. A
+          # request that is still running at the timeout ends in a `timeout_error`. With
+          # `resumption` enabled, it ends with `stop_reason: "server_timeout"` instead,
+          # unless it has no new output or the server cannot stop it cleanly. A client that
+          # enables `resumption` can set its own timeout to the same value.
+          server_timeout_minutes: nil,
           # Body param: Determines whether to use priority capacity (if available) or
           # standard capacity for this request.
           #
@@ -1089,6 +1141,13 @@ module Anthropic
             output_config: Anthropic::Beta::BetaOutputConfig::OrHash,
             output_format:
               T.nilable(Anthropic::Beta::BetaJSONOutputFormat::OrHash),
+            resumption:
+              T.nilable(
+                T.any(
+                  Anthropic::Beta::BetaResumptionEnabled::OrHash,
+                  Anthropic::Beta::BetaResumptionDisabled::OrHash
+                )
+              ),
             speed:
               T.nilable(
                 Anthropic::Beta::MessageCountTokensParams::Speed::OrSymbol
@@ -1258,6 +1317,11 @@ module Anthropic
           # responses. `output_config.format` replaces this parameter. See
           # [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
           output_format: nil,
+          # Body param: Accepted here so that you can count the request that continues a
+          # paused turn. The request must match the paused request in the fields that this
+          # endpoint accepts. The block that the token stands for is counted. Counting does
+          # not use the token up.
+          resumption: nil,
           # Body param: The inference speed mode for this request. `"fast"` enables high
           # output-tokens-per-second inference.
           #
@@ -1431,6 +1495,14 @@ module Anthropic
             output_config: Anthropic::Beta::BetaOutputConfig::OrHash,
             output_format:
               T.nilable(Anthropic::Beta::BetaJSONOutputFormat::OrHash),
+            resumption:
+              T.nilable(
+                T.any(
+                  Anthropic::Beta::BetaResumptionEnabled::OrHash,
+                  Anthropic::Beta::BetaResumptionDisabled::OrHash
+                )
+              ),
+            server_timeout_minutes: T.nilable(Integer),
             service_tier:
               Anthropic::Beta::MessageCreateParams::ServiceTier::OrSymbol,
             speed:
@@ -1670,6 +1742,19 @@ module Anthropic
           # responses. `output_config.format` replaces this parameter. See
           # [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
           output_format: nil,
+          # Body param: With `{"type": "enabled"}`, a response that stops at `max_tokens`,
+          # the server timeout, `pause_turn` or a refusal leaves any incomplete block out of
+          # `content`, and `stop_details.resumption` says whether a token continues the
+          # turn. After a refusal, the token is for another model. `{"type": "disabled"}`,
+          # the default, returns no token.
+          resumption: nil,
+          # Body param: How many minutes the server works on the request: an integer from 15
+          # to 60. The default is 60. The value is an upper bound and is not precise. A
+          # request that is still running at the timeout ends in a `timeout_error`. With
+          # `resumption` enabled, it ends with `stop_reason: "server_timeout"` instead,
+          # unless it has no new output or the server cannot stop it cleanly. A client that
+          # enables `resumption` can set its own timeout to the same value.
+          server_timeout_minutes: nil,
           # Body param: Determines whether to use priority capacity (if available) or
           # standard capacity for this request.
           #
@@ -1871,6 +1956,14 @@ module Anthropic
             output_config: Anthropic::Beta::BetaOutputConfig::OrHash,
             output_format:
               T.nilable(Anthropic::Beta::BetaJSONOutputFormat::OrHash),
+            resumption:
+              T.nilable(
+                T.any(
+                  Anthropic::Beta::BetaResumptionEnabled::OrHash,
+                  Anthropic::Beta::BetaResumptionDisabled::OrHash
+                )
+              ),
+            server_timeout_minutes: T.nilable(Integer),
             service_tier:
               Anthropic::Beta::MessageCreateParams::ServiceTier::OrSymbol,
             speed:
@@ -2096,6 +2189,19 @@ module Anthropic
           # responses. `output_config.format` replaces this parameter. See
           # [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
           output_format: nil,
+          # Body param: With `{"type": "enabled"}`, a response that stops at `max_tokens`,
+          # the server timeout, `pause_turn` or a refusal leaves any incomplete block out of
+          # `content`, and `stop_details.resumption` says whether a token continues the
+          # turn. After a refusal, the token is for another model. `{"type": "disabled"}`,
+          # the default, returns no token.
+          resumption: nil,
+          # Body param: How many minutes the server works on the request: an integer from 15
+          # to 60. The default is 60. The value is an upper bound and is not precise. A
+          # request that is still running at the timeout ends in a `timeout_error`. With
+          # `resumption` enabled, it ends with `stop_reason: "server_timeout"` instead,
+          # unless it has no new output or the server cannot stop it cleanly. A client that
+          # enables `resumption` can set its own timeout to the same value.
+          server_timeout_minutes: nil,
           # Body param: Determines whether to use priority capacity (if available) or
           # standard capacity for this request.
           #

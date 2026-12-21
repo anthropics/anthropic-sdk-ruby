@@ -1,0 +1,85 @@
+module Anthropic
+  module Models
+    module BetaIncompleteContentBlock = Beta::BetaIncompleteContentBlock
+
+    module Beta
+      type beta_incomplete_content_block =
+        Anthropic::Beta::BetaIncompleteTextBlock
+        | Anthropic::Beta::BetaIncompleteThinkingBlock
+        | Anthropic::Beta::BetaIncompleteToolUseBlock
+        | Anthropic::Beta::BetaIncompleteServerToolUseBlock
+        | Anthropic::Beta::BetaIncompleteMCPToolUseBlock
+
+      module BetaIncompleteContentBlock
+        extend Anthropic::Internal::Type::Union
+
+        type type_ =
+          :incomplete_text
+          | :incomplete_thinking
+          | :incomplete_tool_use
+          | :incomplete_server_tool_use
+          | :incomplete_mcp_tool_use
+
+        module Type
+          extend Anthropic::Internal::Type::Enum
+
+          INCOMPLETE_TEXT: :incomplete_text
+          INCOMPLETE_THINKING: :incomplete_thinking
+          INCOMPLETE_TOOL_USE: :incomplete_tool_use
+          INCOMPLETE_SERVER_TOOL_USE: :incomplete_server_tool_use
+          INCOMPLETE_MCP_TOOL_USE: :incomplete_mcp_tool_use
+
+          def self?.values: -> ::Array[Anthropic::Models::Beta::BetaIncompleteContentBlock::type_]
+        end
+
+        def self?.variants: -> ::Array[Anthropic::Models::Beta::beta_incomplete_content_block]
+
+        def self.new:
+          (
+            type: :incomplete_text | "incomplete_text",
+            citations: ::Array[Anthropic::Models::Beta::beta_text_citation]?,
+            text: String
+          ) -> Anthropic::Beta::BetaIncompleteTextBlock
+          | (
+            type: :incomplete_thinking | "incomplete_thinking",
+            thinking: String
+          ) -> Anthropic::Beta::BetaIncompleteThinkingBlock
+          | (
+            type: :incomplete_tool_use | "incomplete_tool_use",
+            name: String,
+            partial_json: String,
+            tool_use_id: String,
+            toolset_name: String?,
+            ?caller_: Anthropic::Models::Beta::beta_tool_use_caller
+          ) -> Anthropic::Beta::BetaIncompleteToolUseBlock
+          | (
+            type: :incomplete_server_tool_use | "incomplete_server_tool_use",
+            name: String,
+            partial_json: String,
+            tool_use_id: String,
+            ?caller_: Anthropic::Models::Beta::beta_tool_use_caller
+          ) -> Anthropic::Beta::BetaIncompleteServerToolUseBlock
+          | (
+            type: :incomplete_mcp_tool_use | "incomplete_mcp_tool_use",
+            name: String,
+            partial_json: String,
+            server_name: String,
+            tool_use_id: String
+          ) -> Anthropic::Beta::BetaIncompleteMCPToolUseBlock
+          | (
+            type: Anthropic::Models::Beta::BetaIncompleteContentBlock::type_
+            | String,
+            ?citations: ::Array[Anthropic::Models::Beta::beta_text_citation]?,
+            ?text: String,
+            ?thinking: String,
+            ?name: String,
+            ?partial_json: String,
+            ?tool_use_id: String,
+            ?toolset_name: String?,
+            ?caller_: Anthropic::Models::Beta::beta_tool_use_caller,
+            ?server_name: String
+          ) -> Anthropic::Models::Beta::beta_incomplete_content_block
+      end
+    end
+  end
+end

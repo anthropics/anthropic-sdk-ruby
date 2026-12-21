@@ -12,11 +12,12 @@ module Anthropic
           diagnostics: Anthropic::Beta::BetaDiagnostics?,
           model: Anthropic::Models::model,
           role: :assistant,
-          stop_details: Anthropic::Beta::BetaRefusalStopDetails?,
+          stop_details: Anthropic::Models::Beta::beta_stop_details?,
           stop_reason: Anthropic::Models::Beta::beta_stop_reason?,
           stop_sequence: String?,
           type: :message,
           usage: Anthropic::Beta::BetaUsage,
+          incomplete_content: ::Array[Anthropic::Models::Beta::beta_incomplete_content_block],
           input_transformations: ::Array[Anthropic::Models::Beta::beta_input_transformation]?
         }
 
@@ -37,7 +38,7 @@ module Anthropic
 
         attr_accessor role: :assistant
 
-        attr_accessor stop_details: Anthropic::Beta::BetaRefusalStopDetails?
+        attr_accessor stop_details: Anthropic::Models::Beta::beta_stop_details?
 
         attr_accessor stop_reason: Anthropic::Models::Beta::beta_stop_reason?
 
@@ -46,6 +47,12 @@ module Anthropic
         attr_accessor type: :message
 
         attr_accessor usage: Anthropic::Beta::BetaUsage
+
+        attr_reader incomplete_content: ::Array[Anthropic::Models::Beta::beta_incomplete_content_block]?
+
+        def incomplete_content=: (
+          ::Array[Anthropic::Models::Beta::beta_incomplete_content_block]
+        ) -> ::Array[Anthropic::Models::Beta::beta_incomplete_content_block]
 
         attr_accessor input_transformations: ::Array[Anthropic::Models::Beta::beta_input_transformation]?
 
@@ -56,10 +63,11 @@ module Anthropic
           context_management: Anthropic::Beta::BetaContextManagementResponse?,
           diagnostics: Anthropic::Beta::BetaDiagnostics?,
           model: Anthropic::Models::model,
-          stop_details: Anthropic::Beta::BetaRefusalStopDetails?,
+          stop_details: Anthropic::Models::Beta::beta_stop_details?,
           stop_reason: Anthropic::Models::Beta::beta_stop_reason?,
           stop_sequence: String?,
           usage: Anthropic::Beta::BetaUsage,
+          ?incomplete_content: ::Array[Anthropic::Models::Beta::beta_incomplete_content_block],
           ?input_transformations: ::Array[Anthropic::Models::Beta::beta_input_transformation]?,
           ?role: :assistant,
           ?type: :message
@@ -73,11 +81,12 @@ module Anthropic
           diagnostics: Anthropic::Beta::BetaDiagnostics?,
           model: Anthropic::Models::model,
           role: :assistant,
-          stop_details: Anthropic::Beta::BetaRefusalStopDetails?,
+          stop_details: Anthropic::Models::Beta::beta_stop_details?,
           stop_reason: Anthropic::Models::Beta::beta_stop_reason?,
           stop_sequence: String?,
           type: :message,
           usage: Anthropic::Beta::BetaUsage,
+          incomplete_content: ::Array[Anthropic::Models::Beta::beta_incomplete_content_block],
           input_transformations: ::Array[Anthropic::Models::Beta::beta_input_transformation]?
         }
       end

@@ -1,0 +1,17 @@
+module Anthropic
+  module Models
+    class BetaCompactionStopDetails = Beta::BetaCompactionStopDetails
+
+    module Beta
+      type beta_compaction_stop_details = { type: :compaction }
+
+      class BetaCompactionStopDetails < Anthropic::Internal::Type::BaseModel
+        attr_accessor type: :compaction
+
+        def initialize: (?type: :compaction) -> void
+
+        def to_hash: -> { type: :compaction }
+      end
+    end
+  end
+end

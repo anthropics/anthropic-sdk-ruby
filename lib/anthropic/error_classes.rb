@@ -123,6 +123,10 @@ module Anthropic
         [400, "request_body_encoding_unsupported"] => Anthropic::Models::RequestBodyEncodingUnsupportedError,
         [400, "request_body_timeout"] => Anthropic::Models::BetaRequestBodyTimeoutError,
         [400, "request_json_values_limit_exceeded"] => Anthropic::Models::RequestJSONValuesLimitExceededError,
+        [400, "resumption_request_changed"] => Anthropic::Models::Beta::BetaResumptionRequestChangedError,
+        [400, "resumption_token_invalid"] => Anthropic::Models::Beta::BetaResumptionTokenInvalidError,
+        [400, "resumption_token_required"] => Anthropic::Models::Beta::BetaResumptionTokenRequiredError,
+        [400, "resumption_token_unusable"] => Anthropic::Models::Beta::BetaResumptionTokenUnusableError,
         [400, "scan_failed"] => Anthropic::Models::Organization::ScanFailedError,
         [400, "settings_document_limit_exceeded"] => Anthropic::Models::Beta::Organization::ClaudeCode::BetaSettingsDocumentLimitExceededError,
         [400, "settings_history_limit_exceeded"] => Anthropic::Models::Beta::Organization::ClaudeCode::BetaSettingsHistoryLimitExceededError,
@@ -227,7 +231,8 @@ module Anthropic
         [503, "registration_pending"] => Anthropic::Models::Organization::RegistrationPendingError,
         [503, "storage_not_ready"] => Anthropic::Models::StorageNotReadyError,
         [503, "workspace_created_incomplete"] => Anthropic::Models::Organization::WorkspaceCreatedIncompleteError,
-        [529, "compaction_unavailable"] => Anthropic::Models::CompactionUnavailableError
+        [529, "compaction_unavailable"] => Anthropic::Models::CompactionUnavailableError,
+        [529, "resumption_token_check_unavailable"] => Anthropic::Models::Beta::BetaResumptionTokenCheckUnavailableError
       }.freeze
   end
 end

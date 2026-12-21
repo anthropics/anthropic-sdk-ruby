@@ -183,6 +183,16 @@ class AnthropicBetaRefusalFallbackMiddlewareTest < Minitest::Test
     assert_match(/`fallbacks:` request param is not supported/, err.message)
   end
 
+  def test_throws_when_the_request_enables_resumption
+    client = make_client([{model: "fallback-model"}])
+
+    err = assert_raises(Anthropic::Errors::Error) do
+      client.beta.messages.create(**PARAMS, resumption: {type: :enabled})
+    end
+    assert_match(/does not support `resumption:`/, err.message)
+    assert_not_requested(:post, "http://localhost/v1/messages")
+  end
+
   def test_ignores_the_non_beta_messages_endpoint
     stub_request(:post, "http://localhost/v1/messages")
       .to_return_json(status: 200, body: refusal_body("primary-model", fallback_credit_token: "tok"))

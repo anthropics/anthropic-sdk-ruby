@@ -109,8 +109,8 @@ module Anthropic
         #
         #   This is `null` when the `stop_reason` has no additional detail to report.
         #
-        #   @return [Anthropic::Models::Beta::BetaRefusalStopDetails, nil]
-        required :stop_details, -> { Anthropic::Beta::BetaRefusalStopDetails }, nil?: true
+        #   @return [Anthropic::Models::Beta::BetaRefusalStopDetails, Anthropic::Models::Beta::BetaPauseStopDetails, Anthropic::Models::Beta::BetaMaxTokensStopDetails, Anthropic::Models::Beta::BetaServerTimeoutStopDetails, Anthropic::Models::Beta::BetaEndTurnStopDetails, Anthropic::Models::Beta::BetaToolUseStopDetails, Anthropic::Models::Beta::BetaStopSequenceStopDetails, Anthropic::Models::Beta::BetaCompactionStopDetails, Anthropic::Models::Beta::BetaModelContextWindowExceededStopDetails, nil]
+        required :stop_details, union: -> { Anthropic::Beta::BetaStopDetails }, nil?: true
 
         # @!attribute stop_reason
         #   The reason the response stopped.
@@ -173,6 +173,16 @@ module Anthropic
         #   @return [Anthropic::Models::Beta::BetaUsage]
         required :usage, -> { Anthropic::Beta::BetaUsage }
 
+        # @!attribute incomplete_content
+        #   The block that was left out of `content` because the response stopped before the
+        #   block finished. `[]` when no block was left out or the block is not shown, and
+        #   in `message_start`: a streaming client builds the list from the block that
+        #   closes with `incomplete: true`. Do not send an item back in a request.
+        #
+        #   @return [Array<Anthropic::Models::Beta::BetaIncompleteTextBlock, Anthropic::Models::Beta::BetaIncompleteThinkingBlock, Anthropic::Models::Beta::BetaIncompleteToolUseBlock, Anthropic::Models::Beta::BetaIncompleteServerToolUseBlock, Anthropic::Models::Beta::BetaIncompleteMCPToolUseBlock>, nil]
+        optional :incomplete_content,
+                 -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaIncompleteContentBlock] }
+
         # @!attribute input_transformations
         #   Changes the API made to the request's input before showing it to the model, and
         #   blocks that failed a binding check but were left unchanged: one entry per block,
@@ -200,7 +210,7 @@ module Anthropic
                  -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaInputTransformation] },
                  nil?: true
 
-        # @!method initialize(id:, container:, content:, context_management:, diagnostics:, model:, stop_details:, stop_reason:, stop_sequence:, usage:, input_transformations: nil, role: :assistant, type: :message)
+        # @!method initialize(id:, container:, content:, context_management:, diagnostics:, model:, stop_details:, stop_reason:, stop_sequence:, usage:, incomplete_content: nil, input_transformations: nil, role: :assistant, type: :message)
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaMessage} for more details.
         #
@@ -216,13 +226,15 @@ module Anthropic
         #
         #   @param model [Symbol, String, Anthropic::Models::Model] The model that will complete your prompt.
         #
-        #   @param stop_details [Anthropic::Models::Beta::BetaRefusalStopDetails, nil] Structured information about why model output stopped.
+        #   @param stop_details [Anthropic::Models::Beta::BetaRefusalStopDetails, Anthropic::Models::Beta::BetaPauseStopDetails, Anthropic::Models::Beta::BetaMaxTokensStopDetails, Anthropic::Models::Beta::BetaServerTimeoutStopDetails, Anthropic::Models::Beta::BetaEndTurnStopDetails, Anthropic::Models::Beta::BetaToolUseStopDetails, Anthropic::Models::Beta::BetaStopSequenceStopDetails, Anthropic::Models::Beta::BetaCompactionStopDetails, Anthropic::Models::Beta::BetaModelContextWindowExceededStopDetails, nil] Structured information about why model output stopped.
         #
         #   @param stop_reason [Symbol, Anthropic::Models::Beta::BetaStopReason, nil] The reason the response stopped.
         #
         #   @param stop_sequence [String, nil] Which custom stop sequence was generated, if any.
         #
         #   @param usage [Anthropic::Models::Beta::BetaUsage] Billing and rate-limit usage.
+        #
+        #   @param incomplete_content [Array<Anthropic::Models::Beta::BetaIncompleteTextBlock, Anthropic::Models::Beta::BetaIncompleteThinkingBlock, Anthropic::Models::Beta::BetaIncompleteToolUseBlock, Anthropic::Models::Beta::BetaIncompleteServerToolUseBlock, Anthropic::Models::Beta::BetaIncompleteMCPToolUseBlock>] The block that was left out of `content` because the response stopped before…
         #
         #   @param input_transformations [Array<Anthropic::Models::Beta::BetaThinkingDroppedInputTransformation, Anthropic::Models::Beta::BetaThinkingMismatchAllowedInputTransformation>, nil] Changes the API made to the request's input before showing it to the model, and…
         #

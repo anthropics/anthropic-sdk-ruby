@@ -1,0 +1,19 @@
+module Anthropic
+  module Helpers
+    module StainlessHelperHeader
+      HEADER: String
+
+      AUTO_RESUME_MIDDLEWARE: String
+      BETA_TOOL_RUNNER: String
+      FALLBACK_REFUSAL_MIDDLEWARE: String
+      MESSAGE_THREAD: String
+
+      def self.merged_value: (
+        ::Hash[String | Symbol, top] headers,
+        String value
+      ) -> String
+
+      def self.helper?: (::Hash[String, String] headers, String value) -> bool
+    end
+  end
+end

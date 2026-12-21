@@ -20,6 +20,12 @@ module Anthropic
         #
         #   @return [String]
         required :snapshot, String
+
+        # @!attribute replayed
+        #   Whether the response that this one resumes already sent this output.
+        #
+        #   @return [Boolean, nil]
+        optional :replayed, Anthropic::Internal::Type::Boolean
       end
 
       class CitationEvent < Anthropic::Internal::Type::BaseModel
@@ -42,6 +48,12 @@ module Anthropic
                  -> {
                    Anthropic::Internal::Type::ArrayOf[union: Anthropic::CitationsDelta::Citation]
                  }
+
+        # @!attribute replayed
+        #   Whether the response that this one resumes already sent this output.
+        #
+        #   @return [Boolean, nil]
+        optional :replayed, Anthropic::Internal::Type::Boolean
       end
 
       class ThinkingEvent < Anthropic::Internal::Type::BaseModel
@@ -61,6 +73,12 @@ module Anthropic
         #
         #   @return [String]
         required :snapshot, String
+
+        # @!attribute replayed
+        #   Whether the response that this one resumes already sent this output.
+        #
+        #   @return [Boolean, nil]
+        optional :replayed, Anthropic::Internal::Type::Boolean
       end
 
       class SignatureEvent < Anthropic::Internal::Type::BaseModel
@@ -118,6 +136,12 @@ module Anthropic
         #
         #   @return [Object]
         required :snapshot, Anthropic::Internal::Type::Unknown
+
+        # @!attribute replayed
+        #   Whether the response that this one resumes already sent this output.
+        #
+        #   @return [Boolean, nil]
+        optional :replayed, Anthropic::Internal::Type::Boolean
       end
 
       class MessageStopEvent < Anthropic::Models::RawMessageStopEvent
@@ -146,10 +170,16 @@ module Anthropic
         required :type, const: :content_block_stop
 
         # @!attribute content_block
-        #   The completed content block when streaming for this block ends.
+        #   The finished block, or an `incomplete_*` block if it was cut off.
         #
-        #   @return [Anthropic::Models::TextBlock, Anthropic::Models::ToolUseBlock]
+        #   @return [Anthropic::Models::TextBlock, Anthropic::Models::ToolUseBlock, Anthropic::Models::Beta::BetaIncompleteTextBlock, Anthropic::Models::Beta::BetaIncompleteThinkingBlock, Anthropic::Models::Beta::BetaIncompleteToolUseBlock, Anthropic::Models::Beta::BetaIncompleteServerToolUseBlock, Anthropic::Models::Beta::BetaIncompleteMCPToolUseBlock]
         required :content_block, Anthropic::Models::ContentBlock
+
+        # @!attribute incomplete
+        #   Whether the block was cut off.
+        #
+        #   @return [Boolean, nil]
+        optional :incomplete, Anthropic::Internal::Type::Boolean
       end
     end
   end

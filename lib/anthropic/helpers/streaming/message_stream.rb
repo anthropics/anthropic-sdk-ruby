@@ -51,12 +51,14 @@ module Anthropic
 
         # @api public
         #
-        # Returns an enumerable of text deltas from the streaming response.
+        # Returns an enumerable of text deltas from the streaming response, without replayed text.
         #
         # @return [Enumerable<String>]
         def text
           Anthropic::Internal::Util.chain_fused(@iterator) do |y|
             @iterator.each do |event|
+              next if event in {replayed: true}
+
               if event.type == :content_block_delta && event.delta.type == :text_delta
                 y << event.delta.text
               end
@@ -80,7 +82,6 @@ module Anthropic
         # Returns all text content blocks concatenated into a single string.
         # NOTE: Currently the API will only respond with a single content block.
         #
-        # Will raise an error if no `text` content blocks were returned.
         # @return [String]
         def accumulated_text
           message = accumulated_message
@@ -114,6 +115,7 @@ module Anthropic
             return Anthropic::Internal::Type::Converter.coerce(Anthropic::Models::BetaMessage, event.message)
           in Anthropic::Models::RawContentBlockStartEvent | Anthropic::Models::BetaRawContentBlockStartEvent
             current_snapshot.content = (current_snapshot.content || []) + [event.content_block]
+            current_snapshot.incomplete_content = [] if current_snapshot in {incomplete_content: [_, *]}
 
             # The final hop's fallback block names the model that served the response —
             # keeps the snapshot consistent with the relabeled non-streaming message.
@@ -122,6 +124,8 @@ module Anthropic
             content = current_snapshot.content[event.index]
 
             case (delta = event.delta)
+            in {type: String}
+              nil
             in Anthropic::Models::TextDelta | Anthropic::Models::BetaTextDelta if content.type == :text
               content.text += delta.text
             in Anthropic::Models::InputJSONDelta | Anthropic::Models::BetaInputJSONDelta if tracks_tool_input?(content)
@@ -146,6 +150,8 @@ module Anthropic
               content.encrypted_content = delta.encrypted_content unless delta.encrypted_content.nil?
             else
             end
+          in Anthropic::Models::BetaRawContentBlockStopEvent if event.incomplete
+            current_snapshot.incomplete_content = incomplete_content(current_snapshot.content.delete_at(event.index))
           in Anthropic::Models::RawContentBlockStopEvent | Anthropic::Models::BetaRawContentBlockStopEvent
             # The input_json_delta arm above buffers into `input` as a raw String so the
             # streaming `input_json` events can expose the partial snapshot verbatim; the
@@ -237,31 +243,38 @@ module Anthropic
           in Anthropic::Models::RawContentBlockDeltaEvent | Anthropic::Models::BetaRawContentBlockDeltaEvent
             events_to_yield << event
             content_block = message_snapshot.content[event.index]
+            replayed = event.to_h.slice(:replayed)
 
             case (delta = event.delta)
+            in {type: String}
+              nil
             in Anthropic::Models::TextDelta | Anthropic::Models::BetaTextDelta if content_block.type == :text
               events_to_yield << Anthropic::Streaming::TextEvent.new(
                 type: :text,
                 text: delta.text,
-                snapshot: content_block.text
+                snapshot: content_block.text,
+                **replayed
               )
             in Anthropic::Models::InputJSONDelta | Anthropic::Models::BetaInputJSONDelta if tracks_tool_input?(content_block)
               events_to_yield << Anthropic::Streaming::InputJsonEvent.new(
                 type: :input_json,
                 partial_json: delta.partial_json,
-                snapshot: content_block.input
+                snapshot: content_block.input,
+                **replayed
               )
             in Anthropic::Models::CitationsDelta | Anthropic::Models::BetaCitationsDelta if content_block.type == :text
               events_to_yield << Anthropic::Streaming::CitationEvent.new(
                 type: :citation,
                 citation: delta.citation,
-                snapshot: content_block.citations || []
+                snapshot: content_block.citations || [],
+                **replayed
               )
             in Anthropic::Models::ThinkingDelta | Anthropic::Models::BetaThinkingDelta if content_block.type == :thinking
               events_to_yield << Anthropic::Streaming::ThinkingEvent.new(
                 type: :thinking,
                 thinking: delta.thinking,
-                snapshot: content_block.thinking
+                snapshot: content_block.thinking,
+                **replayed
               )
             in Anthropic::Models::SignatureDelta | Anthropic::Models::BetaSignatureDelta if content_block.type == :thinking
               events_to_yield << Anthropic::Streaming::SignatureEvent.new(
@@ -276,13 +289,17 @@ module Anthropic
             else
             end
           in Anthropic::Models::RawContentBlockStopEvent | Anthropic::Models::BetaRawContentBlockStopEvent
-            content_block = message_snapshot.content[event.index]
+            incomplete = event.incomplete if event.respond_to?(:incomplete)
+            content_block = incomplete ? message_snapshot.incomplete_content.first : message_snapshot.content[event.index]
 
-            events_to_yield << Anthropic::Streaming::ContentBlockStopEvent.new(
-              type: :content_block_stop,
-              index: event.index,
-              content_block: content_block
-            )
+            if content_block
+              events_to_yield << Anthropic::Streaming::ContentBlockStopEvent.new(
+                type: :content_block_stop,
+                index: event.index,
+                content_block: content_block,
+                **event.to_h.slice(:incomplete)
+              )
+            end
           else
             events_to_yield << event
           end
@@ -314,6 +331,31 @@ module Anthropic
         # @return [Hash{Symbol=>Object}]
         private def decode_tool_use_input(raw)
           raw.empty? ? {} : JSON.parse(raw, symbolize_names: true)
+        end
+
+        # @api private
+        #
+        # The `incomplete_content` of a message in which `block` was cut off.
+        #
+        # @param block [Anthropic::Models::Beta::BetaContentBlock]
+        #
+        # @return [Array<Anthropic::Models::Beta::BetaIncompleteContentBlock>]
+        private def incomplete_content(block)
+          item = JSON.parse(block.to_json, symbolize_names: true)
+          case block.type
+          in :text
+            item[:citations] = nil if item[:citations].to_a.empty?
+          in :thinking
+            item.delete(:signature)
+          in :tool_use | :server_tool_use | :mcp_tool_use
+            item[:tool_use_id] = item.delete(:id)
+            item[:partial_json] = block.input.is_a?(String) ? block.input : ""
+            item.delete(:input)
+          else
+            return []
+          end
+          item[:type] = :"incomplete_#{block.type}"
+          [Anthropic::Internal::Type::Converter.coerce(Anthropic::Beta::BetaIncompleteContentBlock, item)]
         end
 
         # @api private

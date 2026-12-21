@@ -91,7 +91,12 @@ module Anthropic
       | Anthropic::Organization::ScanFailedErrorDetails
       | Anthropic::Organization::ScanPendingErrorDetails
       | Anthropic::BetaMCPServerNameInvalidErrorDetails
+      | Anthropic::Beta::BetaResumptionRequestChangedErrorDetails
+      | Anthropic::Beta::BetaResumptionTokenInvalidErrorDetails
+      | Anthropic::Beta::BetaResumptionTokenRequiredErrorDetails
+      | Anthropic::Beta::BetaResumptionTokenUnusableErrorDetails
       | Anthropic::BetaOrganizationMCPServersDisabledErrorDetails
+      | Anthropic::Beta::BetaResumptionTokenCheckUnavailableErrorDetails
       | Anthropic::Beta::BetaEnvironmentCreateDisabledErrorDetails
       | Anthropic::Beta::BetaEnvironmentArchivedErrorDetails
       | Anthropic::Beta::BetaInvalidConfigTypeChangeErrorDetails
@@ -300,7 +305,12 @@ module Anthropic
         | :scan_failed
         | :scan_pending
         | :mcp_server_name_invalid
+        | :resumption_request_changed
+        | :resumption_token_invalid
+        | :resumption_token_required
+        | :resumption_token_unusable
         | :organization_mcp_servers_disabled
+        | :resumption_token_check_unavailable
         | :environment_create_disabled
         | :environment_archived
         | :invalid_config_type_change
@@ -508,7 +518,12 @@ module Anthropic
         SCAN_FAILED: :scan_failed
         SCAN_PENDING: :scan_pending
         MCP_SERVER_NAME_INVALID: :mcp_server_name_invalid
+        RESUMPTION_REQUEST_CHANGED: :resumption_request_changed
+        RESUMPTION_TOKEN_INVALID: :resumption_token_invalid
+        RESUMPTION_TOKEN_REQUIRED: :resumption_token_required
+        RESUMPTION_TOKEN_UNUSABLE: :resumption_token_unusable
         ORGANIZATION_MCP_SERVERS_DISABLED: :organization_mcp_servers_disabled
+        RESUMPTION_TOKEN_CHECK_UNAVAILABLE: :resumption_token_check_unavailable
         ENVIRONMENT_CREATE_DISABLED: :environment_create_disabled
         ENVIRONMENT_ARCHIVED: :environment_archived
         INVALID_CONFIG_TYPE_CHANGE: :invalid_config_type_change
@@ -956,9 +971,25 @@ module Anthropic
           error_code: :mcp_server_name_invalid | "mcp_server_name_invalid"
         ) -> Anthropic::BetaMCPServerNameInvalidErrorDetails
         | (
+          error_code: :resumption_request_changed | "resumption_request_changed"
+        ) -> Anthropic::Beta::BetaResumptionRequestChangedErrorDetails
+        | (
+          error_code: :resumption_token_invalid | "resumption_token_invalid"
+        ) -> Anthropic::Beta::BetaResumptionTokenInvalidErrorDetails
+        | (
+          error_code: :resumption_token_required | "resumption_token_required"
+        ) -> Anthropic::Beta::BetaResumptionTokenRequiredErrorDetails
+        | (
+          error_code: :resumption_token_unusable | "resumption_token_unusable"
+        ) -> Anthropic::Beta::BetaResumptionTokenUnusableErrorDetails
+        | (
           error_code: :organization_mcp_servers_disabled
           | "organization_mcp_servers_disabled"
         ) -> Anthropic::BetaOrganizationMCPServersDisabledErrorDetails
+        | (
+          error_code: :resumption_token_check_unavailable
+          | "resumption_token_check_unavailable"
+        ) -> Anthropic::Beta::BetaResumptionTokenCheckUnavailableErrorDetails
         | (
           error_code: :environment_create_disabled
           | "environment_create_disabled"

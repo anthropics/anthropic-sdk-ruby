@@ -1,0 +1,19 @@
+module Anthropic
+  module Models
+    class BetaResumptionAvailable = Beta::BetaResumptionAvailable
+
+    module Beta
+      type beta_resumption_available = { token: String, type: :available }
+
+      class BetaResumptionAvailable < Anthropic::Internal::Type::BaseModel
+        attr_accessor token: String
+
+        attr_accessor type: :available
+
+        def initialize: (token: String, ?type: :available) -> void
+
+        def to_hash: -> { token: String, type: :available }
+      end
+    end
+  end
+end

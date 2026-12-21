@@ -1,0 +1,17 @@
+module Anthropic
+  module Models
+    class BetaToolUseStopDetails = Beta::BetaToolUseStopDetails
+
+    module Beta
+      type beta_tool_use_stop_details = { type: :tool_use }
+
+      class BetaToolUseStopDetails < Anthropic::Internal::Type::BaseModel
+        attr_accessor type: :tool_use
+
+        def initialize: (?type: :tool_use) -> void
+
+        def to_hash: -> { type: :tool_use }
+      end
+    end
+  end
+end

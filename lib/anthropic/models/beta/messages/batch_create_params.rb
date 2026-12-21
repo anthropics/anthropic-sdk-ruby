@@ -338,6 +338,27 @@ module Anthropic
               #   @return [Anthropic::Models::Beta::BetaJSONOutputFormat, nil]
               optional :output_format, -> { Anthropic::Beta::BetaJSONOutputFormat }, nil?: true
 
+              # @!attribute resumption
+              #   With `{"type": "enabled"}`, a response that stops at `max_tokens`, the server
+              #   timeout, `pause_turn` or a refusal leaves any incomplete block out of `content`,
+              #   and `stop_details.resumption` says whether a token continues the turn. After a
+              #   refusal, the token is for another model. `{"type": "disabled"}`, the default,
+              #   returns no token.
+              #
+              #   @return [Anthropic::Models::Beta::BetaResumptionEnabled, Anthropic::Models::Beta::BetaResumptionDisabled, nil]
+              optional :resumption, union: -> { Anthropic::Beta::BetaResumptionParam }, nil?: true
+
+              # @!attribute server_timeout_minutes
+              #   How many minutes the server works on the request: an integer from 15 to 60. The
+              #   default is 60. The value is an upper bound and is not precise. A request that is
+              #   still running at the timeout ends in a `timeout_error`. With `resumption`
+              #   enabled, it ends with `stop_reason: "server_timeout"` instead, unless it has no
+              #   new output or the server cannot stop it cleanly. A client that enables
+              #   `resumption` can set its own timeout to the same value.
+              #
+              #   @return [Integer, nil]
+              optional :server_timeout_minutes, Integer, nil?: true
+
               # @!attribute service_tier
               #   Determines whether to use priority capacity (if available) or standard capacity
               #   for this request.
@@ -518,7 +539,7 @@ module Anthropic
               optional :tools,
                        -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaToolUnion] }
 
-              # @!method initialize(max_tokens:, messages:, model:, billing_policy: nil, cache_control: nil, compaction: nil, container: nil, context_management: nil, diagnostics: nil, fallback_credit_token: nil, fallbacks: nil, inference_geo: nil, mcp_servers: nil, metadata: nil, output_config: nil, output_format: nil, service_tier: nil, speed: nil, stop_sequences: nil, stream: nil, system_: nil, thinking: nil, thread: nil, tool_choice: nil, tools: nil)
+              # @!method initialize(max_tokens:, messages:, model:, billing_policy: nil, cache_control: nil, compaction: nil, container: nil, context_management: nil, diagnostics: nil, fallback_credit_token: nil, fallbacks: nil, inference_geo: nil, mcp_servers: nil, metadata: nil, output_config: nil, output_format: nil, resumption: nil, server_timeout_minutes: nil, service_tier: nil, speed: nil, stop_sequences: nil, stream: nil, system_: nil, thinking: nil, thread: nil, tool_choice: nil, tools: nil)
               #   Messages API creation parameters for the individual request.
               #
               #   See the
@@ -560,6 +581,10 @@ module Anthropic
               #   @param output_config [Anthropic::Models::Beta::BetaOutputConfig] Configuration options for the model's output, such as the output format.
               #
               #   @param output_format [Anthropic::Models::Beta::BetaJSONOutputFormat, nil] A schema to specify Claude's output format in responses.
+              #
+              #   @param resumption [Anthropic::Models::Beta::BetaResumptionEnabled, Anthropic::Models::Beta::BetaResumptionDisabled, nil] With `{"type": "enabled"}`, a response that stops at `max_tokens`, the server…
+              #
+              #   @param server_timeout_minutes [Integer, nil] How many minutes the server works on the request: an integer from 15 to 60.
               #
               #   @param service_tier [Symbol, Anthropic::Models::Beta::Messages::BatchCreateParams::Request::Params::ServiceTier] Determines whether to use priority capacity (if available) or standard capacity…
               #

@@ -23,6 +23,7 @@ module Anthropic
           :end_turn,
           :stop_sequence,
           :max_tokens,
+          :server_timeout,
           :model_context_window_exceeded,
           :schema_enforcement_failed,
           :refusal
@@ -186,7 +187,7 @@ module Anthropic
         # @return [Anthropic::Models::BetaMessage]
         private def create_message(params)
           request = with_helper_header(params, StainlessHelperHeader::BETA_TOOL_RUNNER)
-          return @client.beta.messages.create(request) if @thread.nil?
+          return @client.beta.messages.create(resume_last_response(request)) if @thread.nil?
 
           @thread.send_message(**request.slice(:request_options))
         end
@@ -198,9 +199,27 @@ module Anthropic
         # @return [Anthropic::Streaming::MessageStream]
         private def stream_message(params)
           request = with_helper_header(params, StainlessHelperHeader::BETA_TOOL_RUNNER)
-          return @client.beta.messages.stream(request) if @thread.nil?
+          return @client.beta.messages.stream(resume_last_response(request)) if @thread.nil?
 
           @thread.stream(**request.slice(:request_options))
+        end
+
+        # @api private
+        #
+        # @param request [Hash{Symbol=>Object}]
+        #
+        # @return [Hash{Symbol=>Object}]
+        private def resume_last_response(request)
+          resumption = Resumption.to_resume(@last_response, request) if resumes_last_response?(request)
+          request = {**request, resumption:} unless resumption.nil?
+          if resumption in {token: _}
+            id = @last_response.container&.id
+            keep_id = request[:container] != @last_container
+            request[:container] = Resumption.container(request[:container], id, keep_id:) unless id.nil?
+            request[:messages] = Resumption.join_last_turn(request[:messages])
+          end
+          @sent_token = Resumption.sends_token?(request)
+          request
         end
 
         # @api private
@@ -298,9 +317,10 @@ module Anthropic
             return if @max_iterations && @iteration_count >= @max_iterations
 
             reject_thread_param!(params)
+            drop_stale_token
             send_pending_tool_changes
 
-            if @pending_compaction && !turn_paused?
+            if @pending_compaction && !turn_paused? && !resumes_next?
               brk = compact(@pending_compaction, &blk)
               break if brk
               next
@@ -312,23 +332,32 @@ module Anthropic
             @thread&.check_create_only_fields!(params.to_h)
             give_thread(params) unless @thread.nil?
             messages = current_messages
+            sent_messages = messages.dup
+            resumption, container = params.values_at(:resumption, :container)
             brk, response = blk.call(params)
             # A stream that ended before `message_start` has no message.
             return if @thread && response.nil?
 
-            @last_response = response
+            retrying = !current_messages.equal?(messages) && current_messages == sent_messages
+            if !retrying && Resumption.sends_token?(params) && params[:resumption].equal?(resumption)
+              params[:resumption] = {type: :enabled}
+            end
+            unless retrying && resumes_last_response?(params)
+              @last_response = response
+              @last_container = container
+            end
 
             # Skip tool processing if messages were modified
             next unless current_messages.equal?(messages)
 
             next_step = determine_next_step_from_stop_reason(response.stop_reason)
 
-            if next_step == :stop
+            if next_step == :stop || resume_declined?(response)
               @finished = true
               break
             end
 
-            tool_uses = next_step == :run_tools ? client_tool_uses(response) : []
+            tool_uses = next_step == :run_tools ? client_tool_uses(response, tools) : []
             # No tool runs for a turn that the thread would refuse to send.
             @thread&.check_create_only_fields!(params.to_h)
 
@@ -407,7 +436,7 @@ module Anthropic
           # rubocop:enable Style/CaseEquality
           # rubocop:enable Metrics/BlockLength
 
-          compact_after_final_turn(&blk) if finished? && !brk
+          compact_after_final_turn(&blk) if finished? && !brk && !turn_paused?
           nil
         end
 
@@ -442,9 +471,74 @@ module Anthropic
         #
         # @param response [Anthropic::Models::BetaMessage]
         #
+        # @param tools [Array<Anthropic::Helpers::Tools::BaseTool>]
+        #
         # @return [Array<Anthropic::Beta::BetaToolUseBlock>]
-        private def client_tool_uses(response)
-          response.content.grep(Anthropic::Beta::BetaToolUseBlock).select { block_type(_1) == :tool_use }
+        private def client_tool_uses(response, tools)
+          sent_token = @thread.nil? ? @sent_token : @thread.sent_token?
+          blocks = [*(blocks_of_last_turn(tools) if sent_token), *response.content]
+          # `incomplete_content` means the resumption beta, with which calls before a `fallback` get no result.
+          unless response.incomplete_content.nil?
+            blocks = blocks.reverse_each.take_while { block_type(_1) != :fallback }.reverse
+          end
+          blocks.grep(Anthropic::Beta::BetaToolUseBlock).select { block_type(_1) == :tool_use }
+        end
+
+        # @api private
+        #
+        # @param tools [Array<Anthropic::Helpers::Tools::BaseTool>]
+        #
+        # @return [Array<Anthropic::Models::Beta::BetaContentBlock>]
+        private def blocks_of_last_turn(tools)
+          turn = Resumption.join_last_turn(current_messages).last
+          return [] unless turn in {role: :assistant}
+
+          tools = tools.to_h { [Anthropic::Helpers::Messages.tool_api_name(_1), _1] }
+          raw = JSON.parse(turn.to_json, symbolize_names: true)
+          Anthropic::Helpers::Messages.parse_input_schemas!(raw, tools:, models: {})
+          raw[:content].map { Anthropic::Internal::Type::Converter.coerce(Anthropic::Beta::BetaContentBlock, _1) }
+        end
+
+        # @api private
+        #
+        # @param response [Anthropic::Models::BetaMessage]
+        #
+        # @return [Boolean]
+        private def resume_declined?(response)
+          !Resumption.token(response).nil? &&
+            !Anthropic::BetaAutoResumeMiddleware.for_call(@client, params[:request_options]).nil?
+        end
+
+        # @api private
+        private def drop_stale_token
+          return unless @thread && Resumption.sends_token?(params)
+
+          appended = @thread.appended_after(@given_count)
+          return unless @thread.stale_token?(params, current_messages.length + appended.length)
+          return if [current_messages.last, *appended].all? { read_field(_1, :role).to_s == "assistant" }
+
+          params[:resumption] = {type: :enabled}
+          current_messages.concat(appended)
+          @given_count = @thread.messages.length
+        end
+
+        # @api private
+        #
+        # @return [Boolean]
+        private def resumes_next?
+          Resumption.sends_token?(params) || (@thread.nil? ? resumes_last_response?(params) : @thread.resumes?(params))
+        end
+
+        # @api private
+        #
+        # @param request [Hash{Symbol=>Object}]
+        #
+        # @return [Boolean]
+        private def resumes_last_response?(request)
+          return false if @last_response.nil?
+
+          Threads::BetaMessageThread.same_message?(request[:messages].last, @last_response) &&
+            (@last_response.stop_reason == :pause_turn || !Resumption.to_resume(@last_response, request).nil?)
         end
 
         # @api private
@@ -581,13 +675,15 @@ module Anthropic
           # The loop never adds the final turn to the history, so it is added here for the compaction
           # to cover it, and forgotten so that a later compaction doesn't add it again.
           unless @last_response.nil?
-            if client_tool_uses(@last_response).any?
+            unfinished = (@last_response in {incomplete_content: Array, content: [*, {type: /thinking|_tool_(use|result)/}]})
+            unfinished &&= @thread.nil? || @thread.appended_after(@given_count).empty?
+            if unfinished || client_tool_uses(@last_response, []).any?
               # A turn that was cut short can end with tool calls that are never run, and the API
               # can't compact a conversation whose last turn has an unanswered tool call.
               warn(
                 "[anthropic-ruby] The pending compaction was skipped because the last turn " \
-                "(stop_reason: #{@last_response.stop_reason.inspect}) ended with tool calls that " \
-                "were not run. Call `#compact_before_next_turn` again if you continue the conversation."
+                "(stop_reason: #{@last_response.stop_reason.inspect}) was cut short. " \
+                "Call `#compact_before_next_turn` again if you continue the conversation."
               )
               @pending_compaction = nil
               return
@@ -604,7 +700,7 @@ module Anthropic
         #
         # A paused turn is sent back as it came, so nothing may follow it.
         private def send_pending_tool_changes
-          return if @pending_tool_changes.empty? || @last_response&.stop_reason == :pause_turn
+          return if @pending_tool_changes.empty? || @last_response&.stop_reason == :pause_turn || resumes_next?
 
           current_messages << {role: :system, content: @pending_tool_changes}
           @pending_tool_changes = []
@@ -764,6 +860,8 @@ module Anthropic
           @max_iterations = max_iterations
           @iteration_count = 0
           @last_response = nil
+          @last_container = nil
+          @sent_token = false
           @pending_tool_changes = []
           @tool_overrides = {}
           @pending_compaction = nil

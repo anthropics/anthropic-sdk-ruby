@@ -64,7 +64,7 @@ module Anthropic
 
         # Sends the messages staged with `#append`, followed by `messages`, as one turn
         # and returns the reply. `params` takes the keywords of `#update` and applies to
-        # this turn only.
+        # this turn only. With no new message, it resumes a reply that stopped early.
         sig do
           params(
             messages:
@@ -93,6 +93,11 @@ module Anthropic
           ).returns(Anthropic::Streaming::MessageStream)
         end
         def stream(*messages, **params)
+        end
+
+        # @api private
+        sig { returns(String) }
+        def inspect
         end
       end
     end

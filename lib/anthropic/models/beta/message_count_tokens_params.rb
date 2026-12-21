@@ -155,6 +155,15 @@ module Anthropic
         #   @return [Anthropic::Models::Beta::BetaJSONOutputFormat, nil]
         optional :output_format, -> { Anthropic::Beta::BetaJSONOutputFormat }, nil?: true
 
+        # @!attribute resumption
+        #   Accepted here so that you can count the request that continues a paused turn.
+        #   The request must match the paused request in the fields that this endpoint
+        #   accepts. The block that the token stands for is counted. Counting does not use
+        #   the token up.
+        #
+        #   @return [Anthropic::Models::Beta::BetaResumptionEnabled, Anthropic::Models::Beta::BetaResumptionDisabled, nil]
+        optional :resumption, union: -> { Anthropic::Beta::BetaResumptionParam }, nil?: true
+
         # @!attribute speed
         #   The inference speed mode for this request. `"fast"` enables high
         #   output-tokens-per-second inference.
@@ -308,7 +317,7 @@ module Anthropic
         #   @return [String, nil]
         optional :workspace_id, String
 
-        # @!method initialize(messages:, model:, billing_policy: nil, cache_control: nil, compaction: nil, context_management: nil, mcp_servers: nil, output_config: nil, output_format: nil, speed: nil, system_: nil, thinking: nil, tool_choice: nil, tools: nil, betas: nil, user_profile_id: nil, workspace_id: nil, request_options: {})
+        # @!method initialize(messages:, model:, billing_policy: nil, cache_control: nil, compaction: nil, context_management: nil, mcp_servers: nil, output_config: nil, output_format: nil, resumption: nil, speed: nil, system_: nil, thinking: nil, tool_choice: nil, tools: nil, betas: nil, user_profile_id: nil, workspace_id: nil, request_options: {})
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::MessageCountTokensParams} for more details.
         #
@@ -329,6 +338,8 @@ module Anthropic
         #   @param output_config [Anthropic::Models::Beta::BetaOutputConfig] Configuration options for the model's output, such as the output format.
         #
         #   @param output_format [Anthropic::Models::Beta::BetaJSONOutputFormat, nil] A schema to specify Claude's output format in responses.
+        #
+        #   @param resumption [Anthropic::Models::Beta::BetaResumptionEnabled, Anthropic::Models::Beta::BetaResumptionDisabled, nil] Accepted here so that you can count the request that continues a paused turn.
         #
         #   @param speed [Symbol, Anthropic::Models::Beta::MessageCountTokensParams::Speed, nil] The inference speed mode for this request.
         #

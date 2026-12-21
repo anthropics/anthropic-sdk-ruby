@@ -54,6 +54,8 @@ module Anthropic
   # is rejected with a 429 or 529, is retried once on that entry without
   # `speed`. Set `speed: "fast"` on the entry to keep it fast-only.
   #
+  # This middleware does not support `resumption`. A request that enables it raises an error.
+  #
   # To keep later requests on the model that accepted, pass a
   # {BetaFallbackState} via the `fallback_state` request option; requests
   # sharing that state start directly at the pinned fallback.
@@ -70,6 +72,12 @@ module Anthropic
 
     # Betas sent by default; override with the `betas:` option.
     DEFAULT_BETAS = ["fallback-credit-2026-07-01"].freeze
+
+    # @api private
+    RESUMPTION_ERROR =
+      "`BetaRefusalFallbackMiddleware` does not support `resumption:` or `BetaAutoResumeMiddleware`. " \
+      "Omit them, or remove `BetaRefusalFallbackMiddleware` and send the `fallbacks:` request param, " \
+      "where available, to let the API handle refusals."
 
     # @param fallbacks [Array<Hash, Anthropic::Models::Beta::BetaFallbackParam>]
     #   the fallback chain, tried in order. Each entry must carry `model:`; on
@@ -106,6 +114,10 @@ module Anthropic
               "`fallbacks:` with the `server-side-fallback-2026-07-01` beta header to " \
               "let the API handle refusal fallbacks, or omit `fallbacks:` to let the " \
               "middleware handle them on the client side."
+      end
+
+      if hash_of(req.body[:resumption])[:type].to_s == "enabled"
+        raise Anthropic::Errors::Error.new(RESUMPTION_ERROR)
       end
 
       req = with_middleware_headers(req)

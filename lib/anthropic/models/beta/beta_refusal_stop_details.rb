@@ -77,12 +77,20 @@ module Anthropic
         #   @return [String, nil]
         required :recommended_model, String, nil?: true
 
+        # @!attribute resumption
+        #   Whether another model can take over the turn with a token. `null` when the
+        #   request does not enable `resumption`. When it is set, `fallback_credit_token`
+        #   and `fallback_has_prefill_claim` are `null`.
+        #
+        #   @return [Anthropic::Models::Beta::BetaResumptionAvailableOnOtherModel, Anthropic::Models::Beta::BetaResumptionUnavailable, nil]
+        required :resumption, union: -> { Anthropic::Beta::BetaRefusalStopDetailsResumption }, nil?: true
+
         # @!attribute type
         #
         #   @return [Symbol, :refusal]
         required :type, const: :refusal
 
-        # @!method initialize(category:, explanation:, fallback_credit_token:, fallback_has_prefill_claim:, recommended_model:, type: :refusal)
+        # @!method initialize(category:, explanation:, fallback_credit_token:, fallback_has_prefill_claim:, recommended_model:, resumption:, type: :refusal)
         #   Structured information about a refusal.
         #
         #   Some parameter documentations has been truncated, see
@@ -97,6 +105,8 @@ module Anthropic
         #   @param fallback_has_prefill_claim [Boolean, nil] Whether the accompanying `fallback_credit_token` may be redeemed with the…
         #
         #   @param recommended_model [String, nil] The server's suggested retry target for this refusal.
+        #
+        #   @param resumption [Anthropic::Models::Beta::BetaResumptionAvailableOnOtherModel, Anthropic::Models::Beta::BetaResumptionUnavailable, nil] Whether another model can take over the turn with a token.
         #
         #   @param type [Symbol, :refusal]
 

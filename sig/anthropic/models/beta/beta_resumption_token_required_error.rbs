@@ -1,0 +1,11 @@
+module Anthropic
+  module Models
+    module Beta
+      class BetaResumptionTokenRequiredError < Anthropic::Errors::BadRequestError
+        def error_code: -> :resumption_token_required
+
+        def details: -> Anthropic::Beta::BetaResumptionTokenRequiredErrorDetails
+      end
+    end
+  end
+end
