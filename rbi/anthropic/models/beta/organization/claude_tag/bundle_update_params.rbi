@@ -21,6 +21,19 @@ module Anthropic
             sig { returns(String) }
             attr_accessor :bundle_id
 
+            # What the Bundle is for, up to 2,000 bytes (UTF-8). Leading and trailing white
+            # space is removed. Null or blank clears it.
+            sig { returns(T.nilable(String)) }
+            attr_accessor :description
+
+            # The Bundle's name: a single line of up to 200 bytes (UTF-8) that is not blank.
+            # Another Bundle can have the same name.
+            sig { returns(T.nilable(String)) }
+            attr_reader :display_name
+
+            sig { params(display_name: String).void }
+            attr_writer :display_name
+
             # Instructions for Claude, up to 10,000 bytes (UTF-8), added to the instructions
             # of every session that can use the Bundle. Null or an empty string clears them.
             sig { returns(T.nilable(String)) }
@@ -48,6 +61,8 @@ module Anthropic
             sig do
               params(
                 bundle_id: String,
+                description: T.nilable(String),
+                display_name: String,
                 instructions: T.nilable(String),
                 betas:
                   T::Array[T.any(Anthropic::AnthropicBeta::OrSymbol, String)],
@@ -57,6 +72,12 @@ module Anthropic
             def self.new(
               # The Bundle's identifier, starting with `capp_`.
               bundle_id:,
+              # What the Bundle is for, up to 2,000 bytes (UTF-8). Leading and trailing white
+              # space is removed. Null or blank clears it.
+              description: nil,
+              # The Bundle's name: a single line of up to 200 bytes (UTF-8) that is not blank.
+              # Another Bundle can have the same name.
+              display_name: nil,
               # Instructions for Claude, up to 10,000 bytes (UTF-8), added to the instructions
               # of every session that can use the Bundle. Null or an empty string clears them.
               instructions: nil,
@@ -71,6 +92,8 @@ module Anthropic
               override.returns(
                 {
                   bundle_id: String,
+                  description: T.nilable(String),
+                  display_name: String,
                   instructions: T.nilable(String),
                   betas:
                     T::Array[T.any(Anthropic::AnthropicBeta::OrSymbol, String)],

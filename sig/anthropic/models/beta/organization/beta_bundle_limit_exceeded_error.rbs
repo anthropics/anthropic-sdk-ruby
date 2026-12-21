@@ -1,0 +1,13 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        class BetaBundleLimitExceededError < Anthropic::Errors::BadRequestError
+          def error_code: -> :bundle_limit_exceeded
+
+          def details: -> Anthropic::Beta::Organization::BetaBundleLimitExceededErrorDetails
+        end
+      end
+    end
+  end
+end

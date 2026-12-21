@@ -572,6 +572,8 @@ module Anthropic
           "anthropic.organization.claude_tag.slack_workspaces.update"
         ORGANIZATION_CLAUDE_TAG_SLACK_WORKSPACES_LIST =
           "anthropic.organization.claude_tag.slack_workspaces.list"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_CREATE =
+          "anthropic.organization.claude_tag.bundles.create"
         ORGANIZATION_CLAUDE_TAG_BUNDLES_RETRIEVE =
           "anthropic.organization.claude_tag.bundles.retrieve"
         ORGANIZATION_CLAUDE_TAG_BUNDLES_UPDATE =

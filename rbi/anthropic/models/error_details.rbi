@@ -188,13 +188,14 @@ module Anthropic
             Anthropic::Beta::BetaEnvironmentNotFoundErrorDetails,
             Anthropic::Beta::Organization::BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails,
             Anthropic::Beta::Organization::BetaSlackChannelSetUpSettingsConflictErrorDetails,
-            Anthropic::Beta::Organization::BetaBundleAttachmentNotSupportedErrorDetails,
-            Anthropic::Beta::Organization::BetaBundleOnCallErrorDetails,
+            Anthropic::Beta::Organization::BetaBundleLimitExceededErrorDetails,
             Anthropic::BetaCMEKNotRuledOutErrorDetails,
             Anthropic::BetaCMEKOperationUnsupportedErrorDetails,
+            Anthropic::BetaRemoteSessionsNotEnabledErrorDetails,
+            Anthropic::Beta::Organization::BetaBundleAttachmentNotSupportedErrorDetails,
+            Anthropic::Beta::Organization::BetaBundleOnCallErrorDetails,
             Anthropic::Beta::Organization::BetaPluginLimitExceededErrorDetails,
             Anthropic::Beta::Organization::BetaPluginNotAvailableErrorDetails,
-            Anthropic::BetaRemoteSessionsNotEnabledErrorDetails,
             Anthropic::Beta::Organization::BetaRepositoryLimitExceededErrorDetails,
             Anthropic::Beta::Organization::BetaRepositoryNotAvailableErrorDetails,
             Anthropic::Beta::Organization::BetaRepositoryReadOnlyErrorDetails,
@@ -1101,14 +1102,9 @@ module Anthropic
             :slack_channel_set_up_settings_conflict,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
-        BUNDLE_ATTACHMENT_NOT_SUPPORTED =
+        BUNDLE_LIMIT_EXCEEDED =
           T.let(
-            :bundle_attachment_not_supported,
-            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
-          )
-        BUNDLE_ON_CALL =
-          T.let(
-            :bundle_on_call,
+            :bundle_limit_exceeded,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         CMEK_NOT_RULED_OUT =
@@ -1121,6 +1117,21 @@ module Anthropic
             :cmek_operation_unsupported,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
+        REMOTE_SESSIONS_NOT_ENABLED =
+          T.let(
+            :remote_sessions_not_enabled,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        BUNDLE_ATTACHMENT_NOT_SUPPORTED =
+          T.let(
+            :bundle_attachment_not_supported,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        BUNDLE_ON_CALL =
+          T.let(
+            :bundle_on_call,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
         PLUGIN_LIMIT_EXCEEDED =
           T.let(
             :plugin_limit_exceeded,
@@ -1129,11 +1140,6 @@ module Anthropic
         PLUGIN_NOT_AVAILABLE =
           T.let(
             :plugin_not_available,
-            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
-          )
-        REMOTE_SESSIONS_NOT_ENABLED =
-          T.let(
-            :remote_sessions_not_enabled,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         REPOSITORY_LIMIT_EXCEEDED =

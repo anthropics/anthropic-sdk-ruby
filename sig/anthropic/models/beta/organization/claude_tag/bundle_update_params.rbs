@@ -6,6 +6,8 @@ module Anthropic
           type bundle_update_params =
             {
               bundle_id: String,
+              description: String?,
+              display_name: String,
               instructions: String?,
               betas: ::Array[Anthropic::Models::anthropic_beta]
             }
@@ -17,6 +19,12 @@ module Anthropic
 
             attr_accessor bundle_id: String
 
+            attr_accessor description: String?
+
+            attr_reader display_name: String?
+
+            def display_name=: (String) -> String
+
             attr_accessor instructions: String?
 
             attr_reader betas: ::Array[Anthropic::Models::anthropic_beta]?
@@ -27,6 +35,8 @@ module Anthropic
 
             def initialize: (
               bundle_id: String,
+              ?description: String?,
+              ?display_name: String,
               ?instructions: String?,
               ?betas: ::Array[Anthropic::Models::anthropic_beta],
               ?request_options: Anthropic::request_opts
@@ -34,6 +44,8 @@ module Anthropic
 
             def to_hash: -> {
               bundle_id: String,
+              description: String?,
+              display_name: String,
               instructions: String?,
               betas: ::Array[Anthropic::Models::anthropic_beta],
               request_options: Anthropic::RequestOptions

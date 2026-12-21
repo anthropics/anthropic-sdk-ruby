@@ -181,13 +181,14 @@ module Anthropic
       | Anthropic::Beta::BetaEnvironmentNotFoundErrorDetails
       | Anthropic::Beta::Organization::BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails
       | Anthropic::Beta::Organization::BetaSlackChannelSetUpSettingsConflictErrorDetails
-      | Anthropic::Beta::Organization::BetaBundleAttachmentNotSupportedErrorDetails
-      | Anthropic::Beta::Organization::BetaBundleOnCallErrorDetails
+      | Anthropic::Beta::Organization::BetaBundleLimitExceededErrorDetails
       | Anthropic::BetaCMEKNotRuledOutErrorDetails
       | Anthropic::BetaCMEKOperationUnsupportedErrorDetails
+      | Anthropic::BetaRemoteSessionsNotEnabledErrorDetails
+      | Anthropic::Beta::Organization::BetaBundleAttachmentNotSupportedErrorDetails
+      | Anthropic::Beta::Organization::BetaBundleOnCallErrorDetails
       | Anthropic::Beta::Organization::BetaPluginLimitExceededErrorDetails
       | Anthropic::Beta::Organization::BetaPluginNotAvailableErrorDetails
-      | Anthropic::BetaRemoteSessionsNotEnabledErrorDetails
       | Anthropic::Beta::Organization::BetaRepositoryLimitExceededErrorDetails
       | Anthropic::Beta::Organization::BetaRepositoryNotAvailableErrorDetails
       | Anthropic::Beta::Organization::BetaRepositoryReadOnlyErrorDetails
@@ -378,13 +379,14 @@ module Anthropic
         | :environment_not_found
         | :slack_channel_set_up_environment_not_found
         | :slack_channel_set_up_settings_conflict
-        | :bundle_attachment_not_supported
-        | :bundle_on_call
+        | :bundle_limit_exceeded
         | :cmek_not_ruled_out
         | :cmek_operation_unsupported
+        | :remote_sessions_not_enabled
+        | :bundle_attachment_not_supported
+        | :bundle_on_call
         | :plugin_limit_exceeded
         | :plugin_not_available
-        | :remote_sessions_not_enabled
         | :repository_limit_exceeded
         | :repository_not_available
         | :repository_read_only
@@ -574,13 +576,14 @@ module Anthropic
         ENVIRONMENT_NOT_FOUND: :environment_not_found
         SLACK_CHANNEL_SET_UP_ENVIRONMENT_NOT_FOUND: :slack_channel_set_up_environment_not_found
         SLACK_CHANNEL_SET_UP_SETTINGS_CONFLICT: :slack_channel_set_up_settings_conflict
-        BUNDLE_ATTACHMENT_NOT_SUPPORTED: :bundle_attachment_not_supported
-        BUNDLE_ON_CALL: :bundle_on_call
+        BUNDLE_LIMIT_EXCEEDED: :bundle_limit_exceeded
         CMEK_NOT_RULED_OUT: :cmek_not_ruled_out
         CMEK_OPERATION_UNSUPPORTED: :cmek_operation_unsupported
+        REMOTE_SESSIONS_NOT_ENABLED: :remote_sessions_not_enabled
+        BUNDLE_ATTACHMENT_NOT_SUPPORTED: :bundle_attachment_not_supported
+        BUNDLE_ON_CALL: :bundle_on_call
         PLUGIN_LIMIT_EXCEEDED: :plugin_limit_exceeded
         PLUGIN_NOT_AVAILABLE: :plugin_not_available
-        REMOTE_SESSIONS_NOT_ENABLED: :remote_sessions_not_enabled
         REPOSITORY_LIMIT_EXCEEDED: :repository_limit_exceeded
         REPOSITORY_NOT_AVAILABLE: :repository_not_available
         REPOSITORY_READ_ONLY: :repository_read_only
@@ -1254,12 +1257,8 @@ module Anthropic
           slack_channel_id: String
         ) -> Anthropic::Beta::Organization::BetaSlackChannelSetUpSettingsConflictErrorDetails
         | (
-          error_code: :bundle_attachment_not_supported
-          | "bundle_attachment_not_supported"
-        ) -> Anthropic::Beta::Organization::BetaBundleAttachmentNotSupportedErrorDetails
-        | (
-          error_code: :bundle_on_call | "bundle_on_call"
-        ) -> Anthropic::Beta::Organization::BetaBundleOnCallErrorDetails
+          error_code: :bundle_limit_exceeded | "bundle_limit_exceeded"
+        ) -> Anthropic::Beta::Organization::BetaBundleLimitExceededErrorDetails
         | (
           error_code: :cmek_not_ruled_out | "cmek_not_ruled_out"
         ) -> Anthropic::BetaCMEKNotRuledOutErrorDetails
@@ -1267,16 +1266,23 @@ module Anthropic
           error_code: :cmek_operation_unsupported | "cmek_operation_unsupported"
         ) -> Anthropic::BetaCMEKOperationUnsupportedErrorDetails
         | (
+          error_code: :remote_sessions_not_enabled
+          | "remote_sessions_not_enabled"
+        ) -> Anthropic::BetaRemoteSessionsNotEnabledErrorDetails
+        | (
+          error_code: :bundle_attachment_not_supported
+          | "bundle_attachment_not_supported"
+        ) -> Anthropic::Beta::Organization::BetaBundleAttachmentNotSupportedErrorDetails
+        | (
+          error_code: :bundle_on_call | "bundle_on_call"
+        ) -> Anthropic::Beta::Organization::BetaBundleOnCallErrorDetails
+        | (
           error_code: :plugin_limit_exceeded | "plugin_limit_exceeded"
         ) -> Anthropic::Beta::Organization::BetaPluginLimitExceededErrorDetails
         | (
           error_code: :plugin_not_available | "plugin_not_available",
           plugin_ids: ::Array[String]
         ) -> Anthropic::Beta::Organization::BetaPluginNotAvailableErrorDetails
-        | (
-          error_code: :remote_sessions_not_enabled
-          | "remote_sessions_not_enabled"
-        ) -> Anthropic::BetaRemoteSessionsNotEnabledErrorDetails
         | (
           error_code: :repository_limit_exceeded | "repository_limit_exceeded"
         ) -> Anthropic::Beta::Organization::BetaRepositoryLimitExceededErrorDetails
