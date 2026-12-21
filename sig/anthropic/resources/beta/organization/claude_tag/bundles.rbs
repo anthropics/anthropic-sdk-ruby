@@ -8,6 +8,10 @@ module Anthropic
 
             attr_reader repositories: Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Repositories
 
+            attr_reader credentials: Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Credentials
+
+            attr_reader domains: Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Domains
+
             attr_reader targets: Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Targets
 
             def create: (

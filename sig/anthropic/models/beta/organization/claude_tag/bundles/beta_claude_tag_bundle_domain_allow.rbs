@@ -1,0 +1,21 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        module ClaudeTag
+          module Bundles
+            type beta_claude_tag_bundle_domain_allow = { type: :allow }
+
+            class BetaClaudeTagBundleDomainAllow < Anthropic::Internal::Type::BaseModel
+              attr_accessor type: :allow
+
+              def initialize: (?type: :allow) -> void
+
+              def to_hash: -> { type: :allow }
+            end
+          end
+        end
+      end
+    end
+  end
+end

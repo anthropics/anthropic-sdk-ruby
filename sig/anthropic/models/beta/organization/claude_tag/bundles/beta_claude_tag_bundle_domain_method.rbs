@@ -1,0 +1,28 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        module ClaudeTag
+          module Bundles
+            type beta_claude_tag_bundle_domain_method =
+              :GET | :HEAD | :POST | :PUT | :PATCH | :DELETE | :OPTIONS
+
+            module BetaClaudeTagBundleDomainMethod
+              extend Anthropic::Internal::Type::Enum
+
+              GET: :GET
+              HEAD: :HEAD
+              POST: :POST
+              PUT: :PUT
+              PATCH: :PATCH
+              DELETE: :DELETE
+              OPTIONS: :OPTIONS
+
+              def self?.values: -> ::Array[Anthropic::Models::Beta::Organization::ClaudeTag::Bundles::beta_claude_tag_bundle_domain_method]
+            end
+          end
+        end
+      end
+    end
+  end
+end

@@ -194,6 +194,17 @@ module Anthropic
       | Anthropic::Beta::Organization::BetaRepositoryReadOnlyErrorDetails
       | Anthropic::Beta::Organization::BetaRepositoryRenamedErrorDetails
       | Anthropic::Beta::Organization::BetaRepositoryWritableErrorDetails
+      | Anthropic::BetaCredentialAuthRequiredErrorDetails
+      | Anthropic::BetaCredentialHostNotAllowedErrorDetails
+      | Anthropic::BetaCredentialHostRestrictedErrorDetails
+      | Anthropic::BetaCredentialLimitExceededErrorDetails
+      | Anthropic::BetaCredentialAlreadyExistsErrorDetails
+      | Anthropic::BetaCredentialHostInUseErrorDetails
+      | Anthropic::BetaCredentialReadOnlyErrorDetails
+      | Anthropic::Beta::Organization::BetaClaudeTagCredentialsNotEnabledErrorDetails
+      | Anthropic::Beta::Organization::BetaDomainLimitExceededErrorDetails
+      | Anthropic::Beta::Organization::BetaDomainAlreadyExistsErrorDetails
+      | Anthropic::Beta::Organization::BetaDomainReadOnlyErrorDetails
 
     module ErrorDetails
       extend Anthropic::Internal::Type::Union
@@ -392,6 +403,17 @@ module Anthropic
         | :repository_read_only
         | :repository_renamed
         | :repository_writable
+        | :credential_auth_required
+        | :credential_host_not_allowed
+        | :credential_host_restricted
+        | :credential_limit_exceeded
+        | :credential_already_exists
+        | :credential_host_in_use
+        | :credential_read_only
+        | :claude_tag_credentials_not_enabled
+        | :domain_limit_exceeded
+        | :domain_already_exists
+        | :domain_read_only
 
       module ErrorCode
         extend Anthropic::Internal::Type::Enum
@@ -589,6 +611,17 @@ module Anthropic
         REPOSITORY_READ_ONLY: :repository_read_only
         REPOSITORY_RENAMED: :repository_renamed
         REPOSITORY_WRITABLE: :repository_writable
+        CREDENTIAL_AUTH_REQUIRED: :credential_auth_required
+        CREDENTIAL_HOST_NOT_ALLOWED: :credential_host_not_allowed
+        CREDENTIAL_HOST_RESTRICTED: :credential_host_restricted
+        CREDENTIAL_LIMIT_EXCEEDED: :credential_limit_exceeded
+        CREDENTIAL_ALREADY_EXISTS: :credential_already_exists
+        CREDENTIAL_HOST_IN_USE: :credential_host_in_use
+        CREDENTIAL_READ_ONLY: :credential_read_only
+        CLAUDE_TAG_CREDENTIALS_NOT_ENABLED: :claude_tag_credentials_not_enabled
+        DOMAIN_LIMIT_EXCEEDED: :domain_limit_exceeded
+        DOMAIN_ALREADY_EXISTS: :domain_already_exists
+        DOMAIN_READ_ONLY: :domain_read_only
 
         def self?.values: -> ::Array[Anthropic::Models::ErrorDetails::error_code]
       end
@@ -1303,6 +1336,44 @@ module Anthropic
           repositories: ::Array[String]
         ) -> Anthropic::Beta::Organization::BetaRepositoryWritableErrorDetails
         | (
+          error_code: :credential_auth_required | "credential_auth_required"
+        ) -> Anthropic::BetaCredentialAuthRequiredErrorDetails
+        | (
+          error_code: :credential_host_not_allowed
+          | "credential_host_not_allowed"
+        ) -> Anthropic::BetaCredentialHostNotAllowedErrorDetails
+        | (
+          error_code: :credential_host_restricted | "credential_host_restricted"
+        ) -> Anthropic::BetaCredentialHostRestrictedErrorDetails
+        | (
+          error_code: :credential_limit_exceeded | "credential_limit_exceeded"
+        ) -> Anthropic::BetaCredentialLimitExceededErrorDetails
+        | (
+          error_code: :credential_already_exists | "credential_already_exists",
+          credential_id: String
+        ) -> Anthropic::BetaCredentialAlreadyExistsErrorDetails
+        | (
+          error_code: :credential_host_in_use | "credential_host_in_use",
+          credential_id: String
+        ) -> Anthropic::BetaCredentialHostInUseErrorDetails
+        | (
+          error_code: :credential_read_only | "credential_read_only"
+        ) -> Anthropic::BetaCredentialReadOnlyErrorDetails
+        | (
+          error_code: :claude_tag_credentials_not_enabled
+          | "claude_tag_credentials_not_enabled"
+        ) -> Anthropic::Beta::Organization::BetaClaudeTagCredentialsNotEnabledErrorDetails
+        | (
+          error_code: :domain_limit_exceeded | "domain_limit_exceeded"
+        ) -> Anthropic::Beta::Organization::BetaDomainLimitExceededErrorDetails
+        | (
+          error_code: :domain_already_exists | "domain_already_exists",
+          domain_id: String
+        ) -> Anthropic::Beta::Organization::BetaDomainAlreadyExistsErrorDetails
+        | (
+          error_code: :domain_read_only | "domain_read_only"
+        ) -> Anthropic::Beta::Organization::BetaDomainReadOnlyErrorDetails
+        | (
           error_code: Anthropic::Models::ErrorDetails::error_code | String,
           ?max_side_length_pixels: Integer,
           ?paths: ::Array[String],
@@ -1329,7 +1400,9 @@ module Anthropic
           ?slack_channel_id: String,
           ?plugin_ids: ::Array[String],
           ?repositories: ::Array[String],
-          ?current_names: ::Hash[Symbol, String]
+          ?current_names: ::Hash[Symbol, String],
+          ?credential_id: String,
+          ?domain_id: String
         ) -> Anthropic::Models::error_details
     end
   end

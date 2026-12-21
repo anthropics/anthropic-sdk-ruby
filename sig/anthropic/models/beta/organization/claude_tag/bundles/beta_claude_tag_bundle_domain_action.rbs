@@ -1,0 +1,44 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        module ClaudeTag
+          module Bundles
+            type beta_claude_tag_bundle_domain_action =
+              Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagBundleDomainAllow
+              | Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagBundleDomainBlock
+
+            module BetaClaudeTagBundleDomainAction
+              extend Anthropic::Internal::Type::Union
+
+              type type_ = :allow | :block
+
+              module Type
+                extend Anthropic::Internal::Type::Enum
+
+                ALLOW: :allow
+                BLOCK: :block
+
+                def self?.values: -> ::Array[Anthropic::Models::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagBundleDomainAction::type_]
+              end
+
+              def self?.variants: -> ::Array[Anthropic::Models::Beta::Organization::ClaudeTag::Bundles::beta_claude_tag_bundle_domain_action]
+
+              def self.new:
+                (
+                  type: :allow | "allow"
+                ) -> Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagBundleDomainAllow
+                | (
+                  type: :block | "block"
+                ) -> Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagBundleDomainBlock
+                | (
+                  type: Anthropic::Models::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagBundleDomainAction::type_
+                  | String
+                ) -> Anthropic::Models::Beta::Organization::ClaudeTag::Bundles::beta_claude_tag_bundle_domain_action
+            end
+          end
+        end
+      end
+    end
+  end
+end

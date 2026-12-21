@@ -12,6 +12,12 @@ module Anthropic
             # @return [Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Repositories]
             attr_reader :repositories
 
+            # @return [Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Credentials]
+            attr_reader :credentials
+
+            # @return [Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Domains]
+            attr_reader :domains
+
             # @return [Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Targets]
             attr_reader :targets
 
@@ -70,8 +76,9 @@ module Anthropic
               )
             end
 
-            # Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and
-            # Get Bundle Repositories return its Plugins and repositories.
+            # Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins, Get
+            # Bundle Repositories, List Bundle Credentials, and List Bundle Domains return its
+            # Plugins, repositories, credentials (without any secret), and domains.
             #
             # Some parameter documentations has been truncated, see
             # {Anthropic::Models::Beta::Organization::ClaudeTag::BundleRetrieveParams} for
@@ -232,6 +239,10 @@ module Anthropic
                 Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Plugins.new(client: client)
               @repositories =
                 Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Repositories.new(client: client)
+              @credentials =
+                Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Credentials.new(client: client)
+              @domains =
+                Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Domains.new(client: client)
               @targets =
                 Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Targets.new(client: client)
             end

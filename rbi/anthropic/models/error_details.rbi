@@ -200,7 +200,18 @@ module Anthropic
             Anthropic::Beta::Organization::BetaRepositoryNotAvailableErrorDetails,
             Anthropic::Beta::Organization::BetaRepositoryReadOnlyErrorDetails,
             Anthropic::Beta::Organization::BetaRepositoryRenamedErrorDetails,
-            Anthropic::Beta::Organization::BetaRepositoryWritableErrorDetails
+            Anthropic::Beta::Organization::BetaRepositoryWritableErrorDetails,
+            Anthropic::BetaCredentialAuthRequiredErrorDetails,
+            Anthropic::BetaCredentialHostNotAllowedErrorDetails,
+            Anthropic::BetaCredentialHostRestrictedErrorDetails,
+            Anthropic::BetaCredentialLimitExceededErrorDetails,
+            Anthropic::BetaCredentialAlreadyExistsErrorDetails,
+            Anthropic::BetaCredentialHostInUseErrorDetails,
+            Anthropic::BetaCredentialReadOnlyErrorDetails,
+            Anthropic::Beta::Organization::BetaClaudeTagCredentialsNotEnabledErrorDetails,
+            Anthropic::Beta::Organization::BetaDomainLimitExceededErrorDetails,
+            Anthropic::Beta::Organization::BetaDomainAlreadyExistsErrorDetails,
+            Anthropic::Beta::Organization::BetaDomainReadOnlyErrorDetails
           )
         end
 
@@ -1167,6 +1178,61 @@ module Anthropic
             :repository_writable,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
+        CREDENTIAL_AUTH_REQUIRED =
+          T.let(
+            :credential_auth_required,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        CREDENTIAL_HOST_NOT_ALLOWED =
+          T.let(
+            :credential_host_not_allowed,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        CREDENTIAL_HOST_RESTRICTED =
+          T.let(
+            :credential_host_restricted,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        CREDENTIAL_LIMIT_EXCEEDED =
+          T.let(
+            :credential_limit_exceeded,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        CREDENTIAL_ALREADY_EXISTS =
+          T.let(
+            :credential_already_exists,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        CREDENTIAL_HOST_IN_USE =
+          T.let(
+            :credential_host_in_use,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        CREDENTIAL_READ_ONLY =
+          T.let(
+            :credential_read_only,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        CLAUDE_TAG_CREDENTIALS_NOT_ENABLED =
+          T.let(
+            :claude_tag_credentials_not_enabled,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        DOMAIN_LIMIT_EXCEEDED =
+          T.let(
+            :domain_limit_exceeded,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        DOMAIN_ALREADY_EXISTS =
+          T.let(
+            :domain_already_exists,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        DOMAIN_READ_ONLY =
+          T.let(
+            :domain_read_only,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
 
         sig do
           override.returns(
@@ -1222,7 +1288,9 @@ module Anthropic
           slack_channel_id: String,
           plugin_ids: T::Array[String],
           repositories: T::Array[String],
-          current_names: T::Hash[Symbol, String]
+          current_names: T::Hash[Symbol, String],
+          credential_id: String,
+          domain_id: String
         ).returns(Anthropic::ErrorDetails::Variants)
       end
       def self.new(
@@ -1280,7 +1348,11 @@ module Anthropic
         # Each such entry as sent, in the order sent.
         repositories: nil,
         # Each such entry as sent, mapped to the repository's current entry.
-        current_names: nil
+        current_names: nil,
+        # That credential's identifier, starting with `apc_`.
+        credential_id: nil,
+        # That Bundle Domain's identifier, starting with `apr_`.
+        domain_id: nil
       )
       end
     end

@@ -1,0 +1,54 @@
+module Anthropic
+  module Resources
+    class Beta
+      class Organization
+        class ClaudeTag
+          class Bundles
+            class Domains
+              def create: (
+                String bundle_id,
+                action: Anthropic::Models::Beta::Organization::ClaudeTag::Bundles::beta_claude_tag_bundle_domain_action,
+                match: Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagBundleDomainMatchParam,
+                ?betas: ::Array[Anthropic::Models::anthropic_beta],
+                ?request_options: Anthropic::request_opts
+              ) -> Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagBundleDomain
+
+              def retrieve: (
+                String domain_id,
+                bundle_id: String,
+                ?betas: ::Array[Anthropic::Models::anthropic_beta],
+                ?request_options: Anthropic::request_opts
+              ) -> Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagBundleDomain
+
+              def update: (
+                String domain_id,
+                bundle_id: String,
+                ?action: Anthropic::Models::Beta::Organization::ClaudeTag::Bundles::beta_claude_tag_bundle_domain_action,
+                ?match: Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagBundleDomainMatchUpdate,
+                ?betas: ::Array[Anthropic::Models::anthropic_beta],
+                ?request_options: Anthropic::request_opts
+              ) -> Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagBundleDomain
+
+              def list: (
+                String bundle_id,
+                ?limit: Integer,
+                ?page: String,
+                ?betas: ::Array[Anthropic::Models::anthropic_beta],
+                ?request_options: Anthropic::request_opts
+              ) -> Anthropic::Internal::PageCursor[Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagBundleDomain]
+
+              def delete: (
+                String domain_id,
+                bundle_id: String,
+                ?betas: ::Array[Anthropic::Models::anthropic_beta],
+                ?request_options: Anthropic::request_opts
+              ) -> Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagDeletedBundleDomain
+
+              def initialize: (client: Anthropic::Client) -> void
+            end
+          end
+        end
+      end
+    end
+  end
+end

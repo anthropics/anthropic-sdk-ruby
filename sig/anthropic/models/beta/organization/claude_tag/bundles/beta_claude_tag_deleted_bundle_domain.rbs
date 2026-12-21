@@ -1,0 +1,30 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        module ClaudeTag
+          module Bundles
+            type beta_claude_tag_deleted_bundle_domain =
+              { bundle_domain_id: String, type: :bundle_domain_deleted }
+
+            class BetaClaudeTagDeletedBundleDomain < Anthropic::Internal::Type::BaseModel
+              attr_accessor bundle_domain_id: String
+
+              attr_accessor type: :bundle_domain_deleted
+
+              def initialize: (
+                bundle_domain_id: String,
+                ?type: :bundle_domain_deleted
+              ) -> void
+
+              def to_hash: -> {
+                bundle_domain_id: String,
+                type: :bundle_domain_deleted
+              }
+            end
+          end
+        end
+      end
+    end
+  end
+end

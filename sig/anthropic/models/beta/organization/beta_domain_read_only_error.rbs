@@ -1,0 +1,13 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        class BetaDomainReadOnlyError < Anthropic::Errors::BadRequestError
+          def error_code: -> :domain_read_only
+
+          def details: -> Anthropic::Beta::Organization::BetaDomainReadOnlyErrorDetails
+        end
+      end
+    end
+  end
+end
