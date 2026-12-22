@@ -22,15 +22,13 @@ session = client.beta.sessions.create(
 )
 puts "Created session: #{session.id}"
 
-# Send a user message
+# Open the stream first: it only delivers events emitted after it opens.
+puts "Streaming events:"
+stream = client.beta.sessions.events.stream_events(session.id)
 client.beta.sessions.events.send_(
   session.id,
   events: [{type: "user.message", content: [{type: "text", text: "Hello Claude!"}]}]
 )
-
-# Stream events until the session goes idle
-puts "Streaming events:"
-stream = client.beta.sessions.events.stream_events(session.id)
 stream.each do |event|
   pp event
   break if event.is_a?(Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionStatusIdleEvent)
