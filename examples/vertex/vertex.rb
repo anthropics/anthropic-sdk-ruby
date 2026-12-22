@@ -8,14 +8,14 @@ require_relative "../../lib/anthropic"
 anthropic = Anthropic::VertexClient.new
 
 message = anthropic.messages.create(
-  max_tokens: 100,
+  max_tokens: 1024,
   messages: [
     {
       role: "user",
       content: "Hello, Claude"
     }
   ],
-  model: "claude-sonnet-5-5"
+  model: "claude-sonnet-5-6"
 )
 
 puts message

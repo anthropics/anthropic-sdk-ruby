@@ -17,7 +17,7 @@ class Output < Anthropic::BaseModel
 end
 
 message = anthropic.messages.create(
-  model: "claude-sonnet-5-5",
+  model: "claude-sonnet-5-6",
   max_tokens: 9999,
   messages: [
     {
@@ -37,7 +37,7 @@ end
 begin
   puts("\n---- parsed structured json response without the short hand ----\n")
 
-  parsed = message.content.first&.parsed
+  parsed = message.content.grep(Anthropic::Models::TextBlock).last&.parsed
 
   pp(parsed)
 end

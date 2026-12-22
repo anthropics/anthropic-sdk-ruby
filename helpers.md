@@ -6,7 +6,7 @@
 stream = anthropic.messages.stream(
   max_tokens: 1024,
   messages: [{role: :user, content: "Say hello there!"}],
-  model: :"claude-sonnet-5-5"
+  model: :"claude-sonnet-5-6"
 )
 
 stream.text.each do |text|
@@ -80,7 +80,7 @@ require "anthropic"
 stream = anthropic.messages.stream(
   max_tokens: 1024,
   messages: [{role: :user, content: "Say hello there!"}],
-  model: :"claude-sonnet-5-5"
+  model: :"claude-sonnet-5-6"
 )
 
 stream.each do |event|
@@ -313,7 +313,7 @@ Handle tool calls yourself:
 
 ```ruby
 message = client.messages.create(
-  model: "claude-sonnet-5-5",
+  model: "claude-sonnet-5-6",
   max_tokens: 1024,
   messages: [user_message],
   tools: [GetWeather.new]
@@ -332,7 +332,7 @@ Get tool input as it streams:
 
 ```ruby
 stream = client.messages.stream(
-  model: "claude-sonnet-5-5",
+  model: "claude-sonnet-5-6",
   max_tokens: 1024,
   tools: [GetWeather.new],
   messages: [...]
@@ -380,7 +380,7 @@ tool = Calculator.new
 
 # Automatically handles tool execution loop
 client.beta.messages.tool_runner(
-  model: "claude-sonnet-5-5",
+  model: "claude-sonnet-5-6",
   max_tokens: 1024,
   messages: [{role: "user", content: "What's 15 * 7?"}],
   tools: [tool]
@@ -399,7 +399,7 @@ Process each message after Claude responds. Good for filtering content or trigge
 
 ```ruby
 runner.each_message do |message|
-  text_blocks = message.content.grep_v(Anthropic::Models::Beta::BetaToolUseBlock)
+  text_blocks = message.content.grep(Anthropic::Models::Beta::BetaTextBlock)
   puts "Claude says: #{text_blocks.first&.text}" unless text_blocks.empty?
 end
 ```
@@ -433,7 +433,7 @@ Add your own messages to guide the conversation:
 
 ```ruby
 runner.each_message do |message|
-  if message.content.any? { |block| block.text&.include?("let me") }
+  if message.content.grep(Anthropic::Models::Beta::BetaTextBlock).any? { |block| block.text.include?("let me") }
     runner.feed_messages({role: :user, content: "Say 'allow me' instead"}, ...)
   end
 end
@@ -461,7 +461,7 @@ Changing `tools:` in the middle of a conversation misses the prompt cache for ev
 
 ```ruby
 runner = client.beta.messages.tool_runner(
-  model: "claude-sonnet-5-5",
+  model: "claude-sonnet-5-6",
   max_tokens: 1024,
   betas: ["inline-tools-2026-09-15"],
   messages: [{role: "user", content: "Find a slot for a 30 minute call with Sam next week."}],
@@ -510,7 +510,7 @@ With the `compact-2026-09-04` beta you decide when a conversation is compacted: 
 
 ```ruby
 runner = client.beta.messages.tool_runner(
-  model: "claude-sonnet-5-5",
+  model: "claude-sonnet-5-6",
   max_tokens: 1024,
   betas: ["compact-2026-09-04"],
   messages: [{role: "user", content: "Find every page that mentions rate limits."}],
@@ -584,7 +584,7 @@ With the `inline-tools-2026-09-15` beta, a `tool_addition` block in a `role: :sy
 
 ```ruby
 message = client.beta.messages.create(
-  model: "claude-sonnet-5-5",
+  model: "claude-sonnet-5-6",
   max_tokens: 1024,
   betas: ["inline-tools-2026-09-15"],
   tools: [GetWeather.new],
@@ -607,13 +607,13 @@ A message thread keeps the conversation on the server, so each request sends onl
 
 ```ruby
 thread = client.beta.messages.thread(
-  model: "claude-sonnet-5-5",
+  model: "claude-sonnet-5-6",
   max_tokens: 1024,
   system_: "You are a concise travel guide."
 )
 
 reply = thread.send_message({role: :user, content: "Name one thing to see in Lisbon."})
-puts reply.content.first.text
+puts reply.content.grep(Anthropic::Models::Beta::BetaTextBlock).first&.text
 
 # Sends this message alone, and continues from the first reply
 reply = thread.send_message({role: :user, content: "How do I get there from the airport?"})
@@ -686,7 +686,7 @@ class Output < Anthropic::BaseModel
 end
 
 message = anthropic.messages.create(
-  model: "claude-sonnet-5-5",
+  model: "claude-sonnet-5-6",
   max_tokens: 1024,
   messages: [{role: "user", content: "give me some famous numbers"}],
   output_config: {format: Output}
@@ -718,7 +718,7 @@ message.parsed_output  # Returns the parsed model instance or nil
 You can also access the parsed content directly from the text block:
 
 ```ruby
-text_block = message.content.first
+text_block = message.content.grep(Anthropic::Models::TextBlock).last
 text_block.parsed  # Returns the parsed model instance
 ```
 
@@ -730,7 +730,7 @@ Structured outputs work with streaming. The parsed output is available after the
 
 ```ruby
 stream = anthropic.messages.stream(
-  model: "claude-sonnet-5-5",
+  model: "claude-sonnet-5-6",
   max_tokens: 1024,
   messages: [{role: "user", content: "give me some famous numbers"}],
   output_config: {format: Output}
@@ -750,7 +750,7 @@ The `count_tokens` method also supports `output_config`:
 
 ```ruby
 result = anthropic.messages.count_tokens(
-  model: "claude-sonnet-5-5",
+  model: "claude-sonnet-5-6",
   messages: [{role: "user", content: "give me some famous numbers"}],
   output_config: {format: Output}
 )
@@ -773,7 +773,7 @@ anthropic = Anthropic::FoundryClient.new(
 )
 
 message = anthropic.messages.create(
-  model: "claude-sonnet-5-5", # the name of your deployment
+  model: "claude-sonnet-5-6", # the name of your deployment
   max_tokens: 1024,
   messages: [{role: "user", content: "Hello, Claude"}]
 )

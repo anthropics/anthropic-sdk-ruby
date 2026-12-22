@@ -8,7 +8,7 @@ require_relative "../lib/anthropic"
 anthropic = Anthropic::Client.new
 
 message = anthropic.messages.create(
-  model: "claude-sonnet-5-5",
+  model: "claude-sonnet-5-6",
   max_tokens: 1024,
   messages: [{role: :user, content: "What's the weather in New York?"}],
   tools: [
