@@ -130,7 +130,9 @@ module Anthropic
                 Anthropic::Beta::BetaFallbackBlock::OrHash,
                 Anthropic::Beta::BetaMCPToolListingBlock::OrHash
               ),
-            index: Integer
+            index: Integer,
+            replayed: T::Boolean,
+            incomplete: T::Boolean
           ).returns(Anthropic::Beta::BetaRawMessageStreamEvent::Variants)
         end
         def self.new(
@@ -177,7 +179,15 @@ module Anthropic
           # holds the serving model's entries and replaces the one in `message_start`.
           input_transformations: nil,
           content_block: nil,
-          index: nil
+          index: nil,
+          # `true` when the response that returned the token already showed this output.
+          replayed: nil,
+          # `true` when the block is left out of `content`, because the response stopped or
+          # a fallback model took over before the block was complete. A `fallback` block
+          # that follows has the same `index`. Do not run an incomplete `tool_use` block, or
+          # parse the input of an incomplete `tool_use`, `server_tool_use` or `mcp_tool_use`
+          # block. `false` when the block is in `content`.
+          incomplete: nil
         )
         end
       end

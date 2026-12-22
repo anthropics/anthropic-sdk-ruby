@@ -1,0 +1,20 @@
+module Anthropic
+  module Models
+    class BetaResumptionTokenCheckUnavailableErrorDetails = Beta::BetaResumptionTokenCheckUnavailableErrorDetails
+
+    module Beta
+      type beta_resumption_token_check_unavailable_error_details =
+        { error_code: :resumption_token_check_unavailable }
+
+      class BetaResumptionTokenCheckUnavailableErrorDetails < Anthropic::Internal::Type::BaseModel
+        attr_accessor error_code: :resumption_token_check_unavailable
+
+        def initialize: (
+          ?error_code: :resumption_token_check_unavailable
+        ) -> void
+
+        def to_hash: -> { error_code: :resumption_token_check_unavailable }
+      end
+    end
+  end
+end

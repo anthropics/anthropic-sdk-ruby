@@ -28,7 +28,8 @@ module Anthropic
             # The time bucket counts toward `limit`, so one page can return multiple rows for
             # the same actor. `ending_at` is required when `bucket_width` is set, and with
             # `bucket_width="1m"` the range may span at most 24 hours. When omitted, each row
-            # aggregates the full `[starting_at, ending_at)` range.
+            # aggregates the requested range with `starting_at` and `ending_at` each rounded
+            # down to the hour.
             sig do
               returns(
                 T.nilable(
@@ -73,7 +74,9 @@ module Anthropic
             attr_accessor :context_windows
 
             # End of range, exclusive. When omitted, defaults to the earlier of now and
-            # `starting_at` + 31 days. The range may span at most 31 days.
+            # `starting_at` + 31 days. The range may span at most 31 days. A `starting_at` or
+            # `ending_at` in the last second of a minute, such as 23:59:59, counts as the
+            # start of the next minute.
             sig { returns(T.nilable(Time)) }
             attr_accessor :ending_at
 
@@ -284,7 +287,8 @@ module Anthropic
               # The time bucket counts toward `limit`, so one page can return multiple rows for
               # the same actor. `ending_at` is required when `bucket_width` is set, and with
               # `bucket_width="1m"` the range may span at most 24 hours. When omitted, each row
-              # aggregates the full `[starting_at, ending_at)` range.
+              # aggregates the requested range with `starting_at` and `ending_at` each rounded
+              # down to the hour.
               bucket_width: nil,
               # Filter to Claude Tag (Claude in Slack) usage in specific spend categories. Usage
               # with no category never matches. Use `group_by[]=claude_tag_category` to break
@@ -299,7 +303,9 @@ module Anthropic
               # to break out per-tier values.
               context_windows: nil,
               # End of range, exclusive. When omitted, defaults to the earlier of now and
-              # `starting_at` + 31 days. The range may span at most 31 days.
+              # `starting_at` + 31 days. The range may span at most 31 days. A `starting_at` or
+              # `ending_at` in the last second of a minute, such as 23:59:59, counts as the
+              # start of the next minute.
               ending_at: nil,
               # If true, omit rows for users who are deleted (`deleted: true`). A page may
               # contain fewer than `limit` rows; use `has_more` and `next_page` to paginate as
@@ -420,7 +426,8 @@ module Anthropic
             # The time bucket counts toward `limit`, so one page can return multiple rows for
             # the same actor. `ending_at` is required when `bucket_width` is set, and with
             # `bucket_width="1m"` the range may span at most 24 hours. When omitted, each row
-            # aggregates the full `[starting_at, ending_at)` range.
+            # aggregates the requested range with `starting_at` and `ending_at` each rounded
+            # down to the hour.
             module BucketWidth
               extend Anthropic::Internal::Type::Enum
 

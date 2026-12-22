@@ -212,6 +212,22 @@ module Anthropic
         end
         attr_writer :output_format
 
+        # Accepted here so that you can count the request that continues a paused turn.
+        # The request must match the paused request in the fields that this endpoint
+        # accepts. The block that the token stands for is counted. Counting does not use
+        # the token up.
+        sig do
+          returns(
+            T.nilable(
+              T.any(
+                Anthropic::Beta::BetaResumptionEnabled,
+                Anthropic::Beta::BetaResumptionDisabled
+              )
+            )
+          )
+        end
+        attr_accessor :resumption
+
         # The inference speed mode for this request. `"fast"` enables high
         # output-tokens-per-second inference.
         #
@@ -536,6 +552,13 @@ module Anthropic
             output_config: Anthropic::Beta::BetaOutputConfig::OrHash,
             output_format:
               T.nilable(Anthropic::Beta::BetaJSONOutputFormat::OrHash),
+            resumption:
+              T.nilable(
+                T.any(
+                  Anthropic::Beta::BetaResumptionEnabled::OrHash,
+                  Anthropic::Beta::BetaResumptionDisabled::OrHash
+                )
+              ),
             speed:
               T.nilable(
                 Anthropic::Beta::MessageCountTokensParams::Speed::OrSymbol
@@ -703,6 +726,11 @@ module Anthropic
           # replaces this parameter. See
           # [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
           output_format: nil,
+          # Accepted here so that you can count the request that continues a paused turn.
+          # The request must match the paused request in the fields that this endpoint
+          # accepts. The block that the token stands for is counted. Counting does not use
+          # the token up.
+          resumption: nil,
           # The inference speed mode for this request. `"fast"` enables high
           # output-tokens-per-second inference.
           #
@@ -847,6 +875,13 @@ module Anthropic
                 T::Array[Anthropic::Beta::BetaRequestMCPServerURLDefinition],
               output_config: Anthropic::Beta::BetaOutputConfig,
               output_format: T.nilable(Anthropic::Beta::BetaJSONOutputFormat),
+              resumption:
+                T.nilable(
+                  T.any(
+                    Anthropic::Beta::BetaResumptionEnabled,
+                    Anthropic::Beta::BetaResumptionDisabled
+                  )
+                ),
               speed:
                 T.nilable(
                   Anthropic::Beta::MessageCountTokensParams::Speed::OrSymbol

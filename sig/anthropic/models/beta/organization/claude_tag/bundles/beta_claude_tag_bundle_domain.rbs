@@ -1,0 +1,63 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        module ClaudeTag
+          module Bundles
+            type beta_claude_tag_bundle_domain =
+              {
+                id: String,
+                action: Anthropic::Models::Beta::Organization::ClaudeTag::Bundles::beta_claude_tag_bundle_domain_action,
+                bundle_id: String,
+                created_at: Time,
+                match: Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagBundleDomainMatch,
+                read_only: bool,
+                type: :bundle_domain,
+                updated_at: Time
+              }
+
+            class BetaClaudeTagBundleDomain < Anthropic::Internal::Type::BaseModel
+              attr_accessor id: String
+
+              attr_accessor action: Anthropic::Models::Beta::Organization::ClaudeTag::Bundles::beta_claude_tag_bundle_domain_action
+
+              attr_accessor bundle_id: String
+
+              attr_accessor created_at: Time
+
+              attr_accessor match: Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagBundleDomainMatch
+
+              attr_accessor read_only: bool
+
+              attr_accessor type: :bundle_domain
+
+              attr_accessor updated_at: Time
+
+              def initialize: (
+                id: String,
+                action: Anthropic::Models::Beta::Organization::ClaudeTag::Bundles::beta_claude_tag_bundle_domain_action,
+                bundle_id: String,
+                created_at: Time,
+                match: Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagBundleDomainMatch,
+                read_only: bool,
+                updated_at: Time,
+                ?type: :bundle_domain
+              ) -> void
+
+              def to_hash: -> {
+                id: String,
+                action: Anthropic::Models::Beta::Organization::ClaudeTag::Bundles::beta_claude_tag_bundle_domain_action,
+                bundle_id: String,
+                created_at: Time,
+                match: Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagBundleDomainMatch,
+                read_only: bool,
+                type: :bundle_domain,
+                updated_at: Time
+              }
+            end
+          end
+        end
+      end
+    end
+  end
+end

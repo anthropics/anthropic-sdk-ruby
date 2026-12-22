@@ -1,0 +1,17 @@
+module Anthropic
+  module Models
+    class BetaEndTurnStopDetails = Beta::BetaEndTurnStopDetails
+
+    module Beta
+      type beta_end_turn_stop_details = { type: :end_turn }
+
+      class BetaEndTurnStopDetails < Anthropic::Internal::Type::BaseModel
+        attr_accessor type: :end_turn
+
+        def initialize: (?type: :end_turn) -> void
+
+        def to_hash: -> { type: :end_turn }
+      end
+    end
+  end
+end

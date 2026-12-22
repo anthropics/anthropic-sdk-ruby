@@ -1,0 +1,17 @@
+module Anthropic
+  module Models
+    class BetaStopSequenceStopDetails = Beta::BetaStopSequenceStopDetails
+
+    module Beta
+      type beta_stop_sequence_stop_details = { type: :stop_sequence }
+
+      class BetaStopSequenceStopDetails < Anthropic::Internal::Type::BaseModel
+        attr_accessor type: :stop_sequence
+
+        def initialize: (?type: :stop_sequence) -> void
+
+        def to_hash: -> { type: :stop_sequence }
+      end
+    end
+  end
+end

@@ -17,8 +17,8 @@ module Anthropic
           #   `external` sends it to the External Storage that `external_storage_id` names.
           #   `internal` means no External Storage: it goes to Anthropic's storage or, on a
           #   cloud provider's platform, to that provider's storage. `none` means that the
-          #   organization's zero data retention applies. A recent change may not have taken
-          #   effect yet.
+          #   organization's zero data retention applies, even if External Storage is still
+          #   attached. A recent change may not have taken effect yet.
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaInternalStorage, Anthropic::Models::Beta::Organization::BetaExternalStorageMember, Anthropic::Models::Beta::Organization::BetaNoStorage, nil]
           optional :safeguards_storage, union: -> { Anthropic::Beta::Organization::BetaStorageMember }

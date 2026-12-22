@@ -1,0 +1,26 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_domain_already_exists_error_details =
+          { domain_id: String, error_code: :domain_already_exists }
+
+        class BetaDomainAlreadyExistsErrorDetails < Anthropic::Internal::Type::BaseModel
+          attr_accessor domain_id: String
+
+          attr_accessor error_code: :domain_already_exists
+
+          def initialize: (
+            domain_id: String,
+            ?error_code: :domain_already_exists
+          ) -> void
+
+          def to_hash: -> {
+            domain_id: String,
+            error_code: :domain_already_exists
+          }
+        end
+      end
+    end
+  end
+end

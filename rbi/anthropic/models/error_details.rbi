@@ -98,7 +98,12 @@ module Anthropic
             Anthropic::Organization::ScanFailedErrorDetails,
             Anthropic::Organization::ScanPendingErrorDetails,
             Anthropic::BetaMCPServerNameInvalidErrorDetails,
+            Anthropic::Beta::BetaResumptionRequestChangedErrorDetails,
+            Anthropic::Beta::BetaResumptionTokenInvalidErrorDetails,
+            Anthropic::Beta::BetaResumptionTokenRequiredErrorDetails,
+            Anthropic::Beta::BetaResumptionTokenUnusableErrorDetails,
             Anthropic::BetaOrganizationMCPServersDisabledErrorDetails,
+            Anthropic::Beta::BetaResumptionTokenCheckUnavailableErrorDetails,
             Anthropic::Beta::BetaEnvironmentCreateDisabledErrorDetails,
             Anthropic::Beta::BetaEnvironmentArchivedErrorDetails,
             Anthropic::Beta::BetaInvalidConfigTypeChangeErrorDetails,
@@ -188,18 +193,30 @@ module Anthropic
             Anthropic::Beta::BetaEnvironmentNotFoundErrorDetails,
             Anthropic::Beta::Organization::BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails,
             Anthropic::Beta::Organization::BetaSlackChannelSetUpSettingsConflictErrorDetails,
-            Anthropic::Beta::Organization::BetaBundleAttachmentNotSupportedErrorDetails,
-            Anthropic::Beta::Organization::BetaBundleOnCallErrorDetails,
+            Anthropic::Beta::Organization::BetaBundleLimitExceededErrorDetails,
             Anthropic::BetaCMEKNotRuledOutErrorDetails,
             Anthropic::BetaCMEKOperationUnsupportedErrorDetails,
+            Anthropic::BetaRemoteSessionsNotEnabledErrorDetails,
+            Anthropic::Beta::Organization::BetaBundleAttachmentNotSupportedErrorDetails,
+            Anthropic::Beta::Organization::BetaBundleOnCallErrorDetails,
             Anthropic::Beta::Organization::BetaPluginLimitExceededErrorDetails,
             Anthropic::Beta::Organization::BetaPluginNotAvailableErrorDetails,
-            Anthropic::BetaRemoteSessionsNotEnabledErrorDetails,
             Anthropic::Beta::Organization::BetaRepositoryLimitExceededErrorDetails,
             Anthropic::Beta::Organization::BetaRepositoryNotAvailableErrorDetails,
             Anthropic::Beta::Organization::BetaRepositoryReadOnlyErrorDetails,
             Anthropic::Beta::Organization::BetaRepositoryRenamedErrorDetails,
-            Anthropic::Beta::Organization::BetaRepositoryWritableErrorDetails
+            Anthropic::Beta::Organization::BetaRepositoryWritableErrorDetails,
+            Anthropic::BetaCredentialAuthRequiredErrorDetails,
+            Anthropic::BetaCredentialHostNotAllowedErrorDetails,
+            Anthropic::BetaCredentialHostRestrictedErrorDetails,
+            Anthropic::BetaCredentialLimitExceededErrorDetails,
+            Anthropic::BetaCredentialAlreadyExistsErrorDetails,
+            Anthropic::BetaCredentialHostInUseErrorDetails,
+            Anthropic::BetaCredentialReadOnlyErrorDetails,
+            Anthropic::Beta::Organization::BetaClaudeTagCredentialsNotEnabledErrorDetails,
+            Anthropic::Beta::Organization::BetaDomainLimitExceededErrorDetails,
+            Anthropic::Beta::Organization::BetaDomainAlreadyExistsErrorDetails,
+            Anthropic::Beta::Organization::BetaDomainReadOnlyErrorDetails
           )
         end
 
@@ -651,9 +668,34 @@ module Anthropic
             :mcp_server_name_invalid,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
+        RESUMPTION_REQUEST_CHANGED =
+          T.let(
+            :resumption_request_changed,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        RESUMPTION_TOKEN_INVALID =
+          T.let(
+            :resumption_token_invalid,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        RESUMPTION_TOKEN_REQUIRED =
+          T.let(
+            :resumption_token_required,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        RESUMPTION_TOKEN_UNUSABLE =
+          T.let(
+            :resumption_token_unusable,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
         ORGANIZATION_MCP_SERVERS_DISABLED =
           T.let(
             :organization_mcp_servers_disabled,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        RESUMPTION_TOKEN_CHECK_UNAVAILABLE =
+          T.let(
+            :resumption_token_check_unavailable,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         ENVIRONMENT_CREATE_DISABLED =
@@ -1101,14 +1143,9 @@ module Anthropic
             :slack_channel_set_up_settings_conflict,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
-        BUNDLE_ATTACHMENT_NOT_SUPPORTED =
+        BUNDLE_LIMIT_EXCEEDED =
           T.let(
-            :bundle_attachment_not_supported,
-            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
-          )
-        BUNDLE_ON_CALL =
-          T.let(
-            :bundle_on_call,
+            :bundle_limit_exceeded,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         CMEK_NOT_RULED_OUT =
@@ -1121,6 +1158,21 @@ module Anthropic
             :cmek_operation_unsupported,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
+        REMOTE_SESSIONS_NOT_ENABLED =
+          T.let(
+            :remote_sessions_not_enabled,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        BUNDLE_ATTACHMENT_NOT_SUPPORTED =
+          T.let(
+            :bundle_attachment_not_supported,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        BUNDLE_ON_CALL =
+          T.let(
+            :bundle_on_call,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
         PLUGIN_LIMIT_EXCEEDED =
           T.let(
             :plugin_limit_exceeded,
@@ -1129,11 +1181,6 @@ module Anthropic
         PLUGIN_NOT_AVAILABLE =
           T.let(
             :plugin_not_available,
-            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
-          )
-        REMOTE_SESSIONS_NOT_ENABLED =
-          T.let(
-            :remote_sessions_not_enabled,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
         REPOSITORY_LIMIT_EXCEEDED =
@@ -1159,6 +1206,61 @@ module Anthropic
         REPOSITORY_WRITABLE =
           T.let(
             :repository_writable,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        CREDENTIAL_AUTH_REQUIRED =
+          T.let(
+            :credential_auth_required,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        CREDENTIAL_HOST_NOT_ALLOWED =
+          T.let(
+            :credential_host_not_allowed,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        CREDENTIAL_HOST_RESTRICTED =
+          T.let(
+            :credential_host_restricted,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        CREDENTIAL_LIMIT_EXCEEDED =
+          T.let(
+            :credential_limit_exceeded,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        CREDENTIAL_ALREADY_EXISTS =
+          T.let(
+            :credential_already_exists,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        CREDENTIAL_HOST_IN_USE =
+          T.let(
+            :credential_host_in_use,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        CREDENTIAL_READ_ONLY =
+          T.let(
+            :credential_read_only,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        CLAUDE_TAG_CREDENTIALS_NOT_ENABLED =
+          T.let(
+            :claude_tag_credentials_not_enabled,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        DOMAIN_LIMIT_EXCEEDED =
+          T.let(
+            :domain_limit_exceeded,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        DOMAIN_ALREADY_EXISTS =
+          T.let(
+            :domain_already_exists,
+            Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
+          )
+        DOMAIN_READ_ONLY =
+          T.let(
+            :domain_read_only,
             Anthropic::ErrorDetails::ErrorCode::TaggedSymbol
           )
 
@@ -1216,7 +1318,9 @@ module Anthropic
           slack_channel_id: String,
           plugin_ids: T::Array[String],
           repositories: T::Array[String],
-          current_names: T::Hash[Symbol, String]
+          current_names: T::Hash[Symbol, String],
+          credential_id: String,
+          domain_id: String
         ).returns(Anthropic::ErrorDetails::Variants)
       end
       def self.new(
@@ -1274,7 +1378,11 @@ module Anthropic
         # Each such entry as sent, in the order sent.
         repositories: nil,
         # Each such entry as sent, mapped to the repository's current entry.
-        current_names: nil
+        current_names: nil,
+        # That credential's identifier, starting with `apc_`.
+        credential_id: nil,
+        # That Bundle Domain's identifier, starting with `apr_`.
+        domain_id: nil
       )
       end
     end

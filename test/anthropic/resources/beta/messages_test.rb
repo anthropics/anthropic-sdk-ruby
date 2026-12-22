@@ -25,11 +25,14 @@ class Anthropic::Test::Resources::Beta::MessagesTest < Anthropic::Test::Resource
         diagnostics: Anthropic::Beta::BetaDiagnostics | nil,
         model: Anthropic::Model,
         role: Symbol,
-        stop_details: Anthropic::Beta::BetaRefusalStopDetails | nil,
+        stop_details: Anthropic::Beta::BetaStopDetails | nil,
         stop_reason: Anthropic::Beta::BetaStopReason | nil,
         stop_sequence: String | nil,
         type: Symbol,
         usage: Anthropic::Beta::BetaUsage,
+        incomplete_content: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::BetaIncompleteContentBlock
+        ]) | nil,
         input_transformations: ^(Anthropic::Internal::Type::ArrayOf[
           union: Anthropic::Beta::BetaInputTransformation
         ]) | nil

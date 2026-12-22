@@ -572,6 +572,8 @@ module Anthropic
           "anthropic.organization.claude_tag.slack_workspaces.update"
         ORGANIZATION_CLAUDE_TAG_SLACK_WORKSPACES_LIST =
           "anthropic.organization.claude_tag.slack_workspaces.list"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_CREATE =
+          "anthropic.organization.claude_tag.bundles.create"
         ORGANIZATION_CLAUDE_TAG_BUNDLES_RETRIEVE =
           "anthropic.organization.claude_tag.bundles.retrieve"
         ORGANIZATION_CLAUDE_TAG_BUNDLES_UPDATE =
@@ -586,6 +588,26 @@ module Anthropic
           "anthropic.organization.claude_tag.bundles.repositories.retrieve"
         ORGANIZATION_CLAUDE_TAG_BUNDLES_REPOSITORIES_UPDATE =
           "anthropic.organization.claude_tag.bundles.repositories.update"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_CREDENTIALS_CREATE =
+          "anthropic.organization.claude_tag.bundles.credentials.create"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_CREDENTIALS_RETRIEVE =
+          "anthropic.organization.claude_tag.bundles.credentials.retrieve"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_CREDENTIALS_UPDATE =
+          "anthropic.organization.claude_tag.bundles.credentials.update"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_CREDENTIALS_LIST =
+          "anthropic.organization.claude_tag.bundles.credentials.list"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_CREDENTIALS_DELETE =
+          "anthropic.organization.claude_tag.bundles.credentials.delete"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_DOMAINS_CREATE =
+          "anthropic.organization.claude_tag.bundles.domains.create"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_DOMAINS_RETRIEVE =
+          "anthropic.organization.claude_tag.bundles.domains.retrieve"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_DOMAINS_UPDATE =
+          "anthropic.organization.claude_tag.bundles.domains.update"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_DOMAINS_LIST =
+          "anthropic.organization.claude_tag.bundles.domains.list"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_DOMAINS_DELETE =
+          "anthropic.organization.claude_tag.bundles.domains.delete"
         ORGANIZATION_CLAUDE_TAG_BUNDLES_TARGETS_CREATE =
           "anthropic.organization.claude_tag.bundles.targets.create"
         ORGANIZATION_CLAUDE_TAG_BUNDLES_TARGETS_RETRIEVE =

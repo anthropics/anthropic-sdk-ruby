@@ -4,16 +4,28 @@ module Anthropic
 
     module Beta
       type beta_raw_content_block_stop_event =
-        { index: Integer, type: :content_block_stop }
+        { index: Integer, type: :content_block_stop, incomplete: bool }
 
       class BetaRawContentBlockStopEvent < Anthropic::Internal::Type::BaseModel
         attr_accessor index: Integer
 
         attr_accessor type: :content_block_stop
 
-        def initialize: (index: Integer, ?type: :content_block_stop) -> void
+        attr_reader incomplete: bool?
 
-        def to_hash: -> { index: Integer, type: :content_block_stop }
+        def incomplete=: (bool) -> bool
+
+        def initialize: (
+          index: Integer,
+          ?incomplete: bool,
+          ?type: :content_block_stop
+        ) -> void
+
+        def to_hash: -> {
+          index: Integer,
+          type: :content_block_stop,
+          incomplete: bool
+        }
       end
     end
   end

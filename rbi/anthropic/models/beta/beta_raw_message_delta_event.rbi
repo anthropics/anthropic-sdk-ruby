@@ -199,16 +199,8 @@ module Anthropic
           # Structured information about why model output stopped.
           #
           # This is `null` when the `stop_reason` has no additional detail to report.
-          sig { returns(T.nilable(Anthropic::Beta::BetaRefusalStopDetails)) }
-          attr_reader :stop_details
-
-          sig do
-            params(
-              stop_details:
-                T.nilable(Anthropic::Beta::BetaRefusalStopDetails::OrHash)
-            ).void
-          end
-          attr_writer :stop_details
+          sig { returns(T.nilable(Anthropic::Beta::BetaStopDetails::Variants)) }
+          attr_accessor :stop_details
 
           sig do
             returns(T.nilable(Anthropic::Beta::BetaStopReason::TaggedSymbol))
@@ -222,7 +214,20 @@ module Anthropic
             params(
               container: T.nilable(Anthropic::Beta::BetaContainer::OrHash),
               stop_details:
-                T.nilable(Anthropic::Beta::BetaRefusalStopDetails::OrHash),
+                T.nilable(
+                  T.any(
+                    Anthropic::Beta::BetaRefusalStopDetails::OrHash,
+                    Anthropic::Beta::BetaPauseStopDetails::OrHash,
+                    Anthropic::Beta::BetaMaxTokensStopDetails::OrHash,
+                    Anthropic::Beta::BetaServerTimeoutStopDetails::OrHash,
+                    Anthropic::Beta::BetaEndTurnStopDetails::OrHash,
+                    Anthropic::Beta::BetaToolUseStopDetails::OrHash,
+                    Anthropic::Beta::BetaStopSequenceStopDetails::OrHash,
+                    Anthropic::Beta::BetaCompactionStopDetails::OrHash,
+                    Anthropic::Beta::BetaModelContextWindowExceededStopDetails::OrHash,
+                    Anthropic::Beta::BetaSchemaEnforcementFailedStopDetails::OrHash
+                  )
+                ),
               stop_reason: T.nilable(Anthropic::Beta::BetaStopReason::OrSymbol),
               stop_sequence: T.nilable(String)
             ).returns(T.attached_class)
@@ -246,7 +251,7 @@ module Anthropic
               {
                 container: T.nilable(Anthropic::Beta::BetaContainer),
                 stop_details:
-                  T.nilable(Anthropic::Beta::BetaRefusalStopDetails),
+                  T.nilable(Anthropic::Beta::BetaStopDetails::Variants),
                 stop_reason:
                   T.nilable(Anthropic::Beta::BetaStopReason::TaggedSymbol),
                 stop_sequence: T.nilable(String)

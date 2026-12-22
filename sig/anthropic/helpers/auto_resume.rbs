@@ -1,0 +1,32 @@
+module Anthropic
+  class BetaAutoResumeContext
+    attr_reader message: Anthropic::Beta::BetaMessage
+
+    attr_reader request: Anthropic::APIRequest
+
+    attr_reader request_id: String?
+
+    attr_reader resumes_taken: ::Hash[Symbol | String, Integer]
+
+    def initialize: (
+      message: Anthropic::Beta::BetaMessage,
+      request: Anthropic::APIRequest,
+      request_id: String?,
+      resumes_taken: ::Hash[Symbol | String, Integer]
+    ) -> void
+  end
+
+  class BetaAutoResumeMiddleware
+    include Anthropic::Middleware
+
+    def initialize: (
+      ?max_resumes: Integer?,
+      ?should_resume: (^(Anthropic::BetaAutoResumeContext) -> boolish)?
+    ) -> void
+
+    def call: (
+      Anthropic::APIRequest request,
+      ^(Anthropic::APIRequest) -> Anthropic::APIResponse nxt
+    ) -> Anthropic::APIResponse
+  end
+end

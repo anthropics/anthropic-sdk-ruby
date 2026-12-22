@@ -1,0 +1,41 @@
+module Anthropic
+  module Models
+    module BetaResumptionParam = Beta::BetaResumptionParam
+
+    module Beta
+      type beta_resumption_param =
+        Anthropic::Beta::BetaResumptionEnabled
+        | Anthropic::Beta::BetaResumptionDisabled
+
+      module BetaResumptionParam
+        extend Anthropic::Internal::Type::Union
+
+        type type_ = :enabled | :disabled
+
+        module Type
+          extend Anthropic::Internal::Type::Enum
+
+          ENABLED: :enabled
+          DISABLED: :disabled
+
+          def self?.values: -> ::Array[Anthropic::Models::Beta::BetaResumptionParam::type_]
+        end
+
+        def self?.variants: -> ::Array[Anthropic::Models::Beta::beta_resumption_param]
+
+        def self.new:
+          (
+            type: :enabled | "enabled",
+            ?token: String?
+          ) -> Anthropic::Beta::BetaResumptionEnabled
+          | (
+            type: :disabled | "disabled"
+          ) -> Anthropic::Beta::BetaResumptionDisabled
+          | (
+            type: Anthropic::Models::Beta::BetaResumptionParam::type_ | String,
+            ?token: String?
+          ) -> Anthropic::Models::Beta::beta_resumption_param
+      end
+    end
+  end
+end

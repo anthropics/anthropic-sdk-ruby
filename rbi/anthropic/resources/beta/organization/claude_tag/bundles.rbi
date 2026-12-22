@@ -22,13 +22,64 @@ module Anthropic
 
             sig do
               returns(
+                Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Credentials
+              )
+            end
+            attr_reader :credentials
+
+            sig do
+              returns(
+                Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Domains
+              )
+            end
+            attr_reader :domains
+
+            sig do
+              returns(
                 Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Targets
               )
             end
             attr_reader :targets
 
-            # Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and
-            # Get Bundle Repositories return its Plugins and repositories.
+            # Create a Bundle. The new Bundle grants nothing and is not attached to anything.
+            # Two Bundles can have the same `display_name`, so sending the request again
+            # creates a second Bundle. After a timeout or a 5xx error, wait briefly, then list
+            # the Bundles before you send the request again. The request returns 400 if the
+            # organization already has 400 or more Bundles.
+            sig do
+              params(
+                display_name: String,
+                description: T.nilable(String),
+                instructions: T.nilable(String),
+                betas:
+                  T::Array[T.any(Anthropic::AnthropicBeta::OrSymbol, String)],
+                request_options: Anthropic::RequestOptions::OrHash
+              ).returns(
+                Anthropic::Beta::Organization::ClaudeTag::BetaClaudeTagBundle
+              )
+            end
+            def create(
+              # Body param: The Bundle's name: a single line of up to 200 bytes (UTF-8) that is
+              # not blank. Another Bundle can have the same name.
+              display_name:,
+              # Body param: What the Bundle is for, up to 2,000 bytes (UTF-8). Leading and
+              # trailing white space is removed. If null or blank, the Bundle has no
+              # description.
+              description: nil,
+              # Body param: Instructions for Claude, up to 10,000 bytes (UTF-8), added to the
+              # instructions of every session that can use the Bundle. If null or empty, the
+              # Bundle has no instructions.
+              instructions: nil,
+              # Header param: This endpoint is in beta: requests must send
+              # `experimental-claude-tag-2026-10-21` in this header.
+              betas: nil,
+              request_options: {}
+            )
+            end
+
+            # Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins, Get
+            # Bundle Repositories, List Bundle Credentials, and List Bundle Domains return its
+            # Plugins, repositories, credentials (without any secret), and domains.
             sig do
               params(
                 bundle_id: String,
@@ -49,14 +100,17 @@ module Anthropic
             )
             end
 
-            # Change a Bundle's instructions. The update is partial: a field left out is
-            # unchanged, and `instructions` sent as null or as an empty string clears them.
-            # The later of two updates wins. Sessions that start after the change use the new
-            # instructions; sessions already running keep the ones they started with. Some
-            # Bundles are managed in claude.ai, and an update of one returns 400.
+            # Change a Bundle's name, description, or instructions. The update is partial: a
+            # field left out is unchanged. To clear `description` or `instructions`, send null
+            # or an empty string. The later of two updates wins. Sessions that start after the
+            # change use the new instructions; sessions already running keep the ones they
+            # started with. Some Bundles are managed in claude.ai, and an update of one
+            # returns 400.
             sig do
               params(
                 bundle_id: String,
+                description: T.nilable(String),
+                display_name: String,
                 instructions: T.nilable(String),
                 betas:
                   T::Array[T.any(Anthropic::AnthropicBeta::OrSymbol, String)],
@@ -68,6 +122,12 @@ module Anthropic
             def update(
               # Path param: The Bundle's identifier, starting with `capp_`.
               bundle_id,
+              # Body param: What the Bundle is for, up to 2,000 bytes (UTF-8). Leading and
+              # trailing white space is removed. Null or blank clears it.
+              description: nil,
+              # Body param: The Bundle's name: a single line of up to 200 bytes (UTF-8) that is
+              # not blank. Another Bundle can have the same name.
+              display_name: nil,
               # Body param: Instructions for Claude, up to 10,000 bytes (UTF-8), added to the
               # instructions of every session that can use the Bundle. Null or an empty string
               # clears them.

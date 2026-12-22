@@ -7,7 +7,8 @@ module Anthropic
         {
           delta: Anthropic::Models::Beta::beta_raw_content_block_delta,
           index: Integer,
-          type: :content_block_delta
+          type: :content_block_delta,
+          replayed: bool
         }
 
       class BetaRawContentBlockDeltaEvent < Anthropic::Internal::Type::BaseModel
@@ -17,16 +18,22 @@ module Anthropic
 
         attr_accessor type: :content_block_delta
 
+        attr_reader replayed: bool?
+
+        def replayed=: (bool) -> bool
+
         def initialize: (
           delta: Anthropic::Models::Beta::beta_raw_content_block_delta,
           index: Integer,
+          ?replayed: bool,
           ?type: :content_block_delta
         ) -> void
 
         def to_hash: -> {
           delta: Anthropic::Models::Beta::beta_raw_content_block_delta,
           index: Integer,
-          type: :content_block_delta
+          type: :content_block_delta,
+          replayed: bool
         }
       end
     end

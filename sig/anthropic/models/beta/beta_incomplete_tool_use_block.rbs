@@ -1,0 +1,53 @@
+module Anthropic
+  module Models
+    class BetaIncompleteToolUseBlock = Beta::BetaIncompleteToolUseBlock
+
+    module Beta
+      type beta_incomplete_tool_use_block =
+        {
+          name: String,
+          partial_json: String,
+          tool_use_id: String,
+          toolset_name: String?,
+          type: :incomplete_tool_use,
+          caller_: Anthropic::Models::Beta::beta_tool_use_caller
+        }
+
+      class BetaIncompleteToolUseBlock < Anthropic::Internal::Type::BaseModel
+        attr_accessor name: String
+
+        attr_accessor partial_json: String
+
+        attr_accessor tool_use_id: String
+
+        attr_accessor toolset_name: String?
+
+        attr_accessor type: :incomplete_tool_use
+
+        attr_reader caller_: Anthropic::Models::Beta::beta_tool_use_caller?
+
+        def caller_=: (
+          Anthropic::Models::Beta::beta_tool_use_caller
+        ) -> Anthropic::Models::Beta::beta_tool_use_caller
+
+        def initialize: (
+          name: String,
+          partial_json: String,
+          tool_use_id: String,
+          toolset_name: String?,
+          ?caller_: Anthropic::Models::Beta::beta_tool_use_caller,
+          ?type: :incomplete_tool_use
+        ) -> void
+
+        def to_hash: -> {
+          name: String,
+          partial_json: String,
+          tool_use_id: String,
+          toolset_name: String?,
+          type: :incomplete_tool_use,
+          caller_: Anthropic::Models::Beta::beta_tool_use_caller
+        }
+      end
+    end
+  end
+end

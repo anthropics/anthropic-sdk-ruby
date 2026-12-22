@@ -16,10 +16,10 @@ begin
     max_tokens: 1024,
     # Sorbet works best when using `Class` types instead of raw `Hash`es
     messages: [Anthropic::Models::MessageParam.new(role: :user, content: "hello")],
-    model: :"claude-sonnet-5-5"
+    model: :"claude-sonnet-5-6"
   )
 
-  pp(message.content.first)
+  pp(message.content)
 end
 
 begin
@@ -30,7 +30,7 @@ begin
     # Using a raw `Hash` where sorbet expects `Class`es still works
     #   but due to current limitations of the typechecker, the SDK cannot provide type safety when doing so.
     messages: [{role: :user, content: "hello"}],
-    model: :"claude-sonnet-5-5"
+    model: :"claude-sonnet-5-6"
   )
 
   # if you have sorbet LSP enabled, and uncomment the two lines below
@@ -39,7 +39,7 @@ begin
   # this file will still infact, run correctly as uncommented.
 
   # message = anthropic.messages.create(params)
-  # pp(message.content.first)
+  # pp(message.content)
 end
 
 begin
@@ -48,12 +48,12 @@ begin
   params = Anthropic::Models::MessageCreateParams.new(
     max_tokens: 1024,
     messages: [Anthropic::Models::MessageParam.new(role: :user, content: "hello")],
-    model: :"claude-sonnet-5-5"
+    model: :"claude-sonnet-5-6"
   )
 
   # notice the `**` operator, it allows you to pass a parameter's class
   #   into compatible methods that have named arguments
   message = anthropic.messages.create(**params)
 
-  pp(message.content.first)
+  pp(message.content)
 end

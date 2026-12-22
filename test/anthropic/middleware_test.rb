@@ -497,6 +497,20 @@ class AnthropicMiddlewareTest < Minitest::Test
     assert_same(inner, err.cause)
   end
 
+  def test_retryable_error_in_a_follow_up_request_waits_for_retry_after
+    stub_request(:post, "http://localhost/v1/messages")
+      .to_return_json(status: 429, headers: {"retry-after" => "30"}, body: {})
+    follow_up = ->(req, nxt) { Anthropic::Internal::Transport::RetryControl.of(req).send_with_retries(req, nxt) }
+    raising = lambda do |req, nxt|
+      nxt.call(req)
+      raise Anthropic::Errors::RetryableError, "flaky"
+    end
+    client = make_client(middleware: [follow_up, raising], max_retries: 1)
+
+    assert_raises(Anthropic::Errors::RetryableError) { create_message(client) }
+    assert_equal([30.0], Thread.current.thread_variable_get(:mock_sleep))
+  end
+
   def test_bad_return_type_raises_type_error
     mw = ->(_req, _nxt) { "not a response" }
     assert_raises(TypeError) do

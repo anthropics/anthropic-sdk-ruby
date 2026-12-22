@@ -1,0 +1,44 @@
+module Anthropic
+  module Models
+    class BetaIncompleteMCPToolUseBlock = Beta::BetaIncompleteMCPToolUseBlock
+
+    module Beta
+      type beta_incomplete_mcp_tool_use_block =
+        {
+          name: String,
+          partial_json: String,
+          server_name: String,
+          tool_use_id: String,
+          type: :incomplete_mcp_tool_use
+        }
+
+      class BetaIncompleteMCPToolUseBlock < Anthropic::Internal::Type::BaseModel
+        attr_accessor name: String
+
+        attr_accessor partial_json: String
+
+        attr_accessor server_name: String
+
+        attr_accessor tool_use_id: String
+
+        attr_accessor type: :incomplete_mcp_tool_use
+
+        def initialize: (
+          name: String,
+          partial_json: String,
+          server_name: String,
+          tool_use_id: String,
+          ?type: :incomplete_mcp_tool_use
+        ) -> void
+
+        def to_hash: -> {
+          name: String,
+          partial_json: String,
+          server_name: String,
+          tool_use_id: String,
+          type: :incomplete_mcp_tool_use
+        }
+      end
+    end
+  end
+end

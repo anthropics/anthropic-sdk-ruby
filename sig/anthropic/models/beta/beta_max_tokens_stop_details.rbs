@@ -1,0 +1,29 @@
+module Anthropic
+  module Models
+    class BetaMaxTokensStopDetails = Beta::BetaMaxTokensStopDetails
+
+    module Beta
+      type beta_max_tokens_stop_details =
+        {
+          resumption: Anthropic::Models::Beta::beta_stop_details_resumption,
+          type: :max_tokens
+        }
+
+      class BetaMaxTokensStopDetails < Anthropic::Internal::Type::BaseModel
+        attr_accessor resumption: Anthropic::Models::Beta::beta_stop_details_resumption
+
+        attr_accessor type: :max_tokens
+
+        def initialize: (
+          resumption: Anthropic::Models::Beta::beta_stop_details_resumption,
+          ?type: :max_tokens
+        ) -> void
+
+        def to_hash: -> {
+          resumption: Anthropic::Models::Beta::beta_stop_details_resumption,
+          type: :max_tokens
+        }
+      end
+    end
+  end
+end

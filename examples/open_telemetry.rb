@@ -19,7 +19,7 @@ quiet = Anthropic::Client.new(open_telemetry: {traces: false})
   message = client.messages.create(
     max_tokens: 1024,
     messages: [{role: :user, content: "hello"}],
-    model: :"claude-sonnet-5-5",
+    model: :"claude-sonnet-5-6",
     # sets `gen_ai.conversation.id` on the span of this call
     request_options: {open_telemetry: {conversation_id: "conversation-1"}}
   )

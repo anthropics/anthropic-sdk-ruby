@@ -76,7 +76,9 @@ module Anthropic
             attr_accessor :context_windows
 
             # End of range, exclusive. When omitted, defaults to the earlier of now and
-            # `starting_at` + 31 days. The range may span at most 31 days.
+            # `starting_at` + 31 days. The range may span at most 31 days. A `starting_at` or
+            # `ending_at` in the last second of a minute, such as 23:59:59, counts as the
+            # start of the next minute.
             sig { returns(T.nilable(Time)) }
             attr_accessor :ending_at
 
@@ -237,7 +239,9 @@ module Anthropic
               # to break out per-tier values.
               context_windows: nil,
               # End of range, exclusive. When omitted, defaults to the earlier of now and
-              # `starting_at` + 31 days. The range may span at most 31 days.
+              # `starting_at` + 31 days. The range may span at most 31 days. A `starting_at` or
+              # `ending_at` in the last second of a minute, such as 23:59:59, counts as the
+              # start of the next minute.
               ending_at: nil,
               # Dimensions to break each time bucket out by. Defaults to no grouping (one total
               # per bucket). Each bucket reports at most its top 100 groups; a group beyond that

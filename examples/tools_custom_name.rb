@@ -25,13 +25,13 @@ user_message = {
 puts("--- you can specify a custom name for the tool ---\n")
 
 message = client.messages.create(
-  model: "claude-sonnet-5-5",
+  model: "claude-sonnet-5-6",
   max_tokens: 1024,
   messages: [user_message],
   tools: [{name: "get_weather_tool", input_schema: GetWeatherInput}]
 )
 
-pp("custom tool name called: #{message.content.first.name}")
+pp("custom tool name called: #{message.content.grep(Anthropic::Models::ToolUseBlock).first.name}")
 
 puts("--- full message ---\n")
 

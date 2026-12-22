@@ -91,7 +91,12 @@ module Anthropic
       | Anthropic::Organization::ScanFailedErrorDetails
       | Anthropic::Organization::ScanPendingErrorDetails
       | Anthropic::BetaMCPServerNameInvalidErrorDetails
+      | Anthropic::Beta::BetaResumptionRequestChangedErrorDetails
+      | Anthropic::Beta::BetaResumptionTokenInvalidErrorDetails
+      | Anthropic::Beta::BetaResumptionTokenRequiredErrorDetails
+      | Anthropic::Beta::BetaResumptionTokenUnusableErrorDetails
       | Anthropic::BetaOrganizationMCPServersDisabledErrorDetails
+      | Anthropic::Beta::BetaResumptionTokenCheckUnavailableErrorDetails
       | Anthropic::Beta::BetaEnvironmentCreateDisabledErrorDetails
       | Anthropic::Beta::BetaEnvironmentArchivedErrorDetails
       | Anthropic::Beta::BetaInvalidConfigTypeChangeErrorDetails
@@ -181,18 +186,30 @@ module Anthropic
       | Anthropic::Beta::BetaEnvironmentNotFoundErrorDetails
       | Anthropic::Beta::Organization::BetaSlackChannelSetUpEnvironmentNotFoundErrorDetails
       | Anthropic::Beta::Organization::BetaSlackChannelSetUpSettingsConflictErrorDetails
-      | Anthropic::Beta::Organization::BetaBundleAttachmentNotSupportedErrorDetails
-      | Anthropic::Beta::Organization::BetaBundleOnCallErrorDetails
+      | Anthropic::Beta::Organization::BetaBundleLimitExceededErrorDetails
       | Anthropic::BetaCMEKNotRuledOutErrorDetails
       | Anthropic::BetaCMEKOperationUnsupportedErrorDetails
+      | Anthropic::BetaRemoteSessionsNotEnabledErrorDetails
+      | Anthropic::Beta::Organization::BetaBundleAttachmentNotSupportedErrorDetails
+      | Anthropic::Beta::Organization::BetaBundleOnCallErrorDetails
       | Anthropic::Beta::Organization::BetaPluginLimitExceededErrorDetails
       | Anthropic::Beta::Organization::BetaPluginNotAvailableErrorDetails
-      | Anthropic::BetaRemoteSessionsNotEnabledErrorDetails
       | Anthropic::Beta::Organization::BetaRepositoryLimitExceededErrorDetails
       | Anthropic::Beta::Organization::BetaRepositoryNotAvailableErrorDetails
       | Anthropic::Beta::Organization::BetaRepositoryReadOnlyErrorDetails
       | Anthropic::Beta::Organization::BetaRepositoryRenamedErrorDetails
       | Anthropic::Beta::Organization::BetaRepositoryWritableErrorDetails
+      | Anthropic::BetaCredentialAuthRequiredErrorDetails
+      | Anthropic::BetaCredentialHostNotAllowedErrorDetails
+      | Anthropic::BetaCredentialHostRestrictedErrorDetails
+      | Anthropic::BetaCredentialLimitExceededErrorDetails
+      | Anthropic::BetaCredentialAlreadyExistsErrorDetails
+      | Anthropic::BetaCredentialHostInUseErrorDetails
+      | Anthropic::BetaCredentialReadOnlyErrorDetails
+      | Anthropic::Beta::Organization::BetaClaudeTagCredentialsNotEnabledErrorDetails
+      | Anthropic::Beta::Organization::BetaDomainLimitExceededErrorDetails
+      | Anthropic::Beta::Organization::BetaDomainAlreadyExistsErrorDetails
+      | Anthropic::Beta::Organization::BetaDomainReadOnlyErrorDetails
 
     module ErrorDetails
       extend Anthropic::Internal::Type::Union
@@ -288,7 +305,12 @@ module Anthropic
         | :scan_failed
         | :scan_pending
         | :mcp_server_name_invalid
+        | :resumption_request_changed
+        | :resumption_token_invalid
+        | :resumption_token_required
+        | :resumption_token_unusable
         | :organization_mcp_servers_disabled
+        | :resumption_token_check_unavailable
         | :environment_create_disabled
         | :environment_archived
         | :invalid_config_type_change
@@ -378,18 +400,30 @@ module Anthropic
         | :environment_not_found
         | :slack_channel_set_up_environment_not_found
         | :slack_channel_set_up_settings_conflict
-        | :bundle_attachment_not_supported
-        | :bundle_on_call
+        | :bundle_limit_exceeded
         | :cmek_not_ruled_out
         | :cmek_operation_unsupported
+        | :remote_sessions_not_enabled
+        | :bundle_attachment_not_supported
+        | :bundle_on_call
         | :plugin_limit_exceeded
         | :plugin_not_available
-        | :remote_sessions_not_enabled
         | :repository_limit_exceeded
         | :repository_not_available
         | :repository_read_only
         | :repository_renamed
         | :repository_writable
+        | :credential_auth_required
+        | :credential_host_not_allowed
+        | :credential_host_restricted
+        | :credential_limit_exceeded
+        | :credential_already_exists
+        | :credential_host_in_use
+        | :credential_read_only
+        | :claude_tag_credentials_not_enabled
+        | :domain_limit_exceeded
+        | :domain_already_exists
+        | :domain_read_only
 
       module ErrorCode
         extend Anthropic::Internal::Type::Enum
@@ -484,7 +518,12 @@ module Anthropic
         SCAN_FAILED: :scan_failed
         SCAN_PENDING: :scan_pending
         MCP_SERVER_NAME_INVALID: :mcp_server_name_invalid
+        RESUMPTION_REQUEST_CHANGED: :resumption_request_changed
+        RESUMPTION_TOKEN_INVALID: :resumption_token_invalid
+        RESUMPTION_TOKEN_REQUIRED: :resumption_token_required
+        RESUMPTION_TOKEN_UNUSABLE: :resumption_token_unusable
         ORGANIZATION_MCP_SERVERS_DISABLED: :organization_mcp_servers_disabled
+        RESUMPTION_TOKEN_CHECK_UNAVAILABLE: :resumption_token_check_unavailable
         ENVIRONMENT_CREATE_DISABLED: :environment_create_disabled
         ENVIRONMENT_ARCHIVED: :environment_archived
         INVALID_CONFIG_TYPE_CHANGE: :invalid_config_type_change
@@ -574,18 +613,30 @@ module Anthropic
         ENVIRONMENT_NOT_FOUND: :environment_not_found
         SLACK_CHANNEL_SET_UP_ENVIRONMENT_NOT_FOUND: :slack_channel_set_up_environment_not_found
         SLACK_CHANNEL_SET_UP_SETTINGS_CONFLICT: :slack_channel_set_up_settings_conflict
-        BUNDLE_ATTACHMENT_NOT_SUPPORTED: :bundle_attachment_not_supported
-        BUNDLE_ON_CALL: :bundle_on_call
+        BUNDLE_LIMIT_EXCEEDED: :bundle_limit_exceeded
         CMEK_NOT_RULED_OUT: :cmek_not_ruled_out
         CMEK_OPERATION_UNSUPPORTED: :cmek_operation_unsupported
+        REMOTE_SESSIONS_NOT_ENABLED: :remote_sessions_not_enabled
+        BUNDLE_ATTACHMENT_NOT_SUPPORTED: :bundle_attachment_not_supported
+        BUNDLE_ON_CALL: :bundle_on_call
         PLUGIN_LIMIT_EXCEEDED: :plugin_limit_exceeded
         PLUGIN_NOT_AVAILABLE: :plugin_not_available
-        REMOTE_SESSIONS_NOT_ENABLED: :remote_sessions_not_enabled
         REPOSITORY_LIMIT_EXCEEDED: :repository_limit_exceeded
         REPOSITORY_NOT_AVAILABLE: :repository_not_available
         REPOSITORY_READ_ONLY: :repository_read_only
         REPOSITORY_RENAMED: :repository_renamed
         REPOSITORY_WRITABLE: :repository_writable
+        CREDENTIAL_AUTH_REQUIRED: :credential_auth_required
+        CREDENTIAL_HOST_NOT_ALLOWED: :credential_host_not_allowed
+        CREDENTIAL_HOST_RESTRICTED: :credential_host_restricted
+        CREDENTIAL_LIMIT_EXCEEDED: :credential_limit_exceeded
+        CREDENTIAL_ALREADY_EXISTS: :credential_already_exists
+        CREDENTIAL_HOST_IN_USE: :credential_host_in_use
+        CREDENTIAL_READ_ONLY: :credential_read_only
+        CLAUDE_TAG_CREDENTIALS_NOT_ENABLED: :claude_tag_credentials_not_enabled
+        DOMAIN_LIMIT_EXCEEDED: :domain_limit_exceeded
+        DOMAIN_ALREADY_EXISTS: :domain_already_exists
+        DOMAIN_READ_ONLY: :domain_read_only
 
         def self?.values: -> ::Array[Anthropic::Models::ErrorDetails::error_code]
       end
@@ -920,9 +971,25 @@ module Anthropic
           error_code: :mcp_server_name_invalid | "mcp_server_name_invalid"
         ) -> Anthropic::BetaMCPServerNameInvalidErrorDetails
         | (
+          error_code: :resumption_request_changed | "resumption_request_changed"
+        ) -> Anthropic::Beta::BetaResumptionRequestChangedErrorDetails
+        | (
+          error_code: :resumption_token_invalid | "resumption_token_invalid"
+        ) -> Anthropic::Beta::BetaResumptionTokenInvalidErrorDetails
+        | (
+          error_code: :resumption_token_required | "resumption_token_required"
+        ) -> Anthropic::Beta::BetaResumptionTokenRequiredErrorDetails
+        | (
+          error_code: :resumption_token_unusable | "resumption_token_unusable"
+        ) -> Anthropic::Beta::BetaResumptionTokenUnusableErrorDetails
+        | (
           error_code: :organization_mcp_servers_disabled
           | "organization_mcp_servers_disabled"
         ) -> Anthropic::BetaOrganizationMCPServersDisabledErrorDetails
+        | (
+          error_code: :resumption_token_check_unavailable
+          | "resumption_token_check_unavailable"
+        ) -> Anthropic::Beta::BetaResumptionTokenCheckUnavailableErrorDetails
         | (
           error_code: :environment_create_disabled
           | "environment_create_disabled"
@@ -1254,12 +1321,8 @@ module Anthropic
           slack_channel_id: String
         ) -> Anthropic::Beta::Organization::BetaSlackChannelSetUpSettingsConflictErrorDetails
         | (
-          error_code: :bundle_attachment_not_supported
-          | "bundle_attachment_not_supported"
-        ) -> Anthropic::Beta::Organization::BetaBundleAttachmentNotSupportedErrorDetails
-        | (
-          error_code: :bundle_on_call | "bundle_on_call"
-        ) -> Anthropic::Beta::Organization::BetaBundleOnCallErrorDetails
+          error_code: :bundle_limit_exceeded | "bundle_limit_exceeded"
+        ) -> Anthropic::Beta::Organization::BetaBundleLimitExceededErrorDetails
         | (
           error_code: :cmek_not_ruled_out | "cmek_not_ruled_out"
         ) -> Anthropic::BetaCMEKNotRuledOutErrorDetails
@@ -1267,16 +1330,23 @@ module Anthropic
           error_code: :cmek_operation_unsupported | "cmek_operation_unsupported"
         ) -> Anthropic::BetaCMEKOperationUnsupportedErrorDetails
         | (
+          error_code: :remote_sessions_not_enabled
+          | "remote_sessions_not_enabled"
+        ) -> Anthropic::BetaRemoteSessionsNotEnabledErrorDetails
+        | (
+          error_code: :bundle_attachment_not_supported
+          | "bundle_attachment_not_supported"
+        ) -> Anthropic::Beta::Organization::BetaBundleAttachmentNotSupportedErrorDetails
+        | (
+          error_code: :bundle_on_call | "bundle_on_call"
+        ) -> Anthropic::Beta::Organization::BetaBundleOnCallErrorDetails
+        | (
           error_code: :plugin_limit_exceeded | "plugin_limit_exceeded"
         ) -> Anthropic::Beta::Organization::BetaPluginLimitExceededErrorDetails
         | (
           error_code: :plugin_not_available | "plugin_not_available",
           plugin_ids: ::Array[String]
         ) -> Anthropic::Beta::Organization::BetaPluginNotAvailableErrorDetails
-        | (
-          error_code: :remote_sessions_not_enabled
-          | "remote_sessions_not_enabled"
-        ) -> Anthropic::BetaRemoteSessionsNotEnabledErrorDetails
         | (
           error_code: :repository_limit_exceeded | "repository_limit_exceeded"
         ) -> Anthropic::Beta::Organization::BetaRepositoryLimitExceededErrorDetails
@@ -1296,6 +1366,44 @@ module Anthropic
           error_code: :repository_writable | "repository_writable",
           repositories: ::Array[String]
         ) -> Anthropic::Beta::Organization::BetaRepositoryWritableErrorDetails
+        | (
+          error_code: :credential_auth_required | "credential_auth_required"
+        ) -> Anthropic::BetaCredentialAuthRequiredErrorDetails
+        | (
+          error_code: :credential_host_not_allowed
+          | "credential_host_not_allowed"
+        ) -> Anthropic::BetaCredentialHostNotAllowedErrorDetails
+        | (
+          error_code: :credential_host_restricted | "credential_host_restricted"
+        ) -> Anthropic::BetaCredentialHostRestrictedErrorDetails
+        | (
+          error_code: :credential_limit_exceeded | "credential_limit_exceeded"
+        ) -> Anthropic::BetaCredentialLimitExceededErrorDetails
+        | (
+          error_code: :credential_already_exists | "credential_already_exists",
+          credential_id: String
+        ) -> Anthropic::BetaCredentialAlreadyExistsErrorDetails
+        | (
+          error_code: :credential_host_in_use | "credential_host_in_use",
+          credential_id: String
+        ) -> Anthropic::BetaCredentialHostInUseErrorDetails
+        | (
+          error_code: :credential_read_only | "credential_read_only"
+        ) -> Anthropic::BetaCredentialReadOnlyErrorDetails
+        | (
+          error_code: :claude_tag_credentials_not_enabled
+          | "claude_tag_credentials_not_enabled"
+        ) -> Anthropic::Beta::Organization::BetaClaudeTagCredentialsNotEnabledErrorDetails
+        | (
+          error_code: :domain_limit_exceeded | "domain_limit_exceeded"
+        ) -> Anthropic::Beta::Organization::BetaDomainLimitExceededErrorDetails
+        | (
+          error_code: :domain_already_exists | "domain_already_exists",
+          domain_id: String
+        ) -> Anthropic::Beta::Organization::BetaDomainAlreadyExistsErrorDetails
+        | (
+          error_code: :domain_read_only | "domain_read_only"
+        ) -> Anthropic::Beta::Organization::BetaDomainReadOnlyErrorDetails
         | (
           error_code: Anthropic::Models::ErrorDetails::error_code | String,
           ?max_side_length_pixels: Integer,
@@ -1323,7 +1431,9 @@ module Anthropic
           ?slack_channel_id: String,
           ?plugin_ids: ::Array[String],
           ?repositories: ::Array[String],
-          ?current_names: ::Hash[Symbol, String]
+          ?current_names: ::Hash[Symbol, String],
+          ?credential_id: String,
+          ?domain_id: String
         ) -> Anthropic::Models::error_details
     end
   end

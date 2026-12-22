@@ -167,7 +167,7 @@ module Anthropic
         # @return [Hash{Symbol=>Object}]
         private def build_request(req, opts)
           # Only a request of an SDK method has a route. Any other is sent whatever its path.
-          if req[:span_route].to_s.match?(%r{\A/(?:v1/organizations/academy/enrollments|v1/user_profiles/[^/]+/action_urls)})
+          if req[:span_route].to_s.match?(%r{\A/(?:v1/user_profiles/[^/]+/action_urls)})
             raise NotImplementedError.new("This endpoint is not supported on the AWS gateway.")
           end
 

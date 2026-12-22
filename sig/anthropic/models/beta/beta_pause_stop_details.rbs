@@ -1,0 +1,29 @@
+module Anthropic
+  module Models
+    class BetaPauseStopDetails = Beta::BetaPauseStopDetails
+
+    module Beta
+      type beta_pause_stop_details =
+        {
+          resumption: Anthropic::Models::Beta::beta_stop_details_resumption,
+          type: :pause_turn
+        }
+
+      class BetaPauseStopDetails < Anthropic::Internal::Type::BaseModel
+        attr_accessor resumption: Anthropic::Models::Beta::beta_stop_details_resumption
+
+        attr_accessor type: :pause_turn
+
+        def initialize: (
+          resumption: Anthropic::Models::Beta::beta_stop_details_resumption,
+          ?type: :pause_turn
+        ) -> void
+
+        def to_hash: -> {
+          resumption: Anthropic::Models::Beta::beta_stop_details_resumption,
+          type: :pause_turn
+        }
+      end
+    end
+  end
+end

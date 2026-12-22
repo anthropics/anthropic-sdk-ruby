@@ -1,0 +1,17 @@
+module Anthropic
+  module Models
+    class BetaResumptionDisabled = Beta::BetaResumptionDisabled
+
+    module Beta
+      type beta_resumption_disabled = { type: :disabled }
+
+      class BetaResumptionDisabled < Anthropic::Internal::Type::BaseModel
+        attr_accessor type: :disabled
+
+        def initialize: (?type: :disabled) -> void
+
+        def to_hash: -> { type: :disabled }
+      end
+    end
+  end
+end

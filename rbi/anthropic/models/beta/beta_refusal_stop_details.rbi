@@ -83,6 +83,18 @@ module Anthropic
         sig { returns(T.nilable(String)) }
         attr_accessor :recommended_model
 
+        # Whether another model can take over the turn with a token. `null` when the
+        # request does not enable `resumption`. When it is set, `fallback_credit_token`
+        # and `fallback_has_prefill_claim` are `null`.
+        sig do
+          returns(
+            T.nilable(
+              Anthropic::Beta::BetaRefusalStopDetailsResumption::Variants
+            )
+          )
+        end
+        attr_accessor :resumption
+
         sig { returns(Symbol) }
         attr_accessor :type
 
@@ -97,6 +109,13 @@ module Anthropic
             fallback_credit_token: T.nilable(String),
             fallback_has_prefill_claim: T.nilable(T::Boolean),
             recommended_model: T.nilable(String),
+            resumption:
+              T.nilable(
+                T.any(
+                  Anthropic::Beta::BetaResumptionAvailableOnOtherModel::OrHash,
+                  Anthropic::Beta::BetaResumptionUnavailable::OrHash
+                )
+              ),
             type: Symbol
           ).returns(T.attached_class)
         end
@@ -154,6 +173,10 @@ module Anthropic
           # was overloaded); names the fallback model the caller can retry directly. Null
           # otherwise.
           recommended_model:,
+          # Whether another model can take over the turn with a token. `null` when the
+          # request does not enable `resumption`. When it is set, `fallback_credit_token`
+          # and `fallback_has_prefill_claim` are `null`.
+          resumption:,
           type: :refusal
         )
         end
@@ -169,6 +192,10 @@ module Anthropic
               fallback_credit_token: T.nilable(String),
               fallback_has_prefill_claim: T.nilable(T::Boolean),
               recommended_model: T.nilable(String),
+              resumption:
+                T.nilable(
+                  Anthropic::Beta::BetaRefusalStopDetailsResumption::Variants
+                ),
               type: Symbol
             }
           )

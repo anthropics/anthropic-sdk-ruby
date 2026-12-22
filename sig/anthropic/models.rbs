@@ -63,6 +63,34 @@ module Anthropic
 
   class BetaCMEKOperationUnsupportedErrorDetails = Anthropic::Models::BetaCMEKOperationUnsupportedErrorDetails
 
+  class BetaCredentialAlreadyExistsError = Anthropic::Models::BetaCredentialAlreadyExistsError
+
+  class BetaCredentialAlreadyExistsErrorDetails = Anthropic::Models::BetaCredentialAlreadyExistsErrorDetails
+
+  class BetaCredentialAuthRequiredError = Anthropic::Models::BetaCredentialAuthRequiredError
+
+  class BetaCredentialAuthRequiredErrorDetails = Anthropic::Models::BetaCredentialAuthRequiredErrorDetails
+
+  class BetaCredentialHostInUseError = Anthropic::Models::BetaCredentialHostInUseError
+
+  class BetaCredentialHostInUseErrorDetails = Anthropic::Models::BetaCredentialHostInUseErrorDetails
+
+  class BetaCredentialHostNotAllowedError = Anthropic::Models::BetaCredentialHostNotAllowedError
+
+  class BetaCredentialHostNotAllowedErrorDetails = Anthropic::Models::BetaCredentialHostNotAllowedErrorDetails
+
+  class BetaCredentialHostRestrictedError = Anthropic::Models::BetaCredentialHostRestrictedError
+
+  class BetaCredentialHostRestrictedErrorDetails = Anthropic::Models::BetaCredentialHostRestrictedErrorDetails
+
+  class BetaCredentialLimitExceededError = Anthropic::Models::BetaCredentialLimitExceededError
+
+  class BetaCredentialLimitExceededErrorDetails = Anthropic::Models::BetaCredentialLimitExceededErrorDetails
+
+  class BetaCredentialReadOnlyError = Anthropic::Models::BetaCredentialReadOnlyError
+
+  class BetaCredentialReadOnlyErrorDetails = Anthropic::Models::BetaCredentialReadOnlyErrorDetails
+
   module BetaCurrency = Anthropic::Models::BetaCurrency
 
   module BetaError = Anthropic::Models::BetaError

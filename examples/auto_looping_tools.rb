@@ -48,7 +48,7 @@ pp(Calculator)
 puts "---- the runner will keep calling the tools given until there is no more tool calls required ----\n"
 
 client.beta.messages.tool_runner(
-  model: "claude-sonnet-5-5",
+  model: "claude-sonnet-5-6",
   max_tokens: 1024,
   messages: [
     {
@@ -58,7 +58,7 @@ client.beta.messages.tool_runner(
   ],
   tools: [tool]
 ).each_message do |message|
-  text_blocks = message.content.grep_v(Anthropic::Models::Beta::BetaToolUseBlock)
+  text_blocks = message.content.grep(Anthropic::Models::Beta::BetaTextBlock)
   next if text_blocks.empty?
 
   puts("--> text content <--\n")

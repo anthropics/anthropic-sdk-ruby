@@ -244,6 +244,8 @@ module Anthropic
           :"platform-efs-attestation-2026-11-05",
           Anthropic::AnthropicBeta::TaggedSymbol
         )
+      RESUMPTION_2026_10_08 =
+        T.let(:"resumption-2026-10-08", Anthropic::AnthropicBeta::TaggedSymbol)
       THINKING_DISPLAY_TITLES_2026_12_01 =
         T.let(
           :"thinking-display-titles-2026-12-01",
