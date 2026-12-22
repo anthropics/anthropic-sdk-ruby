@@ -10,6 +10,13 @@ module Anthropic
 
         # @api private
         #
+        # Collect types as they load instead of walking application namespaces later.
+        sig { params(mod: Module).void }
+        private_class_method def self.extended(mod)
+        end
+
+        # @api private
+        #
         # All of the specified variant info for this union.
         sig do
           returns(

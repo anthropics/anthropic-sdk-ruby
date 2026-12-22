@@ -20,6 +20,27 @@ module Anthropic
       def self.walk_namespaces(ns)
       end
 
+      # @api private
+      #
+      # Only SDK types loaded before models_loaded! participate in registration.
+      sig { params(mod: Module).void }
+      def self.track_sorbet_type!(mod)
+      end
+
+      # @api private
+      #
+      # Share empty registries with copies and snapshot values before apps add constants.
+      sig { void }
+      def self.models_loaded!
+      end
+
+      # @api private
+      #
+      # Defer registration until the first registry access after all models load.
+      sig { void }
+      def self.define_model_sorbet_constants!
+      end
+
       class << self
         # @api private
         sig { returns(String) }

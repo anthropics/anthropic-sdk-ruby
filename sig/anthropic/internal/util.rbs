@@ -9,6 +9,12 @@ module Anthropic
         Module | Class ns
       ) -> Enumerable[(Module | Class)]
 
+      def self.track_sorbet_type!: (Module mod) -> void
+
+      def self.models_loaded!: -> void
+
+      def self.define_model_sorbet_constants!: -> void
+
       def self?.arch: -> String
 
       def self?.os: -> String

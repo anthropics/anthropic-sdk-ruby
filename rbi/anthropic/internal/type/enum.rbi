@@ -19,6 +19,13 @@ module Anthropic
         include Anthropic::Internal::Type::Converter
         include Anthropic::Internal::Util::SorbetRuntimeSupport
 
+        # @api private
+        #
+        # Collect types as they load instead of walking application namespaces later.
+        sig { params(mod: Module).void }
+        private_class_method def self.extended(mod)
+        end
+
         # All of the valid Symbol values for this enum.
         sig do
           overridable.returns(
