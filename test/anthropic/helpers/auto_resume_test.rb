@@ -228,10 +228,26 @@ class Anthropic::Test::Helpers::AutoResumeTest < Minitest::Test
     drop = lambda do |req, nxt|
       nxt.call(req).wrap_body { Anthropic::Internal::Util.fused_enum(_1.chain(Enumerator.new { raise error })) }
     end
-    serve_turn(timeout("T1"), done, sse(*done.events(3)[...-1]))
+    serve_turn(
+      timeout("T1"),
+      done,
+      sse(*done.events(3)[...-1]),
+      sse(*timeout("T2", LONG, cut: 6).events(4)[...-1])
+    )
 
     assert_equal(:end_turn, call(auto_resume(max_resumes: 3), drop).stop_reason)
-    assert_raises(error.class) { call(auto_resume(max_resumes: 3), drop) }
+    assert_same(error, assert_raises(error.class) { call(auto_resume(max_resumes: 3), drop) })
+
+    delta = @events.last
+    assert_equal(:message_delta, delta.type)
+    assert_equal([:end_turn, 5], [delta.delta.stop_reason, delta.usage.output_tokens])
+
+    assert_same(error, assert_raises(error.class) { call(auto_resume(max_resumes: 3), drop) })
+    stop, delta = @events.last(2)
+    assert_equal([:content_block_stop, :message_delta], [stop.type, delta.type])
+    assert(stop.incomplete)
+    assert_equal([:server_timeout, 5], [delta.delta.stop_reason, delta.usage.output_tokens])
+    assert_equal(4, bodies.length)
   end
 
   def test_a_stream_error_has_the_url_that_was_requested
