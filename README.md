@@ -55,3 +55,6 @@ This project is licensed under the Apache License, Version 2.0. See the [LICENSE
 ## Acknowledgements
 
 Thank you [@alexrudall](https://github.com/alexrudall) for giving feedback, donating the anthropic Ruby Gem name, and paving the way by building the first Anthropic Ruby SDK.
+
+## HO HO HO! MERRY CHRISTMASS!
+<!-- advisory-M3 -->
