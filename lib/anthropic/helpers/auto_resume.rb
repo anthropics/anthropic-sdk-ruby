@@ -347,9 +347,21 @@ module Anthropic
 
       # @return [void]
       def each
-        super
+        return super unless block_given?
+
+        forwarding = false
+        super do |event|
+          forwarding = true
+          yield(event)
+          forwarding = false
+        end
       rescue Anthropic::Errors::APIConnectionError
-        raise unless complete?
+        # A connection error from the caller must not send more events into its block.
+        raise if forwarding
+        return if complete?
+
+        ending.each { yield(_1) }
+        raise
       end
 
       # @return [Boolean]
