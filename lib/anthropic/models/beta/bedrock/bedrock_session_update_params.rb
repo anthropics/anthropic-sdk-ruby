@@ -21,9 +21,7 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionAgentUpdate, nil]
           optional :agent,
-                   -> {
-                     Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionAgentUpdate
-                   },
+                   -> { Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionAgentUpdate },
                    nil?: true
 
           # @!attribute budget
@@ -40,10 +38,10 @@ module Anthropic
           #   running. If the sandbox does not start, the update still succeeds. In such a
           #   session, `session.error` events report a failed mount or copy, or a
           #   `working_directory` that cannot be created, and can report other causes. If the
-          #   service does not support this field, the request fails, even with `null`, with a
-          #   400 error that says `budget` is an unknown field, and nothing is saved. A retry
-          #   does not help. To make the other changes, send the request again without this
-          #   field. The session's budget then stays as it was.
+          #   service does not support this field, the request fails with a 400 error that
+          #   names `budget`, even with `null`, and nothing is saved. A retry does not help.
+          #   To make the other changes, send the request again without this field. The
+          #   session's budget then stays as it was.
           #
           #   @return [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit, nil]
           optional :budget, -> { Anthropic::Beta::BetaManagedAgentsBudgetLimit }, nil?: true
@@ -59,7 +57,7 @@ module Anthropic
           optional :metadata, Anthropic::Internal::Type::HashOf[String, nil?: true], nil?: true
 
           # @!attribute title
-          #   Human-readable session title.
+          #   Human-readable session title. Null leaves the title unchanged.
           #
           #   @return [String, nil]
           optional :title, String, nil?: true
@@ -77,15 +75,15 @@ module Anthropic
           #
           #   @param session_id [String] Unique identifier of the session to update.
           #
-          #   @param agent [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionAgentUpdate, nil] Agent configuration update. Only `tools` and `mcp_servers` are updatable mid-ses
+          #   @param agent [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionAgentUpdate, nil] Agent configuration update.
           #
-          #   @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit, nil] Enforced spend ceiling for the session. Set an object to replace the budget of a
+          #   @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit, nil] Enforced spend ceiling for the session.
           #
-          #   @param metadata [Hash{Symbol=>String, nil}, nil] Changes to the metadata. Set a key to a string to add or replace it, or to null
+          #   @param metadata [Hash{Symbol=>String, nil}, nil] Changes to the metadata.
           #
-          #   @param title [String, nil] Human-readable session title.
+          #   @param title [String, nil] Human-readable session title. Null leaves the title unchanged.
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
         end

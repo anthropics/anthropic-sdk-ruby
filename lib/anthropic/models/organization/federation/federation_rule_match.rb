@@ -49,13 +49,13 @@ module Anthropic
           #   {Anthropic::Models::Organization::Federation::FederationRuleMatch} for more
           #   details.
           #
-          #   @param audience [String, nil] Exact match against the `aud` claim (any element if array). When omitted, the JW
+          #   @param audience [String, nil] Exact match against the `aud` claim (any element if array).
           #
-          #   @param claims [Hash{Symbol=>String}, nil] Exact-match `{claim: value}` pairs against top-level claims. Only string-valued
+          #   @param claims [Hash{Symbol=>String}, nil] Exact-match `{claim: value}` pairs against top-level claims.
           #
-          #   @param condition [String, nil] CEL expression over claims for logic the structural fields can't express. Must e
+          #   @param condition [String, nil] CEL expression over claims for logic the structural fields can't express.
           #
-          #   @param subject_prefix [String, nil] Match the verified JWT `sub` claim. Exact match unless the value ends with `*`,
+          #   @param subject_prefix [String, nil] Match the verified JWT `sub` claim.
         end
       end
 

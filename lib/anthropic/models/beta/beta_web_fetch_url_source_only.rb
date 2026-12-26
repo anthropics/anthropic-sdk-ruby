@@ -8,7 +8,9 @@ module Anthropic
         #
         #   @return [Array<Anthropic::Models::Beta::BetaWebFetchURLSourceToolReference>]
         required :tools,
-                 -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaWebFetchURLSourceToolReference] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaWebFetchURLSourceToolReference]
+                 }
 
         # @!attribute type
         #

@@ -9,12 +9,12 @@ module Anthropic
               components: ::Array[Anthropic::Beta::Organization::BetaPluginComponent]?,
               content_scan: Anthropic::Beta::Organization::BetaPluginContentScan?,
               created_at: Time,
-              created_by: Anthropic::Models::Beta::Organization::Plugins::BetaPluginVersion::created_by?,
+              created_by: Anthropic::Models::Beta::Organization::beta_plugin_actor?,
               description: String?,
               display_name: String?,
               manifest_version: String?,
               plugin_id: String,
-              reach: Anthropic::Models::Beta::Organization::Plugins::BetaPluginVersion::reach?,
+              reach: Anthropic::Models::Beta::Organization::beta_plugin_reach?,
               release_notes: String?,
               type: :plugin_version
             }
@@ -28,7 +28,7 @@ module Anthropic
 
             attr_accessor created_at: Time
 
-            attr_accessor created_by: Anthropic::Models::Beta::Organization::Plugins::BetaPluginVersion::created_by?
+            attr_accessor created_by: Anthropic::Models::Beta::Organization::beta_plugin_actor?
 
             attr_accessor description: String?
 
@@ -38,7 +38,7 @@ module Anthropic
 
             attr_accessor plugin_id: String
 
-            attr_accessor reach: Anthropic::Models::Beta::Organization::Plugins::BetaPluginVersion::reach?
+            attr_accessor reach: Anthropic::Models::Beta::Organization::beta_plugin_reach?
 
             attr_accessor release_notes: String?
 
@@ -49,12 +49,12 @@ module Anthropic
               components: ::Array[Anthropic::Beta::Organization::BetaPluginComponent]?,
               content_scan: Anthropic::Beta::Organization::BetaPluginContentScan?,
               created_at: Time,
-              created_by: Anthropic::Models::Beta::Organization::Plugins::BetaPluginVersion::created_by?,
+              created_by: Anthropic::Models::Beta::Organization::beta_plugin_actor?,
               description: String?,
               display_name: String?,
               manifest_version: String?,
               plugin_id: String,
-              reach: Anthropic::Models::Beta::Organization::Plugins::BetaPluginVersion::reach?,
+              reach: Anthropic::Models::Beta::Organization::beta_plugin_reach?,
               release_notes: String?,
               ?type: :plugin_version
             ) -> void
@@ -64,66 +64,15 @@ module Anthropic
               components: ::Array[Anthropic::Beta::Organization::BetaPluginComponent]?,
               content_scan: Anthropic::Beta::Organization::BetaPluginContentScan?,
               created_at: Time,
-              created_by: Anthropic::Models::Beta::Organization::Plugins::BetaPluginVersion::created_by?,
+              created_by: Anthropic::Models::Beta::Organization::beta_plugin_actor?,
               description: String?,
               display_name: String?,
               manifest_version: String?,
               plugin_id: String,
-              reach: Anthropic::Models::Beta::Organization::Plugins::BetaPluginVersion::reach?,
+              reach: Anthropic::Models::Beta::Organization::beta_plugin_reach?,
               release_notes: String?,
               type: :plugin_version
             }
-
-            type created_by =
-              Anthropic::Beta::Organization::BetaPluginUserActor
-              | Anthropic::Beta::Organization::BetaPluginAPIActor
-
-            module CreatedBy
-              extend Anthropic::Internal::Type::Union
-
-              type type_ = :user_actor | :api_actor
-
-              module Type
-                extend Anthropic::Internal::Type::Enum
-
-                USER_ACTOR: :user_actor
-                API_ACTOR: :api_actor
-
-                def self?.values: -> ::Array[Anthropic::Models::Beta::Organization::Plugins::BetaPluginVersion::CreatedBy::type_]
-              end
-
-              def self?.variants: -> ::Array[Anthropic::Models::Beta::Organization::Plugins::BetaPluginVersion::created_by]
-
-              def self.new:
-                (
-                  type: :user_actor | "user_actor",
-                  email_address: String?,
-                  user_id: String
-                ) -> Anthropic::Beta::Organization::BetaPluginUserActor
-                | (
-                  type: :api_actor | "api_actor",
-                  api_key_id: String
-                ) -> Anthropic::Beta::Organization::BetaPluginAPIActor
-                | (
-                  type: Anthropic::Models::Beta::Organization::Plugins::BetaPluginVersion::CreatedBy::type_
-                  | String,
-                  ?email_address: String?,
-                  ?user_id: String,
-                  ?api_key_id: String
-                ) -> Anthropic::Models::Beta::Organization::Plugins::BetaPluginVersion::created_by
-            end
-
-            type reach = :contained | :privileged | :remote
-
-            module Reach
-              extend Anthropic::Internal::Type::Enum
-
-              CONTAINED: :contained
-              PRIVILEGED: :privileged
-              REMOTE: :remote
-
-              def self?.values: -> ::Array[Anthropic::Models::Beta::Organization::Plugins::BetaPluginVersion::reach]
-            end
           end
         end
       end

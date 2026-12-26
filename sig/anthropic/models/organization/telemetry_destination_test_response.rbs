@@ -1,0 +1,27 @@
+module Anthropic
+  module Models
+    module Organization
+      type telemetry_destination_test_response =
+        {
+          result: Anthropic::Models::Organization::telemetry_destination_test_result,
+          type: :telemetry_destination_test
+        }
+
+      class TelemetryDestinationTestResponse < Anthropic::Internal::Type::BaseModel
+        attr_accessor result: Anthropic::Models::Organization::telemetry_destination_test_result
+
+        attr_accessor type: :telemetry_destination_test
+
+        def initialize: (
+          result: Anthropic::Models::Organization::telemetry_destination_test_result,
+          ?type: :telemetry_destination_test
+        ) -> void
+
+        def to_hash: -> {
+          result: Anthropic::Models::Organization::telemetry_destination_test_result,
+          type: :telemetry_destination_test
+        }
+      end
+    end
+  end
+end

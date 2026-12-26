@@ -32,7 +32,7 @@ module Anthropic
                 #
                 #   @param project_number [String] The Google Cloud project's number, such as `123456789012`, not its project ID.
                 #
-                #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+                #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
                 #
                 #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
               end

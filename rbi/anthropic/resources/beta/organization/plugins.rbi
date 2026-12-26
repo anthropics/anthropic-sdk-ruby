@@ -52,12 +52,14 @@ module Anthropic
           #
           # **Accepted credentials:** an Admin API key with the `write:plugins` scope.
           #
-          # Every request must include the beta header
-          # `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`,
-          # exactly as if the endpoint did not exist. The Plugins API is in beta and is
-          # available to Claude Enterprise organizations only. It is not available to Claude
-          # Platform (Claude Console) organizations, or to organizations with HIPAA
-          # readiness enabled.
+          # **Rate limit:** 60 requests per minute per organization, shared by all Plugins
+          # API requests that create, change, or delete something.
+          #
+          # The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
+          # A request without it must send `anthropic-version`. The Plugins API is available
+          # to Claude Enterprise organizations only. It is not available to Claude Platform
+          # (Claude Console) organizations, or to organizations with HIPAA readiness
+          # enabled.
           sig do
             params(
               files: T::Array[Anthropic::Internal::FileInput],
@@ -85,8 +87,7 @@ module Anthropic
             # Body param: Release notes stored with the version and shown in its version
             # history in claude.ai; up to 5,000 characters.
             release_notes: nil,
-            # Header param: This endpoint is in beta: requests must send
-            # `ce-plugins-2026-09-01` in this header.
+            # Header param: Optional header to specify the beta version(s) you want to use.
             betas: nil,
             request_options: {}
           )
@@ -96,14 +97,18 @@ module Anthropic
           #
           # **Accepted credentials:** an Admin API key with the `read:plugins` or
           # `read:org_audit` scope, or a Compliance Access Key with the
-          # `read:compliance_org_data` scope.
+          # `read:compliance_org_data` scope. That scope is accepted only while the
+          # Compliance API is enabled.
           #
-          # Every request must include the beta header
-          # `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`,
-          # exactly as if the endpoint did not exist. The Plugins API is in beta and is
-          # available to Claude Enterprise organizations only. It is not available to Claude
-          # Platform (Claude Console) organizations, or to organizations with HIPAA
-          # readiness enabled.
+          # **Rate limit:** 300 requests per minute for the organization the key was created
+          # in (the parent organization, if the key has no organization of its own), shared
+          # by all Plugins API `GET` and validation requests.
+          #
+          # The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
+          # A request without it must send `anthropic-version`. The Plugins API is available
+          # to Claude Enterprise organizations only. It is not available to Claude Platform
+          # (Claude Console) organizations, or to organizations with HIPAA readiness
+          # enabled.
           sig do
             params(
               plugin_id: String,
@@ -125,8 +130,7 @@ module Anthropic
             # own organization's ID here; another organization returns a 404. A key with no
             # organization of its own must always pass `organization_id`.
             organization_id: nil,
-            # Header param: This endpoint is in beta: requests must send
-            # `ce-plugins-2026-09-01` in this header.
+            # Header param: Optional header to specify the beta version(s) you want to use.
             betas: nil,
             request_options: {}
           )
@@ -154,8 +158,8 @@ module Anthropic
           # accepted. If the scan outcome cannot be read at that moment, the request fails
           # with a retryable 503 instead. When the Plugin is in the organization's library
           # marketplace, a version other than the one served is also refused with a 409 when
-          # an organization skill that this API does not list has since taken the name of
-          # one of its skills: `error_code` `skill_name_taken`, with that name in
+          # it would add a skill with the name of an organization skill that this API does
+          # not list: `error_code` `skill_name_taken`, with that name in
           # `details.skill_name`. A member-owned Plugin cannot be updated here (403).
           #
           # This endpoint does not write installation settings; they are written at
@@ -163,12 +167,14 @@ module Anthropic
           #
           # **Accepted credentials:** an Admin API key with the `write:plugins` scope.
           #
-          # Every request must include the beta header
-          # `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`,
-          # exactly as if the endpoint did not exist. The Plugins API is in beta and is
-          # available to Claude Enterprise organizations only. It is not available to Claude
-          # Platform (Claude Console) organizations, or to organizations with HIPAA
-          # readiness enabled.
+          # **Rate limit:** 60 requests per minute per organization, shared by all Plugins
+          # API requests that create, change, or delete something.
+          #
+          # The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
+          # A request without it must send `anthropic-version`. The Plugins API is available
+          # to Claude Enterprise organizations only. It is not available to Claude Platform
+          # (Claude Console) organizations, or to organizations with HIPAA readiness
+          # enabled.
           sig do
             params(
               plugin_id: String,
@@ -184,8 +190,7 @@ module Anthropic
             # Body param: Serve this version of the Plugin (prefixed `pluginver_`) and pin the
             # served version to it; `latest` is not accepted.
             served_version_id:,
-            # Header param: This endpoint is in beta: requests must send
-            # `ce-plugins-2026-09-01` in this header.
+            # Header param: Optional header to specify the beta version(s) you want to use.
             betas: nil,
             request_options: {}
           )
@@ -202,14 +207,18 @@ module Anthropic
           #
           # **Accepted credentials:** an Admin API key with the `read:plugins` or
           # `read:org_audit` scope, or a Compliance Access Key with the
-          # `read:compliance_org_data` scope.
+          # `read:compliance_org_data` scope. That scope is accepted only while the
+          # Compliance API is enabled.
           #
-          # Every request must include the beta header
-          # `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`,
-          # exactly as if the endpoint did not exist. The Plugins API is in beta and is
-          # available to Claude Enterprise organizations only. It is not available to Claude
-          # Platform (Claude Console) organizations, or to organizations with HIPAA
-          # readiness enabled.
+          # **Rate limit:** 300 requests per minute for the organization the key was created
+          # in (the parent organization, if the key has no organization of its own), shared
+          # by all Plugins API `GET` and validation requests.
+          #
+          # The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
+          # A request without it must send `anthropic-version`. The Plugins API is available
+          # to Claude Enterprise organizations only. It is not available to Claude Platform
+          # (Claude Console) organizations, or to organizations with HIPAA readiness
+          # enabled.
           sig do
             params(
               created_at_gt: T.nilable(Time),
@@ -221,7 +230,7 @@ module Anthropic
               organization_id: T.nilable(String),
               owner_type:
                 T.nilable(
-                  Anthropic::Beta::Organization::PluginListParams::OwnerType::OrSymbol
+                  Anthropic::Beta::Organization::BetaPluginOwnerType::OrSymbol
                 ),
               owner_user_id: T.nilable(String),
               page: T.nilable(String),
@@ -266,8 +275,7 @@ module Anthropic
             owner_user_id: nil,
             # Query param: Optionally set to the `next_page` token from the previous response.
             page: nil,
-            # Header param: This endpoint is in beta: requests must send
-            # `ce-plugins-2026-09-01` in this header.
+            # Header param: Optional header to specify the beta version(s) you want to use.
             betas: nil,
             request_options: {}
           )
@@ -290,12 +298,14 @@ module Anthropic
           #
           # **Accepted credentials:** an Admin API key with the `write:plugins` scope.
           #
-          # Every request must include the beta header
-          # `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`,
-          # exactly as if the endpoint did not exist. The Plugins API is in beta and is
-          # available to Claude Enterprise organizations only. It is not available to Claude
-          # Platform (Claude Console) organizations, or to organizations with HIPAA
-          # readiness enabled.
+          # **Rate limit:** 60 requests per minute per organization, shared by all Plugins
+          # API requests that create, change, or delete something.
+          #
+          # The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
+          # A request without it must send `anthropic-version`. The Plugins API is available
+          # to Claude Enterprise organizations only. It is not available to Claude Platform
+          # (Claude Console) organizations, or to organizations with HIPAA readiness
+          # enabled.
           sig do
             params(
               plugin_id: String,
@@ -307,8 +317,7 @@ module Anthropic
           def delete(
             # ID of the Plugin (prefixed `plugin_`).
             plugin_id,
-            # This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this
-            # header.
+            # Optional header to specify the beta version(s) you want to use.
             betas: nil,
             request_options: {}
           )

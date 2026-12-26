@@ -1,0 +1,40 @@
+module Anthropic
+  module Resources
+    class Organization
+      class Plugins
+        class Versions
+          def create: (
+            String plugin_id,
+            files: ::Array[Anthropic::Internal::file_input],
+            ?release_notes: String,
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Organization::Plugins::PluginVersion
+
+          def retrieve: (
+            String version,
+            plugin_id: String,
+            ?organization_id: String?,
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Organization::Plugins::PluginVersion
+
+          def list: (
+            String plugin_id,
+            ?limit: Integer,
+            ?organization_id: String?,
+            ?page: String?,
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Internal::PageCursor[Anthropic::Organization::Plugins::PluginVersion]
+
+          def download: (
+            String version,
+            plugin_id: String,
+            ?organization_id: String?,
+            ?request_options: Anthropic::request_opts
+          ) -> StringIO
+
+          def initialize: (client: Anthropic::Client) -> void
+        end
+      end
+    end
+  end
+end

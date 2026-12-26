@@ -91,7 +91,7 @@ module Anthropic
           #
           #   @param id [String] Unique identifier for this thread.
           #
-          #   @param agent [Anthropic::Models::Beta::BetaManagedAgentsSessionThreadAgent, Anthropic::Models::Beta::BetaManagedAgentsAdvisor, Anthropic::Models::Beta::Sessions::BetaManagedAgentsInlineAgent] Resolved agent definition for this thread. Snapshot of the agent at thread creat
+          #   @param agent [Anthropic::Models::Beta::BetaManagedAgentsSessionThreadAgent, Anthropic::Models::Beta::BetaManagedAgentsAdvisor, Anthropic::Models::Beta::Sessions::BetaManagedAgentsInlineAgent] Resolved agent definition for this thread.
           #
           #   @param archived_at [Time, nil] When the thread was archived. Null if not archived.
           #
@@ -101,15 +101,15 @@ module Anthropic
           #
           #   @param session_id [String] The session this thread belongs to.
           #
-          #   @param stats [Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionThreadStats, nil] Timing statistics for this thread. Null until the thread's first status transiti
+          #   @param stats [Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionThreadStats, nil] Timing statistics for this thread.
           #
           #   @param status [Symbol, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionThreadStatus] Current execution status of the thread.
           #
           #   @param updated_at [Time] When the thread was last updated.
           #
-          #   @param usage [Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionThreadUsage, nil] Cumulative token usage for this thread. Null until the thread's first idle trans
+          #   @param usage [Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionThreadUsage, nil] Cumulative token usage for this thread.
           #
-          #   @param workflow_run_id [String, nil] Identifier of the workflow run that created the thread, or `null` for any other
+          #   @param workflow_run_id [String, nil] Identifier of the workflow run that created the thread, or `null` for any other…
           #
           #   @param type [Symbol, :session_thread]
 
@@ -160,7 +160,7 @@ module Anthropic
             #
             #   @option args [String, nil] :description
             #
-            #   @option args [Anthropic::Models::Beta::BetaManagedAgentsAWSRoleExecutionIdentity, Anthropic::Models::Beta::BetaManagedAgentsServiceAccountExecutionIdentity] :execution_identity Execution principal snapshotted from the agent at session creation. Always prese
+            #   @option args [Anthropic::Models::Beta::BetaManagedAgentsAWSRoleExecutionIdentity, Anthropic::Models::Beta::BetaManagedAgentsServiceAccountExecutionIdentity] :execution_identity Execution principal snapshotted from the agent at session creation.
             #
             #   @option args [Array<Anthropic::Models::Beta::BetaManagedAgentsMCPServerURLDefinition>] :mcp_servers
             #

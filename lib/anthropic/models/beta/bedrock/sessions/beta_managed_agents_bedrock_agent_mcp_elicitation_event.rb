@@ -42,7 +42,9 @@ module Anthropic
             #
             #   @return [Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationURLRequest]
             required :request,
-                     -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationURLRequest }
+                     -> {
+                       Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationURLRequest
+                     }
 
             # @!attribute session_thread_id
             #   The id of the child thread that made the call. It has a value only on the copy
@@ -85,17 +87,17 @@ module Anthropic
             #   {Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockAgentMCPElicitationEvent}
             #   for more details.
             #
-            #   @param id [String] Identifier for this event. A child thread's event has two copies, one in each st
+            #   @param id [String] Identifier for this event.
             #
-            #   @param mcp_server_name [String] Name of the MCP server that asks. It is the same name as on the
+            #   @param mcp_server_name [String] Name of the MCP server that asks.
             #
-            #   @param mcp_tool_use_id [String] The id of the `agent.mcp_tool_use` event of the waiting call. That event has the
+            #   @param mcp_tool_use_id [String] The id of the `agent.mcp_tool_use` event of the waiting call.
             #
             #   @param processed_at [Time] Timestamp when this event was processed.
             #
             #   @param request [Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationURLRequest] What the MCP server asks the person to do.
             #
-            #   @param session_thread_id [String, nil] The id of the child thread that made the call. It has a value only on the copy o
+            #   @param session_thread_id [String, nil] The id of the child thread that made the call.
             #
             #   @param type [Symbol, :"agent.mcp_elicitation"]
           end

@@ -101,9 +101,11 @@ module Anthropic
 
           # @!attribute inference_data_privacy
           #   Where the Workspace's retained inference data and transcript copies go, and
-          #   whether Anthropic's human review applies. Returned only to requests that send
-          #   the `efs-2026-10-01` `anthropic-beta` value, and each member only to
-          #   organizations enabled for it.
+          #   whether Anthropic's human review applies. The API returns this object only if
+          #   you send `efs-2026-10-01` in the `anthropic-beta` header. The object includes
+          #   `safeguards_storage` even if your organization doesn't have External Storage
+          #   enabled. Each of the object's other fields appears only if the corresponding
+          #   feature is enabled.
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaInferenceDataPrivacy, nil]
           optional :inference_data_privacy, -> { Anthropic::Beta::Organization::BetaInferenceDataPrivacy }
@@ -114,9 +116,9 @@ module Anthropic
           #
           #   @param id [String] ID of the Workspace.
           #
-          #   @param archived_at [Time, nil] RFC 3339 datetime string indicating when the Workspace was archived, or `null` i
+          #   @param archived_at [Time, nil] RFC 3339 datetime string indicating when the Workspace was archived, or `null`…
           #
-          #   @param compartment_id [String] Identifier for this Workspace's encryption compartment. When you configure an
+          #   @param compartment_id [String] Identifier for this Workspace's encryption compartment.
           #
           #   @param created_at [Time] RFC 3339 datetime string indicating when the Workspace was created.
           #
@@ -124,15 +126,15 @@ module Anthropic
           #
           #   @param display_color [String] Hex color code representing the Workspace in the Anthropic Console.
           #
-          #   @param external_key_id [String, nil] ID of the customer-managed encryption key (CMEK) configuration to use for this
+          #   @param external_key_id [String, nil] ID of the customer-managed encryption key (CMEK) configuration to use for this…
           #
           #   @param name [String] Name of the Workspace.
           #
-          #   @param tags [Hash{Symbol=>String}] User-defined tags as string key-value pairs. Keys may not begin with `anthropic`
+          #   @param tags [Hash{Symbol=>String}] User-defined tags as string key-value pairs.
           #
-          #   @param user_profile_id [String, nil] ID of the user profile attached to the Workspace, or null if it has none. Every
+          #   @param user_profile_id [String, nil] ID of the user profile attached to the Workspace, or null if it has none.
           #
-          #   @param inference_data_privacy [Anthropic::Models::Beta::Organization::BetaInferenceDataPrivacy] Where the Workspace's retained inference data and transcript copies go, and whet
+          #   @param inference_data_privacy [Anthropic::Models::Beta::Organization::BetaInferenceDataPrivacy] Where the Workspace's retained inference data and transcript copies go, and…
           #
           #   @param type [Symbol, :workspace] Object type.
         end

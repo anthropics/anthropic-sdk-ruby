@@ -6,7 +6,7 @@
 stream = anthropic.messages.stream(
   max_tokens: 1024,
   messages: [{role: :user, content: "Say hello there!"}],
-  model: :"claude-sonnet-5-5"
+  model: :"claude-sonnet-5-6"
 )
 
 stream.text.each do |text|
@@ -80,7 +80,7 @@ require "anthropic"
 stream = anthropic.messages.stream(
   max_tokens: 1024,
   messages: [{role: :user, content: "Say hello there!"}],
-  model: :"claude-sonnet-5-5"
+  model: :"claude-sonnet-5-6"
 )
 
 stream.each do |event|
@@ -138,6 +138,11 @@ The event is yielded when a full ContentBlock object has been accumulated.
 when Anthropic::Streaming::ContentBlockStopEvent
     event.content_block  # ContentBlock
 ```
+
+With `resumption` enabled and the `resumption-2026-10-08` beta, a response can stop in the middle of a block. In `client.beta.messages.stream`:
+
+- `event.incomplete` is `true` for the block that was cut off, and `event.content_block` is an `incomplete_*` block, such as `incomplete_tool_use`. `stream.accumulated_message` has it in `incomplete_content`, not `content`.
+- When you resume the turn, the response repeats the output of that block. Events for the repeated output have `replayed` set to `true`, and `stream.text` skips them.
 
 #### `MessageStopEvent`
 
@@ -308,7 +313,7 @@ Handle tool calls yourself:
 
 ```ruby
 message = client.messages.create(
-  model: "claude-sonnet-5-5",
+  model: "claude-sonnet-5-6",
   max_tokens: 1024,
   messages: [user_message],
   tools: [GetWeather.new]
@@ -327,7 +332,7 @@ Get tool input as it streams:
 
 ```ruby
 stream = client.messages.stream(
-  model: "claude-sonnet-5-5",
+  model: "claude-sonnet-5-6",
   max_tokens: 1024,
   tools: [GetWeather.new],
   messages: [...]
@@ -375,7 +380,7 @@ tool = Calculator.new
 
 # Automatically handles tool execution loop
 client.beta.messages.tool_runner(
-  model: "claude-sonnet-5-5",
+  model: "claude-sonnet-5-6",
   max_tokens: 1024,
   messages: [{role: "user", content: "What's 15 * 7?"}],
   tools: [tool]
@@ -394,7 +399,7 @@ Process each message after Claude responds. Good for filtering content or trigge
 
 ```ruby
 runner.each_message do |message|
-  text_blocks = message.content.grep_v(Anthropic::Models::Beta::BetaToolUseBlock)
+  text_blocks = message.content.grep(Anthropic::Models::Beta::BetaTextBlock)
   puts "Claude says: #{text_blocks.first&.text}" unless text_blocks.empty?
 end
 ```
@@ -428,7 +433,7 @@ Add your own messages to guide the conversation:
 
 ```ruby
 runner.each_message do |message|
-  if message.content.any? { |block| block.text&.include?("let me") }
+  if message.content.grep(Anthropic::Models::Beta::BetaTextBlock).any? { |block| block.text.include?("let me") }
     runner.feed_messages({role: :user, content: "Say 'allow me' instead"}, ...)
   end
 end
@@ -437,6 +442,8 @@ end
 #### `#params` - Inject Messages Mid-Conversation
 
 Get the current parameter of the runner. You can inspect `#params` to see what was the previous request parameter that resulted in the current response.
+
+`runner.params[:messages]` holds the conversation so far, tool calls and results included. The runner copies the `messages` array you create it with or assign with `runner.params = …`, so your own array stays as it was.
 
 And by modifying `#params`, you can customize the next request parameters as well.
 
@@ -454,7 +461,7 @@ Changing `tools:` in the middle of a conversation misses the prompt cache for ev
 
 ```ruby
 runner = client.beta.messages.tool_runner(
-  model: "claude-sonnet-5-5",
+  model: "claude-sonnet-5-6",
   max_tokens: 1024,
   betas: ["inline-tools-2026-09-15"],
   messages: [{role: "user", content: "Find a slot for a 30 minute call with Sam next week."}],
@@ -503,7 +510,7 @@ With the `compact-2026-09-04` beta you decide when a conversation is compacted: 
 
 ```ruby
 runner = client.beta.messages.tool_runner(
-  model: "claude-sonnet-5-5",
+  model: "claude-sonnet-5-6",
   max_tokens: 1024,
   betas: ["compact-2026-09-04"],
   messages: [{role: "user", content: "Find every page that mentions rate limits."}],
@@ -515,7 +522,7 @@ runner.each_message do |message|
 end
 ```
 
-The call only schedules the compaction. Once the current turn has finished, including any tool calls, the runner requests a summary, replaces its messages with the compaction response the API returns, and carries on. A turn that was paused (`pause_turn`) is resumed and finished first. If the current turn is the last one, the runner compacts and then stops. If you call it before the first request, the compaction is the first request.
+The call only schedules the compaction. Once the current turn has finished, including any tool calls, the runner requests a summary, replaces its messages with the compaction response the API returns, and carries on. A turn that was paused (`pause_turn`) is resumed and finished first. If the current turn is the last one, the runner compacts and then stops. If you call it before the first request, the compaction is the first request, unless a turn is paused.
 
 You get the compaction response like any other message (`#each_message` and `#each_streaming` yield it, `#next_message` returns it), and it doesn't count towards `max_iterations`. It has `stop_reason: :compaction`, the summary is in `message.content.first.content`, and its top-level `usage.input_tokens` and `usage.output_tokens` are 0: what the compaction cost is in `usage.iterations`. Calling `#compact_before_next_turn` while handling that message does nothing, so a threshold like the one above doesn't compact twice.
 
@@ -532,7 +539,7 @@ A few things to know:
 - `context_management`, `stop_sequences`, a `tool_choice` that forces a tool (`any` or `tool`) and the output format (`output_config[:format]`, also in each entry of `fallbacks`, or the deprecated `output_format`) are left out of the compaction request, because the API doesn't accept them together with `compaction`, and are sent again afterwards. `#compact_before_next_turn` raises an `ArgumentError` if `context_management` has a `compact_*` edit, and so does adding one while a compaction is pending.
 - While you're handling the compaction response in an `#each_message` or `#each_streaming` block, `#feed_messages` and assigning `runner.params = …` with different `messages` raise an `ArgumentError`, because the compaction response is about to replace the messages. Other params can still be changed. To change the messages in a way the runner notices during a run, assign `runner.params = …` or use `#feed_messages`; editing the array in place is not detected while a compaction is in progress.
 - If the API returns no summary, the runner prints a warning and keeps the messages as they are.
-- If the run ends on a turn that was cut short with tool calls that never ran (`stop_reason: :max_tokens`, for example), the pending compaction is skipped with a warning. It is also skipped if the run stops at `max_iterations` or you `break` out of the block.
+- If the run ends on a turn that was cut short with tool calls that never ran (`stop_reason: :max_tokens`, for example), the pending compaction is skipped with a warning. With the resumption beta, the same goes for a turn whose last complete block is thinking or a server tool's call or result, unless you appended a message to the thread after it. It is also skipped if the run stops at `max_iterations` or you `break` out of the block.
 - `#next_message` only returns the last message once the run has finished. Call `#compact_before_next_turn` and then `#next_message` once more to compact after it.
 - The `compaction` param itself can't be set on a tool runner, because every request in the loop would compact again.
 
@@ -577,7 +584,7 @@ With the `inline-tools-2026-09-15` beta, a `tool_addition` block in a `role: :sy
 
 ```ruby
 message = client.beta.messages.create(
-  model: "claude-sonnet-5-5",
+  model: "claude-sonnet-5-6",
   max_tokens: 1024,
   betas: ["inline-tools-2026-09-15"],
   tools: [GetWeather.new],
@@ -600,13 +607,13 @@ A message thread keeps the conversation on the server, so each request sends onl
 
 ```ruby
 thread = client.beta.messages.thread(
-  model: "claude-sonnet-5-5",
+  model: "claude-sonnet-5-6",
   max_tokens: 1024,
   system_: "You are a concise travel guide."
 )
 
 reply = thread.send_message({role: :user, content: "Name one thing to see in Lisbon."})
-puts reply.content.first.text
+puts reply.content.grep(Anthropic::Models::Beta::BetaTextBlock).first&.text
 
 # Sends this message alone, and continues from the first reply
 reply = thread.send_message({role: :user, content: "How do I get there from the airport?"})
@@ -614,9 +621,51 @@ reply = thread.send_message({role: :user, content: "How do I get there from the 
 
 `thread.tool_runner` runs the tool loop over this thread.
 
+With `resumption` enabled and the `resumption-2026-10-08` beta, a reply can stop before it is complete. To resume it, call `send_message` with no messages. If a runner from `thread.tool_runner` stopped there, call `thread.tool_runner` again instead, and repeat any `add_tools` and `remove_tools` on the new runner.
+
+Objects you pass aren't copied and edits to them can reach later requests, including automatic resumes, so give each user their own thread and objects.
+
+If you use a tool runner or might resume by hand, set credentials and MCP servers when you create the thread or runner, not per call. A resume reuses the params and `extra_headers` of the call that stopped, credentials included, for that request only. Pass per-call values again after any failed call or broken stream, or when you pass a token or disable resumption.
+
+Replace each param separately, and `extra_headers` as a whole: pass it to the call that resumes, or set it with `thread.update` (before `thread.tool_runner`, if a runner resumes). Giving `runner.params` the value it already has doesn't replace it. A resume doesn't reuse `fallback_credit_token` or other `request_options`. The API can reject a resume that changes request fields, including which user profile, workspace and MCP servers it uses.
+
+A tool runner that resumes a turn also runs the turn's earlier tool calls, which are not in the message it yields, even ones an earlier runner stopped at with `break`. To choose which calls run, finish the turn with `send_message` instead, then answer its calls in `thread.messages` yourself.
+
+If `send_message` or `stream` fails and `thread.messages` is longer than before the call, the thread kept your message. Call `send_message` with no messages to try again, because sending the message again would repeat it. Otherwise, make the same call again. A call that resumes an earlier call's reply returns only the rest of the turn. The earlier content, including any tool calls to answer, is in `thread.messages`.
+
+After an automatic resume fails or you leave its stream, trying again starts the call over, so output is billed again and tools can run again. The thread keeps that call's container, and its `system_` and `tools` if it created the thread. Pass its other params again, or the thread's own are used. If the call started that container, use `thread.update` before you try again to set `container` to `nil`, or to just its `skills` if it has any.
+
+Keep files open and unchanged for a retry. With resumption on, the thread rewinds them. With it off, rewind them yourself, or they are sent empty. Pipes can't be rewound, so read them into a string first.
+
 ## Examples
 
 - [`examples/message_threads.rb`](examples/message_threads.rb) - Message threads
+
+# Resuming a Turn Automatically (Beta)
+
+`BetaAutoResumeMiddleware` finishes turns that stop early, so that one call returns the whole turn. When a response stops at `max_tokens`, the server timeout or `pause_turn`, the middleware sends another request that continues where the response stopped.
+
+```ruby
+client = Anthropic::Client.new(middleware: [Anthropic::BetaAutoResumeMiddleware.new(max_resumes: 3)])
+```
+
+- `max_resumes` is the most times to resume one turn. `should_resume` is called each time to decide. Pass one or both. A turn that reaches the limit is returned as it is.
+- To use other limits for one call, add another instance with `request_options: {middleware: [...]}`. The last one added applies.
+- To turn it off for one call, pass `resumption: {type: :disabled}`.
+- `max_tokens` and `timeout` apply to each request, not to the whole turn. A request that reaches `timeout` (10 minutes by default, unless it is a stream that has started) is not resumed, so raise it for long turns.
+- `usage` is the total of the turn. If more than one model served the turn, `usage` covers only the last one, and `usage.iterations` covers them all.
+- If a request that resumes the turn fails, the call raises its error.
+- The API does not resume every request, for example one with a small `max_tokens`.
+- If a block was cut off and the turn was not resumed, the block is in `incomplete_content`, not `content`.
+- `parsed_output` only reads `content`, so it is `nil` for an answer that is still cut off, unless a complete text block comes just before it.
+- A [message thread](#message-threads-beta) resumes its turns within the same limits.
+- Add it to `middleware` directly. If you wrap it in another middleware, threads do not resume and tool runners ignore its limits.
+- It does not apply to requests that set `thread` themselves, to `count_tokens` or to batches. If one of these needs the `resumption-2026-10-08` beta, pass it in `betas`.
+- It cannot be combined with `BetaRefusalFallbackMiddleware`. To handle refusals, use the `fallbacks` request param, where it is available. Fallbacks are not tried once a turn resumes. With auto-resume on, a fallback model starts the text again instead of continuing it, so text before a `fallback` block can be repeated after it. To avoid showing it twice, clear the reply's displayed text since the last tool result when that block arrives, and send the history back unchanged. `stream.text` does not include the block, so read the stream's events instead.
+
+## Examples
+
+- [`examples/auto_resume.rb`](examples/auto_resume.rb) - Resuming a turn automatically
 
 # Structured Outputs
 
@@ -637,7 +686,7 @@ class Output < Anthropic::BaseModel
 end
 
 message = anthropic.messages.create(
-  model: "claude-sonnet-5-5",
+  model: "claude-sonnet-5-6",
   max_tokens: 1024,
   messages: [{role: "user", content: "give me some famous numbers"}],
   output_config: {format: Output}
@@ -669,7 +718,7 @@ message.parsed_output  # Returns the parsed model instance or nil
 You can also access the parsed content directly from the text block:
 
 ```ruby
-text_block = message.content.first
+text_block = message.content.grep(Anthropic::Models::TextBlock).last
 text_block.parsed  # Returns the parsed model instance
 ```
 
@@ -681,7 +730,7 @@ Structured outputs work with streaming. The parsed output is available after the
 
 ```ruby
 stream = anthropic.messages.stream(
-  model: "claude-sonnet-5-5",
+  model: "claude-sonnet-5-6",
   max_tokens: 1024,
   messages: [{role: "user", content: "give me some famous numbers"}],
   output_config: {format: Output}
@@ -701,7 +750,7 @@ The `count_tokens` method also supports `output_config`:
 
 ```ruby
 result = anthropic.messages.count_tokens(
-  model: "claude-sonnet-5-5",
+  model: "claude-sonnet-5-6",
   messages: [{role: "user", content: "give me some famous numbers"}],
   output_config: {format: Output}
 )
@@ -724,7 +773,7 @@ anthropic = Anthropic::FoundryClient.new(
 )
 
 message = anthropic.messages.create(
-  model: "claude-sonnet-5-5", # the name of your deployment
+  model: "claude-sonnet-5-6", # the name of your deployment
   max_tokens: 1024,
   messages: [{role: "user", content: "Hello, Claude"}]
 )

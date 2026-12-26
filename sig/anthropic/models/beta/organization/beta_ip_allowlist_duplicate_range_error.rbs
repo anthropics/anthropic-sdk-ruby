@@ -1,0 +1,13 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        class BetaIPAllowlistDuplicateRangeError < Anthropic::Errors::BadRequestError
+          def error_code: -> :ip_allowlist_duplicate_range
+
+          def details: -> Anthropic::Beta::Organization::BetaIPAllowlistDuplicateRangeErrorDetails
+        end
+      end
+    end
+  end
+end

@@ -41,6 +41,7 @@ module Anthropic
           ?include_archived: bool,
           ?include_default: bool,
           ?limit: Integer,
+          ?user_profile_ids: ::Array[String],
           ?request_options: Anthropic::request_opts
         ) -> Anthropic::Internal::Page[Anthropic::Organization::Workspace]
 

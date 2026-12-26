@@ -71,11 +71,14 @@ module Anthropic
             # stays the same.
             external_key_id: nil,
             # Body param: Where the Workspace's retained inference data and transcript copies
-            # go, and whether Anthropic's human review applies. Requires the `efs-2026-10-01`
-            # `anthropic-beta` value. When omitted, `safeguards_storage` and
-            # `transcripts_storage` are `internal` and `human_review` is `enabled`. Cannot be
-            # null. An Admin API key can't set this field, because it doesn't belong to a user
-            # or a service account. Use an API key that belongs to one, or an OAuth token.
+            # go, and whether Anthropic's human review applies. Requires `efs-2026-10-01` in
+            # the `anthropic-beta` header. The field can't be null. If you omit it,
+            # `human_review` defaults to `enabled`, and both `safeguards_storage` and
+            # `transcripts_storage` default to `internal`. With zero data retention,
+            # `safeguards_storage` defaults to `none` instead. To set this field, use an OAuth
+            # token or an API key that belongs to a user or a service account. An Admin API
+            # key can only set `safeguards_storage` to `none`, and only if the organization is
+            # on zero data retention and the change doesn't detach storage.
             inference_data_privacy: nil,
             # Body param: User-defined tags as string key-value pairs. Keys may not begin with
             # `anthropic`.
@@ -83,7 +86,8 @@ module Anthropic
             # Body param: ID of a user profile to attach to the Workspace. Every inference
             # request through the Workspace must then name this user profile; the API rejects
             # a request that names none or a different one. The user profile can't be replaced
-            # or removed later; only deleting the user profile clears it.
+            # or removed later, and it can't be deleted until every Workspace that has it is
+            # archived.
             user_profile_id: nil,
             # Header param: Optional header to specify the beta version(s) you want to use.
             betas: nil,
@@ -156,9 +160,10 @@ module Anthropic
             # Body param: Changes to where the Workspace's retained inference data and
             # transcript copies go, and to whether Anthropic's human review applies. Requires
             # the `efs-2026-10-01` `anthropic-beta` value. An omitted member is unchanged.
-            # Cannot be null. An Admin API key can't set this field, because it doesn't belong
-            # to a user or a service account. Use an API key that belongs to one, or an OAuth
-            # token.
+            # Cannot be null. To set this field, use an OAuth token or an API key that belongs
+            # to a user or a service account. An Admin API key can only set
+            # `safeguards_storage` to `none`, and only if the organization is on zero data
+            # retention and the change doesn't detach storage.
             inference_data_privacy: nil,
             # Body param: Name of the Workspace.
             name: nil,
@@ -168,9 +173,10 @@ module Anthropic
             # Body param: ID of a user profile to attach to the Workspace. Every inference
             # request through the Workspace must then name this user profile; the API rejects
             # a request that names none or a different one. Once set, it can't be replaced or
-            # removed (sending the same ID again changes nothing); only deleting the user
-            # profile clears it. It can't be set on a Workspace whose External Key isn't bound
-            # to this user profile. The default Workspace can't have a user profile.
+            # removed (sending the same ID again changes nothing), and the user profile can't
+            # be deleted until every Workspace that has it is archived. It can't be set on a
+            # Workspace whose External Key isn't bound to this user profile. The default
+            # Workspace can't have a user profile.
             user_profile_id: nil,
             # Header param: Optional. Send `efs-2026-10-01` in this header to use this
             # endpoint's beta features: additional parameters, accepted values and response
@@ -189,6 +195,7 @@ module Anthropic
               include_archived: T::Boolean,
               include_default: T::Boolean,
               limit: Integer,
+              user_profile_ids: T::Array[String],
               betas:
                 T::Array[T.any(Anthropic::AnthropicBeta::OrSymbol, String)],
               request_options: Anthropic::RequestOptions::OrHash
@@ -219,6 +226,10 @@ module Anthropic
             #
             # Defaults to `20`. Ranges from `1` to `1000`.
             limit: nil,
+            # Query param: Only the Workspaces with one of these user profiles (`uprof_...`)
+            # attached. At most 10 IDs. `before_id` isn't accepted with this filter; page
+            # forward with `after_id`.
+            user_profile_ids: nil,
             # Header param: Optional. Send `efs-2026-10-01` in this header to use this
             # endpoint's beta features: additional parameters, accepted values and response
             # fields.

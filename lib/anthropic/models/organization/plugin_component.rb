@@ -1,0 +1,56 @@
+# frozen_string_literal: true
+
+module Anthropic
+  module Models
+    module Organization
+      class PluginComponent < Anthropic::Internal::Type::BaseModel
+        # @!attribute description
+        #   What the component declares about itself; always null for MCP servers, hooks,
+        #   and CLIs.
+        #
+        #   @return [String, nil]
+        required :description, String, nil?: true
+
+        # @!attribute name
+        #   The component's name: a skill's, command's or agent's name, an MCP server's key
+        #   in the manifest, the event a hook runs on, or a CLI's executable.
+        #
+        #   @return [String]
+        required :name, String
+
+        # @!attribute type
+        #   The kind of component.
+        #
+        #   @return [Symbol, Anthropic::Models::Organization::PluginComponent::Type]
+        required :type, enum: -> { Anthropic::Organization::PluginComponent::Type }
+
+        # @!method initialize(description:, name:, type:)
+        #   Some parameter documentations has been truncated, see
+        #   {Anthropic::Models::Organization::PluginComponent} for more details.
+        #
+        #   @param description [String, nil] What the component declares about itself; always null for MCP servers, hooks…
+        #
+        #   @param name [String] The component's name: a skill's, command's or agent's name, an MCP server's key…
+        #
+        #   @param type [Symbol, Anthropic::Models::Organization::PluginComponent::Type] The kind of component.
+
+        # The kind of component.
+        #
+        # @see Anthropic::Models::Organization::PluginComponent#type
+        module Type
+          extend Anthropic::Internal::Type::Enum
+
+          AGENT = :agent
+          CLI = :cli
+          COMMAND = :command
+          HOOK = :hook
+          MCP_SERVER = :mcp_server
+          SKILL = :skill
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
+        end
+      end
+    end
+  end
+end

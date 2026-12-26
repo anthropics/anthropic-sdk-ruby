@@ -1,0 +1,13 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        class BetaTooManyConnectorRequestsError < Anthropic::Errors::BadRequestError
+          def error_code: -> :too_many_connector_requests
+
+          def details: -> Anthropic::Beta::Organization::BetaTooManyConnectorRequestsErrorDetails
+        end
+      end
+    end
+  end
+end

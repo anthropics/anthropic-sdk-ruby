@@ -14,13 +14,17 @@ module Anthropic
           #
           #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::WebhookCreateParams::EnabledEvent>]
           required :enabled_events,
-                   -> { Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::WebhookCreateParams::EnabledEvent] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       enum: Anthropic::Beta::Organization::WebhookCreateParams::EnabledEvent
+                     ]
+                   }
 
           # @!attribute url
           #   The HTTPS URL that deliveries are sent to.
           #
           #   @return [String]
-          required :url, String
+          required :url, String, sensitive: true
 
           # @!attribute description
           #   Notes about the endpoint.
@@ -53,7 +57,7 @@ module Anthropic
           #
           #   @param name [String] A short label for the endpoint.
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `webhooks-2026-10-07` in this heade
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `webhooks-2026-10-07` in this…
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
 

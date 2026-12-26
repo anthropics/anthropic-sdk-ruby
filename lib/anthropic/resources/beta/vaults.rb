@@ -16,11 +16,11 @@ module Anthropic
         #
         # @param display_name [String] Body param: Human-readable name for the vault. 1-255 characters.
         #
-        # @param metadata [Hash{Symbol=>String}] Body param: Arbitrary key-value metadata to attach to the vault. Maximum 16 pair
+        # @param metadata [Hash{Symbol=>String}] Body param: Arbitrary key-value metadata to attach to the vault.
         #
-        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -53,9 +53,9 @@ module Anthropic
         #
         # @param vault_id [String] Unique identifier of the vault to retrieve.
         #
-        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
         #
-        # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        # @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -63,7 +63,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::VaultRetrieveParams
         def retrieve(vault_id, params = {})
-          parsed, options = Anthropic::Beta::VaultRetrieveParams.dump_request(params)
+          parsed, options = Anthropic::Beta::VaultRetrieveParams.dump_request(params, :vault_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::VAULTS_RETRIEVE,
@@ -88,11 +88,11 @@ module Anthropic
         #
         # @param display_name [String, nil] Body param: Updated human-readable name for the vault. 1-255 characters.
         #
-        # @param metadata [Hash{Symbol=>String, nil}, nil] Body param: Metadata patch. Set a key to a string to upsert it, or to null to de
+        # @param metadata [Hash{Symbol=>String, nil}, nil] Body param: Metadata patch.
         #
-        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -100,7 +100,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::VaultUpdateParams
         def update(vault_id, params = {})
-          parsed, options = Anthropic::Beta::VaultUpdateParams.dump_request(params)
+          parsed, options = Anthropic::Beta::VaultUpdateParams.dump_request(params, :vault_id)
           header_params = {betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"}
           @client.request(
             qualifiers: {beta: "true"},
@@ -123,15 +123,15 @@ module Anthropic
         #
         # @overload list(include_archived: nil, limit: nil, page: nil, betas: nil, workspace_id: nil, request_options: {})
         #
-        # @param include_archived [Boolean] Query param: Whether to include archived vaults in the results. Defaults to
+        # @param include_archived [Boolean] Query param: Whether to include archived vaults in the results.
         #
-        # @param limit [Integer] Query param: Maximum number of vaults to return per page. Defaults to 20, maximu
+        # @param limit [Integer] Query param: Maximum number of vaults to return per page.
         #
-        # @param page [String] Query param: The `next_page` value from a previous [List Vaults](https://platfor
+        # @param page [String] Query param: The `next_page` value from a previous List Vaults response, to get…
         #
-        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -151,8 +151,7 @@ module Anthropic
             path: "v1/vaults",
             query: query,
             headers: parsed.except(*query_params).transform_keys(
-              betas: "anthropic-beta",
-              workspace_id: "anthropic-workspace-id"
+              betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
             ),
             page: Anthropic::Internal::PageCursor,
             model: Anthropic::Beta::BetaManagedAgentsVault,
@@ -169,9 +168,9 @@ module Anthropic
         #
         # @param vault_id [String] Unique identifier of the vault to delete.
         #
-        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
         #
-        # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        # @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -179,7 +178,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::VaultDeleteParams
         def delete(vault_id, params = {})
-          parsed, options = Anthropic::Beta::VaultDeleteParams.dump_request(params)
+          parsed, options = Anthropic::Beta::VaultDeleteParams.dump_request(params, :vault_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::VAULTS_DELETE,
@@ -202,9 +201,9 @@ module Anthropic
         #
         # @param vault_id [String] Unique identifier of the vault to archive.
         #
-        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
         #
-        # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        # @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -212,7 +211,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::VaultArchiveParams
         def archive(vault_id, params = {})
-          parsed, options = Anthropic::Beta::VaultArchiveParams.dump_request(params)
+          parsed, options = Anthropic::Beta::VaultArchiveParams.dump_request(params, :vault_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::VAULTS_ARCHIVE,

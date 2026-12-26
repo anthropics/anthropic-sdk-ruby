@@ -1,0 +1,14 @@
+module Anthropic
+  module Models
+    type beta_cmek_operation_unsupported_error_details =
+      { error_code: :cmek_operation_unsupported }
+
+    class BetaCMEKOperationUnsupportedErrorDetails < Anthropic::Internal::Type::BaseModel
+      attr_accessor error_code: :cmek_operation_unsupported
+
+      def initialize: (?error_code: :cmek_operation_unsupported) -> void
+
+      def to_hash: -> { error_code: :cmek_operation_unsupported }
+    end
+  end
+end

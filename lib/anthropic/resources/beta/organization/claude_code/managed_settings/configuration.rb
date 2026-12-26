@@ -25,7 +25,7 @@ module Anthropic
               #
               # @overload retrieve(betas: nil, request_options: {})
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #
@@ -46,7 +46,8 @@ module Anthropic
                   headers: parsed.transform_keys(betas: "anthropic-beta"),
                   model: Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeManagedSettingsConfiguration,
                   options: {
-                    extra_headers: {"anthropic-beta" => "ce-claude-code-managed-settings-2026-10-06"}, **options
+                    extra_headers: {"anthropic-beta" => "ce-claude-code-managed-settings-2026-10-06"},
+                    **options
                   }
                 )
               end
@@ -90,11 +91,11 @@ module Anthropic
               #
               # @param mode [Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeManagedSettingsOrganizationModeParam, Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeManagedSettingsRBACGroupsModeParam] Body param: The new mode, as an object such as `{"type": "rbac_groups"}`.
               #
-              # @param rbac_group_order [Array<String>] Body param: Every RBAC Group that has settings, each listed once, in the new ord
+              # @param rbac_group_order [Array<String>] Body param: Every RBAC Group that has settings, each listed once, in the new…
               #
-              # @param rbac_group_order_version [String] Body param: The `rbac_group_order_version` from the read this change is based on
+              # @param rbac_group_order_version [String] Body param: The `rbac_group_order_version` from the read this change is based…
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #
@@ -109,7 +110,9 @@ module Anthropic
               # @see Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::ConfigurationUpdateParams
               def update(params = {})
                 parsed, options =
-                  Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::ConfigurationUpdateParams.dump_request(params)
+                  Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::ConfigurationUpdateParams.dump_request(
+                    params
+                  )
                 header_params = {betas: "anthropic-beta"}
                 @client.request(
                   qualifiers: {beta: "true"},
@@ -121,7 +124,8 @@ module Anthropic
                   body: parsed.except(*header_params.keys),
                   model: Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeManagedSettingsConfiguration,
                   options: {
-                    extra_headers: {"anthropic-beta" => "ce-claude-code-managed-settings-2026-10-06"}, **options
+                    extra_headers: {"anthropic-beta" => "ce-claude-code-managed-settings-2026-10-06"},
+                    **options
                   }
                 )
               end

@@ -482,14 +482,12 @@ class Anthropic::Test::OpenTelemetryHTTPAttributesTest < Anthropic::Test::OpenTe
       open_telemetry: {tracer_provider: @provider}
     )
 
-    assert_raises(NotImplementedError) do
-      bedrock.messages.count_tokens(messages: PARAMS[:messages], model: "m")
-    end
+    assert_raises(NotImplementedError) { bedrock.messages.batches.list }
 
-    span = only_span("anthropic.messages.count_tokens")
+    span = only_span("anthropic.messages.batches.list")
     assert_empty(url_attributes(span))
     assert_equal(
-      {"http.request.method" => "POST", "http.route" => "/v1/messages/count_tokens"},
+      {"http.request.method" => "GET", "http.route" => "/v1/messages/batches"},
       span.attributes.to_h.slice("http.request.method", "http.route")
     )
   end

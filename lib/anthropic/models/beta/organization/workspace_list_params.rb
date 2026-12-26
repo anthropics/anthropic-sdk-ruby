@@ -51,6 +51,14 @@ module Anthropic
           #   @return [Integer, nil]
           optional :limit, Integer
 
+          # @!attribute user_profile_ids
+          #   Only the Workspaces with one of these user profiles (`uprof_...`) attached. At
+          #   most 10 IDs. `before_id` isn't accepted with this filter; page forward with
+          #   `after_id`.
+          #
+          #   @return [Array<String>, nil]
+          optional :user_profile_ids, Anthropic::Internal::Type::ArrayOf[String]
+
           # @!attribute betas
           #   Optional. Send `efs-2026-10-01` in this header to use this endpoint's beta
           #   features: additional parameters, accepted values and response fields.
@@ -58,15 +66,15 @@ module Anthropic
           #   @return [Array<Symbol, String, Anthropic::Models::AnthropicBeta>, nil]
           optional :betas, -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::AnthropicBeta] }
 
-          # @!method initialize(after_id: nil, before_id: nil, ids: nil, include_archived: nil, include_default: nil, limit: nil, betas: nil, request_options: {})
+          # @!method initialize(after_id: nil, before_id: nil, ids: nil, include_archived: nil, include_default: nil, limit: nil, user_profile_ids: nil, betas: nil, request_options: {})
           #   Some parameter documentations has been truncated, see
           #   {Anthropic::Models::Beta::Organization::WorkspaceListParams} for more details.
           #
-          #   @param after_id [String] ID of the object to use as a cursor for pagination. When provided, returns the p
+          #   @param after_id [String] ID of the object to use as a cursor for pagination.
           #
-          #   @param before_id [String] ID of the object to use as a cursor for pagination. When provided, returns the p
+          #   @param before_id [String] ID of the object to use as a cursor for pagination.
           #
-          #   @param ids [Array<String>] Only the Workspaces with these IDs, at most 100. `include_archived` and
+          #   @param ids [Array<String>] Only the Workspaces with these IDs, at most 100.
           #
           #   @param include_archived [Boolean] Whether to include Workspaces that have been archived in the response
           #
@@ -74,7 +82,9 @@ module Anthropic
           #
           #   @param limit [Integer] Number of items to return per page.
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional. Send `efs-2026-10-01` in this header to use this endpoint's beta featu
+          #   @param user_profile_ids [Array<String>] Only the Workspaces with one of these user profiles (`uprof_...`) attached.
+          #
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional.
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
         end

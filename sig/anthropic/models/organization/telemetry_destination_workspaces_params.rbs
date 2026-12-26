@@ -1,0 +1,46 @@
+module Anthropic
+  module Models
+    module Organization
+      type telemetry_destination_workspaces_params =
+        Anthropic::Organization::TelemetryDestinationWorkspacesAllParams
+        | Anthropic::Organization::TelemetryDestinationWorkspacesIncludeParams
+        | Anthropic::Organization::TelemetryDestinationWorkspacesExcludeParams
+
+      module TelemetryDestinationWorkspacesParams
+        extend Anthropic::Internal::Type::Union
+
+        type type_ = :all | :include | :exclude
+
+        module Type
+          extend Anthropic::Internal::Type::Enum
+
+          ALL: :all
+          INCLUDE: :include
+          EXCLUDE: :exclude
+
+          def self?.values: -> ::Array[Anthropic::Models::Organization::TelemetryDestinationWorkspacesParams::type_]
+        end
+
+        def self?.variants: -> ::Array[Anthropic::Models::Organization::telemetry_destination_workspaces_params]
+
+        def self.new:
+          (
+            type: :all | "all"
+          ) -> Anthropic::Organization::TelemetryDestinationWorkspacesAllParams
+          | (
+            type: :include | "include",
+            ?workspace_ids: ::Array[String]
+          ) -> Anthropic::Organization::TelemetryDestinationWorkspacesIncludeParams
+          | (
+            type: :exclude | "exclude",
+            ?workspace_ids: ::Array[String]
+          ) -> Anthropic::Organization::TelemetryDestinationWorkspacesExcludeParams
+          | (
+            type: Anthropic::Models::Organization::TelemetryDestinationWorkspacesParams::type_
+            | String,
+            ?workspace_ids: ::Array[String]
+          ) -> Anthropic::Models::Organization::telemetry_destination_workspaces_params
+      end
+    end
+  end
+end

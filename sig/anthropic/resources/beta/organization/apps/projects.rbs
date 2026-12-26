@@ -1,0 +1,15 @@
+module Anthropic
+  module Resources
+    class Beta
+      class Organization
+        class Apps
+          class Projects
+            attr_reader tags: Anthropic::Resources::Beta::Organization::Apps::Projects::Tags
+
+            def initialize: (client: Anthropic::Client) -> void
+          end
+        end
+      end
+    end
+  end
+end

@@ -38,7 +38,7 @@ module Anthropic
         #
         # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
         #
-        #   @option args [Time] :scheduled_at The UTC instant at which the cron expression matched in the configured timezone,
+        #   @option args [Time] :scheduled_at The UTC instant at which the cron expression matched in the configured…
         #
         # @raise [ArgumentError]
         # @return [Anthropic::Models::Beta::BetaManagedAgentsScheduleTriggerContext, Anthropic::Models::Beta::BetaManagedAgentsManualTriggerContext]

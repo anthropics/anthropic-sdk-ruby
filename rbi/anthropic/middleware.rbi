@@ -21,17 +21,14 @@ module Anthropic
       returns(
         T.nilable(
           T::Class[
-            Anthropic::Internal::Type::BaseStream[
-              T.anything,
-              Anthropic::Internal::Type::BaseModel
-            ]
+            Internal::Type::BaseStream[T.anything, Internal::Type::BaseModel]
           ]
         )
       )
     end
     attr_reader :stream
 
-    sig { returns(T.nilable(Anthropic::Internal::Type::Converter::Input)) }
+    sig { returns(T.nilable(Internal::Type::Converter::Input)) }
     attr_reader :cast_to
 
     sig do
@@ -78,13 +75,10 @@ module Anthropic
         stream:
           T.nilable(
             T::Class[
-              Anthropic::Internal::Type::BaseStream[
-                T.anything,
-                Anthropic::Internal::Type::BaseModel
-              ]
+              Internal::Type::BaseStream[T.anything, Internal::Type::BaseModel]
             ]
           ),
-        cast_to: T.nilable(Anthropic::Internal::Type::Converter::Input),
+        cast_to: T.nilable(Internal::Type::Converter::Input),
         unwrap:
           T.nilable(
             T.any(
@@ -122,13 +116,10 @@ module Anthropic
         stream:
           T.nilable(
             T::Class[
-              Anthropic::Internal::Type::BaseStream[
-                T.anything,
-                Anthropic::Internal::Type::BaseModel
-              ]
+              Internal::Type::BaseStream[T.anything, Internal::Type::BaseModel]
             ]
           ),
-        cast_to: T.nilable(Anthropic::Internal::Type::Converter::Input),
+        cast_to: T.nilable(Internal::Type::Converter::Input),
         unwrap:
           T.nilable(
             T.any(
@@ -175,7 +166,7 @@ module Anthropic
     sig { returns(T.nilable(Net::HTTPResponse)) }
     attr_reader :raw
 
-    sig { returns(T.nilable(Anthropic::APIRequest)) }
+    sig { returns(T.nilable(APIRequest)) }
     attr_reader :request
 
     # @api private
@@ -184,7 +175,7 @@ module Anthropic
         status: Integer,
         raw: Net::HTTPResponse,
         stream: T::Enumerable[String],
-        request: T.nilable(Anthropic::APIRequest)
+        request: T.nilable(APIRequest)
       ).returns(T.attached_class)
     end
     def self.wrap(status, raw, stream, request: nil)
@@ -197,7 +188,7 @@ module Anthropic
         body: T.nilable(T.any(T::Enumerable[String], String)),
         raw: T.nilable(Net::HTTPResponse),
         streaming: T.nilable(T::Boolean),
-        request: T.nilable(Anthropic::APIRequest)
+        request: T.nilable(APIRequest)
       ).returns(T.attached_class)
     end
     def self.new(
@@ -234,7 +225,7 @@ module Anthropic
             .proc
             .params(upstream: T::Enumerable[String])
             .returns(T::Enumerable[String])
-      ).returns(Anthropic::APIResponse)
+      ).returns(APIResponse)
     end
     def wrap_body(streaming: streaming?, &blk)
     end
@@ -269,14 +260,10 @@ module Anthropic
     sig do
       abstract
         .params(
-          request: Anthropic::APIRequest,
-          nxt:
-            T
-              .proc
-              .params(request: Anthropic::APIRequest)
-              .returns(Anthropic::APIResponse)
+          request: APIRequest,
+          nxt: T.proc.params(request: APIRequest).returns(APIResponse)
         )
-        .returns(Anthropic::APIResponse)
+        .returns(APIResponse)
     end
     def call(request, nxt)
     end
@@ -287,49 +274,28 @@ module Anthropic
         T
           .proc
           .params(
-            req: Anthropic::APIRequest,
-            nxt:
-              T
-                .proc
-                .params(req: Anthropic::APIRequest)
-                .returns(Anthropic::APIResponse)
+            req: APIRequest,
+            nxt: T.proc.params(req: APIRequest).returns(APIResponse)
           )
-          .returns(Anthropic::APIResponse)
+          .returns(APIResponse)
       end
 
     # A single chain entry — a {Callable} lambda, an object including
     # {Anthropic::Middleware}, or any other object responding to
     # `#call(req, nxt)`.
-    Entry =
-      T.type_alias do
-        T.any(Anthropic::Middleware, Anthropic::Middleware::Callable)
-      end
+    Entry = T.type_alias { T.any(Middleware, Middleware::Callable) }
 
     # The `middleware:` constructor option — a single entry or an array of them.
     EntryOrArray =
-      T.type_alias do
-        T.any(
-          Anthropic::Middleware::Entry,
-          T::Array[Anthropic::Middleware::Entry]
-        )
-      end
+      T.type_alias { T.any(Middleware::Entry, T::Array[Middleware::Entry]) }
 
     class << self
       # @api private
       sig do
         params(
           list: T::Array[T.anything],
-          terminal:
-            T
-              .proc
-              .params(req: Anthropic::APIRequest)
-              .returns(Anthropic::APIResponse)
-        ).returns(
-          T
-            .proc
-            .params(req: Anthropic::APIRequest)
-            .returns(Anthropic::APIResponse)
-        )
+          terminal: T.proc.params(req: APIRequest).returns(APIResponse)
+        ).returns(T.proc.params(req: APIRequest).returns(APIResponse))
       end
       def build_chain(list, terminal)
       end

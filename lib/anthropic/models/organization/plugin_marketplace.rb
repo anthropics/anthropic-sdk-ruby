@@ -1,0 +1,135 @@
+# frozen_string_literal: true
+
+module Anthropic
+  module Models
+    module Organization
+      # @see Anthropic::Resources::Organization::PluginMarketplaces#retrieve
+      class PluginMarketplace < Anthropic::Internal::Type::BaseModel
+        # @!attribute id
+        #   The plugin marketplace's ID, prefixed `marketplace_`.
+        #
+        #   @return [String]
+        required :id, String
+
+        # @!attribute created_at
+        #   RFC 3339.
+        #
+        #   @return [Time]
+        required :created_at, Time
+
+        # @!attribute default_installation_preference
+        #   Organization plugin marketplace: the organization-wide setting every Plugin in
+        #   it with no setting of its own gets. Null for a member's personal plugin
+        #   marketplace. One of `required`, `auto_install`, `available`, `not_available`; a
+        #   value this API does not yet name is returned as stored.
+        #
+        #   @return [Symbol, Anthropic::Models::Organization::PluginInstallationPreference, nil]
+        required :default_installation_preference,
+                 enum: -> { Anthropic::Organization::PluginInstallationPreference },
+                 nil?: true
+
+        # @!attribute last_sync_ended_at
+        #   RFC 3339. When the most recent synchronization attempt to finish did so,
+        #   whatever its outcome; for a repository plugin marketplace no synchronization has
+        #   run on yet, when it was created. Null for a plugin marketplace that is not
+        #   synchronized from a repository.
+        #
+        #   @return [Time, nil]
+        required :last_sync_ended_at, Time, nil?: true
+
+        # @!attribute last_sync_read_sha
+        #   The commit the last synchronization attempt that reached the repository read,
+        #   whether or not its content was then accepted (see `sync_status`); an attempt
+        #   that ends `failed_auth` or `failed_transient` leaves it unchanged. Null until an
+        #   attempt has first read the repository, and for a plugin marketplace that is not
+        #   synchronized from a repository.
+        #
+        #   @return [String, nil]
+        required :last_sync_read_sha, String, nil?: true
+
+        # @!attribute name
+        #   Fixed for the plugin marketplace's lifetime.
+        #
+        #   @return [String]
+        required :name, String
+
+        # @!attribute owner
+        #   The organization, or the member whose personal plugin marketplace it is.
+        #
+        #   @return [Anthropic::Models::Organization::PluginOwnerOrganization, Anthropic::Models::Organization::PluginOwnerUser]
+        required :owner, union: -> { Anthropic::Organization::PluginOwner }
+
+        # @!attribute source
+        #   Where the plugin marketplace's Plugins come from: `manual` when they are
+        #   uploaded; `github`, `gitlab` or `public_git` when they are synchronized from the
+        #   Git repository the owner connected, into which nothing can be uploaded;
+        #   `directory` is Anthropic's own catalog, which this API does not list. A value
+        #   this API does not yet name is returned as stored.
+        #
+        #   @return [Symbol, Anthropic::Models::Organization::PluginMarketplaceSource]
+        required :source, enum: -> { Anthropic::Organization::PluginMarketplaceSource }
+
+        # @!attribute sync_status
+        #   Outcome of the plugin marketplace's most recent synchronization: one of
+        #   `success`, `in_progress`, `failed_content`, `failed_transient`, `failed_auth`,
+        #   `failed_limits`; a value this API does not yet name is returned as stored. Null
+        #   until a synchronization is first attempted — so always for a `manual` plugin
+        #   marketplace.
+        #
+        #   @return [Symbol, Anthropic::Models::Organization::PluginMarketplace::SyncStatus, nil]
+        required :sync_status, enum: -> { Anthropic::Organization::PluginMarketplace::SyncStatus }, nil?: true
+
+        # @!attribute type
+        #   Always `plugin_marketplace`.
+        #
+        #   @return [Symbol, :plugin_marketplace]
+        required :type, const: :plugin_marketplace
+
+        # @!method initialize(id:, created_at:, default_installation_preference:, last_sync_ended_at:, last_sync_read_sha:, name:, owner:, source:, sync_status:, type: :plugin_marketplace)
+        #   Some parameter documentations has been truncated, see
+        #   {Anthropic::Models::Organization::PluginMarketplace} for more details.
+        #
+        #   @param id [String] The plugin marketplace's ID, prefixed `marketplace_`.
+        #
+        #   @param created_at [Time] RFC 3339.
+        #
+        #   @param default_installation_preference [Symbol, Anthropic::Models::Organization::PluginInstallationPreference, nil] Organization plugin marketplace: the organization-wide setting every Plugin in…
+        #
+        #   @param last_sync_ended_at [Time, nil] RFC 3339.
+        #
+        #   @param last_sync_read_sha [String, nil] The commit the last synchronization attempt that reached the repository read…
+        #
+        #   @param name [String] Fixed for the plugin marketplace's lifetime.
+        #
+        #   @param owner [Anthropic::Models::Organization::PluginOwnerOrganization, Anthropic::Models::Organization::PluginOwnerUser] The organization, or the member whose personal plugin marketplace it is.
+        #
+        #   @param source [Symbol, Anthropic::Models::Organization::PluginMarketplaceSource] Where the plugin marketplace's Plugins come from: `manual` when they are…
+        #
+        #   @param sync_status [Symbol, Anthropic::Models::Organization::PluginMarketplace::SyncStatus, nil] Outcome of the plugin marketplace's most recent synchronization: one of…
+        #
+        #   @param type [Symbol, :plugin_marketplace] Always `plugin_marketplace`.
+
+        # Outcome of the plugin marketplace's most recent synchronization: one of
+        # `success`, `in_progress`, `failed_content`, `failed_transient`, `failed_auth`,
+        # `failed_limits`; a value this API does not yet name is returned as stored. Null
+        # until a synchronization is first attempted — so always for a `manual` plugin
+        # marketplace.
+        #
+        # @see Anthropic::Models::Organization::PluginMarketplace#sync_status
+        module SyncStatus
+          extend Anthropic::Internal::Type::Enum
+
+          FAILED_AUTH = :failed_auth
+          FAILED_CONTENT = :failed_content
+          FAILED_LIMITS = :failed_limits
+          FAILED_TRANSIENT = :failed_transient
+          IN_PROGRESS = :in_progress
+          SUCCESS = :success
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
+        end
+      end
+    end
+  end
+end

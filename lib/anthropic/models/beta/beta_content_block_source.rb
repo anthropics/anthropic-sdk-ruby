@@ -24,7 +24,9 @@ module Anthropic
 
           variant String
 
-          variant -> { Anthropic::Models::Beta::BetaContentBlockSource::Content::BetaContentBlockSourceContentArray }
+          variant -> {
+            Anthropic::Models::Beta::BetaContentBlockSource::Content::BetaContentBlockSourceContentArray
+          }
 
           # @!method self.variants
           #   @return [Array(String, Array<Anthropic::Models::Beta::BetaTextBlockParam, Anthropic::Models::Beta::BetaImageBlockParam>)]

@@ -38,8 +38,7 @@ module Anthropic
             sig { params(release_notes: String).void }
             attr_writer :release_notes
 
-            # This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this
-            # header.
+            # Optional header to specify the beta version(s) you want to use.
             sig do
               returns(
                 T.nilable(
@@ -80,8 +79,7 @@ module Anthropic
               # Release notes stored with the version and shown in its version history in
               # claude.ai; up to 5,000 characters.
               release_notes: nil,
-              # This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this
-              # header.
+              # Optional header to specify the beta version(s) you want to use.
               betas: nil,
               request_options: {}
             )

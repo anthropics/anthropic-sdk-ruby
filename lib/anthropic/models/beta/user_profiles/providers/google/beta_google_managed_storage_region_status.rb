@@ -14,23 +14,33 @@ module Anthropic
 
               # No bucket is set for this region.
               variant :not_configured,
-                      -> { Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionNotConfigured }
+                      -> {
+                        Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionNotConfigured
+                      }
 
               # The region is verifying the configured bucket.
               variant :pending,
-                      -> { Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionPending }
+                      -> {
+                        Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionPending
+                      }
 
               # The configured bucket passed verification, and the region applies it.
               variant :active,
-                      -> { Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionActive }
+                      -> {
+                        Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionActive
+                      }
 
               # The region stopped retrying verification before the configured bucket passed. To restart verification, send the region a bucket again. It can be the same bucket.
               variant :failed,
-                      -> { Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionFailed }
+                      -> {
+                        Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionFailed
+                      }
 
               # Anthropic has withdrawn or paused its approval of customer-owned storage for this profile, so the region does not apply the control.
               variant :suspended,
-                      -> { Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionSuspended }
+                      -> {
+                        Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionSuspended
+                      }
 
               module Type
                 extend Anthropic::Internal::Type::Enum
@@ -59,9 +69,9 @@ module Anthropic
               #
               # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
               #
-              #   @option args [Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedBucketReference, nil] :effective_bucket The bucket that the region applies now. While a replacement bucket is `pending`
+              #   @option args [Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedBucketReference, nil] :effective_bucket The bucket that the region applies now.
               #
-              #   @option args [Array<Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageFailedCheck>] :failed_checks The checks that the latest reported verification attempt failed. Empty when none
+              #   @option args [Array<Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageFailedCheck>] :failed_checks The checks that the latest reported verification attempt failed.
               #
               #   @option args [Time] :validated_at When the status last became `active`, in RFC 3339 format.
               #
@@ -70,15 +80,25 @@ module Anthropic
               def self.new(type:, **args)
                 case type.to_sym
                 when :not_configured
-                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionNotConfigured.new(**args)
+                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionNotConfigured.new(
+                    **args
+                  )
                 when :pending
-                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionPending.new(**args)
+                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionPending.new(
+                    **args
+                  )
                 when :active
-                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionActive.new(**args)
+                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionActive.new(
+                    **args
+                  )
                 when :failed
-                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionFailed.new(**args)
+                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionFailed.new(
+                    **args
+                  )
                 when :suspended
-                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionSuspended.new(**args)
+                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionSuspended.new(
+                    **args
+                  )
                 else
                   raise ArgumentError, "unknown type: #{type}"
                 end

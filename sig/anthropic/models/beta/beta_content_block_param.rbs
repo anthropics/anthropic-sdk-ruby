@@ -144,6 +144,7 @@ module Anthropic
             ?cache_control: Anthropic::Beta::BetaCacheControlEphemeral?,
             ?content: Anthropic::Models::Beta::BetaToolResultBlockParam::content,
             ?is_error: bool,
+            ?status: Anthropic::Models::Beta::BetaToolResultBlockParam::status,
             ?toolset_name: String?
           ) -> Anthropic::Beta::BetaToolResultBlockParam
           | (
@@ -288,6 +289,7 @@ module Anthropic
             ?toolset_name: String?,
             ?tool_use_id: String,
             ?is_error: bool,
+            ?status: Anthropic::Models::Beta::BetaToolResultBlockParam::status,
             ?server_name: String,
             ?file_id: String,
             ?encrypted_content: String?,

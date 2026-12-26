@@ -68,7 +68,7 @@ module Anthropic
           #   Some parameter documentations has been truncated, see
           #   {Anthropic::Models::Beta::Organization::BetaExternalStorage} for more details.
           #
-          #   @param id [String] The External Storage ID, which starts with `estrg_`. Through Claude Platform on
+          #   @param id [String] The External Storage ID, which starts with `estrg_`.
           #
           #   @param created_at [Time]
           #
@@ -76,7 +76,7 @@ module Anthropic
           #
           #   @param provider_config [Anthropic::Models::Beta::Organization::BetaAWSExternalStorageConfig, Anthropic::Models::Beta::Organization::BetaGCPExternalStorageConfig]
           #
-          #   @param setup_template_version [String, nil] The version of Anthropic's setup template whose IAM role names this storage was
+          #   @param setup_template_version [String, nil] The version of Anthropic's setup template whose IAM role names this storage was…
           #
           #   @param status [Anthropic::Models::Beta::Organization::BetaPendingConfigurationExternalStorageStatus, Anthropic::Models::Beta::Organization::BetaAvailableExternalStorageStatus, Anthropic::Models::Beta::Organization::BetaActiveExternalStorageStatus, Anthropic::Models::Beta::Organization::BetaDrainingExternalStorageStatus]
           #
@@ -187,11 +187,11 @@ module Anthropic
             #
             # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
             #
-            #   @option args [Boolean] :healthy Whether the bucket passed its latest recorded check. It can stay `true` after th
+            #   @option args [Boolean] :healthy Whether the bucket passed its latest recorded check.
             #
             #   @option args [Time] :last_checked_at When the bucket's latest recorded check ran, in RFC 3339.
             #
-            #   @option args [Boolean] :removal_started True once a delete has started removing this storage, which can't be undone. It
+            #   @option args [Boolean] :removal_started True once a delete has started removing this storage, which can't be undone.
             #
             # @raise [ArgumentError]
             # @return [Anthropic::Models::Beta::Organization::BetaPendingConfigurationExternalStorageStatus, Anthropic::Models::Beta::Organization::BetaAvailableExternalStorageStatus, Anthropic::Models::Beta::Organization::BetaActiveExternalStorageStatus, Anthropic::Models::Beta::Organization::BetaDrainingExternalStorageStatus]

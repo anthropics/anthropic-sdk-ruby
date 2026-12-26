@@ -79,9 +79,9 @@ module Anthropic
           #
           #   @param id [String] Unique identifier for this event.
           #
-          #   @param explanation [String] Human-readable explanation of the verdict. For `needs_revision`, describes which
+          #   @param explanation [String] Human-readable explanation of the verdict.
           #
-          #   @param iteration [Integer] 0-indexed revision cycle, matching the corresponding
+          #   @param iteration [Integer] 0-indexed revision cycle, matching the corresponding…
           #
           #   @param outcome_evaluation_start_id [String] The id of the corresponding `span.outcome_evaluation_start` event.
           #
@@ -89,9 +89,9 @@ module Anthropic
           #
           #   @param processed_at [Time] Timestamp when outcome evaluation ended.
           #
-          #   @param result [String] Evaluation verdict. 'satisfied': criteria met, session goes idle. 'needs_revisio
+          #   @param result [String] Evaluation verdict. 'satisfied': criteria met, session goes idle.
           #
-          #   @param usage [Anthropic::Models::Beta::Sessions::BetaManagedAgentsSpanModelUsage] Aggregate token usage for this evaluation cycle. Sums across all grader model re
+          #   @param usage [Anthropic::Models::Beta::Sessions::BetaManagedAgentsSpanModelUsage] Aggregate token usage for this evaluation cycle.
           #
           #   @param type [Symbol, :"span.outcome_evaluation_end"]
         end

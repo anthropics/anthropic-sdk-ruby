@@ -1,0 +1,34 @@
+module Anthropic
+  module Models
+    class BetaIncompleteTextBlock = Beta::BetaIncompleteTextBlock
+
+    module Beta
+      type beta_incomplete_text_block =
+        {
+          citations: ::Array[Anthropic::Models::Beta::beta_text_citation]?,
+          text: String,
+          type: :incomplete_text
+        }
+
+      class BetaIncompleteTextBlock < Anthropic::Internal::Type::BaseModel
+        attr_accessor citations: ::Array[Anthropic::Models::Beta::beta_text_citation]?
+
+        attr_accessor text: String
+
+        attr_accessor type: :incomplete_text
+
+        def initialize: (
+          citations: ::Array[Anthropic::Models::Beta::beta_text_citation]?,
+          text: String,
+          ?type: :incomplete_text
+        ) -> void
+
+        def to_hash: -> {
+          citations: ::Array[Anthropic::Models::Beta::beta_text_citation]?,
+          text: String,
+          type: :incomplete_text
+        }
+      end
+    end
+  end
+end

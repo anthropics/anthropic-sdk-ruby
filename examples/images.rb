@@ -11,7 +11,7 @@ anthropic = Anthropic::Client.new
 image = Pathname(__FILE__).parent.join("logo.png").read
 
 response = anthropic.messages.create(
-  model: "claude-sonnet-5-5",
+  model: "claude-sonnet-5-6",
   max_tokens: 1024,
   messages: [
     {

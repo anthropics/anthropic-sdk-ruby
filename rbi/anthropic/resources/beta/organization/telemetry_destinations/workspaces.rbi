@@ -12,7 +12,7 @@ module Anthropic
             # is empty. The list includes archived workspaces.
             #
             # See the
-            # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-workspaces-for-a-destination)
+            # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination)
             # to learn more about choosing the workspaces of a destination.
             sig do
               params(
@@ -37,8 +37,7 @@ module Anthropic
               # Query param: Opaque cursor from a previous response's `next_page`. Leave it out
               # to get the first page.
               page: nil,
-              # Header param: This endpoint is in beta: requests must send
-              # `telemetry-destinations-2026-08-11` in this header.
+              # Header param: Optional header to specify the beta version(s) you want to use.
               betas: nil,
               request_options: {}
             )
@@ -56,7 +55,7 @@ module Anthropic
             # `workspaces`.
             #
             # See the
-            # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-workspaces-for-a-destination)
+            # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination)
             # to learn more about choosing the workspaces of a destination.
             sig do
               params(
@@ -74,8 +73,7 @@ module Anthropic
               workspace_id,
               # Path param: ID of the destination (`tdst_...`).
               destination_id:,
-              # Header param: This endpoint is in beta: requests must send
-              # `telemetry-destinations-2026-08-11` in this header.
+              # Header param: Optional header to specify the beta version(s) you want to use.
               betas: nil,
               request_options: {}
             )
@@ -90,7 +88,7 @@ module Anthropic
             # `workspaces.type` is `all` doesn't have a list, so the API returns 400.
             #
             # See the
-            # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-workspaces-for-a-destination)
+            # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination)
             # to learn more about choosing the workspaces of a destination.
             sig do
               params(
@@ -108,8 +106,7 @@ module Anthropic
               workspace_id,
               # Path param: ID of the destination (`tdst_...`).
               destination_id:,
-              # Header param: This endpoint is in beta: requests must send
-              # `telemetry-destinations-2026-08-11` in this header.
+              # Header param: Optional header to specify the beta version(s) you want to use.
               betas: nil,
               request_options: {}
             )

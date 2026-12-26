@@ -21,9 +21,9 @@ module Anthropic
             #
             # @param page [String] Query param
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
-            # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+            # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -32,12 +32,13 @@ module Anthropic
             # @see Anthropic::Models::Beta::Sessions::Threads::EventListParams
             def list(thread_id, params)
               query_params = [:limit, :page]
-              parsed, options = Anthropic::Beta::Sessions::Threads::EventListParams.dump_request(params)
-              query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
+              parsed, options =
+                Anthropic::Beta::Sessions::Threads::EventListParams.dump_request(params, :thread_id)
               session_id =
                 parsed.delete(:session_id) do
                   raise ArgumentError.new("missing required path argument #{_1}")
                 end
+              query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true"},
                 span_name: Anthropic::Internal::Tracing::SpanName::SESSIONS_THREADS_EVENTS_LIST,
@@ -51,8 +52,7 @@ module Anthropic
                 path: ["v1/sessions/%1$s/threads/%2$s/events", session_id, thread_id],
                 query: query,
                 headers: parsed.except(*query_params).transform_keys(
-                  betas: "anthropic-beta",
-                  workspace_id: "anthropic-workspace-id"
+                  betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
                 ),
                 page: Anthropic::Internal::PageCursor,
                 model: Anthropic::Beta::Sessions::BetaManagedAgentsSessionEvent,
@@ -72,11 +72,11 @@ module Anthropic
             #
             # @param session_id [String] Path param
             #
-            # @param event_deltas [Array<Symbol, Anthropic::Models::Beta::BetaManagedAgentsDeltaType>] Query param: When set, this connection also receives streaming deltas (
+            # @param event_deltas [Array<Symbol, Anthropic::Models::Beta::BetaManagedAgentsDeltaType>] Query param: When set, this connection also receives streaming deltas…
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
-            # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+            # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -85,12 +85,13 @@ module Anthropic
             # @see Anthropic::Models::Beta::Sessions::Threads::EventStreamParams
             def stream_events(thread_id, params)
               query_params = [:event_deltas]
-              parsed, options = Anthropic::Beta::Sessions::Threads::EventStreamParams.dump_request(params)
-              query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
+              parsed, options =
+                Anthropic::Beta::Sessions::Threads::EventStreamParams.dump_request(params, :thread_id)
               session_id =
                 parsed.delete(:session_id) do
                   raise ArgumentError.new("missing required path argument #{_1}")
                 end
+              query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true"},
                 span_name: Anthropic::Internal::Tracing::SpanName::SESSIONS_THREADS_EVENTS_STREAM,
@@ -103,10 +104,11 @@ module Anthropic
                 method: :get,
                 path: ["v1/sessions/%1$s/threads/%2$s/stream", session_id, thread_id],
                 query: query,
-                headers: {"accept" => "text/event-stream", "accept-encoding" => "identity", **parsed.except(*query_params)}.transform_keys(
-                  betas: "anthropic-beta",
-                  workspace_id: "anthropic-workspace-id"
-                ),
+                headers: {
+                  "accept" => "text/event-stream",
+                  "accept-encoding" => "identity",
+                  **parsed.except(*query_params)
+                }.transform_keys(betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"),
                 stream: Anthropic::Internal::Stream,
                 model: Anthropic::Beta::Sessions::BetaManagedAgentsStreamSessionThreadEvents,
                 options: {extra_headers: {"anthropic-beta" => "managed-agents-2026-04-01"}, **options}

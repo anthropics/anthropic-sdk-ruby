@@ -11,7 +11,8 @@ module Anthropic
             #   The rate-limit group this entry's limits apply to.
             #
             #   @return [Anthropic::Models::Beta::Organization::BetaOrganizationRateLimitModelGroup, Anthropic::Models::Beta::Organization::BetaOrganizationRateLimitBatchGroup, Anthropic::Models::Beta::Organization::BetaOrganizationRateLimitTokenCountGroup, Anthropic::Models::Beta::Organization::BetaOrganizationRateLimitFilesGroup, Anthropic::Models::Beta::Organization::BetaOrganizationRateLimitSkillsGroup, Anthropic::Models::Beta::Organization::BetaOrganizationRateLimitWebSearchGroup]
-            required :group, union: -> { Anthropic::Beta::Organization::Workspaces::BetaWorkspaceRateLimit::Group }
+            required :group,
+                     union: -> { Anthropic::Beta::Organization::Workspaces::BetaWorkspaceRateLimit::Group }
 
             # @!attribute limits
             #   The workspace's limiter values for this group. By default only the limiter types
@@ -21,7 +22,11 @@ module Anthropic
             #
             #   @return [Array<Anthropic::Models::Beta::Organization::Workspaces::BetaWorkspaceRateLimitValue>]
             required :limits,
-                     -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Organization::Workspaces::BetaWorkspaceRateLimitValue] }
+                     -> {
+                       Anthropic::Internal::Type::ArrayOf[
+                         Anthropic::Beta::Organization::Workspaces::BetaWorkspaceRateLimitValue
+                       ]
+                     }
 
             # @!attribute models
             #   Model names this entry's limits apply to, including aliases. `null` when
@@ -56,9 +61,9 @@ module Anthropic
             #
             #   @param group [Anthropic::Models::Beta::Organization::BetaOrganizationRateLimitModelGroup, Anthropic::Models::Beta::Organization::BetaOrganizationRateLimitBatchGroup, Anthropic::Models::Beta::Organization::BetaOrganizationRateLimitTokenCountGroup, Anthropic::Models::Beta::Organization::BetaOrganizationRateLimitFilesGroup, Anthropic::Models::Beta::Organization::BetaOrganizationRateLimitSkillsGroup, Anthropic::Models::Beta::Organization::BetaOrganizationRateLimitWebSearchGroup] The rate-limit group this entry's limits apply to.
             #
-            #   @param limits [Array<Anthropic::Models::Beta::Organization::Workspaces::BetaWorkspaceRateLimitValue>] The workspace's limiter values for this group. By default only the limiter types
+            #   @param limits [Array<Anthropic::Models::Beta::Organization::Workspaces::BetaWorkspaceRateLimitValue>] The workspace's limiter values for this group.
             #
-            #   @param models [Array<String>, nil] Model names this entry's limits apply to, including aliases. `null` when
+            #   @param models [Array<String>, nil] Model names this entry's limits apply to, including aliases.
             #
             #   @param rate_limit_id [String] The `id` of the organization's RateLimit entry this entry applies to.
             #
@@ -78,13 +83,15 @@ module Anthropic
 
               variant :batch, -> { Anthropic::Beta::Organization::BetaOrganizationRateLimitBatchGroup }
 
-              variant :token_count, -> { Anthropic::Beta::Organization::BetaOrganizationRateLimitTokenCountGroup }
+              variant :token_count,
+                      -> { Anthropic::Beta::Organization::BetaOrganizationRateLimitTokenCountGroup }
 
               variant :files, -> { Anthropic::Beta::Organization::BetaOrganizationRateLimitFilesGroup }
 
               variant :skills, -> { Anthropic::Beta::Organization::BetaOrganizationRateLimitSkillsGroup }
 
-              variant :web_search, -> { Anthropic::Beta::Organization::BetaOrganizationRateLimitWebSearchGroup }
+              variant :web_search,
+                      -> { Anthropic::Beta::Organization::BetaOrganizationRateLimitWebSearchGroup }
 
               module Type
                 extend Anthropic::Internal::Type::Enum
@@ -114,9 +121,9 @@ module Anthropic
               #
               # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
               #
-              #   @option args [String] :id Opaque identifier of the rate-limit group (for example,
+              #   @option args [String] :id Opaque identifier of the rate-limit group (for example…
               #
-              #   @option args [String] :display_name Human-readable name of the model group (for example, `Claude Sonnet 4.x`). For d
+              #   @option args [String] :display_name Human-readable name of the model group (for example, `Claude Sonnet 4.x`).
               #
               # @raise [ArgumentError]
               # @return [Anthropic::Models::Beta::Organization::BetaOrganizationRateLimitModelGroup, Anthropic::Models::Beta::Organization::BetaOrganizationRateLimitBatchGroup, Anthropic::Models::Beta::Organization::BetaOrganizationRateLimitTokenCountGroup, Anthropic::Models::Beta::Organization::BetaOrganizationRateLimitFilesGroup, Anthropic::Models::Beta::Organization::BetaOrganizationRateLimitSkillsGroup, Anthropic::Models::Beta::Organization::BetaOrganizationRateLimitWebSearchGroup]

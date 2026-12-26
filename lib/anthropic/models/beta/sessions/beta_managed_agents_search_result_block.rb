@@ -16,7 +16,11 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsSearchResultContent>]
           required :content,
-                   -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Sessions::BetaManagedAgentsSearchResultContent] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       Anthropic::Beta::Sessions::BetaManagedAgentsSearchResultContent
+                     ]
+                   }
 
           # @!attribute source
           #   The URL source of the search result.

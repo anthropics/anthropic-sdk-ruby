@@ -5,6 +5,8 @@ module Anthropic
     BetaManagedAgentsUnknownRunError = Beta::BetaManagedAgentsUnknownRunError
 
     module Beta
+      # @deprecated BetaManagedAgentsUnknownRunError has been renamed to
+      # BetaManagedAgentsUnknownRunErrorObject
       BetaManagedAgentsUnknownRunError =
         Anthropic::Models::Beta::BetaManagedAgentsUnknownRunErrorObject
     end

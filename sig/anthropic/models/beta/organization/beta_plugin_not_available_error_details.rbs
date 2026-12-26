@@ -1,0 +1,26 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_plugin_not_available_error_details =
+          { error_code: :plugin_not_available, plugin_ids: ::Array[String] }
+
+        class BetaPluginNotAvailableErrorDetails < Anthropic::Internal::Type::BaseModel
+          attr_accessor error_code: :plugin_not_available
+
+          attr_accessor plugin_ids: ::Array[String]
+
+          def initialize: (
+            plugin_ids: ::Array[String],
+            ?error_code: :plugin_not_available
+          ) -> void
+
+          def to_hash: -> {
+            error_code: :plugin_not_available,
+            plugin_ids: ::Array[String]
+          }
+        end
+      end
+    end
+  end
+end

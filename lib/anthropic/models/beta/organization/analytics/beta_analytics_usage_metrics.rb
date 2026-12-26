@@ -64,11 +64,11 @@ module Anthropic
             #
             #   @param output_tokens [Integer] The number of output tokens generated.
             #
-            #   @param requests [Integer, nil] Number of API requests in this row's scope. For sandbox / code-execution events,
+            #   @param requests [Integer, nil] Number of API requests in this row's scope.
             #
             #   @param server_tool_use [Anthropic::Models::Beta::Organization::BetaAnalyticsServerToolUse] Server-side tool usage metrics.
             #
-            #   @param total_tokens [Integer] Total token count across all token types. This is the value the default
+            #   @param total_tokens [Integer] Total token count across all token types.
             #
             #   @param uncached_input_tokens [Integer] The number of uncached input tokens processed.
           end

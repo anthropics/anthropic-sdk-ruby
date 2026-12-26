@@ -6,7 +6,7 @@ class Anthropic::Test::Resources::Beta::Organization::Analytics::UsageReportTest
   def test_list_required_params
     response =
       @anthropic.beta.organization.analytics.usage_report.list(
-        starting_at: Time.parse("2019-12-27T18:11:19.117Z"),
+        starting_at: Time.parse("2026-09-01T00:00:00Z"),
         request_options: {extra_query: {beta: "true"}}
       )
 
@@ -24,7 +24,9 @@ class Anthropic::Test::Resources::Beta::Organization::Analytics::UsageReportTest
     assert_pattern do
       row => {
         ending_at: Time,
-        results: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Organization::BetaAnalyticsUsageBucketedResult]),
+        results: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::Organization::BetaAnalyticsUsageBucketedResult
+        ]),
         starting_at: Time
       }
     end

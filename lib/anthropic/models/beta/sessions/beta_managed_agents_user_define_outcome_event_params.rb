@@ -16,7 +16,9 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Sessions::BetaManagedAgentsFileRubricParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextRubricParams]
           required :rubric,
-                   union: -> { Anthropic::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEventParams::Rubric }
+                   union: -> {
+                     Anthropic::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEventParams::Rubric
+                   }
 
           # @!attribute type
           #

@@ -29,7 +29,7 @@ module Anthropic
           #
           #   @param session_id [String] Unique identifier of the session to retrieve.
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
         end

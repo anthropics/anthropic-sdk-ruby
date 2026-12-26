@@ -42,7 +42,7 @@ module Anthropic
             #
             #   @param item_id [String] The `item_id` of one of the case's `transcripts`.
             #
-            #   @param policy_category [Symbol, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewViolatedPolicyCategory, nil] The policy category that this message violated, from the values that the request
+            #   @param policy_category [Symbol, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewViolatedPolicyCategory, nil] The policy category that this message violated, from the values that the…
           end
         end
       end

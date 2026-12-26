@@ -1,0 +1,15 @@
+module Anthropic
+  module Models
+    module Organization
+      type telemetry_destination_state_disabled_params = { type: :disabled }
+
+      class TelemetryDestinationStateDisabledParams < Anthropic::Internal::Type::BaseModel
+        attr_accessor type: :disabled
+
+        def initialize: (?type: :disabled) -> void
+
+        def to_hash: -> { type: :disabled }
+      end
+    end
+  end
+end

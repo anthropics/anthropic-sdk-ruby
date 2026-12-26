@@ -19,13 +19,13 @@ module Anthropic
           #
           # @overload create(requests:, betas: nil, user_profile_id: nil, workspace_id: nil, request_options: {})
           #
-          # @param requests [Array<Anthropic::Models::Beta::Messages::BatchCreateParams::Request>] Body param: List of requests for prompt completion. Each is an individual reques
+          # @param requests [Array<Anthropic::Models::Beta::Messages::BatchCreateParams::Request>] Body param: List of requests for prompt completion.
           #
           # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
           #
-          # @param user_profile_id [String] Header param: The user profile ID to attribute the requests in this batch to. Us
+          # @param user_profile_id [String] Header param: The user profile ID to attribute the requests in this batch to.
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -33,6 +33,7 @@ module Anthropic
           # @raise [Anthropic::Models::CMEKKeyDisabledError]
           # @raise [Anthropic::Models::OrganizationOnHoldError]
           # @raise [Anthropic::Models::WorkspaceHumanReviewDisabledError]
+          # @raise [Anthropic::Models::LinkedBillingRequiredError]
           # @raise [Anthropic::Models::EnforcedSpendLimitReachedError]
           #
           # @return [Anthropic::Models::Beta::Messages::BetaMessageBatch]
@@ -76,7 +77,7 @@ module Anthropic
           #
           # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
           #
-          # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+          # @param workspace_id [String] Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -87,7 +88,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Messages::BatchRetrieveParams
           def retrieve(message_batch_id, params = {})
-            parsed, options = Anthropic::Beta::Messages::BatchRetrieveParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Messages::BatchRetrieveParams.dump_request(params, :message_batch_id)
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::MESSAGES_BATCHES_RETRIEVE,
@@ -112,15 +114,15 @@ module Anthropic
           #
           # @overload list(after_id: nil, before_id: nil, limit: nil, betas: nil, workspace_id: nil, request_options: {})
           #
-          # @param after_id [String] Query param: ID of the object to use as a cursor for pagination. When provided,
+          # @param after_id [String] Query param: ID of the object to use as a cursor for pagination.
           #
-          # @param before_id [String] Query param: ID of the object to use as a cursor for pagination. When provided,
+          # @param before_id [String] Query param: ID of the object to use as a cursor for pagination.
           #
           # @param limit [Integer] Query param: Number of items to return per page.
           #
           # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -143,8 +145,7 @@ module Anthropic
               path: "v1/messages/batches",
               query: query,
               headers: parsed.except(*query_params).transform_keys(
-                betas: "anthropic-beta",
-                workspace_id: "anthropic-workspace-id"
+                betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
               ),
               page: Anthropic::Internal::Page,
               model: Anthropic::Beta::Messages::BetaMessageBatch,
@@ -169,7 +170,7 @@ module Anthropic
           #
           # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
           #
-          # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+          # @param workspace_id [String] Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -180,7 +181,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Messages::BatchDeleteParams
           def delete(message_batch_id, params = {})
-            parsed, options = Anthropic::Beta::Messages::BatchDeleteParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Messages::BatchDeleteParams.dump_request(params, :message_batch_id)
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::MESSAGES_BATCHES_DELETE,
@@ -216,7 +218,7 @@ module Anthropic
           #
           # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
           #
-          # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+          # @param workspace_id [String] Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -227,7 +229,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Messages::BatchCancelParams
           def cancel(message_batch_id, params = {})
-            parsed, options = Anthropic::Beta::Messages::BatchCancelParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Messages::BatchCancelParams.dump_request(params, :message_batch_id)
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::MESSAGES_BATCHES_CANCEL,
@@ -259,7 +262,7 @@ module Anthropic
           #
           # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
           #
-          # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+          # @param workspace_id [String] Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -271,7 +274,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Messages::BatchResultsParams
           def results_streaming(message_batch_id, params = {})
-            parsed, options = Anthropic::Beta::Messages::BatchResultsParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Messages::BatchResultsParams.dump_request(params, :message_batch_id)
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::MESSAGES_BATCHES_RESULTS,
@@ -279,10 +283,11 @@ module Anthropic
               span_route: "/v1/messages/batches/{message_batch_id}/results",
               method: :get,
               path: ["v1/messages/batches/%1$s/results", message_batch_id],
-              headers: {"accept" => "application/x-jsonl", "accept-encoding" => "identity", **parsed}.transform_keys(
-                betas: "anthropic-beta",
-                workspace_id: "anthropic-workspace-id"
-              ),
+              headers: {
+                "accept" => "application/x-jsonl",
+                "accept-encoding" => "identity",
+                **parsed
+              }.transform_keys(betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"),
               stream: Anthropic::Internal::JsonLStream,
               model: Anthropic::Beta::Messages::BetaMessageBatchIndividualResponse,
               options: options

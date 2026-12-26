@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class CMEKNotApprovedError < Anthropic::Errors::BadRequestError
+      def error_code: -> :cmek_not_approved
+
+      def details: -> Anthropic::CMEKNotApprovedErrorDetails
+    end
+  end
+end

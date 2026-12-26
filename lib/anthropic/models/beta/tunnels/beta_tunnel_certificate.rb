@@ -57,11 +57,11 @@ module Anthropic
           #
           #   @param id [String] Unique identifier for the certificate, prefixed with `tcrt_`.
           #
-          #   @param archived_at [Time, nil] RFC 3339 datetime string indicating when the certificate was archived. Null if i
+          #   @param archived_at [Time, nil] RFC 3339 datetime string indicating when the certificate was archived.
           #
           #   @param created_at [Time] RFC 3339 datetime string indicating when the certificate was registered.
           #
-          #   @param expires_at [Time, nil] RFC 3339 datetime string indicating when the certificate expires, or `null` if i
+          #   @param expires_at [Time, nil] RFC 3339 datetime string indicating when the certificate expires, or `null` if…
           #
           #   @param fingerprint [String] Lowercase hex SHA-256 fingerprint of the certificate's DER encoding.
           #

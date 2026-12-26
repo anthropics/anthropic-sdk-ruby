@@ -18,8 +18,8 @@ module Anthropic
             sig { returns(String) }
             attr_accessor :id
 
-            # For a message, who sent it. Null when no sender was recorded. New types can
-            # appear, so accept a type that you don't know.
+            # For a message, who it is attributed to. Null when no sender was recorded. New
+            # types can appear, so accept a type that you don't know.
             sig do
               returns(
                 T.nilable(
@@ -118,8 +118,8 @@ module Anthropic
             def self.new(
               # The ID of the item. For a message, its own ID, such as `msg_...`.
               id:,
-              # For a message, who sent it. Null when no sender was recorded. New types can
-              # appear, so accept a type that you don't know.
+              # For a message, who it is attributed to. Null when no sender was recorded. New
+              # types can appear, so accept a type that you don't know.
               actor:,
               # Read the item, and save any copy you need, by this time. The item can stop being
               # readable sooner.

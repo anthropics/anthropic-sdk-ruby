@@ -104,9 +104,9 @@ module Anthropic
         #
         #   @param id [String] ID of the Workspace.
         #
-        #   @param archived_at [Time, nil] RFC 3339 datetime string indicating when the Workspace was archived, or `null` i
+        #   @param archived_at [Time, nil] RFC 3339 datetime string indicating when the Workspace was archived, or `null`…
         #
-        #   @param compartment_id [String] Identifier for this Workspace's encryption compartment. When you configure an
+        #   @param compartment_id [String] Identifier for this Workspace's encryption compartment.
         #
         #   @param created_at [Time] RFC 3339 datetime string indicating when the Workspace was created.
         #
@@ -114,13 +114,13 @@ module Anthropic
         #
         #   @param display_color [String] Hex color code representing the Workspace in the Anthropic Console.
         #
-        #   @param external_key_id [String, nil] ID of the customer-managed encryption key (CMEK) configuration to use for this
+        #   @param external_key_id [String, nil] ID of the customer-managed encryption key (CMEK) configuration to use for this…
         #
         #   @param name [String] Name of the Workspace.
         #
-        #   @param tags [Hash{Symbol=>String}] User-defined tags as string key-value pairs. Keys may not begin with `anthropic`
+        #   @param tags [Hash{Symbol=>String}] User-defined tags as string key-value pairs.
         #
-        #   @param user_profile_id [String, nil] ID of the user profile attached to the Workspace, or null if it has none. Every
+        #   @param user_profile_id [String, nil] ID of the user profile attached to the Workspace, or null if it has none.
         #
         #   @param type [Symbol, :workspace] Object type.
       end

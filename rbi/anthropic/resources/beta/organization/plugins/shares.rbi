@@ -16,14 +16,18 @@ module Anthropic
             #
             # **Accepted credentials:** an Admin API key with the `read:plugins` or
             # `read:org_audit` scope, or a Compliance Access Key with the
-            # `read:compliance_org_data` scope.
+            # `read:compliance_org_data` scope. That scope is accepted only while the
+            # Compliance API is enabled.
             #
-            # Every request must include the beta header
-            # `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`,
-            # exactly as if the endpoint did not exist. The Plugins API is in beta and is
-            # available to Claude Enterprise organizations only. It is not available to Claude
-            # Platform (Claude Console) organizations, or to organizations with HIPAA
-            # readiness enabled.
+            # **Rate limit:** 300 requests per minute for the organization the key was created
+            # in (the parent organization, if the key has no organization of its own), shared
+            # by all Plugins API `GET` and validation requests.
+            #
+            # The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
+            # A request without it must send `anthropic-version`. The Plugins API is available
+            # to Claude Enterprise organizations only. It is not available to Claude Platform
+            # (Claude Console) organizations, or to organizations with HIPAA readiness
+            # enabled.
             sig do
               params(
                 plugin_id: String,
@@ -64,8 +68,7 @@ module Anthropic
               # Query param: Only shares with this kind of target: `organization` (every
               # member), `rbac_group` (one RBAC Group), or `organization_member` (one member).
               target_type: nil,
-              # Header param: This endpoint is in beta: requests must send
-              # `ce-plugins-2026-09-01` in this header.
+              # Header param: Optional header to specify the beta version(s) you want to use.
               betas: nil,
               request_options: {}
             )

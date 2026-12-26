@@ -62,11 +62,11 @@ module Anthropic
             #
             #   @param content [String, nil] The UTF-8 text content of the new memory. Pass `""` to create an empty memory.
             #
-            #   @param path [String] The path of the new memory, such as `/projects/foo/notes.md`. Paths are case-sen
+            #   @param path [String] The path of the new memory, such as `/projects/foo/notes.md`.
             #
-            #   @param view [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryView] Whether a `memory` or `memory_version` in the response includes its `content`. D
+            #   @param view [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryView] Whether a `memory` or `memory_version` in the response includes its `content`.
             #
-            #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+            #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
             #
             #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
           end

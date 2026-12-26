@@ -21,9 +21,7 @@ module Anthropic
         #
         #   @return [Anthropic::Models::Beta::BetaManagedAgentsMultiagentSubagentsEnabledParams, Anthropic::Models::Beta::BetaManagedAgentsMultiagentSubagentsDisabledParams, nil]
         optional :subagents,
-                 union: -> {
-                   Anthropic::Beta::BetaManagedAgentsMultiagentSubagentsParams
-                 },
+                 union: -> { Anthropic::Beta::BetaManagedAgentsMultiagentSubagentsParams },
                  nil?: true
 
         # @!attribute workflows
@@ -31,9 +29,7 @@ module Anthropic
         #
         #   @return [Anthropic::Models::Beta::BetaManagedAgentsMultiagentWorkflowsEnabledParams, Anthropic::Models::Beta::BetaManagedAgentsMultiagentWorkflowsDisabledParams, nil]
         optional :workflows,
-                 union: -> {
-                   Anthropic::Beta::BetaManagedAgentsMultiagentWorkflowsParams
-                 },
+                 union: -> { Anthropic::Beta::BetaManagedAgentsMultiagentWorkflowsParams },
                  nil?: true
 
         # @!method initialize(advisor: nil, subagents: nil, workflows: nil, type: :multiagent_20261001)
@@ -52,7 +48,7 @@ module Anthropic
         #   {Anthropic::Models::Beta::BetaManagedAgentsMultiagent20261001Params} for more
         #   details.
         #
-        #   @param advisor [Anthropic::Models::Beta::BetaManagedAgentsMultiagentAdvisorEnabledParams, Anthropic::Models::Beta::BetaManagedAgentsMultiagentAdvisorDisabledParams, nil] Whether the session's primary thread can consult an advisor model. Defaults to d
+        #   @param advisor [Anthropic::Models::Beta::BetaManagedAgentsMultiagentAdvisorEnabledParams, Anthropic::Models::Beta::BetaManagedAgentsMultiagentAdvisorDisabledParams, nil] Whether the session's primary thread can consult an advisor model.
         #
         #   @param subagents [Anthropic::Models::Beta::BetaManagedAgentsMultiagentSubagentsEnabledParams, Anthropic::Models::Beta::BetaManagedAgentsMultiagentSubagentsDisabledParams, nil] Whether the agent can spawn session threads. Defaults to enabled.
         #

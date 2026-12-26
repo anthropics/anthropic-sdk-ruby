@@ -121,6 +121,7 @@ class Anthropic::Test::Resources::Beta::Organization::ClaudeTag::SlackChannelsTe
     assert_pattern do
       response => {
         id: String,
+        slack_channel_id: String,
         type: Symbol
       }
     end

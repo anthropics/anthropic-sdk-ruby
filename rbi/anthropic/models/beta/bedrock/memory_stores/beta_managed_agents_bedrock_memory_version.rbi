@@ -103,7 +103,9 @@ module Anthropic
                   T.any(
                     Anthropic::Beta::Bedrock::MemoryStores::BetaManagedAgentsBedrockSessionActor::OrHash,
                     Anthropic::Beta::Bedrock::BetaManagedAgentsPersonActor::OrHash,
-                    Anthropic::Beta::Bedrock::BetaManagedAgentsRoleActor::OrHash
+                    Anthropic::Beta::Bedrock::BetaManagedAgentsRoleActor::OrHash,
+                    Anthropic::Beta::Bedrock::BetaManagedAgentsIAMUserActor::OrHash,
+                    Anthropic::Beta::Bedrock::BetaManagedAgentsRootUserActor::OrHash
                   ),
                 memory_id: String,
                 memory_store_id: String,
@@ -115,7 +117,9 @@ module Anthropic
                   T.nilable(
                     T.any(
                       Anthropic::Beta::Bedrock::BetaManagedAgentsPersonActor::OrHash,
-                      Anthropic::Beta::Bedrock::BetaManagedAgentsRoleActor::OrHash
+                      Anthropic::Beta::Bedrock::BetaManagedAgentsRoleActor::OrHash,
+                      Anthropic::Beta::Bedrock::BetaManagedAgentsIAMUserActor::OrHash,
+                      Anthropic::Beta::Bedrock::BetaManagedAgentsRootUserActor::OrHash
                     )
                   ),
                 type: Symbol

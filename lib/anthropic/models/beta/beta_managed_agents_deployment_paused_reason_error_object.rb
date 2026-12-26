@@ -31,7 +31,9 @@ module Anthropic
 
         # A referenced resource no longer exists and its kind was not reported.
         variant :session_resource_not_found_error,
-                -> { Anthropic::Beta::BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonErrorObject }
+                -> {
+                  Anthropic::Beta::BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonErrorObject
+                }
 
         # The deployment's workspace was archived.
         variant :workspace_archived_error,
@@ -54,11 +56,14 @@ module Anthropic
                 -> { Anthropic::Beta::BetaManagedAgentsVaultArchivedDeploymentPausedReasonErrorObject }
 
         # An unrecognized error auto-paused the deployment. A fallback variant; matches a run whose `error.type` is `unknown_error`.
-        variant :unknown_error, -> { Anthropic::Beta::BetaManagedAgentsUnknownDeploymentPausedReasonErrorObject }
+        variant :unknown_error,
+                -> { Anthropic::Beta::BetaManagedAgentsUnknownDeploymentPausedReasonErrorObject }
 
         # The deployment configures resources, but its environment is self-hosted and cannot mount them.
         variant :self_hosted_resources_unsupported_error,
-                -> { Anthropic::Beta::BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonErrorObject }
+                -> {
+                  Anthropic::Beta::BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonErrorObject
+                }
 
         # An MCP server host used by the deployment's agent is blocked by the environment's network policy.
         variant :mcp_egress_blocked_error,
@@ -111,11 +116,15 @@ module Anthropic
           when :file_not_found_error
             Anthropic::Beta::BetaManagedAgentsFileNotFoundDeploymentPausedReasonErrorObject.new(**args)
           when :session_resource_not_found_error
-            Anthropic::Beta::BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonErrorObject.new(**args)
+            Anthropic::Beta::BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonErrorObject.new(
+              **args
+            )
           when :workspace_archived_error
             Anthropic::Beta::BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonErrorObject.new(**args)
           when :organization_disabled_error
-            Anthropic::Beta::BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonErrorObject.new(**args)
+            Anthropic::Beta::BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonErrorObject.new(
+              **args
+            )
           when :memory_store_archived_error
             Anthropic::Beta::BetaManagedAgentsMemoryStoreArchivedDeploymentPausedReasonErrorObject.new(**args)
           when :skill_not_found_error

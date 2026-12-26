@@ -79,11 +79,11 @@ module Anthropic
           #
           # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
           #
-          #   @option args [String] :message A human-readable explanation of the error. Its wording can change, so don't matc
+          #   @option args [String] :message A human-readable explanation of the error.
           #
-          #   @option args [String] :conflicting_memory_id The ID of the memory that blocked the write (`mem_...`), or an empty string if t
+          #   @option args [String] :conflicting_memory_id The ID of the memory that blocked the write (`mem_...`), or an empty string if…
           #
-          #   @option args [String] :conflicting_path The path that blocked the write: the requested path, or the path of a memory tha
+          #   @option args [String] :conflicting_path The path that blocked the write: the requested path, or the path of a memory…
           #
           # @raise [ArgumentError]
           # @return [Anthropic::Models::BetaInvalidRequestErrorObject, Anthropic::Models::BetaAuthenticationErrorObject, Anthropic::Models::BetaBillingErrorObject, Anthropic::Models::BetaPermissionErrorObject, Anthropic::Models::BetaNotFoundErrorObject, Anthropic::Models::BetaRateLimitErrorObject, Anthropic::Models::BetaGatewayTimeoutErrorObject, Anthropic::Models::BetaAPIErrorObject, Anthropic::Models::BetaOverloadedErrorObject, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryPreconditionFailedErrorObject, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryPathConflictErrorObject, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsConflictErrorObject]

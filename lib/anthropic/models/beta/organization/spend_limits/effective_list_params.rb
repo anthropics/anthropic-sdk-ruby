@@ -30,7 +30,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::BetaSpendLimitPeriod>, nil]
             optional :period,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaSpendLimitPeriod]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::BetaSpendLimitPeriod
+                       ]
                      },
                      nil?: true
 
@@ -46,13 +48,13 @@ module Anthropic
             #   {Anthropic::Models::Beta::Organization::SpendLimits::EffectiveListParams} for
             #   more details.
             #
-            #   @param limit [Integer] Maximum number of members per page. A member's period rows never split across pa
+            #   @param limit [Integer] Maximum number of members per page.
             #
             #   @param page [String, nil] Opaque cursor from a previous response's `next_page` field.
             #
-            #   @param period [Array<Symbol, Anthropic::Models::Beta::Organization::BetaSpendLimitPeriod>, nil] Restrict the report to these limit periods. Omit to return one row per period ea
+            #   @param period [Array<Symbol, Anthropic::Models::Beta::Organization::BetaSpendLimitPeriod>, nil] Restrict the report to these limit periods.
             #
-            #   @param user_ids [Array<String>, nil] Restrict the report to these members, by tagged user ID (`user_...`). At most 10
+            #   @param user_ids [Array<String>, nil] Restrict the report to these members, by tagged user ID (`user_...`).
             #
             #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
           end

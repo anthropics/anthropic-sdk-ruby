@@ -146,18 +146,21 @@ module Anthropic
             session_thread_id: nil,
             # The confirmation result: 'allow' or 'deny'.
             result: nil,
-            # The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result
-            # corresponds to, which can be found in the last `session.status_idle`
+            # The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use`
+            # event this confirmation answers. That event has `evaluated_permission` `ask`.
+            # Answer as soon as it arrives. A `session.status_idle`
             # [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids)
-            # `stop_reason.event_ids` field.
+            # `stop_reason.event_ids` field can also list the id, but that event can come much
+            # later, or never.
             tool_use_id: nil,
             # Optional message providing context for a 'deny' decision. Only allowed when
             # result is 'deny'.
             deny_message: nil,
-            # The id of the `agent.custom_tool_use` event this result corresponds to. It is
-            # also listed in the last `session.status_idle`
+            # The id of the `agent.custom_tool_use` event this result corresponds to. A
+            # `session.status_idle`
             # [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids)
-            # `stop_reason.event_ids` field.
+            # `stop_reason.event_ids` field can also list the id, but that event can come much
+            # later, or never.
             custom_tool_use_id: nil,
             # Whether the tool execution resulted in an error.
             is_error: nil,

@@ -9,7 +9,11 @@ module Anthropic
         #
         #   @return [Array<Anthropic::Models::Beta::BetaClearToolUses20250919Edit, Anthropic::Models::Beta::BetaClearThinking20251015Edit, Anthropic::Models::Beta::BetaCompact20260112Edit>, nil]
         optional :edits,
-                 -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaContextManagementConfig::Edit] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[
+                     union: Anthropic::Beta::BetaContextManagementConfig::Edit
+                   ]
+                 }
 
         # @!method initialize(edits: nil)
         #   @param edits [Array<Anthropic::Models::Beta::BetaClearToolUses20250919Edit, Anthropic::Models::Beta::BetaClearThinking20251015Edit, Anthropic::Models::Beta::BetaCompact20260112Edit>] List of context management edits to apply
@@ -50,7 +54,7 @@ module Anthropic
           #
           # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
           #
-          #   @option args [Anthropic::Models::Beta::BetaInputTokensClearAtLeast, nil] :clear_at_least Minimum number of tokens that must be cleared when triggered. Context will only
+          #   @option args [Anthropic::Models::Beta::BetaInputTokensClearAtLeast, nil] :clear_at_least Minimum number of tokens that must be cleared when triggered.
           #
           #   @option args [Boolean, Array<String>, nil] :clear_tool_inputs Whether to clear all tool inputs (bool) or specific tool inputs to clear (list)
           #

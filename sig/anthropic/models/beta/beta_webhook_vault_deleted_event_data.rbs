@@ -8,6 +8,7 @@ module Anthropic
           id: String,
           organization_id: String,
           type: :"vault.deleted",
+          vault_id: String,
           workspace_id: String
         }
 
@@ -18,11 +19,14 @@ module Anthropic
 
         attr_accessor type: :"vault.deleted"
 
+        attr_accessor vault_id: String
+
         attr_accessor workspace_id: String
 
         def initialize: (
           id: String,
           organization_id: String,
+          vault_id: String,
           workspace_id: String,
           ?type: :"vault.deleted"
         ) -> void
@@ -31,6 +35,7 @@ module Anthropic
           id: String,
           organization_id: String,
           type: :"vault.deleted",
+          vault_id: String,
           workspace_id: String
         }
       end

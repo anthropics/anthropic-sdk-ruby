@@ -1,0 +1,106 @@
+module Anthropic
+  module Models
+    module BetaStopDetails = Beta::BetaStopDetails
+
+    module Beta
+      type beta_stop_details =
+        Anthropic::Beta::BetaRefusalStopDetails
+        | Anthropic::Beta::BetaPauseStopDetails
+        | Anthropic::Beta::BetaMaxTokensStopDetails
+        | Anthropic::Beta::BetaServerTimeoutStopDetails
+        | Anthropic::Beta::BetaEndTurnStopDetails
+        | Anthropic::Beta::BetaToolUseStopDetails
+        | Anthropic::Beta::BetaStopSequenceStopDetails
+        | Anthropic::Beta::BetaCompactionStopDetails
+        | Anthropic::Beta::BetaModelContextWindowExceededStopDetails
+        | Anthropic::Beta::BetaSchemaEnforcementFailedStopDetails
+
+      module BetaStopDetails
+        extend Anthropic::Internal::Type::Union
+
+        type type_ =
+          :refusal
+          | :pause_turn
+          | :max_tokens
+          | :server_timeout
+          | :end_turn
+          | :tool_use
+          | :stop_sequence
+          | :compaction
+          | :model_context_window_exceeded
+          | :schema_enforcement_failed
+
+        module Type
+          extend Anthropic::Internal::Type::Enum
+
+          REFUSAL: :refusal
+          PAUSE_TURN: :pause_turn
+          MAX_TOKENS: :max_tokens
+          SERVER_TIMEOUT: :server_timeout
+          END_TURN: :end_turn
+          TOOL_USE: :tool_use
+          STOP_SEQUENCE: :stop_sequence
+          COMPACTION: :compaction
+          MODEL_CONTEXT_WINDOW_EXCEEDED: :model_context_window_exceeded
+          SCHEMA_ENFORCEMENT_FAILED: :schema_enforcement_failed
+
+          def self?.values: -> ::Array[Anthropic::Models::Beta::BetaStopDetails::type_]
+        end
+
+        def self?.variants: -> ::Array[Anthropic::Models::Beta::beta_stop_details]
+
+        def self.new:
+          (
+            type: :refusal | "refusal",
+            category: Anthropic::Models::Beta::BetaRefusalStopDetails::category?,
+            explanation: String?,
+            fallback_credit_token: String?,
+            fallback_has_prefill_claim: bool?,
+            recommended_model: String?,
+            resumption: Anthropic::Models::Beta::beta_refusal_stop_details_resumption?
+          ) -> Anthropic::Beta::BetaRefusalStopDetails
+          | (
+            type: :pause_turn | "pause_turn",
+            resumption: Anthropic::Models::Beta::beta_stop_details_resumption
+          ) -> Anthropic::Beta::BetaPauseStopDetails
+          | (
+            type: :max_tokens | "max_tokens",
+            resumption: Anthropic::Models::Beta::beta_stop_details_resumption
+          ) -> Anthropic::Beta::BetaMaxTokensStopDetails
+          | (
+            type: :server_timeout | "server_timeout",
+            resumption: Anthropic::Models::Beta::beta_stop_details_resumption
+          ) -> Anthropic::Beta::BetaServerTimeoutStopDetails
+          | (
+            type: :end_turn | "end_turn"
+          ) -> Anthropic::Beta::BetaEndTurnStopDetails
+          | (
+            type: :tool_use | "tool_use"
+          ) -> Anthropic::Beta::BetaToolUseStopDetails
+          | (
+            type: :stop_sequence | "stop_sequence"
+          ) -> Anthropic::Beta::BetaStopSequenceStopDetails
+          | (
+            type: :compaction | "compaction"
+          ) -> Anthropic::Beta::BetaCompactionStopDetails
+          | (
+            type: :model_context_window_exceeded
+            | "model_context_window_exceeded"
+          ) -> Anthropic::Beta::BetaModelContextWindowExceededStopDetails
+          | (
+            type: :schema_enforcement_failed | "schema_enforcement_failed"
+          ) -> Anthropic::Beta::BetaSchemaEnforcementFailedStopDetails
+          | (
+            type: Anthropic::Models::Beta::BetaStopDetails::type_ | String,
+            ?category: Anthropic::Models::Beta::BetaRefusalStopDetails::category?,
+            ?explanation: String?,
+            ?fallback_credit_token: String?,
+            ?fallback_has_prefill_claim: bool?,
+            ?recommended_model: String?,
+            ?resumption: Anthropic::Models::Beta::beta_refusal_stop_details_resumption?
+            | Anthropic::Models::Beta::beta_stop_details_resumption
+          ) -> Anthropic::Models::Beta::beta_stop_details
+      end
+    end
+  end
+end

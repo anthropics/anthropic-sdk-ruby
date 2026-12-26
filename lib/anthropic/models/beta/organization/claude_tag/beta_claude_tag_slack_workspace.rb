@@ -65,17 +65,17 @@ module Anthropic
             #   {Anthropic::Models::Beta::Organization::ClaudeTag::BetaClaudeTagSlackWorkspace}
             #   for more details.
             #
-            #   @param id [String] The workspace's identifier. Starts with `slws_`. It does not change for as long
+            #   @param id [String] The workspace's identifier. Starts with `slws_`.
             #
-            #   @param created_at [Time] Time the workspace was set up, by whichever route. It does not change for as lon
+            #   @param created_at [Time] Time the workspace was set up, by whichever route.
             #
-            #   @param settings [Anthropic::Models::Beta::Organization::BetaClaudeTagSettings] What the workspace itself stores or, with `include_inherited`, what applies in i
+            #   @param settings [Anthropic::Models::Beta::Organization::BetaClaudeTagSettings] What the workspace itself stores or, with `include_inherited`, what applies in…
             #
             #   @param slack [Anthropic::Models::Beta::Organization::BetaClaudeTagSlackWorkspaceIdentifiers] Slack's own identifier for the workspace.
             #
             #   @param sources [Anthropic::Models::Beta::Organization::BetaClaudeTagSettingSources] For each setting, the settings level its value in `settings` comes from.
             #
-            #   @param updated_at [Time] Time Claude Tag's record of the workspace last changed. It moves on every change
+            #   @param updated_at [Time] Time Claude Tag's record of the workspace last changed.
             #
             #   @param type [Symbol, :slack_workspace]
           end

@@ -26,9 +26,7 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaClaudeTagGuestPolicyAllow, Anthropic::Models::Beta::Organization::BetaClaudeTagGuestPolicyRestrict, Anthropic::Models::Beta::Organization::BetaClaudeTagGuestPolicyChannelOnly, nil]
           optional :guest_policy,
-                   union: -> {
-                     Anthropic::Beta::Organization::BetaClaudeTagGuestPolicy
-                   },
+                   union: -> { Anthropic::Beta::Organization::BetaClaudeTagGuestPolicy },
                    nil?: true
 
           # @!attribute instructions
@@ -56,9 +54,7 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaClaudeTagReplyModeAutomatic, Anthropic::Models::Beta::Organization::BetaClaudeTagReplyModeMentionOnly, Anthropic::Models::Beta::Organization::BetaClaudeTagReplyModeAlwaysAwake, Anthropic::Models::Beta::Organization::BetaClaudeTagReplyModeThread, nil]
           optional :reply_mode,
-                   union: -> {
-                     Anthropic::Beta::Organization::BetaClaudeTagReplyMode
-                   },
+                   union: -> { Anthropic::Beta::Organization::BetaClaudeTagReplyMode },
                    nil?: true
 
           # @!method initialize(enabled: nil, environment_id: nil, guest_policy: nil, instructions: nil, model: nil, reply_mode: nil)
@@ -69,17 +65,17 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaClaudeTagSettingsCreate} for more
           #   details.
           #
-          #   @param enabled [Boolean, nil] Whether Claude is on. `true` on a channel turns Claude on in it even when its wo
+          #   @param enabled [Boolean, nil] Whether Claude is on.
           #
-          #   @param environment_id [String, nil] The environment Claude's sessions run in: the identifier of an active environmen
+          #   @param environment_id [String, nil] The environment Claude's sessions run in: the identifier of an active…
           #
           #   @param guest_policy [Anthropic::Models::Beta::Organization::BetaClaudeTagGuestPolicyAllow, Anthropic::Models::Beta::Organization::BetaClaudeTagGuestPolicyRestrict, Anthropic::Models::Beta::Organization::BetaClaudeTagGuestPolicyChannelOnly, nil] What Claude does in a channel while a Slack guest is in it. Null clears it.
           #
-          #   @param instructions [String, nil] Instructions for Claude, up to 8,192 characters after leading and trailing white
+          #   @param instructions [String, nil] Instructions for Claude, up to 8,192 characters after leading and trailing…
           #
-          #   @param model [String, nil] The model Claude uses: the identifier of a model, or the name of a model line, t
+          #   @param model [String, nil] The model Claude uses: the identifier of a model, or the name of a model line…
           #
-          #   @param reply_mode [Anthropic::Models::Beta::Organization::BetaClaudeTagReplyModeAutomatic, Anthropic::Models::Beta::Organization::BetaClaudeTagReplyModeMentionOnly, Anthropic::Models::Beta::Organization::BetaClaudeTagReplyModeAlwaysAwake, Anthropic::Models::Beta::Organization::BetaClaudeTagReplyModeThread, nil] How Claude takes part in the channel: `automatic`, `mention_only`,
+          #   @param reply_mode [Anthropic::Models::Beta::Organization::BetaClaudeTagReplyModeAutomatic, Anthropic::Models::Beta::Organization::BetaClaudeTagReplyModeMentionOnly, Anthropic::Models::Beta::Organization::BetaClaudeTagReplyModeAlwaysAwake, Anthropic::Models::Beta::Organization::BetaClaudeTagReplyModeThread, nil] How Claude takes part in the channel: `automatic`, `mention_only`…
         end
       end
     end

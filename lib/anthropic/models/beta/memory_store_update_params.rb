@@ -68,15 +68,15 @@ module Anthropic
         #
         #   @param memory_store_id [String] The ID of the memory store to update (`memstore_...`).
         #
-        #   @param description [String, nil] New description for the store, up to 1,024 characters. Pass an empty string to c
+        #   @param description [String, nil] New description for the store, up to 1,024 characters.
         #
-        #   @param metadata [Hash{Symbol=>String, nil}, nil] Changes to apply to the memory store's metadata. Keys you leave out keep their v
+        #   @param metadata [Hash{Symbol=>String, nil}, nil] Changes to apply to the memory store's metadata.
         #
-        #   @param name [String, nil] The new name of the memory store, 1 to 255 characters long, without control char
+        #   @param name [String, nil] The new name of the memory store, 1 to 255 characters long, without control…
         #
-        #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `agent-memory-2026-07-22` or
+        #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `agent-memory-2026-07-22` or…
         #
-        #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        #   @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
       end

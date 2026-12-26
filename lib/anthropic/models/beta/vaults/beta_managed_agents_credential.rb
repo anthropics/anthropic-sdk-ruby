@@ -126,7 +126,7 @@ module Anthropic
             #
             #   @option args [String] :mcp_server_url URL of the MCP server this credential authenticates against.
             #
-            #   @option args [Time, nil] :expires_at When the credential's access token expires, in RFC 3339. Absent if the expiry is
+            #   @option args [Time, nil] :expires_at When the credential's access token expires, in RFC 3339.
             #
             #   @option args [Anthropic::Models::Beta::Vaults::BetaManagedAgentsMCPOAuthRefreshResponse, nil] :refresh Refresh token configuration, if the credential supports token refresh.
             #

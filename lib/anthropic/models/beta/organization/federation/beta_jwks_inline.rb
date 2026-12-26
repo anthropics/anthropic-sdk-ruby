@@ -11,7 +11,9 @@ module Anthropic
             #
             #   @return [Array<Hash{Symbol=>Object}>]
             required :keys,
-                     Anthropic::Internal::Type::ArrayOf[Anthropic::Internal::Type::HashOf[Anthropic::Internal::Type::Unknown]]
+                     Anthropic::Internal::Type::ArrayOf[
+                       Anthropic::Internal::Type::HashOf[Anthropic::Internal::Type::Unknown]
+                     ]
 
             # @!attribute type
             #

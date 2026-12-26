@@ -31,16 +31,16 @@ module Anthropic
             #
             #   @return [Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationAccept, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationDecline, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationCancel]
             required :response,
-                     union: -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationResponse }
+                     union: -> {
+                       Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationResponse
+                     }
 
             # @!attribute sent_by
             #   The caller that sent this event. Null when no sender was recorded.
             #
-            #   @return [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, nil]
+            #   @return [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsIAMUserActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRootUserActor, nil]
             required :sent_by,
-                     union: -> {
-                       Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity
-                     },
+                     union: -> { Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity },
                      nil?: true
 
             # @!attribute session_thread_id
@@ -71,13 +71,13 @@ module Anthropic
             #
             #   @param mcp_elicitation_id [String] The id of the `agent.mcp_elicitation` event that this answers.
             #
-            #   @param processed_at [Time, nil] Timestamp when the service applied the answer. Null until then, so it is always
+            #   @param processed_at [Time, nil] Timestamp when the service applied the answer.
             #
-            #   @param response [Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationAccept, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationDecline, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationCancel] The answer. More types can be added: if you read a type that you do not recogniz
+            #   @param response [Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationAccept, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationDecline, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationCancel] The answer.
             #
-            #   @param sent_by [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, nil] The caller that sent this event. Null when no sender was recorded.
+            #   @param sent_by [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsIAMUserActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRootUserActor, nil] The caller that sent this event. Null when no sender was recorded.
             #
-            #   @param session_thread_id [String, nil] The id of the child thread that waited. Null if the primary thread made the call
+            #   @param session_thread_id [String, nil] The id of the child thread that waited.
             #
             #   @param type [Symbol, :"user.mcp_elicitation_response"]
           end

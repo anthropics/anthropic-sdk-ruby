@@ -27,6 +27,26 @@ module Anthropic
           sig { returns(T.nilable(String)) }
           attr_accessor :amount
 
+          # The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless
+          # `source` is the member's own per-user limit (type `user`) and that limit has an
+          # automatic raise.
+          sig do
+            returns(
+              T.nilable(Anthropic::Beta::Organization::BetaSpendLimitAutoRaise)
+            )
+          end
+          attr_reader :auto_raise
+
+          sig do
+            params(
+              auto_raise:
+                T.nilable(
+                  Anthropic::Beta::Organization::BetaSpendLimitAutoRaise::OrHash
+                )
+            ).void
+          end
+          attr_writer :auto_raise
+
           # ISO 4217 code of the organization's billing currency; the unit for `amount` and
           # `period_to_date_spend`.
           sig { returns(String) }
@@ -74,6 +94,10 @@ module Anthropic
                   Anthropic::Beta::Organization::BetaSpendLimitScopedAPIKeyActor::OrHash
                 ),
               amount: T.nilable(String),
+              auto_raise:
+                T.nilable(
+                  Anthropic::Beta::Organization::BetaSpendLimitAutoRaise::OrHash
+                ),
               currency: String,
               period:
                 Anthropic::Beta::Organization::BetaSpendLimitPeriod::OrSymbol,
@@ -108,6 +132,10 @@ module Anthropic
             # `period` — each period resolves independently, so another period may still cap
             # this member.
             amount:,
+            # The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless
+            # `source` is the member's own per-user limit (type `user`) and that limit has an
+            # automatic raise.
+            auto_raise:,
             # ISO 4217 code of the organization's billing currency; the unit for `amount` and
             # `period_to_date_spend`.
             currency:,
@@ -131,6 +159,10 @@ module Anthropic
                 actor:
                   Anthropic::Beta::Organization::BetaSpendSummary::Actor::Variants,
                 amount: T.nilable(String),
+                auto_raise:
+                  T.nilable(
+                    Anthropic::Beta::Organization::BetaSpendLimitAutoRaise
+                  ),
                 currency: String,
                 period:
                   Anthropic::Beta::Organization::BetaSpendLimitPeriod::TaggedSymbol,

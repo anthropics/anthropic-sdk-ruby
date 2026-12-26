@@ -19,20 +19,14 @@ module Anthropic
             }
           end
 
-        OrHash =
-          T.type_alias do
-            T.any(
-              Anthropic::Internal::Type::BaseModel,
-              Anthropic::Internal::AnyHash
-            )
-          end
+        OrHash = T.type_alias { T.any(BaseModel, Internal::AnyHash) }
 
         class << self
           # @api private
           #
           # Assumes superclass fields are totally defined before fields are accessed /
           # defined on subclasses.
-          sig { params(child: Anthropic::Internal::Type::BaseModel).void }
+          sig { params(child: Internal::Type::BaseModel).void }
           def inherited(child)
           end
 
@@ -42,13 +36,8 @@ module Anthropic
               T::Hash[
                 Symbol,
                 T.all(
-                  Anthropic::Internal::Type::BaseModel::KnownField,
-                  {
-                    type_fn:
-                      T.proc.returns(
-                        Anthropic::Internal::Type::Converter::Input
-                      )
-                  }
+                  Internal::Type::BaseModel::KnownField,
+                  { type_fn: T.proc.returns(Converter::Input) }
                 )
               ]
             )
@@ -62,8 +51,8 @@ module Anthropic
               T::Hash[
                 Symbol,
                 T.all(
-                  Anthropic::Internal::Type::BaseModel::KnownField,
-                  { type: Anthropic::Internal::Type::Converter::Input }
+                  Internal::Type::BaseModel::KnownField,
+                  { type: Converter::Input }
                 )
               ]
             )
@@ -83,26 +72,16 @@ module Anthropic
                       T.nilable(
                         T.any(NilClass, T::Boolean, Integer, Float, Symbol)
                       ),
-                    enum:
-                      T.nilable(
-                        T.proc.returns(
-                          Anthropic::Internal::Type::Converter::Input
-                        )
-                      ),
-                    union:
-                      T.nilable(
-                        T.proc.returns(
-                          Anthropic::Internal::Type::Converter::Input
-                        )
-                      ),
+                    enum: T.nilable(T.proc.returns(Converter::Input)),
+                    union: T.nilable(T.proc.returns(Converter::Input)),
                     api_name: Symbol,
                     sensitive: T::Boolean,
                     nil?: T::Boolean
                   },
-                  T.proc.returns(Anthropic::Internal::Type::Converter::Input),
-                  Anthropic::Internal::Type::Converter::Input
+                  T.proc.returns(Converter::Input),
+                  Converter::Input
                 ),
-              spec: Anthropic::Internal::AnyHash
+              spec: Internal::AnyHash
             ).void
           end
           private def add_field(name_sym, required:, type_info:, spec:)
@@ -114,11 +93,11 @@ module Anthropic
               name_sym: Symbol,
               type_info:
                 T.any(
-                  Anthropic::Internal::AnyHash,
-                  T.proc.returns(Anthropic::Internal::Type::Converter::Input),
-                  Anthropic::Internal::Type::Converter::Input
+                  Internal::AnyHash,
+                  T.proc.returns(Converter::Input),
+                  Converter::Input
                 ),
-              spec: Anthropic::Internal::AnyHash
+              spec: Internal::AnyHash
             ).void
           end
           def required(name_sym, type_info, spec = {})
@@ -130,11 +109,11 @@ module Anthropic
               name_sym: Symbol,
               type_info:
                 T.any(
-                  Anthropic::Internal::AnyHash,
-                  T.proc.returns(Anthropic::Internal::Type::Converter::Input),
-                  Anthropic::Internal::Type::Converter::Input
+                  Internal::AnyHash,
+                  T.proc.returns(Converter::Input),
+                  Converter::Input
                 ),
-              spec: Anthropic::Internal::AnyHash
+              spec: Internal::AnyHash
             ).void
           end
           def optional(name_sym, type_info, spec = {})
@@ -179,11 +158,11 @@ module Anthropic
               .params(
                 value:
                   T.any(
-                    Anthropic::Internal::Type::BaseModel,
+                    Internal::Type::BaseModel,
                     T::Hash[T.anything, T.anything],
                     T.anything
                   ),
-                state: Anthropic::Internal::Type::Converter::CoerceState
+                state: Internal::Type::Converter::CoerceState
               )
               .returns(T.any(T.attached_class, T.anything))
           end
@@ -195,7 +174,7 @@ module Anthropic
             override
               .params(
                 value: T.any(T.attached_class, T.anything),
-                state: Anthropic::Internal::Type::Converter::DumpState
+                state: Internal::Type::Converter::DumpState
               )
               .returns(T.any(T::Hash[T.anything, T.anything], T.anything))
           end
@@ -212,10 +191,10 @@ module Anthropic
           # @api private
           sig do
             params(
-              model: Anthropic::Internal::Type::BaseModel,
+              model: Internal::Type::BaseModel,
               convert: T::Boolean,
               redact: T::Boolean
-            ).returns(Anthropic::Internal::AnyHash)
+            ).returns(Internal::AnyHash)
           end
           def recursively_to_h(model, convert:, redact:)
           end
@@ -239,7 +218,7 @@ module Anthropic
         #
         # This method is not recursive. The returned value is shared by the object, so it
         # should not be mutated.
-        sig { overridable.returns(Anthropic::Internal::AnyHash) }
+        sig { overridable.returns(Internal::AnyHash) }
         def to_h
         end
 
@@ -251,20 +230,18 @@ module Anthropic
         #
         # This method is not recursive. The returned value is shared by the object, so it
         # should not be mutated.
-        sig { overridable.returns(Anthropic::Internal::AnyHash) }
+        sig { overridable.returns(Internal::AnyHash) }
         def to_hash
         end
 
         # In addition to the behaviour of `#to_h`, this method will recursively call
         # `#to_h` on nested models.
-        sig { overridable.returns(Anthropic::Internal::AnyHash) }
+        sig { overridable.returns(Internal::AnyHash) }
         def deep_to_h
         end
 
         sig do
-          params(keys: T.nilable(T::Array[Symbol])).returns(
-            Anthropic::Internal::AnyHash
-          )
+          params(keys: T.nilable(T::Array[Symbol])).returns(Internal::AnyHash)
         end
         def deconstruct_keys(keys)
         end
@@ -280,11 +257,7 @@ module Anthropic
         # Create a new instance of a model.
         sig do
           params(
-            data:
-              T.any(
-                T::Hash[Symbol, T.anything],
-                Anthropic::Internal::Type::BaseModel
-              )
+            data: T.any(T::Hash[Symbol, T.anything], Internal::Type::BaseModel)
           ).returns(T.attached_class)
         end
         def self.new(data = {})

@@ -3,16 +3,30 @@ module Anthropic
     module Beta
       module Sessions
         type beta_managed_agents_delete_session_resource =
-          { id: String, type: :session_resource_deleted }
+          {
+            id: String,
+            session_resource_id: String,
+            type: :session_resource_deleted
+          }
 
         class BetaManagedAgentsDeleteSessionResource < Anthropic::Internal::Type::BaseModel
           attr_accessor id: String
 
+          attr_accessor session_resource_id: String
+
           attr_accessor type: :session_resource_deleted
 
-          def initialize: (id: String, ?type: :session_resource_deleted) -> void
+          def initialize: (
+            id: String,
+            session_resource_id: String,
+            ?type: :session_resource_deleted
+          ) -> void
 
-          def to_hash: -> { id: String, type: :session_resource_deleted }
+          def to_hash: -> {
+            id: String,
+            session_resource_id: String,
+            type: :session_resource_deleted
+          }
         end
       end
     end

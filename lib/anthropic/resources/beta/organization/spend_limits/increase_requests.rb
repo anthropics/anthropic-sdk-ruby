@@ -24,7 +24,9 @@ module Anthropic
               @client.request(
                 qualifiers: {beta: "true"},
                 span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_SPEND_LIMITS_INCREASE_REQUESTS_RETRIEVE,
-                span_attributes: {"anthropic.organization.spend_limit_increase_request.id" => spend_limit_increase_request_id},
+                span_attributes: {
+                  "anthropic.organization.spend_limit_increase_request.id" => spend_limit_increase_request_id
+                },
                 span_route: "/v1/organizations/spend_limit_increase_requests/{spend_limit_increase_request_id}",
                 method: :get,
                 path: [
@@ -80,10 +82,6 @@ module Anthropic
             # request to `approved`. `period` defaults to the period the member was blocked
             # on. Anthropic emails the requester unless `suppress_notification` is set.
             #
-            # Some parameter documentations has been truncated, see
-            # {Anthropic::Models::Beta::Organization::SpendLimits::IncreaseRequestApproveParams}
-            # for more details.
-            #
             # @overload approve(spend_limit_increase_request_id, amount:, period: nil, suppress_notification: nil, request_options: {})
             #
             # @param spend_limit_increase_request_id [String] ID of the spend limit increase request.
@@ -103,11 +101,16 @@ module Anthropic
             # @see Anthropic::Models::Beta::Organization::SpendLimits::IncreaseRequestApproveParams
             def approve(spend_limit_increase_request_id, params)
               parsed, options =
-                Anthropic::Beta::Organization::SpendLimits::IncreaseRequestApproveParams.dump_request(params)
+                Anthropic::Beta::Organization::SpendLimits::IncreaseRequestApproveParams.dump_request(
+                  params,
+                  :spend_limit_increase_request_id
+                )
               @client.request(
                 qualifiers: {beta: "true"},
                 span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_SPEND_LIMITS_INCREASE_REQUESTS_APPROVE,
-                span_attributes: {"anthropic.organization.spend_limit_increase_request.id" => spend_limit_increase_request_id},
+                span_attributes: {
+                  "anthropic.organization.spend_limit_increase_request.id" => spend_limit_increase_request_id
+                },
                 span_route: "/v1/organizations/spend_limit_increase_requests/{spend_limit_increase_request_id}/approve",
                 method: :post,
                 path: [
@@ -140,11 +143,16 @@ module Anthropic
             # @see Anthropic::Models::Beta::Organization::SpendLimits::IncreaseRequestDenyParams
             def deny(spend_limit_increase_request_id, params = {})
               parsed, options =
-                Anthropic::Beta::Organization::SpendLimits::IncreaseRequestDenyParams.dump_request(params)
+                Anthropic::Beta::Organization::SpendLimits::IncreaseRequestDenyParams.dump_request(
+                  params,
+                  :spend_limit_increase_request_id
+                )
               @client.request(
                 qualifiers: {beta: "true"},
                 span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_SPEND_LIMITS_INCREASE_REQUESTS_DENY,
-                span_attributes: {"anthropic.organization.spend_limit_increase_request.id" => spend_limit_increase_request_id},
+                span_attributes: {
+                  "anthropic.organization.spend_limit_increase_request.id" => spend_limit_increase_request_id
+                },
                 span_route: "/v1/organizations/spend_limit_increase_requests/{spend_limit_increase_request_id}/deny",
                 method: :post,
                 path: [

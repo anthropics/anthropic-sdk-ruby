@@ -83,7 +83,7 @@ module Anthropic
         #
         # @return [String]
         def inspect
-          model = Anthropic::Internal::Type::Converter.inspect(@model, depth: 1)
+          model = Internal::Type::Converter.inspect(@model, depth: 1)
 
           "#<#{self.class}[#{model}]:0x#{object_id.to_s(16)}>"
         end

@@ -11,7 +11,11 @@ module Anthropic
         #
         #   @return [Array<Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceToolReference>]
         required :tools,
-                 -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaManagedAgentsWebFetchURLSourceToolReference] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[
+                     Anthropic::Beta::BetaManagedAgentsWebFetchURLSourceToolReference
+                   ]
+                 }
 
         # @!attribute type
         #
@@ -26,7 +30,7 @@ module Anthropic
         #   {Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceExcept} for more
         #   details.
         #
-        #   @param tools [Array<Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceToolReference>] The tools whose results do not contribute. Between 1 and 128 entries, each with
+        #   @param tools [Array<Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceToolReference>] The tools whose results do not contribute.
         #
         #   @param type [Symbol, :except]
       end

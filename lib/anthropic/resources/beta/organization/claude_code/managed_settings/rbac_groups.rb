@@ -26,7 +26,7 @@ module Anthropic
               #
               # @param rbac_group_id [String] The RBAC Group's ID, prefixed `rbac_group_`.
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #
@@ -39,18 +39,24 @@ module Anthropic
               # @see Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::RBACGroupRetrieveParams
               def retrieve(rbac_group_id, params = {})
                 parsed, options =
-                  Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::RBACGroupRetrieveParams.dump_request(params)
+                  Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::RBACGroupRetrieveParams.dump_request(
+                    params,
+                    :rbac_group_id
+                  )
                 @client.request(
                   qualifiers: {beta: "true"},
                   span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_CLAUDE_CODE_MANAGED_SETTINGS_RBAC_GROUPS_RETRIEVE,
-                  span_attributes: {"anthropic.organization.claude_code.managed_setting.rbac_group.id" => rbac_group_id},
+                  span_attributes: {
+                    "anthropic.organization.claude_code.managed_setting.rbac_group.id" => rbac_group_id
+                  },
                   span_route: "/v1/organizations/claude_code/managed_settings/rbac_groups/{rbac_group_id}",
                   method: :get,
                   path: ["v1/organizations/claude_code/managed_settings/rbac_groups/%1$s", rbac_group_id],
                   headers: parsed.transform_keys(betas: "anthropic-beta"),
                   model: Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupManagedSettings,
                   options: {
-                    extra_headers: {"anthropic-beta" => "ce-claude-code-managed-settings-2026-10-06"}, **options
+                    extra_headers: {"anthropic-beta" => "ce-claude-code-managed-settings-2026-10-06"},
+                    **options
                   }
                 )
               end
@@ -82,7 +88,7 @@ module Anthropic
               #
               # @param page [String, nil] Query param: Optionally set to the `next_page` token from the previous response.
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #
@@ -92,7 +98,9 @@ module Anthropic
               def list(params = {})
                 query_params = [:limit, :page]
                 parsed, options =
-                  Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::RBACGroupListParams.dump_request(params)
+                  Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::RBACGroupListParams.dump_request(
+                    params
+                  )
                 query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
                 @client.request(
                   qualifiers: {beta: "true"},
@@ -106,7 +114,8 @@ module Anthropic
                   page: Anthropic::Internal::PageCursor,
                   model: Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupManagedSettingsSummary,
                   options: {
-                    extra_headers: {"anthropic-beta" => "ce-claude-code-managed-settings-2026-10-06"}, **options
+                    extra_headers: {"anthropic-beta" => "ce-claude-code-managed-settings-2026-10-06"},
+                    **options
                   }
                 )
               end
@@ -137,7 +146,7 @@ module Anthropic
               #
               # @param rbac_group_id [String] The RBAC Group's ID, prefixed `rbac_group_`.
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #
@@ -151,18 +160,24 @@ module Anthropic
               # @see Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::RBACGroupDeleteParams
               def delete(rbac_group_id, params = {})
                 parsed, options =
-                  Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::RBACGroupDeleteParams.dump_request(params)
+                  Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::RBACGroupDeleteParams.dump_request(
+                    params,
+                    :rbac_group_id
+                  )
                 @client.request(
                   qualifiers: {beta: "true"},
                   span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_CLAUDE_CODE_MANAGED_SETTINGS_RBAC_GROUPS_DELETE,
-                  span_attributes: {"anthropic.organization.claude_code.managed_setting.rbac_group.id" => rbac_group_id},
+                  span_attributes: {
+                    "anthropic.organization.claude_code.managed_setting.rbac_group.id" => rbac_group_id
+                  },
                   span_route: "/v1/organizations/claude_code/managed_settings/rbac_groups/{rbac_group_id}",
                   method: :delete,
                   path: ["v1/organizations/claude_code/managed_settings/rbac_groups/%1$s", rbac_group_id],
                   headers: parsed.transform_keys(betas: "anthropic-beta"),
                   model: Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::BetaDeletedClaudeCodeRBACGroupManagedSettings,
                   options: {
-                    extra_headers: {"anthropic-beta" => "ce-claude-code-managed-settings-2026-10-06"}, **options
+                    extra_headers: {"anthropic-beta" => "ce-claude-code-managed-settings-2026-10-06"},
+                    **options
                   }
                 )
               end
@@ -199,9 +214,9 @@ module Anthropic
               #
               # @param rbac_group_id [String] Path param: The RBAC Group's ID, prefixed `rbac_group_`.
               #
-              # @param settings [Hash{Symbol=>Object}] Body param: The whole settings document, a JSON object of Claude Code managed se
+              # @param settings [Hash{Symbol=>Object}] Body param: The whole settings document, a JSON object of Claude Code managed…
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #
@@ -219,12 +234,17 @@ module Anthropic
               # @see Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::RBACGroupSetParams
               def set(rbac_group_id, params)
                 parsed, options =
-                  Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::RBACGroupSetParams.dump_request(params)
+                  Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::RBACGroupSetParams.dump_request(
+                    params,
+                    :rbac_group_id
+                  )
                 header_params = {betas: "anthropic-beta"}
                 @client.request(
                   qualifiers: {beta: "true"},
                   span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_CLAUDE_CODE_MANAGED_SETTINGS_RBAC_GROUPS_SET,
-                  span_attributes: {"anthropic.organization.claude_code.managed_setting.rbac_group.id" => rbac_group_id},
+                  span_attributes: {
+                    "anthropic.organization.claude_code.managed_setting.rbac_group.id" => rbac_group_id
+                  },
                   span_route: "/v1/organizations/claude_code/managed_settings/rbac_groups/{rbac_group_id}",
                   method: :post,
                   path: ["v1/organizations/claude_code/managed_settings/rbac_groups/%1$s", rbac_group_id],
@@ -232,7 +252,8 @@ module Anthropic
                   body: parsed.except(*header_params.keys),
                   model: Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupManagedSettings,
                   options: {
-                    extra_headers: {"anthropic-beta" => "ce-claude-code-managed-settings-2026-10-06"}, **options
+                    extra_headers: {"anthropic-beta" => "ce-claude-code-managed-settings-2026-10-06"},
+                    **options
                   }
                 )
               end

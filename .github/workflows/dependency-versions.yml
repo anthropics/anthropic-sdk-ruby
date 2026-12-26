@@ -17,12 +17,15 @@ on:
     - cron: '17 6 * * 1'
   workflow_dispatch:
 
+env:
+  NODE_OPTIONS: --tls-cipher-list=TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256:TLS_AES_128_GCM_SHA256:HIGH:!kDHE:!aNULL:!PSK:!SRP:!CAMELLIA
+
 jobs:
   test-dependency-versions:
     timeout-minutes: 15
     name: deps (${{ matrix.gem }} ${{ matrix.version }})
     runs-on: 'ubuntu-latest'
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.fork
+    if: github.repository == 'anthropics/anthropic-sdk-ruby' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.fork)
     strategy:
       fail-fast: false
       matrix:
@@ -33,6 +36,8 @@ jobs:
           - { gem: connection_pool, version: "~> 2.5" }
           - { gem: connection_pool, version: "~> 3.0" }
     steps:
+      - uses: $/.github/actions/setup-tls
+
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
       - name: Set up Ruby
         uses: ruby/setup-ruby@651ff0d62c5c79bed6d53ec518387aae20e72c1a # v1

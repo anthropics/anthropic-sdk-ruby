@@ -103,6 +103,50 @@ module Anthropic
           assert_requested(stub)
         end
 
+        class ExtendedSchemaModel < Anthropic::Helpers::InputSchema::BaseModel
+          required :code, String, min_length: 3
+
+          def self.to_json_schema = super.merge(maxProperties: 4)
+        end
+
+        def test_every_output_format_sends_what_to_json_schema_returns
+          expected = {
+            type: "object",
+            properties: {
+              code: {
+                type: "string",
+                description: "Please also conform to these set of constraints: minLength=3"
+              }
+            },
+            required: ["code"],
+            additionalProperties: false,
+            maxProperties: 4
+          }
+
+          [@client.messages, @client.beta.messages].each do |resource|
+            [
+              {output_config: {format: ExtendedSchemaModel}},
+              {output_config: {format: {schema: ExtendedSchemaModel}}},
+              {output_format: ExtendedSchemaModel}
+            ].each do |form|
+              stub_message_request(response_body: standard_response_body)
+
+              resource.create(
+                model: "claude-opus-4-6",
+                max_tokens: 100,
+                messages: [{role: "user", content: "Test"}],
+                **form
+              )
+
+              assert_requested(:post, "http://localhost/v1/messages") do |request|
+                schema = JSON.parse(request.body, symbolize_names: true).dig(:output_config, :format, :schema)
+                assert_equal(expected, schema, "#{resource.class} #{form}")
+              end
+              WebMock.reset!
+            end
+          end
+        end
+
         class LookupInput < Anthropic::Helpers::InputSchema::BaseModel
           required :query, String
         end

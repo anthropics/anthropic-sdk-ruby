@@ -1,0 +1,33 @@
+module Anthropic
+  module Models
+    class BetaUserProfileCyberTier = Beta::BetaUserProfileCyberTier
+
+    module Beta
+      type beta_user_profile_cyber_tier =
+        { status: Anthropic::Models::Beta::BetaUserProfileCyberTier::status }
+
+      class BetaUserProfileCyberTier < Anthropic::Internal::Type::BaseModel
+        attr_accessor status: Anthropic::Models::Beta::BetaUserProfileCyberTier::status
+
+        def initialize: (
+          status: Anthropic::Models::Beta::BetaUserProfileCyberTier::status
+        ) -> void
+
+        def to_hash: -> {
+          status: Anthropic::Models::Beta::BetaUserProfileCyberTier::status
+        }
+
+        type status = :active | :inactive
+
+        module Status
+          extend Anthropic::Internal::Type::Enum
+
+          ACTIVE: :active
+          INACTIVE: :inactive
+
+          def self?.values: -> ::Array[Anthropic::Models::Beta::BetaUserProfileCyberTier::status]
+        end
+      end
+    end
+  end
+end

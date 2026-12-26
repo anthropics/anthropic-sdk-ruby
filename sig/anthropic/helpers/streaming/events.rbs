@@ -1,7 +1,8 @@
 module Anthropic
   module Helpers
     module Streaming
-      type text_event = { type: :text, text: String, snapshot: String }
+      type text_event =
+        { type: :text, text: String, snapshot: String, replayed: bool }
 
       class TextEvent < Anthropic::Internal::Type::BaseModel
         attr_accessor type: :text
@@ -10,14 +11,24 @@ module Anthropic
 
         attr_accessor snapshot: String
 
-        def initialize: (text: String, snapshot: String, ?type: :text) -> void
+        attr_reader replayed: bool?
+
+        def replayed=: (bool) -> bool
+
+        def initialize: (
+          text: String,
+          snapshot: String,
+          ?replayed: bool,
+          ?type: :text
+        ) -> void
       end
 
       type citation_event =
         {
           type: :citation,
           citation: Anthropic::Models::CitationsDelta::citation,
-          snapshot: ::Array[Anthropic::Models::CitationsDelta::citation]
+          snapshot: ::Array[Anthropic::Models::CitationsDelta::citation],
+          replayed: bool
         }
 
       class CitationEvent < Anthropic::Internal::Type::BaseModel
@@ -27,15 +38,20 @@ module Anthropic
 
         attr_accessor snapshot: ::Array[Anthropic::Models::CitationsDelta::citation]
 
+        attr_reader replayed: bool?
+
+        def replayed=: (bool) -> bool
+
         def initialize: (
           citation: Anthropic::Models::CitationsDelta::citation,
           snapshot: ::Array[Anthropic::Models::CitationsDelta::citation],
+          ?replayed: bool,
           ?type: :citation
         ) -> void
       end
 
       type thinking_event =
-        { type: :thinking, thinking: String, snapshot: String }
+        { type: :thinking, thinking: String, snapshot: String, replayed: bool }
 
       class ThinkingEvent < Anthropic::Internal::Type::BaseModel
         attr_accessor type: :thinking
@@ -44,9 +60,14 @@ module Anthropic
 
         attr_accessor snapshot: String
 
+        attr_reader replayed: bool?
+
+        def replayed=: (bool) -> bool
+
         def initialize: (
           thinking: String,
           snapshot: String,
+          ?replayed: bool,
           ?type: :thinking
         ) -> void
       end
@@ -62,7 +83,12 @@ module Anthropic
       end
 
       type input_json_event =
-        { type: :input_json, partial_json: String, snapshot: untyped }
+        {
+          type: :input_json,
+          partial_json: String,
+          snapshot: untyped,
+          replayed: bool
+        }
 
       class InputJsonEvent < Anthropic::Internal::Type::BaseModel
         attr_accessor type: :input_json
@@ -71,9 +97,14 @@ module Anthropic
 
         attr_accessor snapshot: untyped
 
+        attr_reader replayed: bool?
+
+        def replayed=: (bool) -> bool
+
         def initialize: (
           partial_json: String,
           snapshot: untyped,
+          ?replayed: bool,
           ?type: :input_json
         ) -> void
       end
@@ -97,6 +128,8 @@ module Anthropic
           type: :content_block_stop,
           index: Integer,
           content_block: Anthropic::Models::content_block
+          | Anthropic::Models::Beta::beta_incomplete_content_block,
+          incomplete: bool
         }
 
       class ContentBlockStopEvent < Anthropic::Models::RawContentBlockStopEvent
@@ -105,10 +138,17 @@ module Anthropic
         attr_accessor index: Integer
 
         attr_accessor content_block: Anthropic::Models::content_block
+        | Anthropic::Models::Beta::beta_incomplete_content_block
+
+        attr_reader incomplete: bool?
+
+        def incomplete=: (bool) -> bool
 
         def initialize: (
           index: Integer,
-          content_block: Anthropic::Models::content_block,
+          content_block: Anthropic::Models::content_block
+          | Anthropic::Models::Beta::beta_incomplete_content_block,
+          ?incomplete: bool,
           ?type: :content_block_stop
         ) -> void
       end

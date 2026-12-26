@@ -16,11 +16,11 @@ module Anthropic
         #
         # @param files [Array<Pathname, StringIO, IO, String, Anthropic::FilePart>] Body param: Files to upload for the skill.
         #
-        # @param display_name [String, nil] Body param: Human-readable, single-line label for the Skill. Maximum 255 charact
+        # @param display_name [String, nil] Body param: Human-readable, single-line label for the Skill.
         #
         # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -28,6 +28,7 @@ module Anthropic
         # @raise [Anthropic::Models::CMEKKeyDisabledError]
         # @raise [Anthropic::Models::CMEKKeyNetworkBlockedError]
         # @raise [Anthropic::Models::OrganizationOnHoldError]
+        # @raise [Anthropic::Models::StorageQuotaExceededError]
         # @raise [Anthropic::Models::CMEKContextUnavailableError]
         #
         # @return [Anthropic::Models::Beta::BetaSkill]
@@ -46,9 +47,7 @@ module Anthropic
             headers: {
               "content-type" => "multipart/form-data",
               **parsed.slice(*header_params.keys)
-            }.transform_keys(
-              header_params
-            ),
+            }.transform_keys(header_params),
             body: parsed.except(*header_params.keys),
             model: Anthropic::Beta::BetaSkill,
             options: options
@@ -66,7 +65,7 @@ module Anthropic
         #
         # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
         #
-        # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        # @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -77,7 +76,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::SkillRetrieveParams
         def retrieve(skill_id, params = {})
-          parsed, options = Anthropic::Beta::SkillRetrieveParams.dump_request(params)
+          parsed, options = Anthropic::Beta::SkillRetrieveParams.dump_request(params, :skill_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::SKILLS_RETRIEVE,
@@ -106,7 +105,7 @@ module Anthropic
         #
         # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -129,8 +128,7 @@ module Anthropic
             path: "v1/skills",
             query: query,
             headers: parsed.except(*query_params).transform_keys(
-              betas: "anthropic-beta",
-              workspace_id: "anthropic-workspace-id"
+              betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
             ),
             page: Anthropic::Internal::PageCursor,
             model: Anthropic::Beta::BetaSkill,
@@ -149,7 +147,7 @@ module Anthropic
         #
         # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
         #
-        # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        # @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -160,7 +158,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::SkillDeleteParams
         def delete(skill_id, params = {})
-          parsed, options = Anthropic::Beta::SkillDeleteParams.dump_request(params)
+          parsed, options = Anthropic::Beta::SkillDeleteParams.dump_request(params, :skill_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::SKILLS_DELETE,

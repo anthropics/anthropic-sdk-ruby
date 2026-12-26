@@ -81,7 +81,8 @@ module Anthropic
           # @param client [Anthropic::Client]
           def initialize(client:)
             @client = client
-            @permissions = Anthropic::Resources::Beta::Organization::RBACRoles::Permissions.new(client: client)
+            @permissions =
+              Anthropic::Resources::Beta::Organization::RBACRoles::Permissions.new(client: client)
           end
         end
       end

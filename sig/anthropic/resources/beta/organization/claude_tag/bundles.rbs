@@ -4,7 +4,23 @@ module Anthropic
       class Organization
         class ClaudeTag
           class Bundles
+            attr_reader plugins: Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Plugins
+
+            attr_reader repositories: Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Repositories
+
+            attr_reader credentials: Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Credentials
+
+            attr_reader domains: Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Domains
+
             attr_reader targets: Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles::Targets
+
+            def create: (
+              display_name: String,
+              ?description: String?,
+              ?instructions: String?,
+              ?betas: ::Array[Anthropic::Models::anthropic_beta],
+              ?request_options: Anthropic::request_opts
+            ) -> Anthropic::Beta::Organization::ClaudeTag::BetaClaudeTagBundle
 
             def retrieve: (
               String bundle_id,
@@ -14,6 +30,8 @@ module Anthropic
 
             def update: (
               String bundle_id,
+              ?description: String?,
+              ?display_name: String,
               ?instructions: String?,
               ?betas: ::Array[Anthropic::Models::anthropic_beta],
               ?request_options: Anthropic::request_opts

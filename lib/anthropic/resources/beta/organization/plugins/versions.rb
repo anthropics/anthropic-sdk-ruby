@@ -29,12 +29,14 @@ module Anthropic
             #
             # **Accepted credentials:** an Admin API key with the `write:plugins` scope.
             #
-            # Every request must include the beta header
-            # `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`,
-            # exactly as if the endpoint did not exist. The Plugins API is in beta and is
-            # available to Claude Enterprise organizations only. It is not available to Claude
-            # Platform (Claude Console) organizations, or to organizations with HIPAA
-            # readiness enabled.
+            # **Rate limit:** 60 requests per minute per organization, shared by all Plugins
+            # API requests that create, change, or delete something.
+            #
+            # The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
+            # A request without it must send `anthropic-version`. The Plugins API is available
+            # to Claude Enterprise organizations only. It is not available to Claude Platform
+            # (Claude Console) organizations, or to organizations with HIPAA readiness
+            # enabled.
             #
             # Some parameter documentations has been truncated, see
             # {Anthropic::Models::Beta::Organization::Plugins::VersionCreateParams} for more
@@ -44,26 +46,27 @@ module Anthropic
             #
             # @param plugin_id [String] Path param: ID of the Plugin (prefixed `plugin_`).
             #
-            # @param files [Array<Pathname, StringIO, IO, String, Anthropic::FilePart>] Body param: The version's files: one part per file, the part's filename being th
+            # @param files [Array<Pathname, StringIO, IO, String, Anthropic::FilePart>] Body param: The version's files: one part per file, the part's filename being…
             #
-            # @param release_notes [String] Body param: Release notes stored with the version and shown in its version histo
+            # @param release_notes [String] Body param: Release notes stored with the version and shown in its version…
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
             # @raise [Anthropic::Models::CMEKKeyDisabledError]
             # @raise [Anthropic::Models::CMEKKeyNetworkBlockedError]
-            # @raise [Anthropic::Models::BetaUnsupportedCharsetError]
+            # @raise [Anthropic::Models::UnsupportedCharsetError]
             # @raise [Anthropic::Models::SandboxEgressRestrictedError]
-            # @raise [Anthropic::Models::Beta::Organization::BetaSkillNameTakenError]
-            # @raise [Anthropic::Models::Beta::Organization::BetaRegistrationPendingError]
+            # @raise [Anthropic::Models::SkillNameTakenError]
+            # @raise [Anthropic::Models::Organization::RegistrationPendingError]
             #
             # @return [Anthropic::Models::Beta::Organization::Plugins::BetaPluginVersion]
             #
             # @see Anthropic::Models::Beta::Organization::Plugins::VersionCreateParams
             def create(plugin_id, params)
-              parsed, options = Anthropic::Beta::Organization::Plugins::VersionCreateParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::Plugins::VersionCreateParams.dump_request(params, :plugin_id)
               header_params = {betas: "anthropic-beta"}
               @client.request(
                 qualifiers: {beta: "true"},
@@ -76,12 +79,10 @@ module Anthropic
                 headers: {
                   "content-type" => "multipart/form-data",
                   **parsed.slice(*header_params.keys)
-                }.transform_keys(
-                  header_params
-                ),
+                }.transform_keys(header_params),
                 body: parsed.except(*header_params.keys),
                 model: Anthropic::Beta::Organization::Plugins::BetaPluginVersion,
-                options: {extra_headers: {"anthropic-beta" => "ce-plugins-2026-09-01"}, **options}
+                options: options
               )
             end
 
@@ -89,14 +90,18 @@ module Anthropic
             #
             # **Accepted credentials:** an Admin API key with the `read:plugins` or
             # `read:org_audit` scope, or a Compliance Access Key with the
-            # `read:compliance_org_data` scope.
+            # `read:compliance_org_data` scope. That scope is accepted only while the
+            # Compliance API is enabled.
             #
-            # Every request must include the beta header
-            # `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`,
-            # exactly as if the endpoint did not exist. The Plugins API is in beta and is
-            # available to Claude Enterprise organizations only. It is not available to Claude
-            # Platform (Claude Console) organizations, or to organizations with HIPAA
-            # readiness enabled.
+            # **Rate limit:** 300 requests per minute for the organization the key was created
+            # in (the parent organization, if the key has no organization of its own), shared
+            # by all Plugins API `GET` and validation requests.
+            #
+            # The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
+            # A request without it must send `anthropic-version`. The Plugins API is available
+            # to Claude Enterprise organizations only. It is not available to Claude Platform
+            # (Claude Console) organizations, or to organizations with HIPAA readiness
+            # enabled.
             #
             # Some parameter documentations has been truncated, see
             # {Anthropic::Models::Beta::Organization::Plugins::VersionRetrieveParams} for more
@@ -104,13 +109,13 @@ module Anthropic
             #
             # @overload retrieve(version, plugin_id:, organization_id: nil, betas: nil, request_options: {})
             #
-            # @param version [String] Path param: ID of the Plugin Version (prefixed `pluginver_`), or `latest` for th
+            # @param version [String] Path param: ID of the Plugin Version (prefixed `pluginver_`), or `latest` for…
             #
             # @param plugin_id [String] Path param: ID of the Plugin (prefixed `plugin_`).
             #
-            # @param organization_id [String, nil] Query param: For a `read:org_audit` or `read:compliance_org_data` key created fo
+            # @param organization_id [String, nil] Query param: For a `read:org_audit` or `read:compliance_org_data` key created…
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -119,12 +124,13 @@ module Anthropic
             # @see Anthropic::Models::Beta::Organization::Plugins::VersionRetrieveParams
             def retrieve(version, params)
               query_params = [:organization_id]
-              parsed, options = Anthropic::Beta::Organization::Plugins::VersionRetrieveParams.dump_request(params)
-              query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
+              parsed, options =
+                Anthropic::Beta::Organization::Plugins::VersionRetrieveParams.dump_request(params, :version)
               plugin_id =
                 parsed.delete(:plugin_id) do
                   raise ArgumentError.new("missing required path argument #{_1}")
                 end
+              query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true"},
                 span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_PLUGINS_VERSIONS_RETRIEVE,
@@ -139,7 +145,7 @@ module Anthropic
                 query: query,
                 headers: parsed.except(*query_params).transform_keys(betas: "anthropic-beta"),
                 model: Anthropic::Beta::Organization::Plugins::BetaPluginVersion,
-                options: {extra_headers: {"anthropic-beta" => "ce-plugins-2026-09-01"}, **options}
+                options: options
               )
             end
 
@@ -150,14 +156,18 @@ module Anthropic
             #
             # **Accepted credentials:** an Admin API key with the `read:plugins` or
             # `read:org_audit` scope, or a Compliance Access Key with the
-            # `read:compliance_org_data` scope.
+            # `read:compliance_org_data` scope. That scope is accepted only while the
+            # Compliance API is enabled.
             #
-            # Every request must include the beta header
-            # `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`,
-            # exactly as if the endpoint did not exist. The Plugins API is in beta and is
-            # available to Claude Enterprise organizations only. It is not available to Claude
-            # Platform (Claude Console) organizations, or to organizations with HIPAA
-            # readiness enabled.
+            # **Rate limit:** 300 requests per minute for the organization the key was created
+            # in (the parent organization, if the key has no organization of its own), shared
+            # by all Plugins API `GET` and validation requests.
+            #
+            # The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
+            # A request without it must send `anthropic-version`. The Plugins API is available
+            # to Claude Enterprise organizations only. It is not available to Claude Platform
+            # (Claude Console) organizations, or to organizations with HIPAA readiness
+            # enabled.
             #
             # Some parameter documentations has been truncated, see
             # {Anthropic::Models::Beta::Organization::Plugins::VersionListParams} for more
@@ -169,11 +179,11 @@ module Anthropic
             #
             # @param limit [Integer] Query param: Number of items to return per page.
             #
-            # @param organization_id [String, nil] Query param: For a `read:org_audit` or `read:compliance_org_data` key created fo
+            # @param organization_id [String, nil] Query param: For a `read:org_audit` or `read:compliance_org_data` key created…
             #
             # @param page [String, nil] Query param: Optionally set to the `next_page` token from the previous response.
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -182,7 +192,8 @@ module Anthropic
             # @see Anthropic::Models::Beta::Organization::Plugins::VersionListParams
             def list(plugin_id, params = {})
               query_params = [:limit, :organization_id, :page]
-              parsed, options = Anthropic::Beta::Organization::Plugins::VersionListParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::Plugins::VersionListParams.dump_request(params, :plugin_id)
               query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true"},
@@ -196,7 +207,7 @@ module Anthropic
                 headers: parsed.except(*query_params).transform_keys(betas: "anthropic-beta"),
                 page: Anthropic::Internal::PageCursor,
                 model: Anthropic::Beta::Organization::Plugins::BetaPluginVersion,
-                options: {extra_headers: {"anthropic-beta" => "ce-plugins-2026-09-01"}, **options}
+                options: options
               )
             end
 
@@ -210,7 +221,8 @@ module Anthropic
             #
             # **Accepted credentials:** an Admin API key with the `read:plugins` or
             # `read:org_audit` scope, or a Compliance Access Key with the
-            # `read:compliance_org_data` scope.
+            # `read:compliance_org_data` scope. That scope is accepted only while the
+            # Compliance API is enabled.
             #
             # Every read scope above (`read:plugins`, `read:org_audit`, and
             # `read:compliance_org_data`) can download the files of plugins in members'
@@ -225,12 +237,15 @@ module Anthropic
             # files are served whether or not the download is recorded. Downloads of
             # organization-owned plugins are not recorded.
             #
-            # Every request must include the beta header
-            # `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`,
-            # exactly as if the endpoint did not exist. The Plugins API is in beta and is
-            # available to Claude Enterprise organizations only. It is not available to Claude
-            # Platform (Claude Console) organizations, or to organizations with HIPAA
-            # readiness enabled.
+            # **Rate limit:** 300 requests per minute for the organization the key was created
+            # in (the parent organization, if the key has no organization of its own), shared
+            # by all Plugins API `GET` and validation requests.
+            #
+            # The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
+            # A request without it must send `anthropic-version`. The Plugins API is available
+            # to Claude Enterprise organizations only. It is not available to Claude Platform
+            # (Claude Console) organizations, or to organizations with HIPAA readiness
+            # enabled.
             #
             # Some parameter documentations has been truncated, see
             # {Anthropic::Models::Beta::Organization::Plugins::VersionDownloadParams} for more
@@ -238,13 +253,13 @@ module Anthropic
             #
             # @overload download(version, plugin_id:, organization_id: nil, betas: nil, request_options: {})
             #
-            # @param version [String] Path param: ID of the Plugin Version (prefixed `pluginver_`). `latest` is not ac
+            # @param version [String] Path param: ID of the Plugin Version (prefixed `pluginver_`).
             #
             # @param plugin_id [String] Path param: ID of the Plugin (prefixed `plugin_`).
             #
-            # @param organization_id [String, nil] Query param: For a `read:org_audit` or `read:compliance_org_data` key created fo
+            # @param organization_id [String, nil] Query param: For a `read:org_audit` or `read:compliance_org_data` key created…
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -257,12 +272,13 @@ module Anthropic
             # @see Anthropic::Models::Beta::Organization::Plugins::VersionDownloadParams
             def download(version, params)
               query_params = [:organization_id]
-              parsed, options = Anthropic::Beta::Organization::Plugins::VersionDownloadParams.dump_request(params)
-              query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
+              parsed, options =
+                Anthropic::Beta::Organization::Plugins::VersionDownloadParams.dump_request(params, :version)
               plugin_id =
                 parsed.delete(:plugin_id) do
                   raise ArgumentError.new("missing required path argument #{_1}")
                 end
+              query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true"},
                 span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_PLUGINS_VERSIONS_DOWNLOAD,
@@ -275,12 +291,11 @@ module Anthropic
                 method: :get,
                 path: ["v1/organizations/plugins/%1$s/versions/%2$s/content", plugin_id, version],
                 query: query,
-                headers: {
-                  "accept" => "application/binary",
-                  **parsed.except(*query_params)
-                }.transform_keys(betas: "anthropic-beta"),
+                headers: {"accept" => "application/binary", **parsed.except(*query_params)}.transform_keys(
+                  betas: "anthropic-beta"
+                ),
                 model: StringIO,
-                options: {extra_headers: {"anthropic-beta" => "ce-plugins-2026-09-01"}, **options}
+                options: options
               )
             end
 

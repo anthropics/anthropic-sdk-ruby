@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class SchemaCompilationRateLimitExceededError < Anthropic::Errors::RateLimitError
+      def error_code: -> :schema_compilation_rate_limit_exceeded
+
+      def details: -> Anthropic::SchemaCompilationRateLimitExceededErrorDetails
+    end
+  end
+end

@@ -38,7 +38,8 @@ module Anthropic
               Anthropic::Beta::BetaAdvisorTool20260301,
               Anthropic::Beta::BetaToolSearchToolBm25_20251119,
               Anthropic::Beta::BetaToolSearchToolRegex20251119,
-              Anthropic::Beta::BetaMCPToolset
+              Anthropic::Beta::BetaMCPToolset,
+              Anthropic::Beta::BetaWaitTool20261101
             )
           end
 

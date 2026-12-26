@@ -1,0 +1,49 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_plugin_share_target =
+          Anthropic::Beta::Organization::BetaPluginTargetOrganization
+          | Anthropic::Beta::Organization::BetaPluginTargetRBACGroup
+          | Anthropic::Beta::Organization::BetaPluginTargetOrganizationMember
+
+        module BetaPluginShareTarget
+          extend Anthropic::Internal::Type::Union
+
+          type type_ = :organization | :rbac_group | :organization_member
+
+          module Type
+            extend Anthropic::Internal::Type::Enum
+
+            ORGANIZATION: :organization
+            RBAC_GROUP: :rbac_group
+            ORGANIZATION_MEMBER: :organization_member
+
+            def self?.values: -> ::Array[Anthropic::Models::Beta::Organization::BetaPluginShareTarget::type_]
+          end
+
+          def self?.variants: -> ::Array[Anthropic::Models::Beta::Organization::beta_plugin_share_target]
+
+          def self.new:
+            (
+              type: :organization | "organization"
+            ) -> Anthropic::Beta::Organization::BetaPluginTargetOrganization
+            | (
+              type: :rbac_group | "rbac_group",
+              rbac_group_id: String
+            ) -> Anthropic::Beta::Organization::BetaPluginTargetRBACGroup
+            | (
+              type: :organization_member | "organization_member",
+              user_id: String
+            ) -> Anthropic::Beta::Organization::BetaPluginTargetOrganizationMember
+            | (
+              type: Anthropic::Models::Beta::Organization::BetaPluginShareTarget::type_
+              | String,
+              ?rbac_group_id: String,
+              ?user_id: String
+            ) -> Anthropic::Models::Beta::Organization::beta_plugin_share_target
+        end
+      end
+    end
+  end
+end

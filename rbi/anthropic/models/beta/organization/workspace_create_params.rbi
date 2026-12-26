@@ -62,11 +62,14 @@ module Anthropic
           attr_accessor :external_key_id
 
           # Where the Workspace's retained inference data and transcript copies go, and
-          # whether Anthropic's human review applies. Requires the `efs-2026-10-01`
-          # `anthropic-beta` value. When omitted, `safeguards_storage` and
-          # `transcripts_storage` are `internal` and `human_review` is `enabled`. Cannot be
-          # null. An Admin API key can't set this field, because it doesn't belong to a user
-          # or a service account. Use an API key that belongs to one, or an OAuth token.
+          # whether Anthropic's human review applies. Requires `efs-2026-10-01` in the
+          # `anthropic-beta` header. The field can't be null. If you omit it, `human_review`
+          # defaults to `enabled`, and both `safeguards_storage` and `transcripts_storage`
+          # default to `internal`. With zero data retention, `safeguards_storage` defaults
+          # to `none` instead. To set this field, use an OAuth token or an API key that
+          # belongs to a user or a service account. An Admin API key can only set
+          # `safeguards_storage` to `none`, and only if the organization is on zero data
+          # retention and the change doesn't detach storage.
           sig do
             returns(
               T.nilable(
@@ -94,7 +97,7 @@ module Anthropic
           # ID of a user profile to attach to the Workspace. Every inference request through
           # the Workspace must then name this user profile; the API rejects a request that
           # names none or a different one. The user profile can't be replaced or removed
-          # later; only deleting the user profile clears it.
+          # later, and it can't be deleted until every Workspace that has it is archived.
           sig { returns(T.nilable(String)) }
           attr_accessor :user_profile_id
 
@@ -158,11 +161,14 @@ module Anthropic
             # key on your cloud KMS; the `external_key_id` stays the same.
             external_key_id: nil,
             # Where the Workspace's retained inference data and transcript copies go, and
-            # whether Anthropic's human review applies. Requires the `efs-2026-10-01`
-            # `anthropic-beta` value. When omitted, `safeguards_storage` and
-            # `transcripts_storage` are `internal` and `human_review` is `enabled`. Cannot be
-            # null. An Admin API key can't set this field, because it doesn't belong to a user
-            # or a service account. Use an API key that belongs to one, or an OAuth token.
+            # whether Anthropic's human review applies. Requires `efs-2026-10-01` in the
+            # `anthropic-beta` header. The field can't be null. If you omit it, `human_review`
+            # defaults to `enabled`, and both `safeguards_storage` and `transcripts_storage`
+            # default to `internal`. With zero data retention, `safeguards_storage` defaults
+            # to `none` instead. To set this field, use an OAuth token or an API key that
+            # belongs to a user or a service account. An Admin API key can only set
+            # `safeguards_storage` to `none`, and only if the organization is on zero data
+            # retention and the change doesn't detach storage.
             inference_data_privacy: nil,
             # User-defined tags as string key-value pairs. Keys may not begin with
             # `anthropic`.
@@ -170,7 +176,7 @@ module Anthropic
             # ID of a user profile to attach to the Workspace. Every inference request through
             # the Workspace must then name this user profile; the API rejects a request that
             # names none or a different one. The user profile can't be replaced or removed
-            # later; only deleting the user profile clears it.
+            # later, and it can't be deleted until every Workspace that has it is archived.
             user_profile_id: nil,
             # Optional header to specify the beta version(s) you want to use.
             betas: nil,

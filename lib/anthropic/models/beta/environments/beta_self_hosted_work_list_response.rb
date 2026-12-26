@@ -10,7 +10,9 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::Environments::BetaSelfHostedWork>]
           required :data,
-                   -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Environments::BetaSelfHostedWork] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Environments::BetaSelfHostedWork]
+                   }
 
           # @!attribute next_page
           #   Opaque cursor for fetching the next page of results

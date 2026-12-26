@@ -113,33 +113,28 @@ module Anthropic
         # Structured information about why model output stopped.
         #
         # This is `null` when the `stop_reason` has no additional detail to report.
-        sig { returns(T.nilable(Anthropic::Beta::BetaRefusalStopDetails)) }
-        attr_reader :stop_details
+        sig { returns(T.nilable(Anthropic::Beta::BetaStopDetails::Variants)) }
+        attr_accessor :stop_details
 
-        sig do
-          params(
-            stop_details:
-              T.nilable(Anthropic::Beta::BetaRefusalStopDetails::OrHash)
-          ).void
-        end
-        attr_writer :stop_details
-
-        # The reason that we stopped.
+        # The reason the response stopped.
         #
-        # This may be one the following values:
+        # Possible values:
         #
-        # - `"end_turn"`: the model reached a natural stopping point
-        # - `"max_tokens"`: we exceeded the requested `max_tokens` or the model's maximum
-        # - `"stop_sequence"`: one of your provided custom `stop_sequences` was generated
-        # - `"tool_use"`: the model invoked one or more tools
-        # - `"pause_turn"`: we paused a long-running turn. You may provide the response
-        #   back as-is in a subsequent request to let the model continue.
-        # - `"refusal"`: when streaming classifiers intervene to handle potential policy
-        #   violations
-        # - `"model_context_window_exceeded"`: we exceeded the model's context window
+        # - `"end_turn"`: The model reached a natural stopping point.
+        # - `"max_tokens"`: The response reached your `max_tokens` limit or the model's
+        #   maximum.
+        # - `"stop_sequence"`: The model generated one of your `stop_sequences`.
+        # - `"tool_use"`: The model called one or more tools.
+        # - `"pause_turn"`: The API paused a long-running turn. To continue, send the
+        #   response back as-is in another request.
+        # - `"refusal"`: Streaming classifiers intervened to handle a possible policy
+        #   violation.
+        # - `"model_context_window_exceeded"`: The model reached its context window limit.
+        # - `"schema_enforcement_failed"`: The model's output didn't match the schema of
+        #   your output format or strict tool. Discard the response, and don't run its
+        #   tool calls.
         #
-        # In non-streaming mode this value is always non-null. In streaming mode, it is
-        # null in the `message_start` event and non-null otherwise.
+        # This value is null only in the `message_start` event of a streaming response.
         sig do
           returns(T.nilable(Anthropic::Beta::BetaStopReason::TaggedSymbol))
         end
@@ -178,6 +173,35 @@ module Anthropic
 
         sig { params(usage: Anthropic::Beta::BetaUsage::OrHash).void }
         attr_writer :usage
+
+        # The block that was left out of `content` because the response stopped before the
+        # block finished. `[]` when no block was left out or the block is not shown, and
+        # in `message_start`: a streaming client builds the list from the block that
+        # closes with `incomplete: true`. Do not send an item back in a request.
+        sig do
+          returns(
+            T.nilable(
+              T::Array[Anthropic::Beta::BetaIncompleteContentBlock::Variants]
+            )
+          )
+        end
+        attr_reader :incomplete_content
+
+        sig do
+          params(
+            incomplete_content:
+              T::Array[
+                T.any(
+                  Anthropic::Beta::BetaIncompleteTextBlock::OrHash,
+                  Anthropic::Beta::BetaIncompleteThinkingBlock::OrHash,
+                  Anthropic::Beta::BetaIncompleteToolUseBlock::OrHash,
+                  Anthropic::Beta::BetaIncompleteServerToolUseBlock::OrHash,
+                  Anthropic::Beta::BetaIncompleteMCPToolUseBlock::OrHash
+                )
+              ]
+          ).void
+        end
+        attr_writer :incomplete_content
 
         # Changes the API made to the request's input before showing it to the model, and
         # blocks that failed a binding check but were left unchanged: one entry per block,
@@ -240,10 +264,33 @@ module Anthropic
             diagnostics: T.nilable(Anthropic::Beta::BetaDiagnostics::OrHash),
             model: T.any(Anthropic::Model::OrSymbol, String),
             stop_details:
-              T.nilable(Anthropic::Beta::BetaRefusalStopDetails::OrHash),
+              T.nilable(
+                T.any(
+                  Anthropic::Beta::BetaRefusalStopDetails::OrHash,
+                  Anthropic::Beta::BetaPauseStopDetails::OrHash,
+                  Anthropic::Beta::BetaMaxTokensStopDetails::OrHash,
+                  Anthropic::Beta::BetaServerTimeoutStopDetails::OrHash,
+                  Anthropic::Beta::BetaEndTurnStopDetails::OrHash,
+                  Anthropic::Beta::BetaToolUseStopDetails::OrHash,
+                  Anthropic::Beta::BetaStopSequenceStopDetails::OrHash,
+                  Anthropic::Beta::BetaCompactionStopDetails::OrHash,
+                  Anthropic::Beta::BetaModelContextWindowExceededStopDetails::OrHash,
+                  Anthropic::Beta::BetaSchemaEnforcementFailedStopDetails::OrHash
+                )
+              ),
             stop_reason: T.nilable(Anthropic::Beta::BetaStopReason::OrSymbol),
             stop_sequence: T.nilable(String),
             usage: Anthropic::Beta::BetaUsage::OrHash,
+            incomplete_content:
+              T::Array[
+                T.any(
+                  Anthropic::Beta::BetaIncompleteTextBlock::OrHash,
+                  Anthropic::Beta::BetaIncompleteThinkingBlock::OrHash,
+                  Anthropic::Beta::BetaIncompleteToolUseBlock::OrHash,
+                  Anthropic::Beta::BetaIncompleteServerToolUseBlock::OrHash,
+                  Anthropic::Beta::BetaIncompleteMCPToolUseBlock::OrHash
+                )
+              ],
             input_transformations:
               T.nilable(
                 T::Array[
@@ -315,22 +362,25 @@ module Anthropic
           #
           # This is `null` when the `stop_reason` has no additional detail to report.
           stop_details:,
-          # The reason that we stopped.
+          # The reason the response stopped.
           #
-          # This may be one the following values:
+          # Possible values:
           #
-          # - `"end_turn"`: the model reached a natural stopping point
-          # - `"max_tokens"`: we exceeded the requested `max_tokens` or the model's maximum
-          # - `"stop_sequence"`: one of your provided custom `stop_sequences` was generated
-          # - `"tool_use"`: the model invoked one or more tools
-          # - `"pause_turn"`: we paused a long-running turn. You may provide the response
-          #   back as-is in a subsequent request to let the model continue.
-          # - `"refusal"`: when streaming classifiers intervene to handle potential policy
-          #   violations
-          # - `"model_context_window_exceeded"`: we exceeded the model's context window
+          # - `"end_turn"`: The model reached a natural stopping point.
+          # - `"max_tokens"`: The response reached your `max_tokens` limit or the model's
+          #   maximum.
+          # - `"stop_sequence"`: The model generated one of your `stop_sequences`.
+          # - `"tool_use"`: The model called one or more tools.
+          # - `"pause_turn"`: The API paused a long-running turn. To continue, send the
+          #   response back as-is in another request.
+          # - `"refusal"`: Streaming classifiers intervened to handle a possible policy
+          #   violation.
+          # - `"model_context_window_exceeded"`: The model reached its context window limit.
+          # - `"schema_enforcement_failed"`: The model's output didn't match the schema of
+          #   your output format or strict tool. Discard the response, and don't run its
+          #   tool calls.
           #
-          # In non-streaming mode this value is always non-null. In streaming mode, it is
-          # null in the `message_start` event and non-null otherwise.
+          # This value is null only in the `message_start` event of a streaming response.
           stop_reason:,
           # Which custom stop sequence was generated, if any.
           #
@@ -353,6 +403,11 @@ module Anthropic
           # Total input tokens in a request is the summation of `input_tokens`,
           # `cache_creation_input_tokens`, and `cache_read_input_tokens`.
           usage:,
+          # The block that was left out of `content` because the response stopped before the
+          # block finished. `[]` when no block was left out or the block is not shown, and
+          # in `message_start`: a streaming client builds the list from the block that
+          # closes with `incomplete: true`. Do not send an item back in a request.
+          incomplete_content: nil,
           # Changes the API made to the request's input before showing it to the model, and
           # blocks that failed a binding check but were left unchanged: one entry per block,
           # in request order. Two entry types today. `thinking_dropped` — a `thinking`,
@@ -396,12 +451,15 @@ module Anthropic
               diagnostics: T.nilable(Anthropic::Beta::BetaDiagnostics),
               model: Anthropic::Model::Variants,
               role: Symbol,
-              stop_details: T.nilable(Anthropic::Beta::BetaRefusalStopDetails),
+              stop_details:
+                T.nilable(Anthropic::Beta::BetaStopDetails::Variants),
               stop_reason:
                 T.nilable(Anthropic::Beta::BetaStopReason::TaggedSymbol),
               stop_sequence: T.nilable(String),
               type: Symbol,
               usage: Anthropic::Beta::BetaUsage,
+              incomplete_content:
+                T::Array[Anthropic::Beta::BetaIncompleteContentBlock::Variants],
               input_transformations:
                 T.nilable(
                   T::Array[Anthropic::Beta::BetaInputTransformation::Variants]

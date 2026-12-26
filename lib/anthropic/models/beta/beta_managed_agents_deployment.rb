@@ -23,6 +23,13 @@ module Anthropic
         #   @return [Time, nil]
         required :archived_at, Time, nil?: true
 
+        # @!attribute async_tools
+        #   Whether the agent can keep working and respond to messages while its tool calls
+        #   run. Applies to each session created from this deployment.
+        #
+        #   @return [Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsEnabled, Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsDisabled]
+        required :async_tools, union: -> { Anthropic::Beta::BetaManagedAgentsSessionAsyncTools }
+
         # @!attribute created_at
         #   Time the deployment was created.
         #
@@ -46,7 +53,11 @@ module Anthropic
         #
         #   @return [Array<Anthropic::Models::Beta::BetaManagedAgentsDeploymentUserMessageEvent, Anthropic::Models::Beta::BetaManagedAgentsDeploymentUserDefineOutcomeEvent, Anthropic::Models::Beta::BetaManagedAgentsDeploymentSystemMessageEvent>]
         required :initial_events,
-                 -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaManagedAgentsDeploymentInitialEvent] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[
+                     union: Anthropic::Beta::BetaManagedAgentsDeploymentInitialEvent
+                   ]
+                 }
 
         # @!attribute metadata
         #   Arbitrary key-value metadata. Maximum 16 pairs.
@@ -75,7 +86,11 @@ module Anthropic
         #
         #   @return [Array<Anthropic::Models::Beta::BetaManagedAgentsGitHubRepositoryResourceConfig, Anthropic::Models::Beta::BetaManagedAgentsFileResourceConfig, Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreResourceConfig>]
         required :resources,
-                 -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaManagedAgentsSessionResourceConfig] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[
+                     union: Anthropic::Beta::BetaManagedAgentsSessionResourceConfig
+                   ]
+                 }
 
         # @!attribute schedule
         #   Recurring cron schedule. Presence enables scheduled execution; null means
@@ -117,7 +132,7 @@ module Anthropic
         #   @return [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit, nil]
         optional :budget, -> { Anthropic::Beta::BetaManagedAgentsBudgetLimit }, nil?: true
 
-        # @!method initialize(id:, agent:, archived_at:, created_at:, description:, environment_id:, initial_events:, metadata:, name:, paused_reason:, resources:, schedule:, status:, updated_at:, vault_ids:, budget: nil, type: :deployment)
+        # @!method initialize(id:, agent:, archived_at:, async_tools:, created_at:, description:, environment_id:, initial_events:, metadata:, name:, paused_reason:, resources:, schedule:, status:, updated_at:, vault_ids:, budget: nil, type: :deployment)
         #   A deployment is a configured instance of an agent — it binds the agent to
         #   everything needed to run it autonomously: an environment, credentials, initial
         #   events, and an optional schedule.
@@ -131,6 +146,8 @@ module Anthropic
         #
         #   @param archived_at [Time, nil] Time the deployment was archived. Null if not archived.
         #
+        #   @param async_tools [Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsEnabled, Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsDisabled] Whether the agent can keep working and respond to messages while its tool calls…
+        #
         #   @param created_at [Time] Time the deployment was created.
         #
         #   @param description [String, nil] Description of what the deployment does.
@@ -143,19 +160,19 @@ module Anthropic
         #
         #   @param name [String] Human-readable name.
         #
-        #   @param paused_reason [Anthropic::Models::Beta::BetaManagedAgentsManualDeploymentPausedReason, Anthropic::Models::Beta::BetaManagedAgentsErrorDeploymentPausedReason, nil] Why the deployment is `paused`. Non-null exactly when `status` is `paused`; null
+        #   @param paused_reason [Anthropic::Models::Beta::BetaManagedAgentsManualDeploymentPausedReason, Anthropic::Models::Beta::BetaManagedAgentsErrorDeploymentPausedReason, nil] Why the deployment is `paused`.
         #
-        #   @param resources [Array<Anthropic::Models::Beta::BetaManagedAgentsGitHubRepositoryResourceConfig, Anthropic::Models::Beta::BetaManagedAgentsFileResourceConfig, Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreResourceConfig>] Resources attached to sessions created from this deployment. Echoes the input mi
+        #   @param resources [Array<Anthropic::Models::Beta::BetaManagedAgentsGitHubRepositoryResourceConfig, Anthropic::Models::Beta::BetaManagedAgentsFileResourceConfig, Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreResourceConfig>] Resources attached to sessions created from this deployment.
         #
-        #   @param schedule [Anthropic::Models::Beta::BetaManagedAgentsSchedule, nil] Recurring cron schedule. Presence enables scheduled execution; null means manual
+        #   @param schedule [Anthropic::Models::Beta::BetaManagedAgentsSchedule, nil] Recurring cron schedule.
         #
-        #   @param status [Symbol, Anthropic::Models::Beta::BetaManagedAgentsDeploymentStatus] Computed status of the deployment: `active` or `paused`. Archived deployments re
+        #   @param status [Symbol, Anthropic::Models::Beta::BetaManagedAgentsDeploymentStatus] Computed status of the deployment: `active` or `paused`.
         #
         #   @param updated_at [Time] Time the deployment was last updated.
         #
-        #   @param vault_ids [Array<String>] Vault IDs supplying stored credentials for sessions created from this deployment
+        #   @param vault_ids [Array<String>] Vault IDs supplying stored credentials for sessions created from this…
         #
-        #   @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit, nil] Spend ceiling stamped onto each session created from this deployment. Absent whe
+        #   @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit, nil] Spend ceiling stamped onto each session created from this deployment.
         #
         #   @param type [Symbol, :deployment]
       end

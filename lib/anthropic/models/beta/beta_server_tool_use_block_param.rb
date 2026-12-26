@@ -34,9 +34,7 @@ module Anthropic
         #
         #   @return [Anthropic::Models::Beta::BetaDirectCaller, Anthropic::Models::Beta::BetaServerToolCaller, Anthropic::Models::Beta::BetaServerToolCaller20260120, nil]
         optional :caller_,
-                 union: -> {
-                   Anthropic::Beta::BetaServerToolUseBlockParam::Caller
-                 },
+                 union: -> { Anthropic::Beta::BetaServerToolUseBlockParam::Caller },
                  api_name: :caller
 
         # @!method initialize(id:, input:, name:, cache_control: nil, caller_: nil, type: :server_tool_use)

@@ -33,11 +33,11 @@ module Anthropic
           #   {Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionThreadStats} for
           #   more details.
           #
-          #   @param active_seconds [Float] Cumulative time in seconds the thread spent actively running. Excludes idle time
+          #   @param active_seconds [Float] Cumulative time in seconds the thread spent actively running.
           #
-          #   @param duration_seconds [Float] Elapsed time since thread creation in seconds. For archived threads, frozen at t
+          #   @param duration_seconds [Float] Elapsed time since thread creation in seconds.
           #
-          #   @param startup_seconds [Float] Time in seconds for the thread to begin running. Zero for child threads, which s
+          #   @param startup_seconds [Float] Time in seconds for the thread to begin running.
         end
       end
     end

@@ -21,7 +21,9 @@ module Anthropic
               #
               #   @return [Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKDisabled, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKEnabled]
               required :cmek,
-                       union: -> { Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKControl }
+                       union: -> {
+                         Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKControl
+                       }
 
               # @!attribute storage
               #   The customer-owned storage control: the end customer's Cloud Storage bucket that
@@ -29,7 +31,9 @@ module Anthropic
               #
               #   @return [Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageDisabled, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageEnabled]
               required :storage,
-                       union: -> { Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageControl }
+                       union: -> {
+                         Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageControl
+                       }
 
               # @!attribute type
               #   Object type. Always `google_managed_data_controls`.
@@ -66,13 +70,13 @@ module Anthropic
               #   {Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedDataControls}
               #   for more details.
               #
-              #   @param bucket_label_value [String] The label value that every bucket set up for this profile must have. It never ch
+              #   @param bucket_label_value [String] The label value that every bucket set up for this profile must have.
               #
-              #   @param cmek [Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKDisabled, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKEnabled] The customer-managed encryption key control: the key in the end customer's Googl
+              #   @param cmek [Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKDisabled, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKEnabled] The customer-managed encryption key control: the key in the end customer's…
               #
-              #   @param storage [Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageDisabled, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageEnabled] The customer-owned storage control: the end customer's Cloud Storage bucket that
+              #   @param storage [Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageDisabled, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageEnabled] The customer-owned storage control: the end customer's Cloud Storage bucket…
               #
-              #   @param updated_at [Time] When an update last changed a control, or a region's status last changed, in RFC
+              #   @param updated_at [Time] When an update last changed a control, or a region's status last changed, in…
               #
               #   @param user_profile_id [String] The ID of the user profile that these controls belong to (`uprof_...`).
               #

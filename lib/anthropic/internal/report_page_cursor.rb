@@ -5,7 +5,7 @@ module Anthropic
     # @generic Elem
     #
     # @example
-    #   if report_page_cursor.has_next?
+    #   if report_page_cursor.next_page?
     #     report_page_cursor = report_page_cursor.next_page
     #   end
     #
@@ -87,11 +87,9 @@ module Anthropic
       #
       # @return [String]
       def inspect
-        # rubocop:disable Layout/LineLength
         model = Anthropic::Internal::Type::Converter.inspect(@model, depth: 1)
 
         "#<#{self.class}[#{model}]:0x#{object_id.to_s(16)} next_page_=#{next_page_.inspect} has_more=#{has_more.inspect} data_refreshed_at=#{data_refreshed_at.inspect}>"
-        # rubocop:enable Layout/LineLength
       end
     end
   end

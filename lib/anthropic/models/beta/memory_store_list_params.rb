@@ -67,15 +67,15 @@ module Anthropic
         #
         #   @param created_at_lte [Time] Return only memory stores created at or before this time (inclusive).
         #
-        #   @param include_archived [Boolean] When `true`, archived stores are included in the results. Defaults to `false` (a
+        #   @param include_archived [Boolean] When `true`, archived stores are included in the results.
         #
-        #   @param limit [Integer] Maximum number of stores to return per page. Must be between 1 and 100. Defaults
+        #   @param limit [Integer] Maximum number of stores to return per page. Must be between 1 and 100.
         #
-        #   @param page [String] The `next_page` value from a previous response, to get the next page. Omit it to
+        #   @param page [String] The `next_page` value from a previous response, to get the next page.
         #
-        #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `agent-memory-2026-07-22` or
+        #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `agent-memory-2026-07-22` or…
         #
-        #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        #   @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
       end

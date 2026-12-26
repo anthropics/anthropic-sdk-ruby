@@ -1,0 +1,18 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_connector_request_denied_error_details =
+          { error_code: :connector_request_denied }
+
+        class BetaConnectorRequestDeniedErrorDetails < Anthropic::Internal::Type::BaseModel
+          attr_accessor error_code: :connector_request_denied
+
+          def initialize: (?error_code: :connector_request_denied) -> void
+
+          def to_hash: -> { error_code: :connector_request_denied }
+        end
+      end
+    end
+  end
+end

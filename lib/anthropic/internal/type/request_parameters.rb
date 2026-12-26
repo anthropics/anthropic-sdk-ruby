@@ -22,15 +22,16 @@ module Anthropic
           # @api private
           #
           # @param params [Object]
+          # @param omit [Symbol]
           #
           # @return [Array(Object, Hash{Symbol=>Object})]
-          def dump_request(params)
+          def dump_request(params, *omit)
             state = {can_retry: true}
             case (dumped = dump(params, state: state))
             in Hash
               options = Anthropic::Internal::Util.coerce_hash!(dumped[:request_options]).to_h
               request_options = state.fetch(:can_retry) ? options : {**options, max_retries: 0}
-              [dumped.except(:request_options), request_options]
+              [dumped.except(:request_options, *omit), request_options]
             else
               [dumped, nil]
             end

@@ -58,7 +58,10 @@ module Anthropic
 
           Variants =
             T.type_alias do
-              T.any(String, T::Array[Anthropic::Beta::BetaTextBlock])
+              T.any(
+                String,
+                T::Array[Anthropic::Beta::BetaMCPToolResultContent::Variants]
+              )
             end
 
           sig do
@@ -71,10 +74,10 @@ module Anthropic
           def self.variants
           end
 
-          BetaTextBlockArray =
+          BetaMCPToolResultContentArray =
             T.let(
               Anthropic::Internal::Type::ArrayOf[
-                Anthropic::Beta::BetaTextBlock
+                union: Anthropic::Beta::BetaMCPToolResultContent
               ],
               Anthropic::Internal::Type::Converter
             )

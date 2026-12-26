@@ -11,7 +11,8 @@ module Anthropic
             T.type_alias do
               T.any(
                 Anthropic::Beta::Organization::BetaInternalStorage,
-                Anthropic::Beta::Organization::BetaExternalStorageMember
+                Anthropic::Beta::Organization::BetaExternalStorageMember,
+                Anthropic::Beta::Organization::BetaNoStorage
               )
             end
 
@@ -35,6 +36,11 @@ module Anthropic
             EXTERNAL =
               T.let(
                 :external,
+                Anthropic::Beta::Organization::BetaStorageMember::Type::TaggedSymbol
+              )
+            NONE =
+              T.let(
+                :none,
                 Anthropic::Beta::Organization::BetaStorageMember::Type::TaggedSymbol
               )
 

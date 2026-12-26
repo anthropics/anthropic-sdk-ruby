@@ -26,7 +26,11 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Organization::Workspaces::WorkspaceRateLimitUpdateValue>]
           required :limits,
-                   -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Organization::Workspaces::WorkspaceRateLimitUpdateValue] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       Anthropic::Organization::Workspaces::WorkspaceRateLimitUpdateValue
+                     ]
+                   }
 
           # @!method initialize(workspace_id:, rate_limit_id:, limits:, request_options: {})
           #   @param workspace_id [String] The ID of the workspace.

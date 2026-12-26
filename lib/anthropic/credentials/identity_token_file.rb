@@ -17,12 +17,11 @@ module Anthropic
       # @raise [Anthropic::Errors::ConfigurationError] if no path is given and
       #   the environment variable is not set
       def initialize(path = nil)
-        resolved = resolve_path(path)
-        if resolved.nil?
-          raise Anthropic::Errors::ConfigurationError,
-                "No identity token file path given. Pass path or set #{Credentials::ENV_IDENTITY_TOKEN_FILE}"
-        end
-        @path = Pathname.new(resolved)
+        @path = Credentials.resolve_identity_token_path(path)
+        return unless @path.nil?
+
+        raise Anthropic::Errors::ConfigurationError,
+              "No identity token file path given. Pass path or set #{Credentials::ENV_IDENTITY_TOKEN_FILE}"
       end
 
       # Reads and returns the identity token from the file.
@@ -31,34 +30,24 @@ module Anthropic
       #
       # @return [String] the identity token (JWT) with leading/trailing whitespace stripped
       # @raise [Anthropic::Errors::ConfigurationError] if the file doesn't exist,
-      #   is not readable, is a directory, or is empty
+      #   can't be read, or is empty
       def call
-        content = @path.read.strip
+        trusted = Anthropic::Internal::SecureFS::TrustedPath.trust(@path)
+        raw = Anthropic::Internal::SecureFS.read_unchecked_file(trusted)
+        if raw.nil?
+          raise Anthropic::Errors::ConfigurationError,
+                "Identity token file not found at #{@path}"
+        end
+
+        content = raw.force_encoding(Encoding::UTF_8).strip
         if content.empty?
           raise Anthropic::Errors::ConfigurationError,
                 "Identity token file at #{@path} is empty"
         end
         content
-      rescue Errno::ENOENT
+      rescue Anthropic::Internal::SecureFS::Error => e
         raise Anthropic::Errors::ConfigurationError,
-              "Identity token file not found at #{@path}"
-      rescue Errno::EACCES => e
-        raise Anthropic::Errors::ConfigurationError,
-              "Identity token file at #{@path} is not readable: #{e.message}"
-      rescue Errno::EISDIR
-        raise Anthropic::Errors::ConfigurationError,
-              "Identity token path #{@path} is a directory, not a file"
-      end
-
-      private
-
-      # @param explicit [String, nil] explicitly provided path
-      # @return [String, nil] the resolved path or +nil+
-      def resolve_path(explicit)
-        return explicit if explicit
-
-        env = ENV[Credentials::ENV_IDENTITY_TOKEN_FILE]
-        env if env && !env.empty?
+              "Identity token file could not be read: #{e.message}"
       end
     end
   end

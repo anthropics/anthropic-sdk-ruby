@@ -1,0 +1,39 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_ip_allowlist_too_many_changes_error_details =
+          {
+            added: Integer,
+            error_code: :ip_allowlist_too_many_changes,
+            max_changes: Integer,
+            removed: Integer
+          }
+
+        class BetaIPAllowlistTooManyChangesErrorDetails < Anthropic::Internal::Type::BaseModel
+          attr_accessor added: Integer
+
+          attr_accessor error_code: :ip_allowlist_too_many_changes
+
+          attr_accessor max_changes: Integer
+
+          attr_accessor removed: Integer
+
+          def initialize: (
+            added: Integer,
+            max_changes: Integer,
+            removed: Integer,
+            ?error_code: :ip_allowlist_too_many_changes
+          ) -> void
+
+          def to_hash: -> {
+            added: Integer,
+            error_code: :ip_allowlist_too_many_changes,
+            max_changes: Integer,
+            removed: Integer
+          }
+        end
+      end
+    end
+  end
+end

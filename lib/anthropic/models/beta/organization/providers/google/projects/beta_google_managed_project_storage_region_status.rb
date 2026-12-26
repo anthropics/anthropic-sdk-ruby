@@ -14,23 +14,33 @@ module Anthropic
 
                 # No bucket is set for this region.
                 variant :not_configured,
-                        -> { Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageRegionNotConfigured }
+                        -> {
+                          Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageRegionNotConfigured
+                        }
 
                 # The region is verifying the configured bucket.
                 variant :pending,
-                        -> { Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageRegionPending }
+                        -> {
+                          Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageRegionPending
+                        }
 
                 # The configured bucket passed verification, and the region applies it.
                 variant :active,
-                        -> { Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageRegionActive }
+                        -> {
+                          Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageRegionActive
+                        }
 
                 # The region stopped retrying verification before the configured bucket passed. To restart verification, send the region a bucket again. It can be the same bucket.
                 variant :failed,
-                        -> { Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageRegionFailed }
+                        -> {
+                          Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageRegionFailed
+                        }
 
                 # Anthropic has withdrawn or paused its approval of customer-owned storage for this project, so the region does not apply the control.
                 variant :suspended,
-                        -> { Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageRegionSuspended }
+                        -> {
+                          Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageRegionSuspended
+                        }
 
                 module Type
                   extend Anthropic::Internal::Type::Enum
@@ -59,9 +69,9 @@ module Anthropic
                 #
                 # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
                 #
-                #   @option args [Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectEffectiveBucket, nil] :effective_bucket The bucket that the region applies now. While a replacement bucket is `pending`
+                #   @option args [Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectEffectiveBucket, nil] :effective_bucket The bucket that the region applies now.
                 #
-                #   @option args [Array<Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageFailedCheck>] :failed_checks The checks that the latest reported verification attempt failed. Empty when none
+                #   @option args [Array<Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageFailedCheck>] :failed_checks The checks that the latest reported verification attempt failed.
                 #
                 #   @option args [Time] :validated_at When the status last became `active`, in RFC 3339 format.
                 #

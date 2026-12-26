@@ -4,8 +4,7 @@ module Anthropic
   module Models
     module Beta
       module Organization
-        # This Bundle's instructions are managed in claude.ai and can't be changed through
-        # the API.
+        # This Bundle is managed in claude.ai and can't be changed through the API.
         class BetaBundleOnCallError < Anthropic::Errors::BadRequestError
           sig { returns(Symbol) }
           def error_code

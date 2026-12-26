@@ -538,6 +538,88 @@ class Anthropic::Test::AWSClientTest < Minitest::Test
     Thread.current.thread_variable_set(:mock_sleep, nil)
   end
 
+  # A client whose role credentials expire in an hour. The block stubs the answers to the requests that renew them.
+  def role_client
+    assumed = <<~XML
+      <AssumeRoleResponse xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
+        <AssumeRoleResult>
+          <Credentials>
+            <AccessKeyId>role-access</AccessKeyId>
+            <SecretAccessKey>role-secret</SecretAccessKey>
+            <SessionToken>role-token</SessionToken>
+            <Expiration>#{(Time.now + 3600).utc.iso8601}</Expiration>
+          </Credentials>
+        </AssumeRoleResult>
+      </AssumeRoleResponse>
+    XML
+    yield(stub_request(:post, "https://sts.example.com/").to_return(status: 200, body: assumed).then)
+    role = Aws::AssumeRoleCredentials.new(
+      client: Aws::STS::Client.new(
+        endpoint: "https://sts.example.com",
+        region: "us-east-1",
+        credentials: Aws::Credentials.new("my-aws-access", "my-aws-secret"),
+        retry_mode: "standard",
+        max_attempts: 1
+      ),
+      role_arn: "arn:aws:iam::123456789012:role/my-role",
+      role_session_name: "my-session"
+    )
+
+    with_shared_config(assume_role_credentials: role) do
+      Anthropic::AWSClient.new(
+        aws_profile: "my-profile",
+        aws_region: "us-east-1",
+        workspace_id: "ws-test-123",
+        max_retries: 0
+      )
+    end
+  end
+
+  def test_dropped_credentials_refresh_raises_connection_error
+    client = role_client { _1.to_raise(Errno::ECONNRESET).then.to_timeout }
+    Thread.current.thread_variable_set(:time_now, Time.now + 3600)
+
+    error = assert_raises(Anthropic::Errors::APIConnectionError) do
+      client.messages.create(max_tokens: 1024, messages: [{content: "Hello", role: :user}], model: :m)
+    end
+    assert_instance_of(Anthropic::Errors::APIConnectionError, error)
+    assert_kind_of(Seahorse::Client::NetworkingError, error.cause)
+
+    assert_raises(Anthropic::Errors::APITimeoutError) do
+      client.messages.create(max_tokens: 1024, messages: [{content: "Hello", role: :user}], model: :m)
+    end
+  ensure
+    Thread.current.thread_variable_set(:time_now, nil)
+  end
+
+  def test_refused_credentials_refresh_keeps_its_error
+    client = role_client { _1.to_return(status: 403) }
+    Thread.current.thread_variable_set(:time_now, Time.now + 3600)
+
+    assert_raises(Aws::STS::Errors::ServiceError) do
+      client.messages.create(max_tokens: 1024, messages: [{content: "Hello", role: :user}], model: :m)
+    end
+  ensure
+    Thread.current.thread_variable_set(:time_now, nil)
+  end
+
+  def test_unresolved_credentials_host_raises_connection_error
+    # The wording of the macOS resolver, which the AWS SDK raises as its own error for a wrong endpoint.
+    unresolved = SocketError.new(
+      "Failed to open TCP connection to sts.example.com:443 " \
+      "(getaddrinfo: nodename nor servname provided, or not known)"
+    )
+    client = role_client { _1.to_raise(unresolved) }
+    Thread.current.thread_variable_set(:time_now, Time.now + 3600)
+
+    error = assert_raises(Anthropic::Errors::APIConnectionError) do
+      client.messages.create(max_tokens: 1024, messages: [{content: "Hello", role: :user}], model: :m)
+    end
+    assert_kind_of(Aws::Errors::NoSuchEndpointError, error.cause)
+  ensure
+    Thread.current.thread_variable_set(:time_now, nil)
+  end
+
   # ---------------------------------------------------------------------------
   # skip_auth tests
   # ---------------------------------------------------------------------------
@@ -686,8 +768,13 @@ class Anthropic::Test::AWSClientTest < Minitest::Test
       err = assert_raises(NotImplementedError) do
         profiles.action_urls.create("uprof_test", action: {type: :enroll_end_user})
       end
-      assert_equal("User profile action URLs are not supported on the AWS gateway.", err.message)
+      assert_equal("This endpoint is not supported on the AWS gateway.", err.message)
     end
+
+    url = "https://aws-external-anthropic.us-east-1.api.aws/v1/user_profiles/uprof_test/action_urls"
+    stub_request(:post, url).to_return_json(status: 200, body: {})
+    client.request(method: :post, path: "v1/user_profiles/uprof_test/action_urls", body: {})
+    assert_requested(:post, url, times: 1)
   end
 
   # ---------------------------------------------------------------------------

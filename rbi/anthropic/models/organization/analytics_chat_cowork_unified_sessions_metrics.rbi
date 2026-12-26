@@ -35,29 +35,29 @@ module Anthropic
         attr_accessor :dispatch_turn_count
 
         # Same measure as `cowork_metrics.distinct_connectors_used_count`, for activity
-        # recorded while members had Chat and Cowork unified turned on. Approximate (HLL,
-        # typical error <2%) in date-range mode. Null on aggregated rows where a distinct
+        # recorded while members had Chat and Cowork unified turned on. Approximate
+        # (typical error <2%) in date-range mode. Null on aggregated rows where a distinct
         # count cannot be computed.
         sig { returns(T.nilable(Integer)) }
         attr_accessor :distinct_connectors_used_count
 
         # Same measure as `cowork_metrics.distinct_plugins_used_count`, for activity
-        # recorded while members had Chat and Cowork unified turned on. Approximate (HLL,
-        # typical error <2%) in date-range mode. Null on aggregated rows where a distinct
+        # recorded while members had Chat and Cowork unified turned on. Approximate
+        # (typical error <2%) in date-range mode. Null on aggregated rows where a distinct
         # count cannot be computed.
         sig { returns(T.nilable(Integer)) }
         attr_accessor :distinct_plugins_used_count
 
         # Same measure as `cowork_metrics.distinct_session_count`, for activity recorded
-        # while members had Chat and Cowork unified turned on. Approximate (HLL, typical
-        # error <2%) in date-range mode. Null on aggregated rows where a distinct count
-        # cannot be computed.
+        # while members had Chat and Cowork unified turned on. Approximate (typical error
+        # <2%) in date-range mode. Null on aggregated rows where a distinct count cannot
+        # be computed.
         sig { returns(T.nilable(Integer)) }
         attr_accessor :distinct_session_count
 
         # Same measure as `cowork_metrics.distinct_skills_used_count`, for activity
-        # recorded while members had Chat and Cowork unified turned on. Approximate (HLL,
-        # typical error <2%) in date-range mode. Null on aggregated rows where a distinct
+        # recorded while members had Chat and Cowork unified turned on. Approximate
+        # (typical error <2%) in date-range mode. Null on aggregated rows where a distinct
         # count cannot be computed.
         sig { returns(T.nilable(Integer)) }
         attr_accessor :distinct_skills_used_count
@@ -95,8 +95,8 @@ module Anthropic
         attr_accessor :plugins_used_count
 
         # Same measure as `cowork_metrics.sessions_with_file_edits_count`, for activity
-        # recorded while members had Chat and Cowork unified turned on. Approximate (HLL,
-        # typical error <2%) in date-range mode. Null on aggregated rows where a distinct
+        # recorded while members had Chat and Cowork unified turned on. Approximate
+        # (typical error <2%) in date-range mode. Null on aggregated rows where a distinct
         # count cannot be computed.
         sig { returns(T.nilable(Integer)) }
         attr_accessor :sessions_with_file_edits_count
@@ -150,23 +150,23 @@ module Anthropic
           # while members had Chat and Cowork unified turned on.
           dispatch_turn_count:,
           # Same measure as `cowork_metrics.distinct_connectors_used_count`, for activity
-          # recorded while members had Chat and Cowork unified turned on. Approximate (HLL,
-          # typical error <2%) in date-range mode. Null on aggregated rows where a distinct
+          # recorded while members had Chat and Cowork unified turned on. Approximate
+          # (typical error <2%) in date-range mode. Null on aggregated rows where a distinct
           # count cannot be computed.
           distinct_connectors_used_count:,
           # Same measure as `cowork_metrics.distinct_plugins_used_count`, for activity
-          # recorded while members had Chat and Cowork unified turned on. Approximate (HLL,
-          # typical error <2%) in date-range mode. Null on aggregated rows where a distinct
+          # recorded while members had Chat and Cowork unified turned on. Approximate
+          # (typical error <2%) in date-range mode. Null on aggregated rows where a distinct
           # count cannot be computed.
           distinct_plugins_used_count:,
           # Same measure as `cowork_metrics.distinct_session_count`, for activity recorded
-          # while members had Chat and Cowork unified turned on. Approximate (HLL, typical
-          # error <2%) in date-range mode. Null on aggregated rows where a distinct count
-          # cannot be computed.
+          # while members had Chat and Cowork unified turned on. Approximate (typical error
+          # <2%) in date-range mode. Null on aggregated rows where a distinct count cannot
+          # be computed.
           distinct_session_count:,
           # Same measure as `cowork_metrics.distinct_skills_used_count`, for activity
-          # recorded while members had Chat and Cowork unified turned on. Approximate (HLL,
-          # typical error <2%) in date-range mode. Null on aggregated rows where a distinct
+          # recorded while members had Chat and Cowork unified turned on. Approximate
+          # (typical error <2%) in date-range mode. Null on aggregated rows where a distinct
           # count cannot be computed.
           distinct_skills_used_count:,
           # Same measure as `cowork_metrics.edit_tool_count`, for activity recorded while
@@ -190,8 +190,8 @@ module Anthropic
           # members had Chat and Cowork unified turned on.
           plugins_used_count:,
           # Same measure as `cowork_metrics.sessions_with_file_edits_count`, for activity
-          # recorded while members had Chat and Cowork unified turned on. Approximate (HLL,
-          # typical error <2%) in date-range mode. Null on aggregated rows where a distinct
+          # recorded while members had Chat and Cowork unified turned on. Approximate
+          # (typical error <2%) in date-range mode. Null on aggregated rows where a distinct
           # count cannot be computed.
           sessions_with_file_edits_count:,
           # Same measure as `cowork_metrics.skills_used_count`, for activity recorded while

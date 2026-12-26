@@ -25,7 +25,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentAutoEvaluatedPermissionAsk}
           #   for more details.
           #
-          #   @param reason_code [String] The judgement's grounds in registry-bound terms, for client branching and audit
+          #   @param reason_code [String] The judgement's grounds in registry-bound terms, for client branching and audit…
           #
           #   @param type [Symbol, :ask]
         end

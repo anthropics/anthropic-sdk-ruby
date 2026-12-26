@@ -19,8 +19,8 @@ module Anthropic
 
               # @!attribute settings
               #   The whole settings document, a JSON object of Claude Code managed settings. It
-              #   replaces any stored document. At most 1 MiB as the server stores it, which can
-              #   be larger than the request body.
+              #   replaces any stored document. At most 1 MiB, measured as compact JSON with
+              #   non-ASCII characters written as Unicode escapes.
               #
               #   @return [Hash{Symbol=>Object}]
               required :settings, Anthropic::Internal::Type::HashOf[Anthropic::Internal::Type::Unknown]
@@ -39,9 +39,9 @@ module Anthropic
               #
               #   @param rbac_group_id [String] The RBAC Group's ID, prefixed `rbac_group_`.
               #
-              #   @param settings [Hash{Symbol=>Object}] The whole settings document, a JSON object of Claude Code managed settings. It r
+              #   @param settings [Hash{Symbol=>Object}] The whole settings document, a JSON object of Claude Code managed settings.
               #
-              #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+              #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
               #
               #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
             end

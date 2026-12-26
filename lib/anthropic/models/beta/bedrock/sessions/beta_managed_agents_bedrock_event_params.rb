@@ -16,7 +16,8 @@ module Anthropic
                     -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMessageEventParams }
 
             # Parameters for sending an interrupt to pause the agent.
-            variant :"user.interrupt", -> { Anthropic::Beta::Sessions::BetaManagedAgentsUserInterruptEventParams }
+            variant :"user.interrupt",
+                    -> { Anthropic::Beta::Sessions::BetaManagedAgentsUserInterruptEventParams }
 
             # Parameters for confirming or denying a tool execution request.
             variant :"user.tool_confirmation",
@@ -27,7 +28,8 @@ module Anthropic
                     -> { Anthropic::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEventParams }
 
             # Privileged context for the accompanying turn and all subsequent turns, appended to the session's system context as a `role: "system"` turn rather than replacing the top-level system prompt. At most one per request: it must be the final event and immediately follow the `user.message`, `user.tool_result`, or `user.custom_tool_result` it accompanies. Only supported on models that accept mid-conversation system messages.
-            variant :"system.message", -> { Anthropic::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams }
+            variant :"system.message",
+                    -> { Anthropic::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams }
 
             # Parameters for answering an `agent.mcp_elicitation` event. Your application must send it while signed in as the person who created the session. Signing in at the link does not complete a consent: after it, the browser returns to your application, and your application reports that return on a route that AWS defines, with the credentials of whoever is signed in to your application in that browser.
             #
@@ -37,7 +39,9 @@ module Anthropic
             #
             # A send-events request that holds this event can also hold other `user.mcp_elicitation_response` events and `user.interrupt` events, and fails with a 400 error if it holds any other type. Events apply in the order sent, so an `accept` followed by a `user.interrupt` that reaches the thread makes no tool call. If the service does not support MCP elicitation, a request that holds this event fails with a 400 error.
             variant :"user.mcp_elicitation_response",
-                    -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMCPElicitationResponseEventParams }
+                    -> {
+                      Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMCPElicitationResponseEventParams
+                    }
 
             module Type
               extend Anthropic::Internal::Type::Enum
@@ -69,21 +73,21 @@ module Anthropic
             #
             #   @option args [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextBlock, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockImageBlock, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockDocumentBlock>, Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsImageBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsDocumentBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSearchResultBlock>, Array<Anthropic::Models::Beta::BetaManagedAgentsSystemContentBlock>] :content Array of content blocks for the user message.
             #
-            #   @option args [String, nil] :session_thread_id If absent, interrupts every non-archived thread in a multiagent session (or the
+            #   @option args [String, nil] :session_thread_id If absent, interrupts every non-archived thread in a multiagent session (or the…
             #
             #   @option args [Symbol, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEventParams::Result] :result The confirmation result: 'allow' or 'deny'.
             #
-            #   @option args [String] :tool_use_id The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result corresp
+            #   @option args [String] :tool_use_id The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use`…
             #
-            #   @option args [String, nil] :deny_message Optional message providing context for a 'deny' decision. Only allowed when resu
+            #   @option args [String, nil] :deny_message Optional message providing context for a 'deny' decision.
             #
-            #   @option args [String] :custom_tool_use_id The id of the `agent.custom_tool_use` event this result corresponds to. It is al
+            #   @option args [String] :custom_tool_use_id The id of the `agent.custom_tool_use` event this result corresponds to.
             #
             #   @option args [Boolean, nil] :is_error Whether the tool execution resulted in an error.
             #
-            #   @option args [String] :mcp_elicitation_id The id of the `agent.mcp_elicitation` event to answer. 1-128 characters, startin
+            #   @option args [String] :mcp_elicitation_id The id of the `agent.mcp_elicitation` event to answer.
             #
-            #   @option args [Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationAccept, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationDecline, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationCancel] :response The answer, as an object with `type` set to `accept`, `decline` or `cancel`, for
+            #   @option args [Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationAccept, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationDecline, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationCancel] :response The answer, as an object with `type` set to `accept`, `decline` or `cancel`…
             #
             # @raise [ArgumentError]
             # @return [Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMessageEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserInterruptEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMCPElicitationResponseEventParams]

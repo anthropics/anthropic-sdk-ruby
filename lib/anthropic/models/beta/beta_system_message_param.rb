@@ -39,7 +39,7 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaSystemMessageParam} for more details.
         #
-        #   @param clear_at [Symbol, Anthropic::Models::Beta::BetaSystemMessageParam::ClearAt, nil] How long this system message's text stays in front of the model. `"never"` (the
+        #   @param clear_at [Symbol, Anthropic::Models::Beta::BetaSystemMessageParam::ClearAt, nil] How long this system message's text stays in front of the model.
         #
         #   @param content [String, Array<Anthropic::Models::Beta::BetaTextBlockParam, Anthropic::Models::Beta::BetaRequestToolAdditionBlock, Anthropic::Models::Beta::BetaRequestToolRemovalBlock>]
         #
@@ -87,7 +87,7 @@ module Anthropic
             # instead be a reference to a tool defined earlier in ``messages``, or a
             # ``tool_definition`` object that carries an inline tool definition in
             # ``definition`` (the same object a ``tools`` entry holds). An ``mcp_toolset``
-            # definition also requires the ``mcp-client-2026-09-15`` beta. The tool is
+            # definition also requires ``mcp-client-2026-09-15`` or a later MCP beta. The tool is
             # offered to the model from this point in the conversation onward.
             variant :tool_addition, -> { Anthropic::Beta::BetaRequestToolAdditionBlock }
 
@@ -148,9 +148,9 @@ module Anthropic
 
           # @type [Anthropic::Internal::Type::Converter]
           BlockArray =
-            Anthropic::Internal::Type::ArrayOf[union: -> {
-              Anthropic::Beta::BetaSystemMessageParam::Content::Block
-            }]
+            Anthropic::Internal::Type::ArrayOf[
+              union: -> { Anthropic::Beta::BetaSystemMessageParam::Content::Block }
+            ]
         end
       end
     end

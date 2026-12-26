@@ -29,8 +29,7 @@ module Anthropic
           optional :organization_id, String, nil?: true
 
           # @!attribute betas
-          #   This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this
-          #   header.
+          #   Optional header to specify the beta version(s) you want to use.
           #
           #   @return [Array<Symbol, String, Anthropic::Models::AnthropicBeta>, nil]
           optional :betas, -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::AnthropicBeta] }
@@ -41,9 +40,9 @@ module Anthropic
           #
           #   @param plugin_id [String] ID of the Plugin (prefixed `plugin_`).
           #
-          #   @param organization_id [String, nil] For a `read:org_audit` or `read:compliance_org_data` key created for all of a pa
+          #   @param organization_id [String, nil] For a `read:org_audit` or `read:compliance_org_data` key created for all of a…
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this hea
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
         end

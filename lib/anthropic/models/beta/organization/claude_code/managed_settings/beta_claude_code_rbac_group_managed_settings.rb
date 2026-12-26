@@ -30,11 +30,13 @@ module Anthropic
               #
               #   @return [Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupStatusActive, Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupStatusDeleted, Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupStatusUnknown]
               required :rbac_group_status,
-                       union: -> { Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupStatus }
+                       union: -> {
+                         Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupStatus
+                       }
 
               # @!attribute settings
-              #   The group's settings document, or `null` if the stored document is damaged and
-              #   can no longer be read. Replacing it fixes this.
+              #   The group's settings document, or `null` if it can no longer be read. Replacing
+              #   it fixes this.
               #
               #   @return [Hash{Symbol=>Object}, nil]
               required :settings,
@@ -64,11 +66,11 @@ module Anthropic
               #
               #   @param rbac_group_id [String] The RBAC Group's ID, prefixed `rbac_group_`.
               #
-              #   @param rbac_group_status [Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupStatusActive, Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupStatusDeleted, Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupStatusUnknown] Whether the group is still one of the organization's RBAC Groups. Its `type` is
+              #   @param rbac_group_status [Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupStatusActive, Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupStatusDeleted, Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupStatusUnknown] Whether the group is still one of the organization's RBAC Groups.
               #
-              #   @param settings [Hash{Symbol=>Object}, nil] The group's settings document, or `null` if the stored document is damaged and c
+              #   @param settings [Hash{Symbol=>Object}, nil] The group's settings document, or `null` if it can no longer be read.
               #
-              #   @param updated_at [Time] When this group's settings or its position in the order last changed, in RFC 333
+              #   @param updated_at [Time] When this group's settings or its position in the order last changed, in RFC…
               #
               #   @param type [Symbol, :claude_code_rbac_group_managed_settings] Always `claude_code_rbac_group_managed_settings`.
             end

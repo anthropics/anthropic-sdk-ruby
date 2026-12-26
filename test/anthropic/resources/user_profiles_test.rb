@@ -15,7 +15,9 @@ class Anthropic::Test::Resources::UserProfilesTest < Anthropic::Test::ResourceTe
         id: String,
         access_type: Anthropic::UserProfileAccessType,
         created_at: Time,
-        enforcement_actions: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::UserProfileEnforcementAction]),
+        enforcement_actions: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::UserProfileEnforcementAction
+        ]),
         enforcement_status: Anthropic::UserProfileEnforcementStatus,
         external_user_details: Anthropic::UserProfileExternalUserDetails,
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
@@ -39,7 +41,9 @@ class Anthropic::Test::Resources::UserProfilesTest < Anthropic::Test::ResourceTe
         id: String,
         access_type: Anthropic::UserProfileAccessType,
         created_at: Time,
-        enforcement_actions: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::UserProfileEnforcementAction]),
+        enforcement_actions: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::UserProfileEnforcementAction
+        ]),
         enforcement_status: Anthropic::UserProfileEnforcementStatus,
         external_user_details: Anthropic::UserProfileExternalUserDetails,
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
@@ -63,7 +67,9 @@ class Anthropic::Test::Resources::UserProfilesTest < Anthropic::Test::ResourceTe
         id: String,
         access_type: Anthropic::UserProfileAccessType,
         created_at: Time,
-        enforcement_actions: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::UserProfileEnforcementAction]),
+        enforcement_actions: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::UserProfileEnforcementAction
+        ]),
         enforcement_status: Anthropic::UserProfileEnforcementStatus,
         external_user_details: Anthropic::UserProfileExternalUserDetails,
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
@@ -94,7 +100,9 @@ class Anthropic::Test::Resources::UserProfilesTest < Anthropic::Test::ResourceTe
         id: String,
         access_type: Anthropic::UserProfileAccessType,
         created_at: Time,
-        enforcement_actions: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::UserProfileEnforcementAction]),
+        enforcement_actions: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::UserProfileEnforcementAction
+        ]),
         enforcement_status: Anthropic::UserProfileEnforcementStatus,
         external_user_details: Anthropic::UserProfileExternalUserDetails,
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
@@ -116,7 +124,8 @@ class Anthropic::Test::Resources::UserProfilesTest < Anthropic::Test::ResourceTe
     assert_pattern do
       response => {
         id: String,
-        type: Symbol
+        type: Symbol,
+        user_profile_id: String
       }
     end
   end

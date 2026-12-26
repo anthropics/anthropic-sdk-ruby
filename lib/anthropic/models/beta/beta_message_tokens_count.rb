@@ -10,9 +10,7 @@ module Anthropic
         #
         #   @return [Anthropic::Models::Beta::BetaCountTokensContextManagementResponse, nil]
         required :context_management,
-                 -> {
-                   Anthropic::Beta::BetaCountTokensContextManagementResponse
-                 },
+                 -> { Anthropic::Beta::BetaCountTokensContextManagementResponse },
                  nil?: true
 
         # @!attribute input_tokens
@@ -28,7 +26,7 @@ module Anthropic
         #
         #   @param context_management [Anthropic::Models::Beta::BetaCountTokensContextManagementResponse, nil] Information about context management applied to the message.
         #
-        #   @param input_tokens [Integer] The total number of tokens across the provided list of messages, system prompt,
+        #   @param input_tokens [Integer] The total number of tokens across the provided list of messages, system prompt…
       end
     end
 

@@ -24,7 +24,14 @@ module Anthropic
           sig { returns(T.nilable(String)) }
           attr_accessor :manifest_error
 
-          # A stable identifier for `manifest_error`; null when that is.
+          # A stable identifier for `manifest_error`; null when that is. For these codes,
+          # try the same request again later: `marketplace_host_rate_limited`,
+          # `marketplace_host_server_error`, `marketplace_host_timeout`,
+          # `marketplace_host_unreachable`, `marketplace_repo_access_denied`,
+          # `marketplace_validate_deadline_exceeded`, `marketplace_validate_network_error`.
+          # Any other code usually means something to fix, which `manifest_error` describes.
+          # More codes may be added. `marketplace_validate_deadline_exceeded` can recur when
+          # plugin sources outside the marketplace are too many or too large.
           sig { returns(T.nilable(String)) }
           attr_accessor :manifest_error_code
 
@@ -39,8 +46,8 @@ module Anthropic
           end
           attr_accessor :plugin_errors
 
-          # One entry per plugin that would synchronize with some of its contents left out,
-          # keyed by the plugin's name in marketplace.json.
+          # One entry per plugin that has warnings, keyed by the plugin's name in
+          # marketplace.json.
           sig do
             returns(
               T::Array[
@@ -99,13 +106,20 @@ module Anthropic
             # Set when nothing could be validated: the repository or archive could not be
             # read, or marketplace.json is missing, malformed or over a limit. Null otherwise.
             manifest_error:,
-            # A stable identifier for `manifest_error`; null when that is.
+            # A stable identifier for `manifest_error`; null when that is. For these codes,
+            # try the same request again later: `marketplace_host_rate_limited`,
+            # `marketplace_host_server_error`, `marketplace_host_timeout`,
+            # `marketplace_host_unreachable`, `marketplace_repo_access_denied`,
+            # `marketplace_validate_deadline_exceeded`, `marketplace_validate_network_error`.
+            # Any other code usually means something to fix, which `manifest_error` describes.
+            # More codes may be added. `marketplace_validate_deadline_exceeded` can recur when
+            # plugin sources outside the marketplace are too many or too large.
             manifest_error_code:,
             # One entry per plugin a synchronization would skip entirely, keyed by the
             # plugin's name in marketplace.json.
             plugin_errors:,
-            # One entry per plugin that would synchronize with some of its contents left out,
-            # keyed by the plugin's name in marketplace.json.
+            # One entry per plugin that has warnings, keyed by the plugin's name in
+            # marketplace.json.
             plugin_warnings:,
             # For a repository, the branch that was read by name: the one requested, or else
             # the branch a synchronization of this repository is set to read. Null when no

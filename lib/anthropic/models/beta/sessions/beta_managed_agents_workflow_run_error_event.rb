@@ -50,7 +50,7 @@ module Anthropic
           #
           #   @param processed_at [Time] Timestamp when this event was processed.
           #
-          #   @param workflow_run_id [String, nil] Identifier of the run that met the error, or `null` when the error kept a run fr
+          #   @param workflow_run_id [String, nil] Identifier of the run that met the error, or `null` when the error kept a run…
           #
           #   @param type [Symbol, :"workflow_run.error"]
         end

@@ -18,7 +18,7 @@ module Anthropic
         #   {Anthropic::Models::Organization::AnalyticsPluginClaudeCodeMetrics} for more
         #   details.
         #
-        #   @param distinct_session_plugin_used_count [Integer, nil] Number of distinct Claude Code sessions in which the plugin was invoked. Null on
+        #   @param distinct_session_plugin_used_count [Integer, nil] Number of distinct Claude Code sessions in which the plugin was invoked.
       end
     end
   end

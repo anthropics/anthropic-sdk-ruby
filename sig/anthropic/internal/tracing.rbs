@@ -45,14 +45,16 @@ module Anthropic
       GEN_AI_REQUEST_STREAM: "gen_ai.request.stream"
       GEN_AI_RESPONSE_ID: "gen_ai.response.id"
       GEN_AI_RESPONSE_MODEL: "gen_ai.response.model"
-      GEN_AI_USAGE_CACHE_WRITE_INPUT_TOKENS: "gen_ai.usage.cache_write.input_tokens"
-      GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS: "gen_ai.usage.cache_read.input_tokens"
-      ANTHROPIC_USAGE_CACHE_CREATION_EPHEMERAL_5M_INPUT_TOKENS: "anthropic.usage.cache_creation.ephemeral_5m_input_tokens"
-      ANTHROPIC_USAGE_CACHE_CREATION_EPHEMERAL_1H_INPUT_TOKENS: "anthropic.usage.cache_creation.ephemeral_1h_input_tokens"
       ANTHROPIC_RESPONSE_SERVICE_TIER: "anthropic.response.service_tier"
-      GEN_AI_USAGE_OUTPUT_TOKENS: "gen_ai.usage.output_tokens"
       GEN_AI_USAGE_REASONING_OUTPUT_TOKENS: "gen_ai.usage.reasoning.output_tokens"
       ANTHROPIC_MESSAGE_STOP_REASON: "anthropic.message.stop_reason"
+      ANTHROPIC_MESSAGE_STOP_DETAILS_CATEGORY: "anthropic.message.stop_details.category"
+      GEN_AI_USAGE_INPUT_TOKENS: "gen_ai.usage.input_tokens"
+      GEN_AI_USAGE_OUTPUT_TOKENS: "gen_ai.usage.output_tokens"
+      GEN_AI_USAGE_CACHE_READ_INPUT_TOKENS: "gen_ai.usage.cache_read.input_tokens"
+      GEN_AI_USAGE_CACHE_WRITE_INPUT_TOKENS: "gen_ai.usage.cache_write.input_tokens"
+      ANTHROPIC_USAGE_CACHE_CREATION_EPHEMERAL_5M_INPUT_TOKENS: "anthropic.usage.cache_creation.ephemeral_5m_input_tokens"
+      ANTHROPIC_USAGE_CACHE_CREATION_EPHEMERAL_1H_INPUT_TOKENS: "anthropic.usage.cache_creation.ephemeral_1h_input_tokens"
       ANTHROPIC_MESSAGE_COUNT_TOKENS_INPUT_TOKENS: "anthropic.message.count_tokens.input_tokens"
       ANTHROPIC_SESSION_ENVIRONMENT_ID: "anthropic.session.environment.id"
       GEN_AI_AGENT_NAME: "gen_ai.agent.name"
@@ -169,6 +171,34 @@ module Anthropic
         ORGANIZATION_RBAC_ROLES_RETRIEVE: "anthropic.organization.rbac_roles.retrieve"
         ORGANIZATION_RBAC_ROLES_LIST: "anthropic.organization.rbac_roles.list"
         ORGANIZATION_RBAC_ROLES_PERMISSIONS_LIST: "anthropic.organization.rbac_roles.permissions.list"
+        ORGANIZATION_PLUGINS_CREATE: "anthropic.organization.plugins.create"
+        ORGANIZATION_PLUGINS_RETRIEVE: "anthropic.organization.plugins.retrieve"
+        ORGANIZATION_PLUGINS_UPDATE: "anthropic.organization.plugins.update"
+        ORGANIZATION_PLUGINS_LIST: "anthropic.organization.plugins.list"
+        ORGANIZATION_PLUGINS_DELETE: "anthropic.organization.plugins.delete"
+        ORGANIZATION_PLUGINS_VERSIONS_CREATE: "anthropic.organization.plugins.versions.create"
+        ORGANIZATION_PLUGINS_VERSIONS_RETRIEVE: "anthropic.organization.plugins.versions.retrieve"
+        ORGANIZATION_PLUGINS_VERSIONS_LIST: "anthropic.organization.plugins.versions.list"
+        ORGANIZATION_PLUGINS_VERSIONS_DOWNLOAD: "anthropic.organization.plugins.versions.download"
+        ORGANIZATION_PLUGINS_INSTALLATION_SETTINGS_UPDATE: "anthropic.organization.plugins.installation_settings.update"
+        ORGANIZATION_PLUGINS_INSTALLATION_SETTINGS_LIST: "anthropic.organization.plugins.installation_settings.list"
+        ORGANIZATION_PLUGINS_INSTALLATION_SETTINGS_REMOVE: "anthropic.organization.plugins.installation_settings.remove"
+        ORGANIZATION_PLUGINS_SHARES_LIST: "anthropic.organization.plugins.shares.list"
+        ORGANIZATION_PLUGIN_MARKETPLACES_RETRIEVE: "anthropic.organization.plugin_marketplaces.retrieve"
+        ORGANIZATION_PLUGIN_MARKETPLACES_UPDATE: "anthropic.organization.plugin_marketplaces.update"
+        ORGANIZATION_PLUGIN_MARKETPLACES_LIST: "anthropic.organization.plugin_marketplaces.list"
+        ORGANIZATION_PLUGIN_MARKETPLACES_VALIDATE_ARCHIVE: "anthropic.organization.plugin_marketplaces.validate_archive"
+        ORGANIZATION_PLUGIN_MARKETPLACES_VALIDATE_REPOSITORY: "anthropic.organization.plugin_marketplaces.validate_repository"
+        ORGANIZATION_TELEMETRY_DESTINATIONS_CREATE: "anthropic.organization.telemetry_destinations.create"
+        ORGANIZATION_TELEMETRY_DESTINATIONS_RETRIEVE: "anthropic.organization.telemetry_destinations.retrieve"
+        ORGANIZATION_TELEMETRY_DESTINATIONS_UPDATE: "anthropic.organization.telemetry_destinations.update"
+        ORGANIZATION_TELEMETRY_DESTINATIONS_LIST: "anthropic.organization.telemetry_destinations.list"
+        ORGANIZATION_TELEMETRY_DESTINATIONS_DELETE: "anthropic.organization.telemetry_destinations.delete"
+        ORGANIZATION_TELEMETRY_DESTINATIONS_TEST: "anthropic.organization.telemetry_destinations.test"
+        ORGANIZATION_TELEMETRY_DESTINATIONS_WORKSPACES_LIST: "anthropic.organization.telemetry_destinations.workspaces.list"
+        ORGANIZATION_TELEMETRY_DESTINATIONS_WORKSPACES_ADD: "anthropic.organization.telemetry_destinations.workspaces.add"
+        ORGANIZATION_TELEMETRY_DESTINATIONS_WORKSPACES_REMOVE: "anthropic.organization.telemetry_destinations.workspaces.remove"
+        ORGANIZATION_ACADEMY_ENROLLMENTS_LIST: "anthropic.organization.academy.enrollments.list"
         AGENTS_CREATE: "anthropic.agents.create"
         AGENTS_RETRIEVE: "anthropic.agents.retrieve"
         AGENTS_UPDATE: "anthropic.agents.update"
@@ -247,6 +277,9 @@ module Anthropic
         MEMORY_STORES_MEMORY_VERSIONS_REDACT: "anthropic.memory_stores.memory_versions.redact"
         SKILLS_VERSIONS_DOWNLOAD: "anthropic.skills.versions.download"
         USER_PROFILES_CREATE_ENROLLMENT_URL: "anthropic.user_profiles.create_enrollment_url"
+        USER_PROFILES_ELIGIBILITY_LISTS_RETRIEVE: "anthropic.user_profiles.eligibility_lists.retrieve"
+        USER_PROFILES_ELIGIBILITY_LISTS_LIST: "anthropic.user_profiles.eligibility_lists.list"
+        USER_PROFILES_ELIGIBILITY_LISTS_DOWNLOAD: "anthropic.user_profiles.eligibility_lists.download"
         USER_PROFILES_PROVIDERS_GOOGLE_DATA_CONTROLS_RETRIEVE: "anthropic.user_profiles.providers.google.data_controls.retrieve"
         USER_PROFILES_PROVIDERS_GOOGLE_DATA_CONTROLS_UPDATE: "anthropic.user_profiles.providers.google.data_controls.update"
         DREAMS_CREATE: "anthropic.dreams.create"
@@ -278,6 +311,8 @@ module Anthropic
         ORGANIZATION_PROVIDERS_GOOGLE_PROJECTS_DATA_CONTROLS_RETRIEVE: "anthropic.organization.providers.google.projects.data_controls.retrieve"
         ORGANIZATION_PROVIDERS_GOOGLE_PROJECTS_DATA_CONTROLS_UPDATE: "anthropic.organization.providers.google.projects.data_controls.update"
         ORGANIZATION_USERS_SIGN_OUT: "anthropic.organization.users.sign_out"
+        ORGANIZATION_IP_ALLOWLIST_RETRIEVE: "anthropic.organization.ip_allowlist.retrieve"
+        ORGANIZATION_IP_ALLOWLIST_UPDATE: "anthropic.organization.ip_allowlist.update"
         ORGANIZATION_ANALYTICS_PROJECTS_LIST: "anthropic.organization.analytics.projects.list"
         ORGANIZATION_ANALYTICS_USAGE_LIST: "anthropic.organization.analytics.usage.list"
         ORGANIZATION_ANALYTICS_COST_LIST: "anthropic.organization.analytics.cost.list"
@@ -289,39 +324,30 @@ module Anthropic
         ORGANIZATION_SPEND_LIMITS_LIST: "anthropic.organization.spend_limits.list"
         ORGANIZATION_SPEND_LIMITS_DELETE: "anthropic.organization.spend_limits.delete"
         ORGANIZATION_SPEND_LIMITS_SET: "anthropic.organization.spend_limits.set"
-        ORGANIZATION_PLUGINS_CREATE: "anthropic.organization.plugins.create"
-        ORGANIZATION_PLUGINS_RETRIEVE: "anthropic.organization.plugins.retrieve"
-        ORGANIZATION_PLUGINS_UPDATE: "anthropic.organization.plugins.update"
-        ORGANIZATION_PLUGINS_LIST: "anthropic.organization.plugins.list"
-        ORGANIZATION_PLUGINS_DELETE: "anthropic.organization.plugins.delete"
-        ORGANIZATION_PLUGINS_VERSIONS_CREATE: "anthropic.organization.plugins.versions.create"
-        ORGANIZATION_PLUGINS_VERSIONS_RETRIEVE: "anthropic.organization.plugins.versions.retrieve"
-        ORGANIZATION_PLUGINS_VERSIONS_LIST: "anthropic.organization.plugins.versions.list"
-        ORGANIZATION_PLUGINS_VERSIONS_DOWNLOAD: "anthropic.organization.plugins.versions.download"
-        ORGANIZATION_PLUGINS_INSTALLATION_SETTINGS_LIST: "anthropic.organization.plugins.installation_settings.list"
-        ORGANIZATION_PLUGINS_INSTALLATION_SETTINGS_REMOVE: "anthropic.organization.plugins.installation_settings.remove"
-        ORGANIZATION_PLUGINS_INSTALLATION_SETTINGS_SET: "anthropic.organization.plugins.installation_settings.set"
-        ORGANIZATION_PLUGINS_SHARES_LIST: "anthropic.organization.plugins.shares.list"
-        ORGANIZATION_PLUGIN_MARKETPLACES_RETRIEVE: "anthropic.organization.plugin_marketplaces.retrieve"
-        ORGANIZATION_PLUGIN_MARKETPLACES_UPDATE: "anthropic.organization.plugin_marketplaces.update"
-        ORGANIZATION_PLUGIN_MARKETPLACES_LIST: "anthropic.organization.plugin_marketplaces.list"
-        ORGANIZATION_PLUGIN_MARKETPLACES_VALIDATE_ARCHIVE: "anthropic.organization.plugin_marketplaces.validate_archive"
-        ORGANIZATION_PLUGIN_MARKETPLACES_VALIDATE_REPOSITORY: "anthropic.organization.plugin_marketplaces.validate_repository"
-        ORGANIZATION_TELEMETRY_DESTINATIONS_CREATE: "anthropic.organization.telemetry_destinations.create"
-        ORGANIZATION_TELEMETRY_DESTINATIONS_RETRIEVE: "anthropic.organization.telemetry_destinations.retrieve"
-        ORGANIZATION_TELEMETRY_DESTINATIONS_UPDATE: "anthropic.organization.telemetry_destinations.update"
-        ORGANIZATION_TELEMETRY_DESTINATIONS_LIST: "anthropic.organization.telemetry_destinations.list"
-        ORGANIZATION_TELEMETRY_DESTINATIONS_DELETE: "anthropic.organization.telemetry_destinations.delete"
-        ORGANIZATION_TELEMETRY_DESTINATIONS_TEST: "anthropic.organization.telemetry_destinations.test"
-        ORGANIZATION_TELEMETRY_DESTINATIONS_WORKSPACES_LIST: "anthropic.organization.telemetry_destinations.workspaces.list"
-        ORGANIZATION_TELEMETRY_DESTINATIONS_WORKSPACES_ADD: "anthropic.organization.telemetry_destinations.workspaces.add"
-        ORGANIZATION_TELEMETRY_DESTINATIONS_WORKSPACES_REMOVE: "anthropic.organization.telemetry_destinations.workspaces.remove"
+        ORGANIZATION_CONNECTORS_RETRIEVE: "anthropic.organization.connectors.retrieve"
+        ORGANIZATION_CONNECTORS_LIST: "anthropic.organization.connectors.list"
+        ORGANIZATION_CONNECTORS_RBAC_ROLES_LIST: "anthropic.organization.connectors.rbac_roles.list"
+        ORGANIZATION_CONNECTOR_REQUESTS_RETRIEVE: "anthropic.organization.connector_requests.retrieve"
+        ORGANIZATION_CONNECTOR_REQUESTS_LIST: "anthropic.organization.connector_requests.list"
+        ORGANIZATION_CONNECTOR_REQUESTS_APPROVE: "anthropic.organization.connector_requests.approve"
+        ORGANIZATION_CONNECTOR_REQUESTS_DENY: "anthropic.organization.connector_requests.deny"
+        ORGANIZATION_CONNECTOR_REQUESTS_REQUESTERS_LIST: "anthropic.organization.connector_requests.requesters.list"
+        ORGANIZATION_CONNECTOR_REQUEST_BLOCKS_RETRIEVE: "anthropic.organization.connector_request_blocks.retrieve"
+        ORGANIZATION_CONNECTOR_REQUEST_BLOCKS_LIST: "anthropic.organization.connector_request_blocks.list"
+        ORGANIZATION_CONNECTOR_REQUEST_BLOCKS_DELETE: "anthropic.organization.connector_request_blocks.delete"
+        ORGANIZATION_CONNECTOR_REQUEST_BLOCKS_SET: "anthropic.organization.connector_request_blocks.set"
         ORGANIZATION_WEBHOOKS_CREATE: "anthropic.organization.webhooks.create"
         ORGANIZATION_WEBHOOKS_RETRIEVE: "anthropic.organization.webhooks.retrieve"
         ORGANIZATION_WEBHOOKS_UPDATE: "anthropic.organization.webhooks.update"
         ORGANIZATION_WEBHOOKS_LIST: "anthropic.organization.webhooks.list"
         ORGANIZATION_WEBHOOKS_DELETE: "anthropic.organization.webhooks.delete"
         ORGANIZATION_WEBHOOKS_REGENERATE_SIGNING_SECRET: "anthropic.organization.webhooks.regenerate_signing_secret"
+        ORGANIZATION_APPS_PROJECT_TAG_KEYS_RETRIEVE: "anthropic.organization.apps.project_tag_keys.retrieve"
+        ORGANIZATION_APPS_PROJECT_TAG_KEYS_LIST: "anthropic.organization.apps.project_tag_keys.list"
+        ORGANIZATION_APPS_PROJECT_TAG_KEYS_VALUES_CREATE: "anthropic.organization.apps.project_tag_keys.values.create"
+        ORGANIZATION_APPS_PROJECT_TAG_KEYS_VALUES_LIST: "anthropic.organization.apps.project_tag_keys.values.list"
+        ORGANIZATION_APPS_PROJECTS_TAGS_RETRIEVE: "anthropic.organization.apps.projects.tags.retrieve"
+        ORGANIZATION_APPS_PROJECTS_TAGS_UPDATE: "anthropic.organization.apps.projects.tags.update"
         ORGANIZATION_CLAUDE_CODE_MANAGED_SETTINGS_CONFIGURATION_RETRIEVE: "anthropic.organization.claude_code.managed_settings.configuration.retrieve"
         ORGANIZATION_CLAUDE_CODE_MANAGED_SETTINGS_CONFIGURATION_UPDATE: "anthropic.organization.claude_code.managed_settings.configuration.update"
         ORGANIZATION_CLAUDE_CODE_MANAGED_SETTINGS_RBAC_GROUPS_RETRIEVE: "anthropic.organization.claude_code.managed_settings.rbac_groups.retrieve"
@@ -338,9 +364,24 @@ module Anthropic
         ORGANIZATION_CLAUDE_TAG_SLACK_WORKSPACES_RETRIEVE: "anthropic.organization.claude_tag.slack_workspaces.retrieve"
         ORGANIZATION_CLAUDE_TAG_SLACK_WORKSPACES_UPDATE: "anthropic.organization.claude_tag.slack_workspaces.update"
         ORGANIZATION_CLAUDE_TAG_SLACK_WORKSPACES_LIST: "anthropic.organization.claude_tag.slack_workspaces.list"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_CREATE: "anthropic.organization.claude_tag.bundles.create"
         ORGANIZATION_CLAUDE_TAG_BUNDLES_RETRIEVE: "anthropic.organization.claude_tag.bundles.retrieve"
         ORGANIZATION_CLAUDE_TAG_BUNDLES_UPDATE: "anthropic.organization.claude_tag.bundles.update"
         ORGANIZATION_CLAUDE_TAG_BUNDLES_LIST: "anthropic.organization.claude_tag.bundles.list"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_PLUGINS_RETRIEVE: "anthropic.organization.claude_tag.bundles.plugins.retrieve"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_PLUGINS_UPDATE: "anthropic.organization.claude_tag.bundles.plugins.update"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_REPOSITORIES_RETRIEVE: "anthropic.organization.claude_tag.bundles.repositories.retrieve"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_REPOSITORIES_UPDATE: "anthropic.organization.claude_tag.bundles.repositories.update"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_CREDENTIALS_CREATE: "anthropic.organization.claude_tag.bundles.credentials.create"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_CREDENTIALS_RETRIEVE: "anthropic.organization.claude_tag.bundles.credentials.retrieve"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_CREDENTIALS_UPDATE: "anthropic.organization.claude_tag.bundles.credentials.update"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_CREDENTIALS_LIST: "anthropic.organization.claude_tag.bundles.credentials.list"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_CREDENTIALS_DELETE: "anthropic.organization.claude_tag.bundles.credentials.delete"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_DOMAINS_CREATE: "anthropic.organization.claude_tag.bundles.domains.create"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_DOMAINS_RETRIEVE: "anthropic.organization.claude_tag.bundles.domains.retrieve"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_DOMAINS_UPDATE: "anthropic.organization.claude_tag.bundles.domains.update"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_DOMAINS_LIST: "anthropic.organization.claude_tag.bundles.domains.list"
+        ORGANIZATION_CLAUDE_TAG_BUNDLES_DOMAINS_DELETE: "anthropic.organization.claude_tag.bundles.domains.delete"
         ORGANIZATION_CLAUDE_TAG_BUNDLES_TARGETS_CREATE: "anthropic.organization.claude_tag.bundles.targets.create"
         ORGANIZATION_CLAUDE_TAG_BUNDLES_TARGETS_RETRIEVE: "anthropic.organization.claude_tag.bundles.targets.retrieve"
         ORGANIZATION_CLAUDE_TAG_BUNDLES_TARGETS_LIST: "anthropic.organization.claude_tag.bundles.targets.list"
@@ -384,7 +425,7 @@ module Anthropic
 
       interface _Recorder
         def start_attributes: (
-          Anthropic::Internal::Transport::BaseClient client,
+          Internal::Transport::BaseClient client,
           ::Hash[Symbol, top] req
         ) -> ::Hash[String, top]?
 
@@ -421,13 +462,13 @@ module Anthropic
       ) -> void
 
       def self.api_call_span_attributes: (
-        Anthropic::Internal::Transport::BaseClient client,
+        Internal::Transport::BaseClient client,
         ::Hash[Symbol, top] req
       ) -> ::Hash[String, top]
 
       def self.record_send: (
         top span,
-        Anthropic::Internal::Transport::BaseClient client,
+        Internal::Transport::BaseClient client,
         ::Hash[Symbol, top] request,
         URI::Generic url
       ) -> void
@@ -435,7 +476,7 @@ module Anthropic
       def self.set_response_attributes: (
         top span,
         String? span_name,
-        Anthropic::Internal::Type::BaseModel | ::Hash[Symbol, top] response
+        Internal::Type::BaseModel | ::Hash[Symbol, top] response
       ) -> void
 
       def self.inject: (top span) -> ::Hash[String, String]
@@ -446,9 +487,9 @@ module Anthropic
 
       def self.end_api_call_span_when_stream_ends: (
         top span,
-        Anthropic::Internal::Type::BaseStream[bot, top] stream,
+        Internal::Type::BaseStream[bot, top] stream,
         ::Hash[Symbol, top] result
-      ) -> Anthropic::Internal::Type::BaseStream[bot, top]
+      ) -> Internal::Type::BaseStream[bot, top]
 
       def self.set_error_status: (top span, Exception error) -> void
 
@@ -492,16 +533,22 @@ module Anthropic
       private def self.recording: (String? span_name) { -> top } -> top
 
       private def self.url_attributes: (
-        Anthropic::Internal::Transport::BaseClient client,
+        Internal::Transport::BaseClient client,
         URI::Generic url,
         ::Array[String] query_names,
         ::Array[String] content_names
       ) -> ::Hash[String, String]
 
       private def self.request_attributes: (
-        Anthropic::Internal::Transport::BaseClient client,
+        Internal::Transport::BaseClient client,
         ::Hash[Symbol, top] req
       ) -> ::Hash[String, top]
+
+      private def self.set_response_sums: (
+        top span,
+        ::Hash[Symbol, top] sums,
+        Anthropic::Internal::Type::BaseModel | ::Hash[Symbol, top] response
+      ) -> void
 
       private def self.dig: (top data, ::Array[Symbol] path) -> top
 

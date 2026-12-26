@@ -1,0 +1,13 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        class BetaRepositoryLimitExceededError < Anthropic::Errors::BadRequestError
+          def error_code: -> :repository_limit_exceeded
+
+          def details: -> Anthropic::Beta::Organization::BetaRepositoryLimitExceededErrorDetails
+        end
+      end
+    end
+  end
+end

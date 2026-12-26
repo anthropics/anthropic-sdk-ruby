@@ -72,17 +72,17 @@ module Anthropic
         #
         #   @param config [Anthropic::Models::Beta::BetaCloudConfigParams, Anthropic::Models::Beta::BetaSelfHostedConfigParams, nil] Updated environment configuration
         #
-        #   @param description [String, nil] Updated description of the environment. Omit to preserve; null clears to null; a
+        #   @param description [String, nil] Updated description of the environment.
         #
-        #   @param metadata [Hash{Symbol=>String, nil}] User-provided metadata key-value pairs. Set a value to null or empty string to d
+        #   @param metadata [Hash{Symbol=>String, nil}] User-provided metadata key-value pairs.
         #
         #   @param name [String, nil] Updated name for the environment
         #
-        #   @param scope [Symbol, Anthropic::Models::Beta::EnvironmentUpdateParams::Scope, nil] The visibility scope for this environment. 'organization' makes the environment
+        #   @param scope [Symbol, Anthropic::Models::Beta::EnvironmentUpdateParams::Scope, nil] The visibility scope for this environment.
         #
         #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
         #
-        #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        #   @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
 
@@ -126,7 +126,7 @@ module Anthropic
           #
           #   @option args [Anthropic::Models::Beta::BetaUnrestrictedNetwork, Anthropic::Models::Beta::BetaLimitedNetworkParams, nil] :networking Network configuration policy. Omit on update to preserve the existing value.
           #
-          #   @option args [Anthropic::Models::Beta::BetaPackagesParams, nil] :packages Package manager configuration. Under `limited` networking, requires
+          #   @option args [Anthropic::Models::Beta::BetaPackagesParams, nil] :packages Package manager configuration.
           #
           # @raise [ArgumentError]
           # @return [Anthropic::Models::Beta::BetaCloudConfigParams, Anthropic::Models::Beta::BetaSelfHostedConfigParams]

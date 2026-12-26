@@ -83,7 +83,7 @@ module Anthropic
             #
             #   @param id [String] Unique identifier for this thread.
             #
-            #   @param agent [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionThreadAgent] Resolved agent definition for this thread. Snapshot of the agent at thread creat
+            #   @param agent [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionThreadAgent] Resolved agent definition for this thread.
             #
             #   @param archived_at [Time, nil] When the thread was archived. Null if not archived.
             #

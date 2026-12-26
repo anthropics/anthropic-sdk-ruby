@@ -1,0 +1,21 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_api_key_type =
+          :legacy_admin | :legacy_workspace | :service_account | :user
+
+        module BetaAPIKeyType
+          extend Anthropic::Internal::Type::Enum
+
+          LEGACY_ADMIN: :legacy_admin
+          LEGACY_WORKSPACE: :legacy_workspace
+          SERVICE_ACCOUNT: :service_account
+          USER: :user
+
+          def self?.values: -> ::Array[Anthropic::Models::Beta::Organization::beta_api_key_type]
+        end
+      end
+    end
+  end
+end

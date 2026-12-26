@@ -82,9 +82,9 @@ module Anthropic
         #
         #   @param downloadable [Boolean] Whether the file can be downloaded.
         #
-        #   @param expires_at [Time, nil] RFC 3339 datetime string representing when the file will expire and become unava
+        #   @param expires_at [Time, nil] RFC 3339 datetime string representing when the file will expire and become…
         #
-        #   @param scope [Anthropic::Models::Beta::BetaFileScope, nil] The scope of this file, indicating the context in which it was created (e.g., a
+        #   @param scope [Anthropic::Models::Beta::BetaFileScope, nil] The scope of this file, indicating the context in which it was created (e.g., a…
         #
         #   @param type [Symbol, :file] Object type.
       end

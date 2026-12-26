@@ -24,7 +24,8 @@ module Anthropic
           #   Office product.
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaAnalyticsConnectorOfficeProductMetrics]
-          required :powerpoint, -> { Anthropic::Beta::Organization::BetaAnalyticsConnectorOfficeProductMetrics }
+          required :powerpoint,
+                   -> { Anthropic::Beta::Organization::BetaAnalyticsConnectorOfficeProductMetrics }
 
           # @!attribute word
           #   Office Agent activity metrics for a single connector on a given day within one
@@ -41,13 +42,13 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaAnalyticsConnectorOfficeMetrics} for
           #   more details.
           #
-          #   @param excel [Anthropic::Models::Beta::Organization::BetaAnalyticsConnectorOfficeProductMetrics] Office Agent activity metrics for a single connector on a given day within one O
+          #   @param excel [Anthropic::Models::Beta::Organization::BetaAnalyticsConnectorOfficeProductMetrics] Office Agent activity metrics for a single connector on a given day within one…
           #
-          #   @param outlook [Anthropic::Models::Beta::Organization::BetaAnalyticsConnectorOfficeProductMetrics] Office Agent activity metrics for a single connector on a given day within one O
+          #   @param outlook [Anthropic::Models::Beta::Organization::BetaAnalyticsConnectorOfficeProductMetrics] Office Agent activity metrics for a single connector on a given day within one…
           #
-          #   @param powerpoint [Anthropic::Models::Beta::Organization::BetaAnalyticsConnectorOfficeProductMetrics] Office Agent activity metrics for a single connector on a given day within one O
+          #   @param powerpoint [Anthropic::Models::Beta::Organization::BetaAnalyticsConnectorOfficeProductMetrics] Office Agent activity metrics for a single connector on a given day within one…
           #
-          #   @param word [Anthropic::Models::Beta::Organization::BetaAnalyticsConnectorOfficeProductMetrics] Office Agent activity metrics for a single connector on a given day within one O
+          #   @param word [Anthropic::Models::Beta::Organization::BetaAnalyticsConnectorOfficeProductMetrics] Office Agent activity metrics for a single connector on a given day within one…
         end
       end
     end

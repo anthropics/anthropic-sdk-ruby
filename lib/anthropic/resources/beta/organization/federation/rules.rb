@@ -37,23 +37,23 @@ module Anthropic
             #
             # @param issuer_id [String] Body param: Tagged ID of the federation issuer.
             #
-            # @param match [Anthropic::Models::Beta::Organization::Federation::BetaFederationRuleMatch] Body param: Conditions the verified JWT must satisfy for this rule to apply. At
+            # @param match [Anthropic::Models::Beta::Organization::Federation::BetaFederationRuleMatch] Body param: Conditions the verified JWT must satisfy for this rule to apply.
             #
-            # @param name [String] Body param: Slug identifier (lowercase, digits, hyphens). Unique within the orga
+            # @param name [String] Body param: Slug identifier (lowercase, digits, hyphens).
             #
-            # @param oauth_scope [String] Body param: Space-separated OAuth scopes. OAuth callers may only set
+            # @param oauth_scope [String] Body param: Space-separated OAuth scopes.
             #
-            # @param target [Anthropic::Models::Beta::Organization::Federation::BetaServiceAccountTarget] Body param: Identity that tokens minted via this rule act as. Currently always a
+            # @param target [Anthropic::Models::Beta::Organization::Federation::BetaServiceAccountTarget] Body param: Identity that tokens minted via this rule act as.
             #
-            # @param applies_to_all_workspaces [Boolean] Body param: When true, enable this rule for every workspace in the org (includin
+            # @param applies_to_all_workspaces [Boolean] Body param: When true, enable this rule for every workspace in the org…
             #
             # @param attributes [Hash{Symbol=>String}, nil] Body param: CEL expressions `{name: expr}` extracting named values from claims.
             #
             # @param description [String, nil] Body param: Optional free-text description.
             #
-            # @param token_lifetime_seconds [Integer] Body param: Lifetime in seconds for access tokens minted via this rule (60-86400
+            # @param token_lifetime_seconds [Integer] Body param: Lifetime in seconds for access tokens minted via this rule…
             #
-            # @param workspace_id [String, nil] Body param: Tagged ID of the workspace to enable this rule for. Required unless
+            # @param workspace_id [String, nil] Body param: Tagged ID of the workspace to enable this rule for.
             #
             # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
             #
@@ -65,7 +65,8 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Organization::Federation::RuleCreateParams
             def create(params)
-              parsed, options = Anthropic::Beta::Organization::Federation::RuleCreateParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::Federation::RuleCreateParams.dump_request(params)
               header_params = {betas: "anthropic-beta"}
               @client.request(
                 qualifiers: {beta: "true"},
@@ -100,7 +101,11 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Organization::Federation::RuleRetrieveParams
             def retrieve(federation_rule_id, params = {})
-              parsed, options = Anthropic::Beta::Organization::Federation::RuleRetrieveParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::Federation::RuleRetrieveParams.dump_request(
+                  params,
+                  :federation_rule_id
+                )
               @client.request(
                 qualifiers: {beta: "true"},
                 span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_FEDERATION_RULES_RETRIEVE,
@@ -144,23 +149,23 @@ module Anthropic
             #
             # @param federation_rule_id [String] Path param: ID of the federation rule to update.
             #
-            # @param applies_to_all_workspaces [Boolean, nil] Body param: When true, enables this rule for every workspace in the org (includi
+            # @param applies_to_all_workspaces [Boolean, nil] Body param: When true, enables this rule for every workspace in the org…
             #
-            # @param attributes [Hash{Symbol=>String}, nil] Body param: Replaces the CEL expressions `{name: expr}` extracting named values
+            # @param attributes [Hash{Symbol=>String}, nil] Body param: Replaces the CEL expressions `{name: expr}` extracting named values…
             #
-            # @param description [String, nil] Body param: Replaces the description. Omit to leave unchanged; send `null` to cl
+            # @param description [String, nil] Body param: Replaces the description.
             #
-            # @param match [Anthropic::Models::Beta::Organization::Federation::BetaFederationRuleMatch, nil] Body param: Replaces the entire match object. All populated matcher fields must
+            # @param match [Anthropic::Models::Beta::Organization::Federation::BetaFederationRuleMatch, nil] Body param: Replaces the entire match object.
             #
-            # @param name [String, nil] Body param: Replaces the slug identifier (lowercase, digits, hyphens). Unique wi
+            # @param name [String, nil] Body param: Replaces the slug identifier (lowercase, digits, hyphens).
             #
             # @param oauth_scope [String, nil] Body param: Replaces the space-separated OAuth scopes granted on minted tokens.
             #
-            # @param target [Anthropic::Models::Beta::Organization::Federation::BetaServiceAccountTarget, nil] Body param: Replaces the entire target object. Currently always a
+            # @param target [Anthropic::Models::Beta::Organization::Federation::BetaServiceAccountTarget, nil] Body param: Replaces the entire target object.
             #
-            # @param token_lifetime_seconds [Integer, nil] Body param: Replaces the lifetime in seconds for access tokens minted via this r
+            # @param token_lifetime_seconds [Integer, nil] Body param: Replaces the lifetime in seconds for access tokens minted via this…
             #
-            # @param workspace_id [String, nil] Body param: Replaces the existing single workspace enablement (the previous one
+            # @param workspace_id [String, nil] Body param: Replaces the existing single workspace enablement (the previous one…
             #
             # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
             #
@@ -172,7 +177,11 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Organization::Federation::RuleUpdateParams
             def update(federation_rule_id, params = {})
-              parsed, options = Anthropic::Beta::Organization::Federation::RuleUpdateParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::Federation::RuleUpdateParams.dump_request(
+                  params,
+                  :federation_rule_id
+                )
               header_params = {betas: "anthropic-beta"}
               @client.request(
                 qualifiers: {beta: "true"},
@@ -262,7 +271,11 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Organization::Federation::RuleArchiveParams
             def archive(federation_rule_id, params = {})
-              parsed, options = Anthropic::Beta::Organization::Federation::RuleArchiveParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::Federation::RuleArchiveParams.dump_request(
+                  params,
+                  :federation_rule_id
+                )
               @client.request(
                 qualifiers: {beta: "true"},
                 span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_FEDERATION_RULES_ARCHIVE,
@@ -281,7 +294,8 @@ module Anthropic
             # @param client [Anthropic::Client]
             def initialize(client:)
               @client = client
-              @workspaces = Anthropic::Resources::Beta::Organization::Federation::Rules::Workspaces.new(client: client)
+              @workspaces =
+                Anthropic::Resources::Beta::Organization::Federation::Rules::Workspaces.new(client: client)
             end
           end
         end

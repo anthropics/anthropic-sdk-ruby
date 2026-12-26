@@ -1,0 +1,62 @@
+module Anthropic
+  module Models
+    module Organization
+      type plugin_marketplace_validation_report =
+        {
+          commit_sha: String?,
+          manifest_error: String?,
+          manifest_error_code: String?,
+          plugin_errors: ::Array[Anthropic::Organization::PluginMarketplaceValidationPluginErrorObject],
+          plugin_warnings: ::Array[Anthropic::Organization::PluginMarketplaceValidationPluginWarnings],
+          ref: String?,
+          total_plugin_count: Integer,
+          type: :plugin_marketplace_validation_report,
+          valid: bool
+        }
+
+      class PluginMarketplaceValidationReport < Anthropic::Internal::Type::BaseModel
+        attr_accessor commit_sha: String?
+
+        attr_accessor manifest_error: String?
+
+        attr_accessor manifest_error_code: String?
+
+        attr_accessor plugin_errors: ::Array[Anthropic::Organization::PluginMarketplaceValidationPluginErrorObject]
+
+        attr_accessor plugin_warnings: ::Array[Anthropic::Organization::PluginMarketplaceValidationPluginWarnings]
+
+        attr_accessor ref: String?
+
+        attr_accessor total_plugin_count: Integer
+
+        attr_accessor type: :plugin_marketplace_validation_report
+
+        attr_accessor valid: bool
+
+        def initialize: (
+          commit_sha: String?,
+          manifest_error: String?,
+          manifest_error_code: String?,
+          plugin_errors: ::Array[Anthropic::Organization::PluginMarketplaceValidationPluginErrorObject],
+          plugin_warnings: ::Array[Anthropic::Organization::PluginMarketplaceValidationPluginWarnings],
+          ref: String?,
+          total_plugin_count: Integer,
+          valid: bool,
+          ?type: :plugin_marketplace_validation_report
+        ) -> void
+
+        def to_hash: -> {
+          commit_sha: String?,
+          manifest_error: String?,
+          manifest_error_code: String?,
+          plugin_errors: ::Array[Anthropic::Organization::PluginMarketplaceValidationPluginErrorObject],
+          plugin_warnings: ::Array[Anthropic::Organization::PluginMarketplaceValidationPluginWarnings],
+          ref: String?,
+          total_plugin_count: Integer,
+          type: :plugin_marketplace_validation_report,
+          valid: bool
+        }
+      end
+    end
+  end
+end

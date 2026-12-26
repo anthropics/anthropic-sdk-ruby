@@ -44,7 +44,8 @@ module Anthropic
               Anthropic::Beta::BetaAdvisorTool20260301,
               Anthropic::Beta::BetaToolSearchToolBm25_20251119,
               Anthropic::Beta::BetaToolSearchToolRegex20251119,
-              Anthropic::Beta::BetaMCPToolset
+              Anthropic::Beta::BetaMCPToolset,
+              Anthropic::Beta::BetaWaitTool20261101
             )
           )
         end
@@ -54,8 +55,8 @@ module Anthropic
         attr_accessor :type
 
         # A tool defined by value: `definition` is a `tools` entry (any kind `tools`
-        # accepts, an MCP toolset included). An `mcp_toolset` given here also requires the
-        # `mcp-client-2026-09-15` beta.
+        # accepts, an MCP toolset included). An `mcp_toolset` given here also requires
+        # `mcp-client-2026-09-15` or a later MCP beta.
         sig do
           params(
             definition:
@@ -87,7 +88,8 @@ module Anthropic
                 Anthropic::Beta::BetaAdvisorTool20260301::OrHash,
                 Anthropic::Beta::BetaToolSearchToolBm25_20251119::OrHash,
                 Anthropic::Beta::BetaToolSearchToolRegex20251119::OrHash,
-                Anthropic::Beta::BetaMCPToolset::OrHash
+                Anthropic::Beta::BetaMCPToolset::OrHash,
+                Anthropic::Beta::BetaWaitTool20261101::OrHash
               ),
             type: Symbol
           ).returns(T.attached_class)
@@ -127,7 +129,8 @@ module Anthropic
                   Anthropic::Beta::BetaAdvisorTool20260301,
                   Anthropic::Beta::BetaToolSearchToolBm25_20251119,
                   Anthropic::Beta::BetaToolSearchToolRegex20251119,
-                  Anthropic::Beta::BetaMCPToolset
+                  Anthropic::Beta::BetaMCPToolset,
+                  Anthropic::Beta::BetaWaitTool20261101
                 ),
               type: Symbol
             }

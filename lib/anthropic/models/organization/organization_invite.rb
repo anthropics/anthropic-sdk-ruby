@@ -76,7 +76,7 @@ module Anthropic
         #
         #   @param invited_at [Time] RFC 3339 datetime string indicating when the Invite was created.
         #
-        #   @param rbac_group_ids [Array<String>] RBAC group IDs recorded on the Invite (Claude Enterprise organizations), to be a
+        #   @param rbac_group_ids [Array<String>] RBAC group IDs recorded on the Invite (Claude Enterprise organizations), to be…
         #
         #   @param role [Symbol, Anthropic::Models::OrganizationRole] Organization role of the User.
         #

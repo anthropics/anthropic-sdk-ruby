@@ -1,0 +1,13 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        class BetaDomainAlreadyExistsError < Anthropic::Errors::ConflictError
+          def error_code: -> :domain_already_exists
+
+          def details: -> Anthropic::Beta::Organization::BetaDomainAlreadyExistsErrorDetails
+        end
+      end
+    end
+  end
+end

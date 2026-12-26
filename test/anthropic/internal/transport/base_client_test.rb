@@ -8,6 +8,13 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
   extend Minitest::Serial
   include WebMock::API
 
+  APIRequest = Anthropic::APIRequest
+  APIResponse = Anthropic::APIResponse
+  Client = Anthropic::Client
+  Errors = Anthropic::Errors
+  Middleware = Anthropic::Middleware
+  RetryControl = Anthropic::Internal::Transport::RetryControl
+
   URL = %r{\Ahttp://localhost/things}
 
   def before_all
@@ -36,11 +43,15 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
     super
   end
 
-  def client(klass = Anthropic::Client, **opts)
-    klass.new(base_url: "http://localhost", api_key: "my-anthropic-api-key", **opts)
+  def client(klass = Client, **opts)
+    klass.new(
+      base_url: "http://localhost",
+      api_key: "my-anthropic-api-key",
+      **opts
+    )
   end
 
-  def client_class(&blk) = Class.new(Anthropic::Client, &blk)
+  def client_class(&blk) = Class.new(Client, &blk)
 
   def post(client, **options)
     client.request(method: :post, path: "things", body: {name: "a", tags: ["b"]}, options: options)
@@ -87,11 +98,11 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
 
     post(client(middleware: middleware))
 
-    assert_kind_of(Anthropic::APIRequest, middleware.request)
+    assert_kind_of(APIRequest, middleware.request)
   end
 
   def test_middleware_without_call
-    middleware = Class.new { include Anthropic::Middleware }.new
+    middleware = Class.new { include Middleware }.new
 
     assert_raises(NotImplementedError) { post(client(middleware: middleware)) }
   end
@@ -223,7 +234,7 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
   end
 
   def test_retryable_error_is_retried
-    [Anthropic::Errors::RetryableError.new, wrapped_retryable_error].each do |error|
+    [Errors::RetryableError.new, wrapped_retryable_error].each do |error|
       stub_statuses(200)
       calls = 0
       middleware = lambda do |req, nxt|
@@ -276,6 +287,45 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
     assert_equal([30.0], Thread.current.thread_variable_get(:mock_sleep))
   end
 
+  def test_request_that_a_middleware_sends_is_retried_without_starting_the_call_over
+    stub_statuses(200).then.to_timeout
+    middleware = lambda do |req, nxt|
+      nxt.call(req)
+      RetryControl.of(req).send_with_retries(req.with(body: {name: "b"}), nxt)
+    end
+
+    assert_raises(Anthropic::Errors::APITimeoutError) do
+      post(client(middleware: middleware, max_retries: 2))
+    end
+    assert_equal(%w[a b b b], @sent.map { JSON.parse(_1.body).fetch("name") })
+  end
+
+  def test_redirect_of_a_request_from_a_middleware_is_not_followed
+    stub_statuses(200).then.to_return(status: 307, headers: {"location" => "http://example.com/things"})
+    middleware = lambda do |req, nxt|
+      nxt.call(req)
+      RetryControl.of(req).send_with_retries(req, nxt)
+    end
+
+    assert_raises(Anthropic::Errors::APIConnectionError) { post(client(middleware: middleware)) }
+    assert_equal(%w[localhost localhost], @sent.map { _1.uri.host })
+  end
+
+  def test_middleware_can_stop_retries
+    stub_statuses(503)
+    fail_after = ->(_res) { raise Anthropic::Errors::RetryableError }
+    [:itself.to_proc, fail_after].each do |finish|
+      middleware = lambda do |req, nxt|
+        RetryControl.of(req).stop_retries
+        finish.call(nxt.call(req))
+      end
+
+      assert_raises(Anthropic::Errors::Error) { post(client(middleware: middleware)) }
+      assert_equal(1, @sent.length)
+      @sent.clear
+    end
+  end
+
   def test_middleware_can_answer_without_a_request
     middleware = lambda do |req, _nxt|
       Anthropic::APIResponse.new(
@@ -300,7 +350,7 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
     stub_request(:post, "http://localhost/elsewhere").to_return_json(status: 200, body: {id: "elsewhere"})
     middleware = lambda do |req, nxt|
       next nxt.call(req) if req.url.path == "/elsewhere"
-      Anthropic::APIResponse.new(status: 307, headers: {"location" => "/elsewhere"})
+      APIResponse.new(status: 307, headers: {"location" => "/elsewhere"})
     end
 
     assert_equal({id: "elsewhere"}, post(client(middleware: middleware)))
@@ -372,7 +422,7 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
     decoder = lambda do |req, nxt|
       res = nxt.call(req)
       body = Enumerator.new { |y| res.body.each { y << _1 } }
-      Anthropic::APIResponse.new(status: res.status, headers: res.headers, body: body, request: req)
+      APIResponse.new(status: res.status, headers: res.headers, body: body, request: req)
     end
     klass = client_class { define_method(:provider_middleware) { decoder } }
 
@@ -386,7 +436,7 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
     stub_statuses(500)
     replace = lambda do |req, nxt|
       nxt.call(req)
-      Anthropic::APIResponse.new(status: 200, headers: {"content-type" => "application/json"}, body: "{}")
+      APIResponse.new(status: 200, headers: {"content-type" => "application/json"}, body: "{}")
     end
     subject = client(middleware: replace, timeout: 0.5)
 
@@ -408,8 +458,22 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
     assert_equal(CALLS * 2, @sent.length)
   end
 
+  def test_unread_stream_of_a_request_from_a_middleware_frees_its_connection
+    stub_statuses(200)
+    middleware = lambda do |req, nxt|
+      RetryControl.of(req).send_with_retries(req, nxt)
+      nxt.call(req)
+    end
+    subject = client(middleware: middleware, timeout: 0.5)
+    stream_class = Class.new { def initialize(**) = nil }
+
+    CALLS.times { subject.request(method: :post, path: "things", stream: stream_class) }
+
+    assert_equal(CALLS * 2, @sent.length)
+  end
+
   def test_streaming_response_is_buffered_only_by_force
-    response = Anthropic::APIResponse.new(status: 200, body: %w[a b].each, streaming: true)
+    response = APIResponse.new(status: 200, body: %w[a b].each, streaming: true)
 
     assert_raises(ArgumentError) { response.buffer! }
     assert_equal(%w[a b], response.buffer!(force: true).body)
@@ -417,7 +481,7 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
 
   def test_response_does_not_alias_the_array_it_was_given
     chunks = %w[a b]
-    response = Anthropic::APIResponse.new(status: 200, body: chunks)
+    response = APIResponse.new(status: 200, body: chunks)
     chunks << "c"
 
     assert_equal(%w[a b], response.body)
@@ -435,7 +499,7 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
 
   # Answers one connection with each of `responses` and closes it. WebMock reads a whole body before the client gets
   # the response, so a body that stops midway needs a real server.
-  def serve(*responses)
+  def serve(*responses, klass: Client, **opts)
     WebMock.disable!
     server = TCPServer.new("127.0.0.1", 0)
     requests = []
@@ -443,11 +507,11 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
       responses.each do |response|
         socket = server.accept
         requests << socket.readpartial(65_536)
-        socket.write(response)
+        response.is_a?(Proc) ? response.call(socket) : socket.write(response)
         socket.close
       end
     end
-    yield(client(base_url: "http://127.0.0.1:#{server.addr[1]}", timeout: 5.0), requests)
+    yield(client(klass, base_url: "http://127.0.0.1:#{server.addr[1]}", timeout: 5.0, **opts), requests)
   ensure
     thread&.kill
     server&.close
@@ -456,9 +520,9 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
 
   WHOLE = "HTTP/1.1 200 OK\r\ncontent-type: application/json\r\ncontent-length: 14\r\n\r\n{\"id\":\"thing\"}"
 
-  def dropped(*headers, content_type: "application/json")
+  def dropped(*headers, content_type: "application/json", status: "200 OK")
     [
-      "HTTP/1.1 200 OK",
+      "HTTP/1.1 #{status}",
       "content-type: #{content_type}",
       "transfer-encoding: chunked",
       *headers,
@@ -492,6 +556,21 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
     end
   end
 
+  def test_error_with_a_body_dropped_midway_keeps_its_status
+    serve(dropped(status: "400 Bad Request"), WHOLE) do |client, requests|
+      error = assert_raises(Anthropic::Errors::APIStatusError) { client.request(method: :get, path: "things") }
+      assert_equal(400, error.status)
+      assert_equal(1, requests.length)
+    end
+  end
+
+  def test_retryable_error_with_a_body_dropped_midway_is_retried
+    serve(dropped(status: "429 Too Many Requests"), WHOLE) do |client, requests|
+      assert_equal({id: "thing"}, client.request(method: :get, path: "things"))
+      assert_equal(2, requests.length)
+    end
+  end
+
   def test_body_dropped_midway_is_not_retried_when_the_server_says_so
     serve(dropped("x-should-retry: false"), WHOLE) do |client, requests|
       assert_raises(Anthropic::Errors::APIConnectionError) { client.request(method: :get, path: "things") }
@@ -501,6 +580,17 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
 
   def test_body_dropped_while_a_middleware_reads_it_is_not_retried_when_the_server_says_so
     middleware = ->(req, nxt) { nxt.call(req).buffer! }
+
+    serve(dropped("x-should-retry: false"), WHOLE) do |client, requests|
+      assert_raises(Anthropic::Errors::APIConnectionError) do
+        client.request(method: :get, path: "things", options: {middleware: middleware})
+      end
+      assert_equal(1, requests.length)
+    end
+  end
+
+  def test_dropped_body_of_a_request_from_a_middleware_is_not_retried_when_the_server_says_so
+    middleware = ->(req, nxt) { RetryControl.of(req).send_with_retries(req, nxt) }
 
     serve(dropped("x-should-retry: false"), WHOLE) do |client, requests|
       assert_raises(Anthropic::Errors::APIConnectionError) do
@@ -536,18 +626,93 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
     assert_equal({id: "thing"}, post(client(middleware: middleware)))
   end
 
-  def test_stream_dropped_midway_is_not_retried
-    stream_class = Class.new do
-      attr_reader :stream
+  class RawStream
+    attr_reader :stream
 
-      def initialize(stream:, **) = @stream = stream
+    def initialize(stream:, **) = @stream = stream
+  end
+
+  def open_stream(client, **options)
+    client.request(method: :get, path: "things", stream: RawStream, options: options).stream
+  end
+
+  def test_stream_dropped_midway_is_not_retried
+    serve(dropped(content_type: "text/event-stream"), WHOLE) do |client, requests|
+      stream = open_stream(client)
+
+      assert_raises(Anthropic::Errors::APIConnectionError) { stream.to_a }
+      assert_equal(1, requests.length)
+    end
+  end
+
+  # Opens a stream, then waits for each of `pauses` before it sends an event.
+  def stream_events(*pauses)
+    lambda do |socket|
+      socket.write("HTTP/1.1 200 OK\r\ncontent-type: text/event-stream\r\ntransfer-encoding: chunked\r\n\r\n")
+      pauses.each do |pause|
+        sleep(pause)
+        socket.write("9\r\ndata: a\n\n\r\n")
+      end
+      socket.write("0\r\n\r\n")
+    end
+  end
+
+  def test_default_timeout_ends_once_a_stream_opens
+    klass = client_class { const_set(:DEFAULT_TIMEOUT_IN_SECONDS, 0.5) }
+
+    serve(stream_events(0.3, 0.3, 0.3), klass: klass, timeout: nil) do |client|
+      assert_equal(3, open_stream(client).count)
+    end
+  end
+
+  def test_timeout_that_the_caller_set_limits_the_whole_stream
+    [[{timeout: 0.5}, {}], [{timeout: nil}, {timeout: 0.5}]].each do |opts, options|
+      serve(stream_events(0.3, 0.3, 0.3), **opts) do |client|
+        stream = open_stream(client, **options)
+
+        assert_raises(Anthropic::Errors::APITimeoutError) { stream.to_a }
+      end
+    end
+  end
+
+  def test_stream_idle_timeout_ends_a_silent_stream
+    [
+      [[0, 4], {stream_idle_timeout: 0.1}, {}],
+      [[4], {}, {stream_idle_timeout: 0.1}]
+    ].each do |pauses, opts, options|
+      serve(stream_events(*pauses), **opts) do |client, requests|
+        stream = open_stream(client, **options)
+
+        assert_raises(Anthropic::Errors::APITimeoutError) { stream.to_a }
+        assert_equal(1, requests.length)
+      end
+    end
+  end
+
+  def test_nil_stream_idle_timeout_is_no_limit
+    serve(stream_events(0.3), stream_idle_timeout: 0.1) do |client|
+      assert_equal(1, open_stream(client, stream_idle_timeout: nil).count)
+    end
+  end
+
+  def test_stream_idle_timeout_does_not_run_while_the_caller_handles_an_event
+    serve(stream_events(0, 0), stream_idle_timeout: 0.2) do |client|
+      # `sleep` does not wait in this thread.
+      assert_equal(2, open_stream(client).map { IO.select(nil, nil, nil, 0.4) }.length)
+    end
+  end
+
+  def test_stream_idle_timeout_does_not_limit_the_next_call_on_the_connection
+    two_responses = lambda do |socket|
+      stream_events(0).call(socket)
+      socket.readpartial(65_536)
+      sleep(0.5)
+      socket.write(WHOLE)
     end
 
-    serve(dropped(content_type: "text/event-stream"), WHOLE) do |client, requests|
-      result = client.request(method: :get, path: "things", stream: stream_class)
-
-      assert_raises(Anthropic::Errors::APIConnectionError) { result.stream.to_a }
-      assert_equal(1, requests.length)
+    serve(two_responses, stream_idle_timeout: 0.2) do |client|
+      assert_equal(1, open_stream(client).count)
+      assert_equal({id: "thing"}, client.request(method: :get, path: "things"))
     end
   end
 
@@ -610,6 +775,43 @@ class Anthropic::Test::BaseClientTest < Minitest::Test
     post(client(rotating_credentials_class, middleware: clear))
 
     assert_equal(["Bearer first", nil, nil], sent_credentials)
+  end
+
+  def send_again(req, nxt)
+    res = nxt.call(req)
+    res.status == 200 ? RetryControl.of(req).send_with_retries(req, nxt) : res
+  end
+
+  def test_credentials_are_read_again_for_a_request_from_a_middleware
+    stub_statuses(200)
+
+    post(client(rotating_credentials_class, middleware: method(:send_again)))
+
+    assert_equal(["Bearer first", "Bearer second"], sent_credentials)
+  end
+
+  def test_request_from_a_middleware_keeps_the_credentials_of_another_middleware
+    stub_statuses(200, 500, 200)
+    klass = client_class { define_method(:auth_headers) { |**| {"Authorization" => nil} } }
+    authenticate = lambda do |req, nxt|
+      nxt.call(req.with(headers: {**req.headers, "authorization" => "Bearer mine"}))
+    end
+
+    post(client(klass, middleware: [authenticate, method(:send_again)]))
+
+    assert_equal(["Bearer mine"] * 3, sent_credentials)
+  end
+
+  def test_request_from_a_middleware_has_no_credentials_after_a_cross_origin_redirect
+    stub_request(:post, URL).to_return(status: 307, headers: {"location" => "http://example.com/things"})
+    stub_request(:post, "http://example.com/things")
+      .to_return_json({status: 200, body: {}}, {status: 500, body: {}}, {status: 200, body: {}})
+    tokens = [nil, "late", "late"].each
+    klass = client_class { define_method(:auth_headers) { |**| {"Authorization" => tokens.next}.compact } }
+
+    post(client(klass, middleware: method(:send_again)))
+
+    assert_equal([nil] * 4, sent_credentials)
   end
 
   def test_no_header_that_authenticates_follows_a_cross_origin_redirect

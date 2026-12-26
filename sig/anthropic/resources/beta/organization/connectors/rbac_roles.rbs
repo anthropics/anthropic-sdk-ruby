@@ -1,0 +1,22 @@
+module Anthropic
+  module Resources
+    class Beta
+      class Organization
+        class Connectors
+          class RBACRoles
+            def list: (
+              String connector_id,
+              ?limit: Integer,
+              ?organization_id: String?,
+              ?page: String?,
+              ?betas: ::Array[Anthropic::Models::anthropic_beta],
+              ?request_options: Anthropic::request_opts
+            ) -> Anthropic::Internal::PageCursor[Anthropic::Beta::Organization::Connectors::BetaConnectorRBACRole]
+
+            def initialize: (client: Anthropic::Client) -> void
+          end
+        end
+      end
+    end
+  end
+end

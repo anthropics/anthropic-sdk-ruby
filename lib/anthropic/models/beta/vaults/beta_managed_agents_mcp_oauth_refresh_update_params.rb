@@ -22,7 +22,9 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Vaults::BetaManagedAgentsTokenEndpointAuthBasicUpdateParam, Anthropic::Models::Beta::Vaults::BetaManagedAgentsTokenEndpointAuthPostUpdateParam, nil]
           optional :token_endpoint_auth,
-                   union: -> { Anthropic::Beta::Vaults::BetaManagedAgentsMCPOAuthRefreshUpdateParams::TokenEndpointAuth }
+                   union: -> {
+                     Anthropic::Beta::Vaults::BetaManagedAgentsMCPOAuthRefreshUpdateParams::TokenEndpointAuth
+                   }
 
           # @!method initialize(refresh_token: nil, scope: nil, token_endpoint_auth: nil)
           #   Parameters for updating OAuth refresh token configuration.
@@ -33,7 +35,7 @@ module Anthropic
           #
           #   @param refresh_token [String, nil] The new OAuth refresh token to replace the stored one.
           #
-          #   @param scope [String, nil] The new OAuth scope for refresh requests. Send an empty string to clear the stor
+          #   @param scope [String, nil] The new OAuth scope for refresh requests.
           #
           #   @param token_endpoint_auth [Anthropic::Models::Beta::Vaults::BetaManagedAgentsTokenEndpointAuthBasicUpdateParam, Anthropic::Models::Beta::Vaults::BetaManagedAgentsTokenEndpointAuthPostUpdateParam]
 

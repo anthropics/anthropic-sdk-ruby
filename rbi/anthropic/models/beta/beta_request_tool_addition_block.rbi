@@ -47,9 +47,9 @@ module Anthropic
         # `tools`. Under the `inline-tools-2026-09-15` beta it may instead be a reference
         # to a tool defined earlier in `messages`, or a `tool_definition` object that
         # carries an inline tool definition in `definition` (the same object a `tools`
-        # entry holds). An `mcp_toolset` definition also requires the
-        # `mcp-client-2026-09-15` beta. The tool is offered to the model from this point
-        # in the conversation onward.
+        # entry holds). An `mcp_toolset` definition also requires `mcp-client-2026-09-15`
+        # or a later MCP beta. The tool is offered to the model from this point in the
+        # conversation onward.
         sig do
           params(
             tool:
@@ -195,7 +195,8 @@ module Anthropic
                   Anthropic::Beta::BetaAdvisorTool20260301::OrHash,
                   Anthropic::Beta::BetaToolSearchToolBm25_20251119::OrHash,
                   Anthropic::Beta::BetaToolSearchToolRegex20251119::OrHash,
-                  Anthropic::Beta::BetaMCPToolset::OrHash
+                  Anthropic::Beta::BetaMCPToolset::OrHash,
+                  Anthropic::Beta::BetaWaitTool20261101::OrHash
                 )
             ).returns(
               Anthropic::Beta::BetaRequestToolAdditionBlock::Tool::Variants

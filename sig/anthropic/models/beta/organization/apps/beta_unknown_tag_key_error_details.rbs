@@ -1,0 +1,20 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        module Apps
+          type beta_unknown_tag_key_error_details =
+            { error_code: :unknown_tag_key }
+
+          class BetaUnknownTagKeyErrorDetails < Anthropic::Internal::Type::BaseModel
+            attr_accessor error_code: :unknown_tag_key
+
+            def initialize: (?error_code: :unknown_tag_key) -> void
+
+            def to_hash: -> { error_code: :unknown_tag_key }
+          end
+        end
+      end
+    end
+  end
+end

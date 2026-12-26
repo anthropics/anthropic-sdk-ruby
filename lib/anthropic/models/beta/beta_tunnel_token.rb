@@ -29,7 +29,7 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaTunnelToken} for more details.
         #
-        #   @param id [String] Stable identifier for the current token value. Changes when the token is rotated
+        #   @param id [String] Stable identifier for the current token value.
         #
         #   @param tunnel_token [String] The connector token used to run the tunnel. Treat as a credential.
         #

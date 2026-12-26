@@ -18,7 +18,7 @@ module Anthropic
             required :type, const: :api_actor
 
             # @!method initialize(api_key_id:, type: :api_actor)
-            #   An API key.
+            #   An API key, when the message is attributed to no user or service account.
             #
             #   @param api_key_id [String] The ID of the API key (`apikey_...`).
             #

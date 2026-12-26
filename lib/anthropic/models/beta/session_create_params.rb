@@ -21,6 +21,14 @@ module Anthropic
         #   @return [String]
         required :environment_id, String
 
+        # @!attribute async_tools
+        #   Whether the agent can keep working and respond to messages while its tool calls
+        #   run. Defaults to disabled. Supported on select models; with `enabled`, session
+        #   creation fails with an error if the model does not support async tools.
+        #
+        #   @return [Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsEnabledParams, Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsDisabledParams, nil]
+        optional :async_tools, union: -> { Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsParams }
+
         # @!attribute budget
         #   Enforced spend ceiling for the session. Omit to create an uncapped session.
         #   Every model the session can run — the agent's model and each callable agent's
@@ -36,7 +44,11 @@ module Anthropic
         #
         #   @return [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserMessageEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEventParams>, nil]
         optional :initial_events,
-                 -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::SessionCreateParams::InitialEvent] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[
+                     union: Anthropic::Beta::SessionCreateParams::InitialEvent
+                   ]
+                 }
 
         # @!attribute metadata
         #   Arbitrary key-value metadata attached to the session. Maximum 16 pairs, keys up
@@ -50,7 +62,9 @@ module Anthropic
         #
         #   @return [Array<Anthropic::Models::Beta::BetaManagedAgentsGitHubRepositoryResourceParams, Anthropic::Models::Beta::BetaManagedAgentsFileResourceParams, Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreResourceParam>, nil]
         optional :resources,
-                 -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::SessionCreateParams::Resource] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::SessionCreateParams::Resource]
+                 }
 
         # @!attribute title
         #   Human-readable session title.
@@ -82,19 +96,21 @@ module Anthropic
         #   @return [String, nil]
         optional :workspace_id, String
 
-        # @!method initialize(agent:, environment_id:, budget: nil, initial_events: nil, metadata: nil, resources: nil, title: nil, vault_ids: nil, betas: nil, workspace_id: nil, request_options: {})
+        # @!method initialize(agent:, environment_id:, async_tools: nil, budget: nil, initial_events: nil, metadata: nil, resources: nil, title: nil, vault_ids: nil, betas: nil, workspace_id: nil, request_options: {})
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::SessionCreateParams} for more details.
         #
-        #   @param agent [Anthropic::Models::Beta::BetaManagedAgentsAgentParams, Anthropic::Models::Beta::BetaManagedAgentsAgentWithOverridesParams, String] Agent identifier. Accepts the `agent` ID string, which pins the latest version f
+        #   @param agent [Anthropic::Models::Beta::BetaManagedAgentsAgentParams, Anthropic::Models::Beta::BetaManagedAgentsAgentWithOverridesParams, String] Agent identifier.
         #
         #   @param environment_id [String] ID of the `environment` defining the container configuration for this session.
         #
-        #   @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit] Enforced spend ceiling for the session. Omit to create an uncapped session. Ever
+        #   @param async_tools [Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsEnabledParams, Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsDisabledParams] Whether the agent can keep working and respond to messages while its tool calls…
         #
-        #   @param initial_events [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserMessageEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEventParams>] Initial events to send to the `session` at creation, processed in order. Support
+        #   @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit] Enforced spend ceiling for the session. Omit to create an uncapped session.
         #
-        #   @param metadata [Hash{Symbol=>String}] Arbitrary key-value metadata attached to the session. Maximum 16 pairs, keys up
+        #   @param initial_events [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserMessageEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEventParams>] Initial events to send to the `session` at creation, processed in order.
+        #
+        #   @param metadata [Hash{Symbol=>String}] Arbitrary key-value metadata attached to the session.
         #
         #   @param resources [Array<Anthropic::Models::Beta::BetaManagedAgentsGitHubRepositoryResourceParams, Anthropic::Models::Beta::BetaManagedAgentsFileResourceParams, Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreResourceParam>] Resources (e.g. repositories, files) to mount into the session's container.
         #
@@ -102,9 +118,9 @@ module Anthropic
         #
         #   @param vault_ids [Array<String>] Vault IDs for stored credentials the agent can use during the session.
         #
-        #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+        #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
         #
-        #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        #   @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
 
@@ -222,7 +238,7 @@ module Anthropic
           #
           #   @option args [String] :url Github URL of the repository
           #
-          #   @option args [String] :authorization_token GitHub authorization token used to clone the repository. Required for private re
+          #   @option args [String] :authorization_token GitHub authorization token used to clone the repository.
           #
           #   @option args [Anthropic::Models::Beta::BetaManagedAgentsBranchCheckout, Anthropic::Models::Beta::BetaManagedAgentsCommitCheckout, nil] :checkout Branch or commit to check out. Defaults to the repository's default branch.
           #
@@ -230,11 +246,11 @@ module Anthropic
           #
           #   @option args [String] :file_id ID of a previously uploaded file.
           #
-          #   @option args [String] :memory_store_id The memory store ID (memstore_...). Must belong to the caller's organization and
+          #   @option args [String] :memory_store_id The memory store ID (memstore_...).
           #
-          #   @option args [Symbol, Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreResourceParam::Access, nil] :access Access mode for the mounted store. Defaults to read_write. read_only mounts the
+          #   @option args [Symbol, Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreResourceParam::Access, nil] :access Access mode for the mounted store. Defaults to read_write.
           #
-          #   @option args [String, nil] :instructions Per-attachment guidance for the agent on how to use this store. Rendered into th
+          #   @option args [String, nil] :instructions Per-attachment guidance for the agent on how to use this store.
           #
           # @raise [ArgumentError]
           # @return [Anthropic::Models::Beta::BetaManagedAgentsGitHubRepositoryResourceParams, Anthropic::Models::Beta::BetaManagedAgentsFileResourceParams, Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreResourceParam]

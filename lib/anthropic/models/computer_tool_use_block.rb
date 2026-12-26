@@ -81,9 +81,9 @@ module Anthropic
       #
       #   @option args [String] :id
       #
-      #   @option args [Anthropic::Models::DirectCaller, Anthropic::Models::ServerToolCaller, Anthropic::Models::ServerToolCaller20260120] :caller_ Which party invoked the tool call: the model directly, or a server tool on its b
+      #   @option args [Anthropic::Models::DirectCaller, Anthropic::Models::ServerToolCaller, Anthropic::Models::ServerToolCaller20260120] :caller_ Which party invoked the tool call: the model directly, or a server tool on its…
       #
-      #   @option args [Anthropic::Models::ComputerKeyInput, Anthropic::Models::ComputerHoldKeyInput, Anthropic::Models::ComputerTypeInput, Anthropic::Models::ComputerCursorPositionInput, Anthropic::Models::ComputerMouseMoveInput, Anthropic::Models::ComputerLeftMouseDownInput, Anthropic::Models::ComputerLeftMouseUpInput, Anthropic::Models::ComputerLeftClickInput, Anthropic::Models::ComputerLeftClickDragInput, Anthropic::Models::ComputerRightClickInput, Anthropic::Models::ComputerMiddleClickInput, Anthropic::Models::ComputerDoubleClickInput, Anthropic::Models::ComputerTripleClickInput, Anthropic::Models::ComputerScrollInput, Anthropic::Models::ComputerWaitInput, Anthropic::Models::ComputerScreenshotInput, Anthropic::Models::ComputerZoomInput] :input Press a key or key-combination on the keyboard. Use "+" to combine modifiers wit
+      #   @option args [Anthropic::Models::ComputerKeyInput, Anthropic::Models::ComputerHoldKeyInput, Anthropic::Models::ComputerTypeInput, Anthropic::Models::ComputerCursorPositionInput, Anthropic::Models::ComputerMouseMoveInput, Anthropic::Models::ComputerLeftMouseDownInput, Anthropic::Models::ComputerLeftMouseUpInput, Anthropic::Models::ComputerLeftClickInput, Anthropic::Models::ComputerLeftClickDragInput, Anthropic::Models::ComputerRightClickInput, Anthropic::Models::ComputerMiddleClickInput, Anthropic::Models::ComputerDoubleClickInput, Anthropic::Models::ComputerTripleClickInput, Anthropic::Models::ComputerScrollInput, Anthropic::Models::ComputerWaitInput, Anthropic::Models::ComputerScreenshotInput, Anthropic::Models::ComputerZoomInput] :input Press a key or key-combination on the keyboard.
       #
       #   @option args [Symbol, :computer] :toolset_name
       #

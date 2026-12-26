@@ -30,13 +30,29 @@ module Anthropic
         #   @return [Boolean, nil]
         optional :is_error, Anthropic::Internal::Type::Boolean
 
+        # @!attribute status
+        #   The state of the tool call after this result. `running` keeps the call open, so
+        #   that later `user` messages can send more results for it. `running` works only
+        #   for a call to a custom tool that the request defines, and only when the model
+        #   made that call directly, not from code execution. The request must then declare
+        #   the `wait_20261101` tool. `completed` and `failed` end the call, and `failed`
+        #   means the same as `is_error: true`. `status` and `is_error` cannot be sent
+        #   together. Without `status`, the call ends as `failed` if `is_error` is true, and
+        #   as `completed` otherwise.
+        #
+        #   @return [Symbol, Anthropic::Models::Beta::BetaToolResultBlockParam::Status, nil]
+        optional :status, enum: -> { Anthropic::Beta::BetaToolResultBlockParam::Status }
+
         # @!attribute toolset_name
         #   For a toolset member tool_result, the toolset family of the paired tool_use.
         #
         #   @return [String, nil]
         optional :toolset_name, String, nil?: true
 
-        # @!method initialize(tool_use_id:, cache_control: nil, content: nil, is_error: nil, toolset_name: nil, type: :tool_result)
+        # @!method initialize(tool_use_id:, cache_control: nil, content: nil, is_error: nil, status: nil, toolset_name: nil, type: :tool_result)
+        #   Some parameter documentations has been truncated, see
+        #   {Anthropic::Models::Beta::BetaToolResultBlockParam} for more details.
+        #
         #   @param tool_use_id [String]
         #
         #   @param cache_control [Anthropic::Models::Beta::BetaCacheControlEphemeral, nil] Create a cache control breakpoint at this content block.
@@ -44,6 +60,8 @@ module Anthropic
         #   @param content [String, Array<Anthropic::Models::Beta::BetaTextBlockParam, Anthropic::Models::Beta::BetaImageBlockParam, Anthropic::Models::Beta::BetaSearchResultBlockParam, Anthropic::Models::Beta::BetaRequestDocumentBlock, Anthropic::Models::Beta::BetaToolReferenceBlockParam, Anthropic::Models::Beta::BetaBrowserStateBlockParam>]
         #
         #   @param is_error [Boolean]
+        #
+        #   @param status [Symbol, Anthropic::Models::Beta::BetaToolResultBlockParam::Status] The state of the tool call after this result.
         #
         #   @param toolset_name [String, nil] For a toolset member tool_result, the toolset family of the paired tool_use.
         #
@@ -118,7 +136,7 @@ module Anthropic
             #
             #   @option args [Anthropic::Models::Beta::BetaBase64ImageSource, Anthropic::Models::Beta::BetaURLImageSource, Anthropic::Models::Beta::BetaFileImageSource, String, Anthropic::Models::Beta::BetaBase64PDFSource, Anthropic::Models::Beta::BetaPlainTextSource, Anthropic::Models::Beta::BetaContentBlockSource, Anthropic::Models::Beta::BetaURLPDFSource, Anthropic::Models::Beta::BetaFileDocumentSource] :source
             #
-            #   @option args [Anthropic::Models::Beta::BetaImageTransformationsParam, nil] :transformations Configures the transformations the server applies to this image before the model
+            #   @option args [Anthropic::Models::Beta::BetaImageTransformationsParam, nil] :transformations Configures the transformations the server applies to this image before the…
             #
             #   @option args [Array<Anthropic::Models::Beta::BetaTextBlockParam>] :content
             #
@@ -130,7 +148,7 @@ module Anthropic
             #
             #   @option args [Array<Anthropic::Models::Beta::BetaBrowserStateTabEntry>] :tabs All tabs open in the browser after this call — the full inventory, not a delta.
             #
-            #   @option args [Array<Anthropic::Models::Beta::BetaBrowserStateChangeTabOpened, Anthropic::Models::Beta::BetaBrowserStateChangeDownloadStarted, Anthropic::Models::Beta::BetaBrowserStateChangeDownloadCompleted, Anthropic::Models::Beta::BetaBrowserStateChangeDownloadFailed>, nil] :state_changes Tabs opened and download state changes during this call. "Nothing to report" is
+            #   @option args [Array<Anthropic::Models::Beta::BetaBrowserStateChangeTabOpened, Anthropic::Models::Beta::BetaBrowserStateChangeDownloadStarted, Anthropic::Models::Beta::BetaBrowserStateChangeDownloadCompleted, Anthropic::Models::Beta::BetaBrowserStateChangeDownloadFailed>, nil] :state_changes Tabs opened and download state changes during this call.
             #
             # @raise [ArgumentError]
             # @return [Anthropic::Models::Beta::BetaTextBlockParam, Anthropic::Models::Beta::BetaImageBlockParam, Anthropic::Models::Beta::BetaSearchResultBlockParam, Anthropic::Models::Beta::BetaRequestDocumentBlock, Anthropic::Models::Beta::BetaToolReferenceBlockParam, Anthropic::Models::Beta::BetaBrowserStateBlockParam]
@@ -159,9 +177,30 @@ module Anthropic
 
           # @type [Anthropic::Internal::Type::Converter]
           ContentArray =
-            Anthropic::Internal::Type::ArrayOf[union: -> {
-              Anthropic::Beta::BetaToolResultBlockParam::Content::Content
-            }]
+            Anthropic::Internal::Type::ArrayOf[
+              union: -> { Anthropic::Beta::BetaToolResultBlockParam::Content::Content }
+            ]
+        end
+
+        # The state of the tool call after this result. `running` keeps the call open, so
+        # that later `user` messages can send more results for it. `running` works only
+        # for a call to a custom tool that the request defines, and only when the model
+        # made that call directly, not from code execution. The request must then declare
+        # the `wait_20261101` tool. `completed` and `failed` end the call, and `failed`
+        # means the same as `is_error: true`. `status` and `is_error` cannot be sent
+        # together. Without `status`, the call ends as `failed` if `is_error` is true, and
+        # as `completed` otherwise.
+        #
+        # @see Anthropic::Models::Beta::BetaToolResultBlockParam#status
+        module Status
+          extend Anthropic::Internal::Type::Enum
+
+          RUNNING = :running
+          COMPLETED = :completed
+          FAILED = :failed
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
         end
       end
     end

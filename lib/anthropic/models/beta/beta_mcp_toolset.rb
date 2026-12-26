@@ -43,9 +43,7 @@ module Anthropic
         #
         #   @return [Array<Anthropic::Models::Beta::BetaMCPToolParam>, nil]
         optional :tools,
-                 -> {
-                   Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaMCPToolParam]
-                 },
+                 -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaMCPToolParam] },
                  nil?: true
 
         # @!method initialize(mcp_server_name:, cache_control: nil, configs: nil, default_config: nil, tools: nil, type: :mcp_toolset)
@@ -65,7 +63,7 @@ module Anthropic
         #
         #   @param default_config [Anthropic::Models::Beta::BetaMCPToolDefaultConfig] Default configuration applied to all tools from this server
         #
-        #   @param tools [Array<Anthropic::Models::Beta::BetaMCPToolParam>, nil] The server's tool listing, pinned: when present, the server is not asked for its
+        #   @param tools [Array<Anthropic::Models::Beta::BetaMCPToolParam>, nil] The server's tool listing, pinned: when present, the server is not asked for…
         #
         #   @param type [Symbol, :mcp_toolset]
       end

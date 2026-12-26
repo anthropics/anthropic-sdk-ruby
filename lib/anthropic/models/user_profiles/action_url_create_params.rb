@@ -39,7 +39,7 @@ module Anthropic
         #
         #   @param action [Anthropic::Models::UserProfiles::UserProfileEnrollEndUserAction] The action that the person who opens the URL takes.
         #
-        #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        #   @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
       end

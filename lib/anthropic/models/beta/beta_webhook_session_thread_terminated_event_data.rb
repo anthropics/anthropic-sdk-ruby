@@ -5,7 +5,10 @@ module Anthropic
     module Beta
       class BetaWebhookSessionThreadTerminatedEventData < Anthropic::Internal::Type::BaseModel
         # @!attribute id
-        #   ID of the session that triggered the event.
+        #   @deprecated Use the field named for the event's resource instead, such as `session_id` on a
+        #   session event.
+        #
+        #   ID of the resource named by the prefix of `type`.
         #
         #   @return [String]
         required :id, String
@@ -14,6 +17,12 @@ module Anthropic
         #
         #   @return [String]
         required :organization_id, String
+
+        # @!attribute session_id
+        #   ID of the session that triggered the event.
+        #
+        #   @return [String]
+        required :session_id, String
 
         # @!attribute session_thread_id
         #   ID of the session thread this event refers to.
@@ -31,10 +40,12 @@ module Anthropic
         #   @return [String]
         required :workspace_id, String
 
-        # @!method initialize(id:, organization_id:, session_thread_id:, workspace_id:, type: :"session.thread_terminated")
-        #   @param id [String] ID of the session that triggered the event.
+        # @!method initialize(id:, organization_id:, session_id:, session_thread_id:, workspace_id:, type: :"session.thread_terminated")
+        #   @param id [String] ID of the resource named by the prefix of `type`.
         #
         #   @param organization_id [String]
+        #
+        #   @param session_id [String] ID of the session that triggered the event.
         #
         #   @param session_thread_id [String] ID of the session thread this event refers to.
         #

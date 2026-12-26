@@ -1,0 +1,97 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type connector_list_params =
+          {
+            created_at_gt: Time?,
+            created_at_gte: Time?,
+            created_at_lt: Time?,
+            created_at_lte: Time?,
+            directory_connector_ids: ::Array[String]?,
+            enabled: bool?,
+            installation_source: Anthropic::Models::Beta::Organization::ConnectorListParams::installation_source?,
+            limit: Integer,
+            organization_id: String?,
+            page: String?,
+            betas: ::Array[Anthropic::Models::anthropic_beta]
+          }
+          & Anthropic::Internal::Type::request_parameters
+
+        class ConnectorListParams < Anthropic::Internal::Type::BaseModel
+          extend Anthropic::Internal::Type::RequestParameters::Converter
+          include Anthropic::Internal::Type::RequestParameters
+
+          attr_accessor created_at_gt: Time?
+
+          attr_accessor created_at_gte: Time?
+
+          attr_accessor created_at_lt: Time?
+
+          attr_accessor created_at_lte: Time?
+
+          attr_accessor directory_connector_ids: ::Array[String]?
+
+          attr_accessor enabled: bool?
+
+          attr_accessor installation_source: Anthropic::Models::Beta::Organization::ConnectorListParams::installation_source?
+
+          attr_reader limit: Integer?
+
+          def limit=: (Integer) -> Integer
+
+          attr_accessor organization_id: String?
+
+          attr_accessor page: String?
+
+          attr_reader betas: ::Array[Anthropic::Models::anthropic_beta]?
+
+          def betas=: (
+            ::Array[Anthropic::Models::anthropic_beta]
+          ) -> ::Array[Anthropic::Models::anthropic_beta]
+
+          def initialize: (
+            ?created_at_gt: Time?,
+            ?created_at_gte: Time?,
+            ?created_at_lt: Time?,
+            ?created_at_lte: Time?,
+            ?directory_connector_ids: ::Array[String]?,
+            ?enabled: bool?,
+            ?installation_source: Anthropic::Models::Beta::Organization::ConnectorListParams::installation_source?,
+            ?limit: Integer,
+            ?organization_id: String?,
+            ?page: String?,
+            ?betas: ::Array[Anthropic::Models::anthropic_beta],
+            ?request_options: Anthropic::request_opts
+          ) -> void
+
+          def to_hash: -> {
+            created_at_gt: Time?,
+            created_at_gte: Time?,
+            created_at_lt: Time?,
+            created_at_lte: Time?,
+            directory_connector_ids: ::Array[String]?,
+            enabled: bool?,
+            installation_source: Anthropic::Models::Beta::Organization::ConnectorListParams::installation_source?,
+            limit: Integer,
+            organization_id: String?,
+            page: String?,
+            betas: ::Array[Anthropic::Models::anthropic_beta],
+            request_options: Anthropic::RequestOptions
+          }
+
+          type installation_source = :custom | :directory
+
+          module InstallationSource
+            extend Anthropic::Internal::Type::Enum
+
+            CUSTOM: :custom
+            DIRECTORY: :directory
+
+            def self?.values: -> ::Array[Anthropic::Models::Beta::Organization::ConnectorListParams::installation_source]
+          end
+        end
+      end
+    end
+  end
+end

@@ -57,7 +57,7 @@ module Anthropic
           #
           #   @param session_thread_id [String] Public `sthr_` ID of the newly created thread.
           #
-          #   @param workflow_run_id [String, nil] Identifier of the workflow run that created the thread, or `null` for any other
+          #   @param workflow_run_id [String, nil] Identifier of the workflow run that created the thread, or `null` for any other…
           #
           #   @param type [Symbol, :"session.thread_created"]
         end

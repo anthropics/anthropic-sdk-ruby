@@ -28,8 +28,7 @@ module Anthropic
             sig { returns(String) }
             attr_accessor :target
 
-            # This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this
-            # header.
+            # Optional header to specify the beta version(s) you want to use.
             sig do
               returns(
                 T.nilable(
@@ -64,8 +63,7 @@ module Anthropic
               # `rbac_group_`) for that group's own setting. Removing the `organization` setting
               # returns the Plugin to its marketplace's default.
               target:,
-              # This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this
-              # header.
+              # Optional header to specify the beta version(s) you want to use.
               betas: nil,
               request_options: {}
             )

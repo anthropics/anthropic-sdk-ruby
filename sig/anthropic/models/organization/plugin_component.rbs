@@ -1,0 +1,47 @@
+module Anthropic
+  module Models
+    module Organization
+      type plugin_component =
+        {
+          description: String?,
+          name: String,
+          type: Anthropic::Models::Organization::PluginComponent::type_
+        }
+
+      class PluginComponent < Anthropic::Internal::Type::BaseModel
+        attr_accessor description: String?
+
+        attr_accessor name: String
+
+        attr_accessor type: Anthropic::Models::Organization::PluginComponent::type_
+
+        def initialize: (
+          description: String?,
+          name: String,
+          type: Anthropic::Models::Organization::PluginComponent::type_
+        ) -> void
+
+        def to_hash: -> {
+          description: String?,
+          name: String,
+          type: Anthropic::Models::Organization::PluginComponent::type_
+        }
+
+        type type_ = :agent | :cli | :command | :hook | :mcp_server | :skill
+
+        module Type
+          extend Anthropic::Internal::Type::Enum
+
+          AGENT: :agent
+          CLI: :cli
+          COMMAND: :command
+          HOOK: :hook
+          MCP_SERVER: :mcp_server
+          SKILL: :skill
+
+          def self?.values: -> ::Array[Anthropic::Models::Organization::PluginComponent::type_]
+        end
+      end
+    end
+  end
+end

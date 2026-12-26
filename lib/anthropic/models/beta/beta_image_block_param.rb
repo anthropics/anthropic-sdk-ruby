@@ -37,7 +37,7 @@ module Anthropic
         #
         #   @param cache_control [Anthropic::Models::Beta::BetaCacheControlEphemeral, nil] Create a cache control breakpoint at this content block.
         #
-        #   @param transformations [Anthropic::Models::Beta::BetaImageTransformationsParam, nil] Configures the transformations the server applies to this image before the model
+        #   @param transformations [Anthropic::Models::Beta::BetaImageTransformationsParam, nil] Configures the transformations the server applies to this image before the…
         #
         #   @param type [Symbol, :image]
 

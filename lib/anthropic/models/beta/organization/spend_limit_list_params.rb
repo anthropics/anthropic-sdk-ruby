@@ -28,7 +28,9 @@ module Anthropic
           #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::SpendLimitListParams::ScopeType>, nil]
           optional :scope_type,
                    -> {
-                     Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::SpendLimitListParams::ScopeType]
+                     Anthropic::Internal::Type::ArrayOf[
+                       enum: Anthropic::Beta::Organization::SpendLimitListParams::ScopeType
+                     ]
                    },
                    nil?: true
 
@@ -55,11 +57,11 @@ module Anthropic
           #
           #   @param page [String, nil] Opaque cursor from a previous response's `next_page` field.
           #
-          #   @param scope_type [Array<Symbol, Anthropic::Models::Beta::Organization::SpendLimitListParams::ScopeType>, nil] Return only limits with these scope types. Omit for all. A scope type that doesn
+          #   @param scope_type [Array<Symbol, Anthropic::Models::Beta::Organization::SpendLimitListParams::ScopeType>, nil] Return only limits with these scope types. Omit for all.
           #
-          #   @param workspace_id [String, nil] Return only the limits whose `scope.workspace_id` is this workspace (
+          #   @param workspace_id [String, nil] Return only the limits whose `scope.workspace_id` is this workspace…
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `spend-limit-reads-2026-09-26` in t
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `spend-limit-reads-2026-09-26` in…
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
 

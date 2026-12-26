@@ -20,7 +20,8 @@ module Anthropic
 
               # The whole settings document, a JSON object of Claude Code managed settings. It
               # replaces any stored document, or `null` clears the default settings. At most 1
-              # MiB as the server stores it, which can be larger than the request body.
+              # MiB, measured as compact JSON with non-ASCII characters written as Unicode
+              # escapes.
               sig { returns(T.nilable(T::Hash[Symbol, T.anything])) }
               attr_accessor :settings
 
@@ -54,7 +55,8 @@ module Anthropic
               def self.new(
                 # The whole settings document, a JSON object of Claude Code managed settings. It
                 # replaces any stored document, or `null` clears the default settings. At most 1
-                # MiB as the server stores it, which can be larger than the request body.
+                # MiB, measured as compact JSON with non-ASCII characters written as Unicode
+                # escapes.
                 settings:,
                 # This endpoint is in beta: requests must send
                 # `ce-claude-code-managed-settings-2026-10-06` in this header.

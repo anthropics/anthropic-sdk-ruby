@@ -14,10 +14,13 @@ module Anthropic
 
               # The control is off and has no buckets.
               variant :disabled,
-                      -> { Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageDisabled }
+                      -> {
+                        Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageDisabled
+                      }
 
               # The control is on and has a bucket for at least one region.
-              variant :enabled, -> { Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageEnabled }
+              variant :enabled,
+                      -> { Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageEnabled }
 
               module Type
                 extend Anthropic::Internal::Type::Enum
@@ -45,18 +48,22 @@ module Anthropic
               #
               #   @option args [Array<Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedRetiredBucket>] :retired_buckets Buckets that a region has retired, earliest `expires_at` first.
               #
-              #   @option args [Hash{Symbol=>Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageBucket}] :buckets The bucket configured for each region, keyed by region code. A region with no bu
+              #   @option args [Hash{Symbol=>Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageBucket}] :buckets The bucket configured for each region, keyed by region code.
               #
-              #   @option args [Hash{Symbol=>Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionNotConfigured, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionPending, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionActive, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionFailed, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionSuspended}] :status Each region's status for the control, keyed by region code. A region that your o
+              #   @option args [Hash{Symbol=>Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionNotConfigured, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionPending, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionActive, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionFailed, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionSuspended}] :status Each region's status for the control, keyed by region code.
               #
               # @raise [ArgumentError]
               # @return [Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageDisabled, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageEnabled]
               def self.new(type:, **args)
                 case type.to_sym
                 when :disabled
-                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageDisabled.new(**args)
+                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageDisabled.new(
+                    **args
+                  )
                 when :enabled
-                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageEnabled.new(**args)
+                  Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageEnabled.new(
+                    **args
+                  )
                 else
                   raise ArgumentError, "unknown type: #{type}"
                 end

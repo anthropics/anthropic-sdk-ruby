@@ -39,9 +39,9 @@ module Anthropic
             #
             #   @param id [String] The channel's identifier, starting with `slch_`.
             #
-            #   @param include_inherited [Boolean] When `true`, `settings` holds what applies in the channel once the settings leve
+            #   @param include_inherited [Boolean] When `true`, `settings` holds what applies in the channel once the settings…
             #
-            #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+            #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
             #
             #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
           end

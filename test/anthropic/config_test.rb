@@ -54,7 +54,7 @@ class Anthropic::ConfigTest < Minitest::Test
     Dir.mktmpdir do |dir|
       ENV["ANTHROPIC_CONFIG_DIR"] = dir
       ENV.delete("ANTHROPIC_PROFILE")
-      File.write(File.join(dir, "active_config"), "staging\n")
+      File.write(File.join(dir, "active_config"), "staging\n", perm: 0o600)
       assert_equal("staging", Anthropic::Config.active_profile)
     end
   end
@@ -73,9 +73,15 @@ class Anthropic::ConfigTest < Minitest::Test
     end
   end
 
-  def test_validates_profile_name_no_dots
-    assert_raises(Anthropic::Errors::ConfigurationError) do
-      Anthropic::Config.validate_profile_name!(".hidden")
+  def test_active_profile_config
+    Dir.mktmpdir do |dir|
+      ENV["ANTHROPIC_CONFIG_DIR"] = dir
+      ENV.delete("ANTHROPIC_PROFILE")
+      refute(Anthropic::Config.active_profile_config?)
+
+      Dir.mkdir(File.join(dir, "configs"))
+      File.write(File.join(dir, "configs", "default.json"), "{}", perm: 0o600)
+      assert(Anthropic::Config.active_profile_config?)
     end
   end
 end

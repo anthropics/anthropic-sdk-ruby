@@ -3,6 +3,9 @@
 module Anthropic
   module Test
     module Resources
+      module Academy
+      end
+
       module Agents
       end
 
@@ -15,6 +18,12 @@ module Anthropic
 
       module Apps
         module Chat
+        end
+
+        module Projects
+        end
+
+        module ProjectTagKeys
         end
       end
 
@@ -63,10 +72,21 @@ module Anthropic
         end
 
         module Organization
+          module Academy
+          end
+
           module Analytics
             module Apps
               module Chat
               end
+            end
+          end
+
+          module Apps
+            module Projects
+            end
+
+            module ProjectTagKeys
             end
           end
 
@@ -78,6 +98,12 @@ module Anthropic
           module ClaudeTag
             module Bundles
             end
+          end
+
+          module ConnectorRequests
+          end
+
+          module Connectors
           end
 
           module Federation
@@ -157,6 +183,12 @@ module Anthropic
         end
       end
 
+      module ConnectorRequests
+      end
+
+      module Connectors
+      end
+
       module Environments
       end
 
@@ -180,10 +212,21 @@ module Anthropic
       end
 
       module Organization
+        module Academy
+        end
+
         module Analytics
           module Apps
             module Chat
             end
+          end
+        end
+
+        module Apps
+          module Projects
+          end
+
+          module ProjectTagKeys
           end
         end
 
@@ -195,6 +238,12 @@ module Anthropic
         module ClaudeTag
           module Bundles
           end
+        end
+
+        module ConnectorRequests
+        end
+
+        module Connectors
         end
 
         module Federation
@@ -235,6 +284,9 @@ module Anthropic
       end
 
       module Projects
+      end
+
+      module ProjectTagKeys
       end
 
       module Providers

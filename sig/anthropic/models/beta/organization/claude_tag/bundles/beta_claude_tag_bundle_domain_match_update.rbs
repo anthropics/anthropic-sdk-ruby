@@ -1,0 +1,45 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        module ClaudeTag
+          module Bundles
+            type beta_claude_tag_bundle_domain_match_update =
+              {
+                hosts: ::Array[String],
+                http_methods: ::Array[Anthropic::Models::Beta::Organization::ClaudeTag::Bundles::beta_claude_tag_bundle_domain_method]?,
+                path_patterns: ::Array[String]?,
+                ports: ::Array[Integer]?
+              }
+
+            class BetaClaudeTagBundleDomainMatchUpdate < Anthropic::Internal::Type::BaseModel
+              attr_reader hosts: ::Array[String]?
+
+              def hosts=: (::Array[String]) -> ::Array[String]
+
+              attr_accessor http_methods: ::Array[Anthropic::Models::Beta::Organization::ClaudeTag::Bundles::beta_claude_tag_bundle_domain_method]?
+
+              attr_accessor path_patterns: ::Array[String]?
+
+              attr_accessor ports: ::Array[Integer]?
+
+              def initialize: (
+                ?hosts: ::Array[String],
+                ?http_methods: ::Array[Anthropic::Models::Beta::Organization::ClaudeTag::Bundles::beta_claude_tag_bundle_domain_method]?,
+                ?path_patterns: ::Array[String]?,
+                ?ports: ::Array[Integer]?
+              ) -> void
+
+              def to_hash: -> {
+                hosts: ::Array[String],
+                http_methods: ::Array[Anthropic::Models::Beta::Organization::ClaudeTag::Bundles::beta_claude_tag_bundle_domain_method]?,
+                path_patterns: ::Array[String]?,
+                ports: ::Array[Integer]?
+              }
+            end
+          end
+        end
+      end
+    end
+  end
+end

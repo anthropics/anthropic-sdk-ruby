@@ -87,7 +87,7 @@ module Anthropic
 
           # Replacement tool list. Full replacement: the provided array becomes the tool
           # configuration. Send an empty array or null to clear; omit to preserve the
-          # agent's tools. Maximum 128. `web_fetch` and `web_search` are not supported on
+          # agent's tools. Maximum 256. `web_fetch` and `web_search` are not supported on
           # Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
           sig do
             returns(
@@ -175,7 +175,7 @@ module Anthropic
             system_: nil,
             # Replacement tool list. Full replacement: the provided array becomes the tool
             # configuration. Send an empty array or null to clear; omit to preserve the
-            # agent's tools. Maximum 128. `web_fetch` and `web_search` are not supported on
+            # agent's tools. Maximum 256. `web_fetch` and `web_search` are not supported on
             # Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
             tools: nil,
             # The specific `agent` version to use. Omit, or send null, to use the latest

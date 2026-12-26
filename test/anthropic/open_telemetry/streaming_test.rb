@@ -136,7 +136,7 @@ class Anthropic::Test::OpenTelemetryStreamingTest < Anthropic::Test::OpenTelemet
   end
 
   def test_a_stream_reports_the_tokens_of_compactions_once_it_has_read_them
-    sampling = {**COMPACTION, type: "message"}
+    sampling = {**COMPACTION, type: "message", output_tokens: 5}
     iterations = [COMPACTION, sampling, {**COMPACTION, input_tokens: 1, output_tokens: 2}]
     delta = STREAM_EVENTS[4]
     delta = {**delta, usage: {**delta[:usage], iterations: iterations}}
@@ -263,6 +263,17 @@ class Anthropic::Test::OpenTelemetryStreamingTest < Anthropic::Test::OpenTelemet
       assert_equal([["api_error", 15]] * 2, spans.map { _1.attributes.values_at(*started) })
       assert_equal(["end_turn", 5, 3, 123, 40], spans.first.attributes.values_at(*final))
       assert_equal([nil] * 5, spans.last.attributes.values_at(*final))
+    end
+  end
+
+  def test_the_span_of_a_refused_stream_has_the_refusals_category
+    refused = {stop_reason: "refusal", stop_sequence: nil, stop_details: {type: "refusal", category: "cyber", explanation: nil}}
+    RESOURCES.each do |name, url|
+      @exporter.reset
+      stub_messages(stream_response([*STREAM_EVENTS[0..3], {**STREAM_EVENTS[4], delta: refused}, STREAM_EVENTS[5]]), url: url)
+      messages_resource(client, name).stream_raw(**PARAMS).each {}
+
+      assert_equal("cyber", only_span.attributes["anthropic.message.stop_details.category"])
     end
   end
 

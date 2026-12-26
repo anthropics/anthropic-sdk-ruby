@@ -1,0 +1,40 @@
+module Anthropic
+  module Models
+    module Organization
+      type telemetry_destination_state =
+        Anthropic::Organization::TelemetryDestinationStateEnabled
+        | Anthropic::Organization::TelemetryDestinationStateDisabled
+
+      module TelemetryDestinationState
+        extend Anthropic::Internal::Type::Union
+
+        type type_ = :enabled | :disabled
+
+        module Type
+          extend Anthropic::Internal::Type::Enum
+
+          ENABLED: :enabled
+          DISABLED: :disabled
+
+          def self?.values: -> ::Array[Anthropic::Models::Organization::TelemetryDestinationState::type_]
+        end
+
+        def self?.variants: -> ::Array[Anthropic::Models::Organization::telemetry_destination_state]
+
+        def self.new:
+          (
+            type: :enabled | "enabled"
+          ) -> Anthropic::Organization::TelemetryDestinationStateEnabled
+          | (
+            type: :disabled | "disabled",
+            reason: Anthropic::Models::Organization::telemetry_destination_disabled_reason
+          ) -> Anthropic::Organization::TelemetryDestinationStateDisabled
+          | (
+            type: Anthropic::Models::Organization::TelemetryDestinationState::type_
+            | String,
+            ?reason: Anthropic::Models::Organization::telemetry_destination_disabled_reason
+          ) -> Anthropic::Models::Organization::telemetry_destination_state
+      end
+    end
+  end
+end

@@ -23,11 +23,15 @@ module Anthropic
 
             # A tool confirmation event that approves or denies a pending tool execution.
             variant :"user.tool_confirmation",
-                    -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserToolConfirmationEvent }
+                    -> {
+                      Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserToolConfirmationEvent
+                    }
 
             # Event sent by the client providing the result of a custom tool execution.
             variant :"user.custom_tool_result",
-                    -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserCustomToolResultEvent }
+                    -> {
+                      Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserCustomToolResultEvent
+                    }
 
             # A stored `user.define_outcome` event. It holds the server-generated `outcome_id` that the `span.outcome_evaluation_*` events reference. Amazon Bedrock does not support outcomes: a request that sends this event fails with a 400 error. When the error has details, `error.details.error_code` is `feature_unsupported_on_platform`.
             variant :"user.define_outcome",
@@ -37,9 +41,10 @@ module Anthropic
             variant :"user.tool_result", -> { Anthropic::Beta::BetaManagedAgentsUserToolResultEvent }
 
             # A mid-conversation system message event. Carries system-role content that is appended to the session as a `role: "system"` turn.
-            variant :"system.message", -> { Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSystemMessageEvent }
+            variant :"system.message",
+                    -> { Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSystemMessageEvent }
 
-            # Event emitted when the agent calls a custom tool. The session goes idle until the client sends a `user.custom_tool_result` event with the result. The client can send it as soon as this event arrives, without waiting for `session.status_idle`.
+            # Event emitted when the agent calls a custom tool. When `evaluated_permission` is present, act on it as soon as this event arrives, without waiting for `session.status_idle`: on `allow`, run the tool and send `user.custom_tool_result`; on `ask`, send `user.tool_confirmation`; on `deny`, do not run the tool. The session stays `running` while it has other work to do, so an idle event for this call can come much later, or never. When `evaluated_permission` is absent, no decision is shown and the server may have refused the call: run it only once a `session.status_idle` lists its id in `stop_reason.event_ids`, even if that takes a long time or never happens. In either case, the server can close a call before the client answers it, for example at an interrupt: a result for this event's id that the client did not send then appears on the thread that made the call. The call is then over: do not start the tool, stop it if it is running, and send nothing more for this id.
             variant :"agent.custom_tool_use",
                     -> { Anthropic::Beta::Sessions::BetaManagedAgentsAgentCustomToolUseEvent }
 
@@ -50,7 +55,8 @@ module Anthropic
             variant :"agent.thinking", -> { Anthropic::Beta::Sessions::BetaManagedAgentsAgentThinkingEvent }
 
             # Event emitted when the agent invokes a tool provided by an MCP server.
-            variant :"agent.mcp_tool_use", -> { Anthropic::Beta::Sessions::BetaManagedAgentsAgentMCPToolUseEvent }
+            variant :"agent.mcp_tool_use",
+                    -> { Anthropic::Beta::Sessions::BetaManagedAgentsAgentMCPToolUseEvent }
 
             # Event representing the result of an MCP tool execution.
             variant :"agent.mcp_tool_result",
@@ -59,7 +65,7 @@ module Anthropic
             # Event emitted when the agent invokes a built-in agent tool.
             variant :"agent.tool_use", -> { Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolUseEvent }
 
-            # Event representing the result of an agent tool execution.
+            # The result of a tool call that the service ran or ended itself, such as a memory tool call, or a built-in tool call that was interrupted or denied. A call that goes to the sandbox normally gets a `user.tool_result` event instead, even when the sandbox does not start or stops answering. Clients cannot send either event.
             variant :"agent.tool_result",
                     -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockAgentToolResultEvent }
 
@@ -88,7 +94,8 @@ module Anthropic
                     -> { Anthropic::Beta::Sessions::BetaManagedAgentsSessionStatusRunningEvent }
 
             # Indicates the agent has paused and is awaiting user input.
-            variant :"session.status_idle", -> { Anthropic::Beta::Sessions::BetaManagedAgentsSessionStatusIdleEvent }
+            variant :"session.status_idle",
+                    -> { Anthropic::Beta::Sessions::BetaManagedAgentsSessionStatusIdleEvent }
 
             # Indicates the session has terminated, either due to an error or completion.
             variant :"session.status_terminated",
@@ -115,7 +122,8 @@ module Anthropic
                     -> { Anthropic::Beta::Sessions::BetaManagedAgentsSessionThreadStatusRescheduledEvent }
 
             # Emitted when a session update changed at least one field. The new configuration applies from the next turn.
-            variant :"session.updated", -> { Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionUpdatedEvent }
+            variant :"session.updated",
+                    -> { Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionUpdatedEvent }
 
             # Emitted when a session has been deleted. Terminates any active event stream — no further events will be emitted for this session.
             variant :"session.deleted", -> { Anthropic::Beta::Sessions::BetaManagedAgentsSessionDeletedEvent }
@@ -129,11 +137,15 @@ module Anthropic
             #
             # Act on this event when it arrives. Do not wait for `session.status_idle`, which comes only when every thread is idle. The `session.thread_status_idle` event of the waiting thread has `stop_reason.type` `requires_action`, and its `stop_reason.event_ids` holds this event's id.
             variant :"agent.mcp_elicitation",
-                    -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockAgentMCPElicitationEvent }
+                    -> {
+                      Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockAgentMCPElicitationEvent
+                    }
 
             # An answer to an `agent.mcp_elicitation`, as the service returns it. The event list holds only the answer that the service applied. The response to your send-events request holds this event for every answer, even for an answer that the service did not apply.
             variant :"user.mcp_elicitation_response",
-                    -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMCPElicitationResponseEvent }
+                    -> {
+                      Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMCPElicitationResponseEvent
+                    }
 
             # Emitted when a model request is initiated by the agent.
             variant :"span.model_request_start",
@@ -226,27 +238,27 @@ module Anthropic
             #
             #   @option args [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsImageBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsDocumentBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRedactedBlock>, Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsImageBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsDocumentBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSearchResultBlock>, Array<Anthropic::Models::Beta::BetaManagedAgentsSystemContentBlock>, Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRedactedBlock>] :content Array of content blocks comprising the user message.
             #
-            #   @option args [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, nil] :sent_by The caller that sent this event. Null when no sender was recorded.
+            #   @option args [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsIAMUserActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRootUserActor, nil] :sent_by The caller that sent this event. Null when no sender was recorded.
             #
-            #   @option args [Time, Time, nil] :processed_at Timestamp when the agent finished processing this message. Omitted while the eve
+            #   @option args [Time, Time, nil] :processed_at Timestamp when the agent finished processing this message.
             #
-            #   @option args [String, String, nil] :session_thread_id If absent, interrupts every non-archived thread in a multiagent session (or the
+            #   @option args [String, String, nil] :session_thread_id If absent, interrupts every non-archived thread in a multiagent session (or the…
             #
             #   @option args [Symbol, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserToolConfirmationEvent::Result, String] :result The confirmation result: 'allow' or 'deny'.
             #
-            #   @option args [String] :tool_use_id The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result corresp
+            #   @option args [String] :tool_use_id The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use`…
             #
             #   @option args [String] :deny_message Message providing context for a 'deny' decision.
             #
-            #   @option args [String] :custom_tool_use_id The id of the `agent.custom_tool_use` event this result corresponds to. It is al
+            #   @option args [String] :custom_tool_use_id The id of the `agent.custom_tool_use` event this result corresponds to.
             #
             #   @option args [Boolean, Boolean, nil] :is_error Whether the tool execution resulted in an error.
             #
             #   @option args [String] :description What the agent should produce. Copied from the input event.
             #
-            #   @option args [Integer, nil] :max_iterations Evaluate-then-revise cycles before giving up. Null when the input event set none
+            #   @option args [Integer, nil] :max_iterations Evaluate-then-revise cycles before giving up.
             #
-            #   @option args [String] :outcome_id Server-generated `outc_` ID for this outcome. Referenced by
+            #   @option args [String] :outcome_id Server-generated `outc_` ID for this outcome.
             #
             #   @option args [Anthropic::Models::Beta::Sessions::BetaManagedAgentsFileRubric, Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextRubric] :rubric How to grade the outcome.
             #
@@ -254,37 +266,37 @@ module Anthropic
             #
             #   @option args [String] :name Name of the custom tool being called.
             #
+            #   @option args [Symbol, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentEvaluatedPermission] :evaluated_permission The server's permission decision for this call.
+            #
+            #   @option args [Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAllow, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAsk, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAuto] :evaluation Which resolved permission_policy produced evaluated_permission: always_allow…
+            #
             #   @option args [String] :mcp_server_name Name of the MCP server providing the tool.
-            #
-            #   @option args [Symbol, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentEvaluatedPermission] :evaluated_permission The evaluated permission policy for this tool invocation.
-            #
-            #   @option args [Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAllow, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAsk, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAuto] :evaluation Which resolved permission_policy produced evaluated_permission: always_allow, al
             #
             #   @option args [String] :mcp_tool_use_id The id of the `agent.mcp_tool_use` event this result corresponds to.
             #
             #   @option args [String] :from_session_thread_id Public `sthr_` ID of the thread that sent the message.
             #
-            #   @option args [String, nil] :from_agent_name Name of the callable agent this message came from. Absent when received from the
+            #   @option args [String, nil] :from_agent_name Name of the callable agent this message came from.
             #
             #   @option args [String] :to_session_thread_id Public `sthr_` ID of the thread the message was sent to.
             #
-            #   @option args [String, nil] :to_agent_name Name of the callable agent this message was sent to. Absent when sent to the pri
+            #   @option args [String, nil] :to_agent_name Name of the callable agent this message was sent to.
             #
             #   @option args [Anthropic::Models::Beta::Sessions::BetaManagedAgentsUnknownErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsModelOverloadedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsModelRateLimitedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsModelRequestFailedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsMCPConnectionFailedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsMCPAuthenticationFailedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsToolUseLimitReachedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsCompactionLimitReachedErrorObject, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsS3AccessDeniedErrorObject, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsS3NotFoundErrorObject, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsS3MountErrorObject, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsS3CopyErrorObject, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsMountPathConflictErrorObject, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsWorkingDirectoryErrorObject] :error
             #
-            #   @option args [Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionRefusalStopDetails, nil] :stop_details Structured information about why the session stopped. `null` when there is nothi
+            #   @option args [Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionRefusalStopDetails, nil] :stop_details Structured information about why the session stopped.
             #
             #   @option args [Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionEndTurn, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionRequiresAction, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionRetriesExhausted, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionBudgetReached, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionRefusal] :stop_reason
             #
             #   @option args [String] :agent_name Name of the callable agent the thread runs.
             #
-            #   @option args [String, nil] :workflow_run_id Identifier of the workflow run that created the thread, or `null` for any other
+            #   @option args [String, nil] :workflow_run_id Identifier of the workflow run that created the thread, or `null` for any other…
             #
-            #   @option args [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionAgent] :agent The session's effective agent configuration after the update. Present only when
+            #   @option args [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionAgent] :agent The session's effective agent configuration after the update.
             #
-            #   @option args [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit, nil] :budget The session's budget after the update: the new budget when set or replaced, or n
+            #   @option args [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit, nil] :budget The session's budget after the update: the new budget when set or replaced, or…
             #
-            #   @option args [Hash{Symbol=>String}] :metadata The session's full metadata after the update, when this field has entries. If th
+            #   @option args [Hash{Symbol=>String}] :metadata The session's full metadata after the update, when this field has entries.
             #
             #   @option args [String] :title The session's new title. Present only when the update changed it.
             #
@@ -294,23 +306,23 @@ module Anthropic
             #
             #   @option args [String] :mcp_elicitation_id The id of the `agent.mcp_elicitation` event that this answers.
             #
-            #   @option args [Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationAccept, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationDecline, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationCancel] :response The answer. More types can be added: if you read a type that you do not recogniz
+            #   @option args [Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationAccept, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationDecline, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationCancel] :response The answer.
             #
             #   @option args [String] :model_request_start_id The id of the corresponding `span.model_request_start` event.
             #
             #   @option args [Anthropic::Models::Beta::Sessions::BetaManagedAgentsSpanModelUsage] :model_usage Token usage for this model request.
             #
-            #   @option args [Integer] :iteration 0-indexed revision cycle. 0 is the first evaluation; 1 is the re-evaluation afte
+            #   @option args [Integer] :iteration 0-indexed revision cycle.
             #
-            #   @option args [String] :explanation Human-readable explanation of the verdict. For `needs_revision`, describes which
+            #   @option args [String] :explanation Human-readable explanation of the verdict.
             #
             #   @option args [String] :outcome_evaluation_start_id The id of the corresponding `span.outcome_evaluation_start` event.
             #
-            #   @option args [Anthropic::Models::Beta::BetaManagedAgentsAgentMessagePreview, Anthropic::Models::Beta::BetaManagedAgentsAgentThinkingPreview] :event The previewed event's type and id. The event type determines which delta types t
+            #   @option args [Anthropic::Models::Beta::BetaManagedAgentsAgentMessagePreview, Anthropic::Models::Beta::BetaManagedAgentsAgentThinkingPreview] :event The previewed event's type and id.
             #
-            #   @option args [Anthropic::Models::Beta::BetaManagedAgentsDeltaContent] :delta One fragment of the previewed event. The delta type is named for the previewed e
+            #   @option args [Anthropic::Models::Beta::BetaManagedAgentsDeltaContent] :delta One fragment of the previewed event.
             #
-            #   @option args [String] :event_id The id of the event being previewed. Matches event.id on the corresponding event
+            #   @option args [String] :event_id The id of the event being previewed.
             #
             # @raise [ArgumentError]
             # @return [Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMessageEvent, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserInterruptEvent, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserToolConfirmationEvent, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserCustomToolResultEvent, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserDefineOutcomeEvent, Anthropic::Models::Beta::BetaManagedAgentsUserToolResultEvent, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSystemMessageEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentCustomToolUseEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentMessageEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentThinkingEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentMCPToolUseEvent, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockAgentMCPToolResultEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolUseEvent, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockAgentToolResultEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentThreadMessageReceivedEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentThreadMessageSentEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentThreadContextCompactedEvent, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockSessionErrorEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionStatusRescheduledEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionStatusRunningEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionStatusIdleEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionStatusTerminatedEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionThreadCreatedEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionThreadStatusRunningEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionThreadStatusIdleEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionThreadStatusTerminatedEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionThreadStatusRescheduledEvent, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionUpdatedEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionDeletedEvent, Anthropic::Models::Beta::BetaManagedAgentsSessionUsageEvent, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockAgentMCPElicitationEvent, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMCPElicitationResponseEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSpanModelRequestStartEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSpanModelRequestEndEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSpanOutcomeEvaluationStartEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSpanOutcomeEvaluationEndEvent, Anthropic::Models::Beta::BetaManagedAgentsStartEvent, Anthropic::Models::Beta::BetaManagedAgentsDeltaEvent]
@@ -321,9 +333,13 @@ module Anthropic
               when :"user.interrupt"
                 Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserInterruptEvent.new(**args)
               when :"user.tool_confirmation"
-                Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserToolConfirmationEvent.new(**args)
+                Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserToolConfirmationEvent.new(
+                  **args
+                )
               when :"user.custom_tool_result"
-                Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserCustomToolResultEvent.new(**args)
+                Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserCustomToolResultEvent.new(
+                  **args
+                )
               when :"user.define_outcome"
                 Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserDefineOutcomeEvent.new(**args)
               when :"user.tool_result"
@@ -339,7 +355,9 @@ module Anthropic
               when :"agent.mcp_tool_use"
                 Anthropic::Beta::Sessions::BetaManagedAgentsAgentMCPToolUseEvent.new(**args)
               when :"agent.mcp_tool_result"
-                Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockAgentMCPToolResultEvent.new(**args)
+                Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockAgentMCPToolResultEvent.new(
+                  **args
+                )
               when :"agent.tool_use"
                 Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolUseEvent.new(**args)
               when :"agent.tool_result"
@@ -377,9 +395,13 @@ module Anthropic
               when :"session.usage"
                 Anthropic::Beta::BetaManagedAgentsSessionUsageEvent.new(**args)
               when :"agent.mcp_elicitation"
-                Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockAgentMCPElicitationEvent.new(**args)
+                Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockAgentMCPElicitationEvent.new(
+                  **args
+                )
               when :"user.mcp_elicitation_response"
-                Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMCPElicitationResponseEvent.new(**args)
+                Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMCPElicitationResponseEvent.new(
+                  **args
+                )
               when :"span.model_request_start"
                 Anthropic::Beta::Sessions::BetaManagedAgentsSpanModelRequestStartEvent.new(**args)
               when :"span.model_request_end"

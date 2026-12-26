@@ -6,6 +6,7 @@ module Anthropic
       type beta_webhook_deployment_run_started_event_data =
         {
           id: String,
+          deployment_run_id: String,
           organization_id: String,
           type: :"deployment_run.started",
           workspace_id: String
@@ -13,6 +14,8 @@ module Anthropic
 
       class BetaWebhookDeploymentRunStartedEventData < Anthropic::Internal::Type::BaseModel
         attr_accessor id: String
+
+        attr_accessor deployment_run_id: String
 
         attr_accessor organization_id: String
 
@@ -22,6 +25,7 @@ module Anthropic
 
         def initialize: (
           id: String,
+          deployment_run_id: String,
           organization_id: String,
           workspace_id: String,
           ?type: :"deployment_run.started"
@@ -29,6 +33,7 @@ module Anthropic
 
         def to_hash: -> {
           id: String,
+          deployment_run_id: String,
           organization_id: String,
           type: :"deployment_run.started",
           workspace_id: String

@@ -18,7 +18,7 @@ module Anthropic
           # destinations, including disabled ones.
           #
           # See the
-          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#add-a-destination)
+          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#add-a-destination)
           # to learn more about adding a destination.
           sig do
             params(
@@ -32,7 +32,9 @@ module Anthropic
               display_name: T.nilable(String),
               headers: T::Hash[Symbol, String],
               traces:
-                Anthropic::Beta::Organization::BetaTelemetryDestinationTracesParams::OrHash,
+                T.nilable(
+                  Anthropic::Beta::Organization::BetaTelemetryDestinationTracesParams::OrHash
+                ),
               betas:
                 T::Array[T.any(Anthropic::AnthropicBeta::OrSymbol, String)],
               request_options: Anthropic::RequestOptions::OrHash
@@ -71,8 +73,7 @@ module Anthropic
             # Body param: The settings for the traces that the destination receives. If you
             # leave it out, every setting takes its default.
             traces: nil,
-            # Header param: This endpoint is in beta: requests must send
-            # `telemetry-destinations-2026-08-11` in this header.
+            # Header param: Optional header to specify the beta version(s) you want to use.
             betas: nil,
             request_options: {}
           )
@@ -81,7 +82,7 @@ module Anthropic
           # Read a destination's configuration, state, and most recent delivery results.
           #
           # See the
-          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#delivery-and-health)
+          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health)
           # to learn how the API delivers spans and when it disables a destination.
           sig do
             params(
@@ -94,8 +95,7 @@ module Anthropic
           def retrieve(
             # ID of the destination (`tdst_...`).
             destination_id,
-            # This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11`
-            # in this header.
+            # Optional header to specify the beta version(s) you want to use.
             betas: nil,
             request_options: {}
           )
@@ -114,7 +114,7 @@ module Anthropic
           # update.
           #
           # See the
-          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#delivery-and-health)
+          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health)
           # to learn more about changing a destination.
           sig do
             params(
@@ -184,11 +184,9 @@ module Anthropic
             # can't be `null`.
             #
             # The API refuses an update that changes the type or sends `workspace_ids` while
-            # the destination's list has more than 750 workspaces. Remove workspaces one at a
-            # time until 750 or fewer remain, then send the update again.
+            # the destination's list has more than 750 workspaces.
             workspaces: nil,
-            # Header param: This endpoint is in beta: requests must send
-            # `telemetry-destinations-2026-08-11` in this header.
+            # Header param: Optional header to specify the beta version(s) you want to use.
             betas: nil,
             request_options: {}
           )
@@ -198,7 +196,7 @@ module Anthropic
           # cover given workspaces.
           #
           # See the
-          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#set-up-api-tracing)
+          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api)
           # to learn more about destinations.
           sig do
             params(
@@ -230,8 +228,7 @@ module Anthropic
             # match. An ID that isn't the ID of one of the organization's workspaces doesn't
             # match any destination, not even one whose type is `all`.
             workspace_ids: nil,
-            # Header param: This endpoint is in beta: requests must send
-            # `telemetry-destinations-2026-08-11` in this header.
+            # Header param: Optional header to specify the beta version(s) you want to use.
             betas: nil,
             request_options: {}
           )
@@ -244,7 +241,7 @@ module Anthropic
           # destination can't be read, listed, or restored.
           #
           # See the
-          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#delivery-and-health)
+          # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health)
           # to learn more about managing a destination.
           sig do
             params(
@@ -259,8 +256,7 @@ module Anthropic
           def delete(
             # ID of the destination (`tdst_...`).
             destination_id,
-            # This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11`
-            # in this header.
+            # Optional header to specify the beta version(s) you want to use.
             betas: nil,
             request_options: {}
           )
@@ -287,8 +283,7 @@ module Anthropic
           def test_(
             # ID of the destination to test (starts with `tdst_`).
             destination_id,
-            # This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11`
-            # in this header.
+            # Optional header to specify the beta version(s) you want to use.
             betas: nil,
             request_options: {}
           )

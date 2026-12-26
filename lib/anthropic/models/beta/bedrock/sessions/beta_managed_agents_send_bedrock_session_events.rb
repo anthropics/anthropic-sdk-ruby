@@ -12,7 +12,11 @@ module Anthropic
             #
             #   @return [Array<Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMessageEvent, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserInterruptEvent, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserToolConfirmationEvent, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserCustomToolResultEvent, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSystemMessageEvent, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMCPElicitationResponseEvent>]
             required :data,
-                     -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockInputEvent] }
+                     -> {
+                       Anthropic::Internal::Type::ArrayOf[
+                         union: Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockInputEvent
+                       ]
+                     }
 
             # @!method initialize(data:)
             #   Events that were successfully sent to the session.

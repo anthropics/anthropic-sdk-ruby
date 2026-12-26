@@ -9,6 +9,10 @@ module Anthropic
     module Model
       extend Anthropic::Internal::Type::Union
 
+      variant const: -> { Anthropic::Models::Model::CLAUDE_OPUS_5_6 }
+
+      variant const: -> { Anthropic::Models::Model::CLAUDE_SONNET_5_6 }
+
       variant const: -> { Anthropic::Models::Model::CLAUDE_FABLE_5_2 }
 
       variant const: -> { Anthropic::Models::Model::CLAUDE_MYTHOS_5_2 }
@@ -35,8 +39,6 @@ module Anthropic
 
       variant const: -> { Anthropic::Models::Model::CLAUDE_OPUS_4_7 }
 
-      variant const: -> { Anthropic::Models::Model::CLAUDE_MYTHOS_PREVIEW }
-
       variant const: -> { Anthropic::Models::Model::CLAUDE_OPUS_4_6 }
 
       variant const: -> { Anthropic::Models::Model::CLAUDE_SONNET_4_6 }
@@ -59,6 +61,12 @@ module Anthropic
       end
 
       # @!group
+
+      # Powerful intelligence for coding, knowledge work, and long-running agents
+      CLAUDE_OPUS_5_6 = :"claude-opus-5-6"
+
+      # Efficient model for coding and agents
+      CLAUDE_SONNET_5_6 = :"claude-sonnet-5-6"
 
       # Built for the most ambitious work in coding, enterprise workflows, and the sciences
       CLAUDE_FABLE_5_2 = :"claude-fable-5-2"
@@ -98,12 +106,6 @@ module Anthropic
 
       # Powerful intelligence for long-running agents and coding
       CLAUDE_OPUS_4_7 = :"claude-opus-4-7"
-
-      # New class of intelligence, strongest in coding and cybersecurity
-      # @deprecated Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5.
-      # Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more
-      # information.
-      CLAUDE_MYTHOS_PREVIEW = :"claude-mythos-preview"
 
       # Powerful intelligence for long-running agents and coding
       CLAUDE_OPUS_4_6 = :"claude-opus-4-6"

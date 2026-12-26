@@ -10,6 +10,7 @@ module Anthropic
           cache_control: Anthropic::Beta::BetaCacheControlEphemeral?,
           content: Anthropic::Models::Beta::BetaToolResultBlockParam::content,
           is_error: bool,
+          status: Anthropic::Models::Beta::BetaToolResultBlockParam::status,
           toolset_name: String?
         }
 
@@ -30,6 +31,12 @@ module Anthropic
 
         def is_error=: (bool) -> bool
 
+        attr_reader status: Anthropic::Models::Beta::BetaToolResultBlockParam::status?
+
+        def status=: (
+          Anthropic::Models::Beta::BetaToolResultBlockParam::status
+        ) -> Anthropic::Models::Beta::BetaToolResultBlockParam::status
+
         attr_accessor toolset_name: String?
 
         def initialize: (
@@ -37,6 +44,7 @@ module Anthropic
           ?cache_control: Anthropic::Beta::BetaCacheControlEphemeral?,
           ?content: Anthropic::Models::Beta::BetaToolResultBlockParam::content,
           ?is_error: bool,
+          ?status: Anthropic::Models::Beta::BetaToolResultBlockParam::status,
           ?toolset_name: String?,
           ?type: :tool_result
         ) -> void
@@ -47,6 +55,7 @@ module Anthropic
           cache_control: Anthropic::Beta::BetaCacheControlEphemeral?,
           content: Anthropic::Models::Beta::BetaToolResultBlockParam::content,
           is_error: bool,
+          status: Anthropic::Models::Beta::BetaToolResultBlockParam::status,
           toolset_name: String?
         }
 
@@ -155,6 +164,18 @@ module Anthropic
           def self?.variants: -> ::Array[Anthropic::Models::Beta::BetaToolResultBlockParam::content]
 
           ContentArray: Anthropic::Internal::Type::Converter
+        end
+
+        type status = :running | :completed | :failed
+
+        module Status
+          extend Anthropic::Internal::Type::Enum
+
+          RUNNING: :running
+          COMPLETED: :completed
+          FAILED: :failed
+
+          def self?.values: -> ::Array[Anthropic::Models::Beta::BetaToolResultBlockParam::status]
         end
       end
     end

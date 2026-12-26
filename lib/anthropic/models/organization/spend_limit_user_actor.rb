@@ -46,9 +46,9 @@ module Anthropic
         #
         #   @param deleted [Boolean] True only when the underlying account has been deleted.
         #
-        #   @param email_address [String, nil] The user's email address. Null when the account is unavailable or has been delet
+        #   @param email_address [String, nil] The user's email address.
         #
-        #   @param name [String, nil] The user's current display name. Null when the account is unavailable, has been
+        #   @param name [String, nil] The user's current display name.
         #
         #   @param user_id [String] Tagged ID of the user.
         #

@@ -51,7 +51,12 @@ module Anthropic
                   Anthropic::Beta::Sessions::BetaManagedAgentsRepositoryForbiddenErrorObject::OrHash,
                   Anthropic::Beta::Sessions::BetaManagedAgentsRepositoryNotFoundErrorObject::OrHash,
                   Anthropic::Beta::Sessions::BetaManagedAgentsRepositoryCheckoutErrorObject::OrHash,
-                  Anthropic::Beta::Sessions::BetaManagedAgentsRepositoryCloneErrorObject::OrHash
+                  Anthropic::Beta::Sessions::BetaManagedAgentsRepositoryCloneErrorObject::OrHash,
+                  Anthropic::Beta::Sessions::BetaManagedAgentsMediaDownloadFailedErrorObject::OrHash,
+                  Anthropic::Beta::Sessions::BetaManagedAgentsMediaProcessingFailedErrorObject::OrHash,
+                  Anthropic::Beta::Sessions::BetaManagedAgentsImageDimensionsTooLargeErrorObject::OrHash,
+                  Anthropic::Beta::Sessions::BetaManagedAgentsFileNotFoundErrorObject::OrHash,
+                  Anthropic::Beta::Sessions::BetaManagedAgentsMediaRejectedErrorObject::OrHash
                 ),
               processed_at: Time,
               type: Symbol
@@ -101,7 +106,12 @@ module Anthropic
                   Anthropic::Beta::Sessions::BetaManagedAgentsRepositoryForbiddenErrorObject,
                   Anthropic::Beta::Sessions::BetaManagedAgentsRepositoryNotFoundErrorObject,
                   Anthropic::Beta::Sessions::BetaManagedAgentsRepositoryCheckoutErrorObject,
-                  Anthropic::Beta::Sessions::BetaManagedAgentsRepositoryCloneErrorObject
+                  Anthropic::Beta::Sessions::BetaManagedAgentsRepositoryCloneErrorObject,
+                  Anthropic::Beta::Sessions::BetaManagedAgentsMediaDownloadFailedErrorObject,
+                  Anthropic::Beta::Sessions::BetaManagedAgentsMediaProcessingFailedErrorObject,
+                  Anthropic::Beta::Sessions::BetaManagedAgentsImageDimensionsTooLargeErrorObject,
+                  Anthropic::Beta::Sessions::BetaManagedAgentsFileNotFoundErrorObject,
+                  Anthropic::Beta::Sessions::BetaManagedAgentsMediaRejectedErrorObject
                 )
               end
 
@@ -192,6 +202,31 @@ module Anthropic
                   :repository_clone_error,
                   Anthropic::Beta::Sessions::BetaManagedAgentsSessionErrorEvent::Error::Type::TaggedSymbol
                 )
+              MEDIA_DOWNLOAD_FAILED_ERROR =
+                T.let(
+                  :media_download_failed_error,
+                  Anthropic::Beta::Sessions::BetaManagedAgentsSessionErrorEvent::Error::Type::TaggedSymbol
+                )
+              MEDIA_PROCESSING_FAILED_ERROR =
+                T.let(
+                  :media_processing_failed_error,
+                  Anthropic::Beta::Sessions::BetaManagedAgentsSessionErrorEvent::Error::Type::TaggedSymbol
+                )
+              IMAGE_DIMENSIONS_TOO_LARGE_ERROR =
+                T.let(
+                  :image_dimensions_too_large_error,
+                  Anthropic::Beta::Sessions::BetaManagedAgentsSessionErrorEvent::Error::Type::TaggedSymbol
+                )
+              FILE_NOT_FOUND_ERROR =
+                T.let(
+                  :file_not_found_error,
+                  Anthropic::Beta::Sessions::BetaManagedAgentsSessionErrorEvent::Error::Type::TaggedSymbol
+                )
+              MEDIA_REJECTED_ERROR =
+                T.let(
+                  :media_rejected_error,
+                  Anthropic::Beta::Sessions::BetaManagedAgentsSessionErrorEvent::Error::Type::TaggedSymbol
+                )
 
               sig do
                 override.returns(
@@ -230,7 +265,9 @@ module Anthropic
                 mcp_server_name: String,
                 credential_id: String,
                 vault_id: String,
-                repository_url: T.nilable(String)
+                repository_url: T.nilable(String),
+                content_index: T.nilable(Integer),
+                event_id: T.nilable(String)
               ).returns(
                 Anthropic::Beta::Sessions::BetaManagedAgentsSessionErrorEvent::Error::Variants
               )
@@ -249,7 +286,13 @@ module Anthropic
               vault_id: nil,
               # URL of the repository that could not be cloned. Null when it could not be
               # identified.
-              repository_url: nil
+              repository_url: nil,
+              # The block's zero-based position in that event's `content`. Null when the
+              # position is not known.
+              content_index: nil,
+              # The `id` of the event whose `content` holds the block. Null when the event is
+              # not known.
+              event_id: nil
             )
             end
           end

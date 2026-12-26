@@ -56,8 +56,7 @@ module Anthropic
             end
             attr_accessor :target_type
 
-            # This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this
-            # header.
+            # Optional header to specify the beta version(s) you want to use.
             sig do
               returns(
                 T.nilable(
@@ -111,8 +110,7 @@ module Anthropic
               # Only settings for this kind of target: `organization` (the organization-wide
               # setting) or `rbac_group` (an RBAC Group's).
               target_type: nil,
-              # This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this
-              # header.
+              # Optional header to specify the beta version(s) you want to use.
               betas: nil,
               request_options: {}
             )

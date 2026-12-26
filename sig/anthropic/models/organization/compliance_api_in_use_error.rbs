@@ -1,0 +1,11 @@
+module Anthropic
+  module Models
+    module Organization
+      class ComplianceAPIInUseError < Anthropic::Errors::BadRequestError
+        def error_code: -> :compliance_api_in_use
+
+        def details: -> Anthropic::Organization::ComplianceAPIInUseErrorDetails
+      end
+    end
+  end
+end

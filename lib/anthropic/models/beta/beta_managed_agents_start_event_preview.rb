@@ -35,7 +35,7 @@ module Anthropic
         #
         # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
         #
-        #   @option args [String] :id The id the buffered agent.message will carry if it is emitted. Matches the event
+        #   @option args [String] :id The id the buffered agent.message will carry if it is emitted.
         #
         # @raise [ArgumentError]
         # @return [Anthropic::Models::Beta::BetaManagedAgentsAgentMessagePreview, Anthropic::Models::Beta::BetaManagedAgentsAgentThinkingPreview]

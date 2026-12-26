@@ -43,9 +43,9 @@ module Anthropic
       #
       #   @param id [String]
       #
-      #   @param caller_ [Anthropic::Models::DirectCaller, Anthropic::Models::ServerToolCaller, Anthropic::Models::ServerToolCaller20260120] Which party invoked the tool call: the model directly, or a server tool on its b
+      #   @param caller_ [Anthropic::Models::DirectCaller, Anthropic::Models::ServerToolCaller, Anthropic::Models::ServerToolCaller20260120] Which party invoked the tool call: the model directly, or a server tool on its…
       #
-      #   @param input [Anthropic::Models::BrowserFormInputInput] Set the value of a form element (input, textarea, select, checkbox). Use a
+      #   @param input [Anthropic::Models::BrowserFormInputInput] Set the value of a form element (input, textarea, select, checkbox).
       #
       #   @param name [Symbol, :form_input]
       #

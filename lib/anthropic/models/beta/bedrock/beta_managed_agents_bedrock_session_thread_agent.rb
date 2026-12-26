@@ -22,7 +22,11 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServer>]
           required :mcp_servers,
-                   -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServer] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       Anthropic::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServer
+                     ]
+                   }
 
           # @!attribute model
           #   Model the agent uses.
@@ -41,7 +45,11 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxPathSkill, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountSkill>]
           required :skills,
-                   -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::BetaManagedAgentsSandboxSkill] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       union: Anthropic::Beta::Bedrock::BetaManagedAgentsSandboxSkill
+                     ]
+                   }
 
           # @!attribute system_
           #   System prompt. Null if unset.
@@ -54,7 +62,11 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::BetaManagedAgentsAgentToolset20260401, Anthropic::Models::Beta::BetaManagedAgentsMCPToolset, Anthropic::Models::Beta::BetaManagedAgentsCustomTool, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsMemoryToolset20261030>]
           required :tools,
-                   -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockAgentTool] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       union: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockAgentTool
+                     ]
+                   }
 
           # @!attribute type
           #

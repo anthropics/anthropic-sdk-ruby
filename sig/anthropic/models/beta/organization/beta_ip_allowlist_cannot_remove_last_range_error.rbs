@@ -1,0 +1,13 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        class BetaIPAllowlistCannotRemoveLastRangeError < Anthropic::Errors::BadRequestError
+          def error_code: -> :ip_allowlist_cannot_remove_last_range
+
+          def details: -> Anthropic::Beta::Organization::BetaIPAllowlistCannotRemoveLastRangeErrorDetails
+        end
+      end
+    end
+  end
+end

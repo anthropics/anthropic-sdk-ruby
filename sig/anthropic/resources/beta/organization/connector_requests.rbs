@@ -1,0 +1,44 @@
+module Anthropic
+  module Resources
+    class Beta
+      class Organization
+        class ConnectorRequests
+          attr_reader requesters: Anthropic::Resources::Beta::Organization::ConnectorRequests::Requesters
+
+          def retrieve: (
+            String directory_connector_id,
+            ?organization_id: String?,
+            ?betas: ::Array[Anthropic::Models::anthropic_beta],
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Beta::Organization::BetaConnectorRequest
+
+          def list: (
+            ?actor_ids: ::Array[String]?,
+            ?directory_connector_ids: ::Array[String]?,
+            ?limit: Integer,
+            ?organization_id: String?,
+            ?page: String?,
+            ?status: ::Array[Anthropic::Models::Beta::Organization::beta_connector_request_status]?,
+            ?betas: ::Array[Anthropic::Models::anthropic_beta],
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Internal::PageCursor[Anthropic::Beta::Organization::BetaConnectorRequest]
+
+          def approve: (
+            String directory_connector_id,
+            ?betas: ::Array[Anthropic::Models::anthropic_beta],
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Beta::Organization::BetaConnectorRequest
+
+          def deny: (
+            String directory_connector_id,
+            ?block: bool,
+            ?betas: ::Array[Anthropic::Models::anthropic_beta],
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Beta::Organization::BetaConnectorRequest
+
+          def initialize: (client: Anthropic::Client) -> void
+        end
+      end
+    end
+  end
+end

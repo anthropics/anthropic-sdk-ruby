@@ -1,0 +1,22 @@
+module Anthropic
+  module Models
+    module Organization
+      class AcademyEnrollmentCompletedStatus = Academy::AcademyEnrollmentCompletedStatus
+
+      module Academy
+        type academy_enrollment_completed_status =
+          { completed_at: Time?, type: :completed }
+
+        class AcademyEnrollmentCompletedStatus < Anthropic::Internal::Type::BaseModel
+          attr_accessor completed_at: Time?
+
+          attr_accessor type: :completed
+
+          def initialize: (completed_at: Time?, ?type: :completed) -> void
+
+          def to_hash: -> { completed_at: Time?, type: :completed }
+        end
+      end
+    end
+  end
+end

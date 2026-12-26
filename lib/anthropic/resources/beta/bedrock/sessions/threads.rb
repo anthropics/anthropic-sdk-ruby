@@ -21,7 +21,7 @@ module Anthropic
             #
             # @param session_id [String] Path param: Unique identifier of the session the thread belongs to.
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -29,7 +29,11 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Bedrock::Sessions::BedrockThreadRetrieveParams
             def retrieve(thread_id, params)
-              parsed, options = Anthropic::Beta::Bedrock::Sessions::BedrockThreadRetrieveParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Bedrock::Sessions::BedrockThreadRetrieveParams.dump_request(
+                  params,
+                  :thread_id
+                )
               session_id =
                 parsed.delete(:session_id) do
                   raise ArgumentError.new("missing required path argument #{_1}")
@@ -60,11 +64,11 @@ module Anthropic
             #
             # @param session_id [String] Path param: Session ID to list threads for.
             #
-            # @param limit [Integer] Query param: Maximum results per page, from 1 to 1000. The default is not fixed,
+            # @param limit [Integer] Query param: Maximum results per page, from 1 to 1000.
             #
-            # @param page [String] Query param: Opaque pagination cursor from a previous response's `next_page`. Fo
+            # @param page [String] Query param: Opaque pagination cursor from a previous response's `next_page`.
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -73,7 +77,8 @@ module Anthropic
             # @see Anthropic::Models::Beta::Bedrock::Sessions::BedrockThreadListParams
             def list(session_id, params = {})
               query_params = [:limit, :page]
-              parsed, options = Anthropic::Beta::Bedrock::Sessions::BedrockThreadListParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Bedrock::Sessions::BedrockThreadListParams.dump_request(params, :session_id)
               query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true", bedrock: "true"},
@@ -103,7 +108,7 @@ module Anthropic
             #
             # @param session_id [String] Path param: Unique identifier of the session the thread belongs to.
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -111,7 +116,11 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Bedrock::Sessions::BedrockThreadArchiveParams
             def archive(thread_id, params)
-              parsed, options = Anthropic::Beta::Bedrock::Sessions::BedrockThreadArchiveParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Bedrock::Sessions::BedrockThreadArchiveParams.dump_request(
+                  params,
+                  :thread_id
+                )
               session_id =
                 parsed.delete(:session_id) do
                   raise ArgumentError.new("missing required path argument #{_1}")
@@ -138,7 +147,9 @@ module Anthropic
             def initialize(client:)
               @client = client
               @events =
-                Anthropic::Resources::Beta::Bedrock::BedrockSessions::BedrockThreads::BedrockEvents.new(client: client)
+                Anthropic::Resources::Beta::Bedrock::BedrockSessions::BedrockThreads::BedrockEvents.new(
+                  client: client
+                )
             end
           end
         end

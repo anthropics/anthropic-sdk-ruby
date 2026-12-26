@@ -20,7 +20,11 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::BetaManagedAgentsMCPServerURLDefinition>]
           required :mcp_servers,
-                   -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaManagedAgentsMCPServerURLDefinition] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       Anthropic::Beta::BetaManagedAgentsMCPServerURLDefinition
+                     ]
+                   }
 
           # @!attribute model
           #   Model identifier and configuration.
@@ -38,7 +42,11 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::BetaManagedAgentsAnthropicSkill, Anthropic::Models::Beta::BetaManagedAgentsCustomSkill>]
           required :skills,
-                   -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Sessions::BetaManagedAgentsInlineAgent::Skill] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       union: Anthropic::Beta::Sessions::BetaManagedAgentsInlineAgent::Skill
+                     ]
+                   }
 
           # @!attribute system_
           #
@@ -49,7 +57,11 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::BetaManagedAgentsAgentToolset20260401, Anthropic::Models::Beta::BetaManagedAgentsMCPToolset, Anthropic::Models::Beta::BetaManagedAgentsCustomTool>]
           required :tools,
-                   -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Sessions::BetaManagedAgentsInlineAgent::Tool] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       union: Anthropic::Beta::Sessions::BetaManagedAgentsInlineAgent::Tool
+                     ]
+                   }
 
           # @!attribute type
           #
@@ -159,6 +171,10 @@ module Anthropic
             # Creates a new instance of the variant class whose `type` matches the given
             # value, passing the remaining arguments to its constructor.
             #
+            # Some parameter documentations has been truncated, see
+            # {Anthropic::Models::Beta::Sessions::BetaManagedAgentsInlineAgent::Tool} for more
+            # details.
+            #
             # @param type [Symbol, Anthropic::Models::Beta::Sessions::BetaManagedAgentsInlineAgent::Tool::Type, String]
             #
             # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
@@ -174,6 +190,8 @@ module Anthropic
             #   @option args [Anthropic::Models::Beta::BetaManagedAgentsCustomToolInputSchema] :input_schema JSON Schema for custom tool input parameters.
             #
             #   @option args [String] :name
+            #
+            #   @option args [Anthropic::Models::Beta::BetaManagedAgentsAlwaysAllowPolicy, Anthropic::Models::Beta::BetaManagedAgentsAlwaysAskPolicy, Anthropic::Models::Beta::BetaManagedAgentsAutoPolicy] :permission_policy Permission policy for this tool.
             #
             # @raise [ArgumentError]
             # @return [Anthropic::Models::Beta::BetaManagedAgentsAgentToolset20260401, Anthropic::Models::Beta::BetaManagedAgentsMCPToolset, Anthropic::Models::Beta::BetaManagedAgentsCustomTool]

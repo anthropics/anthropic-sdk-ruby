@@ -1,0 +1,18 @@
+module Anthropic
+  module Models
+    class BetaInvalidTagValueErrorDetails = Beta::BetaInvalidTagValueErrorDetails
+
+    module Beta
+      type beta_invalid_tag_value_error_details =
+        { error_code: :invalid_tag_value }
+
+      class BetaInvalidTagValueErrorDetails < Anthropic::Internal::Type::BaseModel
+        attr_accessor error_code: :invalid_tag_value
+
+        def initialize: (?error_code: :invalid_tag_value) -> void
+
+        def to_hash: -> { error_code: :invalid_tag_value }
+      end
+    end
+  end
+end

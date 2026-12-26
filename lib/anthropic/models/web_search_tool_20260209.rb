@@ -20,7 +20,9 @@ module Anthropic
       #
       #   @return [Array<Symbol, Anthropic::Models::WebSearchTool20260209::AllowedCaller>, nil]
       optional :allowed_callers,
-               -> { Anthropic::Internal::Type::ArrayOf[enum: Anthropic::WebSearchTool20260209::AllowedCaller] }
+               -> {
+                 Anthropic::Internal::Type::ArrayOf[enum: Anthropic::WebSearchTool20260209::AllowedCaller]
+               }
 
       # @!attribute allowed_domains
       #   If provided, only these domains will be included in results. Cannot be used
@@ -74,19 +76,19 @@ module Anthropic
       #
       #   @param allowed_callers [Array<Symbol, Anthropic::Models::WebSearchTool20260209::AllowedCaller>]
       #
-      #   @param allowed_domains [Array<String>, nil] If provided, only these domains will be included in results. Cannot be used alon
+      #   @param allowed_domains [Array<String>, nil] If provided, only these domains will be included in results.
       #
-      #   @param blocked_domains [Array<String>, nil] If provided, these domains will never appear in results. Cannot be used alongsid
+      #   @param blocked_domains [Array<String>, nil] If provided, these domains will never appear in results.
       #
       #   @param cache_control [Anthropic::Models::CacheControlEphemeral, nil] Create a cache control breakpoint at this content block.
       #
-      #   @param defer_loading [Boolean] If true, tool will not be included in initial system prompt. Only loaded when re
+      #   @param defer_loading [Boolean] If true, tool will not be included in initial system prompt.
       #
       #   @param max_uses [Integer, nil] Maximum number of times the tool can be used in the API request.
       #
       #   @param strict [Boolean] When true, guarantees schema validation on tool names and inputs
       #
-      #   @param user_location [Anthropic::Models::UserLocation, nil] Parameters for the user's location. Used to provide more relevant search results
+      #   @param user_location [Anthropic::Models::UserLocation, nil] Parameters for the user's location.
       #
       #   @param name [Symbol, :web_search] Name of the tool.
       #

@@ -1,0 +1,42 @@
+module Anthropic
+  module Models
+    module BetaRefusalStopDetailsResumption = Beta::BetaRefusalStopDetailsResumption
+
+    module Beta
+      type beta_refusal_stop_details_resumption =
+        Anthropic::Beta::BetaResumptionAvailableOnOtherModel
+        | Anthropic::Beta::BetaResumptionUnavailable
+
+      module BetaRefusalStopDetailsResumption
+        extend Anthropic::Internal::Type::Union
+
+        type type_ = :available_on_other_model | :unavailable
+
+        module Type
+          extend Anthropic::Internal::Type::Enum
+
+          AVAILABLE_ON_OTHER_MODEL: :available_on_other_model
+          UNAVAILABLE: :unavailable
+
+          def self?.values: -> ::Array[Anthropic::Models::Beta::BetaRefusalStopDetailsResumption::type_]
+        end
+
+        def self?.variants: -> ::Array[Anthropic::Models::Beta::beta_refusal_stop_details_resumption]
+
+        def self.new:
+          (
+            type: :available_on_other_model | "available_on_other_model",
+            token: String
+          ) -> Anthropic::Beta::BetaResumptionAvailableOnOtherModel
+          | (
+            type: :unavailable | "unavailable"
+          ) -> Anthropic::Beta::BetaResumptionUnavailable
+          | (
+            type: Anthropic::Models::Beta::BetaRefusalStopDetailsResumption::type_
+            | String,
+            ?token: String
+          ) -> Anthropic::Models::Beta::beta_refusal_stop_details_resumption
+      end
+    end
+  end
+end

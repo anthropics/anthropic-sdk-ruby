@@ -9,7 +9,7 @@ class Anthropic::Test::Resources::Beta::Organization::ExternalStorageTest < Anth
         provider_config: {
           account_id: "111122223333",
           bucket_name: "acme-safety-retention",
-          region: "us-east-2",
+          region: "us-east-1",
           type: :aws
         },
         request_options: {extra_query: {beta: "true"}}
@@ -131,6 +131,7 @@ class Anthropic::Test::Resources::Beta::Organization::ExternalStorageTest < Anth
     assert_pattern do
       response => {
         id: String,
+        external_storage_id: String,
         type: Symbol
       }
     end

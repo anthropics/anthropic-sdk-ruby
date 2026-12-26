@@ -1,0 +1,17 @@
+module Anthropic
+  module Models
+    class BetaResumptionUnavailable = Beta::BetaResumptionUnavailable
+
+    module Beta
+      type beta_resumption_unavailable = { type: :unavailable }
+
+      class BetaResumptionUnavailable < Anthropic::Internal::Type::BaseModel
+        attr_accessor type: :unavailable
+
+        def initialize: (?type: :unavailable) -> void
+
+        def to_hash: -> { type: :unavailable }
+      end
+    end
+  end
+end

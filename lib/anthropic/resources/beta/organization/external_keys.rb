@@ -19,7 +19,7 @@ module Anthropic
           #
           # @param geo [Symbol, Anthropic::Models::Beta::Organization::ExternalKeyCreateParams::Geo] Data residency geo. Only `us` is supported.
           #
-          # @param user_profile_id [String, nil] ID of a user profile to bind the key to. A user profile represents one of your c
+          # @param user_profile_id [String, nil] ID of a user profile to bind the key to.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -93,7 +93,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::ExternalKeyUpdateParams
           def update(external_key_id, params = {})
-            parsed, options = Anthropic::Beta::Organization::ExternalKeyUpdateParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::ExternalKeyUpdateParams.dump_request(params, :external_key_id)
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_EXTERNAL_KEYS_UPDATE,

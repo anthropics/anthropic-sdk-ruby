@@ -40,7 +40,7 @@ module Anthropic
           #
           # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
           #
-          #   @option args [String] :error A message that describes why the test span was not delivered, including the HTTP
+          #   @option args [String] :error A message that describes why the test span was not delivered, including the…
           #
           # @raise [ArgumentError]
           # @return [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationTestSuccess, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationTestFailure]

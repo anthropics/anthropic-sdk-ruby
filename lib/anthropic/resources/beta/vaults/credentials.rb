@@ -18,11 +18,11 @@ module Anthropic
           #
           # @param display_name [String, nil] Body param: Human-readable name for the credential. Up to 255 characters.
           #
-          # @param metadata [Hash{Symbol=>String}] Body param: Arbitrary key-value metadata to attach to the credential. Maximum 16
+          # @param metadata [Hash{Symbol=>String}] Body param: Arbitrary key-value metadata to attach to the credential.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -30,7 +30,7 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Vaults::CredentialCreateParams
           def create(vault_id, params)
-            parsed, options = Anthropic::Beta::Vaults::CredentialCreateParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Vaults::CredentialCreateParams.dump_request(params, :vault_id)
             header_params = {betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"}
             @client.request(
               qualifiers: {beta: "true"},
@@ -58,9 +58,9 @@ module Anthropic
           #
           # @param vault_id [String] Path param: Identifier of the vault containing the credential.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -68,7 +68,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Vaults::CredentialRetrieveParams
           def retrieve(credential_id, params)
-            parsed, options = Anthropic::Beta::Vaults::CredentialRetrieveParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Vaults::CredentialRetrieveParams.dump_request(params, :credential_id)
             vault_id =
               parsed.delete(:vault_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
@@ -100,15 +101,15 @@ module Anthropic
           #
           # @param vault_id [String] Path param: Identifier of the vault containing the credential.
           #
-          # @param auth [Anthropic::Models::Beta::Vaults::BetaManagedAgentsMCPOAuthUpdateParams, Anthropic::Models::Beta::Vaults::BetaManagedAgentsStaticBearerUpdateParams, Anthropic::Models::Beta::Vaults::BetaManagedAgentsEnvironmentVariableUpdateParams] Body param: New authentication settings for the credential. The `type` must matc
+          # @param auth [Anthropic::Models::Beta::Vaults::BetaManagedAgentsMCPOAuthUpdateParams, Anthropic::Models::Beta::Vaults::BetaManagedAgentsStaticBearerUpdateParams, Anthropic::Models::Beta::Vaults::BetaManagedAgentsEnvironmentVariableUpdateParams] Body param: New authentication settings for the credential.
           #
           # @param display_name [String, nil] Body param: Updated human-readable name for the credential. 1-255 characters.
           #
-          # @param metadata [Hash{Symbol=>String, nil}, nil] Body param: Metadata patch. Set a key to a string to upsert it, or to null to de
+          # @param metadata [Hash{Symbol=>String, nil}, nil] Body param: Metadata patch.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -116,7 +117,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Vaults::CredentialUpdateParams
           def update(credential_id, params)
-            parsed, options = Anthropic::Beta::Vaults::CredentialUpdateParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Vaults::CredentialUpdateParams.dump_request(params, :credential_id)
             vault_id =
               parsed.delete(:vault_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
@@ -148,15 +150,15 @@ module Anthropic
           #
           # @param vault_id [String] Path param: Identifier of the vault to list credentials for.
           #
-          # @param include_archived [Boolean] Query param: Whether to include archived credentials in the results. Defaults to
+          # @param include_archived [Boolean] Query param: Whether to include archived credentials in the results.
           #
-          # @param limit [Integer] Query param: Maximum number of credentials to return per page. Defaults to 20, m
+          # @param limit [Integer] Query param: Maximum number of credentials to return per page.
           #
-          # @param page [String] Query param: The `next_page` value from a previous [List Credentials](https://pl
+          # @param page [String] Query param: The `next_page` value from a previous List Credentials response…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -165,7 +167,7 @@ module Anthropic
           # @see Anthropic::Models::Beta::Vaults::CredentialListParams
           def list(vault_id, params = {})
             query_params = [:include_archived, :limit, :page]
-            parsed, options = Anthropic::Beta::Vaults::CredentialListParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Vaults::CredentialListParams.dump_request(params, :vault_id)
             query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},
@@ -177,8 +179,7 @@ module Anthropic
               path: ["v1/vaults/%1$s/credentials", vault_id],
               query: query,
               headers: parsed.except(*query_params).transform_keys(
-                betas: "anthropic-beta",
-                workspace_id: "anthropic-workspace-id"
+                betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
               ),
               page: Anthropic::Internal::PageCursor,
               model: Anthropic::Beta::Vaults::BetaManagedAgentsCredential,
@@ -197,9 +198,9 @@ module Anthropic
           #
           # @param vault_id [String] Path param: Identifier of the vault containing the credential.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -207,7 +208,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Vaults::CredentialDeleteParams
           def delete(credential_id, params)
-            parsed, options = Anthropic::Beta::Vaults::CredentialDeleteParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Vaults::CredentialDeleteParams.dump_request(params, :credential_id)
             vault_id =
               parsed.delete(:vault_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
@@ -239,9 +241,9 @@ module Anthropic
           #
           # @param vault_id [String] Path param: Identifier of the vault containing the credential.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -249,7 +251,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Vaults::CredentialArchiveParams
           def archive(credential_id, params)
-            parsed, options = Anthropic::Beta::Vaults::CredentialArchiveParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Vaults::CredentialArchiveParams.dump_request(params, :credential_id)
             vault_id =
               parsed.delete(:vault_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
@@ -282,9 +285,9 @@ module Anthropic
           #
           # @param vault_id [String] Path param: Identifier of the vault containing the credential.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -292,7 +295,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Vaults::CredentialMCPOAuthValidateParams
           def mcp_oauth_validate(credential_id, params)
-            parsed, options = Anthropic::Beta::Vaults::CredentialMCPOAuthValidateParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Vaults::CredentialMCPOAuthValidateParams.dump_request(params, :credential_id)
             vault_id =
               parsed.delete(:vault_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")

@@ -30,7 +30,11 @@ module Anthropic
         #
         #   @return [Array<Symbol, Anthropic::Models::Beta::BetaAdvisorTool20260301::AllowedCaller>, nil]
         optional :allowed_callers,
-                 -> { Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::BetaAdvisorTool20260301::AllowedCaller] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[
+                     enum: Anthropic::Beta::BetaAdvisorTool20260301::AllowedCaller
+                   ]
+                 }
 
         # @!attribute cache_control
         #   Create a cache control breakpoint at this content block.
@@ -87,11 +91,11 @@ module Anthropic
         #
         #   @param cache_control [Anthropic::Models::Beta::BetaCacheControlEphemeral, nil] Create a cache control breakpoint at this content block.
         #
-        #   @param caching [Anthropic::Models::Beta::BetaCacheControlEphemeral, nil] Caching for the advisor's own prompt. When set, each advisor call writes a cache
+        #   @param caching [Anthropic::Models::Beta::BetaCacheControlEphemeral, nil] Caching for the advisor's own prompt.
         #
-        #   @param defer_loading [Boolean] If true, tool will not be included in initial system prompt. Only loaded when re
+        #   @param defer_loading [Boolean] If true, tool will not be included in initial system prompt.
         #
-        #   @param max_tokens [Integer, nil] Bounds the advisor's total output (thinking + text) per call. When the advisor h
+        #   @param max_tokens [Integer, nil] Bounds the advisor's total output (thinking + text) per call.
         #
         #   @param max_uses [Integer, nil] Maximum number of times the tool can be used in the API request.
         #

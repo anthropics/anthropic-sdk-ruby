@@ -19,7 +19,8 @@ module Anthropic
           # @param client [Anthropic::Client]
           def initialize(client:)
             @client = client
-            @slack_channels = Anthropic::Resources::Beta::Organization::ClaudeTag::SlackChannels.new(client: client)
+            @slack_channels =
+              Anthropic::Resources::Beta::Organization::ClaudeTag::SlackChannels.new(client: client)
             @slack_workspaces =
               Anthropic::Resources::Beta::Organization::ClaudeTag::SlackWorkspaces.new(client: client)
             @bundles = Anthropic::Resources::Beta::Organization::ClaudeTag::Bundles.new(client: client)

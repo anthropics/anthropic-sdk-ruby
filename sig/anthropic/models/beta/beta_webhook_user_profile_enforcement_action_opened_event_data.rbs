@@ -8,7 +8,8 @@ module Anthropic
           id: String,
           enforcement_action_id: String,
           organization_id: String,
-          type: :"user_profile.enforcement_action_opened"
+          type: :"user_profile.enforcement_action_opened",
+          user_profile_id: String
         }
 
       class BetaWebhookUserProfileEnforcementActionOpenedEventData < Anthropic::Internal::Type::BaseModel
@@ -20,10 +21,13 @@ module Anthropic
 
         attr_accessor type: :"user_profile.enforcement_action_opened"
 
+        attr_accessor user_profile_id: String
+
         def initialize: (
           id: String,
           enforcement_action_id: String,
           organization_id: String,
+          user_profile_id: String,
           ?type: :"user_profile.enforcement_action_opened"
         ) -> void
 
@@ -31,7 +35,8 @@ module Anthropic
           id: String,
           enforcement_action_id: String,
           organization_id: String,
-          type: :"user_profile.enforcement_action_opened"
+          type: :"user_profile.enforcement_action_opened",
+          user_profile_id: String
         }
       end
     end

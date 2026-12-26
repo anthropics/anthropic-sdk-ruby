@@ -29,7 +29,7 @@ module Anthropic
                 #   {Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKEnabledParams}
                 #   for more details.
                 #
-                #   @param external_key_ids [Hash{Symbol=>String, nil}] The External Key to use in each region, keyed by region code, such as `us` or
+                #   @param external_key_ids [Hash{Symbol=>String, nil}] The External Key to use in each region, keyed by region code, such as `us` or…
                 #
                 #   @param type [Symbol, :enabled]
               end

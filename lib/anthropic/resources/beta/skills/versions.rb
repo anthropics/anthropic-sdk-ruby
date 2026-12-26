@@ -18,7 +18,7 @@ module Anthropic
           #
           # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -26,13 +26,14 @@ module Anthropic
           # @raise [Anthropic::Models::CMEKKeyDisabledError]
           # @raise [Anthropic::Models::CMEKKeyNetworkBlockedError]
           # @raise [Anthropic::Models::OrganizationOnHoldError]
+          # @raise [Anthropic::Models::StorageQuotaExceededError]
           # @raise [Anthropic::Models::CMEKContextUnavailableError]
           #
           # @return [Anthropic::Models::Beta::Skills::BetaSkillVersion]
           #
           # @see Anthropic::Models::Beta::Skills::VersionCreateParams
           def create(skill_id, params)
-            parsed, options = Anthropic::Beta::Skills::VersionCreateParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Skills::VersionCreateParams.dump_request(params, :skill_id)
             header_params = {betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"}
             @client.request(
               qualifiers: {beta: "true"},
@@ -45,9 +46,7 @@ module Anthropic
               headers: {
                 "content-type" => "multipart/form-data",
                 **parsed.slice(*header_params.keys)
-              }.transform_keys(
-                header_params
-              ),
+              }.transform_keys(header_params),
               body: parsed.except(*header_params.keys),
               model: Anthropic::Beta::Skills::BetaSkillVersion,
               options: options
@@ -61,13 +60,13 @@ module Anthropic
           #
           # @overload retrieve(version, skill_id:, betas: nil, workspace_id: nil, request_options: {})
           #
-          # @param version [String] Path param: Identifies the skill version: a version ID, or the literal `latest`
+          # @param version [String] Path param: Identifies the skill version: a version ID, or the literal `latest`…
           #
           # @param skill_id [String] Path param: Unique identifier for the skill.
           #
           # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -78,7 +77,7 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Skills::VersionRetrieveParams
           def retrieve(version, params)
-            parsed, options = Anthropic::Beta::Skills::VersionRetrieveParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Skills::VersionRetrieveParams.dump_request(params, :version)
             skill_id =
               parsed.delete(:skill_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
@@ -111,7 +110,7 @@ module Anthropic
           #
           # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -123,7 +122,7 @@ module Anthropic
           # @see Anthropic::Models::Beta::Skills::VersionListParams
           def list(skill_id, params = {})
             query_params = [:limit, :page]
-            parsed, options = Anthropic::Beta::Skills::VersionListParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Skills::VersionListParams.dump_request(params, :skill_id)
             query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},
@@ -135,8 +134,7 @@ module Anthropic
               path: ["v1/skills/%1$s/versions", skill_id],
               query: query,
               headers: parsed.except(*query_params).transform_keys(
-                betas: "anthropic-beta",
-                workspace_id: "anthropic-workspace-id"
+                betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
               ),
               page: Anthropic::Internal::PageCursor,
               model: Anthropic::Beta::Skills::BetaSkillVersion,
@@ -157,7 +155,7 @@ module Anthropic
           #
           # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -168,7 +166,7 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Skills::VersionDeleteParams
           def delete(version, params)
-            parsed, options = Anthropic::Beta::Skills::VersionDeleteParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Skills::VersionDeleteParams.dump_request(params, :version)
             skill_id =
               parsed.delete(:skill_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
@@ -199,7 +197,7 @@ module Anthropic
           #
           # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -207,7 +205,7 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Skills::VersionDownloadParams
           def download(version, params)
-            parsed, options = Anthropic::Beta::Skills::VersionDownloadParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Skills::VersionDownloadParams.dump_request(params, :version)
             skill_id =
               parsed.delete(:skill_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
@@ -220,8 +218,7 @@ module Anthropic
               method: :get,
               path: ["v1/skills/%1$s/versions/%2$s/content", skill_id, version],
               headers: {"accept" => "application/binary", **parsed}.transform_keys(
-                betas: "anthropic-beta",
-                workspace_id: "anthropic-workspace-id"
+                betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
               ),
               model: StringIO,
               options: options

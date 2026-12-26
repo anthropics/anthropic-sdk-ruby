@@ -3,10 +3,7 @@
 module Anthropic
   module Internal
     class Stream
-      Message =
-        type_member(:in) do
-          { fixed: Anthropic::Internal::Util::ServerSentEvent }
-        end
+      Message = type_member(:in) { { fixed: Util::ServerSentEvent } }
       Elem = type_member(:out)
 
       include Anthropic::Internal::Type::BaseStream

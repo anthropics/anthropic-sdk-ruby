@@ -6,6 +6,8 @@ module Anthropic
       Beta::BetaManagedAgentsVaultNotFoundRunError
 
     module Beta
+      # @deprecated BetaManagedAgentsVaultNotFoundRunError has been renamed to
+      # BetaManagedAgentsVaultNotFoundRunErrorObject
       BetaManagedAgentsVaultNotFoundRunError =
         Anthropic::Models::Beta::BetaManagedAgentsVaultNotFoundRunErrorObject
     end

@@ -88,7 +88,7 @@ module Anthropic
         #
         #   @param updated_at [String] RFC 3339 timestamp when environment was last updated
         #
-        #   @param scope [Symbol, Anthropic::Models::Beta::BetaEnvironment::Scope] The visibility scope for this environment. 'organization' means visible to all a
+        #   @param scope [Symbol, Anthropic::Models::Beta::BetaEnvironment::Scope] The visibility scope for this environment.
         #
         #   @param type [Symbol, :environment] The type of object (always 'environment')
 

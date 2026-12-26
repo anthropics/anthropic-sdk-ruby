@@ -16,7 +16,9 @@ module Anthropic
           #   @return [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsMemoryToolConfigParams>, nil]
           optional :configs,
                    -> {
-                     Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Bedrock::BetaManagedAgentsMemoryToolConfigParams]
+                     Anthropic::Internal::Type::ArrayOf[
+                       Anthropic::Beta::Bedrock::BetaManagedAgentsMemoryToolConfigParams
+                     ]
                    },
                    nil?: true
 
@@ -44,7 +46,7 @@ module Anthropic
           #
           #   @param configs [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsMemoryToolConfigParams>, nil] Per-tool configuration overrides. Null is treated as an empty array.
           #
-          #   @param default_config [Anthropic::Models::Beta::BetaManagedAgentsAgentToolsetDefaultConfigParams, nil] Default configuration applied to all tools in this set. Defaults: `enabled` true
+          #   @param default_config [Anthropic::Models::Beta::BetaManagedAgentsAgentToolsetDefaultConfigParams, nil] Default configuration applied to all tools in this set.
           #
           #   @param type [Symbol, :memory_toolset_20261030]
         end

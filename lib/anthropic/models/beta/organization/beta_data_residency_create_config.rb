@@ -43,11 +43,11 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaDataResidencyCreateConfig} for more
           #   details.
           #
-          #   @param allowed_inference_geos [Symbol, :unrestricted, Array<Symbol, Anthropic::Models::Beta::Organization::BetaAllowedInferenceGeo>, nil] Permitted inference geo values. Defaults to 'unrestricted' if omitted, which all
+          #   @param allowed_inference_geos [Symbol, :unrestricted, Array<Symbol, Anthropic::Models::Beta::Organization::BetaAllowedInferenceGeo>, nil] Permitted inference geo values.
           #
-          #   @param default_inference_geo [Symbol, Anthropic::Models::Beta::Organization::BetaDataResidencyCreateConfig::DefaultInferenceGeo, nil] Default inference geo applied when requests omit the parameter. Defaults to 'glo
+          #   @param default_inference_geo [Symbol, Anthropic::Models::Beta::Organization::BetaDataResidencyCreateConfig::DefaultInferenceGeo, nil] Default inference geo applied when requests omit the parameter.
           #
-          #   @param workspace_geo [Symbol, Anthropic::Models::Beta::Organization::BetaDataResidencyCreateConfig::WorkspaceGeo, nil] Geographic region for workspace data storage. Immutable after creation. Defaults
+          #   @param workspace_geo [Symbol, Anthropic::Models::Beta::Organization::BetaDataResidencyCreateConfig::WorkspaceGeo, nil] Geographic region for workspace data storage. Immutable after creation.
 
           # Permitted inference geo values. Defaults to 'unrestricted' if omitted, which
           # allows all geos. Use the string 'unrestricted' to allow all geos, or a list of
@@ -59,16 +59,18 @@ module Anthropic
 
             variant const: :unrestricted
 
-            variant -> { Anthropic::Models::Beta::Organization::BetaDataResidencyCreateConfig::AllowedInferenceGeos::BetaAllowedInferenceGeoArray }
+            variant -> {
+              Anthropic::Models::Beta::Organization::BetaDataResidencyCreateConfig::AllowedInferenceGeos::BetaAllowedInferenceGeoArray
+            }
 
             # @!method self.variants
             #   @return [Array(Symbol, :unrestricted, Array<Symbol, Anthropic::Models::Beta::Organization::BetaAllowedInferenceGeo>)]
 
             # @type [Anthropic::Internal::Type::Converter]
             BetaAllowedInferenceGeoArray =
-              Anthropic::Internal::Type::ArrayOf[enum: -> {
-                Anthropic::Beta::Organization::BetaAllowedInferenceGeo
-              }]
+              Anthropic::Internal::Type::ArrayOf[
+                enum: -> { Anthropic::Beta::Organization::BetaAllowedInferenceGeo }
+              ]
           end
 
           # Default inference geo applied when requests omit the parameter. Defaults to

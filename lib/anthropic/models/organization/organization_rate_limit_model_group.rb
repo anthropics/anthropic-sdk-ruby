@@ -30,9 +30,9 @@ module Anthropic
         #   {Anthropic::Models::Organization::OrganizationRateLimitModelGroup} for more
         #   details.
         #
-        #   @param id [String] Opaque identifier of the rate-limit group (for example,
+        #   @param id [String] Opaque identifier of the rate-limit group (for example…
         #
-        #   @param display_name [String] Human-readable name of the model group (for example, `Claude Sonnet 4.x`). For d
+        #   @param display_name [String] Human-readable name of the model group (for example, `Claude Sonnet 4.x`).
         #
         #   @param type [Symbol, :model_group] Always `model_group`: a family of models.
       end

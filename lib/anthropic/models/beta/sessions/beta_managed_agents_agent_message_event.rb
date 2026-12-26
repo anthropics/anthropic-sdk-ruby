@@ -16,7 +16,11 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRedactedBlock>]
           required :content,
-                   -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Sessions::BetaManagedAgentsAgentMessageEvent::Content] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       union: Anthropic::Beta::Sessions::BetaManagedAgentsAgentMessageEvent::Content
+                     ]
+                   }
 
           # @!attribute processed_at
           #   Timestamp when this response was generated.

@@ -22,7 +22,7 @@ module Anthropic
         #   it until `expires_at`.
         #
         #   @return [String]
-        required :url, String
+        required :url, String, sensitive: true
 
         # @!method initialize(expires_at:, url:, type: :user_profile_action_url)
         #   A URL to give to the person who takes the requested action.
@@ -32,7 +32,7 @@ module Anthropic
         #
         #   @param expires_at [Time] When the URL stops working, in RFC 3339 format.
         #
-        #   @param url [String] The URL to give to the person who takes the action. Anyone who holds it can open
+        #   @param url [String] The URL to give to the person who takes the action.
         #
         #   @param type [Symbol, :user_profile_action_url] Object type. Always `user_profile_action_url`.
       end

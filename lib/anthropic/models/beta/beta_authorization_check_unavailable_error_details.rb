@@ -11,7 +11,8 @@ module Anthropic
 
         # @!method initialize(error_code: :authorization_check_unavailable)
         #   One of the organization's approvals from Anthropic could not be read right now,
-        #   so nothing was done. Retry after the `Retry-After` delay.
+        #   so nothing was done. Retry, after the `Retry-After` delay if the response gives
+        #   one.
         #
         #   @param error_code [Symbol, :authorization_check_unavailable]
       end

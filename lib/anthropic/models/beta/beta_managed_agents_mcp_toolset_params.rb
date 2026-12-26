@@ -21,7 +21,9 @@ module Anthropic
         #
         #   @return [Array<Anthropic::Models::Beta::BetaManagedAgentsMCPToolConfigParams>, nil]
         optional :configs,
-                 -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaManagedAgentsMCPToolConfigParams] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaManagedAgentsMCPToolConfigParams]
+                 }
 
         # @!attribute default_config
         #   Default configuration for all tools from this server.
@@ -37,7 +39,7 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaManagedAgentsMCPToolsetParams} for more details.
         #
-        #   @param mcp_server_name [String] Name of the MCP server. Must match a server name from the mcp_servers array. 1-2
+        #   @param mcp_server_name [String] Name of the MCP server. Must match a server name from the mcp_servers array.
         #
         #   @param configs [Array<Anthropic::Models::Beta::BetaManagedAgentsMCPToolConfigParams>] Per-tool configuration overrides.
         #

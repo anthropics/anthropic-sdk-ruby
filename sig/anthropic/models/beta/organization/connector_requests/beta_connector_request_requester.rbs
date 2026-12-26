@@ -1,0 +1,102 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        module ConnectorRequests
+          type beta_connector_request_requester =
+            {
+              actor: Anthropic::Models::Beta::Organization::ConnectorRequests::BetaConnectorRequestRequester::actor,
+              created_at: Time,
+              directory_connector_id: String,
+              resolution_id: String?,
+              resolved_at: Time?,
+              resolved_by: Anthropic::Models::Beta::Organization::beta_connector_request_resolved_by?,
+              status: Anthropic::Models::Beta::Organization::beta_connector_request_status,
+              type: :connector_request_requester
+            }
+
+          class BetaConnectorRequestRequester < Anthropic::Internal::Type::BaseModel
+            attr_accessor actor: Anthropic::Models::Beta::Organization::ConnectorRequests::BetaConnectorRequestRequester::actor
+
+            attr_accessor created_at: Time
+
+            attr_accessor directory_connector_id: String
+
+            attr_accessor resolution_id: String?
+
+            attr_accessor resolved_at: Time?
+
+            attr_accessor resolved_by: Anthropic::Models::Beta::Organization::beta_connector_request_resolved_by?
+
+            attr_accessor status: Anthropic::Models::Beta::Organization::beta_connector_request_status
+
+            attr_accessor type: :connector_request_requester
+
+            def initialize: (
+              actor: Anthropic::Models::Beta::Organization::ConnectorRequests::BetaConnectorRequestRequester::actor,
+              created_at: Time,
+              directory_connector_id: String,
+              resolution_id: String?,
+              resolved_at: Time?,
+              resolved_by: Anthropic::Models::Beta::Organization::beta_connector_request_resolved_by?,
+              status: Anthropic::Models::Beta::Organization::beta_connector_request_status,
+              ?type: :connector_request_requester
+            ) -> void
+
+            def to_hash: -> {
+              actor: Anthropic::Models::Beta::Organization::ConnectorRequests::BetaConnectorRequestRequester::actor,
+              created_at: Time,
+              directory_connector_id: String,
+              resolution_id: String?,
+              resolved_at: Time?,
+              resolved_by: Anthropic::Models::Beta::Organization::beta_connector_request_resolved_by?,
+              status: Anthropic::Models::Beta::Organization::beta_connector_request_status,
+              type: :connector_request_requester
+            }
+
+            type actor =
+              Anthropic::Beta::Organization::BetaConnectorUserActor
+              | Anthropic::Beta::Organization::BetaConnectorAPIActor
+
+            module Actor
+              extend Anthropic::Internal::Type::Union
+
+              type type_ = :user_actor | :api_actor
+
+              module Type
+                extend Anthropic::Internal::Type::Enum
+
+                USER_ACTOR: :user_actor
+                API_ACTOR: :api_actor
+
+                def self?.values: -> ::Array[Anthropic::Models::Beta::Organization::ConnectorRequests::BetaConnectorRequestRequester::Actor::type_]
+              end
+
+              def self?.variants: -> ::Array[Anthropic::Models::Beta::Organization::ConnectorRequests::BetaConnectorRequestRequester::actor]
+
+              def self.new:
+                (
+                  type: :user_actor | "user_actor",
+                  email_address: String?,
+                  name: String?,
+                  user_id: String
+                ) -> Anthropic::Beta::Organization::BetaConnectorUserActor
+                | (
+                  type: :api_actor | "api_actor",
+                  api_key_id: String
+                ) -> Anthropic::Beta::Organization::BetaConnectorAPIActor
+                | (
+                  type: Anthropic::Models::Beta::Organization::ConnectorRequests::BetaConnectorRequestRequester::Actor::type_
+                  | String,
+                  ?email_address: String?,
+                  ?name: String?,
+                  ?user_id: String,
+                  ?api_key_id: String
+                ) -> Anthropic::Models::Beta::Organization::ConnectorRequests::BetaConnectorRequestRequester::actor
+            end
+          end
+        end
+      end
+    end
+  end
+end

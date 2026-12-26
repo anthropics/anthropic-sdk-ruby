@@ -15,7 +15,7 @@ module Anthropic
         #
         # @param files [Array<Pathname, StringIO, IO, String, Anthropic::FilePart>] Body param: Files to upload for the skill.
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -23,13 +23,14 @@ module Anthropic
         # @raise [Anthropic::Models::CMEKKeyDisabledError]
         # @raise [Anthropic::Models::CMEKKeyNetworkBlockedError]
         # @raise [Anthropic::Models::OrganizationOnHoldError]
+        # @raise [Anthropic::Models::StorageQuotaExceededError]
         # @raise [Anthropic::Models::CMEKContextUnavailableError]
         #
         # @return [Anthropic::Models::Skills::SkillVersion]
         #
         # @see Anthropic::Models::Skills::VersionCreateParams
         def create(skill_id, params)
-          parsed, options = Anthropic::Skills::VersionCreateParams.dump_request(params)
+          parsed, options = Anthropic::Skills::VersionCreateParams.dump_request(params, :skill_id)
           header_params = {workspace_id: "anthropic-workspace-id"}
           @client.request(
             span_name: Anthropic::Internal::Tracing::SpanName::SKILLS_VERSIONS_CREATE,
@@ -41,9 +42,7 @@ module Anthropic
             headers: {
               "content-type" => "multipart/form-data",
               **parsed.slice(*header_params.keys)
-            }.transform_keys(
-              header_params
-            ),
+            }.transform_keys(header_params),
             body: parsed.except(*header_params.keys),
             model: Anthropic::Skills::SkillVersion,
             options: options
@@ -57,11 +56,11 @@ module Anthropic
         #
         # @overload retrieve(version, skill_id:, workspace_id: nil, request_options: {})
         #
-        # @param version [String] Path param: Identifies the skill version: a version ID, or the literal `latest`
+        # @param version [String] Path param: Identifies the skill version: a version ID, or the literal `latest`…
         #
         # @param skill_id [String] Path param: Unique identifier for the skill.
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -72,7 +71,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Skills::VersionRetrieveParams
         def retrieve(version, params)
-          parsed, options = Anthropic::Skills::VersionRetrieveParams.dump_request(params)
+          parsed, options = Anthropic::Skills::VersionRetrieveParams.dump_request(params, :version)
           skill_id =
             parsed.delete(:skill_id) do
               raise ArgumentError.new("missing required path argument #{_1}")
@@ -102,7 +101,7 @@ module Anthropic
         #
         # @param page [String, nil] Query param: Optionally set to the `next_page` token from the previous response.
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -114,7 +113,7 @@ module Anthropic
         # @see Anthropic::Models::Skills::VersionListParams
         def list(skill_id, params = {})
           query_params = [:limit, :page]
-          parsed, options = Anthropic::Skills::VersionListParams.dump_request(params)
+          parsed, options = Anthropic::Skills::VersionListParams.dump_request(params, :skill_id)
           query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
           @client.request(
             span_name: Anthropic::Internal::Tracing::SpanName::SKILLS_VERSIONS_LIST,
@@ -142,7 +141,7 @@ module Anthropic
         #
         # @param skill_id [String] Path param: Unique identifier for the skill.
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -153,7 +152,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Skills::VersionDeleteParams
         def delete(version, params)
-          parsed, options = Anthropic::Skills::VersionDeleteParams.dump_request(params)
+          parsed, options = Anthropic::Skills::VersionDeleteParams.dump_request(params, :version)
           skill_id =
             parsed.delete(:skill_id) do
               raise ArgumentError.new("missing required path argument #{_1}")

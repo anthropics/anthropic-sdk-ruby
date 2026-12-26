@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class RequestJSONValuesLimitExceededError < Anthropic::Errors::BadRequestError
+      def error_code: -> :request_json_values_limit_exceeded
+
+      def details: -> Anthropic::RequestJSONValuesLimitExceededErrorDetails
+    end
+  end
+end

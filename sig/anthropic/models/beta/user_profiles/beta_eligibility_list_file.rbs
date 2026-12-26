@@ -1,0 +1,20 @@
+module Anthropic
+  module Models
+    module Beta
+      module UserProfiles
+        type beta_eligibility_list_file =
+          { :sha256 => String, size_bytes: Integer }
+
+        class BetaEligibilityListFile < Anthropic::Internal::Type::BaseModel
+          attr_accessor sha256: String
+
+          attr_accessor size_bytes: Integer
+
+          def initialize: (sha256: String, size_bytes: Integer) -> void
+
+          def to_hash: -> { :sha256 => String, size_bytes: Integer }
+        end
+      end
+    end
+  end
+end

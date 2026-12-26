@@ -1,0 +1,29 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_deleted_connector_request_block =
+          {
+            directory_connector_id: String,
+            type: :connector_request_block_deleted
+          }
+
+        class BetaDeletedConnectorRequestBlock < Anthropic::Internal::Type::BaseModel
+          attr_accessor directory_connector_id: String
+
+          attr_accessor type: :connector_request_block_deleted
+
+          def initialize: (
+            directory_connector_id: String,
+            ?type: :connector_request_block_deleted
+          ) -> void
+
+          def to_hash: -> {
+            directory_connector_id: String,
+            type: :connector_request_block_deleted
+          }
+        end
+      end
+    end
+  end
+end

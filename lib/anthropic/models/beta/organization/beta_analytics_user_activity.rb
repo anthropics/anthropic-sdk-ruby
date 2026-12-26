@@ -11,11 +11,48 @@ module Anthropic
           #   @return [Anthropic::Models::Beta::Organization::BetaAnalyticsChatMetrics]
           required :chat_metrics, -> { Anthropic::Beta::Organization::BetaAnalyticsChatMetrics }
 
+          # @!attribute claude_apps_tagged_request_count
+          #   Number of the user's requests to Claude models that ran under a tag, across all
+          #   products. A request in a project counts if the project has a tag. Any other
+          #   request counts if its chat or session has one. A recent day's count can still
+          #   grow. Null if tags aren't available to the organization, the date range is over
+          #   31 days, rows are grouped, the request filters by `rbac_group_id` or
+          #   `project_id`, or the counts can't be read.
+          #
+          #   @return [Integer, nil]
+          required :claude_apps_tagged_request_count, Integer, nil?: true
+
           # @!attribute claude_code_metrics
           #   Claude Code activity metrics for a single user on a given day.
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaAnalyticsClaudeCodeMetrics]
           required :claude_code_metrics, -> { Anthropic::Beta::Organization::BetaAnalyticsClaudeCodeMetrics }
+
+          # @!attribute connector_file_download_count
+          #   Number of completed connector file downloads by the user, into any product. File
+          #   content that a connector takes or returns inside a tool call does not count,
+          #   which leaves out the Google Drive, Gmail and Microsoft 365 connectors. A
+          #   transfer on a day when the user had no other activity is not reported. Null if
+          #   the organization has a customer-managed encryption key, on a row filtered by
+          #   project, when no covered day was measured, and when the value cannot be read for
+          #   the request. Counted from 2026-12-14; a date range that starts earlier covers
+          #   only the days since.
+          #
+          #   @return [Integer, nil]
+          required :connector_file_download_count, Integer, nil?: true
+
+          # @!attribute connector_file_upload_count
+          #   Number of completed connector file uploads by the user, from any product. File
+          #   content that a connector takes or returns inside a tool call does not count,
+          #   which leaves out the Google Drive, Gmail and Microsoft 365 connectors. A
+          #   transfer on a day when the user had no other activity is not reported. Null if
+          #   the organization has a customer-managed encryption key, on a row filtered by
+          #   project, when no covered day was measured, and when the value cannot be read for
+          #   the request. Counted from 2026-12-14; a date range that starts earlier covers
+          #   only the days since.
+          #
+          #   @return [Integer, nil]
+          required :connector_file_upload_count, Integer, nil?: true
 
           # @!attribute cowork_metrics
           #   Cowork activity metrics for a single user on a given day.
@@ -115,7 +152,7 @@ module Anthropic
           #   @return [String, nil]
           optional :rbac_group_name, String, nil?: true
 
-          # @!method initialize(chat_metrics:, claude_code_metrics:, cowork_metrics:, design_metrics:, distinct_user_count:, office_metrics:, science_metrics:, user:, web_search_count:, chat_cowork_unified_metrics: nil, claude_tag_metrics: nil, last_activity_date: nil, rbac_group_id: nil, rbac_group_name: nil)
+          # @!method initialize(chat_metrics:, claude_apps_tagged_request_count:, claude_code_metrics:, connector_file_download_count:, connector_file_upload_count:, cowork_metrics:, design_metrics:, distinct_user_count:, office_metrics:, science_metrics:, user:, web_search_count:, chat_cowork_unified_metrics: nil, claude_tag_metrics: nil, last_activity_date: nil, rbac_group_id: nil, rbac_group_name: nil)
           #   Per-user activity data for a given day.
           #
           #   Some parameter documentations has been truncated, see
@@ -124,15 +161,21 @@ module Anthropic
           #
           #   @param chat_metrics [Anthropic::Models::Beta::Organization::BetaAnalyticsChatMetrics] Claude.ai activity metrics for a single user on a given day.
           #
+          #   @param claude_apps_tagged_request_count [Integer, nil] Number of the user's requests to Claude models that ran under a tag, across all…
+          #
           #   @param claude_code_metrics [Anthropic::Models::Beta::Organization::BetaAnalyticsClaudeCodeMetrics] Claude Code activity metrics for a single user on a given day.
+          #
+          #   @param connector_file_download_count [Integer, nil] Number of completed connector file downloads by the user, into any product.
+          #
+          #   @param connector_file_upload_count [Integer, nil] Number of completed connector file uploads by the user, from any product.
           #
           #   @param cowork_metrics [Anthropic::Models::Beta::Organization::BetaAnalyticsCoworkMetrics] Cowork activity metrics for a single user on a given day.
           #
           #   @param design_metrics [Anthropic::Models::Beta::Organization::BetaAnalyticsDesignMetrics] Claude Design activity metrics for a single user on a given day.
           #
-          #   @param distinct_user_count [Integer, nil] Number of distinct active users represented by this row. Only set for grouped ro
+          #   @param distinct_user_count [Integer, nil] Number of distinct active users represented by this row.
           #
-          #   @param office_metrics [Anthropic::Models::Beta::Organization::BetaAnalyticsOfficeMetrics] Office Agent activity metrics for a single user on a given day, broken out by Of
+          #   @param office_metrics [Anthropic::Models::Beta::Organization::BetaAnalyticsOfficeMetrics] Office Agent activity metrics for a single user on a given day, broken out by…
           #
           #   @param science_metrics [Anthropic::Models::Beta::Organization::BetaAnalyticsScienceMetrics] Claude Science activity metrics for a single user on a given day.
           #
@@ -140,15 +183,15 @@ module Anthropic
           #
           #   @param web_search_count [Integer] Number of web searches performed
           #
-          #   @param chat_cowork_unified_metrics [Anthropic::Models::Beta::Organization::BetaAnalyticsChatCoworkUnifiedMetrics, nil] Activity recorded while the member had Chat and Cowork unified (Cowork's feature
+          #   @param chat_cowork_unified_metrics [Anthropic::Models::Beta::Organization::BetaAnalyticsChatCoworkUnifiedMetrics, nil] Activity recorded while the member had Chat and Cowork unified (Cowork's…
           #
-          #   @param claude_tag_metrics [Anthropic::Models::Beta::Organization::BetaAnalyticsClaudeTagMetrics, nil] Claude Tag activity in Slack by a user who has linked a Claude account. Activity
+          #   @param claude_tag_metrics [Anthropic::Models::Beta::Organization::BetaAnalyticsClaudeTagMetrics, nil] Claude Tag activity in Slack by a user who has linked a Claude account.
           #
-          #   @param last_activity_date [Date, nil] Most recent UTC day (YYYY-MM-DD) on which the user had any counted activity, wit
+          #   @param last_activity_date [Date, nil] Most recent UTC day (YYYY-MM-DD) on which the user had any counted activity…
           #
-          #   @param rbac_group_id [String, nil] Tagged RBAC group identifier (`rbac_group_...`), matching the spend-limits API s
+          #   @param rbac_group_id [String, nil] Tagged RBAC group identifier (`rbac_group_...`), matching the spend-limits API…
           #
-          #   @param rbac_group_name [String, nil] Resolved RBAC group display name, alongside `rbac_group_id` when name resolution
+          #   @param rbac_group_name [String, nil] Resolved RBAC group display name, alongside `rbac_group_id` when name…
         end
       end
     end

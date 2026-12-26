@@ -1,0 +1,20 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_connector_system_actor =
+          { service: String?, type: :system_actor }
+
+        class BetaConnectorSystemActor < Anthropic::Internal::Type::BaseModel
+          attr_accessor service: String?
+
+          attr_accessor type: :system_actor
+
+          def initialize: (service: String?, ?type: :system_actor) -> void
+
+          def to_hash: -> { service: String?, type: :system_actor }
+        end
+      end
+    end
+  end
+end

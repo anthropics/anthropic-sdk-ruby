@@ -42,7 +42,7 @@ module Anthropic
         #
         #   @param role [Symbol, Anthropic::Models::Organization::InviteCreateParams::Role] Role for the invited User.
         #
-        #   @param rbac_group_ids [Array<String>] RBAC group IDs to assign to the User when the Invite is accepted. A non-empty ar
+        #   @param rbac_group_ids [Array<String>] RBAC group IDs to assign to the User when the Invite is accepted.
         #
         #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
 

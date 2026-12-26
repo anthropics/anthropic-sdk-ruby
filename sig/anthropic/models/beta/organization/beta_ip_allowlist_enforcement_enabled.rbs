@@ -1,0 +1,29 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_ip_allowlist_enforcement_enabled =
+          {
+            admin_access: Anthropic::Models::Beta::Organization::beta_ip_allowlist_admin_access,
+            type: :enabled
+          }
+
+        class BetaIPAllowlistEnforcementEnabled < Anthropic::Internal::Type::BaseModel
+          attr_accessor admin_access: Anthropic::Models::Beta::Organization::beta_ip_allowlist_admin_access
+
+          attr_accessor type: :enabled
+
+          def initialize: (
+            admin_access: Anthropic::Models::Beta::Organization::beta_ip_allowlist_admin_access,
+            ?type: :enabled
+          ) -> void
+
+          def to_hash: -> {
+            admin_access: Anthropic::Models::Beta::Organization::beta_ip_allowlist_admin_access,
+            type: :enabled
+          }
+        end
+      end
+    end
+  end
+end

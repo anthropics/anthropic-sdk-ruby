@@ -23,35 +23,14 @@ module Anthropic
       end
 
       def active_profile_config?
-        config_file_path(active_profile).file?
-      rescue Anthropic::Errors::ConfigurationError
-        false
+        Anthropic::Credentials.active_profile_config?
       end
 
       def validate_profile_name!(profile, source: "profile name")
-        if profile.nil? || profile.empty?
-          raise Anthropic::Errors::ConfigurationError,
-                "#{source} must not be empty"
-        end
-        if profile != profile.strip
-          raise Anthropic::Errors::ConfigurationError,
-                "#{source} '#{profile}' has leading/trailing whitespace"
-        end
-        if profile.start_with?(".")
-          raise Anthropic::Errors::ConfigurationError,
-                "#{source} '#{profile}' must not start with a dot"
-        end
-
-        ["/", "\\", File::SEPARATOR].each do |sep|
-          next if sep.empty?
-          if profile.include?(sep)
-            raise Anthropic::Errors::ConfigurationError,
-                  "#{source} '#{profile}' must not contain path separators"
-          end
-        end
-
-        return unless profile.include?("\x00")
-        raise Anthropic::Errors::ConfigurationError, "#{source} '#{profile}' must not contain null bytes"
+        Anthropic::Internal::SecureFS::TrustedPath.trust("/").child(profile.to_s)
+        nil
+      rescue Anthropic::Internal::SecureFS::Error => e
+        raise Anthropic::Errors::ConfigurationError, "#{source} is invalid: #{e.message}"
       end
 
       def require_https!(url, field:)

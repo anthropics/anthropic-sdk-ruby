@@ -71,9 +71,7 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationTracesParams, nil]
           optional :traces,
-                   -> {
-                     Anthropic::Beta::Organization::BetaTelemetryDestinationTracesParams
-                   },
+                   -> { Anthropic::Beta::Organization::BetaTelemetryDestinationTracesParams },
                    nil?: true
 
           # @!attribute workspaces
@@ -81,16 +79,14 @@ module Anthropic
           #   `null`.
           #
           #   The API refuses an update that changes the type or sends `workspace_ids` while
-          #   the destination's list has more than 750 workspaces. Remove workspaces one at a
-          #   time until 750 or fewer remain, then send the update again.
+          #   the destination's list has more than 750 workspaces.
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationWorkspacesAllParams, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationWorkspacesIncludeParams, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationWorkspacesExcludeParams, nil]
           optional :workspaces,
                    union: -> { Anthropic::Beta::Organization::BetaTelemetryDestinationWorkspacesParams }
 
           # @!attribute betas
-          #   This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11`
-          #   in this header.
+          #   Optional header to specify the beta version(s) you want to use.
           #
           #   @return [Array<Symbol, String, Anthropic::Models::AnthropicBeta>, nil]
           optional :betas, -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::AnthropicBeta] }
@@ -104,17 +100,17 @@ module Anthropic
           #
           #   @param display_name [String, nil] New human-readable name, 1 to 255 characters. Null clears it.
           #
-          #   @param endpoint_url [String] The new base URL of the destination's OTLP/HTTP endpoint. The same rules as on c
+          #   @param endpoint_url [String] The new base URL of the destination's OTLP/HTTP endpoint.
           #
-          #   @param headers [Hash{Symbol=>String, nil}, nil] Headers to set or remove. The API merges them into the destination's headers by
+          #   @param headers [Hash{Symbol=>String, nil}, nil] Headers to set or remove.
           #
-          #   @param state [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationStateEnabledParams, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationStateDisabledParams] Whether the destination receives deliveries after the update. The field can't be
+          #   @param state [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationStateEnabledParams, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationStateDisabledParams] Whether the destination receives deliveries after the update.
           #
           #   @param traces [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationTracesParams, nil] The traces settings to change. Omitted settings keep their stored values.
           #
-          #   @param workspaces [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationWorkspacesAllParams, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationWorkspacesIncludeParams, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationWorkspacesExcludeParams] The new workspace scope, in the same form as on create. The field can't be
+          #   @param workspaces [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationWorkspacesAllParams, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationWorkspacesIncludeParams, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationWorkspacesExcludeParams] The new workspace scope, in the same form as on create.
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11`
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
         end

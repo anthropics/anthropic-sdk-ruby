@@ -1,0 +1,16 @@
+module Anthropic
+  module Models
+    module Organization
+      type plugin_owner_type = :organization | :user
+
+      module PluginOwnerType
+        extend Anthropic::Internal::Type::Enum
+
+        ORGANIZATION: :organization
+        USER: :user
+
+        def self?.values: -> ::Array[Anthropic::Models::Organization::plugin_owner_type]
+      end
+    end
+  end
+end

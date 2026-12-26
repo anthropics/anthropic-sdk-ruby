@@ -45,11 +45,11 @@ module Anthropic
         #
         #   @param display_name [String] Human-readable name for the vault. 1-255 characters.
         #
-        #   @param metadata [Hash{Symbol=>String}] Arbitrary key-value metadata to attach to the vault. Maximum 16 pairs, keys up t
+        #   @param metadata [Hash{Symbol=>String}] Arbitrary key-value metadata to attach to the vault.
         #
-        #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+        #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
         #
-        #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        #   @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
       end

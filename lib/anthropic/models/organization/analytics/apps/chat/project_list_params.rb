@@ -57,7 +57,9 @@ module Anthropic
               #   @return [Array<Symbol, Anthropic::Models::Organization::AnalyticsProjectGroupBy>, nil]
               optional :group_by,
                        -> {
-                         Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Organization::AnalyticsProjectGroupBy]
+                         Anthropic::Internal::Type::ArrayOf[
+                           enum: Anthropic::Organization::AnalyticsProjectGroupBy
+                         ]
                        },
                        nil?: true
 
@@ -77,9 +79,10 @@ module Anthropic
               optional :order, enum: -> { Anthropic::Organization::AnalyticsOrder }, nil?: true
 
               # @!attribute order_by
-              #   Sort field. Restricted to the endpoint's sort column plus its rankable metrics
-              #   (metrics default to descending; a few metrics rank in date-range mode only, per
-              #   the endpoint's documented orderable set).
+              #   Sort field. Supported on this endpoint: `project_id`. An unsupported value
+              #   returns 400. The default is `project_id`. Sending it, or `order` without
+              #   `order_by`, returns 400 if the request also has `group_by[]` or a filter on
+              #   `rbac_group_id` or `user_id`.
               #
               #   @return [String, nil]
               optional :order_by, String, nil?: true
@@ -95,9 +98,9 @@ module Anthropic
               #   mode: one row per entity aggregated over the whole range — addable counters are
               #   summed across days, and a distinct count is never summed where summing could
               #   double-count (a field's range value is recomputed exactly over the window,
-              #   approximate via HLL with typical error under 2%, null, or — for the
-              #   creation-event counts, whose per-day values cannot overlap — a per-day sum that
-              #   is itself exact; each field's own description says which). Use either `date` or
+              #   approximate with typical error under 2%, null, or — for the creation-event
+              #   counts, whose per-day values cannot overlap — a per-day sum that is itself
+              #   exact; each field's own description says which). Use either `date` or
               #   `starting_date`, not both. Data is typically available with a 1-day lag (varies
               #   by query; the error for a too-recent date names the latest available day) and
               #   may be revised by a few percent over the following days. No earlier than
@@ -111,23 +114,23 @@ module Anthropic
               #   {Anthropic::Models::Organization::Analytics::Apps::Chat::ProjectListParams} for
               #   more details.
               #
-              #   @param date [Date, nil] UTC date in YYYY-MM-DD format. The day to get project activity for. Data is typi
+              #   @param date [Date, nil] UTC date in YYYY-MM-DD format. The day to get project activity for.
               #
-              #   @param ending_date [Date, nil] UTC date in YYYY-MM-DD format. End of the date range (exclusive); only valid wit
+              #   @param ending_date [Date, nil] UTC date in YYYY-MM-DD format.
               #
-              #   @param filter [Array<String>, nil] Filters as `dimension:value`, e.g. `filter[]=rbac_group_id:{id}`. Repeat the par
+              #   @param filter [Array<String>, nil] Filters as `dimension:value`, e.g. `filter[]=rbac_group_id:{id}`.
               #
-              #   @param group_by [Array<Symbol, Anthropic::Models::Organization::AnalyticsProjectGroupBy>, nil] Dimensions to break results out by (e.g. `group_by[]=user_id`). Supported on thi
+              #   @param group_by [Array<Symbol, Anthropic::Models::Organization::AnalyticsProjectGroupBy>, nil] Dimensions to break results out by (e.g. `group_by[]=user_id`).
               #
               #   @param limit [Integer, nil] Number of results per page (1-1000, default 100).
               #
-              #   @param order [Symbol, Anthropic::Models::Organization::AnalyticsOrder, nil] Sort direction: `asc` or `desc`. Defaults to `asc` for the endpoint's sort colum
+              #   @param order [Symbol, Anthropic::Models::Organization::AnalyticsOrder, nil] Sort direction: `asc` or `desc`.
               #
-              #   @param order_by [String, nil] Sort field. Restricted to the endpoint's sort column plus its rankable metrics (
+              #   @param order_by [String, nil] Sort field. Supported on this endpoint: `project_id`.
               #
               #   @param page [String, nil] Opaque cursor from a previous response's `next_page` field.
               #
-              #   @param starting_date [Date, nil] UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup
+              #   @param starting_date [Date, nil] UTC date in YYYY-MM-DD format. Start of a date range (inclusive).
               #
               #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
             end

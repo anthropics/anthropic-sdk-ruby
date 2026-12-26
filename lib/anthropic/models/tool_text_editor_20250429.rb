@@ -20,7 +20,9 @@ module Anthropic
       #
       #   @return [Array<Symbol, Anthropic::Models::ToolTextEditor20250429::AllowedCaller>, nil]
       optional :allowed_callers,
-               -> { Anthropic::Internal::Type::ArrayOf[enum: Anthropic::ToolTextEditor20250429::AllowedCaller] }
+               -> {
+                 Anthropic::Internal::Type::ArrayOf[enum: Anthropic::ToolTextEditor20250429::AllowedCaller]
+               }
 
       # @!attribute cache_control
       #   Create a cache control breakpoint at this content block.
@@ -39,7 +41,9 @@ module Anthropic
       #
       #   @return [Array<Hash{Symbol=>Object}>, nil]
       optional :input_examples,
-               Anthropic::Internal::Type::ArrayOf[Anthropic::Internal::Type::HashOf[Anthropic::Internal::Type::Unknown]]
+               Anthropic::Internal::Type::ArrayOf[
+                 Anthropic::Internal::Type::HashOf[Anthropic::Internal::Type::Unknown]
+               ]
 
       # @!attribute strict
       #   When true, guarantees schema validation on tool names and inputs
@@ -55,7 +59,7 @@ module Anthropic
       #
       #   @param cache_control [Anthropic::Models::CacheControlEphemeral, nil] Create a cache control breakpoint at this content block.
       #
-      #   @param defer_loading [Boolean] If true, tool will not be included in initial system prompt. Only loaded when re
+      #   @param defer_loading [Boolean] If true, tool will not be included in initial system prompt.
       #
       #   @param input_examples [Array<Hash{Symbol=>Object}>]
       #

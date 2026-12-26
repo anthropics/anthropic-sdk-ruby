@@ -16,6 +16,7 @@ module Anthropic
       # Closed value vocabulary. Existing values keep their original spellings —
       # telemetry consumers match on them, so renames lose history. New tags are
       # hyphenated lowercase.
+      AUTO_RESUME_MIDDLEWARE = "auto-resume-middleware"
       BETA_TOOL_RUNNER = "BetaToolRunner"
       FALLBACK_REFUSAL_MIDDLEWARE = "fallback-refusal-middleware"
       MESSAGE_THREAD = "message-thread"
@@ -32,13 +33,22 @@ module Anthropic
         # @param value [String]
         # @return [String]
         def merged_value(headers, value)
-          existing =
-            headers
+          (tags(headers) + [value]).uniq.join(", ")
+        end
+
+        # @param headers [Hash{String => String}]
+        # @param value [String]
+        # @return [Boolean]
+        def helper?(headers, value) = tags(headers).include?(value)
+
+        private
+
+        def tags(headers)
+          headers
             .filter_map { |k, v| v if k.to_s.casecmp?(HEADER) }
             .flat_map { _1.to_s.split(",") }
             .map(&:strip)
             .reject(&:empty?)
-          (existing + [value]).uniq.join(", ")
         end
       end
     end

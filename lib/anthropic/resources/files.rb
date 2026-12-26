@@ -10,13 +10,13 @@ module Anthropic
       #
       # @overload list(ids: nil, limit: nil, page: nil, workspace_id: nil, request_options: {})
       #
-      # @param ids [Array<String>, nil] Query param: Restrict the result set to Files whose `id` is in this list. At mos
+      # @param ids [Array<String>, nil] Query param: Restrict the result set to Files whose `id` is in this list.
       #
       # @param limit [Integer] Query param: Number of items to return per page.
       #
       # @param page [String, nil] Query param: Opaque page cursor returned in a prior list response's `next_page`.
       #
-      # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+      # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
       #
       # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -55,7 +55,7 @@ module Anthropic
       #
       # @param file_id [String] ID of the File.
       #
-      # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+      # @param workspace_id [String] Optional header to select the Workspace for this request.
       #
       # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -68,7 +68,7 @@ module Anthropic
       #
       # @see Anthropic::Models::FileDeleteParams
       def delete(file_id, params = {})
-        parsed, options = Anthropic::FileDeleteParams.dump_request(params)
+        parsed, options = Anthropic::FileDeleteParams.dump_request(params, :file_id)
         @client.request(
           span_name: Anthropic::Internal::Tracing::SpanName::FILES_DELETE,
           span_attributes: {"anthropic.file.id" => file_id},
@@ -90,7 +90,7 @@ module Anthropic
       #
       # @param file_id [String] ID of the File.
       #
-      # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+      # @param workspace_id [String] Optional header to select the Workspace for this request.
       #
       # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -105,17 +105,16 @@ module Anthropic
       #
       # @see Anthropic::Models::FileDownloadParams
       def download(file_id, params = {})
-        parsed, options = Anthropic::FileDownloadParams.dump_request(params)
+        parsed, options = Anthropic::FileDownloadParams.dump_request(params, :file_id)
         @client.request(
           span_name: Anthropic::Internal::Tracing::SpanName::FILES_DOWNLOAD,
           span_attributes: {"anthropic.file.id" => file_id},
           span_route: "/v1/files/{file_id}/content",
           method: :get,
           path: ["v1/files/%1$s/content", file_id],
-          headers: {
-            "accept" => "application/binary",
-            **parsed
-          }.transform_keys(workspace_id: "anthropic-workspace-id"),
+          headers: {"accept" => "application/binary", **parsed}.transform_keys(
+            workspace_id: "anthropic-workspace-id"
+          ),
           model: StringIO,
           options: options
         )
@@ -130,7 +129,7 @@ module Anthropic
       #
       # @param file_id [String] ID of the File.
       #
-      # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+      # @param workspace_id [String] Optional header to select the Workspace for this request.
       #
       # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -143,7 +142,7 @@ module Anthropic
       #
       # @see Anthropic::Models::FileRetrieveMetadataParams
       def retrieve_metadata(file_id, params = {})
-        parsed, options = Anthropic::FileRetrieveMetadataParams.dump_request(params)
+        parsed, options = Anthropic::FileRetrieveMetadataParams.dump_request(params, :file_id)
         @client.request(
           span_name: Anthropic::Internal::Tracing::SpanName::FILES_RETRIEVE_METADATA,
           span_attributes: {"anthropic.file.id" => file_id},
@@ -163,11 +162,11 @@ module Anthropic
       #
       # @overload upload(file:, expires_in_seconds: nil, workspace_id: nil, request_options: {})
       #
-      # @param file [Pathname, StringIO, IO, String, Anthropic::FilePart] Body param: The file to upload. Only the final path component of the part's
+      # @param file [Pathname, StringIO, IO, String, Anthropic::FilePart] Body param: The file to upload.
       #
-      # @param expires_in_seconds [Integer] Body param: Seconds from upload until the file expires and its bytes become perm
+      # @param expires_in_seconds [Integer] Body param: Seconds from upload until the file expires and its bytes become…
       #
-      # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+      # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
       #
       # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -192,9 +191,7 @@ module Anthropic
           headers: {
             "content-type" => "multipart/form-data",
             **parsed.slice(*header_params.keys)
-          }.transform_keys(
-            header_params
-          ),
+          }.transform_keys(header_params),
           body: parsed.except(*header_params.keys),
           model: Anthropic::FileMetadata,
           options: options

@@ -10,6 +10,10 @@ module Anthropic
       module BetaManagedAgentsModel
         extend Anthropic::Internal::Type::Union
 
+        variant const: -> { Anthropic::Models::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_6 }
+
+        variant const: -> { Anthropic::Models::Beta::BetaManagedAgentsModel::CLAUDE_SONNET_5_6 }
+
         variant const: -> { Anthropic::Models::Beta::BetaManagedAgentsModel::CLAUDE_FABLE_5_2 }
 
         variant const: -> { Anthropic::Models::Beta::BetaManagedAgentsModel::CLAUDE_HAIKU_5_5 }
@@ -52,6 +56,12 @@ module Anthropic
         end
 
         # @!group
+
+        # Powerful intelligence for coding, knowledge work, and long-running agents
+        CLAUDE_OPUS_5_6 = :"claude-opus-5-6"
+
+        # Efficient model for coding and agents
+        CLAUDE_SONNET_5_6 = :"claude-sonnet-5-6"
 
         # Built for the most ambitious work in coding, enterprise workflows, and the sciences
         CLAUDE_FABLE_5_2 = :"claude-fable-5-2"

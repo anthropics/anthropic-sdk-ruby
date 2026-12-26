@@ -21,7 +21,11 @@ module Anthropic
         #
         #   @return [Array<Symbol, Anthropic::Models::Beta::BetaWebFetchTool20250910::AllowedCaller>, nil]
         optional :allowed_callers,
-                 -> { Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::BetaWebFetchTool20250910::AllowedCaller] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[
+                     enum: Anthropic::Beta::BetaWebFetchTool20250910::AllowedCaller
+                   ]
+                 }
 
         # @!attribute allowed_domains
         #   List of domains to allow fetching from
@@ -93,9 +97,9 @@ module Anthropic
         #
         #   @param cache_control [Anthropic::Models::Beta::BetaCacheControlEphemeral, nil] Create a cache control breakpoint at this content block.
         #
-        #   @param citations [Anthropic::Models::Beta::BetaCitationsConfigParam, nil] Citations configuration for fetched documents. Citations are disabled by default
+        #   @param citations [Anthropic::Models::Beta::BetaCitationsConfigParam, nil] Citations configuration for fetched documents.
         #
-        #   @param defer_loading [Boolean] If true, tool will not be included in initial system prompt. Only loaded when re
+        #   @param defer_loading [Boolean] If true, tool will not be included in initial system prompt.
         #
         #   @param max_content_tokens [Integer, nil] Maximum number of tokens used by including web page text content in the context.
         #
@@ -103,7 +107,7 @@ module Anthropic
         #
         #   @param strict [Boolean] When true, guarantees schema validation on tool names and inputs
         #
-        #   @param url_sources [Anthropic::Models::Beta::BetaWebFetchURLSources, nil] Which sources contribute to the set of URLs the tool may fetch. Omitted means ev
+        #   @param url_sources [Anthropic::Models::Beta::BetaWebFetchURLSources, nil] Which sources contribute to the set of URLs the tool may fetch.
         #
         #   @param name [Symbol, :web_fetch] Name of the tool.
         #

@@ -44,16 +44,16 @@ module Anthropic
             #
             #   @return [Anthropic::Models::Beta::Sessions::BetaManagedAgentsFileRubric, Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextRubric]
             required :rubric,
-                     union: -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserDefineOutcomeEvent::Rubric }
+                     union: -> {
+                       Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserDefineOutcomeEvent::Rubric
+                     }
 
             # @!attribute sent_by
             #   The caller that sent this event. Null when no sender was recorded.
             #
-            #   @return [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, nil]
+            #   @return [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsIAMUserActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRootUserActor, nil]
             required :sent_by,
-                     union: -> {
-                       Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity
-                     },
+                     union: -> { Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity },
                      nil?: true
 
             # @!attribute type
@@ -76,15 +76,15 @@ module Anthropic
             #
             #   @param description [String] What the agent should produce. Copied from the input event.
             #
-            #   @param max_iterations [Integer, nil] Evaluate-then-revise cycles before giving up. Null when the input event set none
+            #   @param max_iterations [Integer, nil] Evaluate-then-revise cycles before giving up.
             #
-            #   @param outcome_id [String] Server-generated `outc_` ID for this outcome. Referenced by
+            #   @param outcome_id [String] Server-generated `outc_` ID for this outcome.
             #
-            #   @param processed_at [Time] The arrival time while the outcome waits, then the time the server processed the
+            #   @param processed_at [Time] The arrival time while the outcome waits, then the time the server processed…
             #
             #   @param rubric [Anthropic::Models::Beta::Sessions::BetaManagedAgentsFileRubric, Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextRubric] How to grade the outcome.
             #
-            #   @param sent_by [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, nil] The caller that sent this event. Null when no sender was recorded.
+            #   @param sent_by [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsIAMUserActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRootUserActor, nil] The caller that sent this event. Null when no sender was recorded.
             #
             #   @param type [Symbol, :"user.define_outcome"]
 

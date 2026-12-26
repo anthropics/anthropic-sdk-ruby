@@ -88,7 +88,7 @@ module Anthropic
           #
           #   @param is_output [Boolean] Whether the agent writes finished work here.
           #
-          #   @param mount_as [Symbol, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResource::MountAs] The mode the folder is mounted in each time the sandbox starts, as set when the
+          #   @param mount_as [Symbol, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResource::MountAs] The mode the folder is mounted in each time the sandbox starts, as set when the…
           #
           #   @param mount_path [String] Where the folder is mounted in the sandbox.
           #

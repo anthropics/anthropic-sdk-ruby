@@ -55,9 +55,41 @@ module Anthropic
 
   class BetaBillingErrorObject = Anthropic::Models::BetaBillingErrorObject
 
-  class BetaCMEKNotApprovedError = Anthropic::Models::BetaCMEKNotApprovedError
+  class BetaCMEKNotRuledOutError = Anthropic::Models::BetaCMEKNotRuledOutError
 
-  class BetaCMEKNotApprovedErrorDetails = Anthropic::Models::BetaCMEKNotApprovedErrorDetails
+  class BetaCMEKNotRuledOutErrorDetails = Anthropic::Models::BetaCMEKNotRuledOutErrorDetails
+
+  class BetaCMEKOperationUnsupportedError = Anthropic::Models::BetaCMEKOperationUnsupportedError
+
+  class BetaCMEKOperationUnsupportedErrorDetails = Anthropic::Models::BetaCMEKOperationUnsupportedErrorDetails
+
+  class BetaCredentialAlreadyExistsError = Anthropic::Models::BetaCredentialAlreadyExistsError
+
+  class BetaCredentialAlreadyExistsErrorDetails = Anthropic::Models::BetaCredentialAlreadyExistsErrorDetails
+
+  class BetaCredentialAuthRequiredError = Anthropic::Models::BetaCredentialAuthRequiredError
+
+  class BetaCredentialAuthRequiredErrorDetails = Anthropic::Models::BetaCredentialAuthRequiredErrorDetails
+
+  class BetaCredentialHostInUseError = Anthropic::Models::BetaCredentialHostInUseError
+
+  class BetaCredentialHostInUseErrorDetails = Anthropic::Models::BetaCredentialHostInUseErrorDetails
+
+  class BetaCredentialHostNotAllowedError = Anthropic::Models::BetaCredentialHostNotAllowedError
+
+  class BetaCredentialHostNotAllowedErrorDetails = Anthropic::Models::BetaCredentialHostNotAllowedErrorDetails
+
+  class BetaCredentialHostRestrictedError = Anthropic::Models::BetaCredentialHostRestrictedError
+
+  class BetaCredentialHostRestrictedErrorDetails = Anthropic::Models::BetaCredentialHostRestrictedErrorDetails
+
+  class BetaCredentialLimitExceededError = Anthropic::Models::BetaCredentialLimitExceededError
+
+  class BetaCredentialLimitExceededErrorDetails = Anthropic::Models::BetaCredentialLimitExceededErrorDetails
+
+  class BetaCredentialReadOnlyError = Anthropic::Models::BetaCredentialReadOnlyError
+
+  class BetaCredentialReadOnlyErrorDetails = Anthropic::Models::BetaCredentialReadOnlyErrorDetails
 
   module BetaCurrency = Anthropic::Models::BetaCurrency
 
@@ -91,11 +123,23 @@ module Anthropic
 
   class BetaInvalidRequestErrorObject = Anthropic::Models::BetaInvalidRequestErrorObject
 
+  class BetaIPNotInAllowedRangeError = Anthropic::Models::BetaIPNotInAllowedRangeError
+
+  class BetaIPNotInAllowedRangeErrorDetails = Anthropic::Models::BetaIPNotInAllowedRangeErrorDetails
+
+  class BetaMCPServerNameInvalidError = Anthropic::Models::BetaMCPServerNameInvalidError
+
+  class BetaMCPServerNameInvalidErrorDetails = Anthropic::Models::BetaMCPServerNameInvalidErrorDetails
+
   class BetaMonetaryAmount = Anthropic::Models::BetaMonetaryAmount
 
   class BetaNotFoundError = Anthropic::Models::BetaNotFoundError
 
   class BetaNotFoundErrorObject = Anthropic::Models::BetaNotFoundErrorObject
+
+  class BetaOrganizationMCPServersDisabledError = Anthropic::Models::BetaOrganizationMCPServersDisabledError
+
+  class BetaOrganizationMCPServersDisabledErrorDetails = Anthropic::Models::BetaOrganizationMCPServersDisabledErrorDetails
 
   class BetaOrganizationNotEnrolledInBetaError = Anthropic::Models::BetaOrganizationNotEnrolledInBetaError
 
@@ -117,6 +161,10 @@ module Anthropic
 
   class BetaRegionNotSupportedErrorDetails = Anthropic::Models::BetaRegionNotSupportedErrorDetails
 
+  class BetaRemoteSessionsNotEnabledError = Anthropic::Models::BetaRemoteSessionsNotEnabledError
+
+  class BetaRemoteSessionsNotEnabledErrorDetails = Anthropic::Models::BetaRemoteSessionsNotEnabledErrorDetails
+
   class BetaRequestBodyTimeoutError = Anthropic::Models::BetaRequestBodyTimeoutError
 
   class BetaRequestBodyTimeoutErrorDetails = Anthropic::Models::BetaRequestBodyTimeoutErrorDetails
@@ -128,10 +176,6 @@ module Anthropic
   class BetaStorageNotApprovedError = Anthropic::Models::BetaStorageNotApprovedError
 
   class BetaStorageNotApprovedErrorDetails = Anthropic::Models::BetaStorageNotApprovedErrorDetails
-
-  class BetaUnsupportedCharsetError = Anthropic::Models::BetaUnsupportedCharsetError
-
-  class BetaUnsupportedCharsetErrorDetails = Anthropic::Models::BetaUnsupportedCharsetErrorDetails
 
   class BillingError = Anthropic::Models::BillingError
 
@@ -429,6 +473,10 @@ module Anthropic
 
   class CMEKKeyUnreachableErrorDetails = Anthropic::Models::CMEKKeyUnreachableErrorDetails
 
+  class CMEKNotApprovedError = Anthropic::Models::CMEKNotApprovedError
+
+  class CMEKNotApprovedErrorDetails = Anthropic::Models::CMEKNotApprovedErrorDetails
+
   class CodeExecutionOutputBlock = Anthropic::Models::CodeExecutionOutputBlock
 
   class CodeExecutionOutputBlockParam = Anthropic::Models::CodeExecutionOutputBlockParam
@@ -651,6 +699,10 @@ module Anthropic
 
   class DocumentBlockParam = Anthropic::Models::DocumentBlockParam
 
+  class DocumentTextLimitExceededError = Anthropic::Models::DocumentTextLimitExceededError
+
+  class DocumentTextLimitExceededErrorDetails = Anthropic::Models::DocumentTextLimitExceededErrorDetails
+
   class EffortCapability = Anthropic::Models::EffortCapability
 
   class EncryptedCodeExecutionResultBlock = Anthropic::Models::EncryptedCodeExecutionResultBlock
@@ -705,6 +757,10 @@ module Anthropic
 
   class ImageTransformationsParam = Anthropic::Models::ImageTransformationsParam
 
+  class InferenceGeoRequiredError = Anthropic::Models::InferenceGeoRequiredError
+
+  class InferenceGeoRequiredErrorDetails = Anthropic::Models::InferenceGeoRequiredErrorDetails
+
   class InputJSONDelta = Anthropic::Models::InputJSONDelta
 
   class InvalidRequestError = Anthropic::Models::InvalidRequestError
@@ -713,6 +769,10 @@ module Anthropic
 
   class JSONOutputFormat = Anthropic::Models::JSONOutputFormat
 
+  class LinkedBillingRequiredError = Anthropic::Models::LinkedBillingRequiredError
+
+  class LinkedBillingRequiredErrorDetails = Anthropic::Models::LinkedBillingRequiredErrorDetails
+
   class LinkedOrganizationBillingUnavailableError = Anthropic::Models::LinkedOrganizationBillingUnavailableError
 
   class LinkedOrganizationBillingUnavailableErrorDetails = Anthropic::Models::LinkedOrganizationBillingUnavailableErrorDetails
@@ -720,6 +780,14 @@ module Anthropic
   class LinkedOrganizationSpendLimitReachedError = Anthropic::Models::LinkedOrganizationSpendLimitReachedError
 
   class LinkedOrganizationSpendLimitReachedErrorDetails = Anthropic::Models::LinkedOrganizationSpendLimitReachedErrorDetails
+
+  class MediaDownloadFailedError = Anthropic::Models::MediaDownloadFailedError
+
+  class MediaDownloadFailedErrorDetails = Anthropic::Models::MediaDownloadFailedErrorDetails
+
+  class MediaProcessingFailedError = Anthropic::Models::MediaProcessingFailedError
+
+  class MediaProcessingFailedErrorDetails = Anthropic::Models::MediaProcessingFailedErrorDetails
 
   class MemoryTool20250818 = Anthropic::Models::MemoryTool20250818
 
@@ -764,6 +832,10 @@ module Anthropic
   module Organization = Anthropic::Models::Organization
 
   class OrganizationInfo = Anthropic::Models::OrganizationInfo
+
+  class OrganizationMediaURLsDisabledError = Anthropic::Models::OrganizationMediaURLsDisabledError
+
+  class OrganizationMediaURLsDisabledErrorDetails = Anthropic::Models::OrganizationMediaURLsDisabledErrorDetails
 
   class OrganizationOnHoldError = Anthropic::Models::OrganizationOnHoldError
 
@@ -849,9 +921,17 @@ module Anthropic
 
   class RequestBodyTooLargeAfterDecodingErrorDetails = Anthropic::Models::RequestBodyTooLargeAfterDecodingErrorDetails
 
+  class RequestJSONValuesLimitExceededError = Anthropic::Models::RequestJSONValuesLimitExceededError
+
+  class RequestJSONValuesLimitExceededErrorDetails = Anthropic::Models::RequestJSONValuesLimitExceededErrorDetails
+
   class SandboxEgressRestrictedError = Anthropic::Models::SandboxEgressRestrictedError
 
   class SandboxEgressRestrictedErrorDetails = Anthropic::Models::SandboxEgressRestrictedErrorDetails
+
+  class SchemaCompilationRateLimitExceededError = Anthropic::Models::SchemaCompilationRateLimitExceededError
+
+  class SchemaCompilationRateLimitExceededErrorDetails = Anthropic::Models::SchemaCompilationRateLimitExceededErrorDetails
 
   class SearchResultBlockParam = Anthropic::Models::SearchResultBlockParam
 
@@ -876,6 +956,10 @@ module Anthropic
   class SkillDeleteParams = Anthropic::Models::SkillDeleteParams
 
   class SkillListParams = Anthropic::Models::SkillListParams
+
+  class SkillNameTakenError = Anthropic::Models::SkillNameTakenError
+
+  class SkillNameTakenErrorDetails = Anthropic::Models::SkillNameTakenErrorDetails
 
   class SkillParams = Anthropic::Models::SkillParams
 
@@ -1041,6 +1125,10 @@ module Anthropic
 
   module ToolUseCaller = Anthropic::Models::ToolUseCaller
 
+  class UnsupportedCharsetError = Anthropic::Models::UnsupportedCharsetError
+
+  class UnsupportedCharsetErrorDetails = Anthropic::Models::UnsupportedCharsetErrorDetails
+
   class URLImageSource = Anthropic::Models::URLImageSource
 
   class URLPDFSource = Anthropic::Models::URLPDFSource
@@ -1120,6 +1208,8 @@ module Anthropic
   module UserProfiles = Anthropic::Models::UserProfiles
 
   class UserProfileUpdateParams = Anthropic::Models::UserProfileUpdateParams
+
+  class WaitTool20261101 = Anthropic::Models::WaitTool20261101
 
   class WebFetchBlock = Anthropic::Models::WebFetchBlock
 

@@ -1,0 +1,18 @@
+module Anthropic
+  module Models
+    class BetaResumptionTokenRequiredErrorDetails = Beta::BetaResumptionTokenRequiredErrorDetails
+
+    module Beta
+      type beta_resumption_token_required_error_details =
+        { error_code: :resumption_token_required }
+
+      class BetaResumptionTokenRequiredErrorDetails < Anthropic::Internal::Type::BaseModel
+        attr_accessor error_code: :resumption_token_required
+
+        def initialize: (?error_code: :resumption_token_required) -> void
+
+        def to_hash: -> { error_code: :resumption_token_required }
+      end
+    end
+  end
+end

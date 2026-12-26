@@ -19,9 +19,7 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaDataResidencyUpdateConfig, nil]
           optional :data_residency,
-                   -> {
-                     Anthropic::Beta::Organization::BetaDataResidencyUpdateConfig
-                   },
+                   -> { Anthropic::Beta::Organization::BetaDataResidencyUpdateConfig },
                    nil?: true
 
           # @!attribute display_color
@@ -51,9 +49,10 @@ module Anthropic
           #   Changes to where the Workspace's retained inference data and transcript copies
           #   go, and to whether Anthropic's human review applies. Requires the
           #   `efs-2026-10-01` `anthropic-beta` value. An omitted member is unchanged. Cannot
-          #   be null. An Admin API key can't set this field, because it doesn't belong to a
-          #   user or a service account. Use an API key that belongs to one, or an OAuth
-          #   token.
+          #   be null. To set this field, use an OAuth token or an API key that belongs to a
+          #   user or a service account. An Admin API key can only set `safeguards_storage` to
+          #   `none`, and only if the organization is on zero data retention and the change
+          #   doesn't detach storage.
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaInferenceDataPrivacyUpdateParam, nil]
           optional :inference_data_privacy,
@@ -77,9 +76,10 @@ module Anthropic
           #   ID of a user profile to attach to the Workspace. Every inference request through
           #   the Workspace must then name this user profile; the API rejects a request that
           #   names none or a different one. Once set, it can't be replaced or removed
-          #   (sending the same ID again changes nothing); only deleting the user profile
-          #   clears it. It can't be set on a Workspace whose External Key isn't bound to this
-          #   user profile. The default Workspace can't have a user profile.
+          #   (sending the same ID again changes nothing), and the user profile can't be
+          #   deleted until every Workspace that has it is archived. It can't be set on a
+          #   Workspace whose External Key isn't bound to this user profile. The default
+          #   Workspace can't have a user profile.
           #
           #   @return [String, nil]
           optional :user_profile_id, String
@@ -101,17 +101,17 @@ module Anthropic
           #
           #   @param display_color [String] Hex color code representing the Workspace in the Anthropic Console.
           #
-          #   @param external_key_id [String] ID of the customer-managed encryption key (CMEK) configuration to use for this
+          #   @param external_key_id [String] ID of the customer-managed encryption key (CMEK) configuration to use for this…
           #
-          #   @param inference_data_privacy [Anthropic::Models::Beta::Organization::BetaInferenceDataPrivacyUpdateParam, nil] Changes to where the Workspace's retained inference data and transcript copies g
+          #   @param inference_data_privacy [Anthropic::Models::Beta::Organization::BetaInferenceDataPrivacyUpdateParam, nil] Changes to where the Workspace's retained inference data and transcript copies…
           #
           #   @param name [String] Name of the Workspace.
           #
-          #   @param tags [Hash{Symbol=>String, nil}, nil] User-defined tags as string key-value pairs. Keys may not begin with `anthropic`
+          #   @param tags [Hash{Symbol=>String, nil}, nil] User-defined tags as string key-value pairs.
           #
-          #   @param user_profile_id [String] ID of a user profile to attach to the Workspace. Every inference request through
+          #   @param user_profile_id [String] ID of a user profile to attach to the Workspace.
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional. Send `efs-2026-10-01` in this header to use this endpoint's beta featu
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional.
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
         end

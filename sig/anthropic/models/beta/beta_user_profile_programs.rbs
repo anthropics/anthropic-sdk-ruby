@@ -1,0 +1,29 @@
+module Anthropic
+  module Models
+    class BetaUserProfilePrograms = Beta::BetaUserProfilePrograms
+
+    module Beta
+      type beta_user_profile_programs =
+        {
+          cyber: Anthropic::Beta::BetaUserProfileCyberProgram?,
+          efs: Anthropic::Beta::BetaUserProfileEfsProgram?
+        }
+
+      class BetaUserProfilePrograms < Anthropic::Internal::Type::BaseModel
+        attr_accessor cyber: Anthropic::Beta::BetaUserProfileCyberProgram?
+
+        attr_accessor efs: Anthropic::Beta::BetaUserProfileEfsProgram?
+
+        def initialize: (
+          cyber: Anthropic::Beta::BetaUserProfileCyberProgram?,
+          efs: Anthropic::Beta::BetaUserProfileEfsProgram?
+        ) -> void
+
+        def to_hash: -> {
+          cyber: Anthropic::Beta::BetaUserProfileCyberProgram?,
+          efs: Anthropic::Beta::BetaUserProfileEfsProgram?
+        }
+      end
+    end
+  end
+end

@@ -11,7 +11,11 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserMessageEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserInterruptEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEvent, Anthropic::Models::Beta::BetaManagedAgentsUserToolResultEvent, Anthropic::Models::Beta::BetaManagedAgentsSystemMessageEvent>, nil]
           optional :data,
-                   -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Sessions::BetaManagedAgentsSendSessionEvents::Data] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       union: Anthropic::Beta::Sessions::BetaManagedAgentsSendSessionEvents::Data
+                     ]
+                   }
 
           # @!method initialize(data: nil)
           #   Events that were successfully sent to the session.
@@ -39,7 +43,8 @@ module Anthropic
                     -> { Anthropic::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEvent }
 
             # Echo of a `user.define_outcome` input event. Carries the server-generated `outcome_id` that subsequent `span.outcome_evaluation_*` events reference.
-            variant :"user.define_outcome", -> { Anthropic::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEvent }
+            variant :"user.define_outcome",
+                    -> { Anthropic::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEvent }
 
             # Event sent by the client providing the result of an agent-toolset tool execution. Only valid on `self_hosted` environments, where sandbox-routed tools are executed by the client rather than the server.
             variant :"user.tool_result", -> { Anthropic::Beta::BetaManagedAgentsUserToolResultEvent }
@@ -82,15 +87,15 @@ module Anthropic
             #
             #   @option args [Time, nil, Time] :processed_at Timestamp when the agent finished processing this message.
             #
-            #   @option args [String, nil] :session_thread_id If absent, interrupts every non-archived thread in a multiagent session (or the
+            #   @option args [String, nil] :session_thread_id If absent, interrupts every non-archived thread in a multiagent session (or the…
             #
             #   @option args [Symbol, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEvent::Result] :result The confirmation result: 'allow' or 'deny'.
             #
-            #   @option args [String] :tool_use_id The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result corresp
+            #   @option args [String] :tool_use_id The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use`…
             #
-            #   @option args [String, nil] :deny_message Optional message providing context for a 'deny' decision. Only allowed when resu
+            #   @option args [String, nil] :deny_message Optional message providing context for a 'deny' decision.
             #
-            #   @option args [String] :custom_tool_use_id The id of the `agent.custom_tool_use` event this result corresponds to. It is al
+            #   @option args [String] :custom_tool_use_id The id of the `agent.custom_tool_use` event this result corresponds to.
             #
             #   @option args [Boolean, nil] :is_error Whether the tool execution resulted in an error.
             #
@@ -98,9 +103,9 @@ module Anthropic
             #
             #   @option args [Integer, nil] :max_iterations Evaluate-then-revise cycles before giving up. Default 3, max 20.
             #
-            #   @option args [String] :outcome_id Server-generated `outc_` ID for this outcome. Referenced by
+            #   @option args [String] :outcome_id Server-generated `outc_` ID for this outcome.
             #
-            #   @option args [Anthropic::Models::Beta::Sessions::BetaManagedAgentsFileRubric, Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextRubric] :rubric How to grade the outcome. File rubrics are currently resolved to their text cont
+            #   @option args [Anthropic::Models::Beta::Sessions::BetaManagedAgentsFileRubric, Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextRubric] :rubric How to grade the outcome.
             #
             # @raise [ArgumentError]
             # @return [Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserMessageEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserInterruptEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEvent, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEvent, Anthropic::Models::Beta::BetaManagedAgentsUserToolResultEvent, Anthropic::Models::Beta::BetaManagedAgentsSystemMessageEvent]

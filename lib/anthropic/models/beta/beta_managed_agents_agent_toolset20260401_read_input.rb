@@ -27,7 +27,7 @@ module Anthropic
         #
         #   @param file_path [String] Path of the file to read.
         #
-        #   @param view_range [Array<Integer>] Optional `[start_line, end_line]` 1-indexed inclusive
+        #   @param view_range [Array<Integer>] Optional `[start_line, end_line]` 1-indexed inclusive range.
       end
     end
 

@@ -40,11 +40,9 @@ module Anthropic
           # @!attribute created_by
           #   The caller that created the session. Null when no creator was recorded.
           #
-          #   @return [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, nil]
+          #   @return [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsIAMUserActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRootUserActor, nil]
           required :created_by,
-                   union: -> {
-                     Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity
-                   },
+                   union: -> { Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity },
                    nil?: true
 
           # @!attribute environment_id
@@ -65,7 +63,11 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::BetaManagedAgentsOutcomeEvaluationResource>]
           required :outcome_evaluations,
-                   -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaManagedAgentsOutcomeEvaluationResource] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       Anthropic::Beta::BetaManagedAgentsOutcomeEvaluationResource
+                     ]
+                   }
 
           # @!attribute resource_arn
           #   ARN of the session itself, not of an IAM role. It never changes. Null for a
@@ -80,7 +82,11 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockMemoryStoreResource, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResource, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3ObjectResource, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxPathResource>]
           required :resources,
-                   -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionResource] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       union: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionResource
+                     ]
+                   }
 
           # @!attribute stats
           #   Timing statistics for the session.
@@ -148,21 +154,21 @@ module Anthropic
           #
           #   @param archived_at [Time, nil] When the session was archived. Null if not archived.
           #
-          #   @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit, nil] The session's enforced spend ceiling, or null when no budget is set. The field c
+          #   @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit, nil] The session's enforced spend ceiling, or null when no budget is set.
           #
           #   @param created_at [Time] When the session was created.
           #
-          #   @param created_by [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, nil] The caller that created the session. Null when no creator was recorded.
+          #   @param created_by [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsIAMUserActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRootUserActor, nil] The caller that created the session. Null when no creator was recorded.
           #
           #   @param environment_id [String] ARN of the sandbox where the session's built-in tools run.
           #
           #   @param metadata [Hash{Symbol=>String}] Arbitrary key-value metadata.
           #
-          #   @param outcome_evaluations [Array<Anthropic::Models::Beta::BetaManagedAgentsOutcomeEvaluationResource>] Per-outcome evaluation state. Amazon Bedrock does not support outcomes, so the l
+          #   @param outcome_evaluations [Array<Anthropic::Models::Beta::BetaManagedAgentsOutcomeEvaluationResource>] Per-outcome evaluation state.
           #
-          #   @param resource_arn [String, nil] ARN of the session itself, not of an IAM role. It never changes. Null for a sess
+          #   @param resource_arn [String, nil] ARN of the session itself, not of an IAM role. It never changes.
           #
-          #   @param resources [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockMemoryStoreResource, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResource, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3ObjectResource, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxPathResource>] Resources of the session's sandbox. They cannot be changed after the session is
+          #   @param resources [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockMemoryStoreResource, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResource, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3ObjectResource, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxPathResource>] Resources of the session's sandbox.
           #
           #   @param stats [Anthropic::Models::Beta::BetaManagedAgentsSessionStats] Timing statistics for the session.
           #
@@ -176,7 +182,7 @@ module Anthropic
           #
           #   @param working_directory [String] Absolute path in the sandbox where the session's built-in tools start.
           #
-          #   @param execution_identity [Anthropic::Models::Beta::BetaManagedAgentsAWSRoleExecutionIdentity, nil] The IAM role that the session runs as, as an object:
+          #   @param execution_identity [Anthropic::Models::Beta::BetaManagedAgentsAWSRoleExecutionIdentity, nil] The IAM role that the session runs as, as an object…
           #
           #   @param type [Symbol, :session]
 

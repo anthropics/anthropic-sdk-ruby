@@ -25,8 +25,7 @@ module Anthropic
           sig { returns(String) }
           attr_accessor :served_version_id
 
-          # This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this
-          # header.
+          # Optional header to specify the beta version(s) you want to use.
           sig do
             returns(
               T.nilable(
@@ -58,8 +57,7 @@ module Anthropic
             # Serve this version of the Plugin (prefixed `pluginver_`) and pin the served
             # version to it; `latest` is not accepted.
             served_version_id:,
-            # This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this
-            # header.
+            # Optional header to specify the beta version(s) you want to use.
             betas: nil,
             request_options: {}
           )

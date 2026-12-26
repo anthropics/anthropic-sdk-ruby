@@ -1,0 +1,13 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        class BetaStorageCapacityReachedError < Anthropic::Errors::BadRequestError
+          def error_code: -> :storage_capacity_reached
+
+          def details: -> Anthropic::Beta::Organization::BetaStorageCapacityReachedErrorDetails
+        end
+      end
+    end
+  end
+end

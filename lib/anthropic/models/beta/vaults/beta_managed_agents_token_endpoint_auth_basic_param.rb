@@ -24,7 +24,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Vaults::BetaManagedAgentsTokenEndpointAuthBasicParam}
           #   for more details.
           #
-          #   @param client_secret [String] The OAuth client secret, sent to `token_endpoint` with HTTP Basic authentication
+          #   @param client_secret [String] The OAuth client secret, sent to `token_endpoint` with HTTP Basic…
           #
           #   @param type [Symbol, :client_secret_basic]
         end

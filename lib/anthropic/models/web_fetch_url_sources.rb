@@ -35,9 +35,9 @@ module Anthropic
       #   Some parameter documentations has been truncated, see
       #   {Anthropic::Models::WebFetchURLSources} for more details.
       #
-      #   @param client_tool_results [Anthropic::Models::WebFetchURLSourceAll, Anthropic::Models::WebFetchURLSourceNone, Anthropic::Models::WebFetchURLSourceOnly, Anthropic::Models::WebFetchURLSourceExcept] Which client tools' results contribute fetchable URLs: "all", "none", or an only
+      #   @param client_tool_results [Anthropic::Models::WebFetchURLSourceAll, Anthropic::Models::WebFetchURLSourceNone, Anthropic::Models::WebFetchURLSourceOnly, Anthropic::Models::WebFetchURLSourceExcept] Which client tools' results contribute fetchable URLs: "all", "none", or an…
       #
-      #   @param server_tool_results [Anthropic::Models::WebFetchURLSourceAll, Anthropic::Models::WebFetchURLSourceNone, Anthropic::Models::WebFetchURLSourceOnly, Anthropic::Models::WebFetchURLSourceExcept] Which server tools' results contribute fetchable URLs: "all", "none", or an only
+      #   @param server_tool_results [Anthropic::Models::WebFetchURLSourceAll, Anthropic::Models::WebFetchURLSourceNone, Anthropic::Models::WebFetchURLSourceOnly, Anthropic::Models::WebFetchURLSourceExcept] Which server tools' results contribute fetchable URLs: "all", "none", or an…
       #
       #   @param user_input [Anthropic::Models::WebFetchURLSourceAll, Anthropic::Models::WebFetchURLSourceNone] Whether URLs in user messages are fetchable: "all" or "none".
 

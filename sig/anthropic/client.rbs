@@ -4,6 +4,8 @@ module Anthropic
 
     DEFAULT_TIMEOUT_IN_SECONDS: Float
 
+    DEFAULT_STREAM_IDLE_TIMEOUT_IN_SECONDS: Float
+
     DEFAULT_INITIAL_RETRY_DELAY: Float
 
     DEFAULT_MAX_RETRY_DELAY: Float
@@ -49,6 +51,7 @@ module Anthropic
       ?proxy: (String | URI::Generic)?,
       ?max_retries: Integer,
       ?timeout: Float?,
+      ?stream_idle_timeout: Float?,
       ?middleware: Anthropic::Middleware::entry_or_array?,
       ?open_telemetry: Anthropic::Internal::Tracing::client_option?,
       ?initial_retry_delay: Float,

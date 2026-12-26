@@ -17,20 +17,22 @@ class Anthropic::Test::Resources::Beta::Organization::PluginsTest < Anthropic::T
     assert_pattern do
       response => {
         id: String,
-        components: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Organization::BetaPluginComponent]) | nil,
+        components: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::Organization::BetaPluginComponent
+        ]) | nil,
         content_scan: Anthropic::Beta::Organization::BetaPluginContentScan | nil,
         created_at: Time,
-        created_by: Anthropic::Beta::Organization::BetaPlugin::CreatedBy | nil,
+        created_by: Anthropic::Beta::Organization::BetaPluginActor | nil,
         description: String | nil,
         display_name: String | nil,
         latest_version_id: String,
         manifest_version: String | nil,
         marketplace_id: String,
         name: String,
-        organization_installation_preference: Anthropic::Beta::Organization::BetaPlugin::OrganizationInstallationPreference | nil,
+        organization_installation_preference: Anthropic::Beta::Organization::BetaPluginInstallationPreference | nil,
         organization_installation_preference_inherited: Anthropic::Internal::Type::Boolean | nil,
-        owner: Anthropic::Beta::Organization::BetaPlugin::Owner,
-        reach: Anthropic::Beta::Organization::BetaPlugin::Reach | nil,
+        owner: Anthropic::Beta::Organization::BetaPluginOwner,
+        reach: Anthropic::Beta::Organization::BetaPluginReach | nil,
         served_version_id: String,
         served_version_pinned: Anthropic::Internal::Type::Boolean,
         type: Symbol,
@@ -53,20 +55,22 @@ class Anthropic::Test::Resources::Beta::Organization::PluginsTest < Anthropic::T
     assert_pattern do
       response => {
         id: String,
-        components: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Organization::BetaPluginComponent]) | nil,
+        components: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::Organization::BetaPluginComponent
+        ]) | nil,
         content_scan: Anthropic::Beta::Organization::BetaPluginContentScan | nil,
         created_at: Time,
-        created_by: Anthropic::Beta::Organization::BetaPlugin::CreatedBy | nil,
+        created_by: Anthropic::Beta::Organization::BetaPluginActor | nil,
         description: String | nil,
         display_name: String | nil,
         latest_version_id: String,
         manifest_version: String | nil,
         marketplace_id: String,
         name: String,
-        organization_installation_preference: Anthropic::Beta::Organization::BetaPlugin::OrganizationInstallationPreference | nil,
+        organization_installation_preference: Anthropic::Beta::Organization::BetaPluginInstallationPreference | nil,
         organization_installation_preference_inherited: Anthropic::Internal::Type::Boolean | nil,
-        owner: Anthropic::Beta::Organization::BetaPlugin::Owner,
-        reach: Anthropic::Beta::Organization::BetaPlugin::Reach | nil,
+        owner: Anthropic::Beta::Organization::BetaPluginOwner,
+        reach: Anthropic::Beta::Organization::BetaPluginReach | nil,
         served_version_id: String,
         served_version_pinned: Anthropic::Internal::Type::Boolean,
         type: Symbol,
@@ -90,20 +94,22 @@ class Anthropic::Test::Resources::Beta::Organization::PluginsTest < Anthropic::T
     assert_pattern do
       response => {
         id: String,
-        components: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Organization::BetaPluginComponent]) | nil,
+        components: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::Organization::BetaPluginComponent
+        ]) | nil,
         content_scan: Anthropic::Beta::Organization::BetaPluginContentScan | nil,
         created_at: Time,
-        created_by: Anthropic::Beta::Organization::BetaPlugin::CreatedBy | nil,
+        created_by: Anthropic::Beta::Organization::BetaPluginActor | nil,
         description: String | nil,
         display_name: String | nil,
         latest_version_id: String,
         manifest_version: String | nil,
         marketplace_id: String,
         name: String,
-        organization_installation_preference: Anthropic::Beta::Organization::BetaPlugin::OrganizationInstallationPreference | nil,
+        organization_installation_preference: Anthropic::Beta::Organization::BetaPluginInstallationPreference | nil,
         organization_installation_preference_inherited: Anthropic::Internal::Type::Boolean | nil,
-        owner: Anthropic::Beta::Organization::BetaPlugin::Owner,
-        reach: Anthropic::Beta::Organization::BetaPlugin::Reach | nil,
+        owner: Anthropic::Beta::Organization::BetaPluginOwner,
+        reach: Anthropic::Beta::Organization::BetaPluginReach | nil,
         served_version_id: String,
         served_version_pinned: Anthropic::Internal::Type::Boolean,
         type: Symbol,
@@ -129,20 +135,22 @@ class Anthropic::Test::Resources::Beta::Organization::PluginsTest < Anthropic::T
     assert_pattern do
       row => {
         id: String,
-        components: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Organization::BetaPluginComponent]) | nil,
+        components: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::Organization::BetaPluginComponent
+        ]) | nil,
         content_scan: Anthropic::Beta::Organization::BetaPluginContentScan | nil,
         created_at: Time,
-        created_by: Anthropic::Beta::Organization::BetaPlugin::CreatedBy | nil,
+        created_by: Anthropic::Beta::Organization::BetaPluginActor | nil,
         description: String | nil,
         display_name: String | nil,
         latest_version_id: String,
         manifest_version: String | nil,
         marketplace_id: String,
         name: String,
-        organization_installation_preference: Anthropic::Beta::Organization::BetaPlugin::OrganizationInstallationPreference | nil,
+        organization_installation_preference: Anthropic::Beta::Organization::BetaPluginInstallationPreference | nil,
         organization_installation_preference_inherited: Anthropic::Internal::Type::Boolean | nil,
-        owner: Anthropic::Beta::Organization::BetaPlugin::Owner,
-        reach: Anthropic::Beta::Organization::BetaPlugin::Reach | nil,
+        owner: Anthropic::Beta::Organization::BetaPluginOwner,
+        reach: Anthropic::Beta::Organization::BetaPluginReach | nil,
         served_version_id: String,
         served_version_pinned: Anthropic::Internal::Type::Boolean,
         type: Symbol,
@@ -162,6 +170,7 @@ class Anthropic::Test::Resources::Beta::Organization::PluginsTest < Anthropic::T
     assert_pattern do
       response => {
         id: String,
+        plugin_id: String,
         type: Symbol
       }
     end

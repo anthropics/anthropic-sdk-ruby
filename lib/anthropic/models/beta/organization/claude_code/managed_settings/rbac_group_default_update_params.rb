@@ -14,7 +14,8 @@ module Anthropic
               # @!attribute settings
               #   The whole settings document, a JSON object of Claude Code managed settings. It
               #   replaces any stored document, or `null` clears the default settings. At most 1
-              #   MiB as the server stores it, which can be larger than the request body.
+              #   MiB, measured as compact JSON with non-ASCII characters written as Unicode
+              #   escapes.
               #
               #   @return [Hash{Symbol=>Object}, nil]
               required :settings,
@@ -33,9 +34,9 @@ module Anthropic
               #   {Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::RBACGroupDefaultUpdateParams}
               #   for more details.
               #
-              #   @param settings [Hash{Symbol=>Object}, nil] The whole settings document, a JSON object of Claude Code managed settings. It r
+              #   @param settings [Hash{Symbol=>Object}, nil] The whole settings document, a JSON object of Claude Code managed settings.
               #
-              #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+              #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
               #
               #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
             end

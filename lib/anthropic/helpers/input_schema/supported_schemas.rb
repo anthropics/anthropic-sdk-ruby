@@ -11,7 +11,7 @@ module Anthropic
           #
           # @yieldparam [Object]
           private def walk_once(x, &blk)
-            seen = Set.new
+            seen = Set.new.compare_by_identity
             rec = ->(x) do
               return unless seen.add?(x)
 

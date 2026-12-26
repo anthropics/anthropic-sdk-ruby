@@ -15,18 +15,18 @@ module Anthropic
         # Create a service account.
         #
         # A service account is a named workload identity that federation rules target.
-        # `organization_role` is `developer` (default) or `admin`; a rule may only be
-        # created or retargeted to grant `org:admin` scope when the target's
-        # `organization_role` is `admin`. Creating an `admin`-role service account
-        # requires an interactive credential (a user OAuth token or a Console session) — a
-        # workload may only create `developer`-role service accounts.
+        # `organization_role` is `developer` (default) or `admin`. A token with
+        # `org:admin` scope can do only what the service account's roles allow. Creating
+        # an `admin`-role service account requires an interactive credential (a user OAuth
+        # token or a Console session) — a workload may only create `developer`-role
+        # service accounts.
         #
         # Some parameter documentations has been truncated, see
         # {Anthropic::Models::Organization::ServiceAccountCreateParams} for more details.
         #
         # @overload create(name:, description: nil, organization_role: nil, request_options: {})
         #
-        # @param name [String] Slug identifier (lowercase, digits, hyphens). Unique within the organization; a
+        # @param name [String] Slug identifier (lowercase, digits, hyphens).
         #
         # @param description [String, nil] Optional free-text description.
         #
@@ -100,7 +100,7 @@ module Anthropic
         #
         # @param service_account_id [String] ID of the service account to update.
         #
-        # @param description [String, nil] Replaces the description. Omit to leave unchanged; send `null` to clear (the fie
+        # @param description [String, nil] Replaces the description.
         #
         # @param organization_role [Symbol, Anthropic::Models::Organization::ServiceAccountUpdateParams::OrganizationRole, nil] Replaces the org-level role. Omit or send `null` to leave unchanged.
         #
@@ -112,7 +112,8 @@ module Anthropic
         #
         # @see Anthropic::Models::Organization::ServiceAccountUpdateParams
         def update(service_account_id, params = {})
-          parsed, options = Anthropic::Organization::ServiceAccountUpdateParams.dump_request(params)
+          parsed, options =
+            Anthropic::Organization::ServiceAccountUpdateParams.dump_request(params, :service_account_id)
           @client.request(
             span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_SERVICE_ACCOUNTS_UPDATE,
             span_attributes: {"anthropic.organization.service_account.id" => service_account_id},

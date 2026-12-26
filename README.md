@@ -15,7 +15,7 @@ Add to your application's Gemfile:
 <!-- x-release-please-start-version -->
 
 ```ruby
-gem "anthropic", "~> 2.17.0"
+gem "anthropic", "~> 2.25.0"
 ```
 
 <!-- x-release-please-end -->
@@ -33,7 +33,7 @@ anthropic = Anthropic::Client.new(
 message = anthropic.messages.create(
   max_tokens: 1024,
   messages: [{role: "user", content: "Hello, Claude"}],
-  model: Anthropic::Model::CLAUDE_OPUS_5_5
+  model: Anthropic::Model::CLAUDE_OPUS_5_6
 )
 
 puts(message.content)

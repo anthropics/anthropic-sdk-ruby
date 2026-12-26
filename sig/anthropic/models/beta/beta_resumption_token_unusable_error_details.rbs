@@ -1,0 +1,18 @@
+module Anthropic
+  module Models
+    class BetaResumptionTokenUnusableErrorDetails = Beta::BetaResumptionTokenUnusableErrorDetails
+
+    module Beta
+      type beta_resumption_token_unusable_error_details =
+        { error_code: :resumption_token_unusable }
+
+      class BetaResumptionTokenUnusableErrorDetails < Anthropic::Internal::Type::BaseModel
+        attr_accessor error_code: :resumption_token_unusable
+
+        def initialize: (?error_code: :resumption_token_unusable) -> void
+
+        def to_hash: -> { error_code: :resumption_token_unusable }
+      end
+    end
+  end
+end

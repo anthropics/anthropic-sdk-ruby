@@ -1,0 +1,11 @@
+module Anthropic
+  module Models
+    module Beta
+      class BetaResumptionRequestChangedError < Anthropic::Errors::BadRequestError
+        def error_code: -> :resumption_request_changed
+
+        def details: -> Anthropic::Beta::BetaResumptionRequestChangedErrorDetails
+      end
+    end
+  end
+end

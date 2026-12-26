@@ -37,13 +37,13 @@ module Anthropic
           # traces on a path other than `/v1/traces`. The API posts traces to it exactly as
           # given and appends nothing.
           #
-          # The same rules as for `endpoint_url` apply, except that any path is allowed. It
-          # must have the same scheme, host, and port as `endpoint_url`. At most 2,048
-          # characters.
+          # The same rules as for the destination's `endpoint_url` apply, except that any
+          # path is allowed. It must have the same scheme, host, and port as the
+          # destination's `endpoint_url`. At most 2,048 characters.
           #
           # On create, `null` is the same as leaving it out. On update, `null` removes it.
-          # The API then posts traces to `endpoint_url` with `/v1/traces` appended. A change
-          # of this URL alone keeps the registered headers.
+          # The API then posts traces to the destination's `endpoint_url` with `/v1/traces`
+          # appended. A change of this URL alone keeps the registered headers.
           sig { returns(T.nilable(String)) }
           attr_accessor :endpoint_url
 
@@ -81,13 +81,13 @@ module Anthropic
             # traces on a path other than `/v1/traces`. The API posts traces to it exactly as
             # given and appends nothing.
             #
-            # The same rules as for `endpoint_url` apply, except that any path is allowed. It
-            # must have the same scheme, host, and port as `endpoint_url`. At most 2,048
-            # characters.
+            # The same rules as for the destination's `endpoint_url` apply, except that any
+            # path is allowed. It must have the same scheme, host, and port as the
+            # destination's `endpoint_url`. At most 2,048 characters.
             #
             # On create, `null` is the same as leaving it out. On update, `null` removes it.
-            # The API then posts traces to `endpoint_url` with `/v1/traces` appended. A change
-            # of this URL alone keeps the registered headers.
+            # The API then posts traces to the destination's `endpoint_url` with `/v1/traces`
+            # appended. A change of this URL alone keeps the registered headers.
             endpoint_url: nil,
             # The most bytes of content that one exported span can contain, from 1 up to the
             # API's maximum. `null` sets no bound, so only the API's maximum applies.

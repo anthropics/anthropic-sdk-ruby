@@ -55,7 +55,8 @@ module Anthropic
             #   How signing keys are obtained for signature verification.
             #
             #   @return [Anthropic::Models::Beta::Organization::Federation::BetaJWKSDiscovery, Anthropic::Models::Beta::Organization::Federation::BetaJWKSExplicitURL, Anthropic::Models::Beta::Organization::Federation::BetaJWKSInline]
-            required :jwks, union: -> { Anthropic::Beta::Organization::Federation::BetaFederationIssuer::JWKS }
+            required :jwks,
+                     union: -> { Anthropic::Beta::Organization::Federation::BetaFederationIssuer::JWKS }
 
             # @!attribute jwks_polling_disabled_at
             #   If set, Anthropic's JWKS poller has paused polling for this issuer after
@@ -125,7 +126,7 @@ module Anthropic
             #
             #   @param archived_by_actor_id [String, nil] Tagged ID (`user_`/`svac_`) of the actor that archived this issuer.
             #
-            #   @param check_jti [Boolean] Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for
+            #   @param check_jti [Boolean] Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for…
             #
             #   @param created_at [Time] When this issuer was created.
             #
@@ -135,13 +136,13 @@ module Anthropic
             #
             #   @param jwks [Anthropic::Models::Beta::Organization::Federation::BetaJWKSDiscovery, Anthropic::Models::Beta::Organization::Federation::BetaJWKSExplicitURL, Anthropic::Models::Beta::Organization::Federation::BetaJWKSInline] How signing keys are obtained for signature verification.
             #
-            #   @param jwks_polling_disabled_at [Time, nil] If set, Anthropic's JWKS poller has paused polling for this issuer after repeate
+            #   @param jwks_polling_disabled_at [Time, nil] If set, Anthropic's JWKS poller has paused polling for this issuer after…
             #
-            #   @param max_jwt_lifetime_seconds [Integer] Maximum allowed iat→exp spread for assertions from this issuer (1-176400 seconds
+            #   @param max_jwt_lifetime_seconds [Integer] Maximum allowed iat→exp spread for assertions from this issuer (1-176400…
             #
             #   @param name [String] Admin-chosen slug identifier.
             #
-            #   @param poll_status [Anthropic::Models::Beta::Organization::Federation::BetaFederationIssuerPollStatus, nil] Live state of Anthropic's JWKS polling for this issuer. Populated on both single
+            #   @param poll_status [Anthropic::Models::Beta::Organization::Federation::BetaFederationIssuerPollStatus, nil] Live state of Anthropic's JWKS polling for this issuer.
             #
             #   @param updated_at [Time] When this issuer was last updated.
             #

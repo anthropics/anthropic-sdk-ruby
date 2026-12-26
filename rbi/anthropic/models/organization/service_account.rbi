@@ -40,10 +40,8 @@ module Anthropic
         sig { returns(String) }
         attr_accessor :name
 
-        # Org-level role. A federation rule may only be created or retargeted to grant
-        # `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target
-        # is later demoted to `developer` is rejected at token exchange. Rules granting
-        # `org:admin` are managed in the Console.
+        # Org-level role. A token with `org:admin` scope can do only what the service
+        # account's roles allow. Rules granting `org:admin` are managed in the Console.
         sig do
           returns(
             Anthropic::Organization::ServiceAccount::OrganizationRole::TaggedSymbol
@@ -97,10 +95,8 @@ module Anthropic
           description:,
           # Admin-chosen slug identifier.
           name:,
-          # Org-level role. A federation rule may only be created or retargeted to grant
-          # `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target
-          # is later demoted to `developer` is rejected at token exchange. Rules granting
-          # `org:admin` are managed in the Console.
+          # Org-level role. A token with `org:admin` scope can do only what the service
+          # account's roles allow. Rules granting `org:admin` are managed in the Console.
           organization_role:,
           # When this service account was last updated.
           updated_at:,
@@ -131,10 +127,8 @@ module Anthropic
         def to_hash
         end
 
-        # Org-level role. A federation rule may only be created or retargeted to grant
-        # `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target
-        # is later demoted to `developer` is rejected at token exchange. Rules granting
-        # `org:admin` are managed in the Console.
+        # Org-level role. A token with `org:admin` scope can do only what the service
+        # account's roles allow. Rules granting `org:admin` are managed in the Console.
         module OrganizationRole
           extend Anthropic::Internal::Type::Enum
 

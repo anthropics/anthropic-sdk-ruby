@@ -93,6 +93,7 @@ class Anthropic::Test::Resources::Beta::Skills::VersionsTest < Anthropic::Test::
     assert_pattern do
       response => {
         id: String,
+        skill_version_id: String,
         type: Symbol
       }
     end

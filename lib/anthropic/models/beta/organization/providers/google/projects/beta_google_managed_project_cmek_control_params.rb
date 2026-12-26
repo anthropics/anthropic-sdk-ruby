@@ -16,11 +16,15 @@ module Anthropic
 
                 # Turns the control off and removes every region's key.
                 variant :disabled,
-                        -> { Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKDisabledParams }
+                        -> {
+                          Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKDisabledParams
+                        }
 
                 # Turns the control on, or changes its keys while it is on.
                 variant :enabled,
-                        -> { Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKEnabledParams }
+                        -> {
+                          Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKEnabledParams
+                        }
 
                 module Type
                   extend Anthropic::Internal::Type::Enum
@@ -46,7 +50,7 @@ module Anthropic
                 #
                 # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
                 #
-                #   @option args [Hash{Symbol=>String, nil}] :external_key_ids The External Key to use in each region, keyed by region code, such as `us` or
+                #   @option args [Hash{Symbol=>String, nil}] :external_key_ids The External Key to use in each region, keyed by region code, such as `us` or…
                 #
                 # @raise [ArgumentError]
                 # @return [Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKDisabledParams, Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectCMEKEnabledParams]

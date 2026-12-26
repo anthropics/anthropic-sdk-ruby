@@ -27,7 +27,9 @@ module Anthropic
         #   @return [Array<Anthropic::Models::Beta::BetaManagedAgentsAgentParams, Anthropic::Models::Beta::BetaManagedAgentsMultiagentSelfParams, String>, nil]
         optional :predefined_agents,
                  -> {
-                   Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaManagedAgentsMultiagentPredefinedAgentParams]
+                   Anthropic::Internal::Type::ArrayOf[
+                     union: Anthropic::Beta::BetaManagedAgentsMultiagentPredefinedAgentParams
+                   ]
                  },
                  nil?: true
 
@@ -41,9 +43,9 @@ module Anthropic
         #   {Anthropic::Models::Beta::BetaManagedAgentsMultiagentSubagentsEnabledParams} for
         #   more details.
         #
-        #   @param inline_agents [Anthropic::Models::Beta::BetaManagedAgentsMultiagentInlineAgentsEnabledParams, Anthropic::Models::Beta::BetaManagedAgentsMultiagentInlineAgentsDisabledParams, nil] Whether the agent can define inline agents when it spawns session threads. Defau
+        #   @param inline_agents [Anthropic::Models::Beta::BetaManagedAgentsMultiagentInlineAgentsEnabledParams, Anthropic::Models::Beta::BetaManagedAgentsMultiagentInlineAgentsDisabledParams, nil] Whether the agent can define inline agents when it spawns session threads.
         #
-        #   @param predefined_agents [Array<Anthropic::Models::Beta::BetaManagedAgentsAgentParams, Anthropic::Models::Beta::BetaManagedAgentsMultiagentSelfParams, String>, nil] Predefined agents that this agent can spawn as session threads. At most 20. Defa
+        #   @param predefined_agents [Array<Anthropic::Models::Beta::BetaManagedAgentsAgentParams, Anthropic::Models::Beta::BetaManagedAgentsMultiagentSelfParams, String>, nil] Predefined agents that this agent can spawn as session threads. At most 20.
         #
         #   @param type [Symbol, :enabled]
       end

@@ -20,7 +20,7 @@ module Anthropic
       #   Some parameter documentations has been truncated, see
       #   {Anthropic::Models::GatewayTimeoutErrorObject} for more details.
       #
-      #   @param message [String] A human-readable explanation of the error. Its wording can change, so don't matc
+      #   @param message [String] A human-readable explanation of the error.
       #
       #   @param type [Symbol, :timeout_error] The broad category of the error.
     end

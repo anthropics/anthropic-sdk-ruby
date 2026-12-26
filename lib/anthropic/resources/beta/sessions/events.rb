@@ -14,13 +14,13 @@ module Anthropic
           #
           # @param session_id [String] Path param
           #
-          # @param created_at_gt [Time] Query param: Return events created after this time (exclusive). Compared against
+          # @param created_at_gt [Time] Query param: Return events created after this time (exclusive).
           #
-          # @param created_at_gte [Time] Query param: Return events created at or after this time (inclusive). Compared a
+          # @param created_at_gte [Time] Query param: Return events created at or after this time (inclusive).
           #
-          # @param created_at_lt [Time] Query param: Return events created before this time (exclusive). Compared agains
+          # @param created_at_lt [Time] Query param: Return events created before this time (exclusive).
           #
-          # @param created_at_lte [Time] Query param: Return events created at or before this time (inclusive). Compared
+          # @param created_at_lte [Time] Query param: Return events created at or before this time (inclusive).
           #
           # @param limit [Integer] Query param
           #
@@ -28,11 +28,11 @@ module Anthropic
           #
           # @param page [String] Query param: Opaque pagination cursor from a previous response's `next_page`.
           #
-          # @param types [Array<Symbol, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionEventType>] Query param: Filter by event type. Values match the `type` field on returned eve
+          # @param types [Array<Symbol, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionEventType>] Query param: Filter by event type.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -51,7 +51,7 @@ module Anthropic
                 :page,
                 :types
               ]
-            parsed, options = Anthropic::Beta::Sessions::EventListParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Sessions::EventListParams.dump_request(params, :session_id)
             query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},
@@ -77,8 +77,7 @@ module Anthropic
                 created_at_lte: "created_at[lte]"
               ),
               headers: parsed.except(*query_params).transform_keys(
-                betas: "anthropic-beta",
-                workspace_id: "anthropic-workspace-id"
+                betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
               ),
               page: Anthropic::Internal::PageCursor,
               model: Anthropic::Beta::Sessions::BetaManagedAgentsSessionEvent,
@@ -97,9 +96,9 @@ module Anthropic
           #
           # @param events [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserMessageEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserInterruptEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolResultEventParams, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSystemMessageEventParams>] Body param: Events to send to the `session`.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -107,7 +106,7 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Sessions::EventSendParams
           def send_(session_id, params)
-            parsed, options = Anthropic::Beta::Sessions::EventSendParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Sessions::EventSendParams.dump_request(params, :session_id)
             header_params = {betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"}
             @client.request(
               qualifiers: {beta: "true"},
@@ -132,11 +131,11 @@ module Anthropic
           #
           # @param session_id [String] Path param
           #
-          # @param event_deltas [Array<Symbol, Anthropic::Models::Beta::BetaManagedAgentsDeltaType>] Query param: When set, this connection also receives streaming deltas (
+          # @param event_deltas [Array<Symbol, Anthropic::Models::Beta::BetaManagedAgentsDeltaType>] Query param: When set, this connection also receives streaming deltas…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -145,7 +144,7 @@ module Anthropic
           # @see Anthropic::Models::Beta::Sessions::EventStreamParams
           def stream_events(session_id, params = {})
             query_params = [:event_deltas]
-            parsed, options = Anthropic::Beta::Sessions::EventStreamParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Sessions::EventStreamParams.dump_request(params, :session_id)
             query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},
@@ -156,10 +155,11 @@ module Anthropic
               method: :get,
               path: ["v1/sessions/%1$s/events/stream", session_id],
               query: query,
-              headers: {"accept" => "text/event-stream", "accept-encoding" => "identity", **parsed.except(*query_params)}.transform_keys(
-                betas: "anthropic-beta",
-                workspace_id: "anthropic-workspace-id"
-              ),
+              headers: {
+                "accept" => "text/event-stream",
+                "accept-encoding" => "identity",
+                **parsed.except(*query_params)
+              }.transform_keys(betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"),
               stream: Anthropic::Internal::Stream,
               model: Anthropic::Beta::Sessions::BetaManagedAgentsStreamSessionEvents,
               options: {extra_headers: {"anthropic-beta" => "managed-agents-2026-04-01"}, **options}

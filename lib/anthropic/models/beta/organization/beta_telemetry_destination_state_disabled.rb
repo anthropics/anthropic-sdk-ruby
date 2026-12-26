@@ -10,7 +10,8 @@ module Anthropic
           #   Read-only.
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationDisabledReasonCaller, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationDisabledReasonSustainedFailure, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationDisabledReasonInvalidAddress, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationDisabledReasonRedirect]
-          required :reason, union: -> { Anthropic::Beta::Organization::BetaTelemetryDestinationDisabledReason }
+          required :reason,
+                   union: -> { Anthropic::Beta::Organization::BetaTelemetryDestinationDisabledReason }
 
           # @!attribute type
           #

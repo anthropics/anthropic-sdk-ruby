@@ -1,0 +1,15 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        module Apps
+          class BetaTagKeyNotListError < Anthropic::Errors::BadRequestError
+            def error_code: -> :tag_key_not_list
+
+            def details: -> Anthropic::Beta::Organization::Apps::BetaTagKeyNotListErrorDetails
+          end
+        end
+      end
+    end
+  end
+end

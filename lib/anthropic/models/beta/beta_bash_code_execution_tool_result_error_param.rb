@@ -7,7 +7,8 @@ module Anthropic
         # @!attribute error_code
         #
         #   @return [Symbol, Anthropic::Models::Beta::BetaBashCodeExecutionToolResultErrorParam::ErrorCode]
-        required :error_code, enum: -> { Anthropic::Beta::BetaBashCodeExecutionToolResultErrorParam::ErrorCode }
+        required :error_code,
+                 enum: -> { Anthropic::Beta::BetaBashCodeExecutionToolResultErrorParam::ErrorCode }
 
         # @!attribute type
         #

@@ -39,9 +39,9 @@ module Anthropic
           #
           #   @param account_id [String] 12-digit ID of the AWS account that owns the bucket.
           #
-          #   @param bucket_name [String] The bucket's name, without `s3://`: 3 to 63 lower-case letters, digits and hyphe
+          #   @param bucket_name [String] The bucket's name, without `s3://`: 3 to 63 lower-case letters, digits and…
           #
-          #   @param region [String] The bucket's AWS region. Activating the storage fails if Anthropic can't use buc
+          #   @param region [String] The bucket's AWS region.
           #
           #   @param type [Symbol, :aws]
         end

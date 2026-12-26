@@ -9,7 +9,8 @@ module Anthropic
           #   What the exported spans contain.
           #
           #   @return [Symbol, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationContentMode]
-          required :content_mode, enum: -> { Anthropic::Beta::Organization::BetaTelemetryDestinationContentMode }
+          required :content_mode,
+                   enum: -> { Anthropic::Beta::Organization::BetaTelemetryDestinationContentMode }
 
           # @!attribute enabled
           #   Whether the destination receives traces. A destination whose `enabled` is false
@@ -22,8 +23,8 @@ module Anthropic
           #   The full URL that the API posts traces to, exactly as registered, or `null` if
           #   the destination doesn't have one.
           #
-          #   When it is `null`, the API posts traces to `endpoint_url` with `/v1/traces`
-          #   appended.
+          #   When it is `null`, the API posts traces to the destination's `endpoint_url` with
+          #   `/v1/traces` appended.
           #
           #   @return [String, nil]
           required :endpoint_url, String, nil?: true
@@ -49,11 +50,11 @@ module Anthropic
           #
           #   @param content_mode [Symbol, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationContentMode] What the exported spans contain.
           #
-          #   @param enabled [Boolean] Whether the destination receives traces. A destination whose `enabled` is false
+          #   @param enabled [Boolean] Whether the destination receives traces.
           #
-          #   @param endpoint_url [String, nil] The full URL that the API posts traces to, exactly as registered, or `null` if t
+          #   @param endpoint_url [String, nil] The full URL that the API posts traces to, exactly as registered, or `null` if…
           #
-          #   @param max_content_bytes [Integer, nil] The most bytes of content that one exported span can contain, or `null` if only
+          #   @param max_content_bytes [Integer, nil] The most bytes of content that one exported span can contain, or `null` if only…
         end
       end
     end

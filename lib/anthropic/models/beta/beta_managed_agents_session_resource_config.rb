@@ -51,11 +51,11 @@ module Anthropic
         #
         #   @option args [String] :file_id ID of a previously uploaded file.
         #
-        #   @option args [String] :memory_store_id The memory store ID (memstore_...). Must belong to the caller's organization and
+        #   @option args [String] :memory_store_id The memory store ID (memstore_...).
         #
-        #   @option args [Symbol, Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreResourceConfig::Access, nil] :access Access mode for the mounted store. Defaults to `read_write`. `read_only` mounts
+        #   @option args [Symbol, Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreResourceConfig::Access, nil] :access Access mode for the mounted store. Defaults to `read_write`.
         #
-        #   @option args [String, nil] :instructions Per-attachment guidance for the agent on how to use this store. Rendered into th
+        #   @option args [String, nil] :instructions Per-attachment guidance for the agent on how to use this store.
         #
         # @raise [ArgumentError]
         # @return [Anthropic::Models::Beta::BetaManagedAgentsGitHubRepositoryResourceConfig, Anthropic::Models::Beta::BetaManagedAgentsFileResourceConfig, Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreResourceConfig]

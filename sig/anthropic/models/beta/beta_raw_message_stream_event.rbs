@@ -60,11 +60,13 @@ module Anthropic
           | (
             type: :content_block_delta | "content_block_delta",
             delta: Anthropic::Models::Beta::beta_raw_content_block_delta,
-            index: Integer
+            index: Integer,
+            ?replayed: bool
           ) -> Anthropic::Beta::BetaRawContentBlockDeltaEvent
           | (
             type: :content_block_stop | "content_block_stop",
-            index: Integer
+            index: Integer,
+            ?incomplete: bool
           ) -> Anthropic::Beta::BetaRawContentBlockStopEvent
           | (
             type: Anthropic::Models::Beta::BetaRawMessageStreamEvent::type_
@@ -76,7 +78,9 @@ module Anthropic
             ?usage: Anthropic::Beta::BetaMessageDeltaUsage,
             ?input_transformations: ::Array[Anthropic::Models::Beta::beta_input_transformation]?,
             ?content_block: Anthropic::Models::Beta::BetaRawContentBlockStartEvent::content_block,
-            ?index: Integer
+            ?index: Integer,
+            ?replayed: bool,
+            ?incomplete: bool
           ) -> Anthropic::Models::Beta::beta_raw_message_stream_event
       end
     end

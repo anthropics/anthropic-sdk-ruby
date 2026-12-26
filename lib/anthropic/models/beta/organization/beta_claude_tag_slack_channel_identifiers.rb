@@ -27,9 +27,9 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaClaudeTagSlackChannelIdentifiers}
           #   for more details.
           #
-          #   @param channel_id [String] Slack's identifier for the channel, starting with `C` or `G`, such as
+          #   @param channel_id [String] Slack's identifier for the channel, starting with `C` or `G`, such as…
           #
-          #   @param workspace_id [String] Slack's identifier for the workspace the channel is in, starting with `T`, such
+          #   @param workspace_id [String] Slack's identifier for the workspace the channel is in, starting with `T`, such…
         end
       end
     end

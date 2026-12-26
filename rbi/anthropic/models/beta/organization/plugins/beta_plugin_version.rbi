@@ -54,7 +54,7 @@ module Anthropic
             sig do
               returns(
                 T.nilable(
-                  Anthropic::Beta::Organization::Plugins::BetaPluginVersion::CreatedBy::Variants
+                  Anthropic::Beta::Organization::BetaPluginActor::Variants
                 )
               )
             end
@@ -92,7 +92,7 @@ module Anthropic
             sig do
               returns(
                 T.nilable(
-                  Anthropic::Beta::Organization::Plugins::BetaPluginVersion::Reach::TaggedSymbol
+                  Anthropic::Beta::Organization::BetaPluginReach::TaggedSymbol
                 )
               )
             end
@@ -133,7 +133,7 @@ module Anthropic
                 plugin_id: String,
                 reach:
                   T.nilable(
-                    Anthropic::Beta::Organization::Plugins::BetaPluginVersion::Reach::OrSymbol
+                    Anthropic::Beta::Organization::BetaPluginReach::OrSymbol
                   ),
                 release_notes: T.nilable(String),
                 type: Symbol
@@ -196,7 +196,7 @@ module Anthropic
                   created_at: Time,
                   created_by:
                     T.nilable(
-                      Anthropic::Beta::Organization::Plugins::BetaPluginVersion::CreatedBy::Variants
+                      Anthropic::Beta::Organization::BetaPluginActor::Variants
                     ),
                   description: T.nilable(String),
                   display_name: T.nilable(String),
@@ -204,7 +204,7 @@ module Anthropic
                   plugin_id: String,
                   reach:
                     T.nilable(
-                      Anthropic::Beta::Organization::Plugins::BetaPluginVersion::Reach::TaggedSymbol
+                      Anthropic::Beta::Organization::BetaPluginReach::TaggedSymbol
                     ),
                   release_notes: T.nilable(String),
                   type: Symbol
@@ -212,129 +212,6 @@ module Anthropic
               )
             end
             def to_hash
-            end
-
-            # Who uploaded this version; null when not recorded.
-            module CreatedBy
-              extend Anthropic::Internal::Type::Union
-
-              Variants =
-                T.type_alias do
-                  T.any(
-                    Anthropic::Beta::Organization::BetaPluginUserActor,
-                    Anthropic::Beta::Organization::BetaPluginAPIActor
-                  )
-                end
-
-              module Type
-                extend Anthropic::Internal::Type::Enum
-
-                TaggedSymbol =
-                  T.type_alias do
-                    T.all(
-                      Symbol,
-                      Anthropic::Beta::Organization::Plugins::BetaPluginVersion::CreatedBy::Type
-                    )
-                  end
-                OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-                USER_ACTOR =
-                  T.let(
-                    :user_actor,
-                    Anthropic::Beta::Organization::Plugins::BetaPluginVersion::CreatedBy::Type::TaggedSymbol
-                  )
-                API_ACTOR =
-                  T.let(
-                    :api_actor,
-                    Anthropic::Beta::Organization::Plugins::BetaPluginVersion::CreatedBy::Type::TaggedSymbol
-                  )
-
-                sig do
-                  override.returns(
-                    T::Array[
-                      Anthropic::Beta::Organization::Plugins::BetaPluginVersion::CreatedBy::Type::TaggedSymbol
-                    ]
-                  )
-                end
-                def self.values
-                end
-              end
-
-              sig do
-                override.returns(
-                  T::Array[
-                    Anthropic::Beta::Organization::Plugins::BetaPluginVersion::CreatedBy::Variants
-                  ]
-                )
-              end
-              def self.variants
-              end
-
-              # Creates a new instance of the variant class whose `type` matches the given
-              # value, passing the remaining arguments to its constructor.
-              sig do
-                params(
-                  type:
-                    Anthropic::Beta::Organization::Plugins::BetaPluginVersion::CreatedBy::Type::OrSymbol,
-                  email_address: T.nilable(String),
-                  user_id: String,
-                  api_key_id: String
-                ).returns(
-                  Anthropic::Beta::Organization::Plugins::BetaPluginVersion::CreatedBy::Variants
-                )
-              end
-              def self.new(
-                type:,
-                # The member's email address; may be null, for example when they are no longer a
-                # member of the organization.
-                email_address: nil,
-                # The member's User ID.
-                user_id: nil,
-                # The key's ID.
-                api_key_id: nil
-              )
-              end
-            end
-
-            # How far the version reaches: `remote`, `privileged`, `contained`, or `null`, as
-            # defined on the Plugin's `reach`.
-            module Reach
-              extend Anthropic::Internal::Type::Enum
-
-              TaggedSymbol =
-                T.type_alias do
-                  T.all(
-                    Symbol,
-                    Anthropic::Beta::Organization::Plugins::BetaPluginVersion::Reach
-                  )
-                end
-              OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-              CONTAINED =
-                T.let(
-                  :contained,
-                  Anthropic::Beta::Organization::Plugins::BetaPluginVersion::Reach::TaggedSymbol
-                )
-              PRIVILEGED =
-                T.let(
-                  :privileged,
-                  Anthropic::Beta::Organization::Plugins::BetaPluginVersion::Reach::TaggedSymbol
-                )
-              REMOTE =
-                T.let(
-                  :remote,
-                  Anthropic::Beta::Organization::Plugins::BetaPluginVersion::Reach::TaggedSymbol
-                )
-
-              sig do
-                override.returns(
-                  T::Array[
-                    Anthropic::Beta::Organization::Plugins::BetaPluginVersion::Reach::TaggedSymbol
-                  ]
-                )
-              end
-              def self.values
-              end
             end
           end
         end

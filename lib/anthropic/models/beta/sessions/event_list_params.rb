@@ -66,7 +66,11 @@ module Anthropic
           #
           #   @return [Array<Symbol, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionEventType>, nil]
           optional :types,
-                   -> { Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Sessions::BetaManagedAgentsSessionEventType] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       enum: Anthropic::Beta::Sessions::BetaManagedAgentsSessionEventType
+                     ]
+                   }
 
           # @!attribute betas
           #   This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
@@ -92,25 +96,25 @@ module Anthropic
           #
           #   @param session_id [String]
           #
-          #   @param created_at_gt [Time] Return events created after this time (exclusive). Compared against the event's
+          #   @param created_at_gt [Time] Return events created after this time (exclusive).
           #
-          #   @param created_at_gte [Time] Return events created at or after this time (inclusive). Compared against the ev
+          #   @param created_at_gte [Time] Return events created at or after this time (inclusive).
           #
-          #   @param created_at_lt [Time] Return events created before this time (exclusive). Compared against the event's
+          #   @param created_at_lt [Time] Return events created before this time (exclusive).
           #
-          #   @param created_at_lte [Time] Return events created at or before this time (inclusive). Compared against the e
+          #   @param created_at_lte [Time] Return events created at or before this time (inclusive).
           #
           #   @param limit [Integer]
           #
-          #   @param order [Symbol, Anthropic::Models::Beta::Sessions::EventListParams::Order] Sort direction for results, ordered by the event's `processed_at`. Defaults to
+          #   @param order [Symbol, Anthropic::Models::Beta::Sessions::EventListParams::Order] Sort direction for results, ordered by the event's `processed_at`.
           #
           #   @param page [String] Opaque pagination cursor from a previous response's `next_page`.
           #
-          #   @param types [Array<Symbol, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionEventType>] Filter by event type. Values match the `type` field on returned events (for exam
+          #   @param types [Array<Symbol, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionEventType>] Filter by event type.
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
           #
-          #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+          #   @param workspace_id [String] Optional header to select the Workspace for this request.
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
 

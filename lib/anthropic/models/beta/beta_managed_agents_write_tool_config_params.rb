@@ -38,9 +38,9 @@ module Anthropic
         #   {Anthropic::Models::Beta::BetaManagedAgentsWriteToolConfigParams} for more
         #   details.
         #
-        #   @param enabled [Boolean, nil] Whether this tool is enabled and available to Claude. Overrides the default_conf
+        #   @param enabled [Boolean, nil] Whether this tool is enabled and available to Claude.
         #
-        #   @param permission_policy [Anthropic::Models::Beta::BetaManagedAgentsAlwaysAllowPolicy, Anthropic::Models::Beta::BetaManagedAgentsAlwaysAskPolicy, Anthropic::Models::Beta::BetaManagedAgentsAutoPolicy, nil] Permission policy for this tool. Controls whether tool calls are auto-approved o
+        #   @param permission_policy [Anthropic::Models::Beta::BetaManagedAgentsAlwaysAllowPolicy, Anthropic::Models::Beta::BetaManagedAgentsAlwaysAskPolicy, Anthropic::Models::Beta::BetaManagedAgentsAutoPolicy, nil] Permission policy for this tool.
         #
         #   @param type [Symbol, Anthropic::Models::Beta::BetaManagedAgentsWriteToolConfigParams::Type]
         #

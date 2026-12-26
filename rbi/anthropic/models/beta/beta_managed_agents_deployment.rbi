@@ -33,6 +33,13 @@ module Anthropic
         sig { returns(T.nilable(Time)) }
         attr_accessor :archived_at
 
+        # Whether the agent can keep working and respond to messages while its tool calls
+        # run. Applies to each session created from this deployment.
+        sig do
+          returns(Anthropic::Beta::BetaManagedAgentsSessionAsyncTools::Variants)
+        end
+        attr_accessor :async_tools
+
         # Time the deployment was created.
         sig { returns(Time) }
         attr_accessor :created_at
@@ -143,6 +150,11 @@ module Anthropic
             id: String,
             agent: Anthropic::Beta::BetaManagedAgentsAgentReference::OrHash,
             archived_at: T.nilable(Time),
+            async_tools:
+              T.any(
+                Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsEnabled::OrHash,
+                Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsDisabled::OrHash
+              ),
             created_at: Time,
             description: T.nilable(String),
             environment_id: String,
@@ -189,6 +201,9 @@ module Anthropic
           agent:,
           # Time the deployment was archived. Null if not archived.
           archived_at:,
+          # Whether the agent can keep working and respond to messages while its tool calls
+          # run. Applies to each session created from this deployment.
+          async_tools:,
           # Time the deployment was created.
           created_at:,
           # Description of what the deployment does.
@@ -232,6 +247,8 @@ module Anthropic
               id: String,
               agent: Anthropic::Beta::BetaManagedAgentsAgentReference,
               archived_at: T.nilable(Time),
+              async_tools:
+                Anthropic::Beta::BetaManagedAgentsSessionAsyncTools::Variants,
               created_at: Time,
               description: T.nilable(String),
               environment_id: String,

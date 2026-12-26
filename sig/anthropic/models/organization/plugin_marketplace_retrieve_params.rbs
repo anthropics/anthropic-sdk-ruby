@@ -1,0 +1,30 @@
+module Anthropic
+  module Models
+    module Organization
+      type plugin_marketplace_retrieve_params =
+        { marketplace_id: String, organization_id: String? }
+        & Anthropic::Internal::Type::request_parameters
+
+      class PluginMarketplaceRetrieveParams < Anthropic::Internal::Type::BaseModel
+        extend Anthropic::Internal::Type::RequestParameters::Converter
+        include Anthropic::Internal::Type::RequestParameters
+
+        attr_accessor marketplace_id: String
+
+        attr_accessor organization_id: String?
+
+        def initialize: (
+          marketplace_id: String,
+          ?organization_id: String?,
+          ?request_options: Anthropic::request_opts
+        ) -> void
+
+        def to_hash: -> {
+          marketplace_id: String,
+          organization_id: String?,
+          request_options: Anthropic::RequestOptions
+        }
+      end
+    end
+  end
+end

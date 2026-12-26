@@ -91,7 +91,7 @@ module Anthropic
               Anthropic::Beta::BetaFallbackRefusalTrigger::Category::TaggedSymbol
             )
 
-          # The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+          # The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
           FRONTIER_LLM =
             T.let(
               :frontier_llm,
@@ -109,6 +109,13 @@ module Anthropic
           GENERAL_HARMS =
             T.let(
               :general_harms,
+              Anthropic::Beta::BetaFallbackRefusalTrigger::Category::TaggedSymbol
+            )
+
+          # The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
+          CRYPTANALYSIS =
+            T.let(
+              :cryptanalysis,
               Anthropic::Beta::BetaFallbackRefusalTrigger::Category::TaggedSymbol
             )
 

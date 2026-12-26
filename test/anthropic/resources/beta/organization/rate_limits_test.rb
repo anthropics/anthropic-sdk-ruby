@@ -21,7 +21,9 @@ class Anthropic::Test::Resources::Beta::Organization::RateLimitsTest < Anthropic
       row => {
         id: String,
         group: Anthropic::Beta::Organization::BetaOrganizationRateLimit::Group,
-        limits: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Organization::BetaOrganizationRateLimitValue]),
+        limits: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::Organization::BetaOrganizationRateLimitValue
+        ]),
         models: ^(Anthropic::Internal::Type::ArrayOf[String]) | nil,
         type: Symbol
       }

@@ -24,7 +24,9 @@ module Anthropic
           #   @return [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServerParams>, nil]
           optional :mcp_servers,
                    -> {
-                     Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServerParams]
+                     Anthropic::Internal::Type::ArrayOf[
+                       Anthropic::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServerParams
+                     ]
                    },
                    nil?: true
 
@@ -38,7 +40,9 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockModelConfigParams, String, nil]
           optional :model,
-                   union: -> { Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockAgentWithOverridesParams::Model }
+                   union: -> {
+                     Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockAgentWithOverridesParams::Model
+                   }
 
           # @!attribute skills
           #   Replacement list of skills folders. Full replacement: the provided array becomes
@@ -48,7 +52,9 @@ module Anthropic
           #   @return [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxPathSkillParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountSkillParams>, nil]
           optional :skills,
                    -> {
-                     Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::BetaManagedAgentsSandboxSkillParams]
+                     Anthropic::Internal::Type::ArrayOf[
+                       union: Anthropic::Beta::Bedrock::BetaManagedAgentsSandboxSkillParams
+                     ]
                    },
                    nil?: true
 
@@ -62,13 +68,15 @@ module Anthropic
           # @!attribute tools
           #   Replacement tool list. Full replacement: the provided array becomes the tool
           #   configuration. Send an empty array or null to clear; omit to preserve the
-          #   agent's tools. Maximum 128. `web_fetch` and `web_search` are not supported on
+          #   agent's tools. Maximum 256. `web_fetch` and `web_search` are not supported on
           #   Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
           #
           #   @return [Array<Anthropic::Models::Beta::BetaManagedAgentsAgentToolset20260401Params, Anthropic::Models::Beta::BetaManagedAgentsMCPToolsetParams, Anthropic::Models::Beta::BetaManagedAgentsCustomToolParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsMemoryToolset20261030Params>, nil]
           optional :tools,
                    -> {
-                     Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockAgentToolParams]
+                     Anthropic::Internal::Type::ArrayOf[
+                       union: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockAgentToolParams
+                     ]
                    },
                    nil?: true
 
@@ -90,17 +98,17 @@ module Anthropic
           #
           #   @param id [String] The `agent` ID.
           #
-          #   @param mcp_servers [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServerParams>, nil] Replacement MCP server list. Full replacement: the provided array becomes the MC
+          #   @param mcp_servers [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServerParams>, nil] Replacement MCP server list.
           #
-          #   @param model [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockModelConfigParams, String] Replacement model. Amazon Bedrock takes an inference profile ID, such as
+          #   @param model [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockModelConfigParams, String] Replacement model.
           #
-          #   @param skills [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxPathSkillParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountSkillParams>, nil] Replacement list of skills folders. Full replacement: the provided array becomes
+          #   @param skills [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxPathSkillParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountSkillParams>, nil] Replacement list of skills folders.
           #
-          #   @param system_ [String, nil] Replacement system prompt. Up to 100,000 characters. Set to null to clear the ag
+          #   @param system_ [String, nil] Replacement system prompt. Up to 100,000 characters.
           #
-          #   @param tools [Array<Anthropic::Models::Beta::BetaManagedAgentsAgentToolset20260401Params, Anthropic::Models::Beta::BetaManagedAgentsMCPToolsetParams, Anthropic::Models::Beta::BetaManagedAgentsCustomToolParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsMemoryToolset20261030Params>, nil] Replacement tool list. Full replacement: the provided array becomes the tool con
+          #   @param tools [Array<Anthropic::Models::Beta::BetaManagedAgentsAgentToolset20260401Params, Anthropic::Models::Beta::BetaManagedAgentsMCPToolsetParams, Anthropic::Models::Beta::BetaManagedAgentsCustomToolParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsMemoryToolset20261030Params>, nil] Replacement tool list.
           #
-          #   @param version [Integer, nil] The specific `agent` version to use. Omit, or send null, to use the latest versi
+          #   @param version [Integer, nil] The specific `agent` version to use.
           #
           #   @param type [Symbol, :agent_with_overrides]
 

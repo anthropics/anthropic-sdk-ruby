@@ -43,6 +43,9 @@ module Anthropic
         end
         attr_reader :compliance_settings
 
+        sig { returns(Anthropic::Resources::Beta::Organization::IPAllowlist) }
+        attr_reader :ip_allowlist
+
         sig { returns(Anthropic::Resources::Beta::Organization::Analytics) }
         attr_reader :analytics
 
@@ -63,6 +66,24 @@ module Anthropic
         end
         attr_reader :plugin_marketplaces
 
+        sig { returns(Anthropic::Resources::Beta::Organization::Academy) }
+        attr_reader :academy
+
+        sig { returns(Anthropic::Resources::Beta::Organization::Connectors) }
+        attr_reader :connectors
+
+        sig do
+          returns(Anthropic::Resources::Beta::Organization::ConnectorRequests)
+        end
+        attr_reader :connector_requests
+
+        sig do
+          returns(
+            Anthropic::Resources::Beta::Organization::ConnectorRequestBlocks
+          )
+        end
+        attr_reader :connector_request_blocks
+
         sig do
           returns(
             Anthropic::Resources::Beta::Organization::TelemetryDestinations
@@ -72,6 +93,9 @@ module Anthropic
 
         sig { returns(Anthropic::Resources::Beta::Organization::Webhooks) }
         attr_reader :webhooks
+
+        sig { returns(Anthropic::Resources::Beta::Organization::Apps) }
+        attr_reader :apps
 
         sig { returns(Anthropic::Resources::Beta::Organization::ClaudeCode) }
         attr_reader :claude_code

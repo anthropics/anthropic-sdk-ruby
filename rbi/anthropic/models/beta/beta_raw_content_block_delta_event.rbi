@@ -23,6 +23,13 @@ module Anthropic
         sig { returns(Symbol) }
         attr_accessor :type
 
+        # `true` when the response that returned the token already showed this output.
+        sig { returns(T.nilable(T::Boolean)) }
+        attr_reader :replayed
+
+        sig { params(replayed: T::Boolean).void }
+        attr_writer :replayed
+
         sig do
           params(
             delta:
@@ -35,10 +42,17 @@ module Anthropic
                 Anthropic::Beta::BetaCompactionContentBlockDelta::OrHash
               ),
             index: Integer,
+            replayed: T::Boolean,
             type: Symbol
           ).returns(T.attached_class)
         end
-        def self.new(delta:, index:, type: :content_block_delta)
+        def self.new(
+          delta:,
+          index:,
+          # `true` when the response that returned the token already showed this output.
+          replayed: nil,
+          type: :content_block_delta
+        )
         end
 
         sig do
@@ -46,7 +60,8 @@ module Anthropic
             {
               delta: Anthropic::Beta::BetaRawContentBlockDelta::Variants,
               index: Integer,
-              type: Symbol
+              type: Symbol,
+              replayed: T::Boolean
             }
           )
         end

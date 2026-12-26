@@ -20,7 +20,9 @@ module Anthropic
       #
       #   @return [Array<Symbol, Anthropic::Models::CodeExecutionTool20260120::AllowedCaller>, nil]
       optional :allowed_callers,
-               -> { Anthropic::Internal::Type::ArrayOf[enum: Anthropic::CodeExecutionTool20260120::AllowedCaller] }
+               -> {
+                 Anthropic::Internal::Type::ArrayOf[enum: Anthropic::CodeExecutionTool20260120::AllowedCaller]
+               }
 
       # @!attribute cache_control
       #   Create a cache control breakpoint at this content block.
@@ -60,7 +62,7 @@ module Anthropic
       #
       #   @param cache_control [Anthropic::Models::CacheControlEphemeral, nil] Create a cache control breakpoint at this content block.
       #
-      #   @param defer_loading [Boolean] If true, tool will not be included in initial system prompt. Only loaded when re
+      #   @param defer_loading [Boolean] If true, tool will not be included in initial system prompt.
       #
       #   @param strict [Boolean] When true, guarantees schema validation on tool names and inputs
       #

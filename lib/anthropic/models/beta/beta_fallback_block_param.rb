@@ -57,7 +57,7 @@ module Anthropic
         #
         #   @param to [Anthropic::Models::Beta::BetaFallbackInfoParam] Identifies one hop of a fallback transition.
         #
-        #   @param trigger [Object] The response block's `trigger`, echoed verbatim. Accepted and ignored by the ser
+        #   @param trigger [Object] The response block's `trigger`, echoed verbatim.
         #
         #   @param type [Symbol, :fallback]
       end

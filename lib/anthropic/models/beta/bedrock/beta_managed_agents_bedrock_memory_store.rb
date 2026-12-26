@@ -34,11 +34,9 @@ module Anthropic
           # @!attribute created_by
           #   The caller that created the memory store. Null when no creator was recorded.
           #
-          #   @return [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, nil]
+          #   @return [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsIAMUserActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRootUserActor, nil]
           required :created_by,
-                   union: -> {
-                     Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity
-                   },
+                   union: -> { Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity },
                    nil?: true
 
           # @!attribute description
@@ -86,7 +84,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockMemoryStore} for more
           #   details.
           #
-          #   @param id [String] The unique ID of the memory store (`memstore_...`). Use it to attach the store t
+          #   @param id [String] The unique ID of the memory store (`memstore_...`).
           #
           #   @param archived_at [Time, nil] When the memory store was archived. Null if it hasn't been.
           #
@@ -94,7 +92,7 @@ module Anthropic
           #
           #   @param created_at [Time] When the memory store was created.
           #
-          #   @param created_by [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, nil] The caller that created the memory store. Null when no creator was recorded.
+          #   @param created_by [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsIAMUserActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRootUserActor, nil] The caller that created the memory store. Null when no creator was recorded.
           #
           #   @param description [String] Free-text description of what the store contains. Empty string when unset.
           #
@@ -102,9 +100,9 @@ module Anthropic
           #
           #   @param name [String] Human-readable name for the store.
           #
-          #   @param resource_arn [String, nil] ARN of the memory store itself, not of an IAM role. It never changes. Null for a
+          #   @param resource_arn [String, nil] ARN of the memory store itself, not of an IAM role. It never changes.
           #
-          #   @param updated_at [Time] When the memory store was last changed. Archiving the store sets it too, the fir
+          #   @param updated_at [Time] When the memory store was last changed.
           #
           #   @param type [Symbol, :memory_store]
         end

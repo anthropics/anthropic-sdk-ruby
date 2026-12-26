@@ -59,9 +59,10 @@ module Anthropic
         #   ID of a user profile to attach to the Workspace. Every inference request through
         #   the Workspace must then name this user profile; the API rejects a request that
         #   names none or a different one. Once set, it can't be replaced or removed
-        #   (sending the same ID again changes nothing); only deleting the user profile
-        #   clears it. It can't be set on a Workspace whose External Key isn't bound to this
-        #   user profile. The default Workspace can't have a user profile.
+        #   (sending the same ID again changes nothing), and the user profile can't be
+        #   deleted until every Workspace that has it is archived. It can't be set on a
+        #   Workspace whose External Key isn't bound to this user profile. The default
+        #   Workspace can't have a user profile.
         #
         #   @return [String, nil]
         optional :user_profile_id, String
@@ -76,13 +77,13 @@ module Anthropic
         #
         #   @param display_color [String] Hex color code representing the Workspace in the Anthropic Console.
         #
-        #   @param external_key_id [String] ID of the customer-managed encryption key (CMEK) configuration to use for this
+        #   @param external_key_id [String] ID of the customer-managed encryption key (CMEK) configuration to use for this…
         #
         #   @param name [String] Name of the Workspace.
         #
-        #   @param tags [Hash{Symbol=>String, nil}, nil] User-defined tags as string key-value pairs. Keys may not begin with `anthropic`
+        #   @param tags [Hash{Symbol=>String, nil}, nil] User-defined tags as string key-value pairs.
         #
-        #   @param user_profile_id [String] ID of a user profile to attach to the Workspace. Every inference request through
+        #   @param user_profile_id [String] ID of a user profile to attach to the Workspace.
         #
         #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
       end

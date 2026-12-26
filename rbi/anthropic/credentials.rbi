@@ -132,6 +132,19 @@ module Anthropic
       end
     end
 
+    # @api private
+    module ConnectionErrors
+      # Raises the dropped connection of a credentials request as the SDK's connection
+      # error, whichever library sent the request and however it wrapped the error.
+      sig do
+        type_parameters(:U)
+          .params(url: URI::Generic, blk: T.proc.returns(T.type_parameter(:U)))
+          .returns(T.type_parameter(:U))
+      end
+      def self.wrap(url, &blk)
+      end
+    end
+
     class WorkloadIdentityError < Anthropic::Errors::Error
       sig { returns(T.nilable(Integer)) }
       attr_reader :status_code

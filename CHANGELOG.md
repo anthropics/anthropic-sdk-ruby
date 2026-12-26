@@ -1,5 +1,389 @@
 # Changelog
 
+## [2.25.0](https://github.com/anthropics/anthropic-sdk-ruby/compare/v2.24.0...v2.25.0) (2026-12-22)
+
+### Features
+
+* **api:** add schema_enforcement_failed to the beta stop_details types
+* **api:** add support for Claude Tag Bundle credentials and domains
+* **api:** add support for creating and renaming Claude Tag Bundles
+* **api:** add support for resumption and server timeouts
+
+  Send the `resumption-2026-10-08` beta and enable `resumption` to continue a response that stopped at a limit. `server_timeout_minutes` sets how long the server works on a request. In the beta types, `stop_details` is now a union, so check its type before reading a refusal's fields.
+
+* **middleware:** add BetaAutoResumeMiddleware
+* **streaming:** handle incomplete blocks and replayed output
+
+  For a block that was cut off, `ContentBlockStopEvent#content_block` is an `incomplete_*` block, and the RBI and RBS types include those blocks.
+
+* **threads:** resume a turn from its token
+
+
+### Bug Fixes
+
+* **streaming:** leave the message alone when a content block delta has an unknown type
+* **threads:** send the contents of an open file in a message that follows a reply or replaces the history
+* **tools:** continue a paused turn before a new tool runner sends tool changes or a compaction
+* **tools:** drop the partial reply of a thread's stream that was left
+* **tools:** send the contents of a rewound `File` from an earlier turn
+
+
+### Chores
+
+* **docs:** describe how analytics reports round date ranges
+* **internal:** keep the AWS client's refused requests as they are in released versions
+
+
+### Documentation
+
+* **api:** describe who can set Workspace safeguards_storage to none
+* **api:** say when analytics reports withhold a former member's email address
+* use Claude Opus 5.6 and Sonnet 5.6 in examples
+
+## [2.24.0](https://github.com/anthropics/anthropic-sdk-ruby/compare/v2.23.0...v2.24.0) (2026-12-21)
+
+### Features
+
+* **api:** add claude-opus-5-6, claude-sonnet-5-6, the schema_enforcement_failed stop reason, and thinking titles (beta)
+* **api:** add resource-named ID fields to more delete responses and deprecate `id`
+* **api:** add support for Academy enrollments
+* **api:** add the cmek_not_approved error code to message creation
+* **api:** remove the endpoint that deletes Admin API keys
+
+
+### Bug Fixes
+
+* **client:** send every `client.request` call from the Bedrock, Vertex and AWS clients
+
+
+### Documentation
+
+* **api:** note that adjacent AI research can trigger frontier_llm refusals
+* **api:** say which credentials can read a compliance review item
+* **api:** update the frontier_llm refusal category description
+
+## [2.23.0](https://github.com/anthropics/anthropic-sdk-ruby/compare/v2.22.0...v2.23.0) (2026-12-18)
+
+### Features
+
+* **api:** add Claude Science to the product filter of the usage and cost reports
+* **api:** add connector file upload and download counts to user analytics
+* **api:** add each user's tagged request count to the analytics users report
+* **api:** add images in MCP tool results
+
+  Send `mcp-client-2026-11-21` in place of earlier MCP beta headers. In the beta types, the items of `mcp_tool_result` content are now text or image blocks, so code that assumes text needs to check each item's type.
+
+* **api:** add none to Workspace safeguards_storage for zero data retention
+* **api:** add organization_mcp_servers_disabled and organization_media_urls_disabled error codes
+* **api:** add resource-named ID fields to Claude Tag delete responses and deprecate `id`
+* **api:** add the schema_compilation_rate_limit_exceeded error code
+* **client:** accept `proxy`, `stream_idle_timeout` and `webhook_key` on cloud clients
+
+
+### Bug Fixes
+
+* **api:** declare organization_mcp_servers_disabled and organization_media_urls_disabled as 403 errors
+* **bedrock:** send betas in the request body
+
+  Betas from `betas:`, `extra_headers`, `ANTHROPIC_CUSTOM_HEADERS` and helpers now take effect, so one that Amazon Bedrock doesn't support fails the request.
+
+* **types:** add the missing keyword parameters to the signatures of beta.messages.tool_runner
+
+
+### Chores
+
+* **api:** deprecate five webhook event types that are never sent
+* **api:** remove deprecated beta header values
+
+  Delete `message-batches-2024-09-24`, `prompt-caching-2024-07-31`, `pdfs-2024-09-25`, `token-counting-2024-11-01`, `token-efficient-tools-2025-02-19`, `extended-cache-ttl-2025-04-11`, `cache-diagnosis-2026-04-07` and `ce-user-management-2026-07-13` from your requests. `files-api-2025-04-14` and `skills-2025-10-02` select the beta response shapes, so pass them as strings until you have followed the [Files API](https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14) and [Skills](https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02) migration guides.
+
+* **docs:** clarify sandbox, skill and S3 descriptions on Amazon Bedrock
+* **docs:** reword the transcripts_storage_required error description
+* **internal:** add file system and process modules
+* **internal:** move the clients for other platforms out of `lib/anthropic/helpers`
+* **internal:** remove unreleased code
+* **internal:** update internal modules
+
+
+### Documentation
+
+* **api:** attaching safeguards storage turns retention on with zero data retention
+* improve the documentation of the messages helper methods
+
+
+### Refactors
+
+* **credentials:** read credential and config files through the internal file system module
+
+  A profile name may now contain any character that a file name may, such as a leading dot, and a credentials file may be a symlink.
+  A credentials file is now refused if its group or other users can access it in any way, or if it belongs to another user who is not root.
+  A config file or `active_config` is now refused if other users can change it, or if it belongs to another user who is not root.
+  `Anthropic::Client.new` raises `ConfigurationError` for one that it would use, the default profile's included.
+  Writing a credentials file no longer changes the mode of a directory that already exists.
+  Any file system error on an identity token file now raises `ConfigurationError`.
+
+## [2.22.0](https://github.com/anthropics/anthropic-sdk-ruby/compare/v2.21.0...v2.22.0) (2026-12-16)
+
+### Features
+
+* **api:** add IAM user and root user caller types for Amazon Bedrock
+* **api:** add plugin IDs to organization plugin analytics
+* **api:** add support for telemetry destinations outside beta
+* **api:** remove deprecated fields from beta telemetry destinations
+
+  The beta telemetry destinations resource no longer sends a beta value by default and has the same fields as the generally available API.
+
+  Read `last_error`, `last_error_at` and `last_success_at` under `delivery_health.traces` instead of directly under `delivery_health`. The API's response to a delete has `telemetry_destination_id` instead of `id`.
+
+* **bedrock:** support token counting on the Bedrock client
+
+
+### Bug Fixes
+
+* **api:** hide a webhook's new URL in debug output
+* **client:** correct the token usage reported for server-side and streamed fallbacks, including on OpenTelemetry spans
+
+
+### Chores
+
+* **docs:** clarify when Compliance Access Keys are accepted
+* **docs:** describe plugin retry codes, scan findings and rate limits
+* **docs:** name flat fees as a case where the Analytics API model field is null
+* **docs:** update field descriptions for Amazon Bedrock
+* **docs:** use us-east-1 in the External Storage region examples
+* **internal:** generate the clients for other platforms
+* **internal:** let middleware send a request as a call of its own
+* **internal:** make the lint for file and process calls more precise
+* **internal:** update code owners
+
+
+### Documentation
+
+* **api:** clarify compaction block descriptions
+
+## [2.21.0](https://github.com/anthropics/anthropic-sdk-ruby/compare/v2.20.0...v2.21.0) (2026-12-14)
+
+### Features
+
+* **api:** add `skill_id`, `message_batch_id` and similar fields to delete responses and deprecate their `id`
+* **api:** add allow_on_chats_and_sessions to Project tag keys
+* **api:** add chat and session tags to the usage and cost reports
+* **api:** add Claude Meetings to the product filter of the usage and cost reports
+* **api:** add named resource IDs such as session_id to webhook event data and deprecate data.id
+* **api:** add read-only repositories to Claude Tag Bundles
+* **api:** add support for plugins and plugin marketplaces outside beta
+
+  The beta plugins methods and commands no longer send the
+  ce-plugins-2026-09-01 beta header, which the API no longer needs.
+
+  In the SDK libraries, for beta callers: the errors and details types for
+  plugin_name_taken, registration_pending, scan_failed, scan_pending,
+  skill_name_taken and unsupported_charset lose their Beta prefix and move out of
+  the beta namespace. Plugin types that were nested under each use are now shared
+  named types. An installation setting's target no longer has an
+  organization_member variant. Names for the gitlab
+  marketplace source and the cli component type now follow each language's
+  spelling of GitLab and CLI.
+
+  content_scan.reason is now an enum, and its values change from kebab-case to
+  snake_case: credential-exposure becomes credential_exposure. Code that
+  compares the old strings stops matching, with no error.
+
+  In the SDK libraries and the CLI, the beta method and command that write a
+  plugin's installation setting are renamed from set to update, the name they
+  have outside beta.
+
+  Names with the word sha now follow each language's spelling of SHA: commit_sha
+  and last_sync_read_sha on plugin marketplaces, and sha on the beta Managed
+  Agents commit checkout.
+
+* **api:** add telemetry_destination_id to the telemetry destination delete response and deprecate id
+* **api:** add the mcp_server_name_invalid error code
+* **api:** filter the API key list by type and principal, list Admin API keys, and add `key_type`
+* **api:** read, update and delete Admin API keys
+* **api:** report automatic approvals of spend-limit increases
+* **client:** add the refusal category to OpenTelemetry spans
+
+
+### Bug Fixes
+
+* **api:** accept null traces when creating telemetry destinations
+* **api:** document the storage_quota_exceeded error on Skills uploads
+* **tools:** accept `Anthropic::BaseTool` instances in the Sorbet signature of `tool_runner`
+
+  The signature also accepts every tool type that `create` accepts.
+
+
+### Performance Improvements
+
+* **helpers:** conform a model class's output schema once
+
+  The schema sent for a model class given as `output_config[:format]`, or as the deprecated `output_format`, is now exactly what `Model.to_json_schema` returns.
+  A class that overrides `to_json_schema` has its result sent as returned.
+  A schema that a second pass used to change again is sent after one pass: that takes a structural keyword written by hand, such as `all_of:` or `type:` in a field's options, or a field type of your own.
+
+
+### Chores
+
+* **api:** deprecate three delivery_health fields on telemetry destinations
+* **docs:** clarify when thinking deltas include estimated_tokens
+* **docs:** end shortened parameter descriptions at a sentence
+* **docs:** note deprecated fields in doc comments and help text
+* **internal:** read boolean client options from the environment in one way
+* **internal:** reword how error details are read
+* **internal:** use newer TLS settings in CI
+* **internal:** use relative constant names
+
+## [2.20.0](https://github.com/anthropics/anthropic-sdk-ruby/compare/v2.19.0...v2.20.0) (2026-12-10)
+
+### Features
+
+* **api:** add claude.ai Project filtering and grouping to the usage and cost reports
+* **api:** add delivery_health.traces to beta telemetry destinations
+* **api:** add Project tag filtering and grouping to the usage and cost reports
+* **api:** add support for Project tags in the Admin API
+
+
+### Bug Fixes
+
+* **client:** record the created resource's ID on spans for union responses
+
+
+### Chores
+
+* **docs:** clarify plugin usage and unified chat counts in analytics
+* **docs:** correct the descriptions of plugin warnings and `reach`
+
+  A warning in a marketplace validation report can be a note that leaves nothing out of the plugin. The descriptions no longer say that every warning is something left out.
+
+  A shell command marked with `!` in the text of a plugin's skills or commands can make the plugin's `reach` `privileged`. The description of `reach` now says so.
+
+* **docs:** simplify descriptions of analytics counts
+* **docs:** state the 456-day limit on how far back usage reports can start
+* **internal:** reformat the generated code
+* **internal:** run the dependency versions workflow only in anthropics/anthropic-sdk-ruby
+* **internal:** support per-branch baselines in breaking change detection
+* **internal:** tell reviewers how public names are cased
+
+
+### Documentation
+
+* **api:** clarify when linked_billing_required is returned
+
+## [2.19.0](https://github.com/anthropics/anthropic-sdk-ruby/compare/v2.18.0...v2.19.0) (2026-12-09)
+
+### Features
+
+* **api:** add async tools and Managed Agents custom tool policies
+
+  Adds `status` on tool results, the `wait_20261101` tool and `capabilities.async_tools`. Managed Agents gains `async_tools` on sessions and deployments, and `permission_policy` on custom tools.
+
+* **api:** add Claude Tag Bundle repositories and plugins endpoints
+* **api:** add compliance_api_in_use error for compliance settings updates
+* **api:** add Connectors, Connector Requests and Connector Request Blocks to the Admin API
+* **api:** add cryptanalysis refusal category
+* **api:** add error codes for JSON value and document text limits
+* **api:** add session error types for images and documents that an agent went on without
+* **api:** add support for reading and replacing the IP allowlist
+* **api:** add the baa_confirmation_required error to workspace create and update
+* **api:** add the inference_geo_required error code to messages
+* **api:** add the linked_billing_required error code
+* **api:** add the media_download_failed and media_processing_failed error codes
+* **api:** name the compliance review case action refusal
+
+
+### Bug Fixes
+
+* **client:** enable TCP keep-alive
+* **client:** stop ending active streams after 10 minutes
+
+  The default timeout now limits a streaming call only until the stream opens. A stream that receives no data for 5 minutes fails with `APITimeoutError`. The new `stream_idle_timeout` option changes that limit, and `nil` removes it. A `timeout` that you set still limits the whole stream.
+
+* **google-cloud:** send compliance routes to the organization endpoint
+* **threads:** keep threading when `thread_not_found` follows a change to the request
+
+
+### Chores
+
+* **api:** remove retired Claude Mythos Preview model
+* **docs:** add deprecation messages to deprecated fields
+* **docs:** clarify what the Analytics file count includes
+* **docs:** clarify when a plugin's skill name is already taken
+* **docs:** drop workspace removal advice from telemetry destinations
+* **docs:** say that Managed Agents keeps queued messages after an error
+* **docs:** use valid dates in Analytics API examples
+
+
+### Documentation
+
+* **api:** list the supported order_by values for the analytics endpoints
+* **api:** name the action that a compliance review case records
+* **api:** say what to check when storage_not_ready lasts
+* name the current permission for detaching External Storage
+
+## [2.18.0](https://github.com/anthropics/anthropic-sdk-ruby/compare/v2.17.0...v2.18.0) (2026-12-07)
+
+### Features
+
+* **api:** add plugin_id to organization skills analytics
+* **api:** add policy attestations and eligibility lists to beta user profiles
+
+  The beta user profiles resource no longer sends a beta value by default and has the same fields as the generally available resource, plus policy_attestations. It keeps the enrollment URL method.
+
+  Added: policy_attestations, eligibility list methods (list, retrieve, download), programs, enforcement_status, enforcement_actions and a filter on enforcement status when listing.
+
+  Removed: trust_grants and its type, external_id and external_user_onboarded_at. Use programs, external_user_details.reference_id and external_user_details.onboarded_at.
+
+  To read or write policy_attestations, pass the beta value platform-efs-attestation-2026-11-05. Each value is an object, or null to withdraw it. The eligibility list methods send that beta value themselves. Passing user-profiles-2026-08-18 or user-profiles-2026-09-04 returns that older format, which these types do not describe.
+
+* **api:** add storage_capacity_reached error code on workspaces
+* **api:** add typed errors for the eligibility list methods
+* **api:** add user_profile_ids filter to list workspaces
+
+
+### Bug Fixes
+
+* **api:** mark more credentials and credential-bearing URLs as sensitive
+
+  Covers webhook endpoint URLs and signing secrets, the organization tunnel token, the self-hosted work secret, the Messages MCP server URL and token, and user profile URLs.
+
+* **client:** keep an error's status when its body is cut off
+
+  An API error whose body was cut off by a dropped connection could raise `APIConnectionError`. It now raises the error for its status, such as `BadRequestError`, and is retried as that status says.
+
+* **client:** raise APIConnectionError when a connection drops during a credentials request
+
+  This covers the workload identity token exchange, the Google token request of the Vertex and Google Cloud clients, and the AWS credentials refresh of the AWS and Bedrock clients. Code that rescues the `Net::HTTP`, Google or AWS error of a dropped credentials request should rescue `APIConnectionError` (`APITimeoutError` for a timeout) instead. The original error is its `cause`.
+
+  The Google and AWS clients now retry such a request like any other connection error, and an early token refresh that is dropped keeps using the cached token while it is still valid. The 30 second timeout of the token exchange now covers the whole request, not each read.
+
+* **client:** send path parameters only in the path
+* **helpers:** fold compaction_delta into the replayed compaction block
+* **pagination:** auto-paging continues past an empty page while last_id is set
+* **tools:** copy the caller's messages array in the tool runner
+
+  The array you pass as `messages` no longer gains the run's tool calls and results. Read them from `runner.params[:messages]`.
+
+
+### Performance Improvements
+
+* **schema:** convert model classes and tools to JSON schemas faster
+* **tracing:** stop deep-copying the JSON schema of a structured-output request on every call
+
+
+### Chores
+
+* **docs:** clarify that a service account's roles limit its org:admin token
+* **docs:** clarify when a user profile can be deleted
+* **docs:** correct the availability note on the project usage endpoint
+* **docs:** reword Claude Code managed settings descriptions
+* **docs:** update telemetry destination descriptions
+
+
+### Documentation
+
+* **api:** say which user a compliance review item's actor names
+
 ## [2.17.0](https://github.com/anthropics/anthropic-sdk-ruby/compare/v2.16.0...v2.17.0) (2026-12-03)
 
 ### Features

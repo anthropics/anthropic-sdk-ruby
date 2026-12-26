@@ -6,8 +6,8 @@ module Anthropic
       class AnalyticsSkillChatCoworkUnifiedSessionsMetrics < Anthropic::Internal::Type::BaseModel
         # @!attribute distinct_session_skill_used_count
         #   Same measure as `cowork_metrics.distinct_session_skill_used_count`, for activity
-        #   recorded while members had Chat and Cowork unified turned on. Approximate (HLL,
-        #   typical error <2%) in date-range mode. Null on aggregated rows where a distinct
+        #   recorded while members had Chat and Cowork unified turned on. Approximate
+        #   (typical error <2%) in date-range mode. Null on aggregated rows where a distinct
         #   count cannot be computed.
         #
         #   @return [Integer, nil]
@@ -21,7 +21,7 @@ module Anthropic
         #   {Anthropic::Models::Organization::AnalyticsSkillChatCoworkUnifiedSessionsMetrics}
         #   for more details.
         #
-        #   @param distinct_session_skill_used_count [Integer, nil] Same measure as `cowork_metrics.distinct_session_skill_used_count`, for activity
+        #   @param distinct_session_skill_used_count [Integer, nil] Same measure as `cowork_metrics.distinct_session_skill_used_count`, for…
       end
     end
   end

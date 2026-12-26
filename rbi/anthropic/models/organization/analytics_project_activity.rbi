@@ -37,7 +37,7 @@ module Anthropic
 
         # Number of distinct users who used the project on the requested day, or, in
         # date-range mode, over the requested window — recomputed as an exact distinct
-        # count over the window's per-member daily rows, never a sum of per-day values.
+        # count over the window, never a sum of per-day values.
         sig { returns(Integer) }
         attr_accessor :distinct_user_count
 
@@ -97,7 +97,7 @@ module Anthropic
           distinct_conversation_count:,
           # Number of distinct users who used the project on the requested day, or, in
           # date-range mode, over the requested window — recomputed as an exact distinct
-          # count over the window's per-member daily rows, never a sum of per-day values.
+          # count over the window, never a sum of per-day values.
           distinct_user_count:,
           # Number of messages sent in the project on the requested day
           message_count:,

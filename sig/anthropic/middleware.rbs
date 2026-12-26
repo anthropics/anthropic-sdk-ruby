@@ -7,7 +7,7 @@ module Anthropic
     attr_reader headers: ::Hash[String, String]
     attr_reader body: top?
     attr_reader stream: Class?
-    attr_reader cast_to: Anthropic::Internal::Type::Converter::input?
+    attr_reader cast_to: Internal::Type::Converter::input?
     attr_reader unwrap: (Symbol
     | Integer
     | ::Array[(Symbol | Integer)]
@@ -26,7 +26,7 @@ module Anthropic
       headers: ::Hash[String, String],
       body: top?,
       stream: Class?,
-      cast_to: Anthropic::Internal::Type::Converter::input?,
+      cast_to: Internal::Type::Converter::input?,
       unwrap: (Symbol
       | Integer
       | ::Array[(Symbol | Integer)]
@@ -42,7 +42,7 @@ module Anthropic
       ?headers: ::Hash[String, String],
       ?body: top?,
       ?stream: Class?,
-      ?cast_to: Anthropic::Internal::Type::Converter::input?,
+      ?cast_to: Internal::Type::Converter::input?,
       ?unwrap: (Symbol
       | Integer
       | ::Array[(Symbol | Integer)]
@@ -62,13 +62,13 @@ module Anthropic
     attr_reader status: Integer
     attr_reader headers: ::Hash[String, String]
     attr_reader raw: top?
-    attr_reader request: Anthropic::APIRequest?
+    attr_reader request: APIRequest?
 
     def self.wrap: (
       Integer status,
       top raw,
       Enumerable[String] stream,
-      ?request: Anthropic::APIRequest?
+      ?request: APIRequest?
     ) -> instance
 
     def initialize: (
@@ -77,7 +77,7 @@ module Anthropic
       ?body: (Enumerable[String] | String)?,
       ?raw: top?,
       ?streaming: bool?,
-      ?request: Anthropic::APIRequest?
+      ?request: APIRequest?
     ) -> void
 
     def body: -> Enumerable[String]
@@ -88,30 +88,22 @@ module Anthropic
       ?streaming: bool
     ) {
       (Enumerable[String]) -> Enumerable[String]
-    } -> Anthropic::APIResponse
+    } -> APIResponse
     def parse: -> top
     def to_tuple: -> [Integer, top, ::Hash[String, String], Enumerable[String]]
   end
 
   module Middleware
-    type next_callable = ^(Anthropic::APIRequest) -> Anthropic::APIResponse
-    type callable =
-      ^(
-        Anthropic::APIRequest,
-        Anthropic::Middleware::next_callable
-      ) -> Anthropic::APIResponse
-    type entry = Anthropic::Middleware | Anthropic::Middleware::callable
-    type entry_or_array =
-      Anthropic::Middleware::entry | ::Array[Anthropic::Middleware::entry]
+    type next_callable = ^(APIRequest) -> APIResponse
+    type callable = ^(APIRequest, Middleware::next_callable) -> APIResponse
+    type entry = Middleware | Middleware::callable
+    type entry_or_array = Middleware::entry | ::Array[Middleware::entry]
 
-    def call: (
-      Anthropic::APIRequest request,
-      Anthropic::Middleware::next_callable nxt
-    ) -> Anthropic::APIResponse
+    def call: (APIRequest request, Middleware::next_callable nxt) -> APIResponse
 
     def self.build_chain: (
       ::Array[top] list,
-      Anthropic::Middleware::next_callable terminal
-    ) -> Anthropic::Middleware::next_callable
+      Middleware::next_callable terminal
+    ) -> Middleware::next_callable
   end
 end

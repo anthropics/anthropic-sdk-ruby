@@ -5,7 +5,7 @@ module Anthropic
     # @generic Elem
     #
     # @example
-    #   if page.has_next?
+    #   if page.next_page?
     #     page = page.next_page
     #   end
     #
@@ -32,7 +32,7 @@ module Anthropic
       def next_page?
         return false if has_more == false
 
-        !data.to_a.empty? && (@req.dig(:query, :before_id) ? !first_id.to_s.empty? : !last_id.to_s.empty?)
+        (@req.dig(:query, :before_id) ? !first_id.to_s.empty? : !last_id.to_s.empty?)
       end
 
       # @raise [Anthropic::Errors::APIError]
@@ -88,11 +88,9 @@ module Anthropic
       #
       # @return [String]
       def inspect
-        # rubocop:disable Layout/LineLength
         model = Anthropic::Internal::Type::Converter.inspect(@model, depth: 1)
 
         "#<#{self.class}[#{model}]:0x#{object_id.to_s(16)} has_more=#{has_more.inspect} first_id=#{first_id.inspect} last_id=#{last_id.inspect}>"
-        # rubocop:enable Layout/LineLength
       end
     end
   end

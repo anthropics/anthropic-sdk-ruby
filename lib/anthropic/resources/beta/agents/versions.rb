@@ -18,9 +18,9 @@ module Anthropic
           #
           # @param page [String] Query param: Opaque pagination cursor.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -29,7 +29,7 @@ module Anthropic
           # @see Anthropic::Models::Beta::Agents::VersionListParams
           def list(agent_id, params = {})
             query_params = [:limit, :page]
-            parsed, options = Anthropic::Beta::Agents::VersionListParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Agents::VersionListParams.dump_request(params, :agent_id)
             query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},
@@ -41,8 +41,7 @@ module Anthropic
               path: ["v1/agents/%1$s/versions", agent_id],
               query: query,
               headers: parsed.except(*query_params).transform_keys(
-                betas: "anthropic-beta",
-                workspace_id: "anthropic-workspace-id"
+                betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
               ),
               page: Anthropic::Internal::PageCursor,
               model: Anthropic::Beta::BetaManagedAgentsAgent,

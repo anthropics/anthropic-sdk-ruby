@@ -15,9 +15,9 @@ module Anthropic
                   )
                 end
 
-              # The default settings document, or `null` if none are set or the stored document
-              # is damaged and can no longer be read. To tell these apart, `updated_at` is
-              # `null` only when none are set. Replacing a damaged document fixes this.
+              # The default settings document, or `null` if none are set or the document can no
+              # longer be read. To tell these apart, `updated_at` is `null` only when none are
+              # set. An unreadable document stays `null` until it is replaced.
               sig { returns(T.nilable(T::Hash[Symbol, T.anything])) }
               attr_accessor :settings
 
@@ -38,9 +38,9 @@ module Anthropic
                 ).returns(T.attached_class)
               end
               def self.new(
-                # The default settings document, or `null` if none are set or the stored document
-                # is damaged and can no longer be read. To tell these apart, `updated_at` is
-                # `null` only when none are set. Replacing a damaged document fixes this.
+                # The default settings document, or `null` if none are set or the document can no
+                # longer be read. To tell these apart, `updated_at` is `null` only when none are
+                # set. An unreadable document stays `null` until it is replaced.
                 settings:,
                 # When the default settings last changed, in RFC 3339 format, or `null` if none
                 # are set.

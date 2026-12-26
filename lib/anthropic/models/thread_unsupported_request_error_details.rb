@@ -26,7 +26,7 @@ module Anthropic
       #   Some parameter documentations has been truncated, see
       #   {Anthropic::Models::ThreadUnsupportedRequestErrorDetails} for more details.
       #
-      #   @param unsupported [Array<Symbol, Anthropic::Models::ThreadUnsupportedFeatureName>, nil] Each entry names a request field or an organization setting that Threads do not
+      #   @param unsupported [Array<Symbol, Anthropic::Models::ThreadUnsupportedFeatureName>, nil] Each entry names a request field or an organization setting that Threads do not…
       #
       #   @param error_code [Symbol, :thread_unsupported_request]
     end

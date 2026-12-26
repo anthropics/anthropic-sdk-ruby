@@ -18,11 +18,11 @@ module Anthropic
         #
         # @overload create(requests:, user_profile_id: nil, workspace_id: nil, request_options: {})
         #
-        # @param requests [Array<Anthropic::Models::Messages::BatchCreateParams::Request>] Body param: List of requests for prompt completion. Each is an individual reques
+        # @param requests [Array<Anthropic::Models::Messages::BatchCreateParams::Request>] Body param: List of requests for prompt completion.
         #
-        # @param user_profile_id [String] Header param: The user profile ID to attribute the requests in this batch to. Us
+        # @param user_profile_id [String] Header param: The user profile ID to attribute the requests in this batch to.
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -30,6 +30,7 @@ module Anthropic
         # @raise [Anthropic::Models::CMEKKeyDisabledError]
         # @raise [Anthropic::Models::OrganizationOnHoldError]
         # @raise [Anthropic::Models::WorkspaceHumanReviewDisabledError]
+        # @raise [Anthropic::Models::LinkedBillingRequiredError]
         # @raise [Anthropic::Models::EnforcedSpendLimitReachedError]
         #
         # @return [Anthropic::Models::Messages::MessageBatch]
@@ -37,10 +38,8 @@ module Anthropic
         # @see Anthropic::Models::Messages::BatchCreateParams
         def create(params)
           parsed, options = Anthropic::Messages::BatchCreateParams.dump_request(params)
-          header_params = {
-            user_profile_id: "anthropic-user-profile-id",
-            workspace_id: "anthropic-workspace-id"
-          }
+          header_params =
+            {user_profile_id: "anthropic-user-profile-id", workspace_id: "anthropic-workspace-id"}
           @client.request(
             span_name: Anthropic::Internal::Tracing::SpanName::MESSAGES_BATCHES_CREATE,
             span_created_id: "anthropic.message.batch.id",
@@ -68,7 +67,7 @@ module Anthropic
         #
         # @param message_batch_id [String] ID of the Message Batch.
         #
-        # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        # @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -79,7 +78,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Messages::BatchRetrieveParams
         def retrieve(message_batch_id, params = {})
-          parsed, options = Anthropic::Messages::BatchRetrieveParams.dump_request(params)
+          parsed, options = Anthropic::Messages::BatchRetrieveParams.dump_request(params, :message_batch_id)
           @client.request(
             span_name: Anthropic::Internal::Tracing::SpanName::MESSAGES_BATCHES_RETRIEVE,
             span_attributes: {"anthropic.message.batch.id" => message_batch_id},
@@ -103,13 +102,13 @@ module Anthropic
         #
         # @overload list(after_id: nil, before_id: nil, limit: nil, workspace_id: nil, request_options: {})
         #
-        # @param after_id [String] Query param: ID of the object to use as a cursor for pagination. When provided,
+        # @param after_id [String] Query param: ID of the object to use as a cursor for pagination.
         #
-        # @param before_id [String] Query param: ID of the object to use as a cursor for pagination. When provided,
+        # @param before_id [String] Query param: ID of the object to use as a cursor for pagination.
         #
         # @param limit [Integer] Query param: Number of items to return per page.
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -152,7 +151,7 @@ module Anthropic
         #
         # @param message_batch_id [String] ID of the Message Batch.
         #
-        # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        # @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -163,7 +162,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Messages::BatchDeleteParams
         def delete(message_batch_id, params = {})
-          parsed, options = Anthropic::Messages::BatchDeleteParams.dump_request(params)
+          parsed, options = Anthropic::Messages::BatchDeleteParams.dump_request(params, :message_batch_id)
           @client.request(
             span_name: Anthropic::Internal::Tracing::SpanName::MESSAGES_BATCHES_DELETE,
             span_attributes: {"anthropic.message.batch.id" => message_batch_id},
@@ -196,7 +195,7 @@ module Anthropic
         #
         # @param message_batch_id [String] ID of the Message Batch.
         #
-        # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        # @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -207,7 +206,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Messages::BatchCancelParams
         def cancel(message_batch_id, params = {})
-          parsed, options = Anthropic::Messages::BatchCancelParams.dump_request(params)
+          parsed, options = Anthropic::Messages::BatchCancelParams.dump_request(params, :message_batch_id)
           @client.request(
             span_name: Anthropic::Internal::Tracing::SpanName::MESSAGES_BATCHES_CANCEL,
             span_attributes: {"anthropic.message.batch.id" => message_batch_id},
@@ -236,7 +235,7 @@ module Anthropic
         #
         # @param message_batch_id [String] ID of the Message Batch.
         #
-        # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        # @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -248,7 +247,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Messages::BatchResultsParams
         def results_streaming(message_batch_id, params = {})
-          parsed, options = Anthropic::Messages::BatchResultsParams.dump_request(params)
+          parsed, options = Anthropic::Messages::BatchResultsParams.dump_request(params, :message_batch_id)
           @client.request(
             span_name: Anthropic::Internal::Tracing::SpanName::MESSAGES_BATCHES_RESULTS,
             span_attributes: {"anthropic.message.batch.id" => message_batch_id},
@@ -259,9 +258,7 @@ module Anthropic
               "accept" => "application/x-jsonl",
               "accept-encoding" => "identity",
               **parsed
-            }.transform_keys(
-              workspace_id: "anthropic-workspace-id"
-            ),
+            }.transform_keys(workspace_id: "anthropic-workspace-id"),
             stream: Anthropic::Internal::JsonLStream,
             model: Anthropic::Messages::MessageBatchIndividualResponse,
             options: options

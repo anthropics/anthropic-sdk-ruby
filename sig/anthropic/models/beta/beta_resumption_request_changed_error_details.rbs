@@ -1,0 +1,18 @@
+module Anthropic
+  module Models
+    class BetaResumptionRequestChangedErrorDetails = Beta::BetaResumptionRequestChangedErrorDetails
+
+    module Beta
+      type beta_resumption_request_changed_error_details =
+        { error_code: :resumption_request_changed }
+
+      class BetaResumptionRequestChangedErrorDetails < Anthropic::Internal::Type::BaseModel
+        attr_accessor error_code: :resumption_request_changed
+
+        def initialize: (?error_code: :resumption_request_changed) -> void
+
+        def to_hash: -> { error_code: :resumption_request_changed }
+      end
+    end
+  end
+end

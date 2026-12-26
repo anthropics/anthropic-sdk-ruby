@@ -1,0 +1,34 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_connector_request_block =
+          {
+            created_at: Time,
+            directory_connector: Anthropic::Beta::Organization::BetaDirectoryConnector,
+            type: :connector_request_block
+          }
+
+        class BetaConnectorRequestBlock < Anthropic::Internal::Type::BaseModel
+          attr_accessor created_at: Time
+
+          attr_accessor directory_connector: Anthropic::Beta::Organization::BetaDirectoryConnector
+
+          attr_accessor type: :connector_request_block
+
+          def initialize: (
+            created_at: Time,
+            directory_connector: Anthropic::Beta::Organization::BetaDirectoryConnector,
+            ?type: :connector_request_block
+          ) -> void
+
+          def to_hash: -> {
+            created_at: Time,
+            directory_connector: Anthropic::Beta::Organization::BetaDirectoryConnector,
+            type: :connector_request_block
+          }
+        end
+      end
+    end
+  end
+end

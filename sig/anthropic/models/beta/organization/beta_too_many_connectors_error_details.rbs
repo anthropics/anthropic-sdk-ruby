@@ -1,0 +1,18 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_too_many_connectors_error_details =
+          { error_code: :too_many_connectors }
+
+        class BetaTooManyConnectorsErrorDetails < Anthropic::Internal::Type::BaseModel
+          attr_accessor error_code: :too_many_connectors
+
+          def initialize: (?error_code: :too_many_connectors) -> void
+
+          def to_hash: -> { error_code: :too_many_connectors }
+        end
+      end
+    end
+  end
+end

@@ -17,20 +17,18 @@ module Anthropic
         # @!attribute url
         #
         #   @return [String]
-        required :url, String
+        required :url, String, sensitive: true
 
         # @!attribute authorization_token
         #
         #   @return [String, nil]
-        optional :authorization_token, String, nil?: true
+        optional :authorization_token, String, nil?: true, sensitive: true
 
         # @!attribute tool_configuration
         #
         #   @return [Anthropic::Models::Beta::BetaRequestMCPServerToolConfiguration, nil]
         optional :tool_configuration,
-                 -> {
-                   Anthropic::Beta::BetaRequestMCPServerToolConfiguration
-                 },
+                 -> { Anthropic::Beta::BetaRequestMCPServerToolConfiguration },
                  nil?: true
 
         # @!method initialize(name:, url:, authorization_token: nil, tool_configuration: nil, type: :url)

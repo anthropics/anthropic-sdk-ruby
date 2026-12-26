@@ -22,6 +22,11 @@ module Anthropic
                 )
               ],
             name: String,
+            async_tools:
+              T.any(
+                Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsEnabledParams::OrHash,
+                Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsDisabledParams::OrHash
+              ),
             budget:
               T.nilable(Anthropic::Beta::BetaManagedAgentsBudgetLimit::OrHash),
             description: T.nilable(String),
@@ -57,6 +62,11 @@ module Anthropic
           initial_events:,
           # Body param: Human-readable name for the deployment.
           name:,
+          # Body param: Whether the agent can keep working and respond to messages while its
+          # tool calls run. Applies to each session created from this deployment. With
+          # `enabled`, the request gets a 400 if a model that the agent can use does not
+          # support async tools. Defaults to `{"type": "disabled"}`.
+          async_tools: nil,
           # Body param: Enforced spend ceiling stamped onto each session created from this
           # deployment, copied at session-creation time. Omit to leave sessions uncapped.
           # The deployment agent's model must have a public list price, or the request is
@@ -126,6 +136,11 @@ module Anthropic
                 Anthropic::Beta::BetaManagedAgentsAgentParams::OrHash,
                 String
               ),
+            async_tools:
+              T.any(
+                Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsEnabledParams::OrHash,
+                Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsDisabledParams::OrHash
+              ),
             budget:
               T.nilable(Anthropic::Beta::BetaManagedAgentsBudgetLimit::OrHash),
             description: T.nilable(String),
@@ -167,6 +182,11 @@ module Anthropic
           # latest version, or an `agent` object with both id and version specified. Omit to
           # preserve. Cannot be cleared.
           agent: nil,
+          # Body param: Whether the agent in future sessions can keep working and respond to
+          # messages while its tool calls run. With `enabled`, the request gets a 400 if a
+          # model that the agent can use does not support async tools. Omit to preserve;
+          # cannot be null. Applies from the next run.
+          async_tools: nil,
           # Body param: Spend ceiling for future sessions. Full replacement. Omit to
           # preserve; send null to clear (sessions created afterwards are uncapped). The
           # deployment agent's model must have a public list price, or the request is

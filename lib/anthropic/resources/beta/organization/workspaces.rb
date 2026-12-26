@@ -23,23 +23,24 @@ module Anthropic
           #
           # @param name [String] Body param: Name of the Workspace.
           #
-          # @param data_residency [Anthropic::Models::Beta::Organization::BetaDataResidencyCreateConfig, nil] Body param: Data residency configuration for the workspace. If omitted, defaults
+          # @param data_residency [Anthropic::Models::Beta::Organization::BetaDataResidencyCreateConfig, nil] Body param: Data residency configuration for the workspace.
           #
           # @param display_color [String, nil] Body param: Hex color code representing the Workspace in the Anthropic Console.
           #
-          # @param external_key_id [String, nil] Body param: ID of the customer-managed encryption key (CMEK) configuration to us
+          # @param external_key_id [String, nil] Body param: ID of the customer-managed encryption key (CMEK) configuration to…
           #
-          # @param inference_data_privacy [Anthropic::Models::Beta::Organization::BetaInferenceDataPrivacyCreateParam, nil] Body param: Where the Workspace's retained inference data and transcript copies
+          # @param inference_data_privacy [Anthropic::Models::Beta::Organization::BetaInferenceDataPrivacyCreateParam, nil] Body param: Where the Workspace's retained inference data and transcript copies…
           #
-          # @param tags [Hash{Symbol=>String}, nil] Body param: User-defined tags as string key-value pairs. Keys may not begin with
+          # @param tags [Hash{Symbol=>String}, nil] Body param: User-defined tags as string key-value pairs.
           #
-          # @param user_profile_id [String, nil] Body param: ID of a user profile to attach to the Workspace. Every inference req
+          # @param user_profile_id [String, nil] Body param: ID of a user profile to attach to the Workspace.
           #
           # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
           # @raise [Anthropic::Models::Beta::BetaApprovalRequiredError]
+          # @raise [Anthropic::Models::Organization::BAAConfirmationRequiredError]
           # @raise [Anthropic::Models::Organization::ExternalKeyValidationFailedError]
           # @raise [Anthropic::Models::Organization::ExternalKeyValidationTimedOutError]
           # @raise [Anthropic::Models::Beta::Organization::BetaExternalStorageNotAvailableError]
@@ -49,6 +50,7 @@ module Anthropic
           # @raise [Anthropic::Models::Beta::Organization::BetaInvalidStorageARNError]
           # @raise [Anthropic::Models::Organization::KeyProfileMismatchError]
           # @raise [Anthropic::Models::Beta::BetaOrganizationNotEligibleError]
+          # @raise [Anthropic::Models::Beta::Organization::BetaStorageCapacityReachedError]
           # @raise [Anthropic::Models::Beta::Organization::BetaStorageNotAttachableError]
           # @raise [Anthropic::Models::Organization::StorageProfileMismatchError]
           # @raise [Anthropic::Models::Beta::Organization::BetaStorageVerificationFailedError]
@@ -90,7 +92,7 @@ module Anthropic
           #
           # @param workspace_id [String] ID of the Workspace.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional. Send `efs-2026-10-01` in this header to use this endpoint's beta featu
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -98,7 +100,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::WorkspaceRetrieveParams
           def retrieve(workspace_id, params = {})
-            parsed, options = Anthropic::Beta::Organization::WorkspaceRetrieveParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::WorkspaceRetrieveParams.dump_request(params, :workspace_id)
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_WORKSPACES_RETRIEVE,
@@ -125,21 +128,22 @@ module Anthropic
           #
           # @param display_color [String] Body param: Hex color code representing the Workspace in the Anthropic Console.
           #
-          # @param external_key_id [String] Body param: ID of the customer-managed encryption key (CMEK) configuration to us
+          # @param external_key_id [String] Body param: ID of the customer-managed encryption key (CMEK) configuration to…
           #
-          # @param inference_data_privacy [Anthropic::Models::Beta::Organization::BetaInferenceDataPrivacyUpdateParam, nil] Body param: Changes to where the Workspace's retained inference data and transcr
+          # @param inference_data_privacy [Anthropic::Models::Beta::Organization::BetaInferenceDataPrivacyUpdateParam, nil] Body param: Changes to where the Workspace's retained inference data and…
           #
           # @param name [String] Body param: Name of the Workspace.
           #
-          # @param tags [Hash{Symbol=>String, nil}, nil] Body param: User-defined tags as string key-value pairs. Keys may not begin with
+          # @param tags [Hash{Symbol=>String, nil}, nil] Body param: User-defined tags as string key-value pairs.
           #
-          # @param user_profile_id [String] Body param: ID of a user profile to attach to the Workspace. Every inference req
+          # @param user_profile_id [String] Body param: ID of a user profile to attach to the Workspace.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional. Send `efs-2026-10-01` in this header to use this endpoin
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
           # @raise [Anthropic::Models::Beta::BetaApprovalRequiredError]
+          # @raise [Anthropic::Models::Organization::BAAConfirmationRequiredError]
           # @raise [Anthropic::Models::Organization::ExternalKeyValidationFailedError]
           # @raise [Anthropic::Models::Organization::ExternalKeyValidationTimedOutError]
           # @raise [Anthropic::Models::Beta::Organization::BetaExternalStorageNotAvailableError]
@@ -150,6 +154,7 @@ module Anthropic
           # @raise [Anthropic::Models::Organization::KeyProfileMismatchError]
           # @raise [Anthropic::Models::Beta::BetaOrganizationNotEligibleError]
           # @raise [Anthropic::Models::Beta::Organization::BetaStorageAttachLimitReachedError]
+          # @raise [Anthropic::Models::Beta::Organization::BetaStorageCapacityReachedError]
           # @raise [Anthropic::Models::Beta::Organization::BetaStorageNotAttachableError]
           # @raise [Anthropic::Models::Organization::StorageProfileMismatchError]
           # @raise [Anthropic::Models::Beta::Organization::BetaStorageProfileStillRequiredError]
@@ -169,7 +174,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::WorkspaceUpdateParams
           def update(workspace_id, params = {})
-            parsed, options = Anthropic::Beta::Organization::WorkspaceUpdateParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::WorkspaceUpdateParams.dump_request(params, :workspace_id)
             header_params = {betas: "anthropic-beta"}
             @client.request(
               qualifiers: {beta: "true"},
@@ -190,21 +196,23 @@ module Anthropic
           # Some parameter documentations has been truncated, see
           # {Anthropic::Models::Beta::Organization::WorkspaceListParams} for more details.
           #
-          # @overload list(after_id: nil, before_id: nil, ids: nil, include_archived: nil, include_default: nil, limit: nil, betas: nil, request_options: {})
+          # @overload list(after_id: nil, before_id: nil, ids: nil, include_archived: nil, include_default: nil, limit: nil, user_profile_ids: nil, betas: nil, request_options: {})
           #
-          # @param after_id [String] Query param: ID of the object to use as a cursor for pagination. When provided,
+          # @param after_id [String] Query param: ID of the object to use as a cursor for pagination.
           #
-          # @param before_id [String] Query param: ID of the object to use as a cursor for pagination. When provided,
+          # @param before_id [String] Query param: ID of the object to use as a cursor for pagination.
           #
-          # @param ids [Array<String>] Query param: Only the Workspaces with these IDs, at most 100. `include_archived`
+          # @param ids [Array<String>] Query param: Only the Workspaces with these IDs, at most 100.
           #
-          # @param include_archived [Boolean] Query param: Whether to include Workspaces that have been archived in the respon
+          # @param include_archived [Boolean] Query param: Whether to include Workspaces that have been archived in the…
           #
-          # @param include_default [Boolean] Query param: Whether to include the organization's default Workspace in the resp
+          # @param include_default [Boolean] Query param: Whether to include the organization's default Workspace in the…
           #
           # @param limit [Integer] Query param: Number of items to return per page.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional. Send `efs-2026-10-01` in this header to use this endpoin
+          # @param user_profile_ids [Array<String>] Query param: Only the Workspaces with one of these user profiles (`uprof_...`)…
+          #
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -212,14 +220,15 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::WorkspaceListParams
           def list(params = {})
-            query_params = [:after_id, :before_id, :ids, :include_archived, :include_default, :limit]
+            query_params =
+              [:after_id, :before_id, :ids, :include_archived, :include_default, :limit, :user_profile_ids]
             parsed, options = Anthropic::Beta::Organization::WorkspaceListParams.dump_request(params)
             query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_WORKSPACES_LIST,
               span_route: "/v1/organizations/workspaces",
-              span_query: %w[after_id before_id ids include_archived include_default limit],
+              span_query: %w[after_id before_id ids include_archived include_default limit user_profile_ids],
               method: :get,
               path: "v1/organizations/workspaces",
               query: query,
@@ -240,7 +249,7 @@ module Anthropic
           #
           # @param workspace_id [String]
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional. Send `efs-2026-10-01` in this header to use this endpoint's beta featu
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -251,7 +260,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::WorkspaceArchiveParams
           def archive(workspace_id, params = {})
-            parsed, options = Anthropic::Beta::Organization::WorkspaceArchiveParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::WorkspaceArchiveParams.dump_request(params, :workspace_id)
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_WORKSPACES_ARCHIVE,
@@ -270,7 +280,8 @@ module Anthropic
           # @param client [Anthropic::Client]
           def initialize(client:)
             @client = client
-            @rate_limits = Anthropic::Resources::Beta::Organization::Workspaces::RateLimits.new(client: client)
+            @rate_limits =
+              Anthropic::Resources::Beta::Organization::Workspaces::RateLimits.new(client: client)
             @members = Anthropic::Resources::Beta::Organization::Workspaces::Members.new(client: client)
             @service_accounts =
               Anthropic::Resources::Beta::Organization::Workspaces::ServiceAccounts.new(client: client)

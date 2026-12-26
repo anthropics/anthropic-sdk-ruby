@@ -1,0 +1,19 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_connector_request_status = :approved | :denied | :pending
+
+        module BetaConnectorRequestStatus
+          extend Anthropic::Internal::Type::Enum
+
+          APPROVED: :approved
+          DENIED: :denied
+          PENDING: :pending
+
+          def self?.values: -> ::Array[Anthropic::Models::Beta::Organization::beta_connector_request_status]
+        end
+      end
+    end
+  end
+end

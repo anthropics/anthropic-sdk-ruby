@@ -11,8 +11,9 @@ module Anthropic
             include Anthropic::Internal::Type::RequestParameters
 
             # @!attribute starting_at
-            #   Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days
-            #   and no earlier than 2026-01-01T00:00:00Z.
+            #   Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than
+            #   2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days
+            #   before the current UTC day.
             #
             #   @return [Time]
             required :starting_at, Time
@@ -32,7 +33,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsClaudeTagCategory>, nil]
             optional :claude_tag_categories,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaAnalyticsClaudeTagCategory]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::BetaAnalyticsClaudeTagCategory
+                       ]
                      },
                      nil?: true
 
@@ -52,13 +55,17 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsContextWindow>, nil]
             optional :context_windows,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaAnalyticsContextWindow]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::BetaAnalyticsContextWindow
+                       ]
                      },
                      nil?: true
 
             # @!attribute ending_at
             #   End of range, exclusive. When omitted, defaults to the earlier of now and
-            #   `starting_at` + 31 days. The range may span at most 31 days.
+            #   `starting_at` + 31 days. The range may span at most 31 days. A `starting_at` or
+            #   `ending_at` in the last second of a minute, such as 23:59:59, counts as the
+            #   start of the next minute.
             #
             #   @return [Time, nil]
             optional :ending_at, Time, nil?: true
@@ -72,7 +79,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::Analytics::CostReportListParams::GroupBy>, nil]
             optional :group_by,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::Analytics::CostReportListParams::GroupBy]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::Analytics::CostReportListParams::GroupBy
+                       ]
                      },
                      nil?: true
 
@@ -83,7 +92,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsInferenceGeoFilter>, nil]
             optional :inference_geos,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaAnalyticsInferenceGeoFilter]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::BetaAnalyticsInferenceGeoFilter
+                       ]
                      },
                      nil?: true
 
@@ -115,7 +126,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsProductFilter>, nil]
             optional :products,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaAnalyticsProductFilter]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::BetaAnalyticsProductFilter
+                       ]
                      },
                      nil?: true
 
@@ -142,7 +155,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::Analytics::CostReportListParams::Speed>, nil]
             optional :speeds,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::Analytics::CostReportListParams::Speed]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::Analytics::CostReportListParams::Speed
+                       ]
                      },
                      nil?: true
 
@@ -157,35 +172,35 @@ module Anthropic
             #   {Anthropic::Models::Beta::Organization::Analytics::CostReportListParams} for
             #   more details.
             #
-            #   @param starting_at [Time] Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days a
+            #   @param starting_at [Time] Start of range, inclusive. RFC 3339 tz-aware.
             #
             #   @param bucket_width [Symbol, Anthropic::Models::Beta::Organization::Analytics::CostReportListParams::BucketWidth] Time bucket granularity.
             #
-            #   @param claude_tag_categories [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsClaudeTagCategory>, nil] Filter to Claude Tag (Claude in Slack) usage in specific spend categories. Usage
+            #   @param claude_tag_categories [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsClaudeTagCategory>, nil] Filter to Claude Tag (Claude in Slack) usage in specific spend categories.
             #
-            #   @param claude_tag_user_ids [Array<String>, nil] Filter to Claude Tag (Claude in Slack) usage attributed to specific Slack users,
+            #   @param claude_tag_user_ids [Array<String>, nil] Filter to Claude Tag (Claude in Slack) usage attributed to specific Slack…
             #
-            #   @param context_windows [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsContextWindow>, nil] Filter to specific context-window pricing tiers. Use `group_by[]=context_window`
+            #   @param context_windows [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsContextWindow>, nil] Filter to specific context-window pricing tiers.
             #
-            #   @param ending_at [Time, nil] End of range, exclusive. When omitted, defaults to the earlier of now and
+            #   @param ending_at [Time, nil] End of range, exclusive.
             #
-            #   @param group_by [Array<Symbol, Anthropic::Models::Beta::Organization::Analytics::CostReportListParams::GroupBy>, nil] Dimensions to break each time bucket out by. Defaults to no grouping (one total
+            #   @param group_by [Array<Symbol, Anthropic::Models::Beta::Organization::Analytics::CostReportListParams::GroupBy>, nil] Dimensions to break each time bucket out by.
             #
-            #   @param inference_geos [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsInferenceGeoFilter>, nil] Filter to specific inference regions. `not_available` matches rows where the reg
+            #   @param inference_geos [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsInferenceGeoFilter>, nil] Filter to specific inference regions.
             #
-            #   @param limit [Integer, nil] Maximum number of time buckets per page. Defaults and caps vary by
+            #   @param limit [Integer, nil] Maximum number of time buckets per page.
             #
-            #   @param models [Array<String>, nil] Models to include. Defaults to all models. Use `group_by[]=model` to break out p
+            #   @param models [Array<String>, nil] Models to include. Defaults to all models.
             #
             #   @param page [String, nil] Opaque cursor from a previous response's `next_page` field.
             #
-            #   @param products [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsProductFilter>, nil] Product surfaces to include. Defaults to all products. Use `group_by[]=product`
+            #   @param products [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsProductFilter>, nil] Product surfaces to include. Defaults to all products.
             #
-            #   @param rbac_group_ids [Array<String>, nil] Filter to usage attributed to specific RBAC groups. Accepts tagged RBAC group ID
+            #   @param rbac_group_ids [Array<String>, nil] Filter to usage attributed to specific RBAC groups.
             #
-            #   @param slack_channel_ids [Array<String>, nil] Filter to usage originating from specific Slack channels. Use
+            #   @param slack_channel_ids [Array<String>, nil] Filter to usage originating from specific Slack channels.
             #
-            #   @param speeds [Array<Symbol, Anthropic::Models::Beta::Organization::Analytics::CostReportListParams::Speed>, nil] Filter to fast or standard inference mode. Use `group_by[]=speed` to break out p
+            #   @param speeds [Array<Symbol, Anthropic::Models::Beta::Organization::Analytics::CostReportListParams::Speed>, nil] Filter to fast or standard inference mode.
             #
             #   @param user_ids [Array<String>, nil] Filter to specific users by tagged user ID.
             #

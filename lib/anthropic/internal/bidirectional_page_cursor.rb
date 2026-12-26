@@ -5,7 +5,7 @@ module Anthropic
     # @generic Elem
     #
     # @example
-    #   if bidirectional_page_cursor.has_next?
+    #   if bidirectional_page_cursor.next_page?
     #     bidirectional_page_cursor = bidirectional_page_cursor.next_page
     #   end
     #
@@ -81,11 +81,9 @@ module Anthropic
       #
       # @return [String]
       def inspect
-        # rubocop:disable Layout/LineLength
         model = Anthropic::Internal::Type::Converter.inspect(@model, depth: 1)
 
         "#<#{self.class}[#{model}]:0x#{object_id.to_s(16)} next_page_=#{next_page_.inspect} prev_page=#{prev_page.inspect}>"
-        # rubocop:enable Layout/LineLength
       end
     end
   end

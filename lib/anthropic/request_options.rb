@@ -36,21 +36,21 @@ module Anthropic
     #   `query` given at the client level.
     #
     #   @return [Hash{String=>Array<String>, String, nil}, nil]
-    optional :extra_query, Anthropic::Internal::Type::HashOf[Anthropic::Internal::Type::ArrayOf[String]]
+    optional :extra_query, Internal::Type::HashOf[Internal::Type::ArrayOf[String]]
 
     # @!attribute extra_headers
     #   Extra headers to send with the request. These are `.merge`’d into any
     #   `extra_headers` given at the client level.
     #
     #   @return [Hash{String=>String, nil}, nil]
-    optional :extra_headers, Anthropic::Internal::Type::HashOf[String, nil?: true]
+    optional :extra_headers, Internal::Type::HashOf[String, nil?: true]
 
     # @!attribute extra_body
     #   Extra data to send with the request. These are deep merged into any data
     #   generated as part of the normal request.
     #
     #   @return [Object, nil]
-    optional :extra_body, Anthropic::Internal::Type::HashOf[Anthropic::Internal::Type::Unknown]
+    optional :extra_body, Internal::Type::HashOf[Internal::Type::Unknown]
 
     # @!attribute open_telemetry
     #   OpenTelemetry settings for this request's span. Its one key is
@@ -58,6 +58,13 @@ module Anthropic
     #
     #   @return [Hash{Symbol=>String}, nil]
     optional :open_telemetry, Anthropic::Internal::Type::HashOf[String]
+
+    # @!attribute stream_idle_timeout
+    #   The longest that a stream may go without receiving data, in seconds. `nil` means
+    #   no limit.
+    #
+    #   @return [Float, nil]
+    optional :stream_idle_timeout, Float
 
     # @!attribute middleware
     #   Middleware for this request: a `#call(req, nxt)` callable or an array of them.
@@ -73,7 +80,8 @@ module Anthropic
     optional :max_retries, Integer
 
     # @!attribute timeout
-    #   Request timeout in seconds.
+    #   Request timeout in seconds. It limits a streaming call until the end of the
+    #   stream.
     #
     #   @return [Float, nil]
     optional :timeout, Float
@@ -93,7 +101,7 @@ module Anthropic
     #   @param values [Hash{Symbol=>Object}]
 
     define_sorbet_constant!(:OrHash) do
-      T.type_alias { T.any(Anthropic::RequestOptions, Anthropic::Internal::AnyHash) }
+      T.type_alias { T.any(RequestOptions, Internal::AnyHash) }
     end
   end
 end

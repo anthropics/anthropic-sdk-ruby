@@ -1,0 +1,27 @@
+module Anthropic
+  module Models
+    module Organization
+      type telemetry_destination_state_disabled =
+        {
+          reason: Anthropic::Models::Organization::telemetry_destination_disabled_reason,
+          type: :disabled
+        }
+
+      class TelemetryDestinationStateDisabled < Anthropic::Internal::Type::BaseModel
+        attr_accessor reason: Anthropic::Models::Organization::telemetry_destination_disabled_reason
+
+        attr_accessor type: :disabled
+
+        def initialize: (
+          reason: Anthropic::Models::Organization::telemetry_destination_disabled_reason,
+          ?type: :disabled
+        ) -> void
+
+        def to_hash: -> {
+          reason: Anthropic::Models::Organization::telemetry_destination_disabled_reason,
+          type: :disabled
+        }
+      end
+    end
+  end
+end

@@ -8,7 +8,9 @@ module Anthropic
 
         variant -> { Anthropic::Beta::BetaWebSearchToolRequestErrorObject }
 
-        variant -> { Anthropic::Models::Beta::BetaWebSearchToolResultBlockParamContent::BetaWebSearchResultBlockParamArray }
+        variant -> {
+          Anthropic::Models::Beta::BetaWebSearchToolResultBlockParamContent::BetaWebSearchResultBlockParamArray
+        }
 
         # @!method self.variants
         #   @return [Array(Anthropic::Models::Beta::BetaWebSearchToolRequestErrorObject, Array<Anthropic::Models::Beta::BetaWebSearchResultBlockParam>)]

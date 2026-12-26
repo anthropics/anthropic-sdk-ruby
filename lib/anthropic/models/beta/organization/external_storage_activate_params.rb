@@ -29,7 +29,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::ExternalStorageActivateParams} for more
           #   details.
           #
-          #   @param external_storage_id [String] The External Storage ID, which starts with `estrg_`. Through Claude Platform on
+          #   @param external_storage_id [String] The External Storage ID, which starts with `estrg_`.
           #
           #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `efs-2026-10-01` in this header.
           #

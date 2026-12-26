@@ -11,17 +11,17 @@ module Anthropic
         #
         # @overload list(ids: nil, limit: nil, page: nil, scope_id: nil, betas: nil, workspace_id: nil, request_options: {})
         #
-        # @param ids [Array<String>, nil] Query param: Restrict the result set to Files whose `id` is in this list. At mos
+        # @param ids [Array<String>, nil] Query param: Restrict the result set to Files whose `id` is in this list.
         #
         # @param limit [Integer] Query param: Number of items to return per page.
         #
         # @param page [String, nil] Query param: Opaque page cursor returned in a prior list response's `next_page`.
         #
-        # @param scope_id [String] Query param: Filter by scope ID. Only returns files associated with the specifie
+        # @param scope_id [String] Query param: Filter by scope ID.
         #
         # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -46,8 +46,7 @@ module Anthropic
             path: "v1/files",
             query: query,
             headers: parsed.except(*query_params).transform_keys(
-              betas: "anthropic-beta",
-              workspace_id: "anthropic-workspace-id"
+              betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
             ),
             page: Anthropic::Internal::PageCursor,
             model: Anthropic::Beta::BetaFileMetadata,
@@ -66,7 +65,7 @@ module Anthropic
         #
         # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
         #
-        # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        # @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -79,7 +78,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::FileDeleteParams
         def delete(file_id, params = {})
-          parsed, options = Anthropic::Beta::FileDeleteParams.dump_request(params)
+          parsed, options = Anthropic::Beta::FileDeleteParams.dump_request(params, :file_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::FILES_DELETE,
@@ -104,7 +103,7 @@ module Anthropic
         #
         # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
         #
-        # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        # @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -119,7 +118,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::FileDownloadParams
         def download(file_id, params = {})
-          parsed, options = Anthropic::Beta::FileDownloadParams.dump_request(params)
+          parsed, options = Anthropic::Beta::FileDownloadParams.dump_request(params, :file_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::FILES_DOWNLOAD,
@@ -128,8 +127,7 @@ module Anthropic
             method: :get,
             path: ["v1/files/%1$s/content", file_id],
             headers: {"accept" => "application/binary", **parsed}.transform_keys(
-              betas: "anthropic-beta",
-              workspace_id: "anthropic-workspace-id"
+              betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
             ),
             model: StringIO,
             options: options
@@ -147,7 +145,7 @@ module Anthropic
         #
         # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
         #
-        # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        # @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -160,7 +158,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::FileRetrieveMetadataParams
         def retrieve_metadata(file_id, params = {})
-          parsed, options = Anthropic::Beta::FileRetrieveMetadataParams.dump_request(params)
+          parsed, options = Anthropic::Beta::FileRetrieveMetadataParams.dump_request(params, :file_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::FILES_RETRIEVE_METADATA,
@@ -181,13 +179,13 @@ module Anthropic
         #
         # @overload upload(file:, expires_in_seconds: nil, betas: nil, workspace_id: nil, request_options: {})
         #
-        # @param file [Pathname, StringIO, IO, String, Anthropic::FilePart] Body param: The file to upload. Only the final path component of the part's
+        # @param file [Pathname, StringIO, IO, String, Anthropic::FilePart] Body param: The file to upload.
         #
-        # @param expires_in_seconds [Integer] Body param: Seconds from upload until the file expires and its bytes become perm
+        # @param expires_in_seconds [Integer] Body param: Seconds from upload until the file expires and its bytes become…
         #
         # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -213,9 +211,7 @@ module Anthropic
             headers: {
               "content-type" => "multipart/form-data",
               **parsed.slice(*header_params.keys)
-            }.transform_keys(
-              header_params
-            ),
+            }.transform_keys(header_params),
             body: parsed.except(*header_params.keys),
             model: Anthropic::Beta::BetaFileMetadata,
             options: options

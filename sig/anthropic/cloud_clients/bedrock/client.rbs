@@ -1,0 +1,79 @@
+module Anthropic
+  module Helpers
+    module Bedrock
+      class Client < Anthropic::Client
+        attr_reader aws_region: String
+
+        attr_reader messages: Anthropic::Resources::Messages
+
+        def beta: -> Anthropic::Helpers::Bedrock::Client::Beta
+
+        def models: -> bot
+
+        def message_threads?: -> bool
+
+        def files: -> bot
+
+        def skills: -> bot
+
+        def user_profiles: -> bot
+
+        private def build_request: (
+          Anthropic::Internal::Transport::BaseClient::request_components req,
+          Anthropic::request_options opts
+        ) -> Anthropic::Internal::Transport::BaseClient::request_input
+
+        def resolve_region_and_credentials: -> top
+
+        private def signer: -> top
+
+        private def provider_middleware: -> Anthropic::Middleware::entry
+
+        private def adapt_count_tokens_response: (
+          Anthropic::APIResponse res
+        ) -> Anthropic::APIResponse
+
+        private def adapt_request: (
+          Anthropic::APIRequest req
+        ) -> Anthropic::APIRequest
+
+        private def count_tokens_request?: (Anthropic::APIRequest req) -> bool
+
+        private def adapt_count_tokens_request: (
+          Anthropic::APIRequest req
+        ) -> Anthropic::APIRequest
+
+        private def sign_request: (
+          Anthropic::APIRequest req
+        ) -> Anthropic::APIRequest
+
+        def initialize: (
+          ?aws_region: String?,
+          ?base_url: String?,
+          ?aws_access_key: String?,
+          ?aws_secret_key: String?,
+          ?aws_session_token: String?,
+          ?aws_profile: String?,
+          ?api_key: String?,
+          ?webhook_key: String?,
+          ?proxy: (String | URI::Generic)?,
+          ?max_retries: Integer,
+          ?timeout: Float?,
+          ?stream_idle_timeout: Float?,
+          ?middleware: Anthropic::Middleware::entry_or_array?,
+          ?open_telemetry: Anthropic::Internal::Tracing::client_option?,
+          ?initial_retry_delay: Float,
+          ?max_retry_delay: Float
+        ) -> void
+
+        class Beta < Anthropic::Resources::Beta
+          def agents: -> Anthropic::Resources::Beta::Bedrock::BedrockAgents
+
+          def sessions: -> Anthropic::Resources::Beta::Bedrock::BedrockSessions
+
+          def memory_stores: -> Anthropic::Resources::Beta::Bedrock::BedrockMemoryStores
+        end
+      end
+    end
+  end
+end

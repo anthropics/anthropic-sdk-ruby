@@ -38,7 +38,10 @@ module Anthropic
               def list(federation_rule_id, params = {})
                 query_params = [:limit, :page]
                 parsed, options =
-                  Anthropic::Beta::Organization::Federation::Rules::WorkspaceListParams.dump_request(params)
+                  Anthropic::Beta::Organization::Federation::Rules::WorkspaceListParams.dump_request(
+                    params,
+                    :federation_rule_id
+                  )
                 query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
                 @client.request(
                   qualifiers: {beta: "true"},
@@ -88,7 +91,10 @@ module Anthropic
               # @see Anthropic::Models::Beta::Organization::Federation::Rules::WorkspaceAddParams
               def add(federation_rule_id, params)
                 parsed, options =
-                  Anthropic::Beta::Organization::Federation::Rules::WorkspaceAddParams.dump_request(params)
+                  Anthropic::Beta::Organization::Federation::Rules::WorkspaceAddParams.dump_request(
+                    params,
+                    :federation_rule_id
+                  )
                 header_params = {betas: "anthropic-beta"}
                 @client.request(
                   qualifiers: {beta: "true"},
@@ -133,7 +139,10 @@ module Anthropic
               # @see Anthropic::Models::Beta::Organization::Federation::Rules::WorkspaceRemoveParams
               def remove(workspace_id, params)
                 parsed, options =
-                  Anthropic::Beta::Organization::Federation::Rules::WorkspaceRemoveParams.dump_request(params)
+                  Anthropic::Beta::Organization::Federation::Rules::WorkspaceRemoveParams.dump_request(
+                    params,
+                    :workspace_id
+                  )
                 federation_rule_id =
                   parsed.delete(:federation_rule_id) do
                     raise ArgumentError.new("missing required path argument #{_1}")

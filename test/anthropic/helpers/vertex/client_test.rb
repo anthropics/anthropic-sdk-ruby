@@ -555,6 +555,27 @@ class Anthropic::Test::VertexClientTest < Minitest::Test
     Thread.current.thread_variable_set(:mock_sleep, nil)
   end
 
+  def test_dropped_token_request_raises_connection_error
+    Thread.current.thread_variable_set(:mock_sleep, [])
+    stub_request(:post, "https://oauth2.googleapis.com/token").to_raise(Errno::ECONNRESET)
+    creds = Google::Auth::UserRefreshCredentials.new(
+      client_id: "client-id",
+      client_secret: "client-secret",
+      refresh_token: "refresh-token",
+      scope: ["https://www.googleapis.com/auth/cloud-platform"]
+    )
+
+    client = Anthropic::VertexClient.new(region: "us-east5", project_id: "proj", max_retries: 0)
+    error = Google::Auth.stub(:get_application_default, creds) do
+      assert_raises(Anthropic::Errors::APIConnectionError) do
+        client.messages.create(max_tokens: 1024, messages: [{content: "hi", role: :user}], model: "m")
+      end
+    end
+    assert_kind_of(Signet::AuthorizationError, error.cause)
+  ensure
+    Thread.current.thread_variable_set(:mock_sleep, nil)
+  end
+
   # Regression: `follow_redirect` strips `authorization` on a cross-origin hop,
   # but provider middleware runs per attempt — without the
   # `:cross_origin_redirect` sentinel, `apply_google_auth` would re-add the
@@ -670,13 +691,27 @@ class Anthropic::Test::VertexClientTest < Minitest::Test
     end
   end
 
-  # Id-parameterized batch routes pass `path` as an Array — they must still
-  # fail fast client-side rather than reach the network.
   def test_batches_routes_fail_fast
     client = Anthropic::VertexClient.new(region: "us-east5", project_id: "proj")
     err = assert_raises(NotImplementedError) { client.messages.batches.retrieve("msgbatch_123") }
     assert_match(/Batch API is not supported/, err.message)
     assert_not_requested(:any, /./)
+  end
+
+  # A request that names no SDK method goes out, also to an endpoint that the platform lacks.
+  def test_raw_requests_are_always_sent
+    stub_request(:any, /./).to_return_json(status: 200, body: {})
+    client = Anthropic::VertexClient.new(region: "us-east5", project_id: "proj")
+    options = {extra_headers: {"authorization" => "Bearer fake-token"}}
+    %w[
+      v1/messages/batches
+      v1/organizations/me
+      v1/user_profiles
+      v1/widgets
+    ].each do |path|
+      [path, "/#{path}"].each { assert_empty(client.request(method: :get, path: _1, options: options)) }
+      assert_requested(:get, "https://us-east5-aiplatform.googleapis.com/#{path}", times: 2)
+    end
   end
 
   def test_files_raises_not_implemented

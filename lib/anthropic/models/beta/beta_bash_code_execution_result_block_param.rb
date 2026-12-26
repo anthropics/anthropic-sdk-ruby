@@ -8,7 +8,9 @@ module Anthropic
         #
         #   @return [Array<Anthropic::Models::Beta::BetaBashCodeExecutionOutputBlockParam>]
         required :content,
-                 -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaBashCodeExecutionOutputBlockParam] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaBashCodeExecutionOutputBlockParam]
+                 }
 
         # @!attribute return_code
         #

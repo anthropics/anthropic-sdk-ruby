@@ -30,7 +30,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Vaults::BetaManagedAgentsStaticBearerCreateParams} for
           #   more details.
           #
-          #   @param token [String] The static bearer token to send to the MCP server, such as an API key or persona
+          #   @param token [String] The static bearer token to send to the MCP server, such as an API key or…
           #
           #   @param mcp_server_url [String] URL of the MCP server this credential authenticates against.
           #

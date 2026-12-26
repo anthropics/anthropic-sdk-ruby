@@ -77,13 +77,14 @@ module Anthropic
           sig do
             params(
               traces:
-                Anthropic::Beta::Organization::BetaTelemetryDestinationTracesParams::OrHash
+                T.nilable(
+                  Anthropic::Beta::Organization::BetaTelemetryDestinationTracesParams::OrHash
+                )
             ).void
           end
           attr_writer :traces
 
-          # This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11`
-          # in this header.
+          # Optional header to specify the beta version(s) you want to use.
           sig do
             returns(
               T.nilable(
@@ -112,7 +113,9 @@ module Anthropic
               display_name: T.nilable(String),
               headers: T::Hash[Symbol, String],
               traces:
-                Anthropic::Beta::Organization::BetaTelemetryDestinationTracesParams::OrHash,
+                T.nilable(
+                  Anthropic::Beta::Organization::BetaTelemetryDestinationTracesParams::OrHash
+                ),
               betas:
                 T::Array[T.any(Anthropic::AnthropicBeta::OrSymbol, String)],
               request_options: Anthropic::RequestOptions::OrHash
@@ -150,8 +153,7 @@ module Anthropic
             # The settings for the traces that the destination receives. If you leave it out,
             # every setting takes its default.
             traces: nil,
-            # This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11`
-            # in this header.
+            # Optional header to specify the beta version(s) you want to use.
             betas: nil,
             request_options: {}
           )
@@ -170,7 +172,9 @@ module Anthropic
                 display_name: T.nilable(String),
                 headers: T::Hash[Symbol, String],
                 traces:
-                  Anthropic::Beta::Organization::BetaTelemetryDestinationTracesParams,
+                  T.nilable(
+                    Anthropic::Beta::Organization::BetaTelemetryDestinationTracesParams
+                  ),
                 betas:
                   T::Array[T.any(Anthropic::AnthropicBeta::OrSymbol, String)],
                 request_options: Anthropic::RequestOptions

@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class DocumentTextLimitExceededError < Anthropic::Errors::BadRequestError
+      def error_code: -> :document_text_limit_exceeded
+
+      def details: -> Anthropic::DocumentTextLimitExceededErrorDetails
+    end
+  end
+end

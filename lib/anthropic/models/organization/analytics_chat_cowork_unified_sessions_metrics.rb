@@ -36,8 +36,8 @@ module Anthropic
 
         # @!attribute distinct_connectors_used_count
         #   Same measure as `cowork_metrics.distinct_connectors_used_count`, for activity
-        #   recorded while members had Chat and Cowork unified turned on. Approximate (HLL,
-        #   typical error <2%) in date-range mode. Null on aggregated rows where a distinct
+        #   recorded while members had Chat and Cowork unified turned on. Approximate
+        #   (typical error <2%) in date-range mode. Null on aggregated rows where a distinct
         #   count cannot be computed.
         #
         #   @return [Integer, nil]
@@ -45,8 +45,8 @@ module Anthropic
 
         # @!attribute distinct_plugins_used_count
         #   Same measure as `cowork_metrics.distinct_plugins_used_count`, for activity
-        #   recorded while members had Chat and Cowork unified turned on. Approximate (HLL,
-        #   typical error <2%) in date-range mode. Null on aggregated rows where a distinct
+        #   recorded while members had Chat and Cowork unified turned on. Approximate
+        #   (typical error <2%) in date-range mode. Null on aggregated rows where a distinct
         #   count cannot be computed.
         #
         #   @return [Integer, nil]
@@ -54,17 +54,17 @@ module Anthropic
 
         # @!attribute distinct_session_count
         #   Same measure as `cowork_metrics.distinct_session_count`, for activity recorded
-        #   while members had Chat and Cowork unified turned on. Approximate (HLL, typical
-        #   error <2%) in date-range mode. Null on aggregated rows where a distinct count
-        #   cannot be computed.
+        #   while members had Chat and Cowork unified turned on. Approximate (typical error
+        #   <2%) in date-range mode. Null on aggregated rows where a distinct count cannot
+        #   be computed.
         #
         #   @return [Integer, nil]
         required :distinct_session_count, Integer, nil?: true
 
         # @!attribute distinct_skills_used_count
         #   Same measure as `cowork_metrics.distinct_skills_used_count`, for activity
-        #   recorded while members had Chat and Cowork unified turned on. Approximate (HLL,
-        #   typical error <2%) in date-range mode. Null on aggregated rows where a distinct
+        #   recorded while members had Chat and Cowork unified turned on. Approximate
+        #   (typical error <2%) in date-range mode. Null on aggregated rows where a distinct
         #   count cannot be computed.
         #
         #   @return [Integer, nil]
@@ -116,8 +116,8 @@ module Anthropic
 
         # @!attribute sessions_with_file_edits_count
         #   Same measure as `cowork_metrics.sessions_with_file_edits_count`, for activity
-        #   recorded while members had Chat and Cowork unified turned on. Approximate (HLL,
-        #   typical error <2%) in date-range mode. Null on aggregated rows where a distinct
+        #   recorded while members had Chat and Cowork unified turned on. Approximate
+        #   (typical error <2%) in date-range mode. Null on aggregated rows where a distinct
         #   count cannot be computed.
         #
         #   @return [Integer, nil]
@@ -145,39 +145,39 @@ module Anthropic
         #   {Anthropic::Models::Organization::AnalyticsChatCoworkUnifiedSessionsMetrics} for
         #   more details.
         #
-        #   @param action_count [Integer] Same measure as `cowork_metrics.action_count`, for activity recorded while membe
+        #   @param action_count [Integer] Same measure as `cowork_metrics.action_count`, for activity recorded while…
         #
-        #   @param artifacts_created_count [Integer] Same measure as `cowork_metrics.artifacts_created_count`, for activity recorded
+        #   @param artifacts_created_count [Integer] Same measure as `cowork_metrics.artifacts_created_count`, for activity recorded…
         #
-        #   @param connectors_used_count [Integer] Same measure as `cowork_metrics.connectors_used_count`, for activity recorded wh
+        #   @param connectors_used_count [Integer] Same measure as `cowork_metrics.connectors_used_count`, for activity recorded…
         #
-        #   @param dispatch_turn_count [Integer] Same measure as `cowork_metrics.dispatch_turn_count`, for activity recorded whil
+        #   @param dispatch_turn_count [Integer] Same measure as `cowork_metrics.dispatch_turn_count`, for activity recorded…
         #
-        #   @param distinct_connectors_used_count [Integer, nil] Same measure as `cowork_metrics.distinct_connectors_used_count`, for activity re
+        #   @param distinct_connectors_used_count [Integer, nil] Same measure as `cowork_metrics.distinct_connectors_used_count`, for activity…
         #
-        #   @param distinct_plugins_used_count [Integer, nil] Same measure as `cowork_metrics.distinct_plugins_used_count`, for activity recor
+        #   @param distinct_plugins_used_count [Integer, nil] Same measure as `cowork_metrics.distinct_plugins_used_count`, for activity…
         #
-        #   @param distinct_session_count [Integer, nil] Same measure as `cowork_metrics.distinct_session_count`, for activity recorded w
+        #   @param distinct_session_count [Integer, nil] Same measure as `cowork_metrics.distinct_session_count`, for activity recorded…
         #
-        #   @param distinct_skills_used_count [Integer, nil] Same measure as `cowork_metrics.distinct_skills_used_count`, for activity record
+        #   @param distinct_skills_used_count [Integer, nil] Same measure as `cowork_metrics.distinct_skills_used_count`, for activity…
         #
-        #   @param edit_tool_count [Integer, nil] Same measure as `cowork_metrics.edit_tool_count`, for activity recorded while me
+        #   @param edit_tool_count [Integer, nil] Same measure as `cowork_metrics.edit_tool_count`, for activity recorded while…
         #
-        #   @param file_edit_count [Integer, nil] Same measure as `cowork_metrics.file_edit_count`, for activity recorded while me
+        #   @param file_edit_count [Integer, nil] Same measure as `cowork_metrics.file_edit_count`, for activity recorded while…
         #
-        #   @param message_count [Integer] Same measure as `cowork_metrics.message_count`, for activity recorded while memb
+        #   @param message_count [Integer] Same measure as `cowork_metrics.message_count`, for activity recorded while…
         #
-        #   @param multi_edit_tool_count [Integer, nil] Same measure as `cowork_metrics.multi_edit_tool_count`, for activity recorded wh
+        #   @param multi_edit_tool_count [Integer, nil] Same measure as `cowork_metrics.multi_edit_tool_count`, for activity recorded…
         #
-        #   @param notebook_edit_tool_count [Integer, nil] Same measure as `cowork_metrics.notebook_edit_tool_count`, for activity recorded
+        #   @param notebook_edit_tool_count [Integer, nil] Same measure as `cowork_metrics.notebook_edit_tool_count`, for activity…
         #
-        #   @param plugins_used_count [Integer, nil] Same measure as `cowork_metrics.plugins_used_count`, for activity recorded while
+        #   @param plugins_used_count [Integer, nil] Same measure as `cowork_metrics.plugins_used_count`, for activity recorded…
         #
-        #   @param sessions_with_file_edits_count [Integer, nil] Same measure as `cowork_metrics.sessions_with_file_edits_count`, for activity re
+        #   @param sessions_with_file_edits_count [Integer, nil] Same measure as `cowork_metrics.sessions_with_file_edits_count`, for activity…
         #
-        #   @param skills_used_count [Integer] Same measure as `cowork_metrics.skills_used_count`, for activity recorded while
+        #   @param skills_used_count [Integer] Same measure as `cowork_metrics.skills_used_count`, for activity recorded while…
         #
-        #   @param write_tool_count [Integer, nil] Same measure as `cowork_metrics.write_tool_count`, for activity recorded while m
+        #   @param write_tool_count [Integer, nil] Same measure as `cowork_metrics.write_tool_count`, for activity recorded while…
       end
     end
   end

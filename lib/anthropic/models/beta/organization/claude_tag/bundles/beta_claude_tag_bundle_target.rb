@@ -17,11 +17,15 @@ module Anthropic
 
               # One Bundle attached to one Slack channel. The Bundle can be used in that channel only.
               variant :slack_channel,
-                      -> { Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagSlackChannelBundleTarget }
+                      -> {
+                        Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagSlackChannelBundleTarget
+                      }
 
               # One Bundle attached to one Slack workspace. The Bundle can be used in the workspace and in every channel in it.
               variant :slack_workspace,
-                      -> { Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagSlackWorkspaceBundleTarget }
+                      -> {
+                        Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagSlackWorkspaceBundleTarget
+                      }
 
               module Type
                 extend Anthropic::Internal::Type::Enum
@@ -47,22 +51,26 @@ module Anthropic
               #
               # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
               #
-              #   @option args [String] :id The Bundle Target's identifier. Starts with `btgt_`. No two Bundle Targets have
+              #   @option args [String] :id The Bundle Target's identifier. Starts with `btgt_`.
               #
               #   @option args [Time] :created_at Time the Bundle was attached.
               #
-              #   @option args [String] :slack_channel_id The identifier of the Slack channel the Bundle is attached to, starting with
+              #   @option args [String] :slack_channel_id The identifier of the Slack channel the Bundle is attached to, starting with…
               #
-              #   @option args [String] :slack_workspace_id The identifier of the Slack workspace the Bundle is attached to, starting with
+              #   @option args [String] :slack_workspace_id The identifier of the Slack workspace the Bundle is attached to, starting with…
               #
               # @raise [ArgumentError]
               # @return [Anthropic::Models::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagSlackChannelBundleTarget, Anthropic::Models::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagSlackWorkspaceBundleTarget]
               def self.new(type:, **args)
                 case type.to_sym
                 when :slack_channel
-                  Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagSlackChannelBundleTarget.new(**args)
+                  Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagSlackChannelBundleTarget.new(
+                    **args
+                  )
                 when :slack_workspace
-                  Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagSlackWorkspaceBundleTarget.new(**args)
+                  Anthropic::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagSlackWorkspaceBundleTarget.new(
+                    **args
+                  )
                 else
                   raise ArgumentError, "unknown type: #{type}"
                 end

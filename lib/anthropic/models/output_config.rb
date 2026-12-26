@@ -23,9 +23,9 @@ module Anthropic
       #   Some parameter documentations has been truncated, see
       #   {Anthropic::Models::OutputConfig} for more details.
       #
-      #   @param effort [Symbol, Anthropic::Models::OutputConfig::Effort, nil] How much effort the model should put into its response. Higher effort levels may
+      #   @param effort [Symbol, Anthropic::Models::OutputConfig::Effort, nil] How much effort the model should put into its response.
       #
-      #   @param format_ [Anthropic::Models::JSONOutputFormat, nil] A schema to specify Claude's output format in responses. See [structured outputs
+      #   @param format_ [Anthropic::Models::JSONOutputFormat, nil] A schema to specify Claude's output format in responses. See structured outputs
 
       # How much effort the model should put into its response. Higher effort levels may
       # result in more thorough analysis but take longer.

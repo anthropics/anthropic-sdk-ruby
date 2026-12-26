@@ -7,7 +7,8 @@ module Anthropic
         # @!attribute content
         #
         #   @return [Anthropic::Models::Beta::BetaTextEditorCodeExecutionToolResultErrorParam, Anthropic::Models::Beta::BetaTextEditorCodeExecutionViewResultBlockParam, Anthropic::Models::Beta::BetaTextEditorCodeExecutionCreateResultBlockParam, Anthropic::Models::Beta::BetaTextEditorCodeExecutionStrReplaceResultBlockParam]
-        required :content, union: -> { Anthropic::Beta::BetaTextEditorCodeExecutionToolResultBlockParam::Content }
+        required :content,
+                 union: -> { Anthropic::Beta::BetaTextEditorCodeExecutionToolResultBlockParam::Content }
 
         # @!attribute tool_use_id
         #

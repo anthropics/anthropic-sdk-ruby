@@ -74,7 +74,7 @@ module Anthropic
           #
           #   @param created_at [Time] When the resource was created.
           #
-          #   @param description [String] Description of the memory store when the session was created. Empty string when
+          #   @param description [String] Description of the memory store when the session was created.
           #
           #   @param instructions [String, nil] Per-attachment guidance for the agent on how to use this store. Null if unset.
           #

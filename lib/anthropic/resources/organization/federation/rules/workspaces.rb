@@ -33,7 +33,11 @@ module Anthropic
             #
             # @see Anthropic::Models::Organization::Federation::Rules::WorkspaceListParams
             def list(federation_rule_id, params = {})
-              parsed, options = Anthropic::Organization::Federation::Rules::WorkspaceListParams.dump_request(params)
+              parsed, options =
+                Anthropic::Organization::Federation::Rules::WorkspaceListParams.dump_request(
+                  params,
+                  :federation_rule_id
+                )
               query = Anthropic::Internal::Util.encode_query_params(parsed)
               @client.request(
                 span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_FEDERATION_RULES_WORKSPACES_LIST,
@@ -78,7 +82,11 @@ module Anthropic
             #
             # @see Anthropic::Models::Organization::Federation::Rules::WorkspaceAddParams
             def add(federation_rule_id, params)
-              parsed, options = Anthropic::Organization::Federation::Rules::WorkspaceAddParams.dump_request(params)
+              parsed, options =
+                Anthropic::Organization::Federation::Rules::WorkspaceAddParams.dump_request(
+                  params,
+                  :federation_rule_id
+                )
               @client.request(
                 span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_FEDERATION_RULES_WORKSPACES_ADD,
                 span_attributes: {"anthropic.organization.federation_rule.id" => federation_rule_id},
@@ -117,7 +125,11 @@ module Anthropic
             #
             # @see Anthropic::Models::Organization::Federation::Rules::WorkspaceRemoveParams
             def remove(workspace_id, params)
-              parsed, options = Anthropic::Organization::Federation::Rules::WorkspaceRemoveParams.dump_request(params)
+              parsed, options =
+                Anthropic::Organization::Federation::Rules::WorkspaceRemoveParams.dump_request(
+                  params,
+                  :workspace_id
+                )
               federation_rule_id =
                 parsed.delete(:federation_rule_id) do
                   raise ArgumentError.new("missing required path argument #{_1}")

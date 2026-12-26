@@ -1,0 +1,48 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        module SpendLimits
+          type beta_spend_limit_increase_request_resolution =
+            Anthropic::Beta::Organization::SpendLimits::BetaSpendLimitIncreaseRequestDecisionResolution
+            | Anthropic::Beta::Organization::SpendLimits::BetaSpendLimitIncreaseRequestAutoApprovalResolution
+
+          module BetaSpendLimitIncreaseRequestResolution
+            extend Anthropic::Internal::Type::Union
+
+            type type_ = :decision | :auto_approval
+
+            module Type
+              extend Anthropic::Internal::Type::Enum
+
+              DECISION: :decision
+              AUTO_APPROVAL: :auto_approval
+
+              def self?.values: -> ::Array[Anthropic::Models::Beta::Organization::SpendLimits::BetaSpendLimitIncreaseRequestResolution::type_]
+            end
+
+            def self?.variants: -> ::Array[Anthropic::Models::Beta::Organization::SpendLimits::beta_spend_limit_increase_request_resolution]
+
+            def self.new:
+              (
+                type: :decision | "decision"
+              ) -> Anthropic::Beta::Organization::SpendLimits::BetaSpendLimitIncreaseRequestDecisionResolution
+              | (
+                type: :auto_approval | "auto_approval",
+                amount: String,
+                currency: String,
+                increase_amount: String
+              ) -> Anthropic::Beta::Organization::SpendLimits::BetaSpendLimitIncreaseRequestAutoApprovalResolution
+              | (
+                type: Anthropic::Models::Beta::Organization::SpendLimits::BetaSpendLimitIncreaseRequestResolution::type_
+                | String,
+                ?amount: String,
+                ?currency: String,
+                ?increase_amount: String
+              ) -> Anthropic::Models::Beta::Organization::SpendLimits::beta_spend_limit_increase_request_resolution
+          end
+        end
+      end
+    end
+  end
+end

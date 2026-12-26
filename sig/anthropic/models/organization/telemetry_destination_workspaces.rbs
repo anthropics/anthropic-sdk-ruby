@@ -1,0 +1,43 @@
+module Anthropic
+  module Models
+    module Organization
+      type telemetry_destination_workspaces =
+        Anthropic::Organization::TelemetryDestinationWorkspacesAll
+        | Anthropic::Organization::TelemetryDestinationWorkspacesInclude
+        | Anthropic::Organization::TelemetryDestinationWorkspacesExclude
+
+      module TelemetryDestinationWorkspaces
+        extend Anthropic::Internal::Type::Union
+
+        type type_ = :all | :include | :exclude
+
+        module Type
+          extend Anthropic::Internal::Type::Enum
+
+          ALL: :all
+          INCLUDE: :include
+          EXCLUDE: :exclude
+
+          def self?.values: -> ::Array[Anthropic::Models::Organization::TelemetryDestinationWorkspaces::type_]
+        end
+
+        def self?.variants: -> ::Array[Anthropic::Models::Organization::telemetry_destination_workspaces]
+
+        def self.new:
+          (
+            type: :all | "all"
+          ) -> Anthropic::Organization::TelemetryDestinationWorkspacesAll
+          | (
+            type: :include | "include"
+          ) -> Anthropic::Organization::TelemetryDestinationWorkspacesInclude
+          | (
+            type: :exclude | "exclude"
+          ) -> Anthropic::Organization::TelemetryDestinationWorkspacesExclude
+          | (
+            type: Anthropic::Models::Organization::TelemetryDestinationWorkspaces::type_
+            | String
+          ) -> Anthropic::Models::Organization::telemetry_destination_workspaces
+      end
+    end
+  end
+end

@@ -4,8 +4,8 @@ module Anthropic
   module Models
     module Beta
       module Organization
-        # The Bundle has an attachment this API does not support editing, so its
-        # instructions can be changed only in claude.ai.
+        # The Bundle has an attachment this API does not support editing, so the Bundle
+        # can be changed only in claude.ai.
         class BetaBundleAttachmentNotSupportedError < Anthropic::Errors::BadRequestError
           # @!method error_code
           #   @return [Symbol, :bundle_attachment_not_supported]

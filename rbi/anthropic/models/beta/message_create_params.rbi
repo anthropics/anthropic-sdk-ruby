@@ -299,11 +299,12 @@ module Anthropic
         end
         attr_writer :output_config
 
-        # Deprecated: Use `output_config.format` instead. See
-        # [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
+        # @deprecated Use `output_config.format` instead. This parameter will be removed in a future
+        # release.
         #
-        # A schema to specify Claude's output format in responses. This parameter will be
-        # removed in a future release.
+        # A schema to specify Claude's output format in responses. `output_config.format`
+        # replaces this parameter. See
+        # [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
         sig { returns(T.nilable(Anthropic::Beta::BetaJSONOutputFormat)) }
         attr_reader :output_format
 
@@ -314,6 +315,32 @@ module Anthropic
           ).void
         end
         attr_writer :output_format
+
+        # With `{"type": "enabled"}`, a response that stops at `max_tokens`, the server
+        # timeout, `pause_turn` or a refusal leaves any incomplete block out of `content`,
+        # and `stop_details.resumption` says whether a token continues the turn. After a
+        # refusal, the token is for another model. `{"type": "disabled"}`, the default,
+        # returns no token.
+        sig do
+          returns(
+            T.nilable(
+              T.any(
+                Anthropic::Beta::BetaResumptionEnabled,
+                Anthropic::Beta::BetaResumptionDisabled
+              )
+            )
+          )
+        end
+        attr_accessor :resumption
+
+        # How many minutes the server works on the request: an integer from 15 to 60. The
+        # default is 60. The value is an upper bound and is not precise. A request that is
+        # still running at the timeout ends in a `timeout_error`. With `resumption`
+        # enabled, it ends with `stop_reason: "server_timeout"` instead, unless it has no
+        # new output or the server cannot stop it cleanly. A client that enables
+        # `resumption` can set its own timeout to the same value.
+        sig { returns(T.nilable(Integer)) }
+        attr_accessor :server_timeout_minutes
 
         # Determines whether to use priority capacity (if available) or standard capacity
         # for this request.
@@ -578,7 +605,8 @@ module Anthropic
                   Anthropic::Beta::BetaAdvisorTool20260301,
                   Anthropic::Beta::BetaToolSearchToolBm25_20251119,
                   Anthropic::Beta::BetaToolSearchToolRegex20251119,
-                  Anthropic::Beta::BetaMCPToolset
+                  Anthropic::Beta::BetaMCPToolset,
+                  Anthropic::Beta::BetaWaitTool20261101
                 )
               ]
             )
@@ -618,7 +646,8 @@ module Anthropic
                   Anthropic::Beta::BetaAdvisorTool20260301::OrHash,
                   Anthropic::Beta::BetaToolSearchToolBm25_20251119::OrHash,
                   Anthropic::Beta::BetaToolSearchToolRegex20251119::OrHash,
-                  Anthropic::Beta::BetaMCPToolset::OrHash
+                  Anthropic::Beta::BetaMCPToolset::OrHash,
+                  Anthropic::Beta::BetaWaitTool20261101::OrHash
                 )
               ]
           ).void
@@ -711,6 +740,14 @@ module Anthropic
             output_config: Anthropic::Beta::BetaOutputConfig::OrHash,
             output_format:
               T.nilable(Anthropic::Beta::BetaJSONOutputFormat::OrHash),
+            resumption:
+              T.nilable(
+                T.any(
+                  Anthropic::Beta::BetaResumptionEnabled::OrHash,
+                  Anthropic::Beta::BetaResumptionDisabled::OrHash
+                )
+              ),
+            server_timeout_minutes: T.nilable(Integer),
             service_tier:
               Anthropic::Beta::MessageCreateParams::ServiceTier::OrSymbol,
             speed:
@@ -768,7 +805,8 @@ module Anthropic
                   Anthropic::Beta::BetaAdvisorTool20260301::OrHash,
                   Anthropic::Beta::BetaToolSearchToolBm25_20251119::OrHash,
                   Anthropic::Beta::BetaToolSearchToolRegex20251119::OrHash,
-                  Anthropic::Beta::BetaMCPToolset::OrHash
+                  Anthropic::Beta::BetaMCPToolset::OrHash,
+                  Anthropic::Beta::BetaWaitTool20261101::OrHash
                 )
               ],
             betas: T::Array[T.any(Anthropic::AnthropicBeta::OrSymbol, String)],
@@ -943,12 +981,23 @@ module Anthropic
           metadata: nil,
           # Configuration options for the model's output, such as the output format.
           output_config: nil,
-          # Deprecated: Use `output_config.format` instead. See
+          # A schema to specify Claude's output format in responses. `output_config.format`
+          # replaces this parameter. See
           # [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
-          #
-          # A schema to specify Claude's output format in responses. This parameter will be
-          # removed in a future release.
           output_format: nil,
+          # With `{"type": "enabled"}`, a response that stops at `max_tokens`, the server
+          # timeout, `pause_turn` or a refusal leaves any incomplete block out of `content`,
+          # and `stop_details.resumption` says whether a token continues the turn. After a
+          # refusal, the token is for another model. `{"type": "disabled"}`, the default,
+          # returns no token.
+          resumption: nil,
+          # How many minutes the server works on the request: an integer from 15 to 60. The
+          # default is 60. The value is an upper bound and is not precise. A request that is
+          # still running at the timeout ends in a `timeout_error`. With `resumption`
+          # enabled, it ends with `stop_reason: "server_timeout"` instead, unless it has no
+          # new output or the server cannot stop it cleanly. A client that enables
+          # `resumption` can set its own timeout to the same value.
+          server_timeout_minutes: nil,
           # Determines whether to use priority capacity (if available) or standard capacity
           # for this request.
           #
@@ -1130,6 +1179,14 @@ module Anthropic
               metadata: Anthropic::Beta::BetaMetadata,
               output_config: Anthropic::Beta::BetaOutputConfig,
               output_format: T.nilable(Anthropic::Beta::BetaJSONOutputFormat),
+              resumption:
+                T.nilable(
+                  T.any(
+                    Anthropic::Beta::BetaResumptionEnabled,
+                    Anthropic::Beta::BetaResumptionDisabled
+                  )
+                ),
+              server_timeout_minutes: T.nilable(Integer),
               service_tier:
                 Anthropic::Beta::MessageCreateParams::ServiceTier::OrSymbol,
               speed:
@@ -1189,7 +1246,8 @@ module Anthropic
                     Anthropic::Beta::BetaAdvisorTool20260301,
                     Anthropic::Beta::BetaToolSearchToolBm25_20251119,
                     Anthropic::Beta::BetaToolSearchToolRegex20251119,
-                    Anthropic::Beta::BetaMCPToolset
+                    Anthropic::Beta::BetaMCPToolset,
+                    Anthropic::Beta::BetaWaitTool20261101
                   )
                 ],
               betas:

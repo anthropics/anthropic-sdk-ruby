@@ -7,7 +7,8 @@ module Anthropic
         class BedrockSessions
           class BedrockThreads
             class BedrockEvents
-              # List Session Thread Events
+              # Lists the thread's events. The result of a built-in tool call can be a
+              # `user.tool_result` event or an `agent.tool_result` event, so handle both.
               #
               # Some parameter documentations has been truncated, see
               # {Anthropic::Models::Beta::Bedrock::Sessions::Threads::BedrockEventListParams}
@@ -21,9 +22,9 @@ module Anthropic
               #
               # @param limit [Integer] Query param: Maximum results per page. Default 1000, maximum 1000.
               #
-              # @param page [String] Query param: Opaque pagination cursor from a previous response's `next_page`. Fo
+              # @param page [String] Query param: Opaque pagination cursor from a previous response's `next_page`.
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #
@@ -33,12 +34,15 @@ module Anthropic
               def list(thread_id, params)
                 query_params = [:limit, :page]
                 parsed, options =
-                  Anthropic::Beta::Bedrock::Sessions::Threads::BedrockEventListParams.dump_request(params)
-                query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
+                  Anthropic::Beta::Bedrock::Sessions::Threads::BedrockEventListParams.dump_request(
+                    params,
+                    :thread_id
+                  )
                 session_id =
                   parsed.delete(:session_id) do
                     raise ArgumentError.new("missing required path argument #{_1}")
                   end
+                query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
                 @client.request(
                   qualifiers: {beta: "true", bedrock: "true"},
                   span_name: Anthropic::Internal::Tracing::SpanName::SESSIONS_THREADS_EVENTS_LIST,
@@ -58,7 +62,8 @@ module Anthropic
                 )
               end
 
-              # Stream Session Thread Events
+              # Streams the thread's events. The result of a built-in tool call can be a
+              # `user.tool_result` event or an `agent.tool_result` event, so handle both.
               #
               # Some parameter documentations has been truncated, see
               # {Anthropic::Models::Beta::Bedrock::Sessions::Threads::BedrockEventStreamParams}
@@ -70,9 +75,9 @@ module Anthropic
               #
               # @param session_id [String] Path param: Unique identifier of the session the thread belongs to.
               #
-              # @param event_deltas [Array<Symbol, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockDeltaType>] Query param: When set, this connection also receives streaming deltas (
+              # @param event_deltas [Array<Symbol, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockDeltaType>] Query param: When set, this connection also receives streaming deltas…
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #
@@ -82,12 +87,15 @@ module Anthropic
               def stream_events(thread_id, params)
                 query_params = [:event_deltas]
                 parsed, options =
-                  Anthropic::Beta::Bedrock::Sessions::Threads::BedrockEventStreamParams.dump_request(params)
-                query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
+                  Anthropic::Beta::Bedrock::Sessions::Threads::BedrockEventStreamParams.dump_request(
+                    params,
+                    :thread_id
+                  )
                 session_id =
                   parsed.delete(:session_id) do
                     raise ArgumentError.new("missing required path argument #{_1}")
                   end
+                query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
                 @client.request(
                   qualifiers: {beta: "true", bedrock: "true"},
                   span_name: Anthropic::Internal::Tracing::SpanName::SESSIONS_THREADS_EVENTS_STREAM,
@@ -104,9 +112,7 @@ module Anthropic
                     "accept" => "text/event-stream",
                     "accept-encoding" => "identity",
                     **parsed.except(*query_params)
-                  }.transform_keys(
-                    betas: "anthropic-beta"
-                  ),
+                  }.transform_keys(betas: "anthropic-beta"),
                   stream: Anthropic::Internal::Stream,
                   model: Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsStreamBedrockSessionThreadEvents,
                   options: {extra_headers: {"anthropic-beta" => "managed-agents-2026-04-01"}, **options}

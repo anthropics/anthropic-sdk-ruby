@@ -8,6 +8,16 @@ module Anthropic
           T.any(Anthropic::ModelCapabilities, Anthropic::Internal::AnyHash)
         end
 
+      # Whether the model accepts async tools: the `wait_20261101` tool, a `tool_result`
+      # whose `status` is `running`, and later results for the same tool call. When
+      # `supported` is false, a request that uses any of them gets a 400 from this
+      # model.
+      sig { returns(Anthropic::CapabilitySupport) }
+      attr_reader :async_tools
+
+      sig { params(async_tools: Anthropic::CapabilitySupport::OrHash).void }
+      attr_writer :async_tools
+
       # Whether the model supports the Batch API.
       sig { returns(Anthropic::CapabilitySupport) }
       attr_reader :batch
@@ -95,6 +105,7 @@ module Anthropic
       # Model capability information.
       sig do
         params(
+          async_tools: Anthropic::CapabilitySupport::OrHash,
           batch: Anthropic::CapabilitySupport::OrHash,
           citations: Anthropic::CapabilitySupport::OrHash,
           code_execution: Anthropic::CapabilitySupport::OrHash,
@@ -108,6 +119,11 @@ module Anthropic
         ).returns(T.attached_class)
       end
       def self.new(
+        # Whether the model accepts async tools: the `wait_20261101` tool, a `tool_result`
+        # whose `status` is `running`, and later results for the same tool call. When
+        # `supported` is false, a request that uses any of them gets a 400 from this
+        # model.
+        async_tools:,
         # Whether the model supports the Batch API.
         batch:,
         # Whether the model supports citation generation.
@@ -140,6 +156,7 @@ module Anthropic
       sig do
         override.returns(
           {
+            async_tools: Anthropic::CapabilitySupport,
             batch: Anthropic::CapabilitySupport,
             citations: Anthropic::CapabilitySupport,
             code_execution: Anthropic::CapabilitySupport,

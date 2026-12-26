@@ -1,0 +1,34 @@
+module Anthropic
+  module Models
+    class BetaMCPToolResultImageBlockParam = Beta::BetaMCPToolResultImageBlockParam
+
+    module Beta
+      type beta_mcp_tool_result_image_block_param =
+        {
+          source: Anthropic::Beta::BetaBase64ImageSource,
+          type: :image,
+          transformations: Anthropic::Beta::BetaImageTransformationsParam?
+        }
+
+      class BetaMCPToolResultImageBlockParam < Anthropic::Internal::Type::BaseModel
+        attr_accessor source: Anthropic::Beta::BetaBase64ImageSource
+
+        attr_accessor type: :image
+
+        attr_accessor transformations: Anthropic::Beta::BetaImageTransformationsParam?
+
+        def initialize: (
+          source: Anthropic::Beta::BetaBase64ImageSource,
+          ?transformations: Anthropic::Beta::BetaImageTransformationsParam?,
+          ?type: :image
+        ) -> void
+
+        def to_hash: -> {
+          source: Anthropic::Beta::BetaBase64ImageSource,
+          type: :image,
+          transformations: Anthropic::Beta::BetaImageTransformationsParam?
+        }
+      end
+    end
+  end
+end

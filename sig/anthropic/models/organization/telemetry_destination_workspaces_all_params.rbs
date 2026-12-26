@@ -1,0 +1,15 @@
+module Anthropic
+  module Models
+    module Organization
+      type telemetry_destination_workspaces_all_params = { type: :all }
+
+      class TelemetryDestinationWorkspacesAllParams < Anthropic::Internal::Type::BaseModel
+        attr_accessor type: :all
+
+        def initialize: (?type: :all) -> void
+
+        def to_hash: -> { type: :all }
+      end
+    end
+  end
+end

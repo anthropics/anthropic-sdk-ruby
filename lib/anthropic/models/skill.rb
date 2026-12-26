@@ -70,7 +70,7 @@ module Anthropic
       #
       #   @param display_name [String] Human-readable, single-line label for the Skill. Maximum 255 characters.
       #
-      #   @param latest_version_id [String] ID of the newest Skill Version — what `latest` references resolve to. Always set
+      #   @param latest_version_id [String] ID of the newest Skill Version — what `latest` references resolve to.
       #
       #   @param source [Anthropic::Models::SkillSource] Where the Skill comes from.
       #

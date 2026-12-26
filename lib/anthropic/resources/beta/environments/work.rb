@@ -25,7 +25,7 @@ module Anthropic
           #
           # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -36,7 +36,7 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Environments::WorkRetrieveParams
           def retrieve(work_id, params)
-            parsed, options = Anthropic::Beta::Environments::WorkRetrieveParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Environments::WorkRetrieveParams.dump_request(params, :work_id)
             environment_id =
               parsed.delete(:environment_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
@@ -75,11 +75,11 @@ module Anthropic
           #
           # @param environment_id [String] Path param
           #
-          # @param metadata [Hash{Symbol=>String, nil}] Body param: Metadata patch. Set a key to a string to upsert it, or to null to de
+          # @param metadata [Hash{Symbol=>String, nil}] Body param: Metadata patch.
           #
           # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -91,7 +91,7 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Environments::WorkUpdateParams
           def update(work_id, params)
-            parsed, options = Anthropic::Beta::Environments::WorkUpdateParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Environments::WorkUpdateParams.dump_request(params, :work_id)
             environment_id =
               parsed.delete(:environment_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
@@ -140,7 +140,8 @@ module Anthropic
           # @see Anthropic::Models::Beta::Environments::WorkListParams
           def list(environment_id, params = {})
             query_params = [:limit, :page]
-            parsed, options = Anthropic::Beta::Environments::WorkListParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Environments::WorkListParams.dump_request(params, :environment_id)
             query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},
@@ -180,7 +181,7 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Environments::WorkAckParams
           def ack(work_id, params)
-            parsed, options = Anthropic::Beta::Environments::WorkAckParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Environments::WorkAckParams.dump_request(params, :work_id)
             environment_id =
               parsed.delete(:environment_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
@@ -219,7 +220,7 @@ module Anthropic
           #
           # @param desired_ttl_seconds [Integer, nil] Query param: Desired TTL in seconds
           #
-          # @param expected_last_heartbeat [String, nil] Query param: Expected last_heartbeat for conditional update (optimistic concurre
+          # @param expected_last_heartbeat [String, nil] Query param: Expected last_heartbeat for conditional update (optimistic…
           #
           # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
           #
@@ -232,12 +233,13 @@ module Anthropic
           # @see Anthropic::Models::Beta::Environments::WorkHeartbeatParams
           def heartbeat(work_id, params)
             query_params = [:desired_ttl_seconds, :expected_last_heartbeat]
-            parsed, options = Anthropic::Beta::Environments::WorkHeartbeatParams.dump_request(params)
-            query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
+            parsed, options =
+              Anthropic::Beta::Environments::WorkHeartbeatParams.dump_request(params, :work_id)
             environment_id =
               parsed.delete(:environment_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
               end
+            query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ENVIRONMENTS_WORK_HEARTBEAT,
@@ -270,13 +272,13 @@ module Anthropic
           #
           # @param environment_id [String] Path param
           #
-          # @param block_ms [Integer, nil] Query param: How long to wait for work to arrive before returning. Must be 1-999
+          # @param block_ms [Integer, nil] Query param: How long to wait for work to arrive before returning.
           #
-          # @param reclaim_older_than_ms [Integer, nil] Query param: Reclaim unacknowledged work items older than this many milliseconds
+          # @param reclaim_older_than_ms [Integer, nil] Query param: Reclaim unacknowledged work items older than this many…
           #
           # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
           #
-          # @param anthropic_worker_id [String] Header param: Unique identifier for the specific worker polling, used to track a
+          # @param anthropic_worker_id [String] Header param: Unique identifier for the specific worker polling, used to track…
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -285,7 +287,8 @@ module Anthropic
           # @see Anthropic::Models::Beta::Environments::WorkPollParams
           def poll(environment_id, params = {})
             query_params = [:block_ms, :reclaim_older_than_ms]
-            parsed, options = Anthropic::Beta::Environments::WorkPollParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Environments::WorkPollParams.dump_request(params, :environment_id)
             query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},
@@ -297,8 +300,7 @@ module Anthropic
               path: ["v1/environments/%1$s/work/poll", environment_id],
               query: query,
               headers: parsed.except(*query_params).transform_keys(
-                betas: "anthropic-beta",
-                anthropic_worker_id: "anthropic-worker-id"
+                betas: "anthropic-beta", anthropic_worker_id: "anthropic-worker-id"
               ),
               model: Anthropic::Beta::Environments::BetaSelfHostedWork,
               options: {extra_headers: {"anthropic-beta" => "managed-agents-2026-04-01"}, **options}
@@ -316,7 +318,7 @@ module Anthropic
           #
           # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
           #
-          # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+          # @param workspace_id [String] Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -327,7 +329,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Environments::WorkStatsParams
           def stats(environment_id, params = {})
-            parsed, options = Anthropic::Beta::Environments::WorkStatsParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Environments::WorkStatsParams.dump_request(params, :environment_id)
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ENVIRONMENTS_WORK_STATS,
@@ -356,7 +359,7 @@ module Anthropic
           #
           # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -367,7 +370,7 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Environments::WorkStopParams
           def stop(work_id, params)
-            parsed, options = Anthropic::Beta::Environments::WorkStopParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Environments::WorkStopParams.dump_request(params, :work_id)
             environment_id =
               parsed.delete(:environment_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")

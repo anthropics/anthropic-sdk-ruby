@@ -16,13 +16,13 @@ module Anthropic
             #
             # @param memory_store_id [String] Path param: The ID of the memory store to create the memory in (`memstore_...`).
             #
-            # @param content [String, nil] Body param: The UTF-8 text content of the new memory. Pass `""` to create an emp
+            # @param content [String, nil] Body param: The UTF-8 text content of the new memory.
             #
-            # @param path [String] Body param: The path of the new memory, such as `/projects/foo/notes.md`. Paths
+            # @param path [String] Body param: The path of the new memory, such as `/projects/foo/notes.md`.
             #
-            # @param view [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryView] Query param: Whether a `memory` or `memory_version` in the response includes its
+            # @param view [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryView] Query param: Whether a `memory` or `memory_version` in the response includes…
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -32,7 +32,11 @@ module Anthropic
             def create(memory_store_id, params)
               query_params = [:view]
               header_params = {betas: "anthropic-beta"}
-              parsed, options = Anthropic::Beta::Bedrock::MemoryStores::BedrockMemoryCreateParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Bedrock::MemoryStores::BedrockMemoryCreateParams.dump_request(
+                  params,
+                  :memory_store_id
+                )
               query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true", bedrock: "true"},
@@ -63,9 +67,9 @@ module Anthropic
             #
             # @param memory_store_id [String] Path param: The ID of the memory store that holds the memory (`memstore_...`).
             #
-            # @param view [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryView] Query param: Whether a `memory` or `memory_version` in the response includes its
+            # @param view [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryView] Query param: Whether a `memory` or `memory_version` in the response includes…
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -75,12 +79,15 @@ module Anthropic
             def retrieve(memory_id, params)
               query_params = [:view]
               parsed, options =
-                Anthropic::Beta::Bedrock::MemoryStores::BedrockMemoryRetrieveParams.dump_request(params)
-              query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
+                Anthropic::Beta::Bedrock::MemoryStores::BedrockMemoryRetrieveParams.dump_request(
+                  params,
+                  :memory_id
+                )
               memory_store_id =
                 parsed.delete(:memory_store_id) do
                   raise ArgumentError.new("missing required path argument #{_1}")
                 end
+              query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true", bedrock: "true"},
                 span_name: Anthropic::Internal::Tracing::SpanName::MEMORY_STORES_MEMORIES_RETRIEVE,
@@ -111,15 +118,15 @@ module Anthropic
             #
             # @param memory_store_id [String] Path param: The ID of the memory store that holds the memory (`memstore_...`).
             #
-            # @param view [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryView] Query param: Whether a `memory` or `memory_version` in the response includes its
+            # @param view [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryView] Query param: Whether a `memory` or `memory_version` in the response includes…
             #
-            # @param content [String, nil] Body param: New UTF-8 text content for the memory. Maximum 100 kB (102,400 bytes
+            # @param content [String, nil] Body param: New UTF-8 text content for the memory.
             #
-            # @param path [String, nil] Body param: The new path of the memory, which renames it. Omit it to keep the cu
+            # @param path [String, nil] Body param: The new path of the memory, which renames it.
             #
-            # @param precondition [Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsPrecondition] Body param: The condition that the memory must meet for the update to apply. Omi
+            # @param precondition [Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsPrecondition] Body param: The condition that the memory must meet for the update to apply.
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -129,12 +136,16 @@ module Anthropic
             def update(memory_id, params)
               query_params = [:view]
               header_params = {betas: "anthropic-beta"}
-              parsed, options = Anthropic::Beta::Bedrock::MemoryStores::BedrockMemoryUpdateParams.dump_request(params)
-              query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
+              parsed, options =
+                Anthropic::Beta::Bedrock::MemoryStores::BedrockMemoryUpdateParams.dump_request(
+                  params,
+                  :memory_id
+                )
               memory_store_id =
                 parsed.delete(:memory_store_id) do
                   raise ArgumentError.new("missing required path argument #{_1}")
                 end
+              query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true", bedrock: "true"},
                 span_name: Anthropic::Internal::Tracing::SpanName::MEMORY_STORES_MEMORIES_UPDATE,
@@ -164,17 +175,17 @@ module Anthropic
             #
             # @param memory_store_id [String] Path param: The ID of the memory store to list memories from (`memstore_...`).
             #
-            # @param depth [Integer] Query param: How far below `path_prefix` to list. Defaults to `0`, which lists e
+            # @param depth [Integer] Query param: How far below `path_prefix` to list.
             #
-            # @param limit [Integer] Query param: The maximum number of items to return per page, from 1 to 100. Defa
+            # @param limit [Integer] Query param: The maximum number of items to return per page, from 1 to 100.
             #
-            # @param page [String] Query param: The `next_page` value from a previous response, to get the next pag
+            # @param page [String] Query param: The `next_page` value from a previous response, to get the next…
             #
-            # @param path_prefix [String] Query param: Return only memories whose path starts with this prefix, such as
+            # @param path_prefix [String] Query param: Return only memories whose path starts with this prefix, such as…
             #
-            # @param view [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryView] Query param: Whether each memory in the response includes `content`. Defaults to
+            # @param view [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryView] Query param: Whether each memory in the response includes `content`.
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -183,7 +194,11 @@ module Anthropic
             # @see Anthropic::Models::Beta::Bedrock::MemoryStores::BedrockMemoryListParams
             def list(memory_store_id, params = {})
               query_params = [:depth, :limit, :page, :path_prefix, :view]
-              parsed, options = Anthropic::Beta::Bedrock::MemoryStores::BedrockMemoryListParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Bedrock::MemoryStores::BedrockMemoryListParams.dump_request(
+                  params,
+                  :memory_store_id
+                )
               query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true", bedrock: "true"},
@@ -214,9 +229,9 @@ module Anthropic
             #
             # @param memory_store_id [String] Path param: The ID of the memory store that holds the memory (`memstore_...`).
             #
-            # @param expected_content_sha256 [String] Query param: Delete the memory only if its current `content_sha256` equals this
+            # @param expected_content_sha256 [String] Query param: Delete the memory only if its current `content_sha256` equals this…
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -225,12 +240,16 @@ module Anthropic
             # @see Anthropic::Models::Beta::Bedrock::MemoryStores::BedrockMemoryDeleteParams
             def delete(memory_id, params)
               query_params = [:expected_content_sha256]
-              parsed, options = Anthropic::Beta::Bedrock::MemoryStores::BedrockMemoryDeleteParams.dump_request(params)
-              query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
+              parsed, options =
+                Anthropic::Beta::Bedrock::MemoryStores::BedrockMemoryDeleteParams.dump_request(
+                  params,
+                  :memory_id
+                )
               memory_store_id =
                 parsed.delete(:memory_store_id) do
                   raise ArgumentError.new("missing required path argument #{_1}")
                 end
+              query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true", bedrock: "true"},
                 span_name: Anthropic::Internal::Tracing::SpanName::MEMORY_STORES_MEMORIES_DELETE,

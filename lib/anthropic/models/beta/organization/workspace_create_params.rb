@@ -22,9 +22,7 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaDataResidencyCreateConfig, nil]
           optional :data_residency,
-                   -> {
-                     Anthropic::Beta::Organization::BetaDataResidencyCreateConfig
-                   },
+                   -> { Anthropic::Beta::Organization::BetaDataResidencyCreateConfig },
                    nil?: true
 
           # @!attribute display_color
@@ -52,11 +50,14 @@ module Anthropic
 
           # @!attribute inference_data_privacy
           #   Where the Workspace's retained inference data and transcript copies go, and
-          #   whether Anthropic's human review applies. Requires the `efs-2026-10-01`
-          #   `anthropic-beta` value. When omitted, `safeguards_storage` and
-          #   `transcripts_storage` are `internal` and `human_review` is `enabled`. Cannot be
-          #   null. An Admin API key can't set this field, because it doesn't belong to a user
-          #   or a service account. Use an API key that belongs to one, or an OAuth token.
+          #   whether Anthropic's human review applies. Requires `efs-2026-10-01` in the
+          #   `anthropic-beta` header. The field can't be null. If you omit it, `human_review`
+          #   defaults to `enabled`, and both `safeguards_storage` and `transcripts_storage`
+          #   default to `internal`. With zero data retention, `safeguards_storage` defaults
+          #   to `none` instead. To set this field, use an OAuth token or an API key that
+          #   belongs to a user or a service account. An Admin API key can only set
+          #   `safeguards_storage` to `none`, and only if the organization is on zero data
+          #   retention and the change doesn't detach storage.
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaInferenceDataPrivacyCreateParam, nil]
           optional :inference_data_privacy,
@@ -74,7 +75,7 @@ module Anthropic
           #   ID of a user profile to attach to the Workspace. Every inference request through
           #   the Workspace must then name this user profile; the API rejects a request that
           #   names none or a different one. The user profile can't be replaced or removed
-          #   later; only deleting the user profile clears it.
+          #   later, and it can't be deleted until every Workspace that has it is archived.
           #
           #   @return [String, nil]
           optional :user_profile_id, String, nil?: true
@@ -91,17 +92,17 @@ module Anthropic
           #
           #   @param name [String] Name of the Workspace.
           #
-          #   @param data_residency [Anthropic::Models::Beta::Organization::BetaDataResidencyCreateConfig, nil] Data residency configuration for the workspace. If omitted, defaults to
+          #   @param data_residency [Anthropic::Models::Beta::Organization::BetaDataResidencyCreateConfig, nil] Data residency configuration for the workspace.
           #
           #   @param display_color [String, nil] Hex color code representing the Workspace in the Anthropic Console.
           #
-          #   @param external_key_id [String, nil] ID of the customer-managed encryption key (CMEK) configuration to use for this
+          #   @param external_key_id [String, nil] ID of the customer-managed encryption key (CMEK) configuration to use for this…
           #
-          #   @param inference_data_privacy [Anthropic::Models::Beta::Organization::BetaInferenceDataPrivacyCreateParam, nil] Where the Workspace's retained inference data and transcript copies go, and whet
+          #   @param inference_data_privacy [Anthropic::Models::Beta::Organization::BetaInferenceDataPrivacyCreateParam, nil] Where the Workspace's retained inference data and transcript copies go, and…
           #
-          #   @param tags [Hash{Symbol=>String}, nil] User-defined tags as string key-value pairs. Keys may not begin with `anthropic`
+          #   @param tags [Hash{Symbol=>String}, nil] User-defined tags as string key-value pairs.
           #
-          #   @param user_profile_id [String, nil] ID of a user profile to attach to the Workspace. Every inference request through
+          #   @param user_profile_id [String, nil] ID of a user profile to attach to the Workspace.
           #
           #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
           #

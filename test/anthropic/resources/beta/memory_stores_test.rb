@@ -4,8 +4,7 @@ require_relative "../../test_helper"
 
 class Anthropic::Test::Resources::Beta::MemoryStoresTest < Anthropic::Test::ResourceTest
   def test_create_required_params
-    response =
-      @anthropic.beta.memory_stores.create(name: "x", request_options: {extra_query: {beta: "true"}})
+    response = @anthropic.beta.memory_stores.create(name: "x", request_options: {extra_query: {beta: "true"}})
 
     assert_pattern do
       response => Anthropic::Beta::BetaManagedAgentsMemoryStore

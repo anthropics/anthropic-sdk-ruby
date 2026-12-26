@@ -34,14 +34,16 @@ module Anthropic
           type: :mcp_tool_result
         }
 
-        type content = String | ::Array[Anthropic::Beta::BetaTextBlock]
+        type content =
+          String
+          | ::Array[Anthropic::Models::Beta::beta_mcp_tool_result_content]
 
         module Content
           extend Anthropic::Internal::Type::Union
 
           def self?.variants: -> ::Array[Anthropic::Models::Beta::BetaMCPToolResultBlock::content]
 
-          BetaTextBlockArray: Anthropic::Internal::Type::Converter
+          BetaMCPToolResultContentArray: Anthropic::Internal::Type::Converter
         end
       end
     end

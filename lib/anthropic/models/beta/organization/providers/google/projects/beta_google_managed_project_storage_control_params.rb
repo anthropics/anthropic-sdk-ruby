@@ -16,11 +16,15 @@ module Anthropic
 
                 # Turns the control off and removes every region's bucket.
                 variant :disabled,
-                        -> { Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageDisabledParams }
+                        -> {
+                          Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageDisabledParams
+                        }
 
                 # Turns the control on, or changes its buckets while it is on.
                 variant :enabled,
-                        -> { Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageEnabledParams }
+                        -> {
+                          Anthropic::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageEnabledParams
+                        }
 
                 module Type
                   extend Anthropic::Internal::Type::Enum
@@ -46,7 +50,7 @@ module Anthropic
                 #
                 # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
                 #
-                #   @option args [Hash{Symbol=>Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectBucketReference, nil}] :buckets The bucket to use in each region, keyed by region code, such as `us` or `eu`. An
+                #   @option args [Hash{Symbol=>Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectBucketReference, nil}] :buckets The bucket to use in each region, keyed by region code, such as `us` or `eu`.
                 #
                 # @raise [ArgumentError]
                 # @return [Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageDisabledParams, Anthropic::Models::Beta::Organization::Providers::Google::Projects::BetaGoogleManagedProjectStorageEnabledParams]

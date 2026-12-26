@@ -208,7 +208,11 @@ module Anthropic
         error_code = Anthropic::Internal::Util.dig(body, [:error, :details, :error_code])
         error_class = Anthropic::Errors::ERROR_CLASSES[[status, error_code]]
         error_class ||= Anthropic::Errors::ERROR_CLASSES[[status, nil]]
-        error_class ||= status >= 500 ? Anthropic::Errors::InternalServerError : Anthropic::Errors::APIStatusError
+        error_class ||= if status >= 500
+          Anthropic::Errors::InternalServerError
+        else
+          Anthropic::Errors::APIStatusError
+        end
         error_class.new(**kwargs)
       end
 
@@ -232,16 +236,13 @@ module Anthropic
           Anthropic::Internal::Util.dig(body, [:error, :message]),
           body
         )&.chomp
-        details = Anthropic::Internal::Util.dig(body, [:error, :details]) if text
+        details = text && Anthropic::Internal::Util.dig(body, [:error, :details])
         text ||= JSON.generate(body) unless body.nil? || body == ""
         full_message = text && status < 400 ? text : "#{status} #{text || 'status code (no body)'}"
         items =
           {
             error_code: first_string.call(
-              Anthropic::Internal::Util.dig(
-                body,
-                [:error, :details, :error_code]
-              )
+              Anthropic::Internal::Util.dig(body, [:error, :details, :error_code])
             ),
             request_id: first_string.call(
               headers&.[]("request-id"),

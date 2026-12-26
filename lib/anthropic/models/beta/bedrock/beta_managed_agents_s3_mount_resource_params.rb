@@ -23,7 +23,8 @@ module Anthropic
           #   then fail at every start with `s3_access_denied_error` once it holds a file.
           #
           #   @return [Symbol, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResourceParams::MountAs]
-          required :mount_as, enum: -> { Anthropic::Beta::Bedrock::BetaManagedAgentsS3MountResourceParams::MountAs }
+          required :mount_as,
+                   enum: -> { Anthropic::Beta::Bedrock::BetaManagedAgentsS3MountResourceParams::MountAs }
 
           # @!attribute mount_path
           #   Where the folder is mounted in the sandbox: a path under `/mnt/` of letters,
@@ -79,8 +80,8 @@ module Anthropic
 
           # @!method initialize(mount_as:, mount_path:, region:, s3_uri:, description: nil, instructions: nil, is_output: nil, type: :s3_mount)
           #   An S3 folder to mount into the session's sandbox. It is mounted each time the
-          #   sandbox starts. S3 folders and files must be turned on for your account (ask
-          #   your AWS contact), or the create-session request fails with a 400 error. The
+          #   sandbox starts. If S3 folders and files are not turned on for your account, the
+          #   create-session request fails with a 400 error: ask your AWS contact. The
           #   session's `environment_id` must name an AgentCore Runtime on platform version
           #   V2, or an endpoint of one, and that runtime's image must be able to mount S3
           #   folders (the Claude Managed Agents for Amazon Bedrock guide shows how to build
@@ -92,19 +93,19 @@ module Anthropic
           #   {Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResourceParams} for
           #   more details.
           #
-          #   @param mount_as [Symbol, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResourceParams::MountAs] The mode the folder is mounted in each time the sandbox starts. Required, so no
+          #   @param mount_as [Symbol, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResourceParams::MountAs] The mode the folder is mounted in each time the sandbox starts.
           #
-          #   @param mount_path [String] Where the folder is mounted in the sandbox: a path under `/mnt/` of letters, dig
+          #   @param mount_path [String] Where the folder is mounted in the sandbox: a path under `/mnt/` of letters…
           #
           #   @param region [String] AWS Region of the bucket, such as `us-east-1`.
           #
-          #   @param s3_uri [String] The S3 folder, as `s3://bucket/folder/` with one or more folder names. Up to 102
+          #   @param s3_uri [String] The S3 folder, as `s3://bucket/folder/` with one or more folder names.
           #
           #   @param description [String, nil] What the folder holds. Given to the model as context. Up to 1024 characters.
           #
-          #   @param instructions [String, nil] How the agent should use the folder. Given to the model as context. Up to 4096 c
+          #   @param instructions [String, nil] How the agent should use the folder. Given to the model as context.
           #
-          #   @param is_output [Boolean, nil] Whether the agent writes finished work here. If true, the model is told to put f
+          #   @param is_output [Boolean, nil] Whether the agent writes finished work here.
           #
           #   @param type [Symbol, :s3_mount]
 

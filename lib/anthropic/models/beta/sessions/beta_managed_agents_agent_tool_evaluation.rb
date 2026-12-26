@@ -13,7 +13,8 @@ module Anthropic
           discriminator :type
 
           # The resolved permission_policy was always_allow; accompanies evaluated_permission "allow".
-          variant :always_allow, -> { Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAllow }
+          variant :always_allow,
+                  -> { Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAllow }
 
           # The resolved permission_policy was always_ask; accompanies evaluated_permission "ask".
           variant :always_ask, -> { Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAsk }

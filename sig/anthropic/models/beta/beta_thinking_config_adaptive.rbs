@@ -29,7 +29,7 @@ module Anthropic
           display_: Anthropic::Models::Beta::BetaThinkingConfigAdaptive::display_?
         }
 
-        type display_ = :summarized | :omitted | :updates
+        type display_ = :summarized | :omitted | :updates | :titles
 
         module Display
           extend Anthropic::Internal::Type::Enum
@@ -37,6 +37,7 @@ module Anthropic
           SUMMARIZED: :summarized
           OMITTED: :omitted
           UPDATES: :updates
+          TITLES: :titles
 
           def self?.values: -> ::Array[Anthropic::Models::Beta::BetaThinkingConfigAdaptive::display_]
         end

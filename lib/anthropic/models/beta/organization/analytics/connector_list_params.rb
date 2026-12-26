@@ -61,7 +61,9 @@ module Anthropic
             #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsConnectorGroupBy>, nil]
             optional :group_by,
                      -> {
-                       Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaAnalyticsConnectorGroupBy]
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Organization::BetaAnalyticsConnectorGroupBy
+                       ]
                      },
                      nil?: true
 
@@ -81,9 +83,13 @@ module Anthropic
             optional :order, enum: -> { Anthropic::Beta::Organization::BetaAnalyticsOrder }, nil?: true
 
             # @!attribute order_by
-            #   Sort field. Restricted to the endpoint's sort column plus its rankable metrics
-            #   (metrics default to descending; a few metrics rank in date-range mode only, per
-            #   the endpoint's documented orderable set).
+            #   Sort field. Supported on this endpoint: `connector_name`, `distinct_user_count`,
+            #   `read_call_count`, `unclassified_call_count`, `write_call_count`. An unsupported
+            #   value returns 400. The default is `connector_name`. Sending it, or `order`
+            #   without `order_by`, returns 400 if the request also has `group_by[]` or a filter
+            #   on `product`, `rbac_group_id`, or `user_id`. `read_call_count`,
+            #   `write_call_count`, and `unclassified_call_count` return 400 when the requested
+            #   dates include a day before 2026-05-29.
             #
             #   @return [String, nil]
             optional :order_by, String, nil?: true
@@ -99,9 +105,9 @@ module Anthropic
             #   mode: one row per entity aggregated over the whole range — addable counters are
             #   summed across days, and a distinct count is never summed where summing could
             #   double-count (a field's range value is recomputed exactly over the window,
-            #   approximate via HLL with typical error under 2%, null, or — for the
-            #   creation-event counts, whose per-day values cannot overlap — a per-day sum that
-            #   is itself exact; each field's own description says which). Use either `date` or
+            #   approximate with typical error under 2%, null, or — for the creation-event
+            #   counts, whose per-day values cannot overlap — a per-day sum that is itself
+            #   exact; each field's own description says which). Use either `date` or
             #   `starting_date`, not both. Data is typically available with a 1-day lag (varies
             #   by query; the error for a too-recent date names the latest available day) and
             #   may be revised by a few percent over the following days. No earlier than
@@ -115,23 +121,23 @@ module Anthropic
             #   {Anthropic::Models::Beta::Organization::Analytics::ConnectorListParams} for more
             #   details.
             #
-            #   @param date [Date, nil] UTC date in YYYY-MM-DD format. The day to get connector usage for. Data is typic
+            #   @param date [Date, nil] UTC date in YYYY-MM-DD format. The day to get connector usage for.
             #
-            #   @param ending_date [Date, nil] UTC date in YYYY-MM-DD format. End of the date range (exclusive); only valid wit
+            #   @param ending_date [Date, nil] UTC date in YYYY-MM-DD format.
             #
-            #   @param filter [Array<String>, nil] Filters as `dimension:value`, e.g. `filter[]=rbac_group_id:{id}`. Repeat the par
+            #   @param filter [Array<String>, nil] Filters as `dimension:value`, e.g. `filter[]=rbac_group_id:{id}`.
             #
-            #   @param group_by [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsConnectorGroupBy>, nil] Dimensions to break results out by (e.g. `group_by[]=user_id`). Supported on thi
+            #   @param group_by [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsConnectorGroupBy>, nil] Dimensions to break results out by (e.g. `group_by[]=user_id`).
             #
             #   @param limit [Integer, nil] Number of results per page (1-1000, default 100).
             #
-            #   @param order [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsOrder, nil] Sort direction: `asc` or `desc`. Defaults to `asc` for the endpoint's sort colum
+            #   @param order [Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsOrder, nil] Sort direction: `asc` or `desc`.
             #
-            #   @param order_by [String, nil] Sort field. Restricted to the endpoint's sort column plus its rankable metrics (
+            #   @param order_by [String, nil] Sort field.
             #
             #   @param page [String, nil] Opaque cursor from a previous response's `next_page` field.
             #
-            #   @param starting_date [Date, nil] UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup
+            #   @param starting_date [Date, nil] UTC date in YYYY-MM-DD format. Start of a date range (inclusive).
             #
             #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
           end

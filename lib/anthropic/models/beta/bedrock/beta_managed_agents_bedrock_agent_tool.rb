@@ -18,7 +18,8 @@ module Anthropic
           variant :custom, -> { Anthropic::Beta::BetaManagedAgentsCustomTool }
 
           # The memory toolset of an agent, with every default filled in.
-          variant :memory_toolset_20261030, -> { Anthropic::Beta::Bedrock::BetaManagedAgentsMemoryToolset20261030 }
+          variant :memory_toolset_20261030,
+                  -> { Anthropic::Beta::Bedrock::BetaManagedAgentsMemoryToolset20261030 }
 
           module Type
             extend Anthropic::Internal::Type::Enum
@@ -38,6 +39,10 @@ module Anthropic
           # Creates a new instance of the variant class whose `type` matches the given
           # value, passing the remaining arguments to its constructor.
           #
+          # Some parameter documentations has been truncated, see
+          # {Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockAgentTool} for more
+          # details.
+          #
           # @param type [Symbol, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockAgentTool::Type, String]
           #
           # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
@@ -53,6 +58,8 @@ module Anthropic
           #   @option args [Anthropic::Models::Beta::BetaManagedAgentsCustomToolInputSchema] :input_schema JSON Schema for custom tool input parameters.
           #
           #   @option args [String] :name
+          #
+          #   @option args [Anthropic::Models::Beta::BetaManagedAgentsAlwaysAllowPolicy, Anthropic::Models::Beta::BetaManagedAgentsAlwaysAskPolicy, Anthropic::Models::Beta::BetaManagedAgentsAutoPolicy] :permission_policy Permission policy for this tool.
           #
           # @raise [ArgumentError]
           # @return [Anthropic::Models::Beta::BetaManagedAgentsAgentToolset20260401, Anthropic::Models::Beta::BetaManagedAgentsMCPToolset, Anthropic::Models::Beta::BetaManagedAgentsCustomTool, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsMemoryToolset20261030]

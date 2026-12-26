@@ -30,7 +30,11 @@ module Anthropic
             #
             #   @return [Array<Symbol, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockDeltaType>, nil]
             optional :event_deltas,
-                     -> { Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockDeltaType] }
+                     -> {
+                       Anthropic::Internal::Type::ArrayOf[
+                         enum: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockDeltaType
+                       ]
+                     }
 
             # @!attribute betas
             #   This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
@@ -46,9 +50,9 @@ module Anthropic
             #
             #   @param session_id [String] Session ID to stream events from.
             #
-            #   @param event_deltas [Array<Symbol, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockDeltaType>] When set, this connection also receives streaming deltas (`event_start`,
+            #   @param event_deltas [Array<Symbol, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockDeltaType>] When set, this connection also receives streaming deltas (`event_start`…
             #
-            #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+            #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
             #
             #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
           end

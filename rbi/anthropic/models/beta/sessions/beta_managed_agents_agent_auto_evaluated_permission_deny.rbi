@@ -25,8 +25,8 @@ module Anthropic
 
           # The server judged the invocation high-risk, or reached no judgement and did not
           # hold it for client approval (for example, because the organization is out of
-          # credits or has reached a spend limit); it does not execute and a synthetic error
-          # tool result is appended.
+          # credits or has reached a spend limit): it is not executed, and an error tool
+          # result is appended in its place.
           sig do
             params(reason_code: String, type: Symbol).returns(T.attached_class)
           end

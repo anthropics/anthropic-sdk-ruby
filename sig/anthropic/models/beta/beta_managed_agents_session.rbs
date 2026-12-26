@@ -8,6 +8,7 @@ module Anthropic
           id: String,
           agent: Anthropic::Beta::BetaManagedAgentsSessionAgent,
           archived_at: Time?,
+          async_tools: Anthropic::Models::Beta::beta_managed_agents_session_async_tools,
           budget: Anthropic::Beta::BetaManagedAgentsBudgetLimit?,
           created_at: Time,
           environment_id: String,
@@ -30,6 +31,8 @@ module Anthropic
         attr_accessor agent: Anthropic::Beta::BetaManagedAgentsSessionAgent
 
         attr_accessor archived_at: Time?
+
+        attr_accessor async_tools: Anthropic::Models::Beta::beta_managed_agents_session_async_tools
 
         attr_accessor budget: Anthropic::Beta::BetaManagedAgentsBudgetLimit?
 
@@ -63,6 +66,7 @@ module Anthropic
           id: String,
           agent: Anthropic::Beta::BetaManagedAgentsSessionAgent,
           archived_at: Time?,
+          async_tools: Anthropic::Models::Beta::beta_managed_agents_session_async_tools,
           budget: Anthropic::Beta::BetaManagedAgentsBudgetLimit?,
           created_at: Time,
           environment_id: String,
@@ -83,6 +87,7 @@ module Anthropic
           id: String,
           agent: Anthropic::Beta::BetaManagedAgentsSessionAgent,
           archived_at: Time?,
+          async_tools: Anthropic::Models::Beta::beta_managed_agents_session_async_tools,
           budget: Anthropic::Beta::BetaManagedAgentsBudgetLimit?,
           created_at: Time,
           environment_id: String,

@@ -36,7 +36,7 @@ module Anthropic
         #
         #   @param scroll_direction [Symbol, Anthropic::Models::Beta::BetaBrowserScrollDirection]
         #
-        #   @param target [Anthropic::Models::Beta::BetaBrowserCoordinateTarget] A point in the browser viewport, in viewport pixels (the same frame as a
+        #   @param target [Anthropic::Models::Beta::BetaBrowserCoordinateTarget] A point in the browser viewport, in viewport pixels (the same frame as a…
         #
         #   @param scroll_amount [Integer, nil] Scroll-wheel notches (1–10). Default 3.
         #

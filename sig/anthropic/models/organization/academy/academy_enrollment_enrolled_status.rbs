@@ -1,0 +1,19 @@
+module Anthropic
+  module Models
+    module Organization
+      class AcademyEnrollmentEnrolledStatus = Academy::AcademyEnrollmentEnrolledStatus
+
+      module Academy
+        type academy_enrollment_enrolled_status = { type: :enrolled }
+
+        class AcademyEnrollmentEnrolledStatus < Anthropic::Internal::Type::BaseModel
+          attr_accessor type: :enrolled
+
+          def initialize: (?type: :enrolled) -> void
+
+          def to_hash: -> { type: :enrolled }
+        end
+      end
+    end
+  end
+end

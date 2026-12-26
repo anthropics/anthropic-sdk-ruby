@@ -26,9 +26,9 @@ module Anthropic
         #   {Anthropic::Models::Organization::AnalyticsSkillChatCoworkUnifiedMetrics} for
         #   more details.
         #
-        #   @param chat [Anthropic::Models::Organization::AnalyticsSkillChatCoworkUnifiedChatMetrics] A skill's use in chat conversations recorded while members had
+        #   @param chat [Anthropic::Models::Organization::AnalyticsSkillChatCoworkUnifiedChatMetrics] A skill's use in chat conversations recorded while members had Chat and Cowork…
         #
-        #   @param sessions [Anthropic::Models::Organization::AnalyticsSkillChatCoworkUnifiedSessionsMetrics] A skill's use in Cowork sessions recorded while members had Chat
+        #   @param sessions [Anthropic::Models::Organization::AnalyticsSkillChatCoworkUnifiedSessionsMetrics] A skill's use in Cowork sessions recorded while members had Chat and Cowork…
       end
     end
   end

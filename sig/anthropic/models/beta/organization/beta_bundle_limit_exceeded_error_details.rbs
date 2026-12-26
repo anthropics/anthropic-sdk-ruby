@@ -1,0 +1,18 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_bundle_limit_exceeded_error_details =
+          { error_code: :bundle_limit_exceeded }
+
+        class BetaBundleLimitExceededErrorDetails < Anthropic::Internal::Type::BaseModel
+          attr_accessor error_code: :bundle_limit_exceeded
+
+          def initialize: (?error_code: :bundle_limit_exceeded) -> void
+
+          def to_hash: -> { error_code: :bundle_limit_exceeded }
+        end
+      end
+    end
+  end
+end

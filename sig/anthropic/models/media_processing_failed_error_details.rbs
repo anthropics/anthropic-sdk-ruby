@@ -1,0 +1,22 @@
+module Anthropic
+  module Models
+    type media_processing_failed_error_details =
+      { error_code: :media_processing_failed, paths: ::Array[String] }
+
+    class MediaProcessingFailedErrorDetails < Anthropic::Internal::Type::BaseModel
+      attr_accessor error_code: :media_processing_failed
+
+      attr_accessor paths: ::Array[String]
+
+      def initialize: (
+        paths: ::Array[String],
+        ?error_code: :media_processing_failed
+      ) -> void
+
+      def to_hash: -> {
+        error_code: :media_processing_failed,
+        paths: ::Array[String]
+      }
+    end
+  end
+end

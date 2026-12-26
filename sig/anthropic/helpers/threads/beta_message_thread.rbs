@@ -34,6 +34,8 @@ module Anthropic
           *message messages,
           **top params
         ) -> Anthropic::Helpers::Streaming::MessageStream
+
+        def inspect: -> String
       end
     end
   end

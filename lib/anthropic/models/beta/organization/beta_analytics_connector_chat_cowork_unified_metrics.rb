@@ -10,7 +10,8 @@ module Anthropic
           #   Cowork unified turned on.
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaAnalyticsConnectorChatCoworkUnifiedChatMetrics]
-          required :chat, -> { Anthropic::Beta::Organization::BetaAnalyticsConnectorChatCoworkUnifiedChatMetrics }
+          required :chat,
+                   -> { Anthropic::Beta::Organization::BetaAnalyticsConnectorChatCoworkUnifiedChatMetrics }
 
           # @!attribute sessions
           #   A connector's use in Cowork sessions recorded while members had Chat and Cowork
@@ -18,7 +19,9 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaAnalyticsConnectorChatCoworkUnifiedSessionsMetrics]
           required :sessions,
-                   -> { Anthropic::Beta::Organization::BetaAnalyticsConnectorChatCoworkUnifiedSessionsMetrics }
+                   -> {
+                     Anthropic::Beta::Organization::BetaAnalyticsConnectorChatCoworkUnifiedSessionsMetrics
+                   }
 
           # @!method initialize(chat:, sessions:)
           #   A connector's use in Chat and Cowork unified on one day: `chat` holds its use in
@@ -28,9 +31,9 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaAnalyticsConnectorChatCoworkUnifiedMetrics}
           #   for more details.
           #
-          #   @param chat [Anthropic::Models::Beta::Organization::BetaAnalyticsConnectorChatCoworkUnifiedChatMetrics] A connector's use in chat conversations recorded while members had
+          #   @param chat [Anthropic::Models::Beta::Organization::BetaAnalyticsConnectorChatCoworkUnifiedChatMetrics] A connector's use in chat conversations recorded while members had Chat and…
           #
-          #   @param sessions [Anthropic::Models::Beta::Organization::BetaAnalyticsConnectorChatCoworkUnifiedSessionsMetrics] A connector's use in Cowork sessions recorded while members had
+          #   @param sessions [Anthropic::Models::Beta::Organization::BetaAnalyticsConnectorChatCoworkUnifiedSessionsMetrics] A connector's use in Cowork sessions recorded while members had Chat and Cowork…
         end
       end
     end

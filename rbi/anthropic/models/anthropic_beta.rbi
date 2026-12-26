@@ -210,45 +210,9 @@ module Anthropic
           :"experimental-claude-tag-2026-10-21",
           Anthropic::AnthropicBeta::TaggedSymbol
         )
-      MESSAGE_BATCHES_2024_09_24 =
+      ADMIN_IP_ALLOWLIST_2026_10_22 =
         T.let(
-          :"message-batches-2024-09-24",
-          Anthropic::AnthropicBeta::TaggedSymbol
-        )
-      PROMPT_CACHING_2024_07_31 =
-        T.let(
-          :"prompt-caching-2024-07-31",
-          Anthropic::AnthropicBeta::TaggedSymbol
-        )
-      PDFS_2024_09_25 =
-        T.let(:"pdfs-2024-09-25", Anthropic::AnthropicBeta::TaggedSymbol)
-      TOKEN_COUNTING_2024_11_01 =
-        T.let(
-          :"token-counting-2024-11-01",
-          Anthropic::AnthropicBeta::TaggedSymbol
-        )
-      TOKEN_EFFICIENT_TOOLS_2025_02_19 =
-        T.let(
-          :"token-efficient-tools-2025-02-19",
-          Anthropic::AnthropicBeta::TaggedSymbol
-        )
-      FILES_API_2025_04_14 =
-        T.let(:"files-api-2025-04-14", Anthropic::AnthropicBeta::TaggedSymbol)
-      EXTENDED_CACHE_TTL_2025_04_11 =
-        T.let(
-          :"extended-cache-ttl-2025-04-11",
-          Anthropic::AnthropicBeta::TaggedSymbol
-        )
-      SKILLS_2025_10_02 =
-        T.let(:"skills-2025-10-02", Anthropic::AnthropicBeta::TaggedSymbol)
-      CACHE_DIAGNOSIS_2026_04_07 =
-        T.let(
-          :"cache-diagnosis-2026-04-07",
-          Anthropic::AnthropicBeta::TaggedSymbol
-        )
-      CE_USER_MANAGEMENT_2026_07_13 =
-        T.let(
-          :"ce-user-management-2026-07-13",
+          :"admin-ip-allowlist-2026-10-22",
           Anthropic::AnthropicBeta::TaggedSymbol
         )
       CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06 =
@@ -256,11 +220,35 @@ module Anthropic
           :"ce-claude-code-managed-settings-2026-10-06",
           Anthropic::AnthropicBeta::TaggedSymbol
         )
+      CE_CONNECTORS_2026_09_16 =
+        T.let(
+          :"ce-connectors-2026-09-16",
+          Anthropic::AnthropicBeta::TaggedSymbol
+        )
+      CE_PROJECT_TAGS_2026_10_09 =
+        T.let(
+          :"ce-project-tags-2026-10-09",
+          Anthropic::AnthropicBeta::TaggedSymbol
+        )
       EFS_2026_10_01 =
         T.let(:"efs-2026-10-01", Anthropic::AnthropicBeta::TaggedSymbol)
       GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01 =
         T.let(
           :"google-managed-data-controls-2026-09-01",
+          Anthropic::AnthropicBeta::TaggedSymbol
+        )
+      MCP_CLIENT_2026_11_21 =
+        T.let(:"mcp-client-2026-11-21", Anthropic::AnthropicBeta::TaggedSymbol)
+      PLATFORM_EFS_ATTESTATION_2026_11_05 =
+        T.let(
+          :"platform-efs-attestation-2026-11-05",
+          Anthropic::AnthropicBeta::TaggedSymbol
+        )
+      RESUMPTION_2026_10_08 =
+        T.let(:"resumption-2026-10-08", Anthropic::AnthropicBeta::TaggedSymbol)
+      THINKING_DISPLAY_TITLES_2026_12_01 =
+        T.let(
+          :"thinking-display-titles-2026-12-01",
           Anthropic::AnthropicBeta::TaggedSymbol
         )
       USER_PROFILES_BILLING_2026_10_01 =

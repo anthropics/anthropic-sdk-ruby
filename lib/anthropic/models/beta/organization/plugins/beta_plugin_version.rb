@@ -39,9 +39,7 @@ module Anthropic
             #   Who uploaded this version; null when not recorded.
             #
             #   @return [Anthropic::Models::Beta::Organization::BetaPluginUserActor, Anthropic::Models::Beta::Organization::BetaPluginAPIActor, nil]
-            required :created_by,
-                     union: -> { Anthropic::Beta::Organization::Plugins::BetaPluginVersion::CreatedBy },
-                     nil?: true
+            required :created_by, union: -> { Anthropic::Beta::Organization::BetaPluginActor }, nil?: true
 
             # @!attribute description
             #   The manifest's description; null when it declares none. The value can be longer
@@ -82,12 +80,8 @@ module Anthropic
             #   How far the version reaches: `remote`, `privileged`, `contained`, or `null`, as
             #   defined on the Plugin's `reach`.
             #
-            #   @return [Symbol, Anthropic::Models::Beta::Organization::Plugins::BetaPluginVersion::Reach, nil]
-            required :reach,
-                     enum: -> {
-                       Anthropic::Beta::Organization::Plugins::BetaPluginVersion::Reach
-                     },
-                     nil?: true
+            #   @return [Symbol, Anthropic::Models::Beta::Organization::BetaPluginReach, nil]
+            required :reach, enum: -> { Anthropic::Beta::Organization::BetaPluginReach }, nil?: true
 
             # @!attribute release_notes
             #   As supplied with the upload; null when none were supplied.
@@ -116,90 +110,19 @@ module Anthropic
             #
             #   @param created_by [Anthropic::Models::Beta::Organization::BetaPluginUserActor, Anthropic::Models::Beta::Organization::BetaPluginAPIActor, nil] Who uploaded this version; null when not recorded.
             #
-            #   @param description [String, nil] The manifest's description; null when it declares none. The value can be longer
+            #   @param description [String, nil] The manifest's description; null when it declares none.
             #
             #   @param display_name [String, nil] The manifest's display name; null when it declares none.
             #
-            #   @param manifest_version [String, nil] The manifest's `version`, normalized for display: one leading `v` or `V` is drop
+            #   @param manifest_version [String, nil] The manifest's `version`, normalized for display: one leading `v` or `V` is…
             #
             #   @param plugin_id [String] The Plugin's ID.
             #
-            #   @param reach [Symbol, Anthropic::Models::Beta::Organization::Plugins::BetaPluginVersion::Reach, nil] How far the version reaches: `remote`, `privileged`, `contained`, or `null`, as
+            #   @param reach [Symbol, Anthropic::Models::Beta::Organization::BetaPluginReach, nil] How far the version reaches: `remote`, `privileged`, `contained`, or `null`, as…
             #
             #   @param release_notes [String, nil] As supplied with the upload; null when none were supplied.
             #
             #   @param type [Symbol, :plugin_version] Always `plugin_version`.
-
-            # Who uploaded this version; null when not recorded.
-            #
-            # @see Anthropic::Models::Beta::Organization::Plugins::BetaPluginVersion#created_by
-            module CreatedBy
-              extend Anthropic::Internal::Type::Union
-
-              discriminator :type
-
-              variant :user_actor, -> { Anthropic::Beta::Organization::BetaPluginUserActor }
-
-              variant :api_actor, -> { Anthropic::Beta::Organization::BetaPluginAPIActor }
-
-              module Type
-                extend Anthropic::Internal::Type::Enum
-
-                USER_ACTOR = :user_actor
-                API_ACTOR = :api_actor
-
-                # @!method self.values
-                #   @return [Array<Symbol>]
-              end
-
-              # @!method self.variants
-              #   @return [Array(Anthropic::Models::Beta::Organization::BetaPluginUserActor, Anthropic::Models::Beta::Organization::BetaPluginAPIActor)]
-
-              # Creates a new instance of the variant class whose `type` matches the given
-              # value, passing the remaining arguments to its constructor.
-              #
-              # Some parameter documentations has been truncated, see
-              # {Anthropic::Models::Beta::Organization::Plugins::BetaPluginVersion::CreatedBy}
-              # for more details.
-              #
-              # @param type [Symbol, Anthropic::Models::Beta::Organization::Plugins::BetaPluginVersion::CreatedBy::Type, String]
-              #
-              # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
-              #
-              #   @option args [String, nil] :email_address The member's email address; may be null, for example when they are no longer a m
-              #
-              #   @option args [String] :user_id The member's User ID.
-              #
-              #   @option args [String] :api_key_id The key's ID.
-              #
-              # @raise [ArgumentError]
-              # @return [Anthropic::Models::Beta::Organization::BetaPluginUserActor, Anthropic::Models::Beta::Organization::BetaPluginAPIActor]
-              def self.new(type:, **args)
-                case type.to_sym
-                when :user_actor
-                  Anthropic::Beta::Organization::BetaPluginUserActor.new(**args)
-                when :api_actor
-                  Anthropic::Beta::Organization::BetaPluginAPIActor.new(**args)
-                else
-                  raise ArgumentError, "unknown type: #{type}"
-                end
-              end
-            end
-
-            # How far the version reaches: `remote`, `privileged`, `contained`, or `null`, as
-            # defined on the Plugin's `reach`.
-            #
-            # @see Anthropic::Models::Beta::Organization::Plugins::BetaPluginVersion#reach
-            module Reach
-              extend Anthropic::Internal::Type::Enum
-
-              CONTAINED = :contained
-              PRIVILEGED = :privileged
-              REMOTE = :remote
-
-              # @!method self.values
-              #   @return [Array<Symbol>]
-            end
           end
         end
       end

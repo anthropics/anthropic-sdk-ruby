@@ -17,7 +17,8 @@ module Anthropic
           #   failed or timed out; see `error`.
           #
           #   @return [Symbol, Anthropic::Models::Beta::Organization::ExternalKeyValidateResponse::Status]
-          required :status, enum: -> { Anthropic::Models::Beta::Organization::ExternalKeyValidateResponse::Status }
+          required :status,
+                   enum: -> { Anthropic::Models::Beta::Organization::ExternalKeyValidateResponse::Status }
 
           # @!attribute type
           #
@@ -36,7 +37,7 @@ module Anthropic
           #
           #   @param error [String, nil] Error message when status is `failure`. Null otherwise.
           #
-          #   @param status [Symbol, Anthropic::Models::Beta::Organization::ExternalKeyValidateResponse::Status] `success` — encrypt/decrypt roundtrip succeeded. `failure` — the roundtrip faile
+          #   @param status [Symbol, Anthropic::Models::Beta::Organization::ExternalKeyValidateResponse::Status] `success` — encrypt/decrypt roundtrip succeeded.
           #
           #   @param type [Symbol, :external_key_validation]
 

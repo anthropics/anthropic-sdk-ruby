@@ -1,0 +1,48 @@
+module Anthropic
+  module Models
+    module Organization
+      type telemetry_destination_disabled_reason =
+        Anthropic::Organization::TelemetryDestinationDisabledReasonCaller
+        | Anthropic::Organization::TelemetryDestinationDisabledReasonSustainedFailure
+        | Anthropic::Organization::TelemetryDestinationDisabledReasonInvalidAddress
+        | Anthropic::Organization::TelemetryDestinationDisabledReasonRedirect
+
+      module TelemetryDestinationDisabledReason
+        extend Anthropic::Internal::Type::Union
+
+        type type_ = :caller | :sustained_failure | :invalid_address | :redirect
+
+        module Type
+          extend Anthropic::Internal::Type::Enum
+
+          CALLER: :caller
+          SUSTAINED_FAILURE: :sustained_failure
+          INVALID_ADDRESS: :invalid_address
+          REDIRECT: :redirect
+
+          def self?.values: -> ::Array[Anthropic::Models::Organization::TelemetryDestinationDisabledReason::type_]
+        end
+
+        def self?.variants: -> ::Array[Anthropic::Models::Organization::telemetry_destination_disabled_reason]
+
+        def self.new:
+          (
+            type: :caller | "caller"
+          ) -> Anthropic::Organization::TelemetryDestinationDisabledReasonCaller
+          | (
+            type: :sustained_failure | "sustained_failure"
+          ) -> Anthropic::Organization::TelemetryDestinationDisabledReasonSustainedFailure
+          | (
+            type: :invalid_address | "invalid_address"
+          ) -> Anthropic::Organization::TelemetryDestinationDisabledReasonInvalidAddress
+          | (
+            type: :redirect | "redirect"
+          ) -> Anthropic::Organization::TelemetryDestinationDisabledReasonRedirect
+          | (
+            type: Anthropic::Models::Organization::TelemetryDestinationDisabledReason::type_
+            | String
+          ) -> Anthropic::Models::Organization::telemetry_destination_disabled_reason
+      end
+    end
+  end
+end

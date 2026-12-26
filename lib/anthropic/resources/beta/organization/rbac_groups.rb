@@ -84,7 +84,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::RBACGroupUpdateParams
           def update(rbac_group_id, params = {})
-            parsed, options = Anthropic::Beta::Organization::RBACGroupUpdateParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::RBACGroupUpdateParams.dump_request(params, :rbac_group_id)
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_RBAC_GROUPS_UPDATE,

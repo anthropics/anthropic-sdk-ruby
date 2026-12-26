@@ -33,28 +33,28 @@ module Anthropic
           sig { returns(Integer) }
           attr_accessor :dispatch_turn_count
 
-          # Number of distinct connectors used in Cowork sessions. Approximate (HLL, typical
+          # Number of distinct connectors used in Cowork sessions. Approximate (typical
           # error <2%) in date-range mode. Null on aggregated rows where a distinct count
           # cannot be computed.
           sig { returns(T.nilable(Integer)) }
           attr_accessor :distinct_connectors_used_count
 
           # Number of distinct plugins used in Cowork sessions. Null while Cowork plugin-use
-          # metrics are not enabled for this organization. Approximate (HLL, typical error
-          # <2%) in date-range mode. Null on aggregated rows where a distinct count cannot
-          # be computed.
+          # metrics are not enabled for this organization. Approximate (typical error <2%)
+          # in date-range mode. Null on aggregated rows where a distinct count cannot be
+          # computed.
           sig { returns(T.nilable(Integer)) }
           attr_accessor :distinct_plugins_used_count
 
-          # Number of distinct Cowork sessions. Approximate (HLL, typical error <2%) in
+          # Number of distinct Cowork sessions. Approximate (typical error <2%) in
           # date-range mode. Null on aggregated rows where a distinct count cannot be
           # computed.
           sig { returns(T.nilable(Integer)) }
           attr_accessor :distinct_session_count
 
-          # Number of distinct skills used in Cowork sessions. Approximate (HLL, typical
-          # error <2%) in date-range mode. Null on aggregated rows where a distinct count
-          # cannot be computed.
+          # Number of distinct skills used in Cowork sessions. Approximate (typical error
+          # <2%) in date-range mode. Null on aggregated rows where a distinct count cannot
+          # be computed.
           sig { returns(T.nilable(Integer)) }
           attr_accessor :distinct_skills_used_count
 
@@ -90,7 +90,7 @@ module Anthropic
 
           # Number of distinct Cowork sessions with at least one successful file-edit tool
           # call. Null while the file-edit metrics are not enabled for this organization.
-          # Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows
+          # Approximate (typical error <2%) in date-range mode. Null on aggregated rows
           # where a distinct count cannot be computed.
           sig { returns(T.nilable(Integer)) }
           attr_accessor :sessions_with_file_edits_count
@@ -139,22 +139,22 @@ module Anthropic
             connectors_used_count:,
             # Number of Dispatch (background agent) turns completed
             dispatch_turn_count:,
-            # Number of distinct connectors used in Cowork sessions. Approximate (HLL, typical
+            # Number of distinct connectors used in Cowork sessions. Approximate (typical
             # error <2%) in date-range mode. Null on aggregated rows where a distinct count
             # cannot be computed.
             distinct_connectors_used_count:,
             # Number of distinct plugins used in Cowork sessions. Null while Cowork plugin-use
-            # metrics are not enabled for this organization. Approximate (HLL, typical error
-            # <2%) in date-range mode. Null on aggregated rows where a distinct count cannot
-            # be computed.
+            # metrics are not enabled for this organization. Approximate (typical error <2%)
+            # in date-range mode. Null on aggregated rows where a distinct count cannot be
+            # computed.
             distinct_plugins_used_count:,
-            # Number of distinct Cowork sessions. Approximate (HLL, typical error <2%) in
+            # Number of distinct Cowork sessions. Approximate (typical error <2%) in
             # date-range mode. Null on aggregated rows where a distinct count cannot be
             # computed.
             distinct_session_count:,
-            # Number of distinct skills used in Cowork sessions. Approximate (HLL, typical
-            # error <2%) in date-range mode. Null on aggregated rows where a distinct count
-            # cannot be computed.
+            # Number of distinct skills used in Cowork sessions. Approximate (typical error
+            # <2%) in date-range mode. Null on aggregated rows where a distinct count cannot
+            # be computed.
             distinct_skills_used_count:,
             # Number of successful Edit tool calls in Cowork sessions. Null while the
             # file-edit metrics are not enabled for this organization.
@@ -176,7 +176,7 @@ module Anthropic
             plugins_used_count:,
             # Number of distinct Cowork sessions with at least one successful file-edit tool
             # call. Null while the file-edit metrics are not enabled for this organization.
-            # Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows
+            # Approximate (typical error <2%) in date-range mode. Null on aggregated rows
             # where a distinct count cannot be computed.
             sessions_with_file_edits_count:,
             # Total number of skill invocations in Cowork sessions

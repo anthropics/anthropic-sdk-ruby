@@ -1,0 +1,26 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_ip_allowlist_too_many_ranges_error_details =
+          { error_code: :ip_allowlist_too_many_ranges, max_ranges: Integer }
+
+        class BetaIPAllowlistTooManyRangesErrorDetails < Anthropic::Internal::Type::BaseModel
+          attr_accessor error_code: :ip_allowlist_too_many_ranges
+
+          attr_accessor max_ranges: Integer
+
+          def initialize: (
+            max_ranges: Integer,
+            ?error_code: :ip_allowlist_too_many_ranges
+          ) -> void
+
+          def to_hash: -> {
+            error_code: :ip_allowlist_too_many_ranges,
+            max_ranges: Integer
+          }
+        end
+      end
+    end
+  end
+end

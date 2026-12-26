@@ -32,7 +32,7 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Organization::ServiceAccountCreateParams} for more details.
         #
-        #   @param name [String] Slug identifier (lowercase, digits, hyphens). Unique within the organization; a
+        #   @param name [String] Slug identifier (lowercase, digits, hyphens).
         #
         #   @param description [String, nil] Optional free-text description.
         #

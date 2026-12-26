@@ -1,0 +1,13 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        class BetaDomainLimitExceededError < Anthropic::Errors::BadRequestError
+          def error_code: -> :domain_limit_exceeded
+
+          def details: -> Anthropic::Beta::Organization::BetaDomainLimitExceededErrorDetails
+        end
+      end
+    end
+  end
+end

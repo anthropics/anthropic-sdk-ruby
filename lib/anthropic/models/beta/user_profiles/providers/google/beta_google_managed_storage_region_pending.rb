@@ -25,7 +25,11 @@ module Anthropic
               #
               #   @return [Array<Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageFailedCheck>]
               required :failed_checks,
-                       -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageFailedCheck] }
+                       -> {
+                         Anthropic::Internal::Type::ArrayOf[
+                           Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageFailedCheck
+                         ]
+                       }
 
               # @!attribute type
               #
@@ -39,9 +43,9 @@ module Anthropic
               #   {Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionPending}
               #   for more details.
               #
-              #   @param effective_bucket [Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedBucketReference, nil] The bucket that the region applies now. While a replacement bucket is `pending`
+              #   @param effective_bucket [Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedBucketReference, nil] The bucket that the region applies now.
               #
-              #   @param failed_checks [Array<Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageFailedCheck>] The checks that the latest reported verification attempt failed. Empty when none
+              #   @param failed_checks [Array<Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageFailedCheck>] The checks that the latest reported verification attempt failed.
               #
               #   @param type [Symbol, :pending]
             end

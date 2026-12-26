@@ -7,13 +7,10 @@ module Anthropic
   # When making a request, you can pass an actual {RequestOptions} instance, or
   # simply pass a Hash with symbol keys matching the attributes on this class.
   class RequestOptions < Anthropic::Internal::Type::BaseModel
-    OrHash =
-      T.type_alias do
-        T.any(Anthropic::RequestOptions, Anthropic::Internal::AnyHash)
-      end
+    OrHash = T.type_alias { T.any(RequestOptions, Internal::AnyHash) }
 
     # @api private
-    sig { params(opts: Anthropic::RequestOptions::OrHash).void }
+    sig { params(opts: RequestOptions::OrHash).void }
     def self.validate!(opts)
     end
 
@@ -45,16 +42,22 @@ module Anthropic
     sig { returns(T.nilable({ conversation_id: T.nilable(String) })) }
     attr_accessor :open_telemetry
 
+    # The longest that a stream may go without receiving data, in seconds. `nil` means
+    # no limit.
+    sig { returns(T.nilable(Float)) }
+    attr_accessor :stream_idle_timeout
+
     # Middleware for this request: a `#call(req, nxt)` callable or an array of them.
     # It runs inside the client's middleware. See {Anthropic::Middleware}.
-    sig { returns(T.nilable(Anthropic::Middleware::EntryOrArray)) }
+    sig { returns(T.nilable(Middleware::EntryOrArray)) }
     attr_accessor :middleware
 
     # Maximum number of retries to attempt after a failed initial request.
     sig { returns(T.nilable(Integer)) }
     attr_accessor :max_retries
 
-    # Request timeout in seconds.
+    # Request timeout in seconds. It limits a streaming call until the end of the
+    # stream.
     sig { returns(T.nilable(Float)) }
     attr_accessor :timeout
 
@@ -65,9 +68,7 @@ module Anthropic
     attr_accessor :fallback_state
 
     # Returns a new instance of RequestOptions.
-    sig do
-      params(values: Anthropic::Internal::AnyHash).returns(T.attached_class)
-    end
+    sig { params(values: Internal::AnyHash).returns(T.attached_class) }
     def self.new(values = {})
     end
   end

@@ -1,0 +1,17 @@
+module Anthropic
+  module Models
+    module BetaUserProfileEnforcementActionNextStep = Beta::BetaUserProfileEnforcementActionNextStep
+
+    module Beta
+      type beta_user_profile_enforcement_action_next_step = :verify
+
+      module BetaUserProfileEnforcementActionNextStep
+        extend Anthropic::Internal::Type::Enum
+
+        VERIFY: :verify
+
+        def self?.values: -> ::Array[Anthropic::Models::Beta::beta_user_profile_enforcement_action_next_step]
+      end
+    end
+  end
+end

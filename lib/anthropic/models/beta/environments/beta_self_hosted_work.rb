@@ -54,7 +54,7 @@ module Anthropic
           #   be populated when polling for work; null on all other retrieval paths.
           #
           #   @return [String, nil]
-          required :secret, String, nil?: true
+          required :secret, String, nil?: true, sensitive: true
 
           # @!attribute started_at
           #   RFC 3339 timestamp when work execution started
@@ -98,7 +98,7 @@ module Anthropic
           #
           #   @param id [String] Work identifier (e.g., 'work_...')
           #
-          #   @param acknowledged_at [String, nil] RFC 3339 timestamp when the work item was acknowledged and assigned to a self-ho
+          #   @param acknowledged_at [String, nil] RFC 3339 timestamp when the work item was acknowledged and assigned to a…
           #
           #   @param created_at [String] RFC 3339 timestamp when work was created
           #
@@ -110,7 +110,7 @@ module Anthropic
           #
           #   @param metadata [Hash{Symbol=>String}] User-provided metadata key-value pairs associated with this work item
           #
-          #   @param secret [String, nil] Credential payload used by the environment worker to execute this work item. May
+          #   @param secret [String, nil] Credential payload used by the environment worker to execute this work item.
           #
           #   @param started_at [String, nil] RFC 3339 timestamp when work execution started
           #

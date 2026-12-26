@@ -18,7 +18,9 @@ class Anthropic::Test::Resources::Organization::Workspaces::RateLimitsTest < Ant
     assert_pattern do
       response => {
         group: Anthropic::Organization::Workspaces::WorkspaceRateLimit::Group,
-        limits: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Organization::Workspaces::WorkspaceRateLimitValue]),
+        limits: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Organization::Workspaces::WorkspaceRateLimitValue
+        ]),
         models: ^(Anthropic::Internal::Type::ArrayOf[String]) | nil,
         rate_limit_id: String,
         type: Symbol,
@@ -44,7 +46,9 @@ class Anthropic::Test::Resources::Organization::Workspaces::RateLimitsTest < Ant
     assert_pattern do
       row => {
         group: Anthropic::Organization::Workspaces::WorkspaceRateLimit::Group,
-        limits: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Organization::Workspaces::WorkspaceRateLimitValue]),
+        limits: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Organization::Workspaces::WorkspaceRateLimitValue
+        ]),
         models: ^(Anthropic::Internal::Type::ArrayOf[String]) | nil,
         rate_limit_id: String,
         type: Symbol,

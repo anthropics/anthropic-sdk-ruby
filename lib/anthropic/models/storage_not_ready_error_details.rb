@@ -9,8 +9,9 @@ module Anthropic
       required :error_code, const: :storage_not_ready
 
       # @!method initialize(error_code: :storage_not_ready)
-      #   This workspace isn't ready yet: it's still being connected to its storage. Try
-      #   again in a minute.
+      #   This workspace's storage isn't ready. Try again in a minute. If it still isn't
+      #   ready after 10 minutes, check its status under Storage destinations in the
+      #   Claude Console, then contact your Anthropic account team.
       #
       #   @param error_code [Symbol, :storage_not_ready]
     end

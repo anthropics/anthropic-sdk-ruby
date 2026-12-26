@@ -172,7 +172,12 @@ module Anthropic
             # from undici
             if Anthropic::Internal::Util.uri_origin(url) != Anthropic::Internal::Util.uri_origin(location)
               # The trace context is for the API's origin only, like the credentials dropped here.
-              drop = %w[authorization cookie host proxy-authorization] + Anthropic::Internal::Tracing.trace_header_names(span)
+              drop = %w[
+                authorization
+                cookie
+                host
+                proxy-authorization
+              ] + Anthropic::Internal::Tracing.trace_header_names(span)
               # Without `user_header_keys` no later attempt adds the credentials again.
               # The mark tells a middleware that authenticates not to.
               request = {
@@ -192,7 +197,11 @@ module Anthropic
           def reap_connection!(status, stream:)
             case status
             in (..199) | (300..499)
-              stream&.each { next }
+              begin
+                stream&.each { next }
+              rescue Anthropic::Errors::APIConnectionError
+                # Nothing needs the rest of this body, so it does not matter that it was cut off.
+              end
             in Anthropic::Errors::APIConnectionError | (500..)
               Anthropic::Internal::Util.close_fused!(stream)
             else
@@ -233,6 +242,7 @@ module Anthropic
         # @param base_url [String]
         # @param proxy [String, URI::Generic, nil]
         # @param timeout [Float]
+        # @param stream_idle_timeout [Float, nil]
         # @param max_retries [Integer]
         # @param initial_retry_delay [Float]
         # @param max_retry_delay [Float]
@@ -245,6 +255,7 @@ module Anthropic
           base_url:,
           proxy: nil,
           timeout: 0.0,
+          stream_idle_timeout: nil,
           max_retries: 0,
           initial_retry_delay: 0.0,
           max_retry_delay: 0.0,
@@ -269,11 +280,12 @@ module Anthropic
           @base_url = Anthropic::Internal::Util.unparse_uri(@base_url_components)
           @idempotency_header = idempotency_header&.to_s&.downcase
           @timeout = timeout
+          @stream_idle_timeout = stream_idle_timeout
           @max_retries = max_retries
           @initial_retry_delay = initial_retry_delay
           @max_retry_delay = max_retry_delay
           open_telemetry = Anthropic::Internal::Tracing.client_option(open_telemetry)
-          @tracer = Anthropic::Internal::Tracing.tracer(open_telemetry, open_telemetry_scope)
+          @tracer = Internal::Tracing.tracer(open_telemetry, open_telemetry_scope)
           @open_telemetry_content = Anthropic::Internal::Tracing.content?(open_telemetry)
           @open_telemetry_max_content_bytes = Anthropic::Internal::Tracing.max_content_bytes(open_telemetry)
           @open_telemetry_propagation = Anthropic::Internal::Tracing.propagation?(open_telemetry)
@@ -417,6 +429,8 @@ module Anthropic
         #
         #   @option opts [Hash{Symbol=>String}, nil] :open_telemetry
         #
+        #   @option opts [Float, nil] :stream_idle_timeout
+        #
         #   @option opts [Array<#call>, #call, nil] :middleware
         #
         #   @option opts [Integer, nil] :max_retries
@@ -432,7 +446,7 @@ module Anthropic
           # resolve under the base URL's path: `./` replaces their leading slashes so `/https://x` is not read as a URL.
           path = path.sub(%r{\A/*}, "./") unless path.match?(/\A[a-z][a-z0-9+.-]*:/i)
 
-          query = Anthropic::Internal::Util.deep_merge(req[:query].to_h, opts[:extra_query].to_h)
+          query = Internal::Util.deep_merge(req[:query].to_h, opts[:extra_query].to_h)
 
           user_header_keys = Anthropic::Internal::Util
                              .normalized_headers(req[:headers].to_h, opts[:extra_headers].to_h)
@@ -467,7 +481,7 @@ module Anthropic
             in :get | :head | :options | :trace
               nil
             else
-              Anthropic::Internal::Util.deep_merge(*[req[:body], opts[:extra_body]].compact)
+              Internal::Util.deep_merge(*[req[:body], opts[:extra_body]].compact)
             end
 
           headers.delete("content-type") if body.nil?
@@ -579,6 +593,12 @@ module Anthropic
 
           url, max_retries, timeout = request.fetch_values(:url, :max_retries, :timeout)
           request_middleware = request.fetch(:middleware, [])
+          options = request.fetch(:options, {})
+          stream_limits = request[:stream] && {
+            # A default timeout only limits the wait for a stream to open.
+            timeout_set: options.key?(:timeout) || timeout_overridden?,
+            idle_timeout: options.fetch(:stream_idle_timeout, @stream_idle_timeout)
+          }
 
           # `request` is reused by later attempts, so user middleware gets frozen copies of its members. Only
           # `headers` change between attempts, so the other copies are kept. `metadata` is shared on purpose.
@@ -608,12 +628,12 @@ module Anthropic
             attempt_headers = nil
             adapted_url = r.url
             adapted_body = r.body
-            Anthropic::Internal::Tracing.record_send(span, self, request, r.url) if span
+            Internal::Tracing.record_send(span, self, request, r.url) if span
             # A body that is sent again keeps its encoding: a new one would send an IO that was read as an empty file.
             sent = [r.headers["content-type"], r.body]
             unless request[:encoded]&.first == sent
               request[:encoded] =
-                [freeze.call(sent), *Anthropic::Internal::Util.encode_content(r.headers, r.body)]
+                [freeze.call(sent), *Internal::Util.encode_content(r.headers, r.body)]
             end
             _, enc_headers, encoded = request[:encoded]
             input = {
@@ -622,17 +642,44 @@ module Anthropic
               headers: r.headers.merge(enc_headers.slice("content-type")),
               body: encoded,
               deadline: Anthropic::Internal::Util.monotonic_secs + timeout,
-              timeout: timeout
+              timeout: timeout,
+              stream: stream_limits
             }
             http_status, raw, body = @requester.execute(input)
             attempt_bodies << body
-            res = Anthropic::APIResponse.wrap(http_status, raw, body, request: r)
+            res = APIResponse.wrap(http_status, raw, body, request: r)
             attempt_headers = res.headers
             res
           end
 
+          unless request[:chain]
+            on_send = lambda do |req, nxt|
+              auth = Anthropic::Internal::Util.normalized_headers(auth_headers)
+              unchanged = (request.fetch(:headers).to_a & req.headers.to_a).map(&:first) - request[:user_header_keys].to_a
+              credentials = auth.slice(*unchanged)
+              status, response, headers, stream, = send_request(
+                {
+                  **request.except(:frozen_url, :frozen_body),
+                  method: req.method,
+                  url: req.url,
+                  headers: {**req.headers, **credentials},
+                  body: req.body,
+                  metadata: req.metadata,
+                  user_header_keys: (auth.keys - credentials.keys if credentials.any?),
+                  chain: nxt,
+                  last_headers: -> { attempt_headers }
+                },
+                redirect_count: self.class::MAX_REDIRECTS,
+                retry_count: 0,
+                send_retry_header: send_retry_header
+              )
+              APIResponse.new(status:, headers:, body: stream, raw: response, request: req)
+            end
+            api_req.metadata[:_retry_control] = RetryControl.new(on_send:, on_stop: -> { max_retries = 0 })
+          end
+
           begin
-            chain = Anthropic::Middleware.build_chain(
+            chain = request[:chain] || Anthropic::Middleware.build_chain(
               [*@middleware, *request_middleware, *provider_middleware],
               terminal
             )
@@ -653,7 +700,7 @@ module Anthropic
             raise unless retryable_error?(e)
             status = e
             # The headers of that response, so that the retry waits as long as the server asked.
-            headers = attempt_headers || {}
+            headers = attempt_headers || request[:last_headers]&.call || {}
           end
 
           case status
@@ -693,7 +740,10 @@ module Anthropic
             raise status
           in (400..) if retry_count >= max_retries || !retry_request?(status, headers: headers)
             decoded = Kernel.then do
-              Anthropic::Internal::Util.decode_content(headers, stream: stream, suppress_error: true)
+              Internal::Util.decode_content(headers, stream: stream, suppress_error: true)
+            rescue Anthropic::Errors::APIConnectionError => e
+              # The body was cut off, but the status arrived.
+              raise if e.is_a?(Anthropic::Errors::APITimeoutError)
             ensure
               self.class.reap_connection!(status, stream: stream)
             end
@@ -781,6 +831,8 @@ module Anthropic
         #
         #   @option options [Hash{Symbol=>String}, nil] :open_telemetry
         #
+        #   @option options [Float, nil] :stream_idle_timeout
+        #
         #   @option options [Array<#call>, #call, nil] :middleware
         #
         #   @option options [Integer, nil] :max_retries
@@ -796,7 +848,7 @@ module Anthropic
           return execute_request(req) if @tracer.nil?
 
           start_time = Anthropic::Internal::Util.monotonic_secs
-          attributes = Anthropic::Internal::Tracing.api_call_span_attributes(self, req)
+          attributes = Internal::Tracing.api_call_span_attributes(self, req)
           span = Anthropic::Internal::Tracing.start_api_call_span(
             @tracer,
             {**req, span_attributes: attributes},
@@ -815,13 +867,13 @@ module Anthropic
             raise
           ensure
             unless result[:data].is_a?(Anthropic::Internal::Type::BaseStream)
-              Anthropic::Internal::Tracing.end_api_call_span(span, result)
+              Internal::Tracing.end_api_call_span(span, result)
             end
           end
           return data unless data.is_a?(Anthropic::Internal::Type::BaseStream)
 
           # The stream that the application gets reads `data`, and ends the span once read or closed.
-          Anthropic::Internal::Tracing.end_api_call_span_when_stream_ends(span, data, result)
+          Internal::Tracing.end_api_call_span_when_stream_ends(span, data, result)
         end
 
         # @api private
@@ -875,8 +927,8 @@ module Anthropic
           in {page: Class => page}
             page.new(client: self, req: req, headers: headers, page_data: decoded)
           else
-            unwrapped = Anthropic::Internal::Util.dig(decoded, unwrap)
-            Anthropic::Internal::Type::Converter.coerce(model, unwrapped)
+            unwrapped = Internal::Util.dig(decoded, unwrap)
+            Internal::Type::Converter.coerce(model, unwrapped)
           end
         end
 
@@ -884,9 +936,7 @@ module Anthropic
         #
         # @return [String]
         def inspect
-          # rubocop:disable Layout/LineLength
           "#<#{self.class.name}:0x#{object_id.to_s(16)} base_url=#{@base_url} max_retries=#{@max_retries} timeout=#{@timeout}>"
-          # rubocop:enable Layout/LineLength
         end
 
         define_sorbet_constant!(:RequestComponents) do
@@ -916,7 +966,7 @@ module Anthropic
               ),
               page: T.nilable(T::Class[Anthropic::Internal::Type::BasePage[Anthropic::Internal::Type::BaseModel]]),
               stream: T.nilable(
-                T::Class[Anthropic::Internal::Type::BaseStream[T.anything, Anthropic::Internal::Type::BaseModel]]
+                T::Class[Internal::Type::BaseStream[T.anything, Internal::Type::BaseModel]]
               ),
               model: T.nilable(Anthropic::Internal::Type::Converter::Input),
               qualifiers: T.nilable(T::Hash[Symbol, String]),
@@ -958,6 +1008,39 @@ module Anthropic
               metadata: T::Hash[Symbol, T.anything]
             }
           end
+        end
+      end
+
+      # @api private
+      class RetryControl
+        # @api private
+        #
+        # @param req [Anthropic::APIRequest]
+        #
+        # @return [Anthropic::Internal::Transport::RetryControl, nil]
+        def self.of(req) = req.metadata[:_retry_control]
+
+        # @api private
+        #
+        # @param req [Anthropic::APIRequest]
+        # @param nxt [#call]
+        #
+        # @return [Anthropic::APIResponse]
+        def send_with_retries(req, nxt)
+          stop_retries
+          @on_send.call(req, nxt)
+        end
+
+        # @api private
+        def stop_retries = @on_stop.call
+
+        # @api private
+        #
+        # @param on_send [Proc]
+        # @param on_stop [Proc]
+        def initialize(on_send:, on_stop:)
+          @on_send = on_send
+          @on_stop = on_stop
         end
       end
     end

@@ -67,15 +67,19 @@ module Anthropic
 
             discriminator :type
 
-            variant :organization, -> { Anthropic::Organization::RBACRoles::RBACOrganizationPermissionResource }
+            variant :organization,
+                    -> { Anthropic::Organization::RBACRoles::RBACOrganizationPermissionResource }
 
-            variant :connector_tool, -> { Anthropic::Organization::RBACRoles::RBACConnectorToolPermissionResource }
+            variant :connector_tool,
+                    -> { Anthropic::Organization::RBACRoles::RBACConnectorToolPermissionResource }
 
-            variant :connector_scope, -> { Anthropic::Organization::RBACRoles::RBACConnectorScopePermissionResource }
+            variant :connector_scope,
+                    -> { Anthropic::Organization::RBACRoles::RBACConnectorScopePermissionResource }
 
             variant :connector, -> { Anthropic::Organization::RBACRoles::RBACConnectorPermissionResource }
 
-            variant :all_connectors, -> { Anthropic::Organization::RBACRoles::RBACAllConnectorsPermissionResource }
+            variant :all_connectors,
+                    -> { Anthropic::Organization::RBACRoles::RBACAllConnectorsPermissionResource }
 
             module Type
               extend Anthropic::Internal::Type::Enum
@@ -110,7 +114,7 @@ module Anthropic
             #
             #   @option args [String] :tool_name Published name of the connector tool the permission applies to.
             #
-            #   @option args [String] :scope OAuth scope the permission names — the role may receive this scope when
+            #   @option args [String] :scope OAuth scope the permission names — the role may receive this scope when tokens…
             #
             # @raise [ArgumentError]
             # @return [Anthropic::Models::Organization::RBACRoles::RBACOrganizationPermissionResource, Anthropic::Models::Organization::RBACRoles::RBACConnectorToolPermissionResource, Anthropic::Models::Organization::RBACRoles::RBACConnectorScopePermissionResource, Anthropic::Models::Organization::RBACRoles::RBACConnectorPermissionResource, Anthropic::Models::Organization::RBACRoles::RBACAllConnectorsPermissionResource]

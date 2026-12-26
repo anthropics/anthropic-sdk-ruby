@@ -28,7 +28,7 @@ module Anthropic
           #
           #   @param workspace_id [String]
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional. Send `efs-2026-10-01` in this header to use this endpoint's beta featu
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional.
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
         end

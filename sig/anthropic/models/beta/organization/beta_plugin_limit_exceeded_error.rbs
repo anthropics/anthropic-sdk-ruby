@@ -1,0 +1,13 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        class BetaPluginLimitExceededError < Anthropic::Errors::BadRequestError
+          def error_code: -> :plugin_limit_exceeded
+
+          def details: -> Anthropic::Beta::Organization::BetaPluginLimitExceededErrorDetails
+        end
+      end
+    end
+  end
+end

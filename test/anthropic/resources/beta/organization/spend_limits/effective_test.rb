@@ -22,6 +22,7 @@ class Anthropic::Test::Resources::Beta::Organization::SpendLimits::EffectiveTest
       row => {
         actor: Anthropic::Beta::Organization::BetaSpendSummary::Actor,
         amount: String | nil,
+        auto_raise: Anthropic::Beta::Organization::BetaSpendLimitAutoRaise | nil,
         currency: String,
         period: Anthropic::Beta::Organization::BetaSpendLimitPeriod,
         period_to_date_spend: String,

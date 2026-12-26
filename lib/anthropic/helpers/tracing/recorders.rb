@@ -19,7 +19,7 @@ module Anthropic
              {schema: Anthropic::Helpers::InputSchema::JsonSchemaConverter}
             true
           in format
-            symbolize_keys(format)[:type].to_s == "json_schema"
+            format.to_h.transform_keys(&:to_s)["type"].to_s == "json_schema"
           end
         end
       end

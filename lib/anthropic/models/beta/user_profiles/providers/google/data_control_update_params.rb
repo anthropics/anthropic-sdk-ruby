@@ -24,7 +24,9 @@ module Anthropic
               #
               #   @return [Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKDisabledParams, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKEnabledParams, nil]
               optional :cmek,
-                       union: -> { Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKControlParams }
+                       union: -> {
+                         Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKControlParams
+                       }
 
               # @!attribute storage
               #   The customer-owned storage control. Leave it out to keep the control as it is.
@@ -32,7 +34,9 @@ module Anthropic
               #
               #   @return [Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageDisabledParams, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageEnabledParams, nil]
               optional :storage,
-                       union: -> { Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageControlParams }
+                       union: -> {
+                         Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageControlParams
+                       }
 
               # @!attribute betas
               #   This endpoint is in beta: requests must send
@@ -57,15 +61,15 @@ module Anthropic
               #   {Anthropic::Models::Beta::UserProfiles::Providers::Google::DataControlUpdateParams}
               #   for more details.
               #
-              #   @param user_profile_id [String] The ID of the user profile whose Google-managed data controls to update (
+              #   @param user_profile_id [String] The ID of the user profile whose Google-managed data controls to update…
               #
-              #   @param cmek [Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKDisabledParams, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKEnabledParams] The customer-managed encryption key control. Leave it out to keep the control as
+              #   @param cmek [Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKDisabledParams, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKEnabledParams] The customer-managed encryption key control.
               #
-              #   @param storage [Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageDisabledParams, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageEnabledParams] The customer-owned storage control. Leave it out to keep the control as it is. S
+              #   @param storage [Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageDisabledParams, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageEnabledParams] The customer-owned storage control. Leave it out to keep the control as it is.
               #
-              #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+              #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
               #
-              #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+              #   @param workspace_id [String] Optional header to select the Workspace for this request.
               #
               #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
             end

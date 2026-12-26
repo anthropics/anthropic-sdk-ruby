@@ -60,19 +60,19 @@ module Anthropic
       #   Some parameter documentations has been truncated, see
       #   {Anthropic::Models::UserProfileExternalUserDetails} for more details.
       #
-      #   @param account_status [Symbol, Anthropic::Models::UserProfileExternalUserAccountStatus, nil] The status of the entity's account on the platform: `active`, `suspended` or
+      #   @param account_status [Symbol, Anthropic::Models::UserProfileExternalUserAccountStatus, nil] The status of the entity's account on the platform: `active`, `suspended` or…
       #
-      #   @param country [String, nil] The country the platform associates with the entity, as an ISO 3166-1 alpha-2 co
+      #   @param country [String, nil] The country the platform associates with the entity, as an ISO 3166-1 alpha-2…
       #
-      #   @param email_hash [String, nil] The platform-computed hash of the entity's email address. `null` until the platf
+      #   @param email_hash [String, nil] The platform-computed hash of the entity's email address.
       #
-      #   @param entity_type [Symbol, Anthropic::Models::UserProfileExternalUserEntityType, nil] What kind of entity the profile represents: `individual`, `business`,
+      #   @param entity_type [Symbol, Anthropic::Models::UserProfileExternalUserEntityType, nil] What kind of entity the profile represents: `individual`, `business`…
       #
-      #   @param name_hash [String, nil] The platform-computed hash of the entity's name. `null` until the platform suppl
+      #   @param name_hash [String, nil] The platform-computed hash of the entity's name.
       #
-      #   @param onboarded_at [Time, nil] When the entity opened its account with the platform, as stated by the platform,
+      #   @param onboarded_at [Time, nil] When the entity opened its account with the platform, as stated by the…
       #
-      #   @param reference_id [String, nil] The platform's own reference for the entity. `null` until the platform supplies
+      #   @param reference_id [String, nil] The platform's own reference for the entity.
     end
   end
 end

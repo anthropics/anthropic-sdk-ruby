@@ -55,6 +55,30 @@ module Anthropic
         sig { params(is_error: T::Boolean).void }
         attr_writer :is_error
 
+        # The state of the tool call after this result. `running` keeps the call open, so
+        # that later `user` messages can send more results for it. `running` works only
+        # for a call to a custom tool that the request defines, and only when the model
+        # made that call directly, not from code execution. The request must then declare
+        # the `wait_20261101` tool. `completed` and `failed` end the call, and `failed`
+        # means the same as `is_error: true`. `status` and `is_error` cannot be sent
+        # together. Without `status`, the call ends as `failed` if `is_error` is true, and
+        # as `completed` otherwise.
+        sig do
+          returns(
+            T.nilable(
+              Anthropic::Beta::BetaToolResultBlockParam::Status::OrSymbol
+            )
+          )
+        end
+        attr_reader :status
+
+        sig do
+          params(
+            status: Anthropic::Beta::BetaToolResultBlockParam::Status::OrSymbol
+          ).void
+        end
+        attr_writer :status
+
         # For a toolset member tool_result, the toolset family of the paired tool_use.
         sig { returns(T.nilable(String)) }
         attr_accessor :toolset_name
@@ -67,6 +91,7 @@ module Anthropic
             content:
               Anthropic::Beta::BetaToolResultBlockParam::Content::Variants,
             is_error: T::Boolean,
+            status: Anthropic::Beta::BetaToolResultBlockParam::Status::OrSymbol,
             toolset_name: T.nilable(String),
             type: Symbol
           ).returns(T.attached_class)
@@ -77,6 +102,15 @@ module Anthropic
           cache_control: nil,
           content: nil,
           is_error: nil,
+          # The state of the tool call after this result. `running` keeps the call open, so
+          # that later `user` messages can send more results for it. `running` works only
+          # for a call to a custom tool that the request defines, and only when the model
+          # made that call directly, not from code execution. The request must then declare
+          # the `wait_20261101` tool. `completed` and `failed` end the call, and `failed`
+          # means the same as `is_error: true`. `status` and `is_error` cannot be sent
+          # together. Without `status`, the call ends as `failed` if `is_error` is true, and
+          # as `completed` otherwise.
+          status: nil,
           # For a toolset member tool_result, the toolset family of the paired tool_use.
           toolset_name: nil,
           type: :tool_result
@@ -93,6 +127,8 @@ module Anthropic
               content:
                 Anthropic::Beta::BetaToolResultBlockParam::Content::Variants,
               is_error: T::Boolean,
+              status:
+                Anthropic::Beta::BetaToolResultBlockParam::Status::OrSymbol,
               toolset_name: T.nilable(String)
             }
           )
@@ -302,6 +338,50 @@ module Anthropic
               ],
               Anthropic::Internal::Type::Converter
             )
+        end
+
+        # The state of the tool call after this result. `running` keeps the call open, so
+        # that later `user` messages can send more results for it. `running` works only
+        # for a call to a custom tool that the request defines, and only when the model
+        # made that call directly, not from code execution. The request must then declare
+        # the `wait_20261101` tool. `completed` and `failed` end the call, and `failed`
+        # means the same as `is_error: true`. `status` and `is_error` cannot be sent
+        # together. Without `status`, the call ends as `failed` if `is_error` is true, and
+        # as `completed` otherwise.
+        module Status
+          extend Anthropic::Internal::Type::Enum
+
+          TaggedSymbol =
+            T.type_alias do
+              T.all(Symbol, Anthropic::Beta::BetaToolResultBlockParam::Status)
+            end
+          OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+          RUNNING =
+            T.let(
+              :running,
+              Anthropic::Beta::BetaToolResultBlockParam::Status::TaggedSymbol
+            )
+          COMPLETED =
+            T.let(
+              :completed,
+              Anthropic::Beta::BetaToolResultBlockParam::Status::TaggedSymbol
+            )
+          FAILED =
+            T.let(
+              :failed,
+              Anthropic::Beta::BetaToolResultBlockParam::Status::TaggedSymbol
+            )
+
+          sig do
+            override.returns(
+              T::Array[
+                Anthropic::Beta::BetaToolResultBlockParam::Status::TaggedSymbol
+              ]
+            )
+          end
+          def self.values
+          end
         end
       end
     end

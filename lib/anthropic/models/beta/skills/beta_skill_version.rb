@@ -56,13 +56,13 @@ module Anthropic
           #   Some parameter documentations has been truncated, see
           #   {Anthropic::Models::Beta::Skills::BetaSkillVersion} for more details.
           #
-          #   @param id [String] Unique identifier for this Skill Version. The id addresses the version in
+          #   @param id [String] Unique identifier for this Skill Version.
           #
           #   @param created_at [Time] ISO 8601 timestamp of when the skill was created.
           #
           #   @param description [String] Description of the skill version.
           #
-          #   @param name [String] The Skill's immutable kebab-case slug, set at creation from the first
+          #   @param name [String] The Skill's immutable kebab-case slug, set at creation from the first upload's…
           #
           #   @param skill_id [String] Unique identifier for the skill.
           #

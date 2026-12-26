@@ -31,6 +31,9 @@ module Anthropic
     # Default per-request timeout.
     DEFAULT_TIMEOUT_IN_SECONDS = 600.0
 
+    # Default limit on a stream that receives no data.
+    DEFAULT_STREAM_IDLE_TIMEOUT_IN_SECONDS = 300.0
+
     # Default initial retry delay in seconds.
     # Overall delay is calculated using exponential backoff + jitter.
     DEFAULT_INITIAL_RETRY_DELAY = 0.5
@@ -185,7 +188,12 @@ module Anthropic
     # @param max_retries [Integer] Max number of retries to attempt after a failed retryable request.
     #
     # @param timeout [Float, nil] Request timeout in seconds. Defaults to
-    # `Anthropic::Client::DEFAULT_TIMEOUT_IN_SECONDS` when `nil`.
+    # `Anthropic::Client::DEFAULT_TIMEOUT_IN_SECONDS` when `nil`. The default limits a
+    # streaming call until the stream opens, and any other value until the end of the
+    # stream.
+    #
+    # @param stream_idle_timeout [Float, nil] The longest that a stream may go without receiving data, in seconds. `nil` means
+    # no limit.
     #
     # @param middleware [Array<#call>, #call, nil] Middleware that runs around each attempt of a request: a `#call(req, nxt)`
     # callable that returns an `Anthropic::APIResponse`, or an array of them,
@@ -237,6 +245,7 @@ module Anthropic
       proxy: nil,
       max_retries: self.class::DEFAULT_MAX_RETRIES,
       timeout: nil,
+      stream_idle_timeout: self.class::DEFAULT_STREAM_IDLE_TIMEOUT_IN_SECONDS,
       middleware: nil,
       open_telemetry: nil,
       initial_retry_delay: self.class::DEFAULT_INITIAL_RETRY_DELAY,
@@ -327,6 +336,7 @@ module Anthropic
         base_url: base_url,
         proxy: proxy,
         timeout: timeout,
+        stream_idle_timeout: stream_idle_timeout,
         open_telemetry: open_telemetry,
         middleware: middleware,
         max_retries: max_retries,

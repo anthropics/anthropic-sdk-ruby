@@ -39,13 +39,13 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Organization::AnalyticsSkillOfficeMetrics} for more details.
         #
-        #   @param excel [Anthropic::Models::Organization::AnalyticsSkillOfficeProductMetrics] Office Agent activity metrics for a single skill on a given day within one Offic
+        #   @param excel [Anthropic::Models::Organization::AnalyticsSkillOfficeProductMetrics] Office Agent activity metrics for a single skill on a given day within one…
         #
-        #   @param outlook [Anthropic::Models::Organization::AnalyticsSkillOfficeProductMetrics] Office Agent activity metrics for a single skill on a given day within one Offic
+        #   @param outlook [Anthropic::Models::Organization::AnalyticsSkillOfficeProductMetrics] Office Agent activity metrics for a single skill on a given day within one…
         #
-        #   @param powerpoint [Anthropic::Models::Organization::AnalyticsSkillOfficeProductMetrics] Office Agent activity metrics for a single skill on a given day within one Offic
+        #   @param powerpoint [Anthropic::Models::Organization::AnalyticsSkillOfficeProductMetrics] Office Agent activity metrics for a single skill on a given day within one…
         #
-        #   @param word [Anthropic::Models::Organization::AnalyticsSkillOfficeProductMetrics] Office Agent activity metrics for a single skill on a given day within one Offic
+        #   @param word [Anthropic::Models::Organization::AnalyticsSkillOfficeProductMetrics] Office Agent activity metrics for a single skill on a given day within one…
       end
     end
   end

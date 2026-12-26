@@ -18,7 +18,7 @@ module Anthropic
         #
         # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
         #
-        # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        # @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -29,7 +29,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::ModelRetrieveParams
         def retrieve(model_id, params = {})
-          parsed, options = Anthropic::Beta::ModelRetrieveParams.dump_request(params)
+          parsed, options = Anthropic::Beta::ModelRetrieveParams.dump_request(params, :model_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::MODELS_RETRIEVE,
@@ -53,17 +53,17 @@ module Anthropic
         #
         # @overload list(after_id: nil, before_id: nil, lifecycle: nil, limit: nil, betas: nil, workspace_id: nil, request_options: {})
         #
-        # @param after_id [String] Query param: ID of the object to use as a cursor for pagination. When provided,
+        # @param after_id [String] Query param: ID of the object to use as a cursor for pagination.
         #
-        # @param before_id [String] Query param: ID of the object to use as a cursor for pagination. When provided,
+        # @param before_id [String] Query param: ID of the object to use as a cursor for pagination.
         #
-        # @param lifecycle [Array<Symbol, Anthropic::Models::Beta::ModelListParams::Lifecycle>] Query param: Filter the list to models in any of the given lifecycle stages (
+        # @param lifecycle [Array<Symbol, Anthropic::Models::Beta::ModelListParams::Lifecycle>] Query param: Filter the list to models in any of the given lifecycle stages…
         #
         # @param limit [Integer] Query param: Number of items to return per page.
         #
         # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -86,8 +86,7 @@ module Anthropic
             path: "v1/models",
             query: query,
             headers: parsed.except(*query_params).transform_keys(
-              betas: "anthropic-beta",
-              workspace_id: "anthropic-workspace-id"
+              betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
             ),
             page: Anthropic::Internal::Page,
             model: Anthropic::Beta::BetaModelInfo,

@@ -56,7 +56,7 @@ module Anthropic
         #   ID of a user profile to attach to the Workspace. Every inference request through
         #   the Workspace must then name this user profile; the API rejects a request that
         #   names none or a different one. The user profile can't be replaced or removed
-        #   later; only deleting the user profile clears it.
+        #   later, and it can't be deleted until every Workspace that has it is archived.
         #
         #   @return [String, nil]
         optional :user_profile_id, String, nil?: true
@@ -67,15 +67,15 @@ module Anthropic
         #
         #   @param name [String] Name of the Workspace.
         #
-        #   @param data_residency [Anthropic::Models::Organization::DataResidencyCreateConfig, nil] Data residency configuration for the workspace. If omitted, defaults to
+        #   @param data_residency [Anthropic::Models::Organization::DataResidencyCreateConfig, nil] Data residency configuration for the workspace.
         #
         #   @param display_color [String, nil] Hex color code representing the Workspace in the Anthropic Console.
         #
-        #   @param external_key_id [String, nil] ID of the customer-managed encryption key (CMEK) configuration to use for this
+        #   @param external_key_id [String, nil] ID of the customer-managed encryption key (CMEK) configuration to use for this…
         #
-        #   @param tags [Hash{Symbol=>String}, nil] User-defined tags as string key-value pairs. Keys may not begin with `anthropic`
+        #   @param tags [Hash{Symbol=>String}, nil] User-defined tags as string key-value pairs.
         #
-        #   @param user_profile_id [String, nil] ID of a user profile to attach to the Workspace. Every inference request through
+        #   @param user_profile_id [String, nil] ID of a user profile to attach to the Workspace.
         #
         #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
       end

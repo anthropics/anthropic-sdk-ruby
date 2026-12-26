@@ -27,14 +27,19 @@ class Anthropic::Test::Resources::Beta::DeploymentsTest < Anthropic::Test::Resou
         id: String,
         agent: Anthropic::Beta::BetaManagedAgentsAgentReference,
         archived_at: Time | nil,
+        async_tools: Anthropic::Beta::BetaManagedAgentsSessionAsyncTools,
         created_at: Time,
         description: String | nil,
         environment_id: String,
-        initial_events: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaManagedAgentsDeploymentInitialEvent]),
+        initial_events: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::BetaManagedAgentsDeploymentInitialEvent
+        ]),
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
         name: String,
         paused_reason: Anthropic::Beta::BetaManagedAgentsDeploymentPausedReason | nil,
-        resources: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaManagedAgentsSessionResourceConfig]),
+        resources: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::BetaManagedAgentsSessionResourceConfig
+        ]),
         schedule: Anthropic::Beta::BetaManagedAgentsSchedule | nil,
         status: Anthropic::Beta::BetaManagedAgentsDeploymentStatus,
         type: Symbol,
@@ -61,14 +66,19 @@ class Anthropic::Test::Resources::Beta::DeploymentsTest < Anthropic::Test::Resou
         id: String,
         agent: Anthropic::Beta::BetaManagedAgentsAgentReference,
         archived_at: Time | nil,
+        async_tools: Anthropic::Beta::BetaManagedAgentsSessionAsyncTools,
         created_at: Time,
         description: String | nil,
         environment_id: String,
-        initial_events: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaManagedAgentsDeploymentInitialEvent]),
+        initial_events: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::BetaManagedAgentsDeploymentInitialEvent
+        ]),
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
         name: String,
         paused_reason: Anthropic::Beta::BetaManagedAgentsDeploymentPausedReason | nil,
-        resources: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaManagedAgentsSessionResourceConfig]),
+        resources: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::BetaManagedAgentsSessionResourceConfig
+        ]),
         schedule: Anthropic::Beta::BetaManagedAgentsSchedule | nil,
         status: Anthropic::Beta::BetaManagedAgentsDeploymentStatus,
         type: Symbol,
@@ -95,14 +105,19 @@ class Anthropic::Test::Resources::Beta::DeploymentsTest < Anthropic::Test::Resou
         id: String,
         agent: Anthropic::Beta::BetaManagedAgentsAgentReference,
         archived_at: Time | nil,
+        async_tools: Anthropic::Beta::BetaManagedAgentsSessionAsyncTools,
         created_at: Time,
         description: String | nil,
         environment_id: String,
-        initial_events: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaManagedAgentsDeploymentInitialEvent]),
+        initial_events: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::BetaManagedAgentsDeploymentInitialEvent
+        ]),
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
         name: String,
         paused_reason: Anthropic::Beta::BetaManagedAgentsDeploymentPausedReason | nil,
-        resources: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaManagedAgentsSessionResourceConfig]),
+        resources: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::BetaManagedAgentsSessionResourceConfig
+        ]),
         schedule: Anthropic::Beta::BetaManagedAgentsSchedule | nil,
         status: Anthropic::Beta::BetaManagedAgentsDeploymentStatus,
         type: Symbol,
@@ -132,14 +147,19 @@ class Anthropic::Test::Resources::Beta::DeploymentsTest < Anthropic::Test::Resou
         id: String,
         agent: Anthropic::Beta::BetaManagedAgentsAgentReference,
         archived_at: Time | nil,
+        async_tools: Anthropic::Beta::BetaManagedAgentsSessionAsyncTools,
         created_at: Time,
         description: String | nil,
         environment_id: String,
-        initial_events: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaManagedAgentsDeploymentInitialEvent]),
+        initial_events: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::BetaManagedAgentsDeploymentInitialEvent
+        ]),
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
         name: String,
         paused_reason: Anthropic::Beta::BetaManagedAgentsDeploymentPausedReason | nil,
-        resources: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaManagedAgentsSessionResourceConfig]),
+        resources: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::BetaManagedAgentsSessionResourceConfig
+        ]),
         schedule: Anthropic::Beta::BetaManagedAgentsSchedule | nil,
         status: Anthropic::Beta::BetaManagedAgentsDeploymentStatus,
         type: Symbol,
@@ -166,14 +186,19 @@ class Anthropic::Test::Resources::Beta::DeploymentsTest < Anthropic::Test::Resou
         id: String,
         agent: Anthropic::Beta::BetaManagedAgentsAgentReference,
         archived_at: Time | nil,
+        async_tools: Anthropic::Beta::BetaManagedAgentsSessionAsyncTools,
         created_at: Time,
         description: String | nil,
         environment_id: String,
-        initial_events: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaManagedAgentsDeploymentInitialEvent]),
+        initial_events: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::BetaManagedAgentsDeploymentInitialEvent
+        ]),
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
         name: String,
         paused_reason: Anthropic::Beta::BetaManagedAgentsDeploymentPausedReason | nil,
-        resources: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaManagedAgentsSessionResourceConfig]),
+        resources: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::BetaManagedAgentsSessionResourceConfig
+        ]),
         schedule: Anthropic::Beta::BetaManagedAgentsSchedule | nil,
         status: Anthropic::Beta::BetaManagedAgentsDeploymentStatus,
         type: Symbol,
@@ -200,14 +225,19 @@ class Anthropic::Test::Resources::Beta::DeploymentsTest < Anthropic::Test::Resou
         id: String,
         agent: Anthropic::Beta::BetaManagedAgentsAgentReference,
         archived_at: Time | nil,
+        async_tools: Anthropic::Beta::BetaManagedAgentsSessionAsyncTools,
         created_at: Time,
         description: String | nil,
         environment_id: String,
-        initial_events: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaManagedAgentsDeploymentInitialEvent]),
+        initial_events: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::BetaManagedAgentsDeploymentInitialEvent
+        ]),
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
         name: String,
         paused_reason: Anthropic::Beta::BetaManagedAgentsDeploymentPausedReason | nil,
-        resources: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaManagedAgentsSessionResourceConfig]),
+        resources: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::BetaManagedAgentsSessionResourceConfig
+        ]),
         schedule: Anthropic::Beta::BetaManagedAgentsSchedule | nil,
         status: Anthropic::Beta::BetaManagedAgentsDeploymentStatus,
         type: Symbol,
@@ -259,14 +289,19 @@ class Anthropic::Test::Resources::Beta::DeploymentsTest < Anthropic::Test::Resou
         id: String,
         agent: Anthropic::Beta::BetaManagedAgentsAgentReference,
         archived_at: Time | nil,
+        async_tools: Anthropic::Beta::BetaManagedAgentsSessionAsyncTools,
         created_at: Time,
         description: String | nil,
         environment_id: String,
-        initial_events: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaManagedAgentsDeploymentInitialEvent]),
+        initial_events: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::BetaManagedAgentsDeploymentInitialEvent
+        ]),
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
         name: String,
         paused_reason: Anthropic::Beta::BetaManagedAgentsDeploymentPausedReason | nil,
-        resources: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaManagedAgentsSessionResourceConfig]),
+        resources: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::BetaManagedAgentsSessionResourceConfig
+        ]),
         schedule: Anthropic::Beta::BetaManagedAgentsSchedule | nil,
         status: Anthropic::Beta::BetaManagedAgentsDeploymentStatus,
         type: Symbol,

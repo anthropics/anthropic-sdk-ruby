@@ -23,7 +23,7 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaSystemMessageOutputConfig} for more details.
         #
-        #   @param effort [Symbol, Anthropic::Models::Beta::BetaSystemMessageOutputConfig::Effort, nil] How much effort the model should put into its response. Higher effort levels may
+        #   @param effort [Symbol, Anthropic::Models::Beta::BetaSystemMessageOutputConfig::Effort, nil] How much effort the model should put into its response.
 
         # How much effort the model should put into its response. Higher effort levels may
         # result in more thorough analysis but take longer.

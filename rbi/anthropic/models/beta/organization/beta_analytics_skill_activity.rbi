@@ -91,12 +91,12 @@ module Anthropic
 
           # Number of distinct users who used the skill on the requested day, or, in
           # date-range mode, over the requested window — recomputed as an exact distinct
-          # count over the window's per-member daily rows, never a sum of per-day values. A
-          # skill counts as used only when it is explicitly activated — the model (or the
-          # user, via the skill's slash command) invokes it, reading its instructions into
-          # context as part of that activation. Skills that are merely installed or listed
-          # as available, or whose content reaches the context without an activation
-          # (preloaded, hook-injected, or read as a plain file), are not counted.
+          # count over the window, never a sum of per-day values. A skill counts as used
+          # only when it is explicitly activated — the model (or the user, via the skill's
+          # slash command) invokes it, reading its instructions into context as part of that
+          # activation. Skills that are merely installed or listed as available, or whose
+          # content reaches the context without an activation (preloaded, hook-injected, or
+          # read as a plain file), are not counted.
           sig { returns(Integer) }
           attr_accessor :distinct_user_count
 
@@ -167,6 +167,11 @@ module Anthropic
             ).void
           end
           attr_writer :office_metrics
+
+          # ID of the plugin that the skill came from, as the Plugins API returns it. Null
+          # if that isn't known, and for Anthropic's plugins.
+          sig { returns(T.nilable(String)) }
+          attr_accessor :plugin_id
 
           # Skill share status (claude.ai only): one of `private`, `organization`, or
           # `public`. Null for skills used only in Claude Code or Office (no per-skill
@@ -271,6 +276,7 @@ module Anthropic
               invocation_count: T.nilable(Integer),
               office_metrics:
                 Anthropic::Beta::Organization::BetaAnalyticsSkillOfficeMetrics::OrHash,
+              plugin_id: T.nilable(String),
               share_status:
                 T.nilable(
                   Anthropic::Beta::Organization::BetaAnalyticsSkillActivity::ShareStatus::OrSymbol
@@ -320,12 +326,12 @@ module Anthropic
             currency:,
             # Number of distinct users who used the skill on the requested day, or, in
             # date-range mode, over the requested window — recomputed as an exact distinct
-            # count over the window's per-member daily rows, never a sum of per-day values. A
-            # skill counts as used only when it is explicitly activated — the model (or the
-            # user, via the skill's slash command) invokes it, reading its instructions into
-            # context as part of that activation. Skills that are merely installed or listed
-            # as available, or whose content reaches the context without an activation
-            # (preloaded, hook-injected, or read as a plain file), are not counted.
+            # count over the window, never a sum of per-day values. A skill counts as used
+            # only when it is explicitly activated — the model (or the user, via the skill's
+            # slash command) invokes it, reading its instructions into context as part of that
+            # activation. Skills that are merely installed or listed as available, or whose
+            # content reaches the context without an activation (preloaded, hook-injected, or
+            # read as a plain file), are not counted.
             distinct_user_count:,
             # Distinct accounts that enabled this skill on the requested day (claude.ai only —
             # the skill analog of plugin `install_count`). The count is org-wide: null when
@@ -375,6 +381,9 @@ module Anthropic
             # Office Agent activity metrics for a single skill on a given day, broken out by
             # Office product.
             office_metrics:,
+            # ID of the plugin that the skill came from, as the Plugins API returns it. Null
+            # if that isn't known, and for Anthropic's plugins.
+            plugin_id:,
             # Skill share status (claude.ai only): one of `private`, `organization`, or
             # `public`. Null for skills used only in Claude Code or Office (no per-skill
             # share-status concept) and when share-status reporting is not yet available for
@@ -443,6 +452,7 @@ module Anthropic
                 invocation_count: T.nilable(Integer),
                 office_metrics:
                   Anthropic::Beta::Organization::BetaAnalyticsSkillOfficeMetrics,
+                plugin_id: T.nilable(String),
                 share_status:
                   T.nilable(
                     Anthropic::Beta::Organization::BetaAnalyticsSkillActivity::ShareStatus::TaggedSymbol

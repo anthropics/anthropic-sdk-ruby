@@ -45,11 +45,11 @@ module Anthropic
         #   {Anthropic::Models::Beta::BetaBrowserStateChangeDownloadCompleted} for more
         #   details.
         #
-        #   @param download_id [String] The caller-assigned identifier for this download, stable across the state change
+        #   @param download_id [String] The caller-assigned identifier for this download, stable across the state…
         #
         #   @param url [String] The final post-redirect URL the download was served from.
         #
-        #   @param path [String, nil] Where the executor saved the file, on the executor's filesystem. Only included w
+        #   @param path [String, nil] Where the executor saved the file, on the executor's filesystem.
         #
         #   @param size_bytes [Integer, nil] The completed download's size.
         #

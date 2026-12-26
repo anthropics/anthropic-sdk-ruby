@@ -17,7 +17,9 @@ module Anthropic
               #
               #   @return [Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeManagedSettingsOrganizationMode, Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeManagedSettingsRBACGroupsMode]
               required :mode,
-                       union: -> { Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeManagedSettingsMode }
+                       union: -> {
+                         Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeManagedSettingsMode
+                       }
 
               # @!attribute mode_updated_at
               #   When the mode last changed, in RFC 3339 format, or `null` if it never has.
@@ -50,11 +52,11 @@ module Anthropic
               #   {Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeManagedSettingsConfiguration}
               #   for more details.
               #
-              #   @param mode [Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeManagedSettingsOrganizationMode, Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeManagedSettingsRBACGroupsMode] How the organization serves managed settings. In `organization` mode every membe
+              #   @param mode [Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeManagedSettingsOrganizationMode, Anthropic::Models::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeManagedSettingsRBACGroupsMode] How the organization serves managed settings.
               #
               #   @param mode_updated_at [Time, nil] When the mode last changed, in RFC 3339 format, or `null` if it never has.
               #
-              #   @param rbac_group_order [Array<String>] The ID of every RBAC Group with settings, deleted groups included, highest prece
+              #   @param rbac_group_order [Array<String>] The ID of every RBAC Group with settings, deleted groups included, highest…
               #
               #   @param rbac_group_order_version [String] An opaque version of `rbac_group_order`, which changes whenever the order does.
               #

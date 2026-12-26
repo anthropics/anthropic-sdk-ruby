@@ -12,10 +12,11 @@ module Anthropic
           required :id, String
 
           # @!attribute custom_tool_use_id
-          #   The id of the `agent.custom_tool_use` event this result corresponds to. It is
-          #   also listed in the last `session.status_idle`
+          #   The id of the `agent.custom_tool_use` event this result corresponds to. A
+          #   `session.status_idle`
           #   [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids)
-          #   `stop_reason.event_ids` field.
+          #   `stop_reason.event_ids` field can also list the id, but that event can come much
+          #   later, or never.
           #
           #   @return [String]
           required :custom_tool_use_id, String
@@ -30,7 +31,11 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsImageBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsDocumentBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSearchResultBlock>, nil]
           optional :content,
-                   -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEvent::Content] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       union: Anthropic::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEvent::Content
+                     ]
+                   }
 
           # @!attribute is_error
           #   Whether the tool execution resulted in an error.
@@ -60,7 +65,7 @@ module Anthropic
           #
           #   @param id [String] Unique identifier for this event.
           #
-          #   @param custom_tool_use_id [String] The id of the `agent.custom_tool_use` event this result corresponds to. It is al
+          #   @param custom_tool_use_id [String] The id of the `agent.custom_tool_use` event this result corresponds to.
           #
           #   @param content [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsImageBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsDocumentBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSearchResultBlock>] The result content returned by the tool.
           #
@@ -68,7 +73,7 @@ module Anthropic
           #
           #   @param processed_at [Time, nil] Timestamp when this result was processed.
           #
-          #   @param session_thread_id [String, nil] Set by the server to the subagent thread this result was routed to. Omitted when
+          #   @param session_thread_id [String, nil] Set by the server to the subagent thread this result was routed to.
           #
           #   @param type [Symbol, :"user.custom_tool_result"]
 

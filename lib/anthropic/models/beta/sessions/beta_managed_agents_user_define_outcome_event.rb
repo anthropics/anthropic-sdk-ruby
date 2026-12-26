@@ -41,7 +41,8 @@ module Anthropic
           #   content; clients should handle both variants.
           #
           #   @return [Anthropic::Models::Beta::Sessions::BetaManagedAgentsFileRubric, Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextRubric]
-          required :rubric, union: -> { Anthropic::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEvent::Rubric }
+          required :rubric,
+                   union: -> { Anthropic::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEvent::Rubric }
 
           # @!attribute type
           #
@@ -62,11 +63,11 @@ module Anthropic
           #
           #   @param max_iterations [Integer, nil] Evaluate-then-revise cycles before giving up. Default 3, max 20.
           #
-          #   @param outcome_id [String] Server-generated `outc_` ID for this outcome. Referenced by
+          #   @param outcome_id [String] Server-generated `outc_` ID for this outcome.
           #
           #   @param processed_at [Time] Timestamp when the outcome was accepted.
           #
-          #   @param rubric [Anthropic::Models::Beta::Sessions::BetaManagedAgentsFileRubric, Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextRubric] How to grade the outcome. File rubrics are currently resolved to their text cont
+          #   @param rubric [Anthropic::Models::Beta::Sessions::BetaManagedAgentsFileRubric, Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextRubric] How to grade the outcome.
           #
           #   @param type [Symbol, :"user.define_outcome"]
 

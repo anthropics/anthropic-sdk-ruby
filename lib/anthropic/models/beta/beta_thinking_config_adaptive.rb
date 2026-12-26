@@ -34,9 +34,9 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaThinkingConfigAdaptive} for more details.
         #
-        #   @param block_binding [Anthropic::Models::Beta::BetaThinkingBlockBinding, nil] Controls for block binding: what happens when a thinking block this request send
+        #   @param block_binding [Anthropic::Models::Beta::BetaThinkingBlockBinding, nil] Controls for block binding: what happens when a thinking block this request…
         #
-        #   @param display_ [Symbol, Anthropic::Models::Beta::BetaThinkingConfigAdaptive::Display, nil] Controls how thinking content appears in the response. When set to `summarized`,
+        #   @param display_ [Symbol, Anthropic::Models::Beta::BetaThinkingConfigAdaptive::Display, nil] Controls how thinking content appears in the response.
         #
         #   @param type [Symbol, :adaptive]
 
@@ -53,6 +53,7 @@ module Anthropic
           SUMMARIZED = :summarized
           OMITTED = :omitted
           UPDATES = :updates
+          TITLES = :titles
 
           # @!method self.values
           #   @return [Array<Symbol>]

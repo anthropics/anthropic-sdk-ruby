@@ -17,11 +17,11 @@ module Anthropic
           #
           # @param memory_store_id [String] Path param: The ID of the memory store that holds the version (`memstore_...`).
           #
-          # @param view [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryView] Query param: Whether a `memory` or `memory_version` in the response includes its
+          # @param view [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryView] Query param: Whether a `memory` or `memory_version` in the response includes…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -30,12 +30,16 @@ module Anthropic
           # @see Anthropic::Models::Beta::MemoryStores::MemoryVersionRetrieveParams
           def retrieve(memory_version_id, params)
             query_params = [:view]
-            parsed, options = Anthropic::Beta::MemoryStores::MemoryVersionRetrieveParams.dump_request(params)
-            query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
+            parsed, options =
+              Anthropic::Beta::MemoryStores::MemoryVersionRetrieveParams.dump_request(
+                params,
+                :memory_version_id
+              )
             memory_store_id =
               parsed.delete(:memory_store_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
               end
+            query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::MEMORY_STORES_MEMORY_VERSIONS_RETRIEVE,
@@ -49,8 +53,7 @@ module Anthropic
               path: ["v1/memory_stores/%1$s/memory_versions/%2$s", memory_store_id, memory_version_id],
               query: query,
               headers: parsed.except(*query_params).transform_keys(
-                betas: "anthropic-beta",
-                workspace_id: "anthropic-workspace-id"
+                betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
               ),
               model: Anthropic::Beta::MemoryStores::BetaManagedAgentsMemoryVersion,
               options: {extra_headers: {"anthropic-beta" => "agent-memory-2026-07-22"}, **options}
@@ -65,7 +68,7 @@ module Anthropic
           #
           # @overload list(memory_store_id, api_key_id: nil, created_at_gte: nil, created_at_lte: nil, limit: nil, memory_id: nil, operation: nil, page: nil, service_account_id: nil, session_id: nil, view: nil, betas: nil, workspace_id: nil, request_options: {})
           #
-          # @param memory_store_id [String] Path param: The ID of the memory store whose version history to list (
+          # @param memory_store_id [String] Path param: The ID of the memory store whose version history to list…
           #
           # @param api_key_id [String] Query param: Return only versions written with the API key that has this ID.
           #
@@ -73,23 +76,23 @@ module Anthropic
           #
           # @param created_at_lte [Time] Query param: Return versions created at or before this time (inclusive).
           #
-          # @param limit [Integer] Query param: The maximum number of versions to return per page, from 1 to 100. D
+          # @param limit [Integer] Query param: The maximum number of versions to return per page, from 1 to 100.
           #
           # @param memory_id [String] Query param: Return only versions of the memory with this ID (`mem_...`).
           #
           # @param operation [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryVersionOperation] Query param: Return only versions that record this kind of change.
           #
-          # @param page [String] Query param: The `next_page` value from a previous response, to get the next pag
+          # @param page [String] Query param: The `next_page` value from a previous response, to get the next…
           #
-          # @param service_account_id [String] Query param: Return only versions written by the service account with this ID (
+          # @param service_account_id [String] Query param: Return only versions written by the service account with this ID…
           #
           # @param session_id [String] Query param: Return only versions written by the session with this ID.
           #
-          # @param view [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryView] Query param: Whether a `memory` or `memory_version` in the response includes its
+          # @param view [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryView] Query param: Whether a `memory` or `memory_version` in the response includes…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -110,7 +113,8 @@ module Anthropic
                 :session_id,
                 :view
               ]
-            parsed, options = Anthropic::Beta::MemoryStores::MemoryVersionListParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::MemoryStores::MemoryVersionListParams.dump_request(params, :memory_store_id)
             query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},
@@ -132,12 +136,10 @@ module Anthropic
               method: :get,
               path: ["v1/memory_stores/%1$s/memory_versions", memory_store_id],
               query: query.transform_keys(
-                created_at_gte: "created_at[gte]",
-                created_at_lte: "created_at[lte]"
+                created_at_gte: "created_at[gte]", created_at_lte: "created_at[lte]"
               ),
               headers: parsed.except(*query_params).transform_keys(
-                betas: "anthropic-beta",
-                workspace_id: "anthropic-workspace-id"
+                betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
               ),
               page: Anthropic::Internal::PageCursor,
               model: Anthropic::Beta::MemoryStores::BetaManagedAgentsMemoryVersion,
@@ -157,9 +159,9 @@ module Anthropic
           #
           # @param memory_store_id [String] Path param: The ID of the memory store that holds the version (`memstore_...`).
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -167,7 +169,11 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::MemoryStores::MemoryVersionRedactParams
           def redact(memory_version_id, params)
-            parsed, options = Anthropic::Beta::MemoryStores::MemoryVersionRedactParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::MemoryStores::MemoryVersionRedactParams.dump_request(
+                params,
+                :memory_version_id
+              )
             memory_store_id =
               parsed.delete(:memory_store_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")

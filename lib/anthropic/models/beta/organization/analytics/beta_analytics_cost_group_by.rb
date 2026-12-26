@@ -12,6 +12,7 @@ module Anthropic
             ACTOR_TYPE = :actor_type
             AGENT_ID = :agent_id
             API_KEY_ID = :api_key_id
+            CLAUDE_PROJECT_ID = :claude_project_id
             CLAUDE_TAG_CATEGORY = :claude_tag_category
             CLAUDE_TAG_USER_ID = :claude_tag_user_id
             CONTEXT_WINDOW = :context_window

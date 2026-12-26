@@ -31,7 +31,7 @@ module Anthropic
           #
           #   @param id [String] The inference profile ID of the model, such as `us.anthropic.claude-sonnet-5-5`.
           #
-          #   @param effort [Symbol, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockModelConfigParams::Effort::BetaManagedAgentsEffortLevel, Anthropic::Models::Beta::BetaManagedAgentsEffortLow, Anthropic::Models::Beta::BetaManagedAgentsEffortMedium, Anthropic::Models::Beta::BetaManagedAgentsEffortHigh, Anthropic::Models::Beta::BetaManagedAgentsEffortXhigh, Anthropic::Models::Beta::BetaManagedAgentsEffortMax, nil] How hard Claude works on each inference call. Accepts a bare level string (
+          #   @param effort [Symbol, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockModelConfigParams::Effort::BetaManagedAgentsEffortLevel, Anthropic::Models::Beta::BetaManagedAgentsEffortLow, Anthropic::Models::Beta::BetaManagedAgentsEffortMedium, Anthropic::Models::Beta::BetaManagedAgentsEffortHigh, Anthropic::Models::Beta::BetaManagedAgentsEffortXhigh, Anthropic::Models::Beta::BetaManagedAgentsEffortMax, nil] How hard Claude works on each inference call.
 
           # How hard Claude works on each inference call. Accepts a bare level string
           # (`"high"`) or `{"type": "high"}`. When omitted, the model's default level
@@ -43,7 +43,9 @@ module Anthropic
             extend Anthropic::Internal::Type::Union
 
             # How hard Claude works on each turn. Higher levels favor reasoning depth over latency. Not all models accept every level; invalid combinations are rejected at create time.
-            variant enum: -> { Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockModelConfigParams::Effort::BetaManagedAgentsEffortLevel }
+            variant enum: -> {
+              Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockModelConfigParams::Effort::BetaManagedAgentsEffortLevel
+            }
 
             # Low effort. Favors latency over reasoning depth.
             variant -> { Anthropic::Beta::BetaManagedAgentsEffortLow }

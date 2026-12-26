@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class BetaCMEKOperationUnsupportedError < Anthropic::Errors::BadRequestError
+      def error_code: -> :cmek_operation_unsupported
+
+      def details: -> Anthropic::BetaCMEKOperationUnsupportedErrorDetails
+    end
+  end
+end

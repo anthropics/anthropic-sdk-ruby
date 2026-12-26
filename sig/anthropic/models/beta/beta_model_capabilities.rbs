@@ -5,6 +5,7 @@ module Anthropic
     module Beta
       type beta_model_capabilities =
         {
+          async_tools: Anthropic::Beta::BetaCapabilitySupport,
           batch: Anthropic::Beta::BetaCapabilitySupport,
           citations: Anthropic::Beta::BetaCapabilitySupport,
           code_execution: Anthropic::Beta::BetaCapabilitySupport,
@@ -19,6 +20,8 @@ module Anthropic
         }
 
       class BetaModelCapabilities < Anthropic::Internal::Type::BaseModel
+        attr_accessor async_tools: Anthropic::Beta::BetaCapabilitySupport
+
         attr_accessor batch: Anthropic::Beta::BetaCapabilitySupport
 
         attr_accessor citations: Anthropic::Beta::BetaCapabilitySupport
@@ -42,6 +45,7 @@ module Anthropic
         attr_accessor thinking: Anthropic::Beta::BetaThinkingCapability
 
         def initialize: (
+          async_tools: Anthropic::Beta::BetaCapabilitySupport,
           batch: Anthropic::Beta::BetaCapabilitySupport,
           citations: Anthropic::Beta::BetaCapabilitySupport,
           code_execution: Anthropic::Beta::BetaCapabilitySupport,
@@ -56,6 +60,7 @@ module Anthropic
         ) -> void
 
         def to_hash: -> {
+          async_tools: Anthropic::Beta::BetaCapabilitySupport,
           batch: Anthropic::Beta::BetaCapabilitySupport,
           citations: Anthropic::Beta::BetaCapabilitySupport,
           code_execution: Anthropic::Beta::BetaCapabilitySupport,

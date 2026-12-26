@@ -23,9 +23,7 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsManagedMemoryStoreBackend, nil]
           optional :backend,
-                   -> {
-                     Anthropic::Beta::Bedrock::BetaManagedAgentsManagedMemoryStoreBackend
-                   },
+                   -> { Anthropic::Beta::Bedrock::BetaManagedAgentsManagedMemoryStoreBackend },
                    nil?: true
 
           # @!attribute description
@@ -55,15 +53,15 @@ module Anthropic
           #   {Anthropic::Models::Beta::Bedrock::BedrockMemoryStoreCreateParams} for more
           #   details.
           #
-          #   @param name [String] The name of the memory store, 1 to 255 characters long, without control characte
+          #   @param name [String] The name of the memory store, 1 to 255 characters long, without control…
           #
-          #   @param backend [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsManagedMemoryStoreBackend, nil] Where the store's memories are kept. Omitted and null mean `{"type": "managed"}`
+          #   @param backend [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsManagedMemoryStoreBackend, nil] Where the store's memories are kept.
           #
-          #   @param description [String] Free-text description of what the store contains, up to 1,024 characters. Shown
+          #   @param description [String] Free-text description of what the store contains, up to 1,024 characters.
           #
-          #   @param metadata [Hash{Symbol=>String}] Key-value pairs for your own use. At most 16 pairs, keys up to 64 characters, va
+          #   @param metadata [Hash{Symbol=>String}] Key-value pairs for your own use.
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
         end

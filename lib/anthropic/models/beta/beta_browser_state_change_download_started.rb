@@ -29,7 +29,7 @@ module Anthropic
         #   {Anthropic::Models::Beta::BetaBrowserStateChangeDownloadStarted} for more
         #   details.
         #
-        #   @param download_id [String] The caller-assigned identifier for this download, stable across the state change
+        #   @param download_id [String] The caller-assigned identifier for this download, stable across the state…
         #
         #   @param url [String] The final post-redirect URL the download was served from.
         #

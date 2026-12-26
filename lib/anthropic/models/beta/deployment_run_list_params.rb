@@ -96,19 +96,19 @@ module Anthropic
         #
         #   @param created_at_lte [Time] Return runs created at or before this time (inclusive).
         #
-        #   @param deployment_id [String] Filter to a specific deployment. Omit to list across all deployments in the work
+        #   @param deployment_id [String] Filter to a specific deployment.
         #
-        #   @param has_error [Boolean] Filter: true for runs with non-null `error`, false for runs with non-null
+        #   @param has_error [Boolean] Filter: true for runs with non-null `error`, false for runs with non-null…
         #
         #   @param limit [Integer] Maximum results per page. Default 20, maximum 1000.
         #
-        #   @param page [String] Opaque pagination cursor. Pass `next_page` from the previous response. Invalid o
+        #   @param page [String] Opaque pagination cursor. Pass `next_page` from the previous response.
         #
         #   @param trigger_type [Symbol, Anthropic::Models::Beta::BetaManagedAgentsTriggerType] Filter runs by what triggered them. Omit to return all runs.
         #
-        #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+        #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
         #
-        #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        #   @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
       end

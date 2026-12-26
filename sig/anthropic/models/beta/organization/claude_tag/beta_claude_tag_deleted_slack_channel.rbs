@@ -4,16 +4,30 @@ module Anthropic
       module Organization
         module ClaudeTag
           type beta_claude_tag_deleted_slack_channel =
-            { id: String, type: :slack_channel_deleted }
+            {
+              id: String,
+              slack_channel_id: String,
+              type: :slack_channel_deleted
+            }
 
           class BetaClaudeTagDeletedSlackChannel < Anthropic::Internal::Type::BaseModel
             attr_accessor id: String
 
+            attr_accessor slack_channel_id: String
+
             attr_accessor type: :slack_channel_deleted
 
-            def initialize: (id: String, ?type: :slack_channel_deleted) -> void
+            def initialize: (
+              id: String,
+              slack_channel_id: String,
+              ?type: :slack_channel_deleted
+            ) -> void
 
-            def to_hash: -> { id: String, type: :slack_channel_deleted }
+            def to_hash: -> {
+              id: String,
+              slack_channel_id: String,
+              type: :slack_channel_deleted
+            }
           end
         end
       end

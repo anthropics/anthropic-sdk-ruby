@@ -1,0 +1,81 @@
+module Anthropic
+  module Models
+    module Organization
+      class PluginVersion = Plugins::PluginVersion
+
+      module Plugins
+        type plugin_version =
+          {
+            id: String,
+            components: ::Array[Anthropic::Organization::PluginComponent]?,
+            content_scan: Anthropic::Organization::PluginContentScan?,
+            created_at: Time,
+            created_by: Anthropic::Models::Organization::plugin_actor?,
+            description: String?,
+            display_name: String?,
+            manifest_version: String?,
+            plugin_id: String,
+            reach: Anthropic::Models::Organization::plugin_reach?,
+            release_notes: String?,
+            type: :plugin_version
+          }
+
+        class PluginVersion < Anthropic::Internal::Type::BaseModel
+          attr_accessor id: String
+
+          attr_accessor components: ::Array[Anthropic::Organization::PluginComponent]?
+
+          attr_accessor content_scan: Anthropic::Organization::PluginContentScan?
+
+          attr_accessor created_at: Time
+
+          attr_accessor created_by: Anthropic::Models::Organization::plugin_actor?
+
+          attr_accessor description: String?
+
+          attr_accessor display_name: String?
+
+          attr_accessor manifest_version: String?
+
+          attr_accessor plugin_id: String
+
+          attr_accessor reach: Anthropic::Models::Organization::plugin_reach?
+
+          attr_accessor release_notes: String?
+
+          attr_accessor type: :plugin_version
+
+          def initialize: (
+            id: String,
+            components: ::Array[Anthropic::Organization::PluginComponent]?,
+            content_scan: Anthropic::Organization::PluginContentScan?,
+            created_at: Time,
+            created_by: Anthropic::Models::Organization::plugin_actor?,
+            description: String?,
+            display_name: String?,
+            manifest_version: String?,
+            plugin_id: String,
+            reach: Anthropic::Models::Organization::plugin_reach?,
+            release_notes: String?,
+            ?type: :plugin_version
+          ) -> void
+
+          def to_hash: -> {
+            id: String,
+            components: ::Array[Anthropic::Organization::PluginComponent]?,
+            content_scan: Anthropic::Organization::PluginContentScan?,
+            created_at: Time,
+            created_by: Anthropic::Models::Organization::plugin_actor?,
+            description: String?,
+            display_name: String?,
+            manifest_version: String?,
+            plugin_id: String,
+            reach: Anthropic::Models::Organization::plugin_reach?,
+            release_notes: String?,
+            type: :plugin_version
+          }
+        end
+      end
+    end
+  end
+end

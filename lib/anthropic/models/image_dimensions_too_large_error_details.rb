@@ -31,9 +31,9 @@ module Anthropic
       #   Some parameter documentations has been truncated, see
       #   {Anthropic::Models::ImageDimensionsTooLargeErrorDetails} for more details.
       #
-      #   @param max_side_length_pixels [Integer] The limit the images exceeded: the largest width or height, in pixels, that an i
+      #   @param max_side_length_pixels [Integer] The limit the images exceeded: the largest width or height, in pixels, that an…
       #
-      #   @param paths [Array<String>] The position of every image over the limit, in the order you sent them, nested b
+      #   @param paths [Array<String>] The position of every image over the limit, in the order you sent them, nested…
       #
       #   @param error_code [Symbol, :image_dimensions_too_large]
     end

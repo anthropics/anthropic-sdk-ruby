@@ -103,17 +103,17 @@ module Anthropic
           #   {Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemory} for more
           #   details.
           #
-          #   @param id [String] The unique ID of the memory (`mem_...`). It stays the same when the memory's pat
+          #   @param id [String] The unique ID of the memory (`mem_...`).
           #
-          #   @param content_sha256 [String] Lowercase hex SHA-256 digest of the UTF-8 `content` bytes (64 characters). The s
+          #   @param content_sha256 [String] Lowercase hex SHA-256 digest of the UTF-8 `content` bytes (64 characters).
           #
-          #   @param content_size_bytes [Integer] The size of the memory's `content` in UTF-8 bytes. It is set regardless of
+          #   @param content_size_bytes [Integer] The size of the memory's `content` in UTF-8 bytes.
           #
           #   @param created_at [Time] When this memory was created, in RFC 3339 format.
           #
           #   @param memory_store_id [String] ID of the memory store this memory belongs to (a `memstore_...` value).
           #
-          #   @param memory_version_id [String] The ID of the memory version that holds the memory's current content (
+          #   @param memory_version_id [String] The ID of the memory version that holds the memory's current content…
           #
           #   @param path [String] Hierarchical path of the memory within the store, e.g. `/projects/foo/notes.md`.
           #

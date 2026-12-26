@@ -77,7 +77,7 @@ module Anthropic
         #
         #   @param usage [Anthropic::Models::Beta::BetaMessageDeltaUsage] Billing and rate-limit usage.
         #
-        #   @param input_transformations [Array<Anthropic::Models::Beta::BetaThinkingDroppedInputTransformation, Anthropic::Models::Beta::BetaThinkingMismatchAllowedInputTransformation>, nil] Changes the API made to the request's input before showing it to the model,
+        #   @param input_transformations [Array<Anthropic::Models::Beta::BetaThinkingDroppedInputTransformation, Anthropic::Models::Beta::BetaThinkingMismatchAllowedInputTransformation>, nil] Changes the API made to the request's input before showing it to the model, and…
         #
         #   @param type [Symbol, :message_delta]
 
@@ -96,8 +96,8 @@ module Anthropic
           #
           #   This is `null` when the `stop_reason` has no additional detail to report.
           #
-          #   @return [Anthropic::Models::Beta::BetaRefusalStopDetails, nil]
-          required :stop_details, -> { Anthropic::Beta::BetaRefusalStopDetails }, nil?: true
+          #   @return [Anthropic::Models::Beta::BetaRefusalStopDetails, Anthropic::Models::Beta::BetaPauseStopDetails, Anthropic::Models::Beta::BetaMaxTokensStopDetails, Anthropic::Models::Beta::BetaServerTimeoutStopDetails, Anthropic::Models::Beta::BetaEndTurnStopDetails, Anthropic::Models::Beta::BetaToolUseStopDetails, Anthropic::Models::Beta::BetaStopSequenceStopDetails, Anthropic::Models::Beta::BetaCompactionStopDetails, Anthropic::Models::Beta::BetaModelContextWindowExceededStopDetails, Anthropic::Models::Beta::BetaSchemaEnforcementFailedStopDetails, nil]
+          required :stop_details, union: -> { Anthropic::Beta::BetaStopDetails }, nil?: true
 
           # @!attribute stop_reason
           #
@@ -115,7 +115,7 @@ module Anthropic
           #
           #   @param container [Anthropic::Models::Beta::BetaContainer, nil] Information about the container used in this request.
           #
-          #   @param stop_details [Anthropic::Models::Beta::BetaRefusalStopDetails, nil] Structured information about why model output stopped.
+          #   @param stop_details [Anthropic::Models::Beta::BetaRefusalStopDetails, Anthropic::Models::Beta::BetaPauseStopDetails, Anthropic::Models::Beta::BetaMaxTokensStopDetails, Anthropic::Models::Beta::BetaServerTimeoutStopDetails, Anthropic::Models::Beta::BetaEndTurnStopDetails, Anthropic::Models::Beta::BetaToolUseStopDetails, Anthropic::Models::Beta::BetaStopSequenceStopDetails, Anthropic::Models::Beta::BetaCompactionStopDetails, Anthropic::Models::Beta::BetaModelContextWindowExceededStopDetails, Anthropic::Models::Beta::BetaSchemaEnforcementFailedStopDetails, nil] Structured information about why model output stopped.
           #
           #   @param stop_reason [Symbol, Anthropic::Models::Beta::BetaStopReason, nil]
           #

@@ -43,9 +43,9 @@ module Anthropic
       #
       #   @param id [String]
       #
-      #   @param caller_ [Anthropic::Models::DirectCaller, Anthropic::Models::ServerToolCaller, Anthropic::Models::ServerToolCaller20260120] Which party invoked the tool call: the model directly, or a server tool on its b
+      #   @param caller_ [Anthropic::Models::DirectCaller, Anthropic::Models::ServerToolCaller, Anthropic::Models::ServerToolCaller20260120] Which party invoked the tool call: the model directly, or a server tool on its…
       #
-      #   @param input [Anthropic::Models::ComputerRightClickInput] Click the right mouse button at the specified (x, y) pixel coordinate, or the
+      #   @param input [Anthropic::Models::ComputerRightClickInput] Click the right mouse button at the specified (x, y) pixel coordinate, or the…
       #
       #   @param name [Symbol, :right_click]
       #

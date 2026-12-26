@@ -32,7 +32,7 @@ module Anthropic
           #
           #   @param data [String] Base64-encoded image data.
           #
-          #   @param media_type [String] MIME type of the image (e.g., "image/png", "image/jpeg", "image/gif", "image/web
+          #   @param media_type [String] MIME type of the image (e.g., "image/png", "image/jpeg", "image/gif"…
           #
           #   @param type [Symbol, :base64]
         end

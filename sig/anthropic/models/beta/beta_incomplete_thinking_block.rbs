@@ -1,0 +1,20 @@
+module Anthropic
+  module Models
+    class BetaIncompleteThinkingBlock = Beta::BetaIncompleteThinkingBlock
+
+    module Beta
+      type beta_incomplete_thinking_block =
+        { thinking: String, type: :incomplete_thinking }
+
+      class BetaIncompleteThinkingBlock < Anthropic::Internal::Type::BaseModel
+        attr_accessor thinking: String
+
+        attr_accessor type: :incomplete_thinking
+
+        def initialize: (thinking: String, ?type: :incomplete_thinking) -> void
+
+        def to_hash: -> { thinking: String, type: :incomplete_thinking }
+      end
+    end
+  end
+end

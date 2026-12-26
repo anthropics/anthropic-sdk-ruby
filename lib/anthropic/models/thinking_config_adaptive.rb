@@ -25,7 +25,7 @@ module Anthropic
       #   Some parameter documentations has been truncated, see
       #   {Anthropic::Models::ThinkingConfigAdaptive} for more details.
       #
-      #   @param display_ [Symbol, Anthropic::Models::ThinkingConfigAdaptive::Display, nil] Controls how thinking content appears in the response. When set to `summarized`,
+      #   @param display_ [Symbol, Anthropic::Models::ThinkingConfigAdaptive::Display, nil] Controls how thinking content appears in the response.
       #
       #   @param type [Symbol, :adaptive]
 

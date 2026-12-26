@@ -42,11 +42,11 @@ module Anthropic
             #   {Anthropic::Models::Beta::Organization::Analytics::BetaAnalyticsUsageItem} for
             #   more details.
             #
-            #   @param ending_at [Time] End of the period this row covers (exclusive), as an RFC 3339 UTC timestamp: the
+            #   @param ending_at [Time] End of the period this row covers (exclusive), as an RFC 3339 UTC timestamp…
             #
             #   @param group [Anthropic::Models::Beta::Organization::Analytics::BetaAnalyticsUsageGroup] The dimension values this row's usage is broken out by.
             #
-            #   @param starting_at [Time] Start of the period this row covers (inclusive), as an RFC 3339 UTC timestamp: t
+            #   @param starting_at [Time] Start of the period this row covers (inclusive), as an RFC 3339 UTC timestamp…
             #
             #   @param usage [Anthropic::Models::Beta::Organization::Analytics::BetaAnalyticsUsageMetrics] Token usage for this row.
           end

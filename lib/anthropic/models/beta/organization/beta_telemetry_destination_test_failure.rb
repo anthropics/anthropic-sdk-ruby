@@ -27,7 +27,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaTelemetryDestinationTestFailure} for
           #   more details.
           #
-          #   @param error [String] A message that describes why the test span was not delivered, including the HTTP
+          #   @param error [String] A message that describes why the test span was not delivered, including the…
           #
           #   @param type [Symbol, :failure]
         end

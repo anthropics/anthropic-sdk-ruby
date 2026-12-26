@@ -1,0 +1,21 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        module ClaudeTag
+          module Bundles
+            type beta_claude_tag_bundle_domain_block = { type: :block }
+
+            class BetaClaudeTagBundleDomainBlock < Anthropic::Internal::Type::BaseModel
+              attr_accessor type: :block
+
+              def initialize: (?type: :block) -> void
+
+              def to_hash: -> { type: :block }
+            end
+          end
+        end
+      end
+    end
+  end
+end

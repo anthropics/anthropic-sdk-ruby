@@ -25,7 +25,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaTelemetryDestinationTestResponse}
           #   for more details.
           #
-          #   @param result [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationTestSuccess, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationTestFailure] How the test went: `success` when the destination answered with a 2xx status, el
+          #   @param result [Anthropic::Models::Beta::Organization::BetaTelemetryDestinationTestSuccess, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationTestFailure] How the test went: `success` when the destination answered with a 2xx status…
           #
           #   @param type [Symbol, :telemetry_destination_test]
         end

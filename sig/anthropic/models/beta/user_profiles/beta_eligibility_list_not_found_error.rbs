@@ -1,0 +1,13 @@
+module Anthropic
+  module Models
+    module Beta
+      module UserProfiles
+        class BetaEligibilityListNotFoundError < Anthropic::Errors::NotFoundError
+          def error_code: -> :eligibility_list_not_found
+
+          def details: -> Anthropic::Beta::UserProfiles::BetaEligibilityListNotFoundErrorDetails
+        end
+      end
+    end
+  end
+end

@@ -1,0 +1,71 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        module Connectors
+          type beta_connector_rbac_role =
+            {
+              connector_id: String,
+              granted_via: Anthropic::Models::Beta::Organization::Connectors::BetaConnectorRBACRole::granted_via?,
+              permission: Anthropic::Models::Beta::Organization::Connectors::BetaConnectorRBACRole::permission,
+              rbac_role_id: String,
+              type: :connector_rbac_role
+            }
+
+          class BetaConnectorRBACRole < Anthropic::Internal::Type::BaseModel
+            attr_accessor connector_id: String
+
+            attr_accessor granted_via: Anthropic::Models::Beta::Organization::Connectors::BetaConnectorRBACRole::granted_via?
+
+            attr_accessor permission: Anthropic::Models::Beta::Organization::Connectors::BetaConnectorRBACRole::permission
+
+            attr_accessor rbac_role_id: String
+
+            attr_accessor type: :connector_rbac_role
+
+            def initialize: (
+              connector_id: String,
+              granted_via: Anthropic::Models::Beta::Organization::Connectors::BetaConnectorRBACRole::granted_via?,
+              permission: Anthropic::Models::Beta::Organization::Connectors::BetaConnectorRBACRole::permission,
+              rbac_role_id: String,
+              ?type: :connector_rbac_role
+            ) -> void
+
+            def to_hash: -> {
+              connector_id: String,
+              granted_via: Anthropic::Models::Beta::Organization::Connectors::BetaConnectorRBACRole::granted_via?,
+              permission: Anthropic::Models::Beta::Organization::Connectors::BetaConnectorRBACRole::permission,
+              rbac_role_id: String,
+              type: :connector_rbac_role
+            }
+
+            type granted_via = :all_connectors | :connector
+
+            module GrantedVia
+              extend Anthropic::Internal::Type::Enum
+
+              ALL_CONNECTORS: :all_connectors
+              CONNECTOR: :connector
+
+              def self?.values: -> ::Array[Anthropic::Models::Beta::Organization::Connectors::BetaConnectorRBACRole::granted_via]
+            end
+
+            type permission = :allow | :ask | :blocked | :custom | :unknown
+
+            module Permission
+              extend Anthropic::Internal::Type::Enum
+
+              ALLOW: :allow
+              ASK: :ask
+              BLOCKED: :blocked
+              CUSTOM: :custom
+              UNKNOWN: :unknown
+
+              def self?.values: -> ::Array[Anthropic::Models::Beta::Organization::Connectors::BetaConnectorRBACRole::permission]
+            end
+          end
+        end
+      end
+    end
+  end
+end

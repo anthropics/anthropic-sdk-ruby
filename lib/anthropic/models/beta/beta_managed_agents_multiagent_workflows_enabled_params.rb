@@ -26,7 +26,9 @@ module Anthropic
         #   @return [Array<Anthropic::Models::Beta::BetaManagedAgentsAgentParams, Anthropic::Models::Beta::BetaManagedAgentsMultiagentSelfParams, String>, nil]
         optional :predefined_agents,
                  -> {
-                   Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaManagedAgentsMultiagentPredefinedAgentParams]
+                   Anthropic::Internal::Type::ArrayOf[
+                     union: Anthropic::Beta::BetaManagedAgentsMultiagentPredefinedAgentParams
+                   ]
                  },
                  nil?: true
 
@@ -43,7 +45,7 @@ module Anthropic
         #
         #   @param inline_agents [Anthropic::Models::Beta::BetaManagedAgentsMultiagentInlineAgentsEnabledParams, Anthropic::Models::Beta::BetaManagedAgentsMultiagentInlineAgentsDisabledParams, nil] Whether a run's plan can define inline agents. Defaults to enabled.
         #
-        #   @param predefined_agents [Array<Anthropic::Models::Beta::BetaManagedAgentsAgentParams, Anthropic::Models::Beta::BetaManagedAgentsMultiagentSelfParams, String>, nil] Predefined agents that a run's plan can use. At most 20. Defaults to null. Null
+        #   @param predefined_agents [Array<Anthropic::Models::Beta::BetaManagedAgentsAgentParams, Anthropic::Models::Beta::BetaManagedAgentsMultiagentSelfParams, String>, nil] Predefined agents that a run's plan can use. At most 20. Defaults to null.
         #
         #   @param type [Symbol, :enabled]
       end

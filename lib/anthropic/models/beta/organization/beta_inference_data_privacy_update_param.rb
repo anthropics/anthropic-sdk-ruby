@@ -17,9 +17,13 @@ module Anthropic
           #   the change takes effect. `external` sends it to the External Storage that
           #   `external_storage_id` names. `internal` means no External Storage: it goes to
           #   Anthropic's storage or, on a cloud provider's platform, to that provider's
+          #   storage. Organizations with zero data retention must use the Console to change
+          #   to `internal`. For these organizations, `none` turns retention off and detaches
+          #   this field's External Storage, while changing to `external` turns retention on.
+          #   If an existing Workspace can't change to `external`, create a new one with that
           #   storage. When omitted, unchanged. Cannot be null.
           #
-          #   @return [Anthropic::Models::Beta::Organization::BetaInternalStorageParam, Anthropic::Models::Beta::Organization::BetaExternalStorageMemberParam, nil]
+          #   @return [Anthropic::Models::Beta::Organization::BetaInternalStorageParam, Anthropic::Models::Beta::Organization::BetaExternalStorageMemberParam, Anthropic::Models::Beta::Organization::BetaNoStorageParam, nil]
           optional :safeguards_storage, union: -> { Anthropic::Beta::Organization::BetaStorageMemberParam }
 
           # @!attribute transcripts_storage
@@ -29,7 +33,7 @@ module Anthropic
           #   means no External Storage, so no more copies are made. When omitted, unchanged.
           #   Cannot be null.
           #
-          #   @return [Anthropic::Models::Beta::Organization::BetaInternalStorageParam, Anthropic::Models::Beta::Organization::BetaExternalStorageMemberParam, nil]
+          #   @return [Anthropic::Models::Beta::Organization::BetaInternalStorageParam, Anthropic::Models::Beta::Organization::BetaExternalStorageMemberParam, Anthropic::Models::Beta::Organization::BetaNoStorageParam, nil]
           optional :transcripts_storage, union: -> { Anthropic::Beta::Organization::BetaStorageMemberParam }
 
           # @!method initialize(human_review: nil, safeguards_storage: nil, transcripts_storage: nil)
@@ -43,9 +47,9 @@ module Anthropic
           #
           #   @param human_review [Anthropic::Models::Beta::Organization::BetaAnthropicHumanReviewParam] Whether Anthropic's human review applies to the Workspace from now on.
           #
-          #   @param safeguards_storage [Anthropic::Models::Beta::Organization::BetaInternalStorageParam, Anthropic::Models::Beta::Organization::BetaExternalStorageMemberParam] Where the data Anthropic's safeguards systems retain for the Workspace goes once
+          #   @param safeguards_storage [Anthropic::Models::Beta::Organization::BetaInternalStorageParam, Anthropic::Models::Beta::Organization::BetaExternalStorageMemberParam, Anthropic::Models::Beta::Organization::BetaNoStorageParam] Where the data Anthropic's safeguards systems retain for the Workspace goes…
           #
-          #   @param transcripts_storage [Anthropic::Models::Beta::Organization::BetaInternalStorageParam, Anthropic::Models::Beta::Organization::BetaExternalStorageMemberParam] Where copies of the Workspace's transcripts and its cases (Anthropic's safety fi
+          #   @param transcripts_storage [Anthropic::Models::Beta::Organization::BetaInternalStorageParam, Anthropic::Models::Beta::Organization::BetaExternalStorageMemberParam, Anthropic::Models::Beta::Organization::BetaNoStorageParam] Where copies of the Workspace's transcripts and its cases (Anthropic's safety…
         end
       end
     end

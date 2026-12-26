@@ -15,7 +15,8 @@ module Anthropic
               headers: T::Hash[String, String],
               body: T.anything,
               deadline: Float,
-              timeout: Float
+              timeout: Float,
+              stream: T.nilable(T::Hash[Symbol, T.anything])
             }
           end
 
@@ -47,15 +48,20 @@ module Anthropic
           end
 
           # @api private
-          sig { params(conn: Net::HTTP, deadline: Float).void }
-          def calibrate_socket_timeout(conn, deadline)
+          sig do
+            params(
+              conn: Net::HTTP,
+              deadline: T.nilable(Float),
+              idle_timeout: T.nilable(Float)
+            ).void
+          end
+          def calibrate_socket_timeout(conn, deadline, idle_timeout = nil)
           end
 
           # @api private
           sig do
             params(
-              request:
-                Anthropic::Internal::Transport::PooledNetRequester::Request,
+              request: PooledNetRequester::Request,
               blk: T.proc.params(arg0: String).void
             ).returns([Net::HTTPGenericRequest, T.proc.void])
           end
@@ -77,7 +83,7 @@ module Anthropic
         # @api private
         sig do
           params(
-            request: Anthropic::Internal::Transport::PooledNetRequester::Request
+            request: Internal::Transport::PooledNetRequester::Request
           ).returns([Integer, Net::HTTPResponse, T::Enumerable[String]])
         end
         def execute(request)
@@ -91,7 +97,7 @@ module Anthropic
           ).returns(T.attached_class)
         end
         def self.new(
-          size: Anthropic::Internal::Transport::PooledNetRequester::DEFAULT_MAX_CONNECTIONS,
+          size: Internal::Transport::PooledNetRequester::DEFAULT_MAX_CONNECTIONS,
           proxy: nil
         )
         end

@@ -31,7 +31,10 @@ module Anthropic
           # The turn stopped because the context was compacted the maximum number of times
           # in a row without the model producing a message or a tool call, not because a
           # request failed. The thread goes idle with `stop_reason: retries_exhausted` (a
-          # child thread then terminates); the next `user.message` starts a new turn.
+          # child thread then terminates); the next `user.message` starts a new turn. If the
+          # session has `async_tools` enabled, the thread can stay `running` first. It can
+          # also go idle with `requires_action`, without terminating, if a tool call still
+          # waits on the client.
           sig do
             params(
               message: String,

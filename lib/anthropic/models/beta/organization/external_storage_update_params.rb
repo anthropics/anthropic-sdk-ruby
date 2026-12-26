@@ -35,7 +35,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::ExternalStorageUpdateParams} for more
           #   details.
           #
-          #   @param external_storage_id [String] The External Storage ID, which starts with `estrg_`. Through Claude Platform on
+          #   @param external_storage_id [String] The External Storage ID, which starts with `estrg_`.
           #
           #   @param display_name [String, nil] Human-friendly display name; null clears it.
           #

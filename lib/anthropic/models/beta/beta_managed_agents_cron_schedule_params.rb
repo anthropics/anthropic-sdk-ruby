@@ -33,9 +33,9 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaManagedAgentsCronScheduleParams} for more details.
         #
-        #   @param expression [String] 5-field POSIX cron expression: minute hour day-of-month month day-of-week (e.g.,
+        #   @param expression [String] 5-field POSIX cron expression: minute hour day-of-month month day-of-week…
         #
-        #   @param timezone [String] Required. IANA timezone identifier (e.g., "America/Los_Angeles", "UTC"). Validat
+        #   @param timezone [String] Required. IANA timezone identifier (e.g., "America/Los_Angeles", "UTC").
         #
         #   @param type [Symbol, :cron]
       end

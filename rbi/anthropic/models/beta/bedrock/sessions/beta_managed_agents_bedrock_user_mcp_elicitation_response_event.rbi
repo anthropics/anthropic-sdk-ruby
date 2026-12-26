@@ -75,7 +75,9 @@ module Anthropic
                   T.nilable(
                     T.any(
                       Anthropic::Beta::Bedrock::BetaManagedAgentsPersonActor::OrHash,
-                      Anthropic::Beta::Bedrock::BetaManagedAgentsRoleActor::OrHash
+                      Anthropic::Beta::Bedrock::BetaManagedAgentsRoleActor::OrHash,
+                      Anthropic::Beta::Bedrock::BetaManagedAgentsIAMUserActor::OrHash,
+                      Anthropic::Beta::Bedrock::BetaManagedAgentsRootUserActor::OrHash
                     )
                   ),
                 session_thread_id: T.nilable(String),

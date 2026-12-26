@@ -25,9 +25,7 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaClaudeTagGuestPolicyAllow, Anthropic::Models::Beta::Organization::BetaClaudeTagGuestPolicyRestrict, Anthropic::Models::Beta::Organization::BetaClaudeTagGuestPolicyChannelOnly, nil]
           required :guest_policy,
-                   union: -> {
-                     Anthropic::Beta::Organization::BetaClaudeTagGuestPolicy
-                   },
+                   union: -> { Anthropic::Beta::Organization::BetaClaudeTagGuestPolicy },
                    nil?: true
 
           # @!attribute instructions
@@ -54,9 +52,7 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaClaudeTagReplyModeAutomatic, Anthropic::Models::Beta::Organization::BetaClaudeTagReplyModeMentionOnly, Anthropic::Models::Beta::Organization::BetaClaudeTagReplyModeAlwaysAwake, Anthropic::Models::Beta::Organization::BetaClaudeTagReplyModeThread, nil]
           required :reply_mode,
-                   union: -> {
-                     Anthropic::Beta::Organization::BetaClaudeTagReplyMode
-                   },
+                   union: -> { Anthropic::Beta::Organization::BetaClaudeTagReplyMode },
                    nil?: true
 
           # @!method initialize(enabled:, environment_id:, guest_policy:, instructions:, model:, reply_mode:)
@@ -71,15 +67,15 @@ module Anthropic
           #
           #   @param enabled [Boolean, nil] Whether Claude is on. The nearest settings level that sets it decides.
           #
-          #   @param environment_id [String, nil] The environment Claude's sessions run in, starting with `env_`, or the identifie
+          #   @param environment_id [String, nil] The environment Claude's sessions run in, starting with `env_`, or the…
           #
-          #   @param guest_policy [Anthropic::Models::Beta::Organization::BetaClaudeTagGuestPolicyAllow, Anthropic::Models::Beta::Organization::BetaClaudeTagGuestPolicyRestrict, Anthropic::Models::Beta::Organization::BetaClaudeTagGuestPolicyChannelOnly, nil] What Claude does in a channel while a Slack guest is in it. The nearest settings
+          #   @param guest_policy [Anthropic::Models::Beta::Organization::BetaClaudeTagGuestPolicyAllow, Anthropic::Models::Beta::Organization::BetaClaudeTagGuestPolicyRestrict, Anthropic::Models::Beta::Organization::BetaClaudeTagGuestPolicyChannelOnly, nil] What Claude does in a channel while a Slack guest is in it.
           #
-          #   @param instructions [String, nil] Instructions for Claude. Instructions add up: the text of every settings level t
+          #   @param instructions [String, nil] Instructions for Claude.
           #
-          #   @param model [String, nil] The model Claude uses: a model identifier or the name of a model line. The neare
+          #   @param model [String, nil] The model Claude uses: a model identifier or the name of a model line.
           #
-          #   @param reply_mode [Anthropic::Models::Beta::Organization::BetaClaudeTagReplyModeAutomatic, Anthropic::Models::Beta::Organization::BetaClaudeTagReplyModeMentionOnly, Anthropic::Models::Beta::Organization::BetaClaudeTagReplyModeAlwaysAwake, Anthropic::Models::Beta::Organization::BetaClaudeTagReplyModeThread, nil] How Claude takes part in the channel. Only a channel stores one, and no settings
+          #   @param reply_mode [Anthropic::Models::Beta::Organization::BetaClaudeTagReplyModeAutomatic, Anthropic::Models::Beta::Organization::BetaClaudeTagReplyModeMentionOnly, Anthropic::Models::Beta::Organization::BetaClaudeTagReplyModeAlwaysAwake, Anthropic::Models::Beta::Organization::BetaClaudeTagReplyModeThread, nil] How Claude takes part in the channel.
         end
       end
     end

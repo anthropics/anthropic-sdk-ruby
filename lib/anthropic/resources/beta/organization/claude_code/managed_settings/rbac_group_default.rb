@@ -25,7 +25,7 @@ module Anthropic
               #
               # @overload retrieve(betas: nil, request_options: {})
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #
@@ -49,7 +49,8 @@ module Anthropic
                   headers: parsed.transform_keys(betas: "anthropic-beta"),
                   model: Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupDefaultManagedSettings,
                   options: {
-                    extra_headers: {"anthropic-beta" => "ce-claude-code-managed-settings-2026-10-06"}, **options
+                    extra_headers: {"anthropic-beta" => "ce-claude-code-managed-settings-2026-10-06"},
+                    **options
                   }
                 )
               end
@@ -74,9 +75,9 @@ module Anthropic
               #
               # @overload update(settings:, betas: nil, request_options: {})
               #
-              # @param settings [Hash{Symbol=>Object}, nil] Body param: The whole settings document, a JSON object of Claude Code managed se
+              # @param settings [Hash{Symbol=>Object}, nil] Body param: The whole settings document, a JSON object of Claude Code managed…
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #
@@ -106,7 +107,8 @@ module Anthropic
                   body: parsed.except(*header_params.keys),
                   model: Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeRBACGroupDefaultManagedSettings,
                   options: {
-                    extra_headers: {"anthropic-beta" => "ce-claude-code-managed-settings-2026-10-06"}, **options
+                    extra_headers: {"anthropic-beta" => "ce-claude-code-managed-settings-2026-10-06"},
+                    **options
                   }
                 )
               end

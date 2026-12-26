@@ -26,35 +26,35 @@ module Anthropic
             #
             # @overload list(starting_at:, bucket_width: nil, claude_tag_categories: nil, claude_tag_user_ids: nil, context_windows: nil, ending_at: nil, group_by: nil, inference_geos: nil, limit: nil, models: nil, page: nil, products: nil, rbac_group_ids: nil, slack_channel_ids: nil, speeds: nil, user_ids: nil, request_options: {})
             #
-            # @param starting_at [Time] Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days a
+            # @param starting_at [Time] Start of range, inclusive. RFC 3339 tz-aware.
             #
             # @param bucket_width [Symbol, Anthropic::Models::Beta::Organization::Analytics::UsageReportListParams::BucketWidth] Time bucket granularity.
             #
-            # @param claude_tag_categories [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsClaudeTagCategory>, nil] Filter to Claude Tag (Claude in Slack) usage in specific spend categories. Usage
+            # @param claude_tag_categories [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsClaudeTagCategory>, nil] Filter to Claude Tag (Claude in Slack) usage in specific spend categories.
             #
-            # @param claude_tag_user_ids [Array<String>, nil] Filter to Claude Tag (Claude in Slack) usage attributed to specific Slack users,
+            # @param claude_tag_user_ids [Array<String>, nil] Filter to Claude Tag (Claude in Slack) usage attributed to specific Slack…
             #
-            # @param context_windows [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsContextWindow>, nil] Filter to specific context-window pricing tiers. Use `group_by[]=context_window`
+            # @param context_windows [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsContextWindow>, nil] Filter to specific context-window pricing tiers.
             #
-            # @param ending_at [Time, nil] End of range, exclusive. When omitted, defaults to the earlier of now and
+            # @param ending_at [Time, nil] End of range, exclusive.
             #
-            # @param group_by [Array<Symbol, Anthropic::Models::Beta::Organization::Analytics::UsageReportListParams::GroupBy>, nil] Dimensions to break each time bucket out by. Defaults to no grouping (one total
+            # @param group_by [Array<Symbol, Anthropic::Models::Beta::Organization::Analytics::UsageReportListParams::GroupBy>, nil] Dimensions to break each time bucket out by.
             #
-            # @param inference_geos [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsInferenceGeoFilter>, nil] Filter to specific inference regions. `not_available` matches rows where the reg
+            # @param inference_geos [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsInferenceGeoFilter>, nil] Filter to specific inference regions.
             #
-            # @param limit [Integer, nil] Maximum number of time buckets per page. Defaults and caps vary by
+            # @param limit [Integer, nil] Maximum number of time buckets per page.
             #
-            # @param models [Array<String>, nil] Models to include. Defaults to all models. Use `group_by[]=model` to break out p
+            # @param models [Array<String>, nil] Models to include. Defaults to all models.
             #
             # @param page [String, nil] Opaque cursor from a previous response's `next_page` field.
             #
-            # @param products [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsProductFilter>, nil] Product surfaces to include. Defaults to all products. Use `group_by[]=product`
+            # @param products [Array<Symbol, Anthropic::Models::Beta::Organization::BetaAnalyticsProductFilter>, nil] Product surfaces to include. Defaults to all products.
             #
-            # @param rbac_group_ids [Array<String>, nil] Filter to usage attributed to specific RBAC groups. Accepts tagged RBAC group ID
+            # @param rbac_group_ids [Array<String>, nil] Filter to usage attributed to specific RBAC groups.
             #
-            # @param slack_channel_ids [Array<String>, nil] Filter to usage originating from specific Slack channels. Use
+            # @param slack_channel_ids [Array<String>, nil] Filter to usage originating from specific Slack channels.
             #
-            # @param speeds [Array<Symbol, Anthropic::Models::Beta::Organization::Analytics::UsageReportListParams::Speed>, nil] Filter to fast or standard inference mode. Use `group_by[]=speed` to break out p
+            # @param speeds [Array<Symbol, Anthropic::Models::Beta::Organization::Analytics::UsageReportListParams::Speed>, nil] Filter to fast or standard inference mode.
             #
             # @param user_ids [Array<String>, nil] Filter to specific users by tagged user ID.
             #
@@ -64,7 +64,8 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Organization::Analytics::UsageReportListParams
             def list(params)
-              parsed, options = Anthropic::Beta::Organization::Analytics::UsageReportListParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::Analytics::UsageReportListParams.dump_request(params)
               query = Anthropic::Internal::Util.encode_query_params(parsed)
               @client.request(
                 qualifiers: {beta: "true"},

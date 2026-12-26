@@ -46,13 +46,13 @@ module Anthropic
           #   {Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxPathResourceParams}
           #   for more details.
           #
-          #   @param path [String] Absolute path of the folder or file. Up to 1024 printable ASCII characters, with
+          #   @param path [String] Absolute path of the folder or file.
           #
           #   @param description [String, nil] What the path holds. Given to the model as context. Up to 1024 characters.
           #
-          #   @param instructions [String, nil] How the agent should use the path. Given to the model as context. Up to 4096 cha
+          #   @param instructions [String, nil] How the agent should use the path. Given to the model as context.
           #
-          #   @param is_output [Boolean, nil] Whether the agent writes finished work here. If true, the model is told to put f
+          #   @param is_output [Boolean, nil] Whether the agent writes finished work here.
           #
           #   @param type [Symbol, :sandbox_path]
         end

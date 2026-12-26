@@ -134,12 +134,7 @@ module Anthropic
         # @api private
         sig do
           params(
-            data:
-              T.any(
-                Anthropic::Internal::AnyHash,
-                T::Array[T.anything],
-                T.anything
-              ),
+            data: T.any(Internal::AnyHash, T::Array[T.anything], T.anything),
             pick:
               T.nilable(
                 T.any(
@@ -214,26 +209,22 @@ module Anthropic
         # @api private
         sig do
           params(url: T.any(URI::Generic, String)).returns(
-            Anthropic::Internal::Util::ParsedUri
+            Internal::Util::ParsedUri
           )
         end
         def parse_uri(url)
         end
 
         # @api private
-        sig do
-          params(parsed: Anthropic::Internal::Util::ParsedUri).returns(
-            URI::Generic
-          )
-        end
+        sig { params(parsed: Util::ParsedUri).returns(URI::Generic) }
         def unparse_uri(parsed)
         end
 
         # @api private
         sig do
           params(
-            lhs: Anthropic::Internal::Util::ParsedUri,
-            rhs: Anthropic::Internal::Util::ParsedUri
+            lhs: Internal::Util::ParsedUri,
+            rhs: Internal::Util::ParsedUri
           ).returns(URI::Generic)
         end
         def join_parsed_uri(lhs, rhs)
@@ -323,18 +314,14 @@ module Anthropic
 
       class << self
         # @api private
-        sig do
-          params(query: Anthropic::Internal::AnyHash).returns(
-            Anthropic::Internal::AnyHash
-          )
-        end
+        sig { params(query: Internal::AnyHash).returns(Internal::AnyHash) }
         def encode_query_params(query)
         end
 
         # @api private
         sig do
           params(
-            collection: Anthropic::Internal::AnyHash,
+            collection: Internal::AnyHash,
             key: String,
             element: T.anything
           ).void
@@ -482,7 +469,7 @@ module Anthropic
         # Assumes that `lines` has been decoded with `#decode_lines`.
         sig do
           params(lines: T::Enumerable[String]).returns(
-            T::Enumerable[Anthropic::Internal::Util::ServerSentEvent]
+            T::Enumerable[Internal::Util::ServerSentEvent]
           )
         end
         def decode_sse(lines)
@@ -522,13 +509,9 @@ module Anthropic
         class << self
           # @api private
           sig do
-            params(
-              type:
-                T.any(
-                  Anthropic::Internal::Util::SorbetRuntimeSupport,
-                  T.anything
-                )
-            ).returns(T.anything)
+            params(type: T.any(Util::SorbetRuntimeSupport, T.anything)).returns(
+              T.anything
+            )
           end
           def to_sorbet_type(type)
           end

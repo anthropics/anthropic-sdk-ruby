@@ -1,0 +1,18 @@
+module Anthropic
+  module Models
+    class BetaSchemaEnforcementFailedStopDetails = Beta::BetaSchemaEnforcementFailedStopDetails
+
+    module Beta
+      type beta_schema_enforcement_failed_stop_details =
+        { type: :schema_enforcement_failed }
+
+      class BetaSchemaEnforcementFailedStopDetails < Anthropic::Internal::Type::BaseModel
+        attr_accessor type: :schema_enforcement_failed
+
+        def initialize: (?type: :schema_enforcement_failed) -> void
+
+        def to_hash: -> { type: :schema_enforcement_failed }
+      end
+    end
+  end
+end

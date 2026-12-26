@@ -47,7 +47,9 @@ module Anthropic
             after_id: String,
             before_id: String,
             created_by_user_id: T.nilable(String),
+            key_types: T::Array[Anthropic::Organization::APIKeyType::OrSymbol],
             limit: Integer,
+            principal_ids: T::Array[String],
             status:
               T.nilable(
                 Anthropic::Organization::APIKeyListParams::Status::OrSymbol
@@ -65,10 +67,15 @@ module Anthropic
           before_id: nil,
           # Filter by the ID of the User who created the object.
           created_by_user_id: nil,
+          # Filter by type of API key. Admin API keys are listed only if you ask for them.
+          key_types: nil,
           # Number of items to return per page.
           #
           # Defaults to `20`. Ranges from `1` to `1000`.
           limit: nil,
+          # Filter by the ID of the user or service account that the API key acts as. An
+          # empty value matches the API keys that act as neither.
+          principal_ids: nil,
           # Filter by API key status.
           status: nil,
           # Filter by Workspace ID.

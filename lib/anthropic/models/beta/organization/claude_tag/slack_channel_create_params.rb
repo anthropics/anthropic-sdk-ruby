@@ -35,11 +35,11 @@ module Anthropic
             #   {Anthropic::Models::Beta::Organization::ClaudeTag::SlackChannelCreateParams} for
             #   more details.
             #
-            #   @param slack [Anthropic::Models::Beta::Organization::BetaClaudeTagSlackChannelIdentifiers] Slack's own identifiers for the channel to set up. The organization must own the
+            #   @param slack [Anthropic::Models::Beta::Organization::BetaClaudeTagSlackChannelIdentifiers] Slack's own identifiers for the channel to set up.
             #
             #   @param settings [Anthropic::Models::Beta::Organization::BetaClaudeTagSettingsCreate] Settings to store on the channel, applied as Update Slack Channel applies them.
             #
-            #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+            #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
             #
             #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
           end

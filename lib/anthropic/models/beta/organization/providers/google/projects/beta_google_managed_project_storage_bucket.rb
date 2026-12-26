@@ -51,11 +51,11 @@ module Anthropic
                 #
                 #   @param bucket_name [String] The bucket's Cloud Storage name.
                 #
-                #   @param kms_key_name [String, nil] The resource name of the Cloud KMS key that the bucket encrypts objects under by
+                #   @param kms_key_name [String, nil] The resource name of the Cloud KMS key that the bucket encrypts objects under…
                 #
-                #   @param location [String, nil] The bucket's location, as Cloud Storage reports it. `null` until the region has
+                #   @param location [String, nil] The bucket's location, as Cloud Storage reports it.
                 #
-                #   @param project_id [String, nil] The ID of the project that holds the bucket. `null` until the region has confirm
+                #   @param project_id [String, nil] The ID of the project that holds the bucket.
                 #
                 #   @param project_number [String] The number of the Google Cloud project that holds the bucket, in decimal.
               end

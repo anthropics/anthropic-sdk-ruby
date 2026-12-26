@@ -48,7 +48,10 @@ class Anthropic::Test::SingletonClient < Anthropic::Client
   TEST_API_BASE_URL = ENV.fetch("TEST_API_BASE_URL", "http://localhost:4010")
 
   def initialize
-    super(base_url: Anthropic::Test::SingletonClient::TEST_API_BASE_URL, api_key: "my-anthropic-api-key")
+    super(
+      base_url: Anthropic::Test::SingletonClient::TEST_API_BASE_URL,
+      api_key: "my-anthropic-api-key"
+    )
   end
 end
 

@@ -5,8 +5,7 @@ module Anthropic
     module Type
       # @api private
       #
-      # Either `Pathname` or `StringIO`, or `IO`, or
-      # `Anthropic::Internal::Type::FileInput`.
+      # Either `Pathname` or `StringIO`, or `IO`, or `Anthropic::Internal::Type::FileInput`.
       #
       # Note: when `IO` is used, all retries are disabled, since many `IO` streams are
       # not rewindable.
@@ -29,7 +28,7 @@ module Anthropic
             override
               .params(
                 value: T.any(StringIO, String, T.anything),
-                state: Anthropic::Internal::Type::Converter::CoerceState
+                state: Internal::Type::Converter::CoerceState
               )
               .returns(T.any(StringIO, T.anything))
           end
@@ -41,7 +40,7 @@ module Anthropic
             override
               .params(
                 value: T.any(Pathname, StringIO, IO, String, T.anything),
-                state: Anthropic::Internal::Type::Converter::DumpState
+                state: Internal::Type::Converter::DumpState
               )
               .returns(T.any(Pathname, StringIO, IO, String, T.anything))
           end

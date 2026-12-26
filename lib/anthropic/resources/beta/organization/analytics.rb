@@ -62,7 +62,8 @@ module Anthropic
             @artifacts = Anthropic::Resources::Beta::Organization::Analytics::Artifacts.new(client: client)
             @usage = Anthropic::Resources::Beta::Organization::Analytics::Usage.new(client: client)
             @cost = Anthropic::Resources::Beta::Organization::Analytics::Cost.new(client: client)
-            @usage_report = Anthropic::Resources::Beta::Organization::Analytics::UsageReport.new(client: client)
+            @usage_report =
+              Anthropic::Resources::Beta::Organization::Analytics::UsageReport.new(client: client)
             @user_usage_report =
               Anthropic::Resources::Beta::Organization::Analytics::UserUsageReport.new(client: client)
             @cost_report = Anthropic::Resources::Beta::Organization::Analytics::CostReport.new(client: client)

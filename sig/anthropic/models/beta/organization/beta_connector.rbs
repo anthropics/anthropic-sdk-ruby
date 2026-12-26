@@ -1,0 +1,184 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_connector =
+          {
+            id: String,
+            created_at: Time,
+            created_by: Anthropic::Models::Beta::Organization::BetaConnector::created_by?,
+            directory_connector: Anthropic::Beta::Organization::BetaDirectoryConnector?,
+            enabled: bool,
+            installation_source: Anthropic::Models::Beta::Organization::BetaConnector::installation_source,
+            managed_auth: bool,
+            name: String?,
+            tool_policies: ::Array[Anthropic::Beta::Organization::BetaConnectorToolPolicy],
+            type: :connector,
+            updated_at: Time,
+            updated_by: Anthropic::Models::Beta::Organization::BetaConnector::updated_by?,
+            url: String?
+          }
+
+        class BetaConnector < Anthropic::Internal::Type::BaseModel
+          attr_accessor id: String
+
+          attr_accessor created_at: Time
+
+          attr_accessor created_by: Anthropic::Models::Beta::Organization::BetaConnector::created_by?
+
+          attr_accessor directory_connector: Anthropic::Beta::Organization::BetaDirectoryConnector?
+
+          attr_accessor enabled: bool
+
+          attr_accessor installation_source: Anthropic::Models::Beta::Organization::BetaConnector::installation_source
+
+          attr_accessor managed_auth: bool
+
+          attr_accessor name: String?
+
+          attr_accessor tool_policies: ::Array[Anthropic::Beta::Organization::BetaConnectorToolPolicy]
+
+          attr_accessor type: :connector
+
+          attr_accessor updated_at: Time
+
+          attr_accessor updated_by: Anthropic::Models::Beta::Organization::BetaConnector::updated_by?
+
+          attr_accessor url: String?
+
+          def initialize: (
+            id: String,
+            created_at: Time,
+            created_by: Anthropic::Models::Beta::Organization::BetaConnector::created_by?,
+            directory_connector: Anthropic::Beta::Organization::BetaDirectoryConnector?,
+            enabled: bool,
+            installation_source: Anthropic::Models::Beta::Organization::BetaConnector::installation_source,
+            managed_auth: bool,
+            name: String?,
+            tool_policies: ::Array[Anthropic::Beta::Organization::BetaConnectorToolPolicy],
+            updated_at: Time,
+            updated_by: Anthropic::Models::Beta::Organization::BetaConnector::updated_by?,
+            url: String?,
+            ?type: :connector
+          ) -> void
+
+          def to_hash: -> {
+            id: String,
+            created_at: Time,
+            created_by: Anthropic::Models::Beta::Organization::BetaConnector::created_by?,
+            directory_connector: Anthropic::Beta::Organization::BetaDirectoryConnector?,
+            enabled: bool,
+            installation_source: Anthropic::Models::Beta::Organization::BetaConnector::installation_source,
+            managed_auth: bool,
+            name: String?,
+            tool_policies: ::Array[Anthropic::Beta::Organization::BetaConnectorToolPolicy],
+            type: :connector,
+            updated_at: Time,
+            updated_by: Anthropic::Models::Beta::Organization::BetaConnector::updated_by?,
+            url: String?
+          }
+
+          type created_by =
+            Anthropic::Beta::Organization::BetaConnectorUserActor
+            | Anthropic::Beta::Organization::BetaConnectorAPIActor
+            | Anthropic::Beta::Organization::BetaConnectorSystemActor
+
+          module CreatedBy
+            extend Anthropic::Internal::Type::Union
+
+            type type_ = :user_actor | :api_actor | :system_actor
+
+            module Type
+              extend Anthropic::Internal::Type::Enum
+
+              USER_ACTOR: :user_actor
+              API_ACTOR: :api_actor
+              SYSTEM_ACTOR: :system_actor
+
+              def self?.values: -> ::Array[Anthropic::Models::Beta::Organization::BetaConnector::CreatedBy::type_]
+            end
+
+            def self?.variants: -> ::Array[Anthropic::Models::Beta::Organization::BetaConnector::created_by]
+
+            def self.new:
+              (
+                type: :user_actor | "user_actor",
+                email_address: String?,
+                name: String?,
+                user_id: String
+              ) -> Anthropic::Beta::Organization::BetaConnectorUserActor
+              | (
+                type: :api_actor | "api_actor",
+                api_key_id: String
+              ) -> Anthropic::Beta::Organization::BetaConnectorAPIActor
+              | (
+                type: :system_actor | "system_actor",
+                service: String?
+              ) -> Anthropic::Beta::Organization::BetaConnectorSystemActor
+              | (
+                type: Anthropic::Models::Beta::Organization::BetaConnector::CreatedBy::type_
+                | String,
+                ?email_address: String?,
+                ?name: String?,
+                ?user_id: String,
+                ?api_key_id: String,
+                ?service: String?
+              ) -> Anthropic::Models::Beta::Organization::BetaConnector::created_by
+          end
+
+          type installation_source = :custom | :directory
+
+          module InstallationSource
+            extend Anthropic::Internal::Type::Enum
+
+            CUSTOM: :custom
+            DIRECTORY: :directory
+
+            def self?.values: -> ::Array[Anthropic::Models::Beta::Organization::BetaConnector::installation_source]
+          end
+
+          type updated_by =
+            Anthropic::Beta::Organization::BetaConnectorUserActor
+            | Anthropic::Beta::Organization::BetaConnectorAPIActor
+
+          module UpdatedBy
+            extend Anthropic::Internal::Type::Union
+
+            type type_ = :user_actor | :api_actor
+
+            module Type
+              extend Anthropic::Internal::Type::Enum
+
+              USER_ACTOR: :user_actor
+              API_ACTOR: :api_actor
+
+              def self?.values: -> ::Array[Anthropic::Models::Beta::Organization::BetaConnector::UpdatedBy::type_]
+            end
+
+            def self?.variants: -> ::Array[Anthropic::Models::Beta::Organization::BetaConnector::updated_by]
+
+            def self.new:
+              (
+                type: :user_actor | "user_actor",
+                email_address: String?,
+                name: String?,
+                user_id: String
+              ) -> Anthropic::Beta::Organization::BetaConnectorUserActor
+              | (
+                type: :api_actor | "api_actor",
+                api_key_id: String
+              ) -> Anthropic::Beta::Organization::BetaConnectorAPIActor
+              | (
+                type: Anthropic::Models::Beta::Organization::BetaConnector::UpdatedBy::type_
+                | String,
+                ?email_address: String?,
+                ?name: String?,
+                ?user_id: String,
+                ?api_key_id: String
+              ) -> Anthropic::Models::Beta::Organization::BetaConnector::updated_by
+          end
+        end
+      end
+    end
+  end
+end

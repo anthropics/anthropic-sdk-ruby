@@ -6,7 +6,7 @@ module Anthropic
       class AnalyticsConnectorClaudeCodeMetrics < Anthropic::Internal::Type::BaseModel
         # @!attribute distinct_session_connector_used_count
         #   Number of distinct Claude Code sessions in which the connector was used.
-        #   Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows
+        #   Approximate (typical error <2%) in date-range mode. Null on aggregated rows
         #   where a distinct count cannot be computed.
         #
         #   @return [Integer, nil]
@@ -19,7 +19,7 @@ module Anthropic
         #   {Anthropic::Models::Organization::AnalyticsConnectorClaudeCodeMetrics} for more
         #   details.
         #
-        #   @param distinct_session_connector_used_count [Integer, nil] Number of distinct Claude Code sessions in which the connector was used. Approxi
+        #   @param distinct_session_connector_used_count [Integer, nil] Number of distinct Claude Code sessions in which the connector was used.
       end
     end
   end

@@ -13,16 +13,16 @@ module Anthropic
         required :distinct_projects_created_count, Integer
 
         # @!attribute distinct_projects_used_count
-        #   Number of distinct Claude Design projects the user worked in. Approximate (HLL,
-        #   typical error <2%) in date-range mode. Null on aggregated rows where a distinct
+        #   Number of distinct Claude Design projects the user worked in. Approximate
+        #   (typical error <2%) in date-range mode. Null on aggregated rows where a distinct
         #   count cannot be computed.
         #
         #   @return [Integer, nil]
         required :distinct_projects_used_count, Integer, nil?: true
 
         # @!attribute distinct_session_count
-        #   Number of distinct Claude Design sessions. Approximate (HLL, typical error <2%)
-        #   in date-range mode. Null on aggregated rows where a distinct count cannot be
+        #   Number of distinct Claude Design sessions. Approximate (typical error <2%) in
+        #   date-range mode. Null on aggregated rows where a distinct count cannot be
         #   computed.
         #
         #   @return [Integer, nil]
@@ -40,11 +40,11 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Organization::AnalyticsDesignMetrics} for more details.
         #
-        #   @param distinct_projects_created_count [Integer] Number of distinct Claude Design projects created. Exact in date-range mode: a c
+        #   @param distinct_projects_created_count [Integer] Number of distinct Claude Design projects created.
         #
-        #   @param distinct_projects_used_count [Integer, nil] Number of distinct Claude Design projects the user worked in. Approximate (HLL,
+        #   @param distinct_projects_used_count [Integer, nil] Number of distinct Claude Design projects the user worked in.
         #
-        #   @param distinct_session_count [Integer, nil] Number of distinct Claude Design sessions. Approximate (HLL, typical error <2%)
+        #   @param distinct_session_count [Integer, nil] Number of distinct Claude Design sessions.
         #
         #   @param message_count [Integer] Number of messages sent in Claude Design sessions
       end

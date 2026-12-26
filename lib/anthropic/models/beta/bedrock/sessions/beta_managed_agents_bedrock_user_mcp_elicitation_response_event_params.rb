@@ -21,7 +21,9 @@ module Anthropic
             #
             #   @return [Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationAccept, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationDecline, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationCancel]
             required :response,
-                     union: -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationResponse }
+                     union: -> {
+                       Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationResponse
+                     }
 
             # @!attribute type
             #
@@ -62,9 +64,9 @@ module Anthropic
             #   {Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMCPElicitationResponseEventParams}
             #   for more details.
             #
-            #   @param mcp_elicitation_id [String] The id of the `agent.mcp_elicitation` event to answer. 1-128 characters, startin
+            #   @param mcp_elicitation_id [String] The id of the `agent.mcp_elicitation` event to answer.
             #
-            #   @param response [Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationAccept, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationDecline, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationCancel] The answer, as an object with `type` set to `accept`, `decline` or `cancel`, for
+            #   @param response [Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationAccept, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationDecline, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockMCPElicitationCancel] The answer, as an object with `type` set to `accept`, `decline` or `cancel`…
             #
             #   @param type [Symbol, :"user.mcp_elicitation_response"]
           end

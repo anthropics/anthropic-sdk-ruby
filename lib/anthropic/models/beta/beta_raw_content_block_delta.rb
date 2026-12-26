@@ -53,11 +53,11 @@ module Anthropic
         #
         #   @option args [Anthropic::Models::Beta::BetaCitationCharLocation, Anthropic::Models::Beta::BetaCitationPageLocation, Anthropic::Models::Beta::BetaCitationContentBlockLocation, Anthropic::Models::Beta::BetaCitationsWebSearchResultLocation, Anthropic::Models::Beta::BetaCitationSearchResultLocation] :citation
         #
-        #   @option args [Integer, nil] :estimated_tokens Per-frame increment of a coarse, running estimate of the tokens this thinking bl
+        #   @option args [Integer, nil] :estimated_tokens Estimated number of thinking tokens generated since the previous count in this…
         #
-        #   @option args [String] :thinking The incremental `thinking` text for this content block. Concatenate the
+        #   @option args [String] :thinking The incremental `thinking` text for this content block.
         #
-        #   @option args [String] :signature The `signature` for this thinking block: an opaque value used to verify that the
+        #   @option args [String] :signature The `signature` for this thinking block: an opaque value used to verify that…
         #
         #   @option args [String, nil] :content
         #

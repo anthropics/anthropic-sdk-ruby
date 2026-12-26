@@ -34,7 +34,7 @@ module Anthropic
           required :dispatch_turn_count, Integer
 
           # @!attribute distinct_connectors_used_count
-          #   Number of distinct connectors used in Cowork sessions. Approximate (HLL, typical
+          #   Number of distinct connectors used in Cowork sessions. Approximate (typical
           #   error <2%) in date-range mode. Null on aggregated rows where a distinct count
           #   cannot be computed.
           #
@@ -43,15 +43,15 @@ module Anthropic
 
           # @!attribute distinct_plugins_used_count
           #   Number of distinct plugins used in Cowork sessions. Null while Cowork plugin-use
-          #   metrics are not enabled for this organization. Approximate (HLL, typical error
-          #   <2%) in date-range mode. Null on aggregated rows where a distinct count cannot
-          #   be computed.
+          #   metrics are not enabled for this organization. Approximate (typical error <2%)
+          #   in date-range mode. Null on aggregated rows where a distinct count cannot be
+          #   computed.
           #
           #   @return [Integer, nil]
           required :distinct_plugins_used_count, Integer, nil?: true
 
           # @!attribute distinct_session_count
-          #   Number of distinct Cowork sessions. Approximate (HLL, typical error <2%) in
+          #   Number of distinct Cowork sessions. Approximate (typical error <2%) in
           #   date-range mode. Null on aggregated rows where a distinct count cannot be
           #   computed.
           #
@@ -59,9 +59,9 @@ module Anthropic
           required :distinct_session_count, Integer, nil?: true
 
           # @!attribute distinct_skills_used_count
-          #   Number of distinct skills used in Cowork sessions. Approximate (HLL, typical
-          #   error <2%) in date-range mode. Null on aggregated rows where a distinct count
-          #   cannot be computed.
+          #   Number of distinct skills used in Cowork sessions. Approximate (typical error
+          #   <2%) in date-range mode. Null on aggregated rows where a distinct count cannot
+          #   be computed.
           #
           #   @return [Integer, nil]
           required :distinct_skills_used_count, Integer, nil?: true
@@ -111,7 +111,7 @@ module Anthropic
           # @!attribute sessions_with_file_edits_count
           #   Number of distinct Cowork sessions with at least one successful file-edit tool
           #   call. Null while the file-edit metrics are not enabled for this organization.
-          #   Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows
+          #   Approximate (typical error <2%) in date-range mode. Null on aggregated rows
           #   where a distinct count cannot be computed.
           #
           #   @return [Integer, nil]
@@ -139,37 +139,37 @@ module Anthropic
           #
           #   @param action_count [Integer] Number of tool actions completed in Cowork sessions
           #
-          #   @param artifacts_created_count [Integer] Number of artifacts created in Cowork sessions: an artifact counts once, on the
+          #   @param artifacts_created_count [Integer] Number of artifacts created in Cowork sessions: an artifact counts once, on the…
           #
           #   @param connectors_used_count [Integer] Total number of connector invocations in Cowork sessions
           #
           #   @param dispatch_turn_count [Integer] Number of Dispatch (background agent) turns completed
           #
-          #   @param distinct_connectors_used_count [Integer, nil] Number of distinct connectors used in Cowork sessions. Approximate (HLL, typical
+          #   @param distinct_connectors_used_count [Integer, nil] Number of distinct connectors used in Cowork sessions.
           #
-          #   @param distinct_plugins_used_count [Integer, nil] Number of distinct plugins used in Cowork sessions. Null while Cowork plugin-use
+          #   @param distinct_plugins_used_count [Integer, nil] Number of distinct plugins used in Cowork sessions.
           #
-          #   @param distinct_session_count [Integer, nil] Number of distinct Cowork sessions. Approximate (HLL, typical error <2%) in date
+          #   @param distinct_session_count [Integer, nil] Number of distinct Cowork sessions.
           #
-          #   @param distinct_skills_used_count [Integer, nil] Number of distinct skills used in Cowork sessions. Approximate (HLL, typical err
+          #   @param distinct_skills_used_count [Integer, nil] Number of distinct skills used in Cowork sessions.
           #
-          #   @param edit_tool_count [Integer, nil] Number of successful Edit tool calls in Cowork sessions. Null while the file-edi
+          #   @param edit_tool_count [Integer, nil] Number of successful Edit tool calls in Cowork sessions.
           #
-          #   @param file_edit_count [Integer, nil] Number of successful file-edit tool calls (Edit, MultiEdit, Write, NotebookEdit)
+          #   @param file_edit_count [Integer, nil] Number of successful file-edit tool calls (Edit, MultiEdit, Write…
           #
           #   @param message_count [Integer] Number of messages sent in Cowork sessions
           #
-          #   @param multi_edit_tool_count [Integer, nil] Number of successful MultiEdit tool calls in Cowork sessions. Null while the fil
+          #   @param multi_edit_tool_count [Integer, nil] Number of successful MultiEdit tool calls in Cowork sessions.
           #
-          #   @param notebook_edit_tool_count [Integer, nil] Number of successful NotebookEdit tool calls in Cowork sessions. Null while the
+          #   @param notebook_edit_tool_count [Integer, nil] Number of successful NotebookEdit tool calls in Cowork sessions.
           #
-          #   @param plugins_used_count [Integer, nil] Total number of plugin invocations in Cowork sessions. Null while Cowork plugin-
+          #   @param plugins_used_count [Integer, nil] Total number of plugin invocations in Cowork sessions.
           #
-          #   @param sessions_with_file_edits_count [Integer, nil] Number of distinct Cowork sessions with at least one successful file-edit tool c
+          #   @param sessions_with_file_edits_count [Integer, nil] Number of distinct Cowork sessions with at least one successful file-edit tool…
           #
           #   @param skills_used_count [Integer] Total number of skill invocations in Cowork sessions
           #
-          #   @param write_tool_count [Integer, nil] Number of successful Write tool calls in Cowork sessions. Null while the file-ed
+          #   @param write_tool_count [Integer, nil] Number of successful Write tool calls in Cowork sessions.
         end
       end
     end

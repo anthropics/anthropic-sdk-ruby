@@ -6,9 +6,11 @@ require "tempfile"
 require_relative "../test_helper"
 
 class Anthropic::Test::UtilDataHandlingTest < Minitest::Test
+  Internal = Anthropic::Internal
+
   def test_left_map
     assert_pattern do
-      Anthropic::Internal::Util.deep_merge({a: 1}, nil) => nil
+      Internal::Util.deep_merge({a: 1}, nil) => nil
     end
   end
 
@@ -79,20 +81,20 @@ class Anthropic::Test::UtilDataHandlingTest < Minitest::Test
 
   def test_dig
     assert_pattern do
-      Anthropic::Internal::Util.dig(1, nil) => 1
-      Anthropic::Internal::Util.dig({a: 1}, :b) => nil
-      Anthropic::Internal::Util.dig({a: 1}, :a) => 1
-      Anthropic::Internal::Util.dig({a: {b: 1}}, [:a, :b]) => 1
+      Internal::Util.dig(1, nil) => 1
+      Internal::Util.dig({a: 1}, :b) => nil
+      Internal::Util.dig({a: 1}, :a) => 1
+      Internal::Util.dig({a: {b: 1}}, [:a, :b]) => 1
 
-      Anthropic::Internal::Util.dig([], 1) => nil
-      Anthropic::Internal::Util.dig([nil, [nil, 1]], [1, 1]) => 1
-      Anthropic::Internal::Util.dig({a: [nil, 1]}, [:a, 1]) => 1
-      Anthropic::Internal::Util.dig([], 1.0) => nil
+      Internal::Util.dig([], 1) => nil
+      Internal::Util.dig([nil, [nil, 1]], [1, 1]) => 1
+      Internal::Util.dig({a: [nil, 1]}, [:a, 1]) => 1
+      Internal::Util.dig([], 1.0) => nil
 
-      Anthropic::Internal::Util.dig(Object, 1) => nil
-      Anthropic::Internal::Util.dig([], 1.0) { 2 } => 2
-      Anthropic::Internal::Util.dig([], ->(_) { 2 }) => 2
-      Anthropic::Internal::Util.dig([1], -> { _1 in [1] }) => true
+      Internal::Util.dig(Object, 1) => nil
+      Internal::Util.dig([], 1.0) { 2 } => 2
+      Internal::Util.dig([], ->(_) { 2 }) => 2
+      Internal::Util.dig([1], -> { _1 in [1] }) => true
     end
   end
 end
@@ -371,6 +373,9 @@ class Anthropic::Test::RegexMatchTest < Minitest::Test
 end
 
 class Anthropic::Test::UtilFormDataEncodingTest < Minitest::Test
+  FilePart = Anthropic::FilePart
+  Internal = Anthropic::Internal
+
   class FakeCGI < CGI
     def initialize(headers, io)
       encoded = io.to_a
@@ -407,7 +412,7 @@ class Anthropic::Test::UtilFormDataEncodingTest < Minitest::Test
 
   def test_file_encode
     file = Pathname(__FILE__)
-    fileinput = Anthropic::Internal::Type::Converter.dump(Anthropic::Internal::Type::FileInput, "abc")
+    fileinput = Internal::Type::Converter.dump(Internal::Type::FileInput, "abc")
     headers = {"content-type" => "multipart/form-data"}
     cases = {
       "abc" => ["", "abc"],
@@ -426,7 +431,7 @@ class Anthropic::Test::UtilFormDataEncodingTest < Minitest::Test
     }
     cases.each do |body, testcase|
       filename, val = testcase
-      encoded = Anthropic::Internal::Util.encode_content(headers, body)
+      encoded = Internal::Util.encode_content(headers, body)
       cgi = FakeCGI.new(*encoded)
       io = cgi[""]
       assert_pattern do
@@ -461,16 +466,16 @@ class Anthropic::Test::UtilFormDataEncodingTest < Minitest::Test
       {strio: Anthropic::FilePart.new("a")} => {"strio" => "a"},
       {
         text: "héllo",
-        file: Anthropic::FilePart.new(StringIO.new("\xFF\xFE".b), filename: "data.bin")
+        file: FilePart.new(StringIO.new("\xFF\xFE".b), filename: "data.bin")
       } => {
         "text" => "héllo",
         "file" => -> { _1.b == "\xFF\xFE".b }
       },
-      {pathname: Pathname(__FILE__)} => {"pathname" => -> { _1.read in /^class Anthropic/ }},
-      {pathname: Anthropic::FilePart.new(Pathname(__FILE__))} => {"pathname" => -> { _1.read in /^class Anthropic/ }}
+      {pathname: Pathname(__FILE__)} => {"pathname" => -> { _1.read in /^class / }},
+      {pathname: Anthropic::FilePart.new(Pathname(__FILE__))} => {"pathname" => -> { _1.read in /^class / }}
     }
     cases.each do |body, testcase|
-      encoded = Anthropic::Internal::Util.encode_content(headers, body)
+      encoded = Internal::Util.encode_content(headers, body)
       cgi = FakeCGI.new(*encoded)
       testcase.each do |key, val|
         assert_pattern do
@@ -489,6 +494,9 @@ class Anthropic::Test::UtilFormDataEncodingTest < Minitest::Test
 end
 
 class Anthropic::Test::UtilMultipartResendTest < Minitest::Test
+  FilePart = Anthropic::FilePart
+  Internal = Anthropic::Internal
+
   class TrackedPathname < Pathname
     def opened = (@opened ||= [])
 
@@ -498,7 +506,7 @@ class Anthropic::Test::UtilMultipartResendTest < Minitest::Test
   end
 
   def encode(body)
-    Anthropic::Internal::Util.encode_content({"content-type" => "multipart/form-data"}, body)
+    Internal::Util.encode_content({"content-type" => "multipart/form-data"}, body)
   end
 
   # rubocop:disable Lint/EmptyBlock
@@ -516,7 +524,7 @@ class Anthropic::Test::UtilMultipartResendTest < Minitest::Test
 
   def test_each_attempt_sends_the_whole_body_and_closes_its_files
     file = TrackedPathname.new(__FILE__)
-    _, body = encode({a: file, b: Anthropic::FilePart.new(file, filename: "b.rb")})
+    _, body = encode({a: file, b: FilePart.new(file, filename: "b.rb")})
 
     first = send_once(body)
     second = send_once(body)
@@ -652,6 +660,8 @@ class Anthropic::Test::UtilIOAdapterTest < Minitest::Test
 end
 
 class Anthropic::Test::UtilFusedEnumTest < Minitest::Test
+  Internal = Anthropic::Internal
+
   def test_rewind_closing
     touched = false
     once = 0
@@ -667,7 +677,7 @@ class Anthropic::Test::UtilFusedEnumTest < Minitest::Test
       once = once.succ
     end
 
-    fused = Anthropic::Internal::Util.fused_enum(enum, external: true) do
+    fused = Internal::Util.fused_enum(enum, external: true) do
       touched = true
       loop { enum.next }
     end
@@ -725,7 +735,7 @@ class Anthropic::Test::UtilFusedEnumTest < Minitest::Test
 
   def test_rewind_chain
     once = 0
-    fused = Anthropic::Internal::Util.fused_enum([1, 2, 3].to_enum) do
+    fused = Internal::Util.fused_enum([1, 2, 3].to_enum) do
       once = once.succ
     end
       .lazy
@@ -742,7 +752,7 @@ class Anthropic::Test::UtilFusedEnumTest < Minitest::Test
   def test_external_iteration
     iter = [1, 2, 3].to_enum
     first = iter.next
-    fused = Anthropic::Internal::Util.fused_enum(iter, external: true)
+    fused = Internal::Util.fused_enum(iter, external: true)
 
     assert_equal(1, first)
     assert_equal([2, 3], fused.to_a)
@@ -750,7 +760,7 @@ class Anthropic::Test::UtilFusedEnumTest < Minitest::Test
 
   def test_close_fused
     once = 0
-    fused = Anthropic::Internal::Util.fused_enum([1, 2, 3].to_enum) do
+    fused = Internal::Util.fused_enum([1, 2, 3].to_enum) do
       once = once.succ
     end
 
@@ -828,6 +838,8 @@ class Anthropic::Test::UtilFusedEnumTest < Minitest::Test
 end
 
 class Anthropic::Test::UtilContentDecodingTest < Minitest::Test
+  Internal = Anthropic::Internal
+
   def test_charset
     cases = {
       "application/json" => Encoding::BINARY,
@@ -839,13 +851,15 @@ class Anthropic::Test::UtilContentDecodingTest < Minitest::Test
     }
     text = String.new.force_encoding(Encoding::BINARY)
     cases.each do |content_type, encoding|
-      Anthropic::Internal::Util.force_charset!(content_type, text: text)
+      Internal::Util.force_charset!(content_type, text: text)
       assert_equal(encoding, text.encoding)
     end
   end
 end
 
 class Anthropic::Test::UtilSseTest < Minitest::Test
+  Internal = Anthropic::Internal
+
   def test_decode_lines
     cases = {
       %w[] => %w[],
@@ -865,7 +879,7 @@ class Anthropic::Test::UtilSseTest < Minitest::Test
     eols = %W[\n \r \r\n]
     cases.each do |enum, expected|
       eols.each do |eol|
-        lines = Anthropic::Internal::Util.decode_lines(enum.map { _1.gsub("\n", eol) })
+        lines = Internal::Util.decode_lines(enum.map { _1.gsub("\n", eol) })
         assert_equal(expected.map { _1.gsub("\n", eol) }, lines.to_a, "eol=#{JSON.generate(eol)}")
       end
     end

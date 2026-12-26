@@ -120,7 +120,8 @@ module Anthropic
               type: :custom | "custom",
               description: String,
               input_schema: Anthropic::Beta::BetaManagedAgentsCustomToolInputSchema,
-              name: String
+              name: String,
+              ?permission_policy: Anthropic::Models::Beta::BetaManagedAgentsCustomToolParams::permission_policy?
             ) -> Anthropic::Beta::BetaManagedAgentsCustomToolParams
             | (
               type: Anthropic::Models::Beta::BetaManagedAgentsAgentWithOverridesParams::Tool::type_
@@ -132,7 +133,8 @@ module Anthropic
               ?mcp_server_name: String,
               ?description: String,
               ?input_schema: Anthropic::Beta::BetaManagedAgentsCustomToolInputSchema,
-              ?name: String
+              ?name: String,
+              ?permission_policy: Anthropic::Models::Beta::BetaManagedAgentsCustomToolParams::permission_policy?
             ) -> Anthropic::Models::Beta::BetaManagedAgentsAgentWithOverridesParams::tool
         end
       end

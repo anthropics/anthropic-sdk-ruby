@@ -6,6 +6,9 @@ require "tempfile"
 require_relative "test_helper"
 
 class Anthropic::Test::FilePartTest < Minitest::Test
+  FilePart = Anthropic::FilePart
+  Internal = Anthropic::Internal
+
   def test_to_json
     text = "gray"
     filepart = Anthropic::FilePart.new(StringIO.new(text))
@@ -19,7 +22,8 @@ class Anthropic::Test::FilePartTest < Minitest::Test
       print(Anthropic::FilePart.new("gray").to_yaml)
     RUBY
 
-    yaml, err = Open3.capture3(RbConfig.ruby, "-r./lib/anthropic", "-e", program)
+    lib = "./lib/anthropic"
+    yaml, err = Open3.capture3(RbConfig.ruby, "-r", lib, "-e", program)
 
     assert_equal("gray".to_yaml, yaml, err)
   end
@@ -31,7 +35,7 @@ class Anthropic::Test::FilePartTest < Minitest::Test
       value,
       state: state
     )
-    _, encoded = Anthropic::Internal::Util.encode_content({"content-type" => "multipart/form-data"}, dumped)
+    _, encoded = Internal::Util.encode_content({"content-type" => "multipart/form-data"}, dumped)
     [encoded.to_a.join, state]
   end
 
@@ -52,7 +56,7 @@ class Anthropic::Test::FilePartTest < Minitest::Test
     Tempfile.open("upload") do |tempfile|
       tempfile.write("gray")
       tempfile.rewind
-      part = Anthropic::FilePart.new(tempfile, filename: "gray.txt", content_type: "text/plain")
+      part = FilePart.new(tempfile, filename: "gray.txt", content_type: "text/plain")
 
       body, state = encode(part)
 

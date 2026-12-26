@@ -41,7 +41,7 @@ module Anthropic
         #
         #   @option args [Anthropic::Models::Beta::BetaManagedAgentsMultiagentInlineAgentsEnabled, Anthropic::Models::Beta::BetaManagedAgentsMultiagentInlineAgentsDisabled] :inline_agents Whether a run's plan can define inline agents, which are not saved.
         #
-        #   @option args [Array<Anthropic::Models::Beta::BetaManagedAgentsSessionThreadAgent>] :predefined_agents Full `agent` definitions of the predefined agents, which are saved agents that a
+        #   @option args [Array<Anthropic::Models::Beta::BetaManagedAgentsSessionThreadAgent>] :predefined_agents Full `agent` definitions of the predefined agents, which are saved agents that…
         #
         # @raise [ArgumentError]
         # @return [Anthropic::Models::Beta::BetaManagedAgentsSessionMultiagentWorkflowsEnabled, Anthropic::Models::Beta::BetaManagedAgentsMultiagentWorkflowsDisabled]

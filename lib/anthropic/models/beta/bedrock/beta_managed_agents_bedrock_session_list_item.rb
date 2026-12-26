@@ -53,13 +53,18 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItemMemoryStoreResource>]
           required :resources,
-                   -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItemMemoryStoreResource] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItemMemoryStoreResource
+                     ]
+                   }
 
           # @!attribute status
           #   Current status of the session.
           #
           #   @return [Symbol, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItem::Status]
-          required :status, enum: -> { Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItem::Status }
+          required :status,
+                   enum: -> { Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItem::Status }
 
           # @!attribute title
           #   Human-readable session title. Null until set.
@@ -84,9 +89,7 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItemUsage, nil]
           required :usage,
-                   -> {
-                     Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItemUsage
-                   },
+                   -> { Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItemUsage },
                    nil?: true
 
           # @!method initialize(id:, agent:, archived_at:, created_at:, created_by_me:, resource_arn:, resources:, status:, title:, updated_at:, usage:, type: :session)
@@ -102,17 +105,17 @@ module Anthropic
           #
           #   @param id [String] Unique identifier of the session.
           #
-          #   @param agent [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItemAgent] The ID and the version of the agent that the session was created from. Retrieve
+          #   @param agent [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItemAgent] The ID and the version of the agent that the session was created from.
           #
           #   @param archived_at [Time, nil] When the session was archived. Null if not archived.
           #
           #   @param created_at [Time] When the session was created.
           #
-          #   @param created_by_me [Boolean] True when the caller that made this list request created the session. Otherwise
+          #   @param created_by_me [Boolean] True when the caller that made this list request created the session.
           #
-          #   @param resource_arn [String, nil] ARN of the session itself, not of an IAM role. It never changes. Null for a sess
+          #   @param resource_arn [String, nil] ARN of the session itself, not of an IAM role. It never changes.
           #
-          #   @param resources [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItemMemoryStoreResource>] The session's memory store resources, each as its type tag and two IDs. A list s
+          #   @param resources [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItemMemoryStoreResource>] The session's memory store resources, each as its type tag and two IDs.
           #
           #   @param status [Symbol, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItem::Status] Current status of the session.
           #
@@ -120,7 +123,7 @@ module Anthropic
           #
           #   @param updated_at [Time] When the session was last updated.
           #
-          #   @param usage [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItemUsage, nil] Cumulative token usage for the session. A list returns only `input_tokens` and
+          #   @param usage [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockSessionListItemUsage, nil] Cumulative token usage for the session.
           #
           #   @param type [Symbol, :session]
 

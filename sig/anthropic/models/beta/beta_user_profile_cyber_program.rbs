@@ -1,0 +1,34 @@
+module Anthropic
+  module Models
+    class BetaUserProfileCyberProgram = Beta::BetaUserProfileCyberProgram
+
+    module Beta
+      type beta_user_profile_cyber_program =
+        {
+          requirements: Anthropic::Beta::BetaUserProfileCyberRequirements?,
+          status: Anthropic::Models::Beta::beta_user_profile_program_status,
+          tiers: ::Hash[Symbol, Anthropic::Beta::BetaUserProfileCyberTier]
+        }
+
+      class BetaUserProfileCyberProgram < Anthropic::Internal::Type::BaseModel
+        attr_accessor requirements: Anthropic::Beta::BetaUserProfileCyberRequirements?
+
+        attr_accessor status: Anthropic::Models::Beta::beta_user_profile_program_status
+
+        attr_accessor tiers: ::Hash[Symbol, Anthropic::Beta::BetaUserProfileCyberTier]
+
+        def initialize: (
+          requirements: Anthropic::Beta::BetaUserProfileCyberRequirements?,
+          status: Anthropic::Models::Beta::beta_user_profile_program_status,
+          tiers: ::Hash[Symbol, Anthropic::Beta::BetaUserProfileCyberTier]
+        ) -> void
+
+        def to_hash: -> {
+          requirements: Anthropic::Beta::BetaUserProfileCyberRequirements?,
+          status: Anthropic::Models::Beta::beta_user_profile_program_status,
+          tiers: ::Hash[Symbol, Anthropic::Beta::BetaUserProfileCyberTier]
+        }
+      end
+    end
+  end
+end

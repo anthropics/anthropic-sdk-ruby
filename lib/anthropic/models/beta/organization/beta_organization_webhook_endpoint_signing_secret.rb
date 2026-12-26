@@ -11,7 +11,7 @@ module Anthropic
           #   response returns it.
           #
           #   @return [String]
-          required :signing_secret, String
+          required :signing_secret, String, sensitive: true
 
           # @!method initialize(signing_secret:)
           #   An organization webhook endpoint's new signing secret.
@@ -20,7 +20,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaOrganizationWebhookEndpointSigningSecret}
           #   for more details.
           #
-          #   @param signing_secret [String] The new signing secret. Deliveries are signed with it from now on, and no other
+          #   @param signing_secret [String] The new signing secret.
         end
       end
     end

@@ -1,0 +1,18 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_connector_unavailable_error_details =
+          { error_code: :connector_unavailable }
+
+        class BetaConnectorUnavailableErrorDetails < Anthropic::Internal::Type::BaseModel
+          attr_accessor error_code: :connector_unavailable
+
+          def initialize: (?error_code: :connector_unavailable) -> void
+
+          def to_hash: -> { error_code: :connector_unavailable }
+        end
+      end
+    end
+  end
+end

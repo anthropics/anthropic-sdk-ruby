@@ -9,7 +9,11 @@ module Anthropic
         #
         #   @return [Array<Anthropic::Models::Beta::BetaManagedAgentsSessionThreadAgent, Anthropic::Models::Beta::BetaManagedAgentsAdvisor>]
         required :agents,
-                 -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaManagedAgentsSessionMultiagentCoordinator::Agent] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[
+                     union: Anthropic::Beta::BetaManagedAgentsSessionMultiagentCoordinator::Agent
+                   ]
+                 }
 
         # @!attribute type
         #
@@ -64,7 +68,7 @@ module Anthropic
           #
           #   @option args [String, nil] :description
           #
-          #   @option args [Anthropic::Models::Beta::BetaManagedAgentsAWSRoleExecutionIdentity, Anthropic::Models::Beta::BetaManagedAgentsServiceAccountExecutionIdentity] :execution_identity Execution principal snapshotted from the agent at session creation. Always prese
+          #   @option args [Anthropic::Models::Beta::BetaManagedAgentsAWSRoleExecutionIdentity, Anthropic::Models::Beta::BetaManagedAgentsServiceAccountExecutionIdentity] :execution_identity Execution principal snapshotted from the agent at session creation.
           #
           #   @option args [Array<Anthropic::Models::Beta::BetaManagedAgentsMCPServerURLDefinition>] :mcp_servers
           #

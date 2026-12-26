@@ -1,0 +1,34 @@
+module Anthropic
+  module Resources
+    class Beta
+      class UserProfiles
+        class EligibilityLists
+          def retrieve: (
+            String eligibility_list_id,
+            ?betas: ::Array[Anthropic::Models::anthropic_beta],
+            ?workspace_id: String,
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Beta::UserProfiles::BetaEligibilityList
+
+          def list: (
+            policy: String,
+            ?limit: Integer,
+            ?page: String,
+            ?betas: ::Array[Anthropic::Models::anthropic_beta],
+            ?workspace_id: String,
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Internal::PageCursor[Anthropic::Beta::UserProfiles::BetaEligibilityList]
+
+          def download: (
+            String eligibility_list_id,
+            ?betas: ::Array[Anthropic::Models::anthropic_beta],
+            ?workspace_id: String,
+            ?request_options: Anthropic::request_opts
+          ) -> StringIO
+
+          def initialize: (client: Anthropic::Client) -> void
+        end
+      end
+    end
+  end
+end

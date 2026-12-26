@@ -17,15 +17,15 @@ module Anthropic
         #
         # @overload create(name:, description: nil, metadata: nil, betas: nil, workspace_id: nil, request_options: {})
         #
-        # @param name [String] Body param: The name of the memory store, 1 to 255 characters long, without cont
+        # @param name [String] Body param: The name of the memory store, 1 to 255 characters long, without…
         #
-        # @param description [String] Body param: Free-text description of what the store contains, up to 1,024 charac
+        # @param description [String] Body param: Free-text description of what the store contains, up to 1,024…
         #
-        # @param metadata [Hash{Symbol=>String}] Body param: Key-value pairs for your own use, such as the end user that the stor
+        # @param metadata [Hash{Symbol=>String}] Body param: Key-value pairs for your own use, such as the end user that the…
         #
-        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -58,9 +58,9 @@ module Anthropic
         #
         # @param memory_store_id [String] The ID of the memory store to retrieve (`memstore_...`).
         #
-        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `agent-memory-2026-07-22` or
+        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `agent-memory-2026-07-22` or…
         #
-        # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        # @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -68,7 +68,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::MemoryStoreRetrieveParams
         def retrieve(memory_store_id, params = {})
-          parsed, options = Anthropic::Beta::MemoryStoreRetrieveParams.dump_request(params)
+          parsed, options = Anthropic::Beta::MemoryStoreRetrieveParams.dump_request(params, :memory_store_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::MEMORY_STORES_RETRIEVE,
@@ -91,15 +91,15 @@ module Anthropic
         #
         # @param memory_store_id [String] Path param: The ID of the memory store to update (`memstore_...`).
         #
-        # @param description [String, nil] Body param: New description for the store, up to 1,024 characters. Pass an empty
+        # @param description [String, nil] Body param: New description for the store, up to 1,024 characters.
         #
-        # @param metadata [Hash{Symbol=>String, nil}, nil] Body param: Changes to apply to the memory store's metadata. Keys you leave out
+        # @param metadata [Hash{Symbol=>String, nil}, nil] Body param: Changes to apply to the memory store's metadata.
         #
-        # @param name [String, nil] Body param: The new name of the memory store, 1 to 255 characters long, without
+        # @param name [String, nil] Body param: The new name of the memory store, 1 to 255 characters long, without…
         #
-        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -107,7 +107,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::MemoryStoreUpdateParams
         def update(memory_store_id, params = {})
-          parsed, options = Anthropic::Beta::MemoryStoreUpdateParams.dump_request(params)
+          parsed, options = Anthropic::Beta::MemoryStoreUpdateParams.dump_request(params, :memory_store_id)
           header_params = {betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"}
           @client.request(
             qualifiers: {beta: "true"},
@@ -130,19 +130,19 @@ module Anthropic
         #
         # @overload list(created_at_gte: nil, created_at_lte: nil, include_archived: nil, limit: nil, page: nil, betas: nil, workspace_id: nil, request_options: {})
         #
-        # @param created_at_gte [Time] Query param: Return only memory stores created at or after this time (inclusive)
+        # @param created_at_gte [Time] Query param: Return only memory stores created at or after this time…
         #
-        # @param created_at_lte [Time] Query param: Return only memory stores created at or before this time (inclusive
+        # @param created_at_lte [Time] Query param: Return only memory stores created at or before this time…
         #
-        # @param include_archived [Boolean] Query param: When `true`, archived stores are included in the results. Defaults
+        # @param include_archived [Boolean] Query param: When `true`, archived stores are included in the results.
         #
-        # @param limit [Integer] Query param: Maximum number of stores to return per page. Must be between 1 and
+        # @param limit [Integer] Query param: Maximum number of stores to return per page.
         #
-        # @param page [String] Query param: The `next_page` value from a previous response, to get the next pag
+        # @param page [String] Query param: The `next_page` value from a previous response, to get the next…
         #
-        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -162,8 +162,7 @@ module Anthropic
             path: "v1/memory_stores",
             query: query.transform_keys(created_at_gte: "created_at[gte]", created_at_lte: "created_at[lte]"),
             headers: parsed.except(*query_params).transform_keys(
-              betas: "anthropic-beta",
-              workspace_id: "anthropic-workspace-id"
+              betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
             ),
             page: Anthropic::Internal::PageCursor,
             model: Anthropic::Beta::BetaManagedAgentsMemoryStore,
@@ -180,9 +179,9 @@ module Anthropic
         #
         # @param memory_store_id [String] The ID of the memory store to delete (`memstore_...`).
         #
-        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `agent-memory-2026-07-22` or
+        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `agent-memory-2026-07-22` or…
         #
-        # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        # @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -190,7 +189,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::MemoryStoreDeleteParams
         def delete(memory_store_id, params = {})
-          parsed, options = Anthropic::Beta::MemoryStoreDeleteParams.dump_request(params)
+          parsed, options = Anthropic::Beta::MemoryStoreDeleteParams.dump_request(params, :memory_store_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::MEMORY_STORES_DELETE,
@@ -213,9 +212,9 @@ module Anthropic
         #
         # @param memory_store_id [String] The ID of the memory store to archive (`memstore_...`).
         #
-        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `agent-memory-2026-07-22` or
+        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `agent-memory-2026-07-22` or…
         #
-        # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        # @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -223,7 +222,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::MemoryStoreArchiveParams
         def archive(memory_store_id, params = {})
-          parsed, options = Anthropic::Beta::MemoryStoreArchiveParams.dump_request(params)
+          parsed, options = Anthropic::Beta::MemoryStoreArchiveParams.dump_request(params, :memory_store_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::MEMORY_STORES_ARCHIVE,

@@ -20,9 +20,6 @@ module Anthropic
         #   Navigate to a URL, or go back/forward/reload in history. The protocol may be
         #   omitted (defaults to https://).
         #
-        #   Some parameter documentations has been truncated, see
-        #   {Anthropic::Models::Beta::BetaBrowserNavigateInput} for more details.
-        #
         #   @param url [String] The URL to navigate to, or "back" / "forward" / "reload" for history navigation.
         #
         #   @param tab_id [String, nil] Tab to act on. Defaults to the active tab when omitted.

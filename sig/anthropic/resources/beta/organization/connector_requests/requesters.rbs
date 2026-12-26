@@ -1,0 +1,25 @@
+module Anthropic
+  module Resources
+    class Beta
+      class Organization
+        class ConnectorRequests
+          class Requesters
+            def list: (
+              String directory_connector_id,
+              ?actor_ids: ::Array[String]?,
+              ?limit: Integer,
+              ?organization_id: String?,
+              ?page: String?,
+              ?resolution_ids: ::Array[String]?,
+              ?status: ::Array[Anthropic::Models::Beta::Organization::beta_connector_request_status]?,
+              ?betas: ::Array[Anthropic::Models::anthropic_beta],
+              ?request_options: Anthropic::request_opts
+            ) -> Anthropic::Internal::PageCursor[Anthropic::Beta::Organization::ConnectorRequests::BetaConnectorRequestRequester]
+
+            def initialize: (client: Anthropic::Client) -> void
+          end
+        end
+      end
+    end
+  end
+end

@@ -1,0 +1,40 @@
+module Anthropic
+  module Models
+    module BetaManagedAgentsSessionAsyncTools = Beta::BetaManagedAgentsSessionAsyncTools
+
+    module Beta
+      type beta_managed_agents_session_async_tools =
+        Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsEnabled
+        | Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsDisabled
+
+      module BetaManagedAgentsSessionAsyncTools
+        extend Anthropic::Internal::Type::Union
+
+        type type_ = :enabled | :disabled
+
+        module Type
+          extend Anthropic::Internal::Type::Enum
+
+          ENABLED: :enabled
+          DISABLED: :disabled
+
+          def self?.values: -> ::Array[Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncTools::type_]
+        end
+
+        def self?.variants: -> ::Array[Anthropic::Models::Beta::beta_managed_agents_session_async_tools]
+
+        def self.new:
+          (
+            type: :enabled | "enabled"
+          ) -> Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsEnabled
+          | (
+            type: :disabled | "disabled"
+          ) -> Anthropic::Beta::BetaManagedAgentsSessionAsyncToolsDisabled
+          | (
+            type: Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncTools::type_
+            | String
+          ) -> Anthropic::Models::Beta::beta_managed_agents_session_async_tools
+      end
+    end
+  end
+end

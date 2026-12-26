@@ -4,7 +4,8 @@ module Anthropic
   module Models
     module Beta
       # One of the organization's approvals from Anthropic could not be read right now,
-      # so nothing was done. Retry after the `Retry-After` delay.
+      # so nothing was done. Retry, after the `Retry-After` delay if the response gives
+      # one.
       class BetaAuthorizationCheckUnavailableError < Anthropic::Errors::ServiceUnavailableError
         # @!method error_code
         #   @return [Symbol, :authorization_check_unavailable]

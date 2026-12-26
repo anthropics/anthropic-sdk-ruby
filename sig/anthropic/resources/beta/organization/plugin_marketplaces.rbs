@@ -12,7 +12,7 @@ module Anthropic
 
           def update: (
             String marketplace_id,
-            default_installation_preference: Anthropic::Models::Beta::Organization::PluginMarketplaceUpdateParams::default_installation_preference,
+            default_installation_preference: Anthropic::Models::Beta::Organization::beta_plugin_installation_preference,
             ?betas: ::Array[Anthropic::Models::anthropic_beta],
             ?request_options: Anthropic::request_opts
           ) -> Anthropic::Beta::Organization::BetaPluginMarketplace
@@ -20,9 +20,9 @@ module Anthropic
           def list: (
             ?limit: Integer,
             ?organization_id: String?,
-            ?owner_type: Anthropic::Models::Beta::Organization::PluginMarketplaceListParams::owner_type?,
+            ?owner_type: Anthropic::Models::Beta::Organization::beta_plugin_owner_type?,
             ?page: String?,
-            ?source: Anthropic::Models::Beta::Organization::PluginMarketplaceListParams::source?,
+            ?source: Anthropic::Models::Beta::Organization::beta_plugin_marketplace_source?,
             ?betas: ::Array[Anthropic::Models::anthropic_beta],
             ?request_options: Anthropic::request_opts
           ) -> Anthropic::Internal::PageCursor[Anthropic::Beta::Organization::BetaPluginMarketplace]

@@ -17,7 +17,11 @@ module Anthropic
             #
             #   @return [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsImageBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsDocumentBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSearchResultBlock>]
             required :content,
-                     -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockAgentToolResultEvent::Content] }
+                     -> {
+                       Anthropic::Internal::Type::ArrayOf[
+                         union: Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockAgentToolResultEvent::Content
+                       ]
+                     }
 
             # @!attribute is_error
             #   Whether the tool execution resulted in an error.
@@ -43,7 +47,10 @@ module Anthropic
             required :type, const: :"agent.tool_result"
 
             # @!method initialize(id:, content:, is_error:, processed_at:, tool_use_id:, type: :"agent.tool_result")
-            #   Event representing the result of an agent tool execution.
+            #   The result of a tool call that the service ran or ended itself, such as a memory
+            #   tool call, or a built-in tool call that was interrupted or denied. A call that
+            #   goes to the sandbox normally gets a `user.tool_result` event instead, even when
+            #   the sandbox does not start or stops answering. Clients cannot send either event.
             #
             #   @param id [String] Unique identifier for this event.
             #

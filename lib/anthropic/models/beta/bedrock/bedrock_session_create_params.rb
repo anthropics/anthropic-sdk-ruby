@@ -28,9 +28,9 @@ module Anthropic
           #   Every model the session can run (the agent's model and the model of each agent
           #   in its `multiagent` roster) must have a list price, or the request fails with a
           #   400 error. If the service does not support this field, the request fails with a
-          #   400 error that says `budget` is an unknown field, and the session is not
-          #   created. A retry does not help. A session created without this field has no
-          #   spend ceiling, so send the request again without it only if you accept that.
+          #   400 error that names `budget`, and the session is not created. A retry does not
+          #   help. A session created without this field has no spend ceiling, so send the
+          #   request again without it only if you accept that.
           #
           #   @return [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit, nil]
           optional :budget, -> { Anthropic::Beta::BetaManagedAgentsBudgetLimit }
@@ -59,7 +59,8 @@ module Anthropic
           #   create-session request on an agent with no role fails with a 400 error.
           #
           #   @return [Anthropic::Models::Beta::BetaManagedAgentsAWSRoleExecutionIdentityParams, nil]
-          optional :execution_identity, -> { Anthropic::Beta::BetaManagedAgentsAWSRoleExecutionIdentityParams }
+          optional :execution_identity,
+                   -> { Anthropic::Beta::BetaManagedAgentsAWSRoleExecutionIdentityParams }
 
           # @!attribute initial_events
           #   Initial events to send to the `session` at creation, processed in order.
@@ -69,7 +70,9 @@ module Anthropic
           #   @return [Array<Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMessageEventParams>, nil]
           optional :initial_events,
                    -> {
-                     Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMessageEventParams]
+                     Anthropic::Internal::Type::ArrayOf[
+                       Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMessageEventParams
+                     ]
                    },
                    nil?: true
 
@@ -87,7 +90,9 @@ module Anthropic
           #   @return [Array<Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreResourceParam, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResourceParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3ObjectResourceParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxPathResourceParams>, nil]
           optional :resources,
                    -> {
-                     Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionResourceParams]
+                     Anthropic::Internal::Type::ArrayOf[
+                       union: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockSessionResourceParams
+                     ]
                    },
                    nil?: true
 
@@ -125,27 +130,27 @@ module Anthropic
           #   Some parameter documentations has been truncated, see
           #   {Anthropic::Models::Beta::Bedrock::BedrockSessionCreateParams} for more details.
           #
-          #   @param agent [Anthropic::Models::Beta::BetaManagedAgentsAgentParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockAgentWithOverridesParams, String] Agent identifier. Accepts the `agent` ID string, which pins the latest version f
+          #   @param agent [Anthropic::Models::Beta::BetaManagedAgentsAgentParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsBedrockAgentWithOverridesParams, String] Agent identifier.
           #
-          #   @param environment_id [String] ARN of the sandbox where the session's built-in tools run. Up to 2048 printable
+          #   @param environment_id [String] ARN of the sandbox where the session's built-in tools run.
           #
-          #   @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit] Enforced spend ceiling for the session. Omit to create an uncapped session. Ever
+          #   @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit] Enforced spend ceiling for the session. Omit to create an uncapped session.
           #
-          #   @param execution_identity [Anthropic::Models::Beta::BetaManagedAgentsAWSRoleExecutionIdentityParams] The IAM role that the session runs as, in your account, as an object:
+          #   @param execution_identity [Anthropic::Models::Beta::BetaManagedAgentsAWSRoleExecutionIdentityParams] The IAM role that the session runs as, in your account, as an object…
           #
-          #   @param initial_events [Array<Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMessageEventParams>, nil] Initial events to send to the `session` at creation, processed in order. Support
+          #   @param initial_events [Array<Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserMessageEventParams>, nil] Initial events to send to the `session` at creation, processed in order.
           #
-          #   @param metadata [Hash{Symbol=>String}] Arbitrary key-value metadata attached to the session. Maximum 16 pairs, keys up
+          #   @param metadata [Hash{Symbol=>String}] Arbitrary key-value metadata attached to the session.
           #
-          #   @param resources [Array<Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreResourceParam, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResourceParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3ObjectResourceParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxPathResourceParams>, nil] Resources for the session's sandbox. Maximum 8 `memory_store` entries, and 20 of
+          #   @param resources [Array<Anthropic::Models::Beta::BetaManagedAgentsMemoryStoreResourceParam, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountResourceParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3ObjectResourceParams, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxPathResourceParams>, nil] Resources for the session's sandbox.
           #
-          #   @param role_arn [String] IAM role the session runs as, in your account. Up to 2048 characters. This is th
+          #   @param role_arn [String] IAM role the session runs as, in your account. Up to 2048 characters.
           #
           #   @param title [String, nil] Human-readable session title.
           #
-          #   @param working_directory [String, nil] Absolute path in the sandbox where the session's built-in tools start. Up to 102
+          #   @param working_directory [String, nil] Absolute path in the sandbox where the session's built-in tools start.
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
 

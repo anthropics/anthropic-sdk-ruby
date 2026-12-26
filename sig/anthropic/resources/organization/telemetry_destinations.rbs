@@ -1,0 +1,53 @@
+module Anthropic
+  module Resources
+    class Organization
+      class TelemetryDestinations
+        attr_reader workspaces: Anthropic::Resources::Organization::TelemetryDestinations::Workspaces
+
+        def create: (
+          endpoint_url: String,
+          workspaces: Anthropic::Models::Organization::telemetry_destination_workspaces_params,
+          ?display_name: String?,
+          ?headers: ::Hash[Symbol, String],
+          ?traces: Anthropic::Organization::TelemetryDestinationTracesParams?,
+          ?request_options: Anthropic::request_opts
+        ) -> Anthropic::Organization::TelemetryDestination
+
+        def retrieve: (
+          String destination_id,
+          ?request_options: Anthropic::request_opts
+        ) -> Anthropic::Organization::TelemetryDestination
+
+        def update: (
+          String destination_id,
+          ?display_name: String?,
+          ?endpoint_url: String,
+          ?headers: ::Hash[Symbol, String?]?,
+          ?state: Anthropic::Models::Organization::telemetry_destination_state_params,
+          ?traces: Anthropic::Organization::TelemetryDestinationTracesParams?,
+          ?workspaces: Anthropic::Models::Organization::telemetry_destination_workspaces_params,
+          ?request_options: Anthropic::request_opts
+        ) -> Anthropic::Organization::TelemetryDestination
+
+        def list: (
+          ?limit: Integer,
+          ?page: String,
+          ?workspace_ids: ::Array[String],
+          ?request_options: Anthropic::request_opts
+        ) -> Anthropic::Internal::PageCursor[Anthropic::Organization::TelemetryDestination]
+
+        def delete: (
+          String destination_id,
+          ?request_options: Anthropic::request_opts
+        ) -> Anthropic::Organization::DeletedTelemetryDestination
+
+        def test_: (
+          String destination_id,
+          ?request_options: Anthropic::request_opts
+        ) -> Anthropic::Organization::TelemetryDestinationTestResponse
+
+        def initialize: (client: Anthropic::Client) -> void
+      end
+    end
+  end
+end

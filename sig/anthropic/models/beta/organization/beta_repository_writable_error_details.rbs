@@ -1,0 +1,26 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_repository_writable_error_details =
+          { error_code: :repository_writable, repositories: ::Array[String] }
+
+        class BetaRepositoryWritableErrorDetails < Anthropic::Internal::Type::BaseModel
+          attr_accessor error_code: :repository_writable
+
+          attr_accessor repositories: ::Array[String]
+
+          def initialize: (
+            repositories: ::Array[String],
+            ?error_code: :repository_writable
+          ) -> void
+
+          def to_hash: -> {
+            error_code: :repository_writable,
+            repositories: ::Array[String]
+          }
+        end
+      end
+    end
+  end
+end

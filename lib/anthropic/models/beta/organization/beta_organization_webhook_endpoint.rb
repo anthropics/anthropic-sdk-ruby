@@ -36,7 +36,11 @@ module Anthropic
           #
           #   @return [Array<Symbol, Anthropic::Models::Beta::Organization::BetaOrganizationWebhookEndpoint::EnabledEvent>]
           required :enabled_events,
-                   -> { Anthropic::Internal::Type::ArrayOf[enum: Anthropic::Beta::Organization::BetaOrganizationWebhookEndpoint::EnabledEvent] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       enum: Anthropic::Beta::Organization::BetaOrganizationWebhookEndpoint::EnabledEvent
+                     ]
+                   }
 
           # @!attribute name
           #   A short label for the endpoint. An empty string when none was given.
@@ -60,7 +64,7 @@ module Anthropic
           #   The HTTPS URL that deliveries are sent to.
           #
           #   @return [String]
-          required :url, String
+          required :url, String, sensitive: true
 
           # @!method initialize(id:, created_at:, description:, disabled_reason:, enabled_events:, name:, state:, updated_at:, url:)
           #   A webhook endpoint that belongs to the organization rather than to one of its
@@ -76,7 +80,7 @@ module Anthropic
           #
           #   @param description [String] Notes about the endpoint. An empty string when none were given.
           #
-          #   @param disabled_reason [String] Why Anthropic disabled the endpoint automatically. An empty string when the endp
+          #   @param disabled_reason [String] Why Anthropic disabled the endpoint automatically.
           #
           #   @param enabled_events [Array<Symbol, Anthropic::Models::Beta::Organization::BetaOrganizationWebhookEndpoint::EnabledEvent>] The event types delivered to the endpoint.
           #

@@ -30,7 +30,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsPrecondition} for more
           #   details.
           #
-          #   @param content_sha256 [String] Expected `content_sha256` of the stored memory (64 lowercase hexadecimal charact
+          #   @param content_sha256 [String] Expected `content_sha256` of the stored memory (64 lowercase hexadecimal…
           #
           #   @param type [Symbol, :content_sha256]
         end

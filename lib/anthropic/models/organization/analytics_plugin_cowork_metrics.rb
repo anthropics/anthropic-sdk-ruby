@@ -18,7 +18,7 @@ module Anthropic
         #   {Anthropic::Models::Organization::AnalyticsPluginCoworkMetrics} for more
         #   details.
         #
-        #   @param distinct_session_plugin_used_count [Integer, nil] Number of distinct Cowork sessions in which the plugin was invoked. Null on aggr
+        #   @param distinct_session_plugin_used_count [Integer, nil] Number of distinct Cowork sessions in which the plugin was invoked.
       end
     end
   end

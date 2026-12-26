@@ -22,11 +22,11 @@ module Anthropic
             sig { returns(Time) }
             attr_accessor :created_at
 
-            # What the Bundle is for. Null when it has none. Read-only.
+            # What the Bundle is for. Null when it has none.
             sig { returns(T.nilable(String)) }
             attr_accessor :description
 
-            # The Bundle's name. Always set. Read-only.
+            # The Bundle's name. Always set.
             sig { returns(String) }
             attr_accessor :display_name
 
@@ -43,8 +43,9 @@ module Anthropic
             attr_accessor :updated_at
 
             # A named set of access that Claude can use in a Slack channel or a Slack
-            # workspace: connectors, repositories and credentials. Created and edited in
-            # claude.ai; Update Bundle also changes its instructions.
+            # workspace: connectors, Plugins, repositories, credentials, and domains. You can
+            # create and edit a Bundle in claude.ai or through this API. You can change its
+            # connectors or delete the Bundle only in claude.ai.
             sig do
               params(
                 id: String,
@@ -61,9 +62,9 @@ module Anthropic
               id:,
               # Time the Bundle was created.
               created_at:,
-              # What the Bundle is for. Null when it has none. Read-only.
+              # What the Bundle is for. Null when it has none.
               description:,
-              # The Bundle's name. Always set. Read-only.
+              # The Bundle's name. Always set.
               display_name:,
               # Instructions for Claude, added to the instructions of every session that can use
               # the Bundle. Null when it has none.

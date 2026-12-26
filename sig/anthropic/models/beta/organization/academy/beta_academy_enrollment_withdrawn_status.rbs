@@ -1,0 +1,19 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        module Academy
+          type beta_academy_enrollment_withdrawn_status = { type: :withdrawn }
+
+          class BetaAcademyEnrollmentWithdrawnStatus < Anthropic::Internal::Type::BaseModel
+            attr_accessor type: :withdrawn
+
+            def initialize: (?type: :withdrawn) -> void
+
+            def to_hash: -> { type: :withdrawn }
+          end
+        end
+      end
+    end
+  end
+end

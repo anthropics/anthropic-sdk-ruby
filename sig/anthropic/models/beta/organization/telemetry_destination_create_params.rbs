@@ -8,7 +8,7 @@ module Anthropic
             workspaces: Anthropic::Models::Beta::Organization::beta_telemetry_destination_workspaces_params,
             display_name: String?,
             headers: ::Hash[Symbol, String],
-            traces: Anthropic::Beta::Organization::BetaTelemetryDestinationTracesParams,
+            traces: Anthropic::Beta::Organization::BetaTelemetryDestinationTracesParams?,
             betas: ::Array[Anthropic::Models::anthropic_beta]
           }
           & Anthropic::Internal::Type::request_parameters
@@ -27,11 +27,7 @@ module Anthropic
 
           def headers=: (::Hash[Symbol, String]) -> ::Hash[Symbol, String]
 
-          attr_reader traces: Anthropic::Beta::Organization::BetaTelemetryDestinationTracesParams?
-
-          def traces=: (
-            Anthropic::Beta::Organization::BetaTelemetryDestinationTracesParams
-          ) -> Anthropic::Beta::Organization::BetaTelemetryDestinationTracesParams
+          attr_accessor traces: Anthropic::Beta::Organization::BetaTelemetryDestinationTracesParams?
 
           attr_reader betas: ::Array[Anthropic::Models::anthropic_beta]?
 
@@ -44,7 +40,7 @@ module Anthropic
             workspaces: Anthropic::Models::Beta::Organization::beta_telemetry_destination_workspaces_params,
             ?display_name: String?,
             ?headers: ::Hash[Symbol, String],
-            ?traces: Anthropic::Beta::Organization::BetaTelemetryDestinationTracesParams,
+            ?traces: Anthropic::Beta::Organization::BetaTelemetryDestinationTracesParams?,
             ?betas: ::Array[Anthropic::Models::anthropic_beta],
             ?request_options: Anthropic::request_opts
           ) -> void
@@ -54,7 +50,7 @@ module Anthropic
             workspaces: Anthropic::Models::Beta::Organization::beta_telemetry_destination_workspaces_params,
             display_name: String?,
             headers: ::Hash[Symbol, String],
-            traces: Anthropic::Beta::Organization::BetaTelemetryDestinationTracesParams,
+            traces: Anthropic::Beta::Organization::BetaTelemetryDestinationTracesParams?,
             betas: ::Array[Anthropic::Models::anthropic_beta],
             request_options: Anthropic::RequestOptions
           }

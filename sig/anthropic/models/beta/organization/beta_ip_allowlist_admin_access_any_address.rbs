@@ -1,0 +1,17 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_ip_allowlist_admin_access_any_address = { type: :any_address }
+
+        class BetaIPAllowlistAdminAccessAnyAddress < Anthropic::Internal::Type::BaseModel
+          attr_accessor type: :any_address
+
+          def initialize: (?type: :any_address) -> void
+
+          def to_hash: -> { type: :any_address }
+        end
+      end
+    end
+  end
+end

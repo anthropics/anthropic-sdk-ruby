@@ -27,7 +27,7 @@ module Anthropic
         #
         #   @param pattern [String] Regular expression to search for.
         #
-        #   @param path [String] Optional directory root to search under. Defaults to the
+        #   @param path [String] Optional directory root to search under.
       end
     end
 

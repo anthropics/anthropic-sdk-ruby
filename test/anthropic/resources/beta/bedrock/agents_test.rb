@@ -23,15 +23,21 @@ class Anthropic::Test::Resources::Beta::Bedrock::AgentsTest < Anthropic::Test::R
         created_at: Time,
         created_by: Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity | nil,
         description: String | nil,
-        mcp_servers: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServer]),
+        mcp_servers: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServer
+        ]),
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
         model: Anthropic::Beta::BetaManagedAgentsModelConfig,
         multiagent: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockMultiagentCoordinator | nil,
         name: String,
         resource_arn: String | nil,
-        skills: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::BetaManagedAgentsSandboxSkill]),
+        skills: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::Bedrock::BetaManagedAgentsSandboxSkill
+        ]),
         system_: String | nil,
-        tools: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockAgentTool]),
+        tools: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockAgentTool
+        ]),
         type: Symbol,
         updated_at: Time,
         version: Integer,
@@ -58,15 +64,21 @@ class Anthropic::Test::Resources::Beta::Bedrock::AgentsTest < Anthropic::Test::R
         created_at: Time,
         created_by: Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity | nil,
         description: String | nil,
-        mcp_servers: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServer]),
+        mcp_servers: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServer
+        ]),
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
         model: Anthropic::Beta::BetaManagedAgentsModelConfig,
         multiagent: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockMultiagentCoordinator | nil,
         name: String,
         resource_arn: String | nil,
-        skills: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::BetaManagedAgentsSandboxSkill]),
+        skills: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::Bedrock::BetaManagedAgentsSandboxSkill
+        ]),
         system_: String | nil,
-        tools: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockAgentTool]),
+        tools: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockAgentTool
+        ]),
         type: Symbol,
         updated_at: Time,
         version: Integer,
@@ -93,15 +105,21 @@ class Anthropic::Test::Resources::Beta::Bedrock::AgentsTest < Anthropic::Test::R
         created_at: Time,
         created_by: Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity | nil,
         description: String | nil,
-        mcp_servers: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServer]),
+        mcp_servers: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServer
+        ]),
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
         model: Anthropic::Beta::BetaManagedAgentsModelConfig,
         multiagent: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockMultiagentCoordinator | nil,
         name: String,
         resource_arn: String | nil,
-        skills: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::BetaManagedAgentsSandboxSkill]),
+        skills: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::Bedrock::BetaManagedAgentsSandboxSkill
+        ]),
         system_: String | nil,
-        tools: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockAgentTool]),
+        tools: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockAgentTool
+        ]),
         type: Symbol,
         updated_at: Time,
         version: Integer,
@@ -160,15 +178,21 @@ class Anthropic::Test::Resources::Beta::Bedrock::AgentsTest < Anthropic::Test::R
         created_at: Time,
         created_by: Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity | nil,
         description: String | nil,
-        mcp_servers: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServer]),
+        mcp_servers: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServer
+        ]),
         metadata: ^(Anthropic::Internal::Type::HashOf[String]),
         model: Anthropic::Beta::BetaManagedAgentsModelConfig,
         multiagent: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockMultiagentCoordinator | nil,
         name: String,
         resource_arn: String | nil,
-        skills: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::BetaManagedAgentsSandboxSkill]),
+        skills: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::Bedrock::BetaManagedAgentsSandboxSkill
+        ]),
         system_: String | nil,
-        tools: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockAgentTool]),
+        tools: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockAgentTool
+        ]),
         type: Symbol,
         updated_at: Time,
         version: Integer,

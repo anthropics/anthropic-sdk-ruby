@@ -4,6 +4,7 @@ dependencies:
   - date
   - erb
   - etc
+  - fileutils
   - json
   - net/http
   - openssl

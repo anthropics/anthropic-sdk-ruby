@@ -15,9 +15,7 @@ module Anthropic
         #
         #   @return [Array<Anthropic::Models::Beta::BetaSkillParams>, nil]
         optional :skills,
-                 -> {
-                   Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaSkillParams]
-                 },
+                 -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaSkillParams] },
                  nil?: true
 
         # @!method initialize(id: nil, skills: nil)

@@ -38,7 +38,7 @@ module Anthropic
           #   Who created the Plugin; null when no creator is recorded.
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaPluginUserActor, Anthropic::Models::Beta::Organization::BetaPluginAPIActor, nil]
-          required :created_by, union: -> { Anthropic::Beta::Organization::BetaPlugin::CreatedBy }, nil?: true
+          required :created_by, union: -> { Anthropic::Beta::Organization::BetaPluginActor }, nil?: true
 
           # @!attribute description
           #   The served version's description.
@@ -86,9 +86,9 @@ module Anthropic
           #   which has shares instead. One of `required`, `auto_install`, `available`,
           #   `not_available`; a value this API does not yet name is returned as stored.
           #
-          #   @return [Symbol, Anthropic::Models::Beta::Organization::BetaPlugin::OrganizationInstallationPreference, nil]
+          #   @return [Symbol, Anthropic::Models::Beta::Organization::BetaPluginInstallationPreference, nil]
           required :organization_installation_preference,
-                   enum: -> { Anthropic::Beta::Organization::BetaPlugin::OrganizationInstallationPreference },
+                   enum: -> { Anthropic::Beta::Organization::BetaPluginInstallationPreference },
                    nil?: true
 
           # @!attribute organization_installation_preference_inherited
@@ -106,7 +106,7 @@ module Anthropic
           #   marketplace it lives in.
           #
           #   @return [Anthropic::Models::Beta::Organization::BetaPluginOwnerOrganization, Anthropic::Models::Beta::Organization::BetaPluginOwnerUser]
-          required :owner, union: -> { Anthropic::Beta::Organization::BetaPlugin::Owner }
+          required :owner, union: -> { Anthropic::Beta::Organization::BetaPluginOwner }
 
           # @!attribute reach
           #   How far the served version reaches, or `null` if it is not classified.
@@ -117,19 +117,25 @@ module Anthropic
           #   (any file in a `workflows/` folder at its root counts as one), or settings, or
           #   has a skill, command, or other Markdown file whose frontmatter pre-approves
           #   tools (`allowed-tools` with any value other than an empty one or one that names
-          #   only `AskUserQuestion`, `TodoWrite`, and `ToolSearch`). Otherwise it is
-          #   `contained`.
+          #   only `AskUserQuestion`, `TodoWrite`, and `ToolSearch`). It is also `privileged`
+          #   if it is not `remote` and the text of any of its skills or commands contains a
+          #   shell command marked with `!`, because Claude Code can run such a command when
+          #   it loads that text. The same is true of text that could become such a command
+          #   when an argument or a plugin option is filled in. Text in other Markdown files
+          #   can count too, for example in any file named `SKILL.md`, or in every Markdown
+          #   file if the server cannot tell which ones Claude Code would load. Otherwise it
+          #   is `contained`.
           #
-          #   If the frontmatter of a skill, command, or other Markdown file that could change
-          #   the value could not be read, or was past a size limit, the version is `null` or
-          #   `privileged` (or `remote`, if something else it declares makes it `remote`), not
-          #   `contained`. The value is normally worked out when a version is stored, under
-          #   the rules of that time, so an older version can be `null`, `contained` where the
-          #   same files stored today would be `privileged`, `remote`, or `null`, or
-          #   `privileged` where they would be `remote`.
+          #   If the frontmatter or text of a skill, command, or other Markdown file that
+          #   could change the value could not be read, or was past a size limit, the version
+          #   is `null` or `privileged` (or `remote`, if something else it declares makes it
+          #   `remote`), not `contained`. The value is normally worked out when a version is
+          #   stored, under the rules of that time, so an older version can be `null`,
+          #   `contained` where the same files stored today would be `privileged`, `remote`,
+          #   or `null`, or `privileged` where they would be `contained` or `remote`.
           #
-          #   @return [Symbol, Anthropic::Models::Beta::Organization::BetaPlugin::Reach, nil]
-          required :reach, enum: -> { Anthropic::Beta::Organization::BetaPlugin::Reach }, nil?: true
+          #   @return [Symbol, Anthropic::Models::Beta::Organization::BetaPluginReach, nil]
+          required :reach, enum: -> { Anthropic::Beta::Organization::BetaPluginReach }, nil?: true
 
           # @!attribute served_version_id
           #   The version claude.ai serves to members.
@@ -183,181 +189,27 @@ module Anthropic
           #
           #   @param latest_version_id [String] The newest version.
           #
-          #   @param manifest_version [String, nil] The served version's manifest `version`, normalized for display, or `null` (the
+          #   @param manifest_version [String, nil] The served version's manifest `version`, normalized for display, or `null` (the…
           #
           #   @param marketplace_id [String] The ID of the plugin marketplace the Plugin lives in.
           #
-          #   @param name [String] Lowercase identifier, unique within its plugin marketplace. Fixed for an organiz
+          #   @param name [String] Lowercase identifier, unique within its plugin marketplace.
           #
-          #   @param organization_installation_preference [Symbol, Anthropic::Models::Beta::Organization::BetaPlugin::OrganizationInstallationPreference, nil] Organization-owned Plugin: the organization-wide installation setting every memb
+          #   @param organization_installation_preference [Symbol, Anthropic::Models::Beta::Organization::BetaPluginInstallationPreference, nil] Organization-owned Plugin: the organization-wide installation setting every…
           #
-          #   @param organization_installation_preference_inherited [Boolean, nil] Organization-owned Plugin: true while it has no organization-wide setting of its
+          #   @param organization_installation_preference_inherited [Boolean, nil] Organization-owned Plugin: true while it has no organization-wide setting of…
           #
-          #   @param owner [Anthropic::Models::Beta::Organization::BetaPluginOwnerOrganization, Anthropic::Models::Beta::Organization::BetaPluginOwnerUser] Who owns the Plugin: the organization, or the member whose personal plugin marke
+          #   @param owner [Anthropic::Models::Beta::Organization::BetaPluginOwnerOrganization, Anthropic::Models::Beta::Organization::BetaPluginOwnerUser] Who owns the Plugin: the organization, or the member whose personal plugin…
           #
-          #   @param reach [Symbol, Anthropic::Models::Beta::Organization::BetaPlugin::Reach, nil] How far the served version reaches, or `null` if it is not classified.
+          #   @param reach [Symbol, Anthropic::Models::Beta::Organization::BetaPluginReach, nil] How far the served version reaches, or `null` if it is not classified.
           #
           #   @param served_version_id [String] The version claude.ai serves to members.
           #
-          #   @param served_version_pinned [Boolean] True once the served version has been pinned, through Update Plugin or in claude
+          #   @param served_version_pinned [Boolean] True once the served version has been pinned, through Update Plugin or in…
           #
-          #   @param updated_at [Time] RFC 3339. Moves on a served-version change (including pinning an unpinned Plugin
+          #   @param updated_at [Time] RFC 3339.
           #
           #   @param type [Symbol, :plugin] Always `plugin`.
-
-          # Who created the Plugin; null when no creator is recorded.
-          #
-          # @see Anthropic::Models::Beta::Organization::BetaPlugin#created_by
-          module CreatedBy
-            extend Anthropic::Internal::Type::Union
-
-            discriminator :type
-
-            variant :user_actor, -> { Anthropic::Beta::Organization::BetaPluginUserActor }
-
-            variant :api_actor, -> { Anthropic::Beta::Organization::BetaPluginAPIActor }
-
-            module Type
-              extend Anthropic::Internal::Type::Enum
-
-              USER_ACTOR = :user_actor
-              API_ACTOR = :api_actor
-
-              # @!method self.values
-              #   @return [Array<Symbol>]
-            end
-
-            # @!method self.variants
-            #   @return [Array(Anthropic::Models::Beta::Organization::BetaPluginUserActor, Anthropic::Models::Beta::Organization::BetaPluginAPIActor)]
-
-            # Creates a new instance of the variant class whose `type` matches the given
-            # value, passing the remaining arguments to its constructor.
-            #
-            # Some parameter documentations has been truncated, see
-            # {Anthropic::Models::Beta::Organization::BetaPlugin::CreatedBy} for more details.
-            #
-            # @param type [Symbol, Anthropic::Models::Beta::Organization::BetaPlugin::CreatedBy::Type, String]
-            #
-            # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
-            #
-            #   @option args [String, nil] :email_address The member's email address; may be null, for example when they are no longer a m
-            #
-            #   @option args [String] :user_id The member's User ID.
-            #
-            #   @option args [String] :api_key_id The key's ID.
-            #
-            # @raise [ArgumentError]
-            # @return [Anthropic::Models::Beta::Organization::BetaPluginUserActor, Anthropic::Models::Beta::Organization::BetaPluginAPIActor]
-            def self.new(type:, **args)
-              case type.to_sym
-              when :user_actor
-                Anthropic::Beta::Organization::BetaPluginUserActor.new(**args)
-              when :api_actor
-                Anthropic::Beta::Organization::BetaPluginAPIActor.new(**args)
-              else
-                raise ArgumentError, "unknown type: #{type}"
-              end
-            end
-          end
-
-          # Organization-owned Plugin: the organization-wide installation setting every
-          # member gets unless an RBAC Group they belong to holds its own — the Plugin's own
-          # setting, or its plugin marketplace's default. Null for a member-owned Plugin,
-          # which has shares instead. One of `required`, `auto_install`, `available`,
-          # `not_available`; a value this API does not yet name is returned as stored.
-          #
-          # @see Anthropic::Models::Beta::Organization::BetaPlugin#organization_installation_preference
-          module OrganizationInstallationPreference
-            extend Anthropic::Internal::Type::Enum
-
-            AUTO_INSTALL = :auto_install
-            AVAILABLE = :available
-            NOT_AVAILABLE = :not_available
-            REQUIRED = :required
-
-            # @!method self.values
-            #   @return [Array<Symbol>]
-          end
-
-          # Who owns the Plugin: the organization, or the member whose personal plugin
-          # marketplace it lives in.
-          #
-          # @see Anthropic::Models::Beta::Organization::BetaPlugin#owner
-          module Owner
-            extend Anthropic::Internal::Type::Union
-
-            discriminator :type
-
-            variant :organization, -> { Anthropic::Beta::Organization::BetaPluginOwnerOrganization }
-
-            variant :user, -> { Anthropic::Beta::Organization::BetaPluginOwnerUser }
-
-            module Type
-              extend Anthropic::Internal::Type::Enum
-
-              ORGANIZATION = :organization
-              USER = :user
-
-              # @!method self.values
-              #   @return [Array<Symbol>]
-            end
-
-            # @!method self.variants
-            #   @return [Array(Anthropic::Models::Beta::Organization::BetaPluginOwnerOrganization, Anthropic::Models::Beta::Organization::BetaPluginOwnerUser)]
-
-            # Creates a new instance of the variant class whose `type` matches the given
-            # value, passing the remaining arguments to its constructor.
-            #
-            # @param type [Symbol, Anthropic::Models::Beta::Organization::BetaPlugin::Owner::Type, String]
-            #
-            # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
-            #
-            #   @option args [String] :user_id The member's User ID.
-            #
-            # @raise [ArgumentError]
-            # @return [Anthropic::Models::Beta::Organization::BetaPluginOwnerOrganization, Anthropic::Models::Beta::Organization::BetaPluginOwnerUser]
-            def self.new(type:, **args)
-              case type.to_sym
-              when :organization
-                Anthropic::Beta::Organization::BetaPluginOwnerOrganization.new(**args)
-              when :user
-                Anthropic::Beta::Organization::BetaPluginOwnerUser.new(**args)
-              else
-                raise ArgumentError, "unknown type: #{type}"
-              end
-            end
-          end
-
-          # How far the served version reaches, or `null` if it is not classified.
-          #
-          # `remote` means it declares an MCP server or a CLI, or something that counts as
-          # one. `privileged` means it is not `remote`, but declares a hook (of any type,
-          # even one that posts to a URL), monitor, language server, Claude Code workflow
-          # (any file in a `workflows/` folder at its root counts as one), or settings, or
-          # has a skill, command, or other Markdown file whose frontmatter pre-approves
-          # tools (`allowed-tools` with any value other than an empty one or one that names
-          # only `AskUserQuestion`, `TodoWrite`, and `ToolSearch`). Otherwise it is
-          # `contained`.
-          #
-          # If the frontmatter of a skill, command, or other Markdown file that could change
-          # the value could not be read, or was past a size limit, the version is `null` or
-          # `privileged` (or `remote`, if something else it declares makes it `remote`), not
-          # `contained`. The value is normally worked out when a version is stored, under
-          # the rules of that time, so an older version can be `null`, `contained` where the
-          # same files stored today would be `privileged`, `remote`, or `null`, or
-          # `privileged` where they would be `remote`.
-          #
-          # @see Anthropic::Models::Beta::Organization::BetaPlugin#reach
-          module Reach
-            extend Anthropic::Internal::Type::Enum
-
-            CONTAINED = :contained
-            PRIVILEGED = :privileged
-            REMOTE = :remote
-
-            # @!method self.values
-            #   @return [Array<Symbol>]
-          end
         end
       end
     end

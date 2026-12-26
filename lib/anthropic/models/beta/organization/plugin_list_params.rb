@@ -64,12 +64,8 @@ module Anthropic
           #   `organization` for Plugins in the organization's plugin marketplaces, `user` for
           #   Plugins in members' personal plugin marketplaces.
           #
-          #   @return [Symbol, Anthropic::Models::Beta::Organization::PluginListParams::OwnerType, nil]
-          optional :owner_type,
-                   enum: -> {
-                     Anthropic::Beta::Organization::PluginListParams::OwnerType
-                   },
-                   nil?: true
+          #   @return [Symbol, Anthropic::Models::Beta::Organization::BetaPluginOwnerType, nil]
+          optional :owner_type, enum: -> { Anthropic::Beta::Organization::BetaPluginOwnerType }, nil?: true
 
           # @!attribute owner_user_id
           #   Only Plugins in this member's personal plugin marketplaces (prefixed `user_`); a
@@ -85,8 +81,7 @@ module Anthropic
           optional :page, String, nil?: true
 
           # @!attribute betas
-          #   This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this
-          #   header.
+          #   Optional header to specify the beta version(s) you want to use.
           #
           #   @return [Array<Symbol, String, Anthropic::Models::AnthropicBeta>, nil]
           optional :betas, -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::AnthropicBeta] }
@@ -107,29 +102,17 @@ module Anthropic
           #
           #   @param marketplace_id [String, nil] Only Plugins in this plugin marketplace (prefixed `marketplace_`).
           #
-          #   @param organization_id [String, nil] For a `read:org_audit` or `read:compliance_org_data` key created for all of a pa
+          #   @param organization_id [String, nil] For a `read:org_audit` or `read:compliance_org_data` key created for all of a…
           #
-          #   @param owner_type [Symbol, Anthropic::Models::Beta::Organization::PluginListParams::OwnerType, nil] `organization` for Plugins in the organization's plugin marketplaces, `user` for
+          #   @param owner_type [Symbol, Anthropic::Models::Beta::Organization::BetaPluginOwnerType, nil] `organization` for Plugins in the organization's plugin marketplaces, `user`…
           #
-          #   @param owner_user_id [String, nil] Only Plugins in this member's personal plugin marketplaces (prefixed `user_`); a
+          #   @param owner_user_id [String, nil] Only Plugins in this member's personal plugin marketplaces (prefixed `user_`)…
           #
           #   @param page [String, nil] Optionally set to the `next_page` token from the previous response.
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this hea
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
-
-          # `organization` for Plugins in the organization's plugin marketplaces, `user` for
-          # Plugins in members' personal plugin marketplaces.
-          module OwnerType
-            extend Anthropic::Internal::Type::Enum
-
-            ORGANIZATION = :organization
-            USER = :user
-
-            # @!method self.values
-            #   @return [Array<Symbol>]
-          end
         end
       end
     end

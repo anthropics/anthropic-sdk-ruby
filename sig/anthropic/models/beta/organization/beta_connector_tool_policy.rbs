@@ -1,0 +1,41 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        type beta_connector_tool_policy =
+          {
+            max_permission: Anthropic::Models::Beta::Organization::BetaConnectorToolPolicy::max_permission,
+            tool_name: String
+          }
+
+        class BetaConnectorToolPolicy < Anthropic::Internal::Type::BaseModel
+          attr_accessor max_permission: Anthropic::Models::Beta::Organization::BetaConnectorToolPolicy::max_permission
+
+          attr_accessor tool_name: String
+
+          def initialize: (
+            max_permission: Anthropic::Models::Beta::Organization::BetaConnectorToolPolicy::max_permission,
+            tool_name: String
+          ) -> void
+
+          def to_hash: -> {
+            max_permission: Anthropic::Models::Beta::Organization::BetaConnectorToolPolicy::max_permission,
+            tool_name: String
+          }
+
+          type max_permission = :allow | :ask | :blocked
+
+          module MaxPermission
+            extend Anthropic::Internal::Type::Enum
+
+            ALLOW: :allow
+            ASK: :ask
+            BLOCKED: :blocked
+
+            def self?.values: -> ::Array[Anthropic::Models::Beta::Organization::BetaConnectorToolPolicy::max_permission]
+          end
+        end
+      end
+    end
+  end
+end

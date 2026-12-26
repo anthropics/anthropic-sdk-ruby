@@ -1,0 +1,15 @@
+module Anthropic
+  module Models
+    module Organization
+      type telemetry_destination_workspaces_exclude = { type: :exclude }
+
+      class TelemetryDestinationWorkspacesExclude < Anthropic::Internal::Type::BaseModel
+        attr_accessor type: :exclude
+
+        def initialize: (?type: :exclude) -> void
+
+        def to_hash: -> { type: :exclude }
+      end
+    end
+  end
+end

@@ -74,7 +74,9 @@ class Anthropic::Test::Resources::Beta::Sessions::Threads::EventsTest < Anthropi
       in {
         type: :"user.message",
         id: String,
-        content: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Sessions::BetaManagedAgentsUserMessageEvent::Content]),
+        content: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::Sessions::BetaManagedAgentsUserMessageEvent::Content
+        ]),
         processed_at: Time | nil
       }
       in {type: :"user.interrupt", id: String, processed_at: Time | nil, session_thread_id: String | nil}
@@ -91,7 +93,9 @@ class Anthropic::Test::Resources::Beta::Sessions::Threads::EventsTest < Anthropi
         type: :"user.custom_tool_result",
         id: String,
         custom_tool_use_id: String,
-        content: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEvent::Content]) | nil,
+        content: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEvent::Content
+        ]) | nil,
         is_error: Anthropic::Internal::Type::Boolean | nil,
         processed_at: Time | nil,
         session_thread_id: String | nil
@@ -102,12 +106,16 @@ class Anthropic::Test::Resources::Beta::Sessions::Threads::EventsTest < Anthropi
         input: ^(Anthropic::Internal::Type::HashOf[Anthropic::Internal::Type::Unknown]),
         name: String,
         processed_at: Time,
+        evaluated_permission: Anthropic::Beta::Sessions::BetaManagedAgentsAgentEvaluatedPermission | nil,
+        evaluation: Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolEvaluation | nil,
         session_thread_id: String | nil
       }
       in {
         type: :"agent.message",
         id: String,
-        content: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Sessions::BetaManagedAgentsAgentMessageEvent::Content]),
+        content: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::Sessions::BetaManagedAgentsAgentMessageEvent::Content
+        ]),
         processed_at: Time
       }
       in {type: :"agent.thinking", id: String, processed_at: Time}
@@ -127,7 +135,9 @@ class Anthropic::Test::Resources::Beta::Sessions::Threads::EventsTest < Anthropi
         id: String,
         mcp_tool_use_id: String,
         processed_at: Time,
-        content: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Sessions::BetaManagedAgentsAgentMCPToolResultEvent::Content]) | nil,
+        content: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::Sessions::BetaManagedAgentsAgentMCPToolResultEvent::Content
+        ]) | nil,
         is_error: Anthropic::Internal::Type::Boolean | nil
       }
       in {
@@ -145,13 +155,17 @@ class Anthropic::Test::Resources::Beta::Sessions::Threads::EventsTest < Anthropi
         id: String,
         processed_at: Time,
         tool_use_id: String,
-        content: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolResultEvent::Content]) | nil,
+        content: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolResultEvent::Content
+        ]) | nil,
         is_error: Anthropic::Internal::Type::Boolean | nil
       }
       in {
         type: :"agent.thread_message_received",
         id: String,
-        content: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Sessions::BetaManagedAgentsAgentThreadMessageReceivedEvent::Content]),
+        content: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::Sessions::BetaManagedAgentsAgentThreadMessageReceivedEvent::Content
+        ]),
         from_session_thread_id: String,
         processed_at: Time,
         from_agent_name: String | nil
@@ -159,7 +173,9 @@ class Anthropic::Test::Resources::Beta::Sessions::Threads::EventsTest < Anthropi
       in {
         type: :"agent.thread_message_sent",
         id: String,
-        content: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Sessions::BetaManagedAgentsAgentThreadMessageSentEvent::Content]),
+        content: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::Sessions::BetaManagedAgentsAgentThreadMessageSentEvent::Content
+        ]),
         processed_at: Time,
         to_session_thread_id: String,
         to_agent_name: String | nil
@@ -189,7 +205,13 @@ class Anthropic::Test::Resources::Beta::Sessions::Threads::EventsTest < Anthropi
         session_thread_id: String,
         workflow_run_id: String | nil
       }
-      in {type: :"span.outcome_evaluation_start", id: String, iteration: Integer, outcome_id: String, processed_at: Time}
+      in {
+        type: :"span.outcome_evaluation_start",
+        id: String,
+        iteration: Integer,
+        outcome_id: String,
+        processed_at: Time
+      }
       in {
         type: :"span.outcome_evaluation_end",
         id: String,
@@ -210,7 +232,13 @@ class Anthropic::Test::Resources::Beta::Sessions::Threads::EventsTest < Anthropi
         model_usage: Anthropic::Beta::Sessions::BetaManagedAgentsSpanModelUsage,
         processed_at: Time
       }
-      in {type: :"span.outcome_evaluation_ongoing", id: String, iteration: Integer, outcome_id: String, processed_at: Time}
+      in {
+        type: :"span.outcome_evaluation_ongoing",
+        id: String,
+        iteration: Integer,
+        outcome_id: String,
+        processed_at: Time
+      }
       in {
         type: :"user.define_outcome",
         id: String,
@@ -248,7 +276,9 @@ class Anthropic::Test::Resources::Beta::Sessions::Threads::EventsTest < Anthropi
         type: :"user.tool_result",
         id: String,
         tool_use_id: String,
-        content: ^(Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::BetaManagedAgentsUserToolResultEvent::Content]) | nil,
+        content: ^(Anthropic::Internal::Type::ArrayOf[
+          union: Anthropic::Beta::BetaManagedAgentsUserToolResultEvent::Content
+        ]) | nil,
         is_error: Anthropic::Internal::Type::Boolean | nil,
         processed_at: Time | nil,
         session_thread_id: String | nil
@@ -287,7 +317,9 @@ class Anthropic::Test::Resources::Beta::Sessions::Threads::EventsTest < Anthropi
         id: String,
         description: String | nil,
         name: String,
-        phases: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Sessions::BetaManagedAgentsWorkflowRunPhase]),
+        phases: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::Sessions::BetaManagedAgentsWorkflowRunPhase
+        ]),
         processed_at: Time,
         workflow_run_id: String
       }

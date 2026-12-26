@@ -23,6 +23,13 @@ module Anthropic
         #   @return [Time, nil]
         required :archived_at, Time, nil?: true
 
+        # @!attribute async_tools
+        #   Whether the agent can keep working and respond to messages while its tool calls
+        #   run.
+        #
+        #   @return [Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsEnabled, Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsDisabled]
+        required :async_tools, union: -> { Anthropic::Beta::BetaManagedAgentsSessionAsyncTools }
+
         # @!attribute budget
         #   The session's enforced spend ceiling, or null when no budget is set.
         #
@@ -51,13 +58,21 @@ module Anthropic
         #
         #   @return [Array<Anthropic::Models::Beta::BetaManagedAgentsOutcomeEvaluationResource>]
         required :outcome_evaluations,
-                 -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::BetaManagedAgentsOutcomeEvaluationResource] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[
+                     Anthropic::Beta::BetaManagedAgentsOutcomeEvaluationResource
+                   ]
+                 }
 
         # @!attribute resources
         #
         #   @return [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsGitHubRepositoryResource, Anthropic::Models::Beta::Sessions::BetaManagedAgentsFileResource, Anthropic::Models::Beta::Sessions::BetaManagedAgentsMemoryStoreResource>]
         required :resources,
-                 -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Sessions::BetaManagedAgentsSessionResource] }
+                 -> {
+                   Anthropic::Internal::Type::ArrayOf[
+                     union: Anthropic::Beta::Sessions::BetaManagedAgentsSessionResource
+                   ]
+                 }
 
         # @!attribute stats
         #   Timing statistics for the session.
@@ -106,7 +121,7 @@ module Anthropic
         #   @return [String, nil]
         optional :deployment_id, String, nil?: true
 
-        # @!method initialize(id:, agent:, archived_at:, budget:, created_at:, environment_id:, metadata:, outcome_evaluations:, resources:, stats:, status:, title:, updated_at:, usage:, vault_ids:, deployment_id: nil, type: :session)
+        # @!method initialize(id:, agent:, archived_at:, async_tools:, budget:, created_at:, environment_id:, metadata:, outcome_evaluations:, resources:, stats:, status:, title:, updated_at:, usage:, vault_ids:, deployment_id: nil, type: :session)
         #   A Managed Agents `session`.
         #
         #   Some parameter documentations has been truncated, see
@@ -114,9 +129,11 @@ module Anthropic
         #
         #   @param id [String]
         #
-        #   @param agent [Anthropic::Models::Beta::BetaManagedAgentsSessionAgent] Resolved `agent` definition for a `session`. Snapshot of the `agent` at
+        #   @param agent [Anthropic::Models::Beta::BetaManagedAgentsSessionAgent] Resolved `agent` definition for a `session`.
         #
         #   @param archived_at [Time, nil] When the session was archived. Null if not archived.
+        #
+        #   @param async_tools [Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsEnabled, Anthropic::Models::Beta::BetaManagedAgentsSessionAsyncToolsDisabled] Whether the agent can keep working and respond to messages while its tool calls…
         #
         #   @param budget [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit, nil] The session's enforced spend ceiling, or null when no budget is set.
         #
@@ -126,7 +143,7 @@ module Anthropic
         #
         #   @param metadata [Hash{Symbol=>String}]
         #
-        #   @param outcome_evaluations [Array<Anthropic::Models::Beta::BetaManagedAgentsOutcomeEvaluationResource>] Per-outcome evaluation state. One entry per `define_outcome` event sent to the s
+        #   @param outcome_evaluations [Array<Anthropic::Models::Beta::BetaManagedAgentsOutcomeEvaluationResource>] Per-outcome evaluation state.
         #
         #   @param resources [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsGitHubRepositoryResource, Anthropic::Models::Beta::Sessions::BetaManagedAgentsFileResource, Anthropic::Models::Beta::Sessions::BetaManagedAgentsMemoryStoreResource>]
         #
@@ -140,9 +157,9 @@ module Anthropic
         #
         #   @param usage [Anthropic::Models::Beta::BetaManagedAgentsSessionUsage] Cumulative token usage for the session.
         #
-        #   @param vault_ids [Array<String>] Vault IDs attached to the session at creation. Empty when no vaults were supplie
+        #   @param vault_ids [Array<String>] Vault IDs attached to the session at creation.
         #
-        #   @param deployment_id [String, nil] Deployment ID when the session was created from a deployment reference. Null oth
+        #   @param deployment_id [String, nil] Deployment ID when the session was created from a deployment reference.
         #
         #   @param type [Symbol, :session]
 

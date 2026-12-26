@@ -6,10 +6,10 @@ module Anthropic
       # @api private
       module RequestParameters
         # Options to specify HTTP behaviour for this request.
-        sig { returns(Anthropic::RequestOptions) }
+        sig { returns(RequestOptions) }
         attr_reader :request_options
 
-        sig { params(request_options: Anthropic::RequestOptions::OrHash).void }
+        sig { params(request_options: RequestOptions::OrHash).void }
         attr_writer :request_options
 
         sig { params(mod: Module).void }
@@ -20,11 +20,11 @@ module Anthropic
         module Converter
           # @api private
           sig do
-            params(params: T.anything).returns(
-              [T.anything, Anthropic::Internal::AnyHash]
+            params(params: T.anything, omit: Symbol).returns(
+              [T.anything, Internal::AnyHash]
             )
           end
-          def dump_request(params)
+          def dump_request(params, *omit)
           end
         end
       end

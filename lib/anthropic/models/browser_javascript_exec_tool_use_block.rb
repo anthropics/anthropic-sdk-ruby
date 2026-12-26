@@ -44,9 +44,9 @@ module Anthropic
       #
       #   @param id [String]
       #
-      #   @param caller_ [Anthropic::Models::DirectCaller, Anthropic::Models::ServerToolCaller, Anthropic::Models::ServerToolCaller20260120] Which party invoked the tool call: the model directly, or a server tool on its b
+      #   @param caller_ [Anthropic::Models::DirectCaller, Anthropic::Models::ServerToolCaller, Anthropic::Models::ServerToolCaller20260120] Which party invoked the tool call: the model directly, or a server tool on its…
       #
-      #   @param input [Anthropic::Models::BrowserJavascriptExecInput] Execute JavaScript in the page context and return the value of the last
+      #   @param input [Anthropic::Models::BrowserJavascriptExecInput] Execute JavaScript in the page context and return the value of the last…
       #
       #   @param name [Symbol, :javascript_exec]
       #

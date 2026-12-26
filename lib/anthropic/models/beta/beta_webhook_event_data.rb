@@ -25,17 +25,20 @@ module Anthropic
         variant :"session.status_rescheduled",
                 -> { Anthropic::Beta::BetaWebhookSessionStatusRescheduledEventData }
 
-        variant :"session.status_run_started", -> { Anthropic::Beta::BetaWebhookSessionStatusRunStartedEventData }
+        variant :"session.status_run_started",
+                -> { Anthropic::Beta::BetaWebhookSessionStatusRunStartedEventData }
 
         variant :"session.status_idled", -> { Anthropic::Beta::BetaWebhookSessionStatusIdledEventData }
 
-        variant :"session.status_terminated", -> { Anthropic::Beta::BetaWebhookSessionStatusTerminatedEventData }
+        variant :"session.status_terminated",
+                -> { Anthropic::Beta::BetaWebhookSessionStatusTerminatedEventData }
 
         variant :"session.thread_created", -> { Anthropic::Beta::BetaWebhookSessionThreadCreatedEventData }
 
         variant :"session.thread_idled", -> { Anthropic::Beta::BetaWebhookSessionThreadIdledEventData }
 
-        variant :"session.thread_terminated", -> { Anthropic::Beta::BetaWebhookSessionThreadTerminatedEventData }
+        variant :"session.thread_terminated",
+                -> { Anthropic::Beta::BetaWebhookSessionThreadTerminatedEventData }
 
         variant :"session.outcome_evaluation_ended",
                 -> { Anthropic::Beta::BetaWebhookSessionOutcomeEvaluationEndedEventData }
@@ -46,11 +49,14 @@ module Anthropic
 
         variant :"vault.deleted", -> { Anthropic::Beta::BetaWebhookVaultDeletedEventData }
 
-        variant :"vault_credential.created", -> { Anthropic::Beta::BetaWebhookVaultCredentialCreatedEventData }
+        variant :"vault_credential.created",
+                -> { Anthropic::Beta::BetaWebhookVaultCredentialCreatedEventData }
 
-        variant :"vault_credential.archived", -> { Anthropic::Beta::BetaWebhookVaultCredentialArchivedEventData }
+        variant :"vault_credential.archived",
+                -> { Anthropic::Beta::BetaWebhookVaultCredentialArchivedEventData }
 
-        variant :"vault_credential.deleted", -> { Anthropic::Beta::BetaWebhookVaultCredentialDeletedEventData }
+        variant :"vault_credential.deleted",
+                -> { Anthropic::Beta::BetaWebhookVaultCredentialDeletedEventData }
 
         variant :"vault_credential.refresh_failed",
                 -> { Anthropic::Beta::BetaWebhookVaultCredentialRefreshFailedEventData }
@@ -81,7 +87,8 @@ module Anthropic
 
         variant :"deployment.deleted", -> { Anthropic::Beta::BetaWebhookDeploymentDeletedEventData }
 
-        variant :"deployment_run.succeeded", -> { Anthropic::Beta::BetaWebhookDeploymentRunSucceededEventData }
+        variant :"deployment_run.succeeded",
+                -> { Anthropic::Beta::BetaWebhookDeploymentRunSucceededEventData }
 
         variant :"environment.created", -> { Anthropic::Beta::BetaWebhookEnvironmentCreatedEventData }
 
@@ -182,21 +189,44 @@ module Anthropic
         # Creates a new instance of the variant class whose `type` matches the given
         # value, passing the remaining arguments to its constructor.
         #
+        # Some parameter documentations has been truncated, see
+        # {Anthropic::Models::Beta::BetaWebhookEventData} for more details.
+        #
         # @param type [Symbol, Anthropic::Models::Beta::BetaWebhookEventData::Type, String]
         #
         # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
         #
-        #   @option args [String] :id ID of the session that triggered the event.
+        #   @option args [String] :id ID of the resource named by the prefix of `type`.
         #
         #   @option args [String] :organization_id
+        #
+        #   @option args [String] :session_id ID of the session that triggered the event.
         #
         #   @option args [String] :workspace_id
         #
         #   @option args [String] :session_thread_id ID of the session thread this event refers to.
         #
-        #   @option args [String] :vault_id ID of the vault that owns this credential.
+        #   @option args [String] :vault_id ID of the vault that triggered the event.
+        #
+        #   @option args [String] :vault_credential_id ID of the vault credential that triggered the event.
+        #
+        #   @option args [String] :agent_id ID of the agent that triggered the event.
+        #
+        #   @option args [String] :deployment_id ID of the deployment that triggered the event.
+        #
+        #   @option args [String] :deployment_run_id ID of the deployment run that triggered the event.
+        #
+        #   @option args [String] :environment_id ID of the environment that triggered the event.
+        #
+        #   @option args [String] :memory_store_id ID of the memory store that triggered the event.
         #
         #   @option args [String] :enforcement_action_id ID (`enac_...`) of the enforcement action that was opened or resolved.
+        #
+        #   @option args [String] :user_profile_id ID of the user profile the enforcement action is on.
+        #
+        #   @option args [String] :external_key_id ID (`ekey_...`) of the external key that stopped working or works again.
+        #
+        #   @option args [String] :external_storage_id ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check…
         #
         # @raise [ArgumentError]
         # @return [Anthropic::Models::Beta::BetaWebhookSessionCreatedEventData, Anthropic::Models::Beta::BetaWebhookSessionPendingEventData, Anthropic::Models::Beta::BetaWebhookSessionRunningEventData, Anthropic::Models::Beta::BetaWebhookSessionIdledEventData, Anthropic::Models::Beta::BetaWebhookSessionRequiresActionEventData, Anthropic::Models::Beta::BetaWebhookSessionArchivedEventData, Anthropic::Models::Beta::BetaWebhookSessionDeletedEventData, Anthropic::Models::Beta::BetaWebhookSessionStatusRescheduledEventData, Anthropic::Models::Beta::BetaWebhookSessionStatusRunStartedEventData, Anthropic::Models::Beta::BetaWebhookSessionStatusIdledEventData, Anthropic::Models::Beta::BetaWebhookSessionStatusTerminatedEventData, Anthropic::Models::Beta::BetaWebhookSessionThreadCreatedEventData, Anthropic::Models::Beta::BetaWebhookSessionThreadIdledEventData, Anthropic::Models::Beta::BetaWebhookSessionThreadTerminatedEventData, Anthropic::Models::Beta::BetaWebhookSessionOutcomeEvaluationEndedEventData, Anthropic::Models::Beta::BetaWebhookVaultCreatedEventData, Anthropic::Models::Beta::BetaWebhookVaultArchivedEventData, Anthropic::Models::Beta::BetaWebhookVaultDeletedEventData, Anthropic::Models::Beta::BetaWebhookVaultCredentialCreatedEventData, Anthropic::Models::Beta::BetaWebhookVaultCredentialArchivedEventData, Anthropic::Models::Beta::BetaWebhookVaultCredentialDeletedEventData, Anthropic::Models::Beta::BetaWebhookVaultCredentialRefreshFailedEventData, Anthropic::Models::Beta::BetaWebhookSessionUpdatedEventData, Anthropic::Models::Beta::BetaWebhookAgentCreatedEventData, Anthropic::Models::Beta::BetaWebhookAgentArchivedEventData, Anthropic::Models::Beta::BetaWebhookAgentDeletedEventData, Anthropic::Models::Beta::BetaWebhookDeploymentPausedEventData, Anthropic::Models::Beta::BetaWebhookDeploymentRunFailedEventData, Anthropic::Models::Beta::BetaWebhookDeploymentCreatedEventData, Anthropic::Models::Beta::BetaWebhookDeploymentUpdatedEventData, Anthropic::Models::Beta::BetaWebhookDeploymentUnpausedEventData, Anthropic::Models::Beta::BetaWebhookAgentUpdatedEventData, Anthropic::Models::Beta::BetaWebhookDeploymentArchivedEventData, Anthropic::Models::Beta::BetaWebhookDeploymentRunStartedEventData, Anthropic::Models::Beta::BetaWebhookDeploymentDeletedEventData, Anthropic::Models::Beta::BetaWebhookDeploymentRunSucceededEventData, Anthropic::Models::Beta::BetaWebhookEnvironmentCreatedEventData, Anthropic::Models::Beta::BetaWebhookEnvironmentUpdatedEventData, Anthropic::Models::Beta::BetaWebhookEnvironmentArchivedEventData, Anthropic::Models::Beta::BetaWebhookEnvironmentDeletedEventData, Anthropic::Models::Beta::BetaWebhookMemoryStoreCreatedEventData, Anthropic::Models::Beta::BetaWebhookMemoryStoreArchivedEventData, Anthropic::Models::Beta::BetaWebhookMemoryStoreDeletedEventData, Anthropic::Models::Beta::BetaWebhookSessionBudgetReachedEventData, Anthropic::Models::Beta::BetaWebhookUserProfileEnforcementActionOpenedEventData, Anthropic::Models::Beta::BetaWebhookUserProfileEnforcementActionResolvedEventData, Anthropic::Models::Beta::BetaWebhookUserProfileProgramStatusUpdatedEventData, Anthropic::Models::Beta::BetaWebhookExternalKeyFailedEventData, Anthropic::Models::Beta::BetaWebhookExternalKeyRecoveredEventData, Anthropic::Models::Beta::BetaWebhookExternalStorageFailedEventData, Anthropic::Models::Beta::BetaWebhookExternalStorageRecoveredEventData]

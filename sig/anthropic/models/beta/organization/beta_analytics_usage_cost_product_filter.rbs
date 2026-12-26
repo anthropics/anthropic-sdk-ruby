@@ -9,12 +9,14 @@ module Anthropic
           | :claude_console
           | :claude_design
           | :claude_in_chrome
+          | :claude_meetings
           | :claude_tag
           | :cowork
           | :managed_agents_api
           | :message_batches_api
           | :messages_api
           | :office_agent
+          | :science
 
         module BetaAnalyticsUsageCostProductFilter
           extend Anthropic::Internal::Type::Enum
@@ -25,12 +27,14 @@ module Anthropic
           CLAUDE_CONSOLE: :claude_console
           CLAUDE_DESIGN: :claude_design
           CLAUDE_IN_CHROME: :claude_in_chrome
+          CLAUDE_MEETINGS: :claude_meetings
           CLAUDE_TAG: :claude_tag
           COWORK: :cowork
           MANAGED_AGENTS_API: :managed_agents_api
           MESSAGE_BATCHES_API: :message_batches_api
           MESSAGES_API: :messages_api
           OFFICE_AGENT: :office_agent
+          SCIENCE: :science
 
           def self?.values: -> ::Array[Anthropic::Models::Beta::Organization::beta_analytics_usage_cost_product_filter]
         end

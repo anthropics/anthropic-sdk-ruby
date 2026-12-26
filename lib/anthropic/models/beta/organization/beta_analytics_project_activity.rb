@@ -29,7 +29,7 @@ module Anthropic
           # @!attribute distinct_user_count
           #   Number of distinct users who used the project on the requested day, or, in
           #   date-range mode, over the requested window — recomputed as an exact distinct
-          #   count over the window's per-member daily rows, never a sum of per-day values.
+          #   count over the window, never a sum of per-day values.
           #
           #   @return [Integer]
           required :distinct_user_count, Integer
@@ -81,13 +81,13 @@ module Anthropic
           #   {Anthropic::Models::Beta::Organization::BetaAnalyticsProjectActivity} for more
           #   details.
           #
-          #   @param created_at [Time, nil] Project creation timestamp in RFC 3339 format. Null if the project was deleted b
+          #   @param created_at [Time, nil] Project creation timestamp in RFC 3339 format.
           #
-          #   @param created_by [Anthropic::Models::Beta::Organization::BetaAnalyticsUser, nil] User who created the project. Null if the project was deleted before attribution
+          #   @param created_by [Anthropic::Models::Beta::Organization::BetaAnalyticsUser, nil] User who created the project.
           #
-          #   @param distinct_conversation_count [Integer, nil] Number of distinct conversations in the project. Null on aggregated rows where a
+          #   @param distinct_conversation_count [Integer, nil] Number of distinct conversations in the project.
           #
-          #   @param distinct_user_count [Integer] Number of distinct users who used the project on the requested day, or, in date-
+          #   @param distinct_user_count [Integer] Number of distinct users who used the project on the requested day, or, in…
           #
           #   @param message_count [Integer] Number of messages sent in the project on the requested day
           #
@@ -95,11 +95,11 @@ module Anthropic
           #
           #   @param project_name [String] Name of the project
           #
-          #   @param rbac_group_id [String, nil] Tagged RBAC group identifier (`rbac_group_...`), matching the spend-limits API s
+          #   @param rbac_group_id [String, nil] Tagged RBAC group identifier (`rbac_group_...`), matching the spend-limits API…
           #
-          #   @param rbac_group_name [String, nil] Resolved RBAC group display name, alongside `rbac_group_id` when name resolution
+          #   @param rbac_group_name [String, nil] Resolved RBAC group display name, alongside `rbac_group_id` when name…
           #
-          #   @param user_id [String, nil] Tagged user identifier (e.g. `user_...`). Present only when the request grouped
+          #   @param user_id [String, nil] Tagged user identifier (e.g. `user_...`).
         end
       end
     end

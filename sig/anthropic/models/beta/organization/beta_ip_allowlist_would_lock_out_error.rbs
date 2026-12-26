@@ -1,0 +1,13 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        class BetaIPAllowlistWouldLockOutError < Anthropic::Errors::BadRequestError
+          def error_code: -> :ip_allowlist_would_lock_out
+
+          def details: -> Anthropic::Beta::Organization::BetaIPAllowlistWouldLockOutErrorDetails
+        end
+      end
+    end
+  end
+end

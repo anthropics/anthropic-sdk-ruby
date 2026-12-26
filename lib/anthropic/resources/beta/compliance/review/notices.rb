@@ -27,17 +27,17 @@ module Anthropic
             #
             # @param created_at_gt [Time] Query param: Return only notices whose `created_at` is after this time.
             #
-            # @param created_at_gte [Time] Query param: Return notices whose `created_at` is at or after this time. Notices
+            # @param created_at_gte [Time] Query param: Return notices whose `created_at` is at or after this time.
             #
             # @param created_at_lt [Time] Query param: Return only notices whose `created_at` is before this time.
             #
             # @param created_at_lte [Time] Query param: Return only notices whose `created_at` is at or before this time.
             #
-            # @param limit [Integer] Query param: Number of notices to return per page, between 1 and 100. Defaults t
+            # @param limit [Integer] Query param: Number of notices to return per page, between 1 and 100.
             #
-            # @param order [Symbol, Anthropic::Models::Beta::Compliance::BetaComplianceReviewOrder] Query param: Sort direction, by `created_at` and then by `id`. Defaults to
+            # @param order [Symbol, Anthropic::Models::Beta::Compliance::BetaComplianceReviewOrder] Query param: Sort direction, by `created_at` and then by `id`.
             #
-            # @param page [String] Query param: Opaque cursor from a previous response's `next_page`. Leave it out
+            # @param page [String] Query param: Opaque cursor from a previous response's `next_page`.
             #
             # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
             #

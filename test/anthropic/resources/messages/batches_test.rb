@@ -9,7 +9,11 @@ class Anthropic::Test::Resources::Messages::BatchesTest < Anthropic::Test::Resou
         requests: [
           {
             custom_id: "my-custom-id-1",
-            params: {max_tokens: 1024, messages: [{content: "Hello, world", role: :user}], model: Anthropic::Model::CLAUDE_OPUS_5_5}
+            params: {
+              max_tokens: 1024,
+              messages: [{content: "Hello, world", role: :user}],
+              model: Anthropic::Model::CLAUDE_OPUS_5_5
+            }
           }
         ]
       )
@@ -97,6 +101,7 @@ class Anthropic::Test::Resources::Messages::BatchesTest < Anthropic::Test::Resou
     assert_pattern do
       response => {
         id: String,
+        message_batch_id: String,
         type: Symbol
       }
     end

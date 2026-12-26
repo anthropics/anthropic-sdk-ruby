@@ -34,6 +34,7 @@ module Anthropic
             | :frontier_llm
             | :reasoning_extraction
             | :general_harms
+            | :cryptanalysis
 
           module Category
             extend Anthropic::Internal::Type::Enum
@@ -43,6 +44,7 @@ module Anthropic
             FRONTIER_LLM: :frontier_llm
             REASONING_EXTRACTION: :reasoning_extraction
             GENERAL_HARMS: :general_harms
+            CRYPTANALYSIS: :cryptanalysis
 
             def self?.values: -> ::Array[Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionRefusalStopDetails::category]
           end

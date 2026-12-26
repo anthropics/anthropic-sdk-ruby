@@ -17,21 +17,20 @@ module Anthropic
           sig { returns(Integer) }
           attr_accessor :connectors_used_count
 
-          # Number of distinct MCP connectors used. Approximate (HLL, typical error <2%) in
+          # Number of distinct MCP connectors used. Approximate (typical error <2%) in
           # date-range mode. Null on aggregated rows where a distinct count cannot be
           # computed.
           sig { returns(T.nilable(Integer)) }
           attr_accessor :distinct_connectors_used_count
 
-          # Number of distinct Office Agent sessions. Approximate (HLL, typical error <2%)
-          # in date-range mode. Null on aggregated rows where a distinct count cannot be
+          # Number of distinct Office Agent sessions. Approximate (typical error <2%) in
+          # date-range mode. Null on aggregated rows where a distinct count cannot be
           # computed.
           sig { returns(T.nilable(Integer)) }
           attr_accessor :distinct_session_count
 
-          # Number of distinct skills used. Approximate (HLL, typical error <2%) in
-          # date-range mode. Null on aggregated rows where a distinct count cannot be
-          # computed.
+          # Number of distinct skills used. Approximate (typical error <2%) in date-range
+          # mode. Null on aggregated rows where a distinct count cannot be computed.
           sig { returns(T.nilable(Integer)) }
           attr_accessor :distinct_skills_used_count
 
@@ -58,17 +57,16 @@ module Anthropic
           def self.new(
             # Number of MCP connector invocations
             connectors_used_count:,
-            # Number of distinct MCP connectors used. Approximate (HLL, typical error <2%) in
+            # Number of distinct MCP connectors used. Approximate (typical error <2%) in
             # date-range mode. Null on aggregated rows where a distinct count cannot be
             # computed.
             distinct_connectors_used_count:,
-            # Number of distinct Office Agent sessions. Approximate (HLL, typical error <2%)
-            # in date-range mode. Null on aggregated rows where a distinct count cannot be
-            # computed.
-            distinct_session_count:,
-            # Number of distinct skills used. Approximate (HLL, typical error <2%) in
+            # Number of distinct Office Agent sessions. Approximate (typical error <2%) in
             # date-range mode. Null on aggregated rows where a distinct count cannot be
             # computed.
+            distinct_session_count:,
+            # Number of distinct skills used. Approximate (typical error <2%) in date-range
+            # mode. Null on aggregated rows where a distinct count cannot be computed.
             distinct_skills_used_count:,
             # Number of messages sent
             message_count:,

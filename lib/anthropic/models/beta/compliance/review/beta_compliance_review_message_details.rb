@@ -46,7 +46,7 @@ module Anthropic
             #
             #   @param content [Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewCreateMessageContent, nil] The stored request and response. Null when `content_unavailable_reason` is set.
             #
-            #   @param content_unavailable_reason [Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewContentNotCaptured, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewStoredCopyUnavailable, nil] Why `content` is null. Null when `content` is set. New types can appear, so acce
+            #   @param content_unavailable_reason [Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewContentNotCaptured, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewStoredCopyUnavailable, nil] Why `content` is null. Null when `content` is set.
             #
             #   @param model [String, nil] The model that the call named. Null when none was recorded.
             #

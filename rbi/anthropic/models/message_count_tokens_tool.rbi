@@ -28,7 +28,8 @@ module Anthropic
             Anthropic::WebSearchTool20260318,
             Anthropic::WebFetchTool20260318,
             Anthropic::ToolSearchToolBm25_20251119,
-            Anthropic::ToolSearchToolRegex20251119
+            Anthropic::ToolSearchToolRegex20251119,
+            Anthropic::WaitTool20261101
           )
         end
 

@@ -24,6 +24,8 @@ module Anthropic
 
         attr_reader compliance_settings: Anthropic::Resources::Beta::Organization::ComplianceSettings
 
+        attr_reader ip_allowlist: Anthropic::Resources::Beta::Organization::IPAllowlist
+
         attr_reader analytics: Anthropic::Resources::Beta::Organization::Analytics
 
         attr_reader spend_limits: Anthropic::Resources::Beta::Organization::SpendLimits
@@ -36,9 +38,19 @@ module Anthropic
 
         attr_reader plugin_marketplaces: Anthropic::Resources::Beta::Organization::PluginMarketplaces
 
+        attr_reader academy: Anthropic::Resources::Beta::Organization::Academy
+
+        attr_reader connectors: Anthropic::Resources::Beta::Organization::Connectors
+
+        attr_reader connector_requests: Anthropic::Resources::Beta::Organization::ConnectorRequests
+
+        attr_reader connector_request_blocks: Anthropic::Resources::Beta::Organization::ConnectorRequestBlocks
+
         attr_reader telemetry_destinations: Anthropic::Resources::Beta::Organization::TelemetryDestinations
 
         attr_reader webhooks: Anthropic::Resources::Beta::Organization::Webhooks
+
+        attr_reader apps: Anthropic::Resources::Beta::Organization::Apps
 
         attr_reader claude_code: Anthropic::Resources::Beta::Organization::ClaudeCode
 

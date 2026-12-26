@@ -27,13 +27,13 @@ module Anthropic
           #   traces on a path other than `/v1/traces`. The API posts traces to it exactly as
           #   given and appends nothing.
           #
-          #   The same rules as for `endpoint_url` apply, except that any path is allowed. It
-          #   must have the same scheme, host, and port as `endpoint_url`. At most 2,048
-          #   characters.
+          #   The same rules as for the destination's `endpoint_url` apply, except that any
+          #   path is allowed. It must have the same scheme, host, and port as the
+          #   destination's `endpoint_url`. At most 2,048 characters.
           #
           #   On create, `null` is the same as leaving it out. On update, `null` removes it.
-          #   The API then posts traces to `endpoint_url` with `/v1/traces` appended. A change
-          #   of this URL alone keeps the registered headers.
+          #   The API then posts traces to the destination's `endpoint_url` with `/v1/traces`
+          #   appended. A change of this URL alone keeps the registered headers.
           #
           #   @return [String, nil]
           optional :endpoint_url, String, nil?: true
@@ -59,11 +59,11 @@ module Anthropic
           #
           #   @param content_mode [Symbol, Anthropic::Models::Beta::Organization::BetaTelemetryDestinationContentMode, nil] What the exported spans contain. Defaults to `metadata_only` on create.
           #
-          #   @param enabled [Boolean] Whether the destination receives traces. Defaults to true on create. It cannot b
+          #   @param enabled [Boolean] Whether the destination receives traces. Defaults to true on create.
           #
-          #   @param endpoint_url [String, nil] The full URL of your collector's traces endpoint, for a collector that takes tra
+          #   @param endpoint_url [String, nil] The full URL of your collector's traces endpoint, for a collector that takes…
           #
-          #   @param max_content_bytes [Integer, nil] The most bytes of content that one exported span can contain, from 1 up to the A
+          #   @param max_content_bytes [Integer, nil] The most bytes of content that one exported span can contain, from 1 up to the…
         end
       end
     end

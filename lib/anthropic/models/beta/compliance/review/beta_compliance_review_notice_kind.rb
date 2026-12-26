@@ -12,7 +12,8 @@ module Anthropic
             #   needed. New values can appear, so accept a value that you don't know.
             #
             #   @return [Symbol, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewNoticeKind::Type]
-            required :type, enum: -> { Anthropic::Beta::Compliance::Review::BetaComplianceReviewNoticeKind::Type }
+            required :type,
+                     enum: -> { Anthropic::Beta::Compliance::Review::BetaComplianceReviewNoticeKind::Type }
 
             # @!method initialize(type:)
             #   The kind of a review notice.
@@ -21,7 +22,7 @@ module Anthropic
             #   {Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewNoticeKind}
             #   for more details.
             #
-            #   @param type [Symbol, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewNoticeKind::Type] `response_requested` asks you to respond to the cases in `case_ids`. For
+            #   @param type [Symbol, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewNoticeKind::Type] `response_requested` asks you to respond to the cases in `case_ids`.
 
             # `response_requested` asks you to respond to the cases in `case_ids`. For
             # `warning` and `question`, `message` explains how to answer if an answer is

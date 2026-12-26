@@ -1,0 +1,35 @@
+module Anthropic
+  module Resources
+    class Beta
+      class Organization
+        class Connectors
+          attr_reader rbac_roles: Anthropic::Resources::Beta::Organization::Connectors::RBACRoles
+
+          def retrieve: (
+            String connector_id,
+            ?organization_id: String?,
+            ?betas: ::Array[Anthropic::Models::anthropic_beta],
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Beta::Organization::BetaConnector
+
+          def list: (
+            ?created_at_gt: Time?,
+            ?created_at_gte: Time?,
+            ?created_at_lt: Time?,
+            ?created_at_lte: Time?,
+            ?directory_connector_ids: ::Array[String]?,
+            ?enabled: bool?,
+            ?installation_source: Anthropic::Models::Beta::Organization::ConnectorListParams::installation_source?,
+            ?limit: Integer,
+            ?organization_id: String?,
+            ?page: String?,
+            ?betas: ::Array[Anthropic::Models::anthropic_beta],
+            ?request_options: Anthropic::request_opts
+          ) -> Anthropic::Internal::PageCursor[Anthropic::Beta::Organization::BetaConnector]
+
+          def initialize: (client: Anthropic::Client) -> void
+        end
+      end
+    end
+  end
+end

@@ -1,0 +1,18 @@
+module Anthropic
+  module Models
+    class BetaLegalAttestationRequiredErrorDetails = Beta::BetaLegalAttestationRequiredErrorDetails
+
+    module Beta
+      type beta_legal_attestation_required_error_details =
+        { error_code: :legal_attestation_required }
+
+      class BetaLegalAttestationRequiredErrorDetails < Anthropic::Internal::Type::BaseModel
+        attr_accessor error_code: :legal_attestation_required
+
+        def initialize: (?error_code: :legal_attestation_required) -> void
+
+        def to_hash: -> { error_code: :legal_attestation_required }
+      end
+    end
+  end
+end

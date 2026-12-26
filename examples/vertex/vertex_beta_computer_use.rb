@@ -16,13 +16,7 @@ message = anthropic.beta.messages.create(
     }
   ],
   tools: [
-    {
-      type: "computer_20251124",
-      name: "computer",
-      display_width_px: 1024,
-      display_height_px: 768,
-      display_number: 1
-    },
+    {type: "computer_toolset_20260801"},
     {
       type: "text_editor_20250728",
       name: "str_replace_based_edit_tool"
@@ -32,8 +26,7 @@ message = anthropic.beta.messages.create(
       name: "bash"
     }
   ],
-  model: "claude-sonnet-5-5",
-  betas: ["computer-use-2025-11-24"]
+  model: "claude-sonnet-5-6"
 )
 
 puts(message.content)

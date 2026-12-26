@@ -1,0 +1,21 @@
+module Anthropic
+  module Models
+    module BetaUserProfileEnforcementStatus = Beta::BetaUserProfileEnforcementStatus
+
+    module Beta
+      type beta_user_profile_enforcement_status =
+        :unrestricted | :pending | :restricted | :banned
+
+      module BetaUserProfileEnforcementStatus
+        extend Anthropic::Internal::Type::Enum
+
+        UNRESTRICTED: :unrestricted
+        PENDING: :pending
+        RESTRICTED: :restricted
+        BANNED: :banned
+
+        def self?.values: -> ::Array[Anthropic::Models::Beta::beta_user_profile_enforcement_status]
+      end
+    end
+  end
+end

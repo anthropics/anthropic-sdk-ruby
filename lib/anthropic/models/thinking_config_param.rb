@@ -50,9 +50,9 @@ module Anthropic
       #
       # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
       #
-      #   @option args [Integer] :budget_tokens Determines how many tokens Claude can use for its internal reasoning process. La
+      #   @option args [Integer] :budget_tokens Determines how many tokens Claude can use for its internal reasoning process.
       #
-      #   @option args [Symbol, Anthropic::Models::ThinkingConfigEnabled::Display, nil, Symbol, Anthropic::Models::ThinkingConfigAdaptive::Display, nil] :display_ Controls how thinking content appears in the response. When set to `summarized`,
+      #   @option args [Symbol, Anthropic::Models::ThinkingConfigEnabled::Display, nil, Symbol, Anthropic::Models::ThinkingConfigAdaptive::Display, nil] :display_ Controls how thinking content appears in the response.
       #
       # @raise [ArgumentError]
       # @return [Anthropic::Models::ThinkingConfigEnabled, Anthropic::Models::ThinkingConfigDisabled, Anthropic::Models::ThinkingConfigBetweenTools, Anthropic::Models::ThinkingConfigAdaptive]

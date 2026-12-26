@@ -1,0 +1,66 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        module Academy
+          type beta_academy_enrollment =
+            {
+              id: String,
+              actor: Anthropic::Beta::Organization::Academy::BetaAcademyEnrollmentUserActor,
+              badge_issued_at: Time?,
+              course_id: String,
+              course_title: String?,
+              created_at: Time,
+              status: Anthropic::Models::Beta::Organization::Academy::beta_academy_enrollment_status,
+              type: :academy_enrollment,
+              updated_at: Time
+            }
+
+          class BetaAcademyEnrollment < Anthropic::Internal::Type::BaseModel
+            attr_accessor id: String
+
+            attr_accessor actor: Anthropic::Beta::Organization::Academy::BetaAcademyEnrollmentUserActor
+
+            attr_accessor badge_issued_at: Time?
+
+            attr_accessor course_id: String
+
+            attr_accessor course_title: String?
+
+            attr_accessor created_at: Time
+
+            attr_accessor status: Anthropic::Models::Beta::Organization::Academy::beta_academy_enrollment_status
+
+            attr_accessor type: :academy_enrollment
+
+            attr_accessor updated_at: Time
+
+            def initialize: (
+              id: String,
+              actor: Anthropic::Beta::Organization::Academy::BetaAcademyEnrollmentUserActor,
+              badge_issued_at: Time?,
+              course_id: String,
+              course_title: String?,
+              created_at: Time,
+              status: Anthropic::Models::Beta::Organization::Academy::beta_academy_enrollment_status,
+              updated_at: Time,
+              ?type: :academy_enrollment
+            ) -> void
+
+            def to_hash: -> {
+              id: String,
+              actor: Anthropic::Beta::Organization::Academy::BetaAcademyEnrollmentUserActor,
+              badge_issued_at: Time?,
+              course_id: String,
+              course_title: String?,
+              created_at: Time,
+              status: Anthropic::Models::Beta::Organization::Academy::beta_academy_enrollment_status,
+              type: :academy_enrollment,
+              updated_at: Time
+            }
+          end
+        end
+      end
+    end
+  end
+end

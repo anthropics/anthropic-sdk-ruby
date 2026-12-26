@@ -29,6 +29,7 @@ class Anthropic::Test::Resources::Organization::Analytics::SkillsTest < Anthropi
         estimated_overage_spend: String | nil,
         invocation_count: Integer | nil,
         office_metrics: Anthropic::Organization::AnalyticsSkillOfficeMetrics,
+        plugin_id: String | nil,
         share_status: Anthropic::Organization::AnalyticsSkillActivity::ShareStatus | nil,
         skill_display_name: String | nil,
         skill_name: String,

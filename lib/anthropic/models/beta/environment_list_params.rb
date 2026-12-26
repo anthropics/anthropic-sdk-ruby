@@ -52,11 +52,11 @@ module Anthropic
         #
         #   @param limit [Integer] Maximum number of environments to return
         #
-        #   @param page [String, nil] Opaque cursor from previous response for pagination. Pass the `next_page` value
+        #   @param page [String, nil] Opaque cursor from previous response for pagination.
         #
         #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional header to specify the beta version(s) you want to use.
         #
-        #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        #   @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
       end

@@ -26,7 +26,7 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaDreamModelConfig} for more details.
         #
-        #   @param id [String] The ID of the model that runs the dream, as given in the request that created it
+        #   @param id [String] The ID of the model that runs the dream, as given in the request that created…
         #
         #   @param speed [Symbol, Anthropic::Models::Beta::BetaDreamModelConfig::Speed] How fast the model generates output for the dream. Always `standard`.
 

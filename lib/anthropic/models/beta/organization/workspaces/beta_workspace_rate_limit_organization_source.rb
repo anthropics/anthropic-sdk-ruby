@@ -18,7 +18,7 @@ module Anthropic
             #   {Anthropic::Models::Beta::Organization::Workspaces::BetaWorkspaceRateLimitOrganizationSource}
             #   for more details.
             #
-            #   @param type [Symbol, :organization] Always `organization`: no workspace-level override is stored, so the organizatio
+            #   @param type [Symbol, :organization] Always `organization`: no workspace-level override is stored, so the…
           end
         end
       end

@@ -1,0 +1,37 @@
+module Anthropic
+  module Models
+    type wait_tool20261101 =
+      {
+        name: :wait,
+        type: :wait_20261101,
+        cache_control: Anthropic::CacheControlEphemeral?,
+        max_wait_seconds: Integer
+      }
+
+    class WaitTool20261101 < Anthropic::Internal::Type::BaseModel
+      attr_accessor name: :wait
+
+      attr_accessor type: :wait_20261101
+
+      attr_accessor cache_control: Anthropic::CacheControlEphemeral?
+
+      attr_reader max_wait_seconds: Integer?
+
+      def max_wait_seconds=: (Integer) -> Integer
+
+      def initialize: (
+        ?cache_control: Anthropic::CacheControlEphemeral?,
+        ?max_wait_seconds: Integer,
+        ?name: :wait,
+        ?type: :wait_20261101
+      ) -> void
+
+      def to_hash: -> {
+        name: :wait,
+        type: :wait_20261101,
+        cache_control: Anthropic::CacheControlEphemeral?,
+        max_wait_seconds: Integer
+      }
+    end
+  end
+end

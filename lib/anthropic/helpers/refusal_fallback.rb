@@ -54,6 +54,8 @@ module Anthropic
   # is rejected with a 429 or 529, is retried once on that entry without
   # `speed`. Set `speed: "fast"` on the entry to keep it fast-only.
   #
+  # This middleware does not support `resumption`. A request that enables it raises an error.
+  #
   # To keep later requests on the model that accepted, pass a
   # {BetaFallbackState} via the `fallback_state` request option; requests
   # sharing that state start directly at the pinned fallback.
@@ -70,6 +72,12 @@ module Anthropic
 
     # Betas sent by default; override with the `betas:` option.
     DEFAULT_BETAS = ["fallback-credit-2026-07-01"].freeze
+
+    # @api private
+    RESUMPTION_ERROR =
+      "`BetaRefusalFallbackMiddleware` does not support `resumption:` or `BetaAutoResumeMiddleware`. " \
+      "Omit them, or remove `BetaRefusalFallbackMiddleware` and send the `fallbacks:` request param, " \
+      "where available, to let the API handle refusals."
 
     # @param fallbacks [Array<Hash, Anthropic::Models::Beta::BetaFallbackParam>]
     #   the fallback chain, tried in order. Each entry must carry `model:`; on
@@ -106,6 +114,10 @@ module Anthropic
               "`fallbacks:` with the `server-side-fallback-2026-07-01` beta header to " \
               "let the API handle refusal fallbacks, or omit `fallbacks:` to let the " \
               "middleware handle them on the client side."
+      end
+
+      if hash_of(req.body[:resumption])[:type].to_s == "enabled"
+        raise Anthropic::Errors::Error.new(RESUMPTION_ERROR)
       end
 
       req = with_middleware_headers(req)
@@ -419,7 +431,7 @@ module Anthropic
       refusal_transformations = nil
       has_refusal_transformations = false
 
-      iterations = [iteration_usage("message", a[:model] || "", a.dig(:refused, :usage))]
+      iterations = hop_iterations("message", a[:model] || "", a.dig(:refused, :usage))
 
       (first_hop...@fallbacks.length).each do |hop|
         entry = @fallbacks.fetch(hop)
@@ -441,7 +453,7 @@ module Anthropic
               container: nil,
               stop_details: stop_details
             },
-            usage: last_usage || {}
+            usage: last_usage.merge("iterations" => iterations)
           }
           payload[:input_transformations] = refusal_transformations if has_refusal_transformations
           y << emit("message_delta", payload)
@@ -483,7 +495,7 @@ module Anthropic
         has_refusal_transformations = b.dig(:refused, :has_input_transformations) == true
         base = sent
         partial = b.dig(:refused, :has_prefill_claim) ? to_prefill_blocks(b[:blocks]) : []
-        iterations << iteration_usage("message", model, b.dig(:refused, :usage))
+        iterations += hop_iterations("message", model, b.dig(:refused, :usage))
         last_usage = b.dig(:refused, :usage)
         from_model = model
         next_index = b[:next_index]
@@ -607,7 +619,7 @@ module Anthropic
           if splice
             usage = backfill(p["usage"], start_usage)
             iter_type = refused ? "message" : "fallback_message"
-            usage["iterations"] = splice[:iterations] + [iteration_usage(iter_type, splice[:model], usage)]
+            usage["iterations"] = splice[:iterations] + hop_iterations(iter_type, splice[:model], usage)
             p["usage"] = usage
             # The spliced fallback's `message_start` was not re-emitted, so copy its
             # `input_transformations` onto this message_delta, as a server-side fallback does.
@@ -641,6 +653,19 @@ module Anthropic
         b["input"] = JSON.parse(partial) rescue b["input"] # rubocop:disable Style/RescueModifier
         b
       end
+    end
+
+    # The `usage.iterations` that a hop reported, with its last model call labeled `type`.
+    #
+    # @return [Array<Hash{String=>Object}>]
+    def hop_iterations(type, model, usage)
+      entries = [*usage["iterations"]]
+      last = entries.rindex { %w[message fallback_message].include?(_1["type"]) }
+      # If the hop only compacted, the counts from its `message_start` are the compaction's.
+      return [*entries, iteration_usage(type, model, entries.empty? ? usage : nil)] if last.nil?
+
+      entries[last] = entries[last].merge("type" => type, "model" => entries[last]["model"] || model)
+      entries
     end
 
     # @return [Hash{String=>Object}]
@@ -756,6 +781,9 @@ module Anthropic
           block["thinking"] = (block["thinking"] || +"") << delta["thinking"]
         when "signature_delta"
           block["signature"] = delta["signature"]
+        when "compaction_delta"
+          # a single delta carries the block's final values
+          %w[content encrypted_content].each { block[_1] = delta[_1] if delta.key?(_1) }
         end
       end
 

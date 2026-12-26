@@ -1,0 +1,20 @@
+module Anthropic
+  module Models
+    class BetaUserProfileCyberRequirements = Beta::BetaUserProfileCyberRequirements
+
+    module Beta
+      type beta_user_profile_cyber_requirements =
+        { data_retention: bool, human_review: bool }
+
+      class BetaUserProfileCyberRequirements < Anthropic::Internal::Type::BaseModel
+        attr_accessor data_retention: bool
+
+        attr_accessor human_review: bool
+
+        def initialize: (data_retention: bool, human_review: bool) -> void
+
+        def to_hash: -> { data_retention: bool, human_review: bool }
+      end
+    end
+  end
+end

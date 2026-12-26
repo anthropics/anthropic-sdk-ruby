@@ -111,21 +111,21 @@ module Anthropic
       #
       #   @param cache_control [Anthropic::Models::CacheControlEphemeral, nil] Create a cache control breakpoint at this content block.
       #
-      #   @param citations [Anthropic::Models::CitationsConfigParam, nil] Citations configuration for fetched documents. Citations are disabled by default
+      #   @param citations [Anthropic::Models::CitationsConfigParam, nil] Citations configuration for fetched documents.
       #
-      #   @param defer_loading [Boolean] If true, tool will not be included in initial system prompt. Only loaded when re
+      #   @param defer_loading [Boolean] If true, tool will not be included in initial system prompt.
       #
       #   @param max_content_tokens [Integer, nil] Maximum number of tokens used by including web page text content in the context.
       #
       #   @param max_uses [Integer, nil] Maximum number of times the tool can be used in the API request.
       #
-      #   @param response_inclusion [Symbol, Anthropic::Models::WebFetchTool20260318::ResponseInclusion] How this tool's result blocks appear in the API response when the result was con
+      #   @param response_inclusion [Symbol, Anthropic::Models::WebFetchTool20260318::ResponseInclusion] How this tool's result blocks appear in the API response when the result was…
       #
       #   @param strict [Boolean] When true, guarantees schema validation on tool names and inputs
       #
-      #   @param url_sources [Anthropic::Models::WebFetchURLSources, nil] Which sources contribute to the set of URLs the tool may fetch. Omitted means ev
+      #   @param url_sources [Anthropic::Models::WebFetchURLSources, nil] Which sources contribute to the set of URLs the tool may fetch.
       #
-      #   @param use_cache [Boolean] Whether to use cached content. Set to false to bypass the cache and fetch fresh
+      #   @param use_cache [Boolean] Whether to use cached content.
       #
       #   @param name [Symbol, :web_fetch] Name of the tool.
       #

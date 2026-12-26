@@ -23,9 +23,9 @@ module Anthropic
         #
         # @param display_name [String, nil] Body param: Optional human-readable name for the tunnel (1-255 characters).
         #
-        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -63,9 +63,9 @@ module Anthropic
         #
         # @param tunnel_id [String] ID of the tunnel (`tnl_...`).
         #
-        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `mcp-tunnels-2026-06-22` in this he
+        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `mcp-tunnels-2026-06-22` in this…
         #
-        # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        # @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -73,7 +73,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::TunnelRetrieveParams
         def retrieve(tunnel_id, params = {})
-          parsed, options = Anthropic::Beta::TunnelRetrieveParams.dump_request(params)
+          parsed, options = Anthropic::Beta::TunnelRetrieveParams.dump_request(params, :tunnel_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::TUNNELS_RETRIEVE,
@@ -100,15 +100,15 @@ module Anthropic
         #
         # @overload list(include_archived: nil, limit: nil, page: nil, betas: nil, workspace_id: nil, request_options: {})
         #
-        # @param include_archived [Boolean] Query param: Whether to include archived tunnels in the results. Defaults to fal
+        # @param include_archived [Boolean] Query param: Whether to include archived tunnels in the results.
         #
-        # @param limit [Integer] Query param: Maximum number of tunnels to return per page. Defaults to 20, maxim
+        # @param limit [Integer] Query param: Maximum number of tunnels to return per page.
         #
         # @param page [String] Query param: Opaque pagination cursor from a previous `list_tunnels` response.
         #
-        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -128,8 +128,7 @@ module Anthropic
             path: "v1/tunnels",
             query: query,
             headers: parsed.except(*query_params).transform_keys(
-              betas: "anthropic-beta",
-              workspace_id: "anthropic-workspace-id"
+              betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
             ),
             page: Anthropic::Internal::PageCursor,
             model: Anthropic::Beta::BetaTunnel,
@@ -154,9 +153,9 @@ module Anthropic
         #
         # @param tunnel_id [String] ID of the tunnel (`tnl_...`).
         #
-        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `mcp-tunnels-2026-06-22` in this he
+        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `mcp-tunnels-2026-06-22` in this…
         #
-        # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        # @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -164,7 +163,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::TunnelArchiveParams
         def archive(tunnel_id, params = {})
-          parsed, options = Anthropic::Beta::TunnelArchiveParams.dump_request(params)
+          parsed, options = Anthropic::Beta::TunnelArchiveParams.dump_request(params, :tunnel_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::TUNNELS_ARCHIVE,
@@ -195,9 +194,9 @@ module Anthropic
         #
         # @param tunnel_id [String] ID of the tunnel (`tnl_...`).
         #
-        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `mcp-tunnels-2026-06-22` in this he
+        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `mcp-tunnels-2026-06-22` in this…
         #
-        # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        # @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -205,7 +204,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::TunnelRevealTokenParams
         def reveal_token(tunnel_id, params = {})
-          parsed, options = Anthropic::Beta::TunnelRevealTokenParams.dump_request(params)
+          parsed, options = Anthropic::Beta::TunnelRevealTokenParams.dump_request(params, :tunnel_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::TUNNELS_REVEAL_TOKEN,
@@ -237,9 +236,9 @@ module Anthropic
         #
         # @param reason [String, nil] Body param: Optional free-text reason for the rotation, recorded for audit.
         #
-        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -247,7 +246,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::TunnelRotateTokenParams
         def rotate_token(tunnel_id, params = {})
-          parsed, options = Anthropic::Beta::TunnelRotateTokenParams.dump_request(params)
+          parsed, options = Anthropic::Beta::TunnelRotateTokenParams.dump_request(params, :tunnel_id)
           header_params = {betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"}
           @client.request(
             qualifiers: {beta: "true"},

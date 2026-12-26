@@ -7,6 +7,7 @@ module Anthropic
           created_at: Time,
           created_by: Anthropic::Organization::APIKeyCreatedBy?,
           expires_at: Time?,
+          key_type: Anthropic::Models::Organization::api_key_type,
           name: String,
           partial_key_hint: String?,
           principal: Anthropic::Models::Organization::APIKey::principal?,
@@ -23,6 +24,8 @@ module Anthropic
         attr_accessor created_by: Anthropic::Organization::APIKeyCreatedBy?
 
         attr_accessor expires_at: Time?
+
+        attr_accessor key_type: Anthropic::Models::Organization::api_key_type
 
         attr_accessor name: String
 
@@ -41,6 +44,7 @@ module Anthropic
           created_at: Time,
           created_by: Anthropic::Organization::APIKeyCreatedBy?,
           expires_at: Time?,
+          key_type: Anthropic::Models::Organization::api_key_type,
           name: String,
           partial_key_hint: String?,
           principal: Anthropic::Models::Organization::APIKey::principal?,
@@ -54,6 +58,7 @@ module Anthropic
           created_at: Time,
           created_by: Anthropic::Organization::APIKeyCreatedBy?,
           expires_at: Time?,
+          key_type: Anthropic::Models::Organization::api_key_type,
           name: String,
           partial_key_hint: String?,
           principal: Anthropic::Models::Organization::APIKey::principal?,

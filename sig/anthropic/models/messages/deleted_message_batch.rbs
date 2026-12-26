@@ -1,16 +1,27 @@
 module Anthropic
   module Models
     module Messages
-      type deleted_message_batch = { id: String, type: :message_batch_deleted }
+      type deleted_message_batch =
+        { id: String, message_batch_id: String, type: :message_batch_deleted }
 
       class DeletedMessageBatch < Anthropic::Internal::Type::BaseModel
         attr_accessor id: String
 
+        attr_accessor message_batch_id: String
+
         attr_accessor type: :message_batch_deleted
 
-        def initialize: (id: String, ?type: :message_batch_deleted) -> void
+        def initialize: (
+          id: String,
+          message_batch_id: String,
+          ?type: :message_batch_deleted
+        ) -> void
 
-        def to_hash: -> { id: String, type: :message_batch_deleted }
+        def to_hash: -> {
+          id: String,
+          message_batch_id: String,
+          type: :message_batch_deleted
+        }
       end
     end
   end

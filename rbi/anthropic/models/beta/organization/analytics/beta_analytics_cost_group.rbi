@@ -51,6 +51,24 @@ module Anthropic
             sig { returns(T.nilable(String)) }
             attr_accessor :api_key_id
 
+            # claude.ai Project the usage ran in, as its Project ID (for example
+            # `claude_proj_...` or `chan_...`), never the Project name. Claude Enterprise
+            # organizations only: where the organization can't use this dimension, a request
+            # that groups or filters by it gets a 400. Null unless `claude_project_id` is in
+            # `group_by[]`; also null for usage outside a Project, for products that do not
+            # record a Project, for most usage from before Project IDs were captured, and for
+            # some usage that had no Project assigned when it ran. Grouping by it cannot be
+            # combined with `group_by[]=rbac_group_id` or the `rbac_group_ids[]` filter.
+            # Grouped only by it, by Project tags, or by both (on `/cost`, `cost_type` and
+            # `token_type` don't count as other dimensions), the date range may span at most 3
+            # days with `time_bucket_width` "1h" and at most 6 hours with "1m"; a parent
+            # organization's API key can group by it only with daily buckets or none, and
+            # can't group by a Project tag. Grouping by it or a Project tag with any other
+            # dimension needs daily buckets or none, an `ending_at`, and a date range of at
+            # most 3 days; a parent organization's API key can't group that way.
+            sig { returns(T.nilable(String)) }
+            attr_accessor :claude_project_id
+
             # Claude Tag (Claude in Slack) spend category: `engaged` (a person addressed
             # Claude in a channel or thread), `proactive` (Claude responded without being
             # addressed), `scheduled` (a scheduled routine ran), `monitoring` (Claude watching
@@ -124,7 +142,7 @@ module Anthropic
             # Model that produced the usage or cost, as a model name in the form the
             # `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model`
             # is in `group_by[]`; it can also be null on grouped rows whose usage or cost is
-            # not attributed to a specific model, such as code execution.
+            # not attributed to a specific model, such as code execution or some flat fees.
             sig { returns(T.nilable(String)) }
             attr_accessor :model
 
@@ -136,14 +154,22 @@ module Anthropic
             # Product surface that produced the usage or cost. Null unless product is in
             # `group_by[]`; it can also be null on grouped rows whose usage cannot be
             # attributed to a known surface. Values include `chat`, `claude_code`, `cowork`,
-            # `office_agent`, `claude_in_chrome`, `claude_design`, `claude_tag`, and
-            # `chat_cowork_unified`. `claude_tag` is Claude Tag, the Claude product in Slack.
-            # `chat_cowork_unified` is Chat and Cowork unified, Cowork's features inside
-            # claude.ai chat: chat and Cowork usage by a member who has it turned on is
-            # reported under this value instead of `chat` or `cowork`. It is accepted as a
-            # filter only where Chat and Cowork unified is available. `cc_security_autopatch`
-            # is work that Claude Security runs for the organization. Some unattributed usage
-            # is reported as "other".
+            # `office_agent`, `claude_in_chrome`, `claude_design`, `claude_tag`,
+            # `chat_cowork_unified`, `claude_meetings`, and `science`. `claude_tag` is Claude
+            # Tag, the Claude product in Slack. `chat_cowork_unified` is Chat and Cowork
+            # unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a
+            # member who has it turned on is reported under this value instead of `chat` or
+            # `cowork`. It is accepted as a filter only where Chat and Cowork unified is
+            # available. `claude_meetings` is work that Claude Meetings runs for the
+            # organization rather than for a user account. Some of that work is reported under
+            # `claude_code` instead, including work from before the organization's reports
+            # began to show `claude_meetings`. Other Claude Meetings usage, such as Claude
+            # using a member's connectors in a meeting, is reported as a member's own usage
+            # and not under `claude_meetings`. `science` is Claude Science. Use of the Claude
+            # Science plugin in chat and Cowork can be reported under `chat`, `cowork`, or
+            # `chat_cowork_unified` instead. `cc_security_autopatch` is work that Claude
+            # Security runs for the organization. Some unattributed usage is reported as
+            # "other".
             sig { returns(T.nilable(String)) }
             attr_accessor :product
 
@@ -193,6 +219,20 @@ module Anthropic
             end
             attr_accessor :speed
 
+            # The row's value for each tag in `group_by[]`, under its namespace, as in
+            # `{"claude_project": {"cost_code": "CC4410"}}`. A value is null for usage with no
+            # value for that key. Keys match ignoring case, so a row's key can differ in case
+            # from the key you sent. Under `claude_apps`, a value that isn't one of the key's
+            # values shows as `anthropic:unknown:<id>`, where `<id>` is the value's ID, or as
+            # `anthropic:unknown` if it has no ID. You can filter on these labels. Null unless
+            # a tag is in `group_by[]`.
+            sig do
+              returns(
+                T.nilable(T::Hash[Symbol, T::Hash[Symbol, T.nilable(String)]])
+              )
+            end
+            attr_accessor :tags
+
             # Token type when `cost_type` is `tokens`; null otherwise.
             sig do
               returns(
@@ -235,6 +275,7 @@ module Anthropic
                   ),
                 agent_id: T.nilable(String),
                 api_key_id: T.nilable(String),
+                claude_project_id: T.nilable(String),
                 claude_tag_category:
                   T.nilable(
                     Anthropic::Beta::Organization::BetaAnalyticsClaudeTagCategory::OrSymbol
@@ -268,6 +309,10 @@ module Anthropic
                   T.nilable(
                     Anthropic::Beta::Organization::BetaAnalyticsSpeed::OrSymbol
                   ),
+                tags:
+                  T.nilable(
+                    T::Hash[Symbol, T::Hash[Symbol, T.nilable(String)]]
+                  ),
                 token_type:
                   T.nilable(
                     Anthropic::Beta::Organization::BetaAnalyticsTokenType::OrSymbol
@@ -294,6 +339,22 @@ module Anthropic
               # identity `actor` resolves to. Populated only when `api_key_id` is in
               # `group_by[]`; null for usage not authenticated by an API key.
               api_key_id:,
+              # claude.ai Project the usage ran in, as its Project ID (for example
+              # `claude_proj_...` or `chan_...`), never the Project name. Claude Enterprise
+              # organizations only: where the organization can't use this dimension, a request
+              # that groups or filters by it gets a 400. Null unless `claude_project_id` is in
+              # `group_by[]`; also null for usage outside a Project, for products that do not
+              # record a Project, for most usage from before Project IDs were captured, and for
+              # some usage that had no Project assigned when it ran. Grouping by it cannot be
+              # combined with `group_by[]=rbac_group_id` or the `rbac_group_ids[]` filter.
+              # Grouped only by it, by Project tags, or by both (on `/cost`, `cost_type` and
+              # `token_type` don't count as other dimensions), the date range may span at most 3
+              # days with `time_bucket_width` "1h" and at most 6 hours with "1m"; a parent
+              # organization's API key can group by it only with daily buckets or none, and
+              # can't group by a Project tag. Grouping by it or a Project tag with any other
+              # dimension needs daily buckets or none, an `ending_at`, and a date range of at
+              # most 3 days; a parent organization's API key can't group that way.
+              claude_project_id:,
               # Claude Tag (Claude in Slack) spend category: `engaged` (a person addressed
               # Claude in a channel or thread), `proactive` (Claude responded without being
               # addressed), `scheduled` (a scheduled routine ran), `monitoring` (Claude watching
@@ -329,7 +390,7 @@ module Anthropic
               # Model that produced the usage or cost, as a model name in the form the
               # `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model`
               # is in `group_by[]`; it can also be null on grouped rows whose usage or cost is
-              # not attributed to a specific model, such as code execution.
+              # not attributed to a specific model, such as code execution or some flat fees.
               model:,
               # UUID of the child organization the usage belongs to, on a parent organization's
               # report across its children. Null unless `organization_id` is in `group_by[]`.
@@ -337,14 +398,22 @@ module Anthropic
               # Product surface that produced the usage or cost. Null unless product is in
               # `group_by[]`; it can also be null on grouped rows whose usage cannot be
               # attributed to a known surface. Values include `chat`, `claude_code`, `cowork`,
-              # `office_agent`, `claude_in_chrome`, `claude_design`, `claude_tag`, and
-              # `chat_cowork_unified`. `claude_tag` is Claude Tag, the Claude product in Slack.
-              # `chat_cowork_unified` is Chat and Cowork unified, Cowork's features inside
-              # claude.ai chat: chat and Cowork usage by a member who has it turned on is
-              # reported under this value instead of `chat` or `cowork`. It is accepted as a
-              # filter only where Chat and Cowork unified is available. `cc_security_autopatch`
-              # is work that Claude Security runs for the organization. Some unattributed usage
-              # is reported as "other".
+              # `office_agent`, `claude_in_chrome`, `claude_design`, `claude_tag`,
+              # `chat_cowork_unified`, `claude_meetings`, and `science`. `claude_tag` is Claude
+              # Tag, the Claude product in Slack. `chat_cowork_unified` is Chat and Cowork
+              # unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a
+              # member who has it turned on is reported under this value instead of `chat` or
+              # `cowork`. It is accepted as a filter only where Chat and Cowork unified is
+              # available. `claude_meetings` is work that Claude Meetings runs for the
+              # organization rather than for a user account. Some of that work is reported under
+              # `claude_code` instead, including work from before the organization's reports
+              # began to show `claude_meetings`. Other Claude Meetings usage, such as Claude
+              # using a member's connectors in a meeting, is reported as a member's own usage
+              # and not under `claude_meetings`. `science` is Claude Science. Use of the Claude
+              # Science plugin in chat and Cowork can be reported under `chat`, `cowork`, or
+              # `chat_cowork_unified` instead. `cc_security_autopatch` is work that Claude
+              # Security runs for the organization. Some unattributed usage is reported as
+              # "other".
               product:,
               # RBAC group (team) the usage is attributed to, in the public tagged
               # `rbac_group_...` spelling — the same spelling the activity resources use for
@@ -370,6 +439,14 @@ module Anthropic
               # Inference speed mode of the usage or cost: `fast` or `standard`. Null unless
               # `speed` is in `group_by[]`.
               speed:,
+              # The row's value for each tag in `group_by[]`, under its namespace, as in
+              # `{"claude_project": {"cost_code": "CC4410"}}`. A value is null for usage with no
+              # value for that key. Keys match ignoring case, so a row's key can differ in case
+              # from the key you sent. Under `claude_apps`, a value that isn't one of the key's
+              # values shows as `anthropic:unknown:<id>`, where `<id>` is the value's ID, or as
+              # `anthropic:unknown` if it has no ID. You can filter on these labels. Null unless
+              # a tag is in `group_by[]`.
+              tags:,
               # Token type when `cost_type` is `tokens`; null otherwise.
               token_type:,
               # User profile the usage was attributed to, as a tagged `uprof_` ID. Populated
@@ -397,6 +474,7 @@ module Anthropic
                     ),
                   agent_id: T.nilable(String),
                   api_key_id: T.nilable(String),
+                  claude_project_id: T.nilable(String),
                   claude_tag_category:
                     T.nilable(
                       Anthropic::Beta::Organization::BetaAnalyticsClaudeTagCategory::TaggedSymbol
@@ -429,6 +507,10 @@ module Anthropic
                   speed:
                     T.nilable(
                       Anthropic::Beta::Organization::BetaAnalyticsSpeed::TaggedSymbol
+                    ),
+                  tags:
+                    T.nilable(
+                      T::Hash[Symbol, T::Hash[Symbol, T.nilable(String)]]
                     ),
                   token_type:
                     T.nilable(

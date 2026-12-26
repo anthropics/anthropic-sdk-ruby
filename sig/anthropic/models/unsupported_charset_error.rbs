@@ -1,0 +1,9 @@
+module Anthropic
+  module Models
+    class UnsupportedCharsetError < Anthropic::Errors::BadRequestError
+      def error_code: -> :unsupported_charset
+
+      def details: -> Anthropic::UnsupportedCharsetErrorDetails
+    end
+  end
+end

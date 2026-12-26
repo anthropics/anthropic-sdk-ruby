@@ -26,7 +26,7 @@ module Anthropic
           variant :"user.custom_tool_result",
                   -> { Anthropic::Beta::Sessions::BetaManagedAgentsUserCustomToolResultEvent }
 
-          # Event emitted when the agent calls a custom tool. The session goes idle until the client sends a `user.custom_tool_result` event with the result. The client can send it as soon as this event arrives, without waiting for `session.status_idle`.
+          # Event emitted when the agent calls a custom tool. When `evaluated_permission` is present, act on it as soon as this event arrives, without waiting for `session.status_idle`: on `allow`, run the tool and send `user.custom_tool_result`; on `ask`, send `user.tool_confirmation`; on `deny`, do not run the tool. The session stays `running` while it has other work to do, so an idle event for this call can come much later, or never. When `evaluated_permission` is absent, no decision is shown and the server may have refused the call: run it only once a `session.status_idle` lists its id in `stop_reason.event_ids`, even if that takes a long time or never happens. In either case, the server can close a call before the client answers it, for example at an interrupt: a result for this event's id that the client did not send then appears on the thread that made the call. The call is then over: do not start the tool, stop it if it is running, and send nothing more for this id.
           variant :"agent.custom_tool_use",
                   -> { Anthropic::Beta::Sessions::BetaManagedAgentsAgentCustomToolUseEvent }
 
@@ -37,7 +37,8 @@ module Anthropic
           variant :"agent.thinking", -> { Anthropic::Beta::Sessions::BetaManagedAgentsAgentThinkingEvent }
 
           # Event emitted when the agent invokes a tool provided by an MCP server.
-          variant :"agent.mcp_tool_use", -> { Anthropic::Beta::Sessions::BetaManagedAgentsAgentMCPToolUseEvent }
+          variant :"agent.mcp_tool_use",
+                  -> { Anthropic::Beta::Sessions::BetaManagedAgentsAgentMCPToolUseEvent }
 
           # Event representing the result of an MCP tool execution.
           variant :"agent.mcp_tool_result",
@@ -47,7 +48,8 @@ module Anthropic
           variant :"agent.tool_use", -> { Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolUseEvent }
 
           # Event representing the result of an agent tool execution.
-          variant :"agent.tool_result", -> { Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolResultEvent }
+          variant :"agent.tool_result",
+                  -> { Anthropic::Beta::Sessions::BetaManagedAgentsAgentToolResultEvent }
 
           # Delivery event written to the target thread's input stream when an agent-to-agent message arrives.
           variant :"agent.thread_message_received",
@@ -73,7 +75,8 @@ module Anthropic
                   -> { Anthropic::Beta::Sessions::BetaManagedAgentsSessionStatusRunningEvent }
 
           # Indicates the agent has paused and is awaiting user input.
-          variant :"session.status_idle", -> { Anthropic::Beta::Sessions::BetaManagedAgentsSessionStatusIdleEvent }
+          variant :"session.status_idle",
+                  -> { Anthropic::Beta::Sessions::BetaManagedAgentsSessionStatusIdleEvent }
 
           # Indicates the session has terminated, either due to an error or completion.
           variant :"session.status_terminated",
@@ -104,7 +107,8 @@ module Anthropic
                   -> { Anthropic::Beta::Sessions::BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent }
 
           # Echo of a `user.define_outcome` input event. Carries the server-generated `outcome_id` that subsequent `span.outcome_evaluation_*` events reference.
-          variant :"user.define_outcome", -> { Anthropic::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEvent }
+          variant :"user.define_outcome",
+                  -> { Anthropic::Beta::Sessions::BetaManagedAgentsUserDefineOutcomeEvent }
 
           # Emitted when a session has been deleted. Terminates any active event stream — no further events will be emitted for this session.
           variant :"session.deleted", -> { Anthropic::Beta::Sessions::BetaManagedAgentsSessionDeletedEvent }
@@ -162,7 +166,8 @@ module Anthropic
                   -> { Anthropic::Beta::Sessions::BetaManagedAgentsWorkflowRunStatusIdleEvent }
 
           # A workflow run met an error, or an error kept a run from being created. A run that ends with a `result.type` of `error` emits this event before its `workflow_run.status_ended`, with the same `error`.
-          variant :"workflow_run.error", -> { Anthropic::Beta::Sessions::BetaManagedAgentsWorkflowRunErrorEvent }
+          variant :"workflow_run.error",
+                  -> { Anthropic::Beta::Sessions::BetaManagedAgentsWorkflowRunErrorEvent }
 
           module Type
             extend Anthropic::Internal::Type::Enum
@@ -234,15 +239,15 @@ module Anthropic
           #
           #   @option args [Time, nil, Time] :processed_at Timestamp when the agent finished processing this message.
           #
-          #   @option args [String, nil, String] :session_thread_id If absent, interrupts every non-archived thread in a multiagent session (or the
+          #   @option args [String, nil, String] :session_thread_id If absent, interrupts every non-archived thread in a multiagent session (or the…
           #
           #   @option args [Symbol, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUserToolConfirmationEvent::Result, String, Anthropic::Models::Beta::Sessions::BetaManagedAgentsWorkflowRunResultCompleted, Anthropic::Models::Beta::Sessions::BetaManagedAgentsWorkflowRunResultErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsWorkflowRunResultStopped] :result The confirmation result: 'allow' or 'deny'.
           #
-          #   @option args [String] :tool_use_id The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result corresp
+          #   @option args [String] :tool_use_id The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use`…
           #
-          #   @option args [String, nil] :deny_message Optional message providing context for a 'deny' decision. Only allowed when resu
+          #   @option args [String, nil] :deny_message Optional message providing context for a 'deny' decision.
           #
-          #   @option args [String] :custom_tool_use_id The id of the `agent.custom_tool_use` event this result corresponds to. It is al
+          #   @option args [String] :custom_tool_use_id The id of the `agent.custom_tool_use` event this result corresponds to.
           #
           #   @option args [Boolean, nil] :is_error Whether the tool execution resulted in an error.
           #
@@ -250,41 +255,41 @@ module Anthropic
           #
           #   @option args [String] :name Name of the custom tool being called.
           #
+          #   @option args [Symbol, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentEvaluatedPermission] :evaluated_permission The server's permission decision for this call.
+          #
+          #   @option args [Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAllow, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAsk, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAuto] :evaluation Which resolved permission_policy produced evaluated_permission: always_allow…
+          #
           #   @option args [String] :mcp_server_name Name of the MCP server providing the tool.
-          #
-          #   @option args [Symbol, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentEvaluatedPermission] :evaluated_permission The evaluated permission policy for this tool invocation.
-          #
-          #   @option args [Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAllow, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAlwaysAsk, Anthropic::Models::Beta::Sessions::BetaManagedAgentsAgentToolEvaluationAuto] :evaluation Which resolved permission_policy produced evaluated_permission: always_allow, al
           #
           #   @option args [String] :mcp_tool_use_id The id of the `agent.mcp_tool_use` event this result corresponds to.
           #
           #   @option args [String] :from_session_thread_id Public `sthr_` ID of the thread that sent the message.
           #
-          #   @option args [String, nil] :from_agent_name Name of the callable agent this message came from. Absent when received from the
+          #   @option args [String, nil] :from_agent_name Name of the callable agent this message came from.
           #
           #   @option args [String] :to_session_thread_id Public `sthr_` ID of the thread the message was sent to.
           #
-          #   @option args [String, nil] :to_agent_name Name of the callable agent this message was sent to. Absent when sent to the pri
+          #   @option args [String, nil] :to_agent_name Name of the callable agent this message was sent to.
           #
-          #   @option args [Anthropic::Models::Beta::Sessions::BetaManagedAgentsUnknownErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsModelOverloadedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsModelRateLimitedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsModelRequestFailedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsMCPConnectionFailedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsMCPAuthenticationFailedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsBillingErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsCredentialHostUnreachableErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsToolUseLimitReachedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsCompactionLimitReachedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRepositoryAuthenticationErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRepositoryForbiddenErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRepositoryNotFoundErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRepositoryCheckoutErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRepositoryCloneErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsTimeoutWorkflowRunErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsProgramWorkflowRunErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUnknownWorkflowRunErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsThreadLimitWorkflowRunErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsMaxWorkflowRunsWorkflowRunErrorObject] :error Why the run did not finish, or was not created.
+          #   @option args [Anthropic::Models::Beta::Sessions::BetaManagedAgentsUnknownErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsModelOverloadedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsModelRateLimitedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsModelRequestFailedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsMCPConnectionFailedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsMCPAuthenticationFailedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsBillingErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsCredentialHostUnreachableErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsToolUseLimitReachedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsCompactionLimitReachedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRepositoryAuthenticationErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRepositoryForbiddenErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRepositoryNotFoundErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRepositoryCheckoutErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRepositoryCloneErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsMediaDownloadFailedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsMediaProcessingFailedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsImageDimensionsTooLargeErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsFileNotFoundErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsMediaRejectedErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsTimeoutWorkflowRunErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsProgramWorkflowRunErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsUnknownWorkflowRunErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsThreadLimitWorkflowRunErrorObject, Anthropic::Models::Beta::Sessions::BetaManagedAgentsMaxWorkflowRunsWorkflowRunErrorObject] :error Why the run did not finish, or was not created.
           #
-          #   @option args [Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionRefusalStopDetails, nil] :stop_details Structured information about why the session stopped. `null` when there is nothi
+          #   @option args [Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionRefusalStopDetails, nil] :stop_details Structured information about why the session stopped.
           #
           #   @option args [Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionEndTurn, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionRequiresAction, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionRetriesExhausted, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionBudgetReached, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionRefusal] :stop_reason
           #
           #   @option args [String] :agent_name Name of the callable agent the thread runs.
           #
-          #   @option args [String, nil, String] :workflow_run_id Identifier of the workflow run that created the thread, or `null` for any other
+          #   @option args [String, nil, String] :workflow_run_id Identifier of the workflow run that created the thread, or `null` for any other…
           #
-          #   @option args [Integer] :iteration 0-indexed revision cycle. 0 is the first evaluation; 1 is the re-evaluation afte
+          #   @option args [Integer] :iteration 0-indexed revision cycle.
           #
           #   @option args [String] :outcome_id The `outc_` ID of the outcome being evaluated.
           #
-          #   @option args [String] :explanation Human-readable explanation of the verdict. For `needs_revision`, describes which
+          #   @option args [String] :explanation Human-readable explanation of the verdict.
           #
           #   @option args [String] :outcome_evaluation_start_id The id of the corresponding `span.outcome_evaluation_start` event.
           #
-          #   @option args [Anthropic::Models::Beta::Sessions::BetaManagedAgentsSpanModelUsage, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionUsageSnapshot] :usage Aggregate token usage for this evaluation cycle. Sums across all grader model re
+          #   @option args [Anthropic::Models::Beta::Sessions::BetaManagedAgentsSpanModelUsage, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionUsageSnapshot] :usage Aggregate token usage for this evaluation cycle.
           #
           #   @option args [String] :model_request_start_id The id of the corresponding `span.model_request_start` event.
           #
@@ -294,19 +299,19 @@ module Anthropic
           #
           #   @option args [Integer, nil] :max_iterations Evaluate-then-revise cycles before giving up. Default 3, max 20.
           #
-          #   @option args [Anthropic::Models::Beta::Sessions::BetaManagedAgentsFileRubric, Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextRubric] :rubric How to grade the outcome. File rubrics are currently resolved to their text cont
+          #   @option args [Anthropic::Models::Beta::Sessions::BetaManagedAgentsFileRubric, Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextRubric] :rubric How to grade the outcome.
           #
-          #   @option args [Anthropic::Models::Beta::BetaManagedAgentsSessionAgent, nil] :agent The session's effective agent configuration after the update. Present only when
+          #   @option args [Anthropic::Models::Beta::BetaManagedAgentsSessionAgent, nil] :agent The session's effective agent configuration after the update.
           #
-          #   @option args [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit, nil] :budget The session's budget after the update: the new budget when set or replaced, or n
+          #   @option args [Anthropic::Models::Beta::BetaManagedAgentsBudgetLimit, nil] :budget The session's budget after the update: the new budget when set or replaced, or…
           #
-          #   @option args [Hash{Symbol=>String}] :metadata The session's full metadata bag after the update. Present when the update set no
+          #   @option args [Hash{Symbol=>String}] :metadata The session's full metadata bag after the update.
           #
           #   @option args [String, nil] :title The session's new title. Present only when the update changed it.
           #
           #   @option args [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsWorkflowRunPhase>] :phases The phases that the run's plan declares, in the plan's order. Can be empty.
           #
-          #   @option args [String] :workflow_run_phase_id Identifier of the phase, as in `phases` on the run's `workflow_run.created` even
+          #   @option args [String] :workflow_run_phase_id Identifier of the phase, as in `phases` on the run's `workflow_run.created`…
           #
           #   @option args [String] :phase_started_id Identifier of the `workflow_run.phase_started` event that opened the phase.
           #

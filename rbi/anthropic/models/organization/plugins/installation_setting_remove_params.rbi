@@ -1,0 +1,64 @@
+# typed: strong
+
+module Anthropic
+  module Models
+    module Organization
+      module Plugins
+        class InstallationSettingRemoveParams < Anthropic::Internal::Type::BaseModel
+          extend Anthropic::Internal::Type::RequestParameters::Converter
+          include Anthropic::Internal::Type::RequestParameters
+
+          OrHash =
+            T.type_alias do
+              T.any(
+                Anthropic::Organization::Plugins::InstallationSettingRemoveParams,
+                Anthropic::Internal::AnyHash
+              )
+            end
+
+          # ID of the Plugin (prefixed `plugin_`).
+          sig { returns(String) }
+          attr_accessor :plugin_id
+
+          # The target whose own setting is removed: the literal `organization` for the
+          # Plugin's organization-wide setting, or an RBAC Group's ID (prefixed
+          # `rbac_group_`) for that group's own setting. Removing the `organization` setting
+          # returns the Plugin to its marketplace's default.
+          sig { returns(String) }
+          attr_accessor :target
+
+          sig do
+            params(
+              plugin_id: String,
+              target: String,
+              request_options: Anthropic::RequestOptions::OrHash
+            ).returns(T.attached_class)
+          end
+          def self.new(
+            # ID of the Plugin (prefixed `plugin_`).
+            plugin_id:,
+            # The target whose own setting is removed: the literal `organization` for the
+            # Plugin's organization-wide setting, or an RBAC Group's ID (prefixed
+            # `rbac_group_`) for that group's own setting. Removing the `organization` setting
+            # returns the Plugin to its marketplace's default.
+            target:,
+            request_options: {}
+          )
+          end
+
+          sig do
+            override.returns(
+              {
+                plugin_id: String,
+                target: String,
+                request_options: Anthropic::RequestOptions
+              }
+            )
+          end
+          def to_hash
+          end
+        end
+      end
+    end
+  end
+end

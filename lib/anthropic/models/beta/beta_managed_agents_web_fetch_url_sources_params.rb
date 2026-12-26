@@ -44,11 +44,11 @@ module Anthropic
         #   {Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourcesParams} for more
         #   details.
         #
-        #   @param client_tool_results [Symbol, Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceShorthand, Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceAll, Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceNone, Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceOnly, Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceExcept, nil] Which custom tools' results contribute URLs that may be fetched: "all" (the defa
+        #   @param client_tool_results [Symbol, Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceShorthand, Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceAll, Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceNone, Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceOnly, Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceExcept, nil] Which custom tools' results contribute URLs that may be fetched: "all" (the…
         #
-        #   @param server_tool_results [Symbol, Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceShorthand, Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceAll, Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceNone, Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceOnly, Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceExcept, nil] Which of the web_search and web_fetch tools' results contribute URLs that may be
+        #   @param server_tool_results [Symbol, Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceShorthand, Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceAll, Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceNone, Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceOnly, Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceExcept, nil] Which of the web_search and web_fetch tools' results contribute URLs that may…
         #
-        #   @param user_input [Symbol, Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceShorthand, Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceAll, Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceNone, nil] Whether URLs in the text of user messages may be fetched: "all" (the default) or
+        #   @param user_input [Symbol, Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceShorthand, Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceAll, Anthropic::Models::Beta::BetaManagedAgentsWebFetchURLSourceNone, nil] Whether URLs in the text of user messages may be fetched: "all" (the default)…
       end
     end
 

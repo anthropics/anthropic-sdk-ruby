@@ -13,9 +13,9 @@ module Anthropic
             required :id, String
 
             # @!attribute custom_tool_use_id
-            #   The id of the `agent.custom_tool_use` event this result corresponds to. It is
-            #   also listed in the last `session.status_idle` event's `stop_reason.event_ids`
-            #   field.
+            #   The id of the `agent.custom_tool_use` event this result corresponds to. A
+            #   `session.status_idle` event's `stop_reason.event_ids` field can also list the
+            #   id, but that event can come much later, or never.
             #
             #   @return [String]
             required :custom_tool_use_id, String
@@ -23,11 +23,9 @@ module Anthropic
             # @!attribute sent_by
             #   The caller that sent this event. Null when no sender was recorded.
             #
-            #   @return [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, nil]
+            #   @return [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsIAMUserActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRootUserActor, nil]
             required :sent_by,
-                     union: -> {
-                       Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity
-                     },
+                     union: -> { Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity },
                      nil?: true
 
             # @!attribute type
@@ -40,7 +38,11 @@ module Anthropic
             #
             #   @return [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsImageBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsDocumentBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSearchResultBlock>, nil]
             optional :content,
-                     -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserCustomToolResultEvent::Content] }
+                     -> {
+                       Anthropic::Internal::Type::ArrayOf[
+                         union: Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserCustomToolResultEvent::Content
+                       ]
+                     }
 
             # @!attribute is_error
             #   Whether the tool execution resulted in an error.
@@ -70,9 +72,9 @@ module Anthropic
             #
             #   @param id [String] Unique identifier for this event.
             #
-            #   @param custom_tool_use_id [String] The id of the `agent.custom_tool_use` event this result corresponds to. It is al
+            #   @param custom_tool_use_id [String] The id of the `agent.custom_tool_use` event this result corresponds to.
             #
-            #   @param sent_by [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, nil] The caller that sent this event. Null when no sender was recorded.
+            #   @param sent_by [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsIAMUserActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRootUserActor, nil] The caller that sent this event. Null when no sender was recorded.
             #
             #   @param content [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsImageBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsDocumentBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSearchResultBlock>] The result content returned by the tool.
             #
@@ -80,7 +82,7 @@ module Anthropic
             #
             #   @param processed_at [Time] Timestamp when this result was processed. Omitted while the event is queued.
             #
-            #   @param session_thread_id [String] Set by the server to the subagent thread this result was routed to. Omitted when
+            #   @param session_thread_id [String] Set by the server to the subagent thread this result was routed to.
             #
             #   @param type [Symbol, :"user.custom_tool_result"]
 

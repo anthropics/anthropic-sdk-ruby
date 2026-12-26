@@ -29,13 +29,6 @@ module Anthropic
         end
         attr_accessor :access_type
 
-        # If present, replaces the stored external_id. Omit to leave unchanged. Maximum
-        # 255 characters. Legacy field, accepted only under the `user-profiles-2026-03-24`
-        # and `user-profiles-2026-08-18` beta headers; without one of them, send
-        # `external_user_details.reference_id`.
-        sig { returns(T.nilable(String)) }
-        attr_accessor :external_id
-
         # Details about the entity this profile represents, as the platform states them.
         # Each field sent replaces the stored value; omit a field to leave it unchanged.
         # Once set, a value cannot be cleared and `null` is rejected. Not accepted under
@@ -56,17 +49,6 @@ module Anthropic
         end
         attr_writer :external_user_details
 
-        # If present, replaces the stored account creation time. Omit to leave unchanged;
-        # once set, the value cannot be cleared and `null` is rejected. Must be a complete
-        # RFC 3339 timestamp no more than 1 minute in the future. Legacy field, accepted
-        # only under the `user-profiles-2026-08-18` beta header; without a legacy header,
-        # send `external_user_details.onboarded_at`.
-        sig { returns(T.nilable(Time)) }
-        attr_reader :external_user_onboarded_at
-
-        sig { params(external_user_onboarded_at: Time).void }
-        attr_writer :external_user_onboarded_at
-
         # Key-value pairs to merge into the stored metadata. Keys provided overwrite
         # existing values. To remove a key, set its value to an empty string. Keys not
         # provided are left unchanged. Maximum 16 keys, with keys up to 64 characters and
@@ -81,6 +63,46 @@ module Anthropic
         # characters.
         sig { returns(T.nilable(String)) }
         attr_accessor :name
+
+        # Policy attestations to merge into the stored set, keyed by attestation key (for
+        # example `efs_edc_20261119`). Each value says how the platform established the
+        # attestation, and replaces the stored value whole. A key sent with `null` is
+        # withdrawn. Keys not provided are left unchanged. Keys must be attestation keys
+        # that Anthropic has published; any other key is rejected. Needs the
+        # `platform-efs-attestation-2026-11-05` beta header, and only platforms that
+        # Anthropic has approved for this can send it.
+        sig do
+          returns(
+            T.nilable(
+              T::Hash[
+                Symbol,
+                T.nilable(
+                  T.any(
+                    Anthropic::Beta::BetaUserProfilePolicyAttestationListMatch,
+                    Anthropic::Beta::BetaUserProfilePolicyAttestationDefinition
+                  )
+                )
+              ]
+            )
+          )
+        end
+        attr_reader :policy_attestations
+
+        sig do
+          params(
+            policy_attestations:
+              T::Hash[
+                Symbol,
+                T.nilable(
+                  T.any(
+                    Anthropic::Beta::BetaUserProfilePolicyAttestationListMatch::OrHash,
+                    Anthropic::Beta::BetaUserProfilePolicyAttestationDefinition::OrHash
+                  )
+                )
+              ]
+          ).void
+        end
+        attr_writer :policy_attestations
 
         # Optional header to specify the beta version(s) you want to use.
         sig do
@@ -118,12 +140,20 @@ module Anthropic
               T.nilable(
                 Anthropic::Beta::UserProfileUpdateParams::AccessType::OrSymbol
               ),
-            external_id: T.nilable(String),
             external_user_details:
               Anthropic::Beta::BetaUserProfileExternalUserDetailsParams::OrHash,
-            external_user_onboarded_at: Time,
             metadata: T::Hash[Symbol, String],
             name: T.nilable(String),
+            policy_attestations:
+              T::Hash[
+                Symbol,
+                T.nilable(
+                  T.any(
+                    Anthropic::Beta::BetaUserProfilePolicyAttestationListMatch::OrHash,
+                    Anthropic::Beta::BetaUserProfilePolicyAttestationDefinition::OrHash
+                  )
+                )
+              ],
             betas: T::Array[T.any(Anthropic::AnthropicBeta::OrSymbol, String)],
             workspace_id: String,
             request_options: Anthropic::RequestOptions::OrHash
@@ -134,23 +164,12 @@ module Anthropic
           user_profile_id:,
           # If present, replaces the stored access type. Omit to leave unchanged.
           access_type: nil,
-          # If present, replaces the stored external_id. Omit to leave unchanged. Maximum
-          # 255 characters. Legacy field, accepted only under the `user-profiles-2026-03-24`
-          # and `user-profiles-2026-08-18` beta headers; without one of them, send
-          # `external_user_details.reference_id`.
-          external_id: nil,
           # Details about the entity this profile represents, as the platform states them.
           # Each field sent replaces the stored value; omit a field to leave it unchanged.
           # Once set, a value cannot be cleared and `null` is rejected. Not accepted under
           # the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta
           # headers.
           external_user_details: nil,
-          # If present, replaces the stored account creation time. Omit to leave unchanged;
-          # once set, the value cannot be cleared and `null` is rejected. Must be a complete
-          # RFC 3339 timestamp no more than 1 minute in the future. Legacy field, accepted
-          # only under the `user-profiles-2026-08-18` beta header; without a legacy header,
-          # send `external_user_details.onboarded_at`.
-          external_user_onboarded_at: nil,
           # Key-value pairs to merge into the stored metadata. Keys provided overwrite
           # existing values. To remove a key, set its value to an empty string. Keys not
           # provided are left unchanged. Maximum 16 keys, with keys up to 64 characters and
@@ -159,6 +178,14 @@ module Anthropic
           # If present, replaces the stored name. Omit to leave unchanged. Maximum 255
           # characters.
           name: nil,
+          # Policy attestations to merge into the stored set, keyed by attestation key (for
+          # example `efs_edc_20261119`). Each value says how the platform established the
+          # attestation, and replaces the stored value whole. A key sent with `null` is
+          # withdrawn. Keys not provided are left unchanged. Keys must be attestation keys
+          # that Anthropic has published; any other key is rejected. Needs the
+          # `platform-efs-attestation-2026-11-05` beta header, and only platforms that
+          # Anthropic has approved for this can send it.
+          policy_attestations: nil,
           # Optional header to specify the beta version(s) you want to use.
           betas: nil,
           # Optional header to select the Workspace for this request. The value is a
@@ -180,12 +207,20 @@ module Anthropic
                 T.nilable(
                   Anthropic::Beta::UserProfileUpdateParams::AccessType::OrSymbol
                 ),
-              external_id: T.nilable(String),
               external_user_details:
                 Anthropic::Beta::BetaUserProfileExternalUserDetailsParams,
-              external_user_onboarded_at: Time,
               metadata: T::Hash[Symbol, String],
               name: T.nilable(String),
+              policy_attestations:
+                T::Hash[
+                  Symbol,
+                  T.nilable(
+                    T.any(
+                      Anthropic::Beta::BetaUserProfilePolicyAttestationListMatch,
+                      Anthropic::Beta::BetaUserProfilePolicyAttestationDefinition
+                    )
+                  )
+                ],
               betas:
                 T::Array[T.any(Anthropic::AnthropicBeta::OrSymbol, String)],
               workspace_id: String,

@@ -28,7 +28,7 @@ module Anthropic
             #
             #   @param item_id [String] The ID of the flagged message.
             #
-            #   @param user_profile_id [String, nil] The ID of the user profile that the message belongs to. Null when the message be
+            #   @param user_profile_id [String, nil] The ID of the user profile that the message belongs to.
           end
         end
       end

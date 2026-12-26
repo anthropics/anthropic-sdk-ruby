@@ -1,0 +1,15 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        module Apps
+          class BetaTagValueNotOnListError < Anthropic::Errors::BadRequestError
+            def error_code: -> :tag_value_not_on_list
+
+            def details: -> Anthropic::Beta::Organization::Apps::BetaTagValueNotOnListErrorDetails
+          end
+        end
+      end
+    end
+  end
+end

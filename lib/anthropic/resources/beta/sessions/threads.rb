@@ -19,9 +19,9 @@ module Anthropic
           #
           # @param session_id [String] Path param
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -29,7 +29,7 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Sessions::ThreadRetrieveParams
           def retrieve(thread_id, params)
-            parsed, options = Anthropic::Beta::Sessions::ThreadRetrieveParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Sessions::ThreadRetrieveParams.dump_request(params, :thread_id)
             session_id =
               parsed.delete(:session_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
@@ -61,13 +61,13 @@ module Anthropic
           #
           # @param limit [Integer] Query param: Maximum results per page. Defaults to 1000.
           #
-          # @param page [String] Query param: Opaque pagination cursor from a previous response's `next_page`. Fo
+          # @param page [String] Query param: Opaque pagination cursor from a previous response's `next_page`.
           #
           # @param statuses [Array<Symbol, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionThreadStatus>] Query param: Return only threads that have one of these statuses.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -76,7 +76,7 @@ module Anthropic
           # @see Anthropic::Models::Beta::Sessions::ThreadListParams
           def list(session_id, params = {})
             query_params = [:limit, :page, :statuses]
-            parsed, options = Anthropic::Beta::Sessions::ThreadListParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Sessions::ThreadListParams.dump_request(params, :session_id)
             query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},
@@ -88,8 +88,7 @@ module Anthropic
               path: ["v1/sessions/%1$s/threads", session_id],
               query: query,
               headers: parsed.except(*query_params).transform_keys(
-                betas: "anthropic-beta",
-                workspace_id: "anthropic-workspace-id"
+                betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
               ),
               page: Anthropic::Internal::PageCursor,
               model: Anthropic::Beta::Sessions::BetaManagedAgentsSessionThread,
@@ -108,9 +107,9 @@ module Anthropic
           #
           # @param session_id [String] Path param
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -118,7 +117,7 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Sessions::ThreadArchiveParams
           def archive(thread_id, params)
-            parsed, options = Anthropic::Beta::Sessions::ThreadArchiveParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Sessions::ThreadArchiveParams.dump_request(params, :thread_id)
             session_id =
               parsed.delete(:session_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")

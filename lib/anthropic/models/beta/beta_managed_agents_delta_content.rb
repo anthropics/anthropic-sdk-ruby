@@ -28,9 +28,9 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaManagedAgentsDeltaContent} for more details.
         #
-        #   @param content [Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextBlock] A partial element of the content array at index, typed like the element itself —
+        #   @param content [Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextBlock] A partial element of the content array at index, typed like the element itself…
         #
-        #   @param index [Integer] Which entry in the previewed event's content array this fragment lands in. Inser
+        #   @param index [Integer] Which entry in the previewed event's content array this fragment lands in.
         #
         #   @param type [Symbol, :content_delta]
       end

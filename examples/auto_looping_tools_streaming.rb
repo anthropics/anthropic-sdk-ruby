@@ -1,5 +1,6 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
+# typed: true
 
 require_relative "../lib/anthropic"
 
@@ -42,7 +43,7 @@ pp(Calculator)
 puts "---- the runner will keep calling the tools given until there is no more tool calls required ----\n"
 
 client.beta.messages.tool_runner(
-  model: "claude-sonnet-5-5",
+  model: "claude-sonnet-5-6",
   max_tokens: 1024,
   messages: [
     {

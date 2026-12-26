@@ -4,6 +4,15 @@ module Anthropic
   module Models
     module Beta
       class BetaModelCapabilities < Anthropic::Internal::Type::BaseModel
+        # @!attribute async_tools
+        #   Whether the model accepts async tools: the `wait_20261101` tool, a `tool_result`
+        #   whose `status` is `running`, and later results for the same tool call. When
+        #   `supported` is false, a request that uses any of them gets a 400 from this
+        #   model.
+        #
+        #   @return [Anthropic::Models::Beta::BetaCapabilitySupport]
+        required :async_tools, -> { Anthropic::Beta::BetaCapabilitySupport }
+
         # @!attribute batch
         #   Whether the model supports the Batch API.
         #
@@ -77,19 +86,21 @@ module Anthropic
         #   @return [Anthropic::Models::Beta::BetaThinkingCapability]
         required :thinking, -> { Anthropic::Beta::BetaThinkingCapability }
 
-        # @!method initialize(batch:, citations:, code_execution:, compaction:, context_management:, effort:, image_input:, pdf_input:, server_tools:, structured_outputs:, thinking:)
+        # @!method initialize(async_tools:, batch:, citations:, code_execution:, compaction:, context_management:, effort:, image_input:, pdf_input:, server_tools:, structured_outputs:, thinking:)
         #   Model capability information.
         #
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaModelCapabilities} for more details.
         #
+        #   @param async_tools [Anthropic::Models::Beta::BetaCapabilitySupport] Whether the model accepts async tools: the `wait_20261101` tool, a…
+        #
         #   @param batch [Anthropic::Models::Beta::BetaCapabilitySupport] Whether the model supports the Batch API.
         #
         #   @param citations [Anthropic::Models::Beta::BetaCapabilitySupport] Whether the model supports citation generation.
         #
-        #   @param code_execution [Anthropic::Models::Beta::BetaCapabilitySupport] Whether code that the model runs in the code execution tool can call the request
+        #   @param code_execution [Anthropic::Models::Beta::BetaCapabilitySupport] Whether code that the model runs in the code execution tool can call the…
         #
-        #   @param compaction [Anthropic::Models::Beta::BetaCompactionCapability, nil] Server-side compaction support (the top-level `compaction` parameter) and the ac
+        #   @param compaction [Anthropic::Models::Beta::BetaCompactionCapability, nil] Server-side compaction support (the top-level `compaction` parameter) and the…
         #
         #   @param context_management [Anthropic::Models::Beta::BetaContextManagementCapability] Context management support and available strategies.
         #

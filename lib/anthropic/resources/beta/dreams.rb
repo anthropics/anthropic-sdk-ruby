@@ -21,17 +21,17 @@ module Anthropic
         #
         # @overload create(inputs:, model:, instructions: nil, output_behavior: nil, betas: nil, workspace_id: nil, request_options: {})
         #
-        # @param inputs [Array<Anthropic::Models::Beta::BetaDreamMemoryStoreInput, Anthropic::Models::Beta::BetaDreamSessionsInput>] Body param: The memory store and sessions for the dream to read, as exactly one
+        # @param inputs [Array<Anthropic::Models::Beta::BetaDreamMemoryStoreInput, Anthropic::Models::Beta::BetaDreamSessionsInput>] Body param: The memory store and sessions for the dream to read, as exactly one…
         #
-        # @param model [Anthropic::Models::Beta::BetaDreamModelConfigParam, String] Body param: The model that runs a dream, given as a model ID or as an object wit
+        # @param model [Anthropic::Models::Beta::BetaDreamModelConfigParam, String] Body param: The model that runs a dream, given as a model ID or as an object…
         #
-        # @param instructions [String, nil] Body param: Guidance that steers how the dream reads the sessions and organizes
+        # @param instructions [String, nil] Body param: Guidance that steers how the dream reads the sessions and organizes…
         #
-        # @param output_behavior [Anthropic::Models::Beta::BetaOutputBehaviorCreateNew, Anthropic::Models::Beta::BetaOutputBehaviorUpdateExisting] Body param: Which memory store a dream writes its result to. Defaults to
+        # @param output_behavior [Anthropic::Models::Beta::BetaOutputBehaviorCreateNew, Anthropic::Models::Beta::BetaOutputBehaviorUpdateExisting] Body param: Which memory store a dream writes its result to.
         #
-        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send `dreaming-2026-04-21`
+        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -70,9 +70,9 @@ module Anthropic
         #
         # @param dream_id [String] The ID of the dream to get (`drm_...`).
         #
-        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `dreaming-2026-04-21` in this heade
+        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `dreaming-2026-04-21` in this…
         #
-        # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        # @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -80,7 +80,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::DreamRetrieveParams
         def retrieve(dream_id, params = {})
-          parsed, options = Anthropic::Beta::DreamRetrieveParams.dump_request(params)
+          parsed, options = Anthropic::Beta::DreamRetrieveParams.dump_request(params, :dream_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::DREAMS_RETRIEVE,
@@ -107,21 +107,21 @@ module Anthropic
         #
         # @overload list(created_at_gt: nil, created_at_lt: nil, include_archived: nil, limit: nil, page: nil, statuses: nil, betas: nil, workspace_id: nil, request_options: {})
         #
-        # @param created_at_gt [Time] Query param: Return only dreams created after this time (exclusive), in RFC 3339
+        # @param created_at_gt [Time] Query param: Return only dreams created after this time (exclusive), in RFC…
         #
-        # @param created_at_lt [Time] Query param: Return only dreams created before this time (exclusive), in RFC 333
+        # @param created_at_lt [Time] Query param: Return only dreams created before this time (exclusive), in RFC…
         #
         # @param include_archived [Boolean] Query param: Whether to include archived dreams. Defaults to `false`.
         #
-        # @param limit [Integer] Query param: The maximum number of dreams to return, from 1 to 100. Defaults to
+        # @param limit [Integer] Query param: The maximum number of dreams to return, from 1 to 100.
         #
-        # @param page [String] Query param: The cursor for the page to return, taken from `next_page` in a prev
+        # @param page [String] Query param: The cursor for the page to return, taken from `next_page` in a…
         #
         # @param statuses [Array<Symbol, Anthropic::Models::Beta::BetaDreamStatus>] Query param: Return only dreams that have one of these statuses.
         #
-        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send `dreaming-2026-04-21`
+        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -141,8 +141,7 @@ module Anthropic
             path: "v1/dreams",
             query: query.transform_keys(created_at_gt: "created_at[gt]", created_at_lt: "created_at[lt]"),
             headers: parsed.except(*query_params).transform_keys(
-              betas: "anthropic-beta",
-              workspace_id: "anthropic-workspace-id"
+              betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
             ),
             page: Anthropic::Internal::PageCursor,
             model: Anthropic::Beta::BetaDream,
@@ -168,9 +167,9 @@ module Anthropic
         #
         # @param dream_id [String] The ID of the dream to archive (`drm_...`).
         #
-        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `dreaming-2026-04-21` in this heade
+        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `dreaming-2026-04-21` in this…
         #
-        # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        # @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -178,7 +177,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::DreamArchiveParams
         def archive(dream_id, params = {})
-          parsed, options = Anthropic::Beta::DreamArchiveParams.dump_request(params)
+          parsed, options = Anthropic::Beta::DreamArchiveParams.dump_request(params, :dream_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::DREAMS_ARCHIVE,
@@ -210,9 +209,9 @@ module Anthropic
         #
         # @param dream_id [String] The ID of the dream to cancel (`drm_...`).
         #
-        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `dreaming-2026-04-21` in this heade
+        # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `dreaming-2026-04-21` in this…
         #
-        # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+        # @param workspace_id [String] Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -220,7 +219,7 @@ module Anthropic
         #
         # @see Anthropic::Models::Beta::DreamCancelParams
         def cancel(dream_id, params = {})
-          parsed, options = Anthropic::Beta::DreamCancelParams.dump_request(params)
+          parsed, options = Anthropic::Beta::DreamCancelParams.dump_request(params, :dream_id)
           @client.request(
             qualifiers: {beta: "true"},
             span_name: Anthropic::Internal::Tracing::SpanName::DREAMS_CANCEL,

@@ -64,7 +64,7 @@ module Anthropic
         # ID of a user profile to attach to the Workspace. Every inference request through
         # the Workspace must then name this user profile; the API rejects a request that
         # names none or a different one. The user profile can't be replaced or removed
-        # later; only deleting the user profile clears it.
+        # later, and it can't be deleted until every Workspace that has it is archived.
         sig { returns(T.nilable(String)) }
         attr_accessor :user_profile_id
 
@@ -110,7 +110,7 @@ module Anthropic
           # ID of a user profile to attach to the Workspace. Every inference request through
           # the Workspace must then name this user profile; the API rejects a request that
           # names none or a different one. The user profile can't be replaced or removed
-          # later; only deleting the user profile clears it.
+          # later, and it can't be deleted until every Workspace that has it is archived.
           user_profile_id: nil,
           request_options: {}
         )

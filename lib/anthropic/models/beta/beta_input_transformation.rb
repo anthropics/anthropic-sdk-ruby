@@ -13,7 +13,8 @@ module Anthropic
 
         variant :thinking_dropped, -> { Anthropic::Beta::BetaThinkingDroppedInputTransformation }
 
-        variant :thinking_mismatch_allowed, -> { Anthropic::Beta::BetaThinkingMismatchAllowedInputTransformation }
+        variant :thinking_mismatch_allowed,
+                -> { Anthropic::Beta::BetaThinkingMismatchAllowedInputTransformation }
 
         module Type
           extend Anthropic::Internal::Type::Enum
@@ -38,9 +39,9 @@ module Anthropic
         #
         # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
         #
-        #   @option args [String] :path Where the removed block was in your request, as `messages.{i}.content.{j}`:
+        #   @option args [String] :path Where the removed block was in your request, as `messages.{i}.content.{j}`: `i`…
         #
-        #   @option args [Symbol, Anthropic::Models::Beta::BetaThinkingDroppedInputTransformation::Reason, Symbol, Anthropic::Models::Beta::BetaThinkingMismatchAllowedInputTransformation::Reason] :reason Which binding check removed the block: `model_binding_mismatch` — it was
+        #   @option args [Symbol, Anthropic::Models::Beta::BetaThinkingDroppedInputTransformation::Reason, Symbol, Anthropic::Models::Beta::BetaThinkingMismatchAllowedInputTransformation::Reason] :reason Which binding check removed the block: `model_binding_mismatch` — it was…
         #
         # @raise [ArgumentError]
         # @return [Anthropic::Models::Beta::BetaThinkingDroppedInputTransformation, Anthropic::Models::Beta::BetaThinkingMismatchAllowedInputTransformation]

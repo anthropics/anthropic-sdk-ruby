@@ -3,6 +3,15 @@
 module Anthropic
   module Models
     class ModelCapabilities < Anthropic::Internal::Type::BaseModel
+      # @!attribute async_tools
+      #   Whether the model accepts async tools: the `wait_20261101` tool, a `tool_result`
+      #   whose `status` is `running`, and later results for the same tool call. When
+      #   `supported` is false, a request that uses any of them gets a 400 from this
+      #   model.
+      #
+      #   @return [Anthropic::Models::CapabilitySupport]
+      required :async_tools, -> { Anthropic::CapabilitySupport }
+
       # @!attribute batch
       #   Whether the model supports the Batch API.
       #
@@ -69,17 +78,19 @@ module Anthropic
       #   @return [Anthropic::Models::ThinkingCapability]
       required :thinking, -> { Anthropic::ThinkingCapability }
 
-      # @!method initialize(batch:, citations:, code_execution:, context_management:, effort:, image_input:, pdf_input:, server_tools:, structured_outputs:, thinking:)
+      # @!method initialize(async_tools:, batch:, citations:, code_execution:, context_management:, effort:, image_input:, pdf_input:, server_tools:, structured_outputs:, thinking:)
       #   Model capability information.
       #
       #   Some parameter documentations has been truncated, see
       #   {Anthropic::Models::ModelCapabilities} for more details.
       #
+      #   @param async_tools [Anthropic::Models::CapabilitySupport] Whether the model accepts async tools: the `wait_20261101` tool, a…
+      #
       #   @param batch [Anthropic::Models::CapabilitySupport] Whether the model supports the Batch API.
       #
       #   @param citations [Anthropic::Models::CapabilitySupport] Whether the model supports citation generation.
       #
-      #   @param code_execution [Anthropic::Models::CapabilitySupport] Whether code that the model runs in the code execution tool can call the request
+      #   @param code_execution [Anthropic::Models::CapabilitySupport] Whether code that the model runs in the code execution tool can call the…
       #
       #   @param context_management [Anthropic::Models::ContextManagementCapability] Context management support and available strategies.
       #

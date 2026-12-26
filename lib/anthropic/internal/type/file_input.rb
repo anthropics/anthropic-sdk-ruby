@@ -7,8 +7,7 @@ module Anthropic
       #
       # @abstract
       #
-      # Either `Pathname` or `StringIO`, or `IO`, or
-      # `Anthropic::Internal::Type::FileInput`.
+      # Either `Pathname` or `StringIO`, or `IO`, or `Anthropic::Internal::Type::FileInput`.
       #
       # Note: when `IO` is used, all retries are disabled, since many `IO` streams are
       # not rewindable.
@@ -85,10 +84,10 @@ module Anthropic
             case value
             in StringIO | String
               # https://datatracker.ietf.org/doc/html/rfc7578#section-4.2
-              Anthropic::FilePart.new(value, filename: "")
+              FilePart.new(value, filename: "")
             in IO
               state[:can_retry] = false
-              value.to_path.nil? ? Anthropic::FilePart.new(value, filename: "") : value
+              value.to_path.nil? ? FilePart.new(value, filename: "") : value
             in Anthropic::FilePart if value.content.is_a?(IO)
               state[:can_retry] = false
               value

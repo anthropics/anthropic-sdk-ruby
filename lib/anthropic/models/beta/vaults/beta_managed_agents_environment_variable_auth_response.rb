@@ -9,14 +9,17 @@ module Anthropic
           #   Where in the outbound request the secret value is substituted.
           #
           #   @return [Anthropic::Models::Beta::Vaults::BetaManagedAgentsInjectionLocationResponse]
-          required :injection_location, -> { Anthropic::Beta::Vaults::BetaManagedAgentsInjectionLocationResponse }
+          required :injection_location,
+                   -> { Anthropic::Beta::Vaults::BetaManagedAgentsInjectionLocationResponse }
 
           # @!attribute networking
           #   Outbound hosts the secret value is substituted on.
           #
           #   @return [Anthropic::Models::Beta::Vaults::BetaManagedAgentsUnrestrictedCredentialNetworkingResponse, Anthropic::Models::Beta::Vaults::BetaManagedAgentsLimitedCredentialNetworkingResponse]
           required :networking,
-                   union: -> { Anthropic::Beta::Vaults::BetaManagedAgentsEnvironmentVariableAuthResponse::Networking }
+                   union: -> {
+                     Anthropic::Beta::Vaults::BetaManagedAgentsEnvironmentVariableAuthResponse::Networking
+                   }
 
           # @!attribute secret_name
           #   Name of the environment variable.
@@ -53,7 +56,8 @@ module Anthropic
                     -> { Anthropic::Beta::Vaults::BetaManagedAgentsUnrestrictedCredentialNetworkingResponse }
 
             # The secret is substituted only on requests to the listed hosts.
-            variant :limited, -> { Anthropic::Beta::Vaults::BetaManagedAgentsLimitedCredentialNetworkingResponse }
+            variant :limited,
+                    -> { Anthropic::Beta::Vaults::BetaManagedAgentsLimitedCredentialNetworkingResponse }
 
             module Type
               extend Anthropic::Internal::Type::Enum
@@ -79,7 +83,7 @@ module Anthropic
             #
             # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
             #
-            #   @option args [Array<String>] :allowed_hosts The destination hosts of the outbound requests that the credential's secret is s
+            #   @option args [Array<String>] :allowed_hosts The destination hosts of the outbound requests that the credential's secret is…
             #
             # @raise [ArgumentError]
             # @return [Anthropic::Models::Beta::Vaults::BetaManagedAgentsUnrestrictedCredentialNetworkingResponse, Anthropic::Models::Beta::Vaults::BetaManagedAgentsLimitedCredentialNetworkingResponse]

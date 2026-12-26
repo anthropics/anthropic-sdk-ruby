@@ -16,9 +16,9 @@ module Anthropic
           #
           # @param session_id [String] Path param
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -26,7 +26,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Sessions::ResourceRetrieveParams
           def retrieve(resource_id, params)
-            parsed, options = Anthropic::Beta::Sessions::ResourceRetrieveParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Sessions::ResourceRetrieveParams.dump_request(params, :resource_id)
             session_id =
               parsed.delete(:session_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
@@ -58,11 +59,11 @@ module Anthropic
           #
           # @param session_id [String] Path param
           #
-          # @param authorization_token [String] Body param: New authorization token for the resource. Currently only
+          # @param authorization_token [String] Body param: New authorization token for the resource.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -70,7 +71,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Sessions::ResourceUpdateParams
           def update(resource_id, params)
-            parsed, options = Anthropic::Beta::Sessions::ResourceUpdateParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Sessions::ResourceUpdateParams.dump_request(params, :resource_id)
             session_id =
               parsed.delete(:session_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
@@ -102,13 +104,13 @@ module Anthropic
           #
           # @param session_id [String] Path param
           #
-          # @param limit [Integer] Query param: Maximum number of resources to return per page (max 1000). If omitt
+          # @param limit [Integer] Query param: Maximum number of resources to return per page (max 1000).
           #
           # @param page [String] Query param: Opaque cursor from a previous response's `next_page` field.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -117,7 +119,7 @@ module Anthropic
           # @see Anthropic::Models::Beta::Sessions::ResourceListParams
           def list(session_id, params = {})
             query_params = [:limit, :page]
-            parsed, options = Anthropic::Beta::Sessions::ResourceListParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Sessions::ResourceListParams.dump_request(params, :session_id)
             query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},
@@ -129,8 +131,7 @@ module Anthropic
               path: ["v1/sessions/%1$s/resources", session_id],
               query: query,
               headers: parsed.except(*query_params).transform_keys(
-                betas: "anthropic-beta",
-                workspace_id: "anthropic-workspace-id"
+                betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
               ),
               page: Anthropic::Internal::PageCursor,
               model: Anthropic::Beta::Sessions::BetaManagedAgentsSessionResource,
@@ -149,9 +150,9 @@ module Anthropic
           #
           # @param session_id [String] Path param
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -159,7 +160,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Sessions::ResourceDeleteParams
           def delete(resource_id, params)
-            parsed, options = Anthropic::Beta::Sessions::ResourceDeleteParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Sessions::ResourceDeleteParams.dump_request(params, :resource_id)
             session_id =
               parsed.delete(:session_id) do
                 raise ArgumentError.new("missing required path argument #{_1}")
@@ -191,11 +193,11 @@ module Anthropic
           #
           # @param file_id [String] Body param: ID of a previously uploaded file.
           #
-          # @param mount_path [String, nil] Body param: Mount path in the container. Defaults to
+          # @param mount_path [String, nil] Body param: Mount path in the container.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
           #
-          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+          # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
           #
           # @param type [Symbol, :file] Body param
           #
@@ -205,7 +207,7 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Sessions::ResourceAddParams
           def add(session_id, params)
-            parsed, options = Anthropic::Beta::Sessions::ResourceAddParams.dump_request(params)
+            parsed, options = Anthropic::Beta::Sessions::ResourceAddParams.dump_request(params, :session_id)
             header_params = {betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"}
             @client.request(
               qualifiers: {beta: "true"},

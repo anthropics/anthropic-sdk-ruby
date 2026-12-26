@@ -12,7 +12,7 @@ module Anthropic
             # is empty. The list includes archived workspaces.
             #
             # See the
-            # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-workspaces-for-a-destination)
+            # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination)
             # to learn more about choosing the workspaces of a destination.
             #
             # Some parameter documentations has been truncated, see
@@ -23,11 +23,11 @@ module Anthropic
             #
             # @param destination_id [String] Path param: ID of the destination (`tdst_...`).
             #
-            # @param limit [Integer] Query param: Number of entries to return per page, between 1 and 1,000. Defaults
+            # @param limit [Integer] Query param: Number of entries to return per page, between 1 and 1,000.
             #
-            # @param page [String] Query param: Opaque cursor from a previous response's `next_page`. Leave it out
+            # @param page [String] Query param: Opaque cursor from a previous response's `next_page`.
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -37,7 +37,10 @@ module Anthropic
             def list(destination_id, params = {})
               query_params = [:limit, :page]
               parsed, options =
-                Anthropic::Beta::Organization::TelemetryDestinations::WorkspaceListParams.dump_request(params)
+                Anthropic::Beta::Organization::TelemetryDestinations::WorkspaceListParams.dump_request(
+                  params,
+                  :destination_id
+                )
               query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true"},
@@ -51,7 +54,7 @@ module Anthropic
                 headers: parsed.except(*query_params).transform_keys(betas: "anthropic-beta"),
                 page: Anthropic::Internal::PageCursor,
                 model: Anthropic::Beta::Organization::TelemetryDestinations::BetaTelemetryDestinationWorkspace,
-                options: {extra_headers: {"anthropic-beta" => "telemetry-destinations-2026-08-11"}, **options}
+                options: options
               )
             end
 
@@ -67,12 +70,8 @@ module Anthropic
             # `workspaces`.
             #
             # See the
-            # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-workspaces-for-a-destination)
+            # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination)
             # to learn more about choosing the workspaces of a destination.
-            #
-            # Some parameter documentations has been truncated, see
-            # {Anthropic::Models::Beta::Organization::TelemetryDestinations::WorkspaceAddParams}
-            # for more details.
             #
             # @overload add(workspace_id, destination_id:, betas: nil, request_options: {})
             #
@@ -80,7 +79,7 @@ module Anthropic
             #
             # @param destination_id [String] Path param: ID of the destination (`tdst_...`).
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -89,7 +88,10 @@ module Anthropic
             # @see Anthropic::Models::Beta::Organization::TelemetryDestinations::WorkspaceAddParams
             def add(workspace_id, params)
               parsed, options =
-                Anthropic::Beta::Organization::TelemetryDestinations::WorkspaceAddParams.dump_request(params)
+                Anthropic::Beta::Organization::TelemetryDestinations::WorkspaceAddParams.dump_request(
+                  params,
+                  :workspace_id
+                )
               destination_id =
                 parsed.delete(:destination_id) do
                   raise ArgumentError.new("missing required path argument #{_1}")
@@ -110,7 +112,7 @@ module Anthropic
                 ],
                 headers: parsed.transform_keys(betas: "anthropic-beta"),
                 model: Anthropic::Beta::Organization::TelemetryDestinations::BetaTelemetryDestinationWorkspace,
-                options: {extra_headers: {"anthropic-beta" => "telemetry-destinations-2026-08-11"}, **options}
+                options: options
               )
             end
 
@@ -123,12 +125,8 @@ module Anthropic
             # `workspaces.type` is `all` doesn't have a list, so the API returns 400.
             #
             # See the
-            # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-workspaces-for-a-destination)
+            # [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination)
             # to learn more about choosing the workspaces of a destination.
-            #
-            # Some parameter documentations has been truncated, see
-            # {Anthropic::Models::Beta::Organization::TelemetryDestinations::WorkspaceRemoveParams}
-            # for more details.
             #
             # @overload remove(workspace_id, destination_id:, betas: nil, request_options: {})
             #
@@ -136,7 +134,7 @@ module Anthropic
             #
             # @param destination_id [String] Path param: ID of the destination (`tdst_...`).
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -145,7 +143,10 @@ module Anthropic
             # @see Anthropic::Models::Beta::Organization::TelemetryDestinations::WorkspaceRemoveParams
             def remove(workspace_id, params)
               parsed, options =
-                Anthropic::Beta::Organization::TelemetryDestinations::WorkspaceRemoveParams.dump_request(params)
+                Anthropic::Beta::Organization::TelemetryDestinations::WorkspaceRemoveParams.dump_request(
+                  params,
+                  :workspace_id
+                )
               destination_id =
                 parsed.delete(:destination_id) do
                   raise ArgumentError.new("missing required path argument #{_1}")
@@ -166,7 +167,7 @@ module Anthropic
                 ],
                 headers: parsed.transform_keys(betas: "anthropic-beta"),
                 model: Anthropic::Beta::Organization::TelemetryDestinations::BetaDeletedTelemetryDestinationWorkspace,
-                options: {extra_headers: {"anthropic-beta" => "telemetry-destinations-2026-08-11"}, **options}
+                options: options
               )
             end
 

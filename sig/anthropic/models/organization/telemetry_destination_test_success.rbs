@@ -1,0 +1,15 @@
+module Anthropic
+  module Models
+    module Organization
+      type telemetry_destination_test_success = { type: :success }
+
+      class TelemetryDestinationTestSuccess < Anthropic::Internal::Type::BaseModel
+        attr_accessor type: :success
+
+        def initialize: (?type: :success) -> void
+
+        def to_hash: -> { type: :success }
+      end
+    end
+  end
+end

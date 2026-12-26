@@ -76,9 +76,12 @@ module Anthropic
                       -> { Anthropic::Beta::Organization::RBACRoles::BetaRBACConnectorToolPermissionResource }
 
               variant :connector_scope,
-                      -> { Anthropic::Beta::Organization::RBACRoles::BetaRBACConnectorScopePermissionResource }
+                      -> {
+                        Anthropic::Beta::Organization::RBACRoles::BetaRBACConnectorScopePermissionResource
+                      }
 
-              variant :connector, -> { Anthropic::Beta::Organization::RBACRoles::BetaRBACConnectorPermissionResource }
+              variant :connector,
+                      -> { Anthropic::Beta::Organization::RBACRoles::BetaRBACConnectorPermissionResource }
 
               variant :all_connectors,
                       -> { Anthropic::Beta::Organization::RBACRoles::BetaRBACAllConnectorsPermissionResource }
@@ -116,7 +119,7 @@ module Anthropic
               #
               #   @option args [String] :tool_name Published name of the connector tool the permission applies to.
               #
-              #   @option args [String] :scope OAuth scope the permission names — the role may receive this scope when
+              #   @option args [String] :scope OAuth scope the permission names — the role may receive this scope when tokens…
               #
               # @raise [ArgumentError]
               # @return [Anthropic::Models::Beta::Organization::RBACRoles::BetaRBACOrganizationPermissionResource, Anthropic::Models::Beta::Organization::RBACRoles::BetaRBACConnectorToolPermissionResource, Anthropic::Models::Beta::Organization::RBACRoles::BetaRBACConnectorScopePermissionResource, Anthropic::Models::Beta::Organization::RBACRoles::BetaRBACConnectorPermissionResource, Anthropic::Models::Beta::Organization::RBACRoles::BetaRBACAllConnectorsPermissionResource]
@@ -125,13 +128,19 @@ module Anthropic
                 when :organization
                   Anthropic::Beta::Organization::RBACRoles::BetaRBACOrganizationPermissionResource.new(**args)
                 when :connector_tool
-                  Anthropic::Beta::Organization::RBACRoles::BetaRBACConnectorToolPermissionResource.new(**args)
+                  Anthropic::Beta::Organization::RBACRoles::BetaRBACConnectorToolPermissionResource.new(
+                    **args
+                  )
                 when :connector_scope
-                  Anthropic::Beta::Organization::RBACRoles::BetaRBACConnectorScopePermissionResource.new(**args)
+                  Anthropic::Beta::Organization::RBACRoles::BetaRBACConnectorScopePermissionResource.new(
+                    **args
+                  )
                 when :connector
                   Anthropic::Beta::Organization::RBACRoles::BetaRBACConnectorPermissionResource.new(**args)
                 when :all_connectors
-                  Anthropic::Beta::Organization::RBACRoles::BetaRBACAllConnectorsPermissionResource.new(**args)
+                  Anthropic::Beta::Organization::RBACRoles::BetaRBACAllConnectorsPermissionResource.new(
+                    **args
+                  )
                 else
                   raise ArgumentError, "unknown type: #{type}"
                 end

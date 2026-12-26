@@ -41,7 +41,7 @@ module Anthropic
           # The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.
           BIO = :bio
 
-          # The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+          # The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
           FRONTIER_LLM = :frontier_llm
 
           # The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking).
@@ -49,6 +49,9 @@ module Anthropic
 
           # The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
           GENERAL_HARMS = :general_harms
+
+          # The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
+          CRYPTANALYSIS = :cryptanalysis
 
           # @!method self.values
           #   @return [Array<Symbol>]

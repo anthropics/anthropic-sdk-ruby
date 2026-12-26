@@ -22,9 +22,9 @@ module Anthropic
             #
             # @param id [String] Path param: The workspace's identifier, starting with `slws_`.
             #
-            # @param include_inherited [Boolean] Query param: When `true`, `settings` holds what applies in the workspace once th
+            # @param include_inherited [Boolean] Query param: When `true`, `settings` holds what applies in the workspace once…
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -39,7 +39,10 @@ module Anthropic
             def retrieve(id, params = {})
               query_params = [:include_inherited]
               parsed, options =
-                Anthropic::Beta::Organization::ClaudeTag::SlackWorkspaceRetrieveParams.dump_request(params)
+                Anthropic::Beta::Organization::ClaudeTag::SlackWorkspaceRetrieveParams.dump_request(
+                  params,
+                  :id
+                )
               query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true"},
@@ -73,7 +76,7 @@ module Anthropic
             #
             # @param settings [Anthropic::Models::Beta::Organization::BetaClaudeTagSettingsUpdate] Body param: The settings to change.
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -90,7 +93,7 @@ module Anthropic
             # @see Anthropic::Models::Beta::Organization::ClaudeTag::SlackWorkspaceUpdateParams
             def update(id, params)
               parsed, options =
-                Anthropic::Beta::Organization::ClaudeTag::SlackWorkspaceUpdateParams.dump_request(params)
+                Anthropic::Beta::Organization::ClaudeTag::SlackWorkspaceUpdateParams.dump_request(params, :id)
               header_params = {betas: "anthropic-beta"}
               @client.request(
                 qualifiers: {beta: "true"},
@@ -124,15 +127,15 @@ module Anthropic
             #
             # @overload list(include_inherited: nil, limit: nil, page: nil, slack_workspace_id: nil, betas: nil, request_options: {})
             #
-            # @param include_inherited [Boolean] Query param: When `true`, `settings` holds what applies in each workspace once t
+            # @param include_inherited [Boolean] Query param: When `true`, `settings` holds what applies in each workspace once…
             #
-            # @param limit [Integer] Query param: Number of items to return per page, between 1 and 100. Defaults to
+            # @param limit [Integer] Query param: Number of items to return per page, between 1 and 100.
             #
             # @param page [String] Query param: Opaque cursor from a previous response's `next_page`.
             #
-            # @param slack_workspace_id [String] Query param: Slack's identifier for one workspace, as in the workspace object's
+            # @param slack_workspace_id [String] Query param: Slack's identifier for one workspace, as in the workspace object's…
             #
-            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+            # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
             #
             # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
             #
@@ -146,7 +149,8 @@ module Anthropic
             # @see Anthropic::Models::Beta::Organization::ClaudeTag::SlackWorkspaceListParams
             def list(params = {})
               query_params = [:include_inherited, :limit, :page, :slack_workspace_id]
-              parsed, options = Anthropic::Beta::Organization::ClaudeTag::SlackWorkspaceListParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::ClaudeTag::SlackWorkspaceListParams.dump_request(params)
               query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true"},

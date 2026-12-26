@@ -32,7 +32,7 @@ module Anthropic
         #
         #   @param cache_control [Anthropic::Models::Beta::BetaCacheControlEphemeral, nil] Create a cache control breakpoint at this content block.
         #
-        #   @param configs [Anthropic::Models::Beta::BetaBrowserToolsetConfigs, nil] Sparse per-member overrides, keyed by member name. Absent, null, and {} are equi
+        #   @param configs [Anthropic::Models::Beta::BetaBrowserToolsetConfigs, nil] Sparse per-member overrides, keyed by member name.
         #
         #   @param type [Symbol, :browser_toolset_20260801]
       end

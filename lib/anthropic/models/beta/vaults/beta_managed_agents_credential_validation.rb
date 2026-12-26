@@ -66,9 +66,9 @@ module Anthropic
           #
           #   @param has_refresh_token [Boolean] Whether the credential has a refresh token configured.
           #
-          #   @param mcp_probe [Anthropic::Models::Beta::Vaults::BetaManagedAgentsMCPProbe, nil] Details of the MCP probe step that failed, or `null` if the probe succeeded or t
+          #   @param mcp_probe [Anthropic::Models::Beta::Vaults::BetaManagedAgentsMCPProbe, nil] Details of the MCP probe step that failed, or `null` if the probe succeeded or…
           #
-          #   @param refresh [Anthropic::Models::Beta::Vaults::BetaManagedAgentsRefreshObject, nil] Details of the refresh-token exchange attempted on a 401. Null when no refresh w
+          #   @param refresh [Anthropic::Models::Beta::Vaults::BetaManagedAgentsRefreshObject, nil] Details of the refresh-token exchange attempted on a 401.
           #
           #   @param status [Symbol, Anthropic::Models::Beta::Vaults::BetaManagedAgentsCredentialValidationStatus] Overall verdict of the validation probe.
           #

@@ -1,0 +1,13 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        class BetaConnectorPreviouslyRemovedError < Anthropic::Errors::BadRequestError
+          def error_code: -> :connector_previously_removed
+
+          def details: -> Anthropic::Beta::Organization::BetaConnectorPreviouslyRemovedErrorDetails
+        end
+      end
+    end
+  end
+end

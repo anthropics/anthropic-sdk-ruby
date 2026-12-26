@@ -46,7 +46,7 @@ module Anthropic
           #
           #   @param access_token [String, nil] The new OAuth access token to replace the stored one.
           #
-          #   @param expires_at [Time, nil] When the credential's access token expires, in RFC 3339. Leave it out to keep th
+          #   @param expires_at [Time, nil] When the credential's access token expires, in RFC 3339.
           #
           #   @param refresh [Anthropic::Models::Beta::Vaults::BetaManagedAgentsMCPOAuthRefreshUpdateParams, nil] Updated refresh token configuration.
           #

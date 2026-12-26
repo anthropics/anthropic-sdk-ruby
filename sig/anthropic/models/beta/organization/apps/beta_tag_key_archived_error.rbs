@@ -1,0 +1,15 @@
+module Anthropic
+  module Models
+    module Beta
+      module Organization
+        module Apps
+          class BetaTagKeyArchivedError < Anthropic::Errors::BadRequestError
+            def error_code: -> :tag_key_archived
+
+            def details: -> Anthropic::Beta::Organization::Apps::BetaTagKeyArchivedErrorDetails
+          end
+        end
+      end
+    end
+  end
+end

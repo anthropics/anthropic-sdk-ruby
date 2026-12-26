@@ -15,7 +15,8 @@ module Anthropic
         #   Default inference geo applied when requests omit the parameter.
         #
         #   @return [Symbol, Anthropic::Models::Organization::DataResidency::DefaultInferenceGeo]
-        required :default_inference_geo, enum: -> { Anthropic::Organization::DataResidency::DefaultInferenceGeo }
+        required :default_inference_geo,
+                 enum: -> { Anthropic::Organization::DataResidency::DefaultInferenceGeo }
 
         # @!attribute workspace_geo
         #   Geographic region for workspace data storage. Immutable after creation.
@@ -38,7 +39,9 @@ module Anthropic
 
           variant const: :unrestricted
 
-          variant -> { Anthropic::Models::Organization::DataResidency::AllowedInferenceGeos::AllowedInferenceGeoArray }
+          variant -> {
+            Anthropic::Models::Organization::DataResidency::AllowedInferenceGeos::AllowedInferenceGeoArray
+          }
 
           # @!method self.variants
           #   @return [Array(Symbol, :unrestricted, Array<Symbol, Anthropic::Models::Organization::AllowedInferenceGeo>)]

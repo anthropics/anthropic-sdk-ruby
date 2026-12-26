@@ -108,6 +108,11 @@ module Anthropic
                 :general_harms,
                 Anthropic::Beta::Sessions::BetaManagedAgentsSessionRefusalStopDetails::Category::TaggedSymbol
               )
+            CRYPTANALYSIS =
+              T.let(
+                :cryptanalysis,
+                Anthropic::Beta::Sessions::BetaManagedAgentsSessionRefusalStopDetails::Category::TaggedSymbol
+              )
 
             sig do
               override.returns(

@@ -58,15 +58,15 @@ module Anthropic
       #   Some parameter documentations has been truncated, see
       #   {Anthropic::Models::UserProfileCreateParams} for more details.
       #
-      #   @param access_type [Symbol, Anthropic::Models::UserProfileAccessType] How the platform uses the API for this entity. `application` (default): the prof
+      #   @param access_type [Symbol, Anthropic::Models::UserProfileAccessType] How the platform uses the API for this entity.
       #
-      #   @param external_user_details [Anthropic::Models::UserProfileExternalUserDetailsParams] Details about the entity this profile represents, as the platform states them. E
+      #   @param external_user_details [Anthropic::Models::UserProfileExternalUserDetailsParams] Details about the entity this profile represents, as the platform states them.
       #
-      #   @param metadata [Hash{Symbol=>String}] Free-form key-value data to attach to this user profile. Maximum 16 keys, with k
+      #   @param metadata [Hash{Symbol=>String}] Free-form key-value data to attach to this user profile.
       #
-      #   @param name [String, nil] Optional for all profiles. Real-world name of the entity this profile represents
+      #   @param name [String, nil] Optional for all profiles.
       #
-      #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+      #   @param workspace_id [String] Optional header to select the Workspace for this request.
       #
       #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
     end

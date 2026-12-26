@@ -31,9 +31,7 @@ module Anthropic
       #
       #   @return [Symbol, Anthropic::Models::ThinkingConfigEnabled::Display, nil]
       optional :display_,
-               enum: -> {
-                 Anthropic::ThinkingConfigEnabled::Display
-               },
+               enum: -> { Anthropic::ThinkingConfigEnabled::Display },
                api_name: :display,
                nil?: true
 
@@ -41,9 +39,9 @@ module Anthropic
       #   Some parameter documentations has been truncated, see
       #   {Anthropic::Models::ThinkingConfigEnabled} for more details.
       #
-      #   @param budget_tokens [Integer] Determines how many tokens Claude can use for its internal reasoning process. La
+      #   @param budget_tokens [Integer] Determines how many tokens Claude can use for its internal reasoning process.
       #
-      #   @param display_ [Symbol, Anthropic::Models::ThinkingConfigEnabled::Display, nil] Controls how thinking content appears in the response. When set to `summarized`,
+      #   @param display_ [Symbol, Anthropic::Models::ThinkingConfigEnabled::Display, nil] Controls how thinking content appears in the response.
       #
       #   @param type [Symbol, :enabled]
 

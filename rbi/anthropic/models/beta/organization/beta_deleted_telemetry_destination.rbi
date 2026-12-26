@@ -15,21 +15,27 @@ module Anthropic
 
           # ID of the deleted destination (`tdst_...`).
           sig { returns(String) }
-          attr_accessor :id
+          attr_accessor :telemetry_destination_id
 
           sig { returns(Symbol) }
           attr_accessor :type
 
           # Confirmation that a destination was deleted.
-          sig { params(id: String, type: Symbol).returns(T.attached_class) }
+          sig do
+            params(telemetry_destination_id: String, type: Symbol).returns(
+              T.attached_class
+            )
+          end
           def self.new(
             # ID of the deleted destination (`tdst_...`).
-            id:,
+            telemetry_destination_id:,
             type: :telemetry_destination_deleted
           )
           end
 
-          sig { override.returns({ id: String, type: Symbol }) }
+          sig do
+            override.returns({ telemetry_destination_id: String, type: Symbol })
+          end
           def to_hash
           end
         end

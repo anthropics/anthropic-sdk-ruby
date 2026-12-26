@@ -1,0 +1,14 @@
+module Anthropic
+  module Models
+    type linked_billing_required_error_details =
+      { error_code: :linked_billing_required }
+
+    class LinkedBillingRequiredErrorDetails < Anthropic::Internal::Type::BaseModel
+      attr_accessor error_code: :linked_billing_required
+
+      def initialize: (?error_code: :linked_billing_required) -> void
+
+      def to_hash: -> { error_code: :linked_billing_required }
+    end
+  end
+end

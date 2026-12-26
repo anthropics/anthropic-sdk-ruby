@@ -63,11 +63,11 @@ module Anthropic
           #
           #   @param limit [Integer] Maximum number of credentials to return per page. Defaults to 20, maximum 100.
           #
-          #   @param page [String] The `next_page` value from a previous [List Credentials](https://platform.claude
+          #   @param page [String] The `next_page` value from a previous List Credentials response, to get the…
           #
-          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+          #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
           #
-          #   @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+          #   @param workspace_id [String] Optional header to select the Workspace for this request.
           #
           #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
         end

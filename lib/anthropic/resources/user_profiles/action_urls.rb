@@ -19,7 +19,7 @@ module Anthropic
         #
         # @param action [Anthropic::Models::UserProfiles::UserProfileEnrollEndUserAction] Body param: The action that the person who opens the URL takes.
         #
-        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+        # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
         #
         # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -27,7 +27,8 @@ module Anthropic
         #
         # @see Anthropic::Models::UserProfiles::ActionURLCreateParams
         def create(user_profile_id, params)
-          parsed, options = Anthropic::UserProfiles::ActionURLCreateParams.dump_request(params)
+          parsed, options =
+            Anthropic::UserProfiles::ActionURLCreateParams.dump_request(params, :user_profile_id)
           header_params = {workspace_id: "anthropic-workspace-id"}
           @client.request(
             span_name: Anthropic::Internal::Tracing::SpanName::USER_PROFILES_ACTION_URLS_CREATE,

@@ -17,22 +17,23 @@ module Anthropic
             #
             #   @return [Symbol, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserToolConfirmationEvent::Result]
             required :result,
-                     enum: -> { Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserToolConfirmationEvent::Result }
+                     enum: -> {
+                       Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserToolConfirmationEvent::Result
+                     }
 
             # @!attribute sent_by
             #   The caller that sent this event. Null when no sender was recorded.
             #
-            #   @return [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, nil]
+            #   @return [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsIAMUserActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRootUserActor, nil]
             required :sent_by,
-                     union: -> {
-                       Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity
-                     },
+                     union: -> { Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity },
                      nil?: true
 
             # @!attribute tool_use_id
-            #   The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result
-            #   corresponds to, which can be found in the last `session.status_idle` event's
-            #   `stop_reason.event_ids` field.
+            #   The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use`
+            #   event this confirmation answers. That event has `evaluated_permission` `ask`. A
+            #   `session.status_idle` event's `stop_reason.event_ids` field can also list the
+            #   id, but that event can come much later, or never.
             #
             #   @return [String]
             required :tool_use_id, String
@@ -73,15 +74,15 @@ module Anthropic
             #
             #   @param result [Symbol, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserToolConfirmationEvent::Result] The confirmation result: 'allow' or 'deny'.
             #
-            #   @param sent_by [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, nil] The caller that sent this event. Null when no sender was recorded.
+            #   @param sent_by [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsIAMUserActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRootUserActor, nil] The caller that sent this event. Null when no sender was recorded.
             #
-            #   @param tool_use_id [String] The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result corresp
+            #   @param tool_use_id [String] The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use`…
             #
             #   @param deny_message [String] Message providing context for a 'deny' decision.
             #
-            #   @param processed_at [Time] Timestamp when the confirmation was processed. Omitted while the event is queued
+            #   @param processed_at [Time] Timestamp when the confirmation was processed.
             #
-            #   @param session_thread_id [String] Set by the server to the subagent thread this confirmation was routed to. Omitte
+            #   @param session_thread_id [String] Set by the server to the subagent thread this confirmation was routed to.
             #
             #   @param type [Symbol, :"user.tool_confirmation"]
 

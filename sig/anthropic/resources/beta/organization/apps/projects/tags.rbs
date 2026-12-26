@@ -1,0 +1,28 @@
+module Anthropic
+  module Resources
+    class Beta
+      class Organization
+        class Apps
+          class Projects
+            class Tags
+              def retrieve: (
+                String claude_project_id,
+                ?betas: ::Array[Anthropic::Models::anthropic_beta],
+                ?request_options: Anthropic::request_opts
+              ) -> Anthropic::Beta::Organization::Apps::Projects::BetaProjectTags
+
+              def update: (
+                String claude_project_id,
+                tags: ::Hash[Symbol, String?],
+                ?betas: ::Array[Anthropic::Models::anthropic_beta],
+                ?request_options: Anthropic::request_opts
+              ) -> Anthropic::Beta::Organization::Apps::Projects::BetaProjectTags
+
+              def initialize: (client: Anthropic::Client) -> void
+            end
+          end
+        end
+      end
+    end
+  end
+end

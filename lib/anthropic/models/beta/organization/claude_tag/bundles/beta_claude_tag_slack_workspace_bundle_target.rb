@@ -41,11 +41,11 @@ module Anthropic
               #   {Anthropic::Models::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagSlackWorkspaceBundleTarget}
               #   for more details.
               #
-              #   @param id [String] The Bundle Target's identifier. Starts with `btgt_`. No two Bundle Targets have
+              #   @param id [String] The Bundle Target's identifier. Starts with `btgt_`.
               #
               #   @param created_at [Time] Time the Bundle was attached.
               #
-              #   @param slack_workspace_id [String] The identifier of the Slack workspace the Bundle is attached to, starting with
+              #   @param slack_workspace_id [String] The identifier of the Slack workspace the Bundle is attached to, starting with…
               #
               #   @param type [Symbol, :slack_workspace]
             end

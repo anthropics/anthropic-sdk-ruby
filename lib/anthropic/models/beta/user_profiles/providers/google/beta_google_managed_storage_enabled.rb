@@ -13,14 +13,22 @@ module Anthropic
               #
               #   @return [Hash{Symbol=>Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageBucket}]
               required :buckets,
-                       -> { Anthropic::Internal::Type::HashOf[Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageBucket] }
+                       -> {
+                         Anthropic::Internal::Type::HashOf[
+                           Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageBucket
+                         ]
+                       }
 
               # @!attribute retired_buckets
               #   Buckets that a region has retired, earliest `expires_at` first.
               #
               #   @return [Array<Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedRetiredBucket>]
               required :retired_buckets,
-                       -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedRetiredBucket] }
+                       -> {
+                         Anthropic::Internal::Type::ArrayOf[
+                           Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedRetiredBucket
+                         ]
+                       }
 
               # @!attribute status
               #   Each region's status for the control, keyed by region code. A region that your
@@ -28,7 +36,11 @@ module Anthropic
               #
               #   @return [Hash{Symbol=>Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionNotConfigured, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionPending, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionActive, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionFailed, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionSuspended}]
               required :status,
-                       -> { Anthropic::Internal::Type::HashOf[union: Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionStatus] }
+                       -> {
+                         Anthropic::Internal::Type::HashOf[
+                           union: Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionStatus
+                         ]
+                       }
 
               # @!attribute type
               #
@@ -42,11 +54,11 @@ module Anthropic
               #   {Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageEnabled}
               #   for more details.
               #
-              #   @param buckets [Hash{Symbol=>Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageBucket}] The bucket configured for each region, keyed by region code. A region with no bu
+              #   @param buckets [Hash{Symbol=>Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageBucket}] The bucket configured for each region, keyed by region code.
               #
               #   @param retired_buckets [Array<Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedRetiredBucket>] Buckets that a region has retired, earliest `expires_at` first.
               #
-              #   @param status [Hash{Symbol=>Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionNotConfigured, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionPending, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionActive, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionFailed, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionSuspended}] Each region's status for the control, keyed by region code. A region that your o
+              #   @param status [Hash{Symbol=>Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionNotConfigured, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionPending, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionActive, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionFailed, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageRegionSuspended}] Each region's status for the control, keyed by region code.
               #
               #   @param type [Symbol, :enabled]
             end

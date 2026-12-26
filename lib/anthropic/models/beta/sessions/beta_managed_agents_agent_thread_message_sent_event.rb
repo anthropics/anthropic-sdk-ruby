@@ -16,7 +16,11 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsImageBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsDocumentBlock, Anthropic::Models::Beta::Sessions::BetaManagedAgentsRedactedBlock>]
           required :content,
-                   -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Sessions::BetaManagedAgentsAgentThreadMessageSentEvent::Content] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       union: Anthropic::Beta::Sessions::BetaManagedAgentsAgentThreadMessageSentEvent::Content
+                     ]
+                   }
 
           # @!attribute processed_at
           #   Timestamp when the message was sent.
@@ -58,7 +62,7 @@ module Anthropic
           #
           #   @param to_session_thread_id [String] Public `sthr_` ID of the thread the message was sent to.
           #
-          #   @param to_agent_name [String, nil] Name of the callable agent this message was sent to. Absent when sent to the pri
+          #   @param to_agent_name [String, nil] Name of the callable agent this message was sent to.
           #
           #   @param type [Symbol, :"agent.thread_message_sent"]
 

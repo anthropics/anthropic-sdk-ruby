@@ -6,7 +6,8 @@ module Anthropic
       # @!attribute content
       #
       #   @return [Array<Anthropic::Models::BashCodeExecutionOutputBlockParam>]
-      required :content, -> { Anthropic::Internal::Type::ArrayOf[Anthropic::BashCodeExecutionOutputBlockParam] }
+      required :content,
+               -> { Anthropic::Internal::Type::ArrayOf[Anthropic::BashCodeExecutionOutputBlockParam] }
 
       # @!attribute return_code
       #

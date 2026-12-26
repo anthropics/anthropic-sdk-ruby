@@ -6,7 +6,7 @@ module Anthropic
       class BetaMCPToolResultBlock < Anthropic::Internal::Type::BaseModel
         # @!attribute content
         #
-        #   @return [String, Array<Anthropic::Models::Beta::BetaTextBlock>]
+        #   @return [String, Array<Anthropic::Models::Beta::BetaTextBlock, Anthropic::Models::Beta::BetaMCPToolResultImageBlock>]
         required :content, union: -> { Anthropic::Beta::BetaMCPToolResultBlock::Content }
 
         # @!attribute is_error
@@ -25,7 +25,7 @@ module Anthropic
         required :type, const: :mcp_tool_result
 
         # @!method initialize(content:, is_error:, tool_use_id:, type: :mcp_tool_result)
-        #   @param content [String, Array<Anthropic::Models::Beta::BetaTextBlock>]
+        #   @param content [String, Array<Anthropic::Models::Beta::BetaTextBlock, Anthropic::Models::Beta::BetaMCPToolResultImageBlock>]
         #   @param is_error [Boolean]
         #   @param tool_use_id [String]
         #   @param type [Symbol, :mcp_tool_result]
@@ -36,13 +36,16 @@ module Anthropic
 
           variant String
 
-          variant -> { Anthropic::Models::Beta::BetaMCPToolResultBlock::Content::BetaTextBlockArray }
+          variant -> {
+            Anthropic::Models::Beta::BetaMCPToolResultBlock::Content::BetaMCPToolResultContentArray
+          }
 
           # @!method self.variants
-          #   @return [Array(String, Array<Anthropic::Models::Beta::BetaTextBlock>)]
+          #   @return [Array(String, Array<Anthropic::Models::Beta::BetaTextBlock, Anthropic::Models::Beta::BetaMCPToolResultImageBlock>)]
 
           # @type [Anthropic::Internal::Type::Converter]
-          BetaTextBlockArray = Anthropic::Internal::Type::ArrayOf[-> { Anthropic::Beta::BetaTextBlock }]
+          BetaMCPToolResultContentArray =
+            Anthropic::Internal::Type::ArrayOf[union: -> { Anthropic::Beta::BetaMCPToolResultContent }]
         end
       end
     end

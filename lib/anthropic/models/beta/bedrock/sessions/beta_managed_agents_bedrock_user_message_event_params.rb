@@ -11,7 +11,11 @@ module Anthropic
             #
             #   @return [Array<Anthropic::Models::Beta::Sessions::BetaManagedAgentsTextBlock, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockImageBlock, Anthropic::Models::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockDocumentBlock>]
             required :content,
-                     -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserContentBlock] }
+                     -> {
+                       Anthropic::Internal::Type::ArrayOf[
+                         union: Anthropic::Beta::Bedrock::Sessions::BetaManagedAgentsBedrockUserContentBlock
+                       ]
+                     }
 
             # @!attribute type
             #

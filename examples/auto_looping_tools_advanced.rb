@@ -1,5 +1,6 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
+# typed: true
 
 require_relative "../lib/anthropic"
 
@@ -58,7 +59,7 @@ pp(Calculator)
 puts "---- the runner will keep calling the tools given until there is no more tool calls required ----\n"
 
 params = {
-  model: "claude-sonnet-5-5",
+  model: "claude-sonnet-5-6",
   max_tokens: 1024,
   messages: [
     {
@@ -86,7 +87,7 @@ begin
 
       runner.feed_messages({role: :user, content: instruction})
     else
-      text_blocks = message.content.grep_v(Anthropic::Models::Beta::BetaToolUseBlock)
+      text_blocks = message.content.grep(Anthropic::Models::Beta::BetaTextBlock)
       next if text_blocks.empty?
 
       puts("--> text content <--\n")
@@ -112,7 +113,7 @@ begin
       break
     end
 
-    text_blocks = message.content.grep_v(Anthropic::Models::Beta::BetaToolUseBlock)
+    text_blocks = message.content.grep(Anthropic::Models::Beta::BetaTextBlock)
     next if text_blocks.empty?
 
     puts("--> text content <--\n")
@@ -136,7 +137,7 @@ begin
   accumulated_messages = runner.run_until_finished
   accumulated_messages.each do |message|
     puts("--> accumulated_message.content <--\n")
-    text_blocks = message.content.grep_v(Anthropic::Models::Beta::BetaToolUseBlock)
+    text_blocks = message.content.grep(Anthropic::Models::Beta::BetaTextBlock)
     next if text_blocks.empty?
 
     puts("--> text content <--\n")

@@ -39,7 +39,7 @@ module Anthropic
       #
       #   @param depth [Integer, nil] Maximum tree depth. Default 15.
       #
-      #   @param filter [Symbol, Anthropic::Models::BrowserReadPageFilter, nil] Which elements to include. Omitted: every visible element. "interactive": intera
+      #   @param filter [Symbol, Anthropic::Models::BrowserReadPageFilter, nil] Which elements to include. Omitted: every visible element.
       #
       #   @param ref [String, nil] Element reference to read a subtree from. Omit to read from the page root.
       #

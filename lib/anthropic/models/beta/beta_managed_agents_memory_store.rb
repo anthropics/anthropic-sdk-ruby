@@ -79,17 +79,17 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Beta::BetaManagedAgentsMemoryStore} for more details.
         #
-        #   @param id [String] The unique ID of the memory store (`memstore_...`). Use it to attach the store t
+        #   @param id [String] The unique ID of the memory store (`memstore_...`).
         #
         #   @param archived_at [Time, nil] When the memory store was archived, in RFC 3339, or `null` if it hasn't been.
         #
         #   @param created_at [Time] When the memory store was created, in RFC 3339.
         #
-        #   @param description [String] Free-text description of what the store contains, up to 1,024 characters. Includ
+        #   @param description [String] Free-text description of what the store contains, up to 1,024 characters.
         #
-        #   @param metadata [Hash{Symbol=>String}] Key-value pairs for your own use, such as the end user that the store belongs to
+        #   @param metadata [Hash{Symbol=>String}] Key-value pairs for your own use, such as the end user that the store belongs…
         #
-        #   @param name [String] Human-readable name for the store. 1–255 characters. The store's mount-path slug
+        #   @param name [String] Human-readable name for the store. 1–255 characters.
         #
         #   @param updated_at [Time] When the memory store was last changed, in RFC 3339.
         #

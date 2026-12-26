@@ -8,7 +8,8 @@ module Anthropic
           description: String,
           input_schema: Anthropic::Beta::BetaManagedAgentsCustomToolInputSchema,
           name: String,
-          type: :custom
+          type: :custom,
+          permission_policy: Anthropic::Models::Beta::BetaManagedAgentsCustomTool::permission_policy
         }
 
       class BetaManagedAgentsCustomTool < Anthropic::Internal::Type::BaseModel
@@ -20,10 +21,17 @@ module Anthropic
 
         attr_accessor type: :custom
 
+        attr_reader permission_policy: Anthropic::Models::Beta::BetaManagedAgentsCustomTool::permission_policy?
+
+        def permission_policy=: (
+          Anthropic::Models::Beta::BetaManagedAgentsCustomTool::permission_policy
+        ) -> Anthropic::Models::Beta::BetaManagedAgentsCustomTool::permission_policy
+
         def initialize: (
           description: String,
           input_schema: Anthropic::Beta::BetaManagedAgentsCustomToolInputSchema,
           name: String,
+          ?permission_policy: Anthropic::Models::Beta::BetaManagedAgentsCustomTool::permission_policy,
           ?type: :custom
         ) -> void
 
@@ -31,8 +39,47 @@ module Anthropic
           description: String,
           input_schema: Anthropic::Beta::BetaManagedAgentsCustomToolInputSchema,
           name: String,
-          type: :custom
+          type: :custom,
+          permission_policy: Anthropic::Models::Beta::BetaManagedAgentsCustomTool::permission_policy
         }
+
+        type permission_policy =
+          Anthropic::Beta::BetaManagedAgentsAlwaysAllowPolicy
+          | Anthropic::Beta::BetaManagedAgentsAlwaysAskPolicy
+          | Anthropic::Beta::BetaManagedAgentsAutoPolicy
+
+        module PermissionPolicy
+          extend Anthropic::Internal::Type::Union
+
+          type type_ = :always_allow | :always_ask | :auto
+
+          module Type
+            extend Anthropic::Internal::Type::Enum
+
+            ALWAYS_ALLOW: :always_allow
+            ALWAYS_ASK: :always_ask
+            AUTO: :auto
+
+            def self?.values: -> ::Array[Anthropic::Models::Beta::BetaManagedAgentsCustomTool::PermissionPolicy::type_]
+          end
+
+          def self?.variants: -> ::Array[Anthropic::Models::Beta::BetaManagedAgentsCustomTool::permission_policy]
+
+          def self.new:
+            (
+              type: :always_allow | "always_allow"
+            ) -> Anthropic::Beta::BetaManagedAgentsAlwaysAllowPolicy
+            | (
+              type: :always_ask | "always_ask"
+            ) -> Anthropic::Beta::BetaManagedAgentsAlwaysAskPolicy
+            | (
+              type: :auto | "auto"
+            ) -> Anthropic::Beta::BetaManagedAgentsAutoPolicy
+            | (
+              type: Anthropic::Models::Beta::BetaManagedAgentsCustomTool::PermissionPolicy::type_
+              | String
+            ) -> Anthropic::Models::Beta::BetaManagedAgentsCustomTool::permission_policy
+        end
       end
     end
   end

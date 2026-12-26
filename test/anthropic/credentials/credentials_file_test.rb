@@ -266,20 +266,68 @@ class Anthropic::Credentials::CredentialsFileTest < Minitest::Test
     error = assert_raises(Anthropic::Errors::ConfigurationError) do
       Anthropic::Credentials::CredentialsFile.new("foo/../credentials/production")
     end
-    assert_match(/path separator/, error.message)
+    assert_match(/one file name is expected/, error.message)
   end
 
-  def test_rejects_dot_leading_profile_name
-    error = assert_raises(Anthropic::Errors::ConfigurationError) do
-      Anthropic::Credentials::CredentialsFile.new(".hidden")
+  def test_accepts_any_file_name_as_profile_name
+    write_config(".my profile", {"authentication" => {"type" => "user_oauth"}})
+    write_credentials(".my profile", {"access_token" => "token"})
+
+    assert_equal("token", Anthropic::Credentials::CredentialsFile.new(".my profile").call.token)
+  end
+
+  def test_refuses_files_that_others_can_change
+    {"configs" => "chmod go-w", "credentials" => "chmod 600"}.each do |dir, fix|
+      write_config("test", {"authentication" => {"type" => "user_oauth"}})
+      write_credentials("test", {"access_token" => "token"})
+      File.chmod(0o620, File.join(@tmpdir, dir, "test.json"))
+
+      error = assert_raises(Anthropic::Errors::ConfigurationError) do
+        Anthropic::Credentials::CredentialsFile.new("test").call
+      end
+      assert_includes(error.message, fix)
+      assert_instance_of(Anthropic::Internal::SecureFS::Error, error.cause)
+      FileUtils.rm(File.join(@tmpdir, dir, "test.json"))
     end
-    assert_match(/must not start with a dot/, error.message)
+  end
+
+  def test_quotes_nothing_of_credentials_that_are_not_json
+    write_config("test", {"authentication" => {"type" => "user_oauth"}})
+    File.write(File.join(@tmpdir, "credentials", "test.json"), "secret", perm: 0o600)
+
+    error = assert_raises(Anthropic::Errors::ConfigurationError) do
+      Anthropic::Credentials::CredentialsFile.new("test").call
+    end
+    assert_match(/is not valid JSON\.\z/, error.message)
+    assert_nil(error.cause)
+  end
+
+  def test_replaces_a_federation_cache_that_others_can_read
+    write_config(
+      "test",
+      {
+        "organization_id" => "org-123",
+        "authentication" => {
+          "type" => "oidc_federation",
+          "federation_rule_id" => "fdrl_01abc",
+          "identity_token" => {"source" => "file", "path" => token_file("jwt")}
+        }
+      }
+    )
+    write_credentials("test", {"access_token" => "cached", "expires_at" => Time.now.to_i + 3600})
+    File.chmod(0o640, File.join(@tmpdir, "credentials", "test.json"))
+    stub_request(:post, "https://api.anthropic.com/v1/oauth/token")
+      .to_return(status: 200, body: '{"access_token": "exchanged", "expires_in": 3600}')
+
+    assert_equal("exchanged", Anthropic::Credentials::CredentialsFile.new("test").call.token)
+    assert_equal("exchanged", Anthropic::Credentials::CredentialsFile.new("test").call.token)
+    assert_requested(:post, "https://api.anthropic.com/v1/oauth/token", times: 1)
   end
 
   private
 
   def write_config(profile, data)
-    File.write(File.join(@tmpdir, "configs", "#{profile}.json"), JSON.generate(data))
+    File.write(File.join(@tmpdir, "configs", "#{profile}.json"), JSON.generate(data), perm: 0o600)
   end
 
   def write_credentials(profile, data)

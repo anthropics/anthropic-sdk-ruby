@@ -18,12 +18,12 @@ class Anthropic::Test::Resources::Beta::Organization::PluginMarketplacesTest < A
       response => {
         id: String,
         created_at: Time,
-        default_installation_preference: Anthropic::Beta::Organization::BetaPluginMarketplace::DefaultInstallationPreference | nil,
+        default_installation_preference: Anthropic::Beta::Organization::BetaPluginInstallationPreference | nil,
         last_sync_ended_at: Time | nil,
         last_sync_read_sha: String | nil,
         name: String,
-        owner: Anthropic::Beta::Organization::BetaPluginMarketplace::Owner,
-        source: Anthropic::Beta::Organization::BetaPluginMarketplace::Source,
+        owner: Anthropic::Beta::Organization::BetaPluginOwner,
+        source: Anthropic::Beta::Organization::BetaPluginMarketplaceSource,
         sync_status: Anthropic::Beta::Organization::BetaPluginMarketplace::SyncStatus | nil,
         type: Symbol
       }
@@ -46,12 +46,12 @@ class Anthropic::Test::Resources::Beta::Organization::PluginMarketplacesTest < A
       response => {
         id: String,
         created_at: Time,
-        default_installation_preference: Anthropic::Beta::Organization::BetaPluginMarketplace::DefaultInstallationPreference | nil,
+        default_installation_preference: Anthropic::Beta::Organization::BetaPluginInstallationPreference | nil,
         last_sync_ended_at: Time | nil,
         last_sync_read_sha: String | nil,
         name: String,
-        owner: Anthropic::Beta::Organization::BetaPluginMarketplace::Owner,
-        source: Anthropic::Beta::Organization::BetaPluginMarketplace::Source,
+        owner: Anthropic::Beta::Organization::BetaPluginOwner,
+        source: Anthropic::Beta::Organization::BetaPluginMarketplaceSource,
         sync_status: Anthropic::Beta::Organization::BetaPluginMarketplace::SyncStatus | nil,
         type: Symbol
       }
@@ -77,12 +77,12 @@ class Anthropic::Test::Resources::Beta::Organization::PluginMarketplacesTest < A
       row => {
         id: String,
         created_at: Time,
-        default_installation_preference: Anthropic::Beta::Organization::BetaPluginMarketplace::DefaultInstallationPreference | nil,
+        default_installation_preference: Anthropic::Beta::Organization::BetaPluginInstallationPreference | nil,
         last_sync_ended_at: Time | nil,
         last_sync_read_sha: String | nil,
         name: String,
-        owner: Anthropic::Beta::Organization::BetaPluginMarketplace::Owner,
-        source: Anthropic::Beta::Organization::BetaPluginMarketplace::Source,
+        owner: Anthropic::Beta::Organization::BetaPluginOwner,
+        source: Anthropic::Beta::Organization::BetaPluginMarketplaceSource,
         sync_status: Anthropic::Beta::Organization::BetaPluginMarketplace::SyncStatus | nil,
         type: Symbol
       }
@@ -105,8 +105,12 @@ class Anthropic::Test::Resources::Beta::Organization::PluginMarketplacesTest < A
         commit_sha: String | nil,
         manifest_error: String | nil,
         manifest_error_code: String | nil,
-        plugin_errors: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Organization::BetaPluginMarketplaceValidationPluginErrorObject]),
-        plugin_warnings: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Organization::BetaPluginMarketplaceValidationPluginWarnings]),
+        plugin_errors: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::Organization::BetaPluginMarketplaceValidationPluginErrorObject
+        ]),
+        plugin_warnings: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::Organization::BetaPluginMarketplaceValidationPluginWarnings
+        ]),
         ref: String | nil,
         total_plugin_count: Integer,
         type: Symbol,
@@ -131,8 +135,12 @@ class Anthropic::Test::Resources::Beta::Organization::PluginMarketplacesTest < A
         commit_sha: String | nil,
         manifest_error: String | nil,
         manifest_error_code: String | nil,
-        plugin_errors: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Organization::BetaPluginMarketplaceValidationPluginErrorObject]),
-        plugin_warnings: ^(Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Organization::BetaPluginMarketplaceValidationPluginWarnings]),
+        plugin_errors: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::Organization::BetaPluginMarketplaceValidationPluginErrorObject
+        ]),
+        plugin_warnings: ^(Anthropic::Internal::Type::ArrayOf[
+          Anthropic::Beta::Organization::BetaPluginMarketplaceValidationPluginWarnings
+        ]),
         ref: String | nil,
         total_plugin_count: Integer,
         type: Symbol,

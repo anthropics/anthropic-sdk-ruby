@@ -25,13 +25,14 @@ module Anthropic
             required :user_id, String
 
             # @!method initialize(email_address:, user_id:, type: :user_actor)
-            #   A signed-in user.
+            #   A user: the signed-in user who sent the message, the user that the sending API
+            #   key is linked to, or the creator of a key in a Claude Code Workspace.
             #
             #   Some parameter documentations has been truncated, see
             #   {Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewUserActor} for
             #   more details.
             #
-            #   @param email_address [String, nil] The user's email address. Set only for a current member of an organization that
+            #   @param email_address [String, nil] The user's email address.
             #
             #   @param user_id [String] The ID of the user (`user_...`).
             #

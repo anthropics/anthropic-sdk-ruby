@@ -28,11 +28,9 @@ module Anthropic
           #   The caller that created the agent. The same on every version. Null when no
           #   creator was recorded.
           #
-          #   @return [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, nil]
+          #   @return [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsIAMUserActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRootUserActor, nil]
           required :created_by,
-                   union: -> {
-                     Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity
-                   },
+                   union: -> { Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity },
                    nil?: true
 
           # @!attribute description
@@ -46,7 +44,11 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServer>]
           required :mcp_servers,
-                   -> { Anthropic::Internal::Type::ArrayOf[Anthropic::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServer] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       Anthropic::Beta::Bedrock::BetaManagedAgentsAWSAgentCoreGatewayMCPServer
+                     ]
+                   }
 
           # @!attribute metadata
           #   Arbitrary key-value metadata.
@@ -86,7 +88,11 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxPathSkill, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountSkill>]
           required :skills,
-                   -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::BetaManagedAgentsSandboxSkill] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       union: Anthropic::Beta::Bedrock::BetaManagedAgentsSandboxSkill
+                     ]
+                   }
 
           # @!attribute system_
           #   System prompt. Null until set.
@@ -99,7 +105,11 @@ module Anthropic
           #
           #   @return [Array<Anthropic::Models::Beta::BetaManagedAgentsAgentToolset20260401, Anthropic::Models::Beta::BetaManagedAgentsMCPToolset, Anthropic::Models::Beta::BetaManagedAgentsCustomTool, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsMemoryToolset20261030>]
           required :tools,
-                   -> { Anthropic::Internal::Type::ArrayOf[union: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockAgentTool] }
+                   -> {
+                     Anthropic::Internal::Type::ArrayOf[
+                       union: Anthropic::Beta::Bedrock::BetaManagedAgentsBedrockAgentTool
+                     ]
+                   }
 
           # @!attribute type
           #
@@ -122,12 +132,11 @@ module Anthropic
           # @!attribute execution_identity
           #   The IAM role that a session of this agent can take when its create-session
           #   request names no role (see the text of `execution_identity` on create session),
-          #   as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. It is set when
-          #   the agent is created and never changes, so every version returns the same value.
-          #   A different role needs a new agent. This field does not limit the roles of the
-          #   agent's sessions: a create-session request can name another role. It is not the
-          #   execution role of the session's sandbox. This field is null only for an agent
-          #   that was stored with no role, which no request can create.
+          #   as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field does
+          #   not limit the roles of the agent's sessions: a create-session request can name
+          #   another role. It is not the execution role of the session's sandbox. This field
+          #   is null only for an agent that was stored with no role, which no request can
+          #   create.
           #
           #   @return [Anthropic::Models::Beta::BetaManagedAgentsAWSRoleExecutionIdentity, nil]
           optional :execution_identity,
@@ -147,7 +156,7 @@ module Anthropic
           #
           #   @param created_at [Time] When version 1 was created. The same on every version.
           #
-          #   @param created_by [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, nil] The caller that created the agent. The same on every version. Null when no creat
+          #   @param created_by [Anthropic::Models::Beta::Bedrock::BetaManagedAgentsPersonActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRoleActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsIAMUserActor, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsRootUserActor, nil] The caller that created the agent. The same on every version.
           #
           #   @param description [String, nil] Description of what the agent does. Null until set.
           #
@@ -161,7 +170,7 @@ module Anthropic
           #
           #   @param name [String] Human-readable name of the agent.
           #
-          #   @param resource_arn [String, nil] ARN of the agent itself, not of an IAM role. It never changes. Null for an agent
+          #   @param resource_arn [String, nil] ARN of the agent itself, not of an IAM role. It never changes.
           #
           #   @param skills [Array<Anthropic::Models::Beta::Bedrock::BetaManagedAgentsSandboxPathSkill, Anthropic::Models::Beta::Bedrock::BetaManagedAgentsS3MountSkill>] Folders of skills available to the agent.
           #
@@ -171,9 +180,9 @@ module Anthropic
           #
           #   @param updated_at [Time] When this version was written.
           #
-          #   @param version [Integer] The agent's current version. Starts at 1 and increments when an update changes t
+          #   @param version [Integer] The agent's current version.
           #
-          #   @param execution_identity [Anthropic::Models::Beta::BetaManagedAgentsAWSRoleExecutionIdentity, nil] The IAM role that a session of this agent can take when its create-session reque
+          #   @param execution_identity [Anthropic::Models::Beta::BetaManagedAgentsAWSRoleExecutionIdentity, nil] The IAM role that a session of this agent can take when its create-session…
           #
           #   @param type [Symbol, :agent]
         end

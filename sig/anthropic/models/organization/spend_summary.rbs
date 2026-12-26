@@ -5,6 +5,7 @@ module Anthropic
         {
           actor: Anthropic::Models::Organization::SpendSummary::actor,
           amount: String?,
+          auto_raise: Anthropic::Organization::SpendLimitAutoRaise?,
           currency: String,
           period: Anthropic::Models::Organization::spend_limit_period,
           period_to_date_spend: String,
@@ -17,6 +18,8 @@ module Anthropic
         attr_accessor actor: Anthropic::Models::Organization::SpendSummary::actor
 
         attr_accessor amount: String?
+
+        attr_accessor auto_raise: Anthropic::Organization::SpendLimitAutoRaise?
 
         attr_accessor currency: String
 
@@ -33,6 +36,7 @@ module Anthropic
         def initialize: (
           actor: Anthropic::Models::Organization::SpendSummary::actor,
           amount: String?,
+          auto_raise: Anthropic::Organization::SpendLimitAutoRaise?,
           currency: String,
           period: Anthropic::Models::Organization::spend_limit_period,
           period_to_date_spend: String,
@@ -44,6 +48,7 @@ module Anthropic
         def to_hash: -> {
           actor: Anthropic::Models::Organization::SpendSummary::actor,
           amount: String?,
+          auto_raise: Anthropic::Organization::SpendLimitAutoRaise?,
           currency: String,
           period: Anthropic::Models::Organization::spend_limit_period,
           period_to_date_spend: String,

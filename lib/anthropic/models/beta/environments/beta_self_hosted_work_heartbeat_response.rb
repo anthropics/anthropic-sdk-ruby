@@ -23,7 +23,8 @@ module Anthropic
           #   Current state of the work item (active/stopping/stopped)
           #
           #   @return [Symbol, Anthropic::Models::Beta::Environments::BetaSelfHostedWorkHeartbeatResponse::State]
-          required :state, enum: -> { Anthropic::Beta::Environments::BetaSelfHostedWorkHeartbeatResponse::State }
+          required :state,
+                   enum: -> { Anthropic::Beta::Environments::BetaSelfHostedWorkHeartbeatResponse::State }
 
           # @!attribute ttl_seconds
           #   Effective TTL applied to the lease
@@ -44,7 +45,7 @@ module Anthropic
           #   {Anthropic::Models::Beta::Environments::BetaSelfHostedWorkHeartbeatResponse} for
           #   more details.
           #
-          #   @param last_heartbeat [String] RFC 3339 timestamp of the most recent heartbeat recorded for this work item, or
+          #   @param last_heartbeat [String] RFC 3339 timestamp of the most recent heartbeat recorded for this work item, or…
           #
           #   @param lease_extended [Boolean] Whether the heartbeat succeeded in extending the lease
           #

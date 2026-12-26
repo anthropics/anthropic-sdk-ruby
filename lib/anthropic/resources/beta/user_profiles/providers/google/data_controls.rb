@@ -16,11 +16,11 @@ module Anthropic
               #
               # @overload retrieve(user_profile_id, betas: nil, workspace_id: nil, request_options: {})
               #
-              # @param user_profile_id [String] The ID of the user profile whose Google-managed data controls to retrieve (
+              # @param user_profile_id [String] The ID of the user profile whose Google-managed data controls to retrieve…
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send…
               #
-              # @param workspace_id [String] Optional header to select the Workspace for this request. The value is a Workspa
+              # @param workspace_id [String] Optional header to select the Workspace for this request.
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #
@@ -29,7 +29,10 @@ module Anthropic
               # @see Anthropic::Models::Beta::UserProfiles::Providers::Google::DataControlRetrieveParams
               def retrieve(user_profile_id, params = {})
                 parsed, options =
-                  Anthropic::Beta::UserProfiles::Providers::Google::DataControlRetrieveParams.dump_request(params)
+                  Anthropic::Beta::UserProfiles::Providers::Google::DataControlRetrieveParams.dump_request(
+                    params,
+                    :user_profile_id
+                  )
                 @client.request(
                   qualifiers: {beta: "true"},
                   span_name: Anthropic::Internal::Tracing::SpanName::USER_PROFILES_PROVIDERS_GOOGLE_DATA_CONTROLS_RETRIEVE,
@@ -38,12 +41,13 @@ module Anthropic
                   method: :get,
                   path: ["v1/user_profiles/%1$s/providers/google/data_controls", user_profile_id],
                   headers: parsed.transform_keys(
-                    betas: "anthropic-beta",
-                    workspace_id: "anthropic-workspace-id"
+                    betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"
                   ),
                   model: Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedDataControls,
                   options: {
-                    extra_headers: {"anthropic-beta" => "user-profiles-2026-09-04,google-managed-data-controls-2026-09-01"},
+                    extra_headers: {
+                      "anthropic-beta" => "user-profiles-2026-09-04,google-managed-data-controls-2026-09-01"
+                    },
                     **options
                   }
                 )
@@ -58,15 +62,15 @@ module Anthropic
               #
               # @overload update(user_profile_id, cmek: nil, storage: nil, betas: nil, workspace_id: nil, request_options: {})
               #
-              # @param user_profile_id [String] Path param: The ID of the user profile whose Google-managed data controls to upd
+              # @param user_profile_id [String] Path param: The ID of the user profile whose Google-managed data controls to…
               #
-              # @param cmek [Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKDisabledParams, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKEnabledParams] Body param: The customer-managed encryption key control. Leave it out to keep th
+              # @param cmek [Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKDisabledParams, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedCMEKEnabledParams] Body param: The customer-managed encryption key control.
               #
-              # @param storage [Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageDisabledParams, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageEnabledParams] Body param: The customer-owned storage control. Leave it out to keep the control
+              # @param storage [Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageDisabledParams, Anthropic::Models::Beta::UserProfiles::Providers::Google::BetaGoogleManagedStorageEnabledParams] Body param: The customer-owned storage control.
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
               #
-              # @param workspace_id [String] Header param: Optional header to select the Workspace for this request. The valu
+              # @param workspace_id [String] Header param: Optional header to select the Workspace for this request.
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #
@@ -75,7 +79,10 @@ module Anthropic
               # @see Anthropic::Models::Beta::UserProfiles::Providers::Google::DataControlUpdateParams
               def update(user_profile_id, params = {})
                 parsed, options =
-                  Anthropic::Beta::UserProfiles::Providers::Google::DataControlUpdateParams.dump_request(params)
+                  Anthropic::Beta::UserProfiles::Providers::Google::DataControlUpdateParams.dump_request(
+                    params,
+                    :user_profile_id
+                  )
                 header_params = {betas: "anthropic-beta", workspace_id: "anthropic-workspace-id"}
                 @client.request(
                   qualifiers: {beta: "true"},
@@ -88,7 +95,9 @@ module Anthropic
                   body: parsed.except(*header_params.keys),
                   model: Anthropic::Beta::UserProfiles::Providers::Google::BetaGoogleManagedDataControls,
                   options: {
-                    extra_headers: {"anthropic-beta" => "user-profiles-2026-09-04,google-managed-data-controls-2026-09-01"},
+                    extra_headers: {
+                      "anthropic-beta" => "user-profiles-2026-09-04,google-managed-data-controls-2026-09-01"
+                    },
                     **options
                   }
                 )

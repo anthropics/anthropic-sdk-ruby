@@ -12,6 +12,7 @@ module Anthropic
           mcp_servers: ::Array[Anthropic::Beta::BetaRequestMCPServerURLDefinition],
           output_config: Anthropic::Beta::BetaOutputConfig,
           output_format: Anthropic::Beta::BetaJSONOutputFormat?,
+          resumption: Anthropic::Models::Beta::beta_resumption_param?,
           speed: Anthropic::Models::Beta::MessageCountTokensParams::speed?,
           system_: Anthropic::Models::Beta::MessageCountTokensParams::system_,
           thinking: Anthropic::Models::Beta::beta_thinking_config_param,
@@ -52,6 +53,8 @@ module Anthropic
         ) -> Anthropic::Beta::BetaOutputConfig
 
         attr_accessor output_format: Anthropic::Beta::BetaJSONOutputFormat?
+
+        attr_accessor resumption: Anthropic::Models::Beta::beta_resumption_param?
 
         attr_accessor speed: Anthropic::Models::Beta::MessageCountTokensParams::speed?
 
@@ -103,6 +106,7 @@ module Anthropic
           ?mcp_servers: ::Array[Anthropic::Beta::BetaRequestMCPServerURLDefinition],
           ?output_config: Anthropic::Beta::BetaOutputConfig,
           ?output_format: Anthropic::Beta::BetaJSONOutputFormat?,
+          ?resumption: Anthropic::Models::Beta::beta_resumption_param?,
           ?speed: Anthropic::Models::Beta::MessageCountTokensParams::speed?,
           ?system_: Anthropic::Models::Beta::MessageCountTokensParams::system_,
           ?thinking: Anthropic::Models::Beta::beta_thinking_config_param,
@@ -124,6 +128,7 @@ module Anthropic
           mcp_servers: ::Array[Anthropic::Beta::BetaRequestMCPServerURLDefinition],
           output_config: Anthropic::Beta::BetaOutputConfig,
           output_format: Anthropic::Beta::BetaJSONOutputFormat?,
+          resumption: Anthropic::Models::Beta::beta_resumption_param?,
           speed: Anthropic::Models::Beta::MessageCountTokensParams::speed?,
           system_: Anthropic::Models::Beta::MessageCountTokensParams::system_,
           thinking: Anthropic::Models::Beta::beta_thinking_config_param,
@@ -185,6 +190,7 @@ module Anthropic
           | Anthropic::Beta::BetaToolSearchToolBm25_20251119
           | Anthropic::Beta::BetaToolSearchToolRegex20251119
           | Anthropic::Beta::BetaMCPToolset
+          | Anthropic::Beta::BetaWaitTool20261101
 
         module Tool
           extend Anthropic::Internal::Type::Union

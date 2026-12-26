@@ -77,12 +77,20 @@ module Anthropic
         #   @return [String, nil]
         required :recommended_model, String, nil?: true
 
+        # @!attribute resumption
+        #   Whether another model can take over the turn with a token. `null` when the
+        #   request does not enable `resumption`. When it is set, `fallback_credit_token`
+        #   and `fallback_has_prefill_claim` are `null`.
+        #
+        #   @return [Anthropic::Models::Beta::BetaResumptionAvailableOnOtherModel, Anthropic::Models::Beta::BetaResumptionUnavailable, nil]
+        required :resumption, union: -> { Anthropic::Beta::BetaRefusalStopDetailsResumption }, nil?: true
+
         # @!attribute type
         #
         #   @return [Symbol, :refusal]
         required :type, const: :refusal
 
-        # @!method initialize(category:, explanation:, fallback_credit_token:, fallback_has_prefill_claim:, recommended_model:, type: :refusal)
+        # @!method initialize(category:, explanation:, fallback_credit_token:, fallback_has_prefill_claim:, recommended_model:, resumption:, type: :refusal)
         #   Structured information about a refusal.
         #
         #   Some parameter documentations has been truncated, see
@@ -92,11 +100,13 @@ module Anthropic
         #
         #   @param explanation [String, nil] Human-readable explanation of the refusal.
         #
-        #   @param fallback_credit_token [String, nil] Opaque code that refunds the cache-miss cost when retrying this refused
+        #   @param fallback_credit_token [String, nil] Opaque code that refunds the cache-miss cost when retrying this refused request…
         #
-        #   @param fallback_has_prefill_claim [Boolean, nil] Whether the accompanying `fallback_credit_token` may be redeemed with the
+        #   @param fallback_has_prefill_claim [Boolean, nil] Whether the accompanying `fallback_credit_token` may be redeemed with the…
         #
-        #   @param recommended_model [String, nil] The server's suggested retry target for this refusal. Populated when a fallback
+        #   @param recommended_model [String, nil] The server's suggested retry target for this refusal.
+        #
+        #   @param resumption [Anthropic::Models::Beta::BetaResumptionAvailableOnOtherModel, Anthropic::Models::Beta::BetaResumptionUnavailable, nil] Whether another model can take over the turn with a token.
         #
         #   @param type [Symbol, :refusal]
 
@@ -114,7 +124,7 @@ module Anthropic
           # The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.
           BIO = :bio
 
-          # The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+          # The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
           FRONTIER_LLM = :frontier_llm
 
           # The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking).
@@ -122,6 +132,9 @@ module Anthropic
 
           # The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
           GENERAL_HARMS = :general_harms
+
+          # The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
+          CRYPTANALYSIS = :cryptanalysis
 
           # @!method self.values
           #   @return [Array<Symbol>]

@@ -77,17 +77,17 @@ module Anthropic
             #
             #   @param memory_store_id [String] The ID of the memory store to list memories from (`memstore_...`).
             #
-            #   @param depth [Integer] How far below `path_prefix` to list. Defaults to `0`, which lists every memory b
+            #   @param depth [Integer] How far below `path_prefix` to list.
             #
             #   @param limit [Integer] The maximum number of items to return per page, from 1 to 100. Defaults to 20.
             #
-            #   @param page [String] The `next_page` value from a previous response, to get the next page. Omit it to
+            #   @param page [String] The `next_page` value from a previous response, to get the next page.
             #
-            #   @param path_prefix [String] Return only memories whose path starts with this prefix, such as `/notes/`. This
+            #   @param path_prefix [String] Return only memories whose path starts with this prefix, such as `/notes/`.
             #
-            #   @param view [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryView] Whether each memory in the response includes `content`. Defaults to `basic`, whi
+            #   @param view [Symbol, Anthropic::Models::Beta::MemoryStores::BetaManagedAgentsMemoryView] Whether each memory in the response includes `content`.
             #
-            #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this
+            #   @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] This endpoint is in beta: requests must send `managed-agents-2026-04-01` in…
             #
             #   @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}]
           end

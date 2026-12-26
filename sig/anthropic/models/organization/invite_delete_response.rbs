@@ -1,16 +1,23 @@
 module Anthropic
   module Models
     module Organization
-      type invite_delete_response = { id: String, type: :invite_deleted }
+      type invite_delete_response =
+        { id: String, invite_id: String, type: :invite_deleted }
 
       class InviteDeleteResponse < Anthropic::Internal::Type::BaseModel
         attr_accessor id: String
 
+        attr_accessor invite_id: String
+
         attr_accessor type: :invite_deleted
 
-        def initialize: (id: String, ?type: :invite_deleted) -> void
+        def initialize: (
+          id: String,
+          invite_id: String,
+          ?type: :invite_deleted
+        ) -> void
 
-        def to_hash: -> { id: String, type: :invite_deleted }
+        def to_hash: -> { id: String, invite_id: String, type: :invite_deleted }
       end
     end
   end

@@ -9,14 +9,18 @@ module Anthropic
           #
           # **Accepted credentials:** an Admin API key with the `read:plugins` or
           # `read:org_audit` scope, or a Compliance Access Key with the
-          # `read:compliance_org_data` scope.
+          # `read:compliance_org_data` scope. That scope is accepted only while the
+          # Compliance API is enabled.
           #
-          # Every request must include the beta header
-          # `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`,
-          # exactly as if the endpoint did not exist. The Plugins API is in beta and is
-          # available to Claude Enterprise organizations only. It is not available to Claude
-          # Platform (Claude Console) organizations, or to organizations with HIPAA
-          # readiness enabled.
+          # **Rate limit:** 300 requests per minute for the organization the key was created
+          # in (the parent organization, if the key has no organization of its own), shared
+          # by all Plugins API `GET` and validation requests.
+          #
+          # The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
+          # A request without it must send `anthropic-version`. The Plugins API is available
+          # to Claude Enterprise organizations only. It is not available to Claude Platform
+          # (Claude Console) organizations, or to organizations with HIPAA readiness
+          # enabled.
           #
           # Some parameter documentations has been truncated, see
           # {Anthropic::Models::Beta::Organization::PluginMarketplaceRetrieveParams} for
@@ -26,9 +30,9 @@ module Anthropic
           #
           # @param marketplace_id [String] Path param: ID of the plugin marketplace (prefixed `marketplace_`).
           #
-          # @param organization_id [String, nil] Query param: For a `read:org_audit` or `read:compliance_org_data` key created fo
+          # @param organization_id [String, nil] Query param: For a `read:org_audit` or `read:compliance_org_data` key created…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -37,7 +41,11 @@ module Anthropic
           # @see Anthropic::Models::Beta::Organization::PluginMarketplaceRetrieveParams
           def retrieve(marketplace_id, params = {})
             query_params = [:organization_id]
-            parsed, options = Anthropic::Beta::Organization::PluginMarketplaceRetrieveParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::PluginMarketplaceRetrieveParams.dump_request(
+                params,
+                :marketplace_id
+              )
             query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
             @client.request(
               qualifiers: {beta: "true"},
@@ -50,7 +58,7 @@ module Anthropic
               query: query,
               headers: parsed.except(*query_params).transform_keys(betas: "anthropic-beta"),
               model: Anthropic::Beta::Organization::BetaPluginMarketplace,
-              options: {extra_headers: {"anthropic-beta" => "ce-plugins-2026-09-01"}, **options}
+              options: options
             )
           end
 
@@ -63,12 +71,14 @@ module Anthropic
           #
           # **Accepted credentials:** an Admin API key with the `write:plugins` scope.
           #
-          # Every request must include the beta header
-          # `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`,
-          # exactly as if the endpoint did not exist. The Plugins API is in beta and is
-          # available to Claude Enterprise organizations only. It is not available to Claude
-          # Platform (Claude Console) organizations, or to organizations with HIPAA
-          # readiness enabled.
+          # **Rate limit:** 60 requests per minute per organization, shared by all Plugins
+          # API requests that create, change, or delete something.
+          #
+          # The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
+          # A request without it must send `anthropic-version`. The Plugins API is available
+          # to Claude Enterprise organizations only. It is not available to Claude Platform
+          # (Claude Console) organizations, or to organizations with HIPAA readiness
+          # enabled.
           #
           # Some parameter documentations has been truncated, see
           # {Anthropic::Models::Beta::Organization::PluginMarketplaceUpdateParams} for more
@@ -78,9 +88,9 @@ module Anthropic
           #
           # @param marketplace_id [String] Path param: ID of the plugin marketplace (prefixed `marketplace_`).
           #
-          # @param default_installation_preference [Symbol, Anthropic::Models::Beta::Organization::PluginMarketplaceUpdateParams::DefaultInstallationPreference] Body param: The organization-wide installation setting every Plugin in the marke
+          # @param default_installation_preference [Symbol, Anthropic::Models::Beta::Organization::BetaPluginInstallationPreference] Body param: The organization-wide installation setting every Plugin in the…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -90,7 +100,11 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::PluginMarketplaceUpdateParams
           def update(marketplace_id, params)
-            parsed, options = Anthropic::Beta::Organization::PluginMarketplaceUpdateParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::PluginMarketplaceUpdateParams.dump_request(
+                params,
+                :marketplace_id
+              )
             header_params = {betas: "anthropic-beta"}
             @client.request(
               qualifiers: {beta: "true"},
@@ -102,7 +116,7 @@ module Anthropic
               headers: parsed.slice(*header_params.keys).transform_keys(header_params),
               body: parsed.except(*header_params.keys),
               model: Anthropic::Beta::Organization::BetaPluginMarketplace,
-              options: {extra_headers: {"anthropic-beta" => "ce-plugins-2026-09-01"}, **options}
+              options: options
             )
           end
 
@@ -117,14 +131,18 @@ module Anthropic
           #
           # **Accepted credentials:** an Admin API key with the `read:plugins` or
           # `read:org_audit` scope, or a Compliance Access Key with the
-          # `read:compliance_org_data` scope.
+          # `read:compliance_org_data` scope. That scope is accepted only while the
+          # Compliance API is enabled.
           #
-          # Every request must include the beta header
-          # `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`,
-          # exactly as if the endpoint did not exist. The Plugins API is in beta and is
-          # available to Claude Enterprise organizations only. It is not available to Claude
-          # Platform (Claude Console) organizations, or to organizations with HIPAA
-          # readiness enabled.
+          # **Rate limit:** 300 requests per minute for the organization the key was created
+          # in (the parent organization, if the key has no organization of its own), shared
+          # by all Plugins API `GET` and validation requests.
+          #
+          # The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
+          # A request without it must send `anthropic-version`. The Plugins API is available
+          # to Claude Enterprise organizations only. It is not available to Claude Platform
+          # (Claude Console) organizations, or to organizations with HIPAA readiness
+          # enabled.
           #
           # Some parameter documentations has been truncated, see
           # {Anthropic::Models::Beta::Organization::PluginMarketplaceListParams} for more
@@ -134,15 +152,15 @@ module Anthropic
           #
           # @param limit [Integer] Query param: Number of items to return per page.
           #
-          # @param organization_id [String, nil] Query param: For a `read:org_audit` or `read:compliance_org_data` key created fo
+          # @param organization_id [String, nil] Query param: For a `read:org_audit` or `read:compliance_org_data` key created…
           #
-          # @param owner_type [Symbol, Anthropic::Models::Beta::Organization::PluginMarketplaceListParams::OwnerType, nil] Query param: `organization` for the organization's plugin marketplaces, `user` f
+          # @param owner_type [Symbol, Anthropic::Models::Beta::Organization::BetaPluginOwnerType, nil] Query param: `organization` for the organization's plugin marketplaces, `user`…
           #
           # @param page [String, nil] Query param: Optionally set to the `next_page` token from the previous response.
           #
-          # @param source [Symbol, Anthropic::Models::Beta::Organization::PluginMarketplaceListParams::Source, nil] Query param: Only plugin marketplaces with this `source`: `manual` for those who
+          # @param source [Symbol, Anthropic::Models::Beta::Organization::BetaPluginMarketplaceSource, nil] Query param: Only plugin marketplaces with this `source`: `manual` for those…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -164,7 +182,7 @@ module Anthropic
               headers: parsed.except(*query_params).transform_keys(betas: "anthropic-beta"),
               page: Anthropic::Internal::PageCursor,
               model: Anthropic::Beta::Organization::BetaPluginMarketplace,
-              options: {extra_headers: {"anthropic-beta" => "ce-plugins-2026-09-01"}, **options}
+              options: options
             )
           end
 
@@ -175,13 +193,12 @@ module Anthropic
           # Repository.
           #
           # The report says whether `marketplace.json` is well-formed, which plugins a
-          # synchronization would skip and why, and which plugins would synchronize only in
-          # part, with some files left out. An archive that cannot be read as a marketplace
-          # is reported, not refused: the response is a report with `valid: false`. Plugin
-          # sources outside the marketplace are fetched anonymously from GitHub, so a
-          # private one is reported as not found or as needing a GitHub sign-in; a source on
-          # any other host is not fetched here, and the report notes that it will be checked
-          # when the marketplace actually synchronizes.
+          # synchronization would skip and why, and which plugins have warnings. An archive
+          # that cannot be read as a marketplace is reported, not refused: the response is a
+          # report with `valid: false`. Plugin sources outside the marketplace are fetched
+          # anonymously from GitHub, so a private one is reported as not found or as needing
+          # a GitHub sign-in; a source on any other host is not fetched here, and the report
+          # notes that it will be checked when the marketplace actually synchronizes.
           #
           # Nothing is recorded on the Compliance API activity feed.
           #
@@ -193,12 +210,15 @@ module Anthropic
           # `write:plugins` scope; `read:org_audit` and `read:compliance_org_data` do not
           # grant it.
           #
-          # Every request must include the beta header
-          # `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`,
-          # exactly as if the endpoint did not exist. The Plugins API is in beta and is
-          # available to Claude Enterprise organizations only. It is not available to Claude
-          # Platform (Claude Console) organizations, or to organizations with HIPAA
-          # readiness enabled.
+          # **Rate limit:** 10 requests per minute per organization, shared by both
+          # validation endpoints. Each request also counts toward the 300 per minute that
+          # Plugins API `GET` requests share.
+          #
+          # The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
+          # A request without it must send `anthropic-version`. The Plugins API is available
+          # to Claude Enterprise organizations only. It is not available to Claude Platform
+          # (Claude Console) organizations, or to organizations with HIPAA readiness
+          # enabled.
           #
           # Some parameter documentations has been truncated, see
           # {Anthropic::Models::Beta::Organization::PluginMarketplaceValidateArchiveParams}
@@ -206,13 +226,13 @@ module Anthropic
           #
           # @overload validate_archive(archive:, betas: nil, request_options: {})
           #
-          # @param archive [Pathname, StringIO, IO, String, Anthropic::FilePart] Body param: A .zip of the marketplace directory (its contents at the root, or wr
+          # @param archive [Pathname, StringIO, IO, String, Anthropic::FilePart] Body param: A .zip of the marketplace directory (its contents at the root, or…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
-          # @raise [Anthropic::Models::BetaUnsupportedCharsetError]
+          # @raise [Anthropic::Models::UnsupportedCharsetError]
           # @raise [Anthropic::Models::SandboxEgressRestrictedError]
           #
           # @return [Anthropic::Models::Beta::Organization::BetaPluginMarketplaceValidationReport]
@@ -231,12 +251,10 @@ module Anthropic
               headers: {
                 "content-type" => "multipart/form-data",
                 **parsed.slice(*header_params.keys)
-              }.transform_keys(
-                header_params
-              ),
+              }.transform_keys(header_params),
               body: parsed.except(*header_params.keys),
               model: Anthropic::Beta::Organization::BetaPluginMarketplaceValidationReport,
-              options: {extra_headers: {"anthropic-beta" => "ce-plugins-2026-09-01"}, **options}
+              options: options
             )
           end
 
@@ -247,13 +265,13 @@ module Anthropic
           # Marketplace Archive.
           #
           # The report says whether `marketplace.json` is well-formed, which plugins a
-          # synchronization would skip and why, and which plugins would synchronize only in
-          # part, with some files left out. A repository that is missing, private, or has no
-          # such branch or commit is reported, not refused: the response is a report with
-          # `valid: false`. Plugin sources outside the marketplace are fetched anonymously
-          # from GitHub, so a private one is reported as not found or as needing a GitHub
-          # sign-in; a source on any other host is not fetched here, and the report notes
-          # that it will be checked when the marketplace actually synchronizes.
+          # synchronization would skip and why, and which plugins have warnings. A
+          # repository that is missing, private, or has no such branch or commit is
+          # reported, not refused: the response is a report with `valid: false`. Plugin
+          # sources outside the marketplace are fetched anonymously from GitHub, so a
+          # private one is reported as not found or as needing a GitHub sign-in; a source on
+          # any other host is not fetched here, and the report notes that it will be checked
+          # when the marketplace actually synchronizes.
           #
           # Nothing is recorded on the Compliance API activity feed.
           #
@@ -265,12 +283,15 @@ module Anthropic
           # `write:plugins` scope; `read:org_audit` and `read:compliance_org_data` do not
           # grant it.
           #
-          # Every request must include the beta header
-          # `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`,
-          # exactly as if the endpoint did not exist. The Plugins API is in beta and is
-          # available to Claude Enterprise organizations only. It is not available to Claude
-          # Platform (Claude Console) organizations, or to organizations with HIPAA
-          # readiness enabled.
+          # **Rate limit:** 10 requests per minute per organization, shared by both
+          # validation endpoints. Each request also counts toward the 300 per minute that
+          # Plugins API `GET` requests share.
+          #
+          # The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
+          # A request without it must send `anthropic-version`. The Plugins API is available
+          # to Claude Enterprise organizations only. It is not available to Claude Platform
+          # (Claude Console) organizations, or to organizations with HIPAA readiness
+          # enabled.
           #
           # Some parameter documentations has been truncated, see
           # {Anthropic::Models::Beta::Organization::PluginMarketplaceValidateRepositoryParams}
@@ -278,11 +299,11 @@ module Anthropic
           #
           # @overload validate_repository(repository_url:, ref: nil, betas: nil, request_options: {})
           #
-          # @param repository_url [String] Body param: The `https://` URL of a public repository on github.com that holds t
+          # @param repository_url [String] Body param: The `https://` URL of a public repository on github.com that holds…
           #
-          # @param ref [String, nil] Body param: The branch to validate the tip of, or the full 40-character SHA of t
+          # @param ref [String, nil] Body param: The branch to validate the tip of, or the full 40-character SHA of…
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -304,7 +325,7 @@ module Anthropic
               headers: parsed.slice(*header_params.keys).transform_keys(header_params),
               body: parsed.except(*header_params.keys),
               model: Anthropic::Beta::Organization::BetaPluginMarketplaceValidationReport,
-              options: {extra_headers: {"anthropic-beta" => "ce-plugins-2026-09-01"}, **options}
+              options: options
             )
           end
 

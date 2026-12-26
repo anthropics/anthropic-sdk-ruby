@@ -31,13 +31,13 @@ module Anthropic
             #
             # @param issuer_url [String] Body param: The `iss` claim value to match against.
             #
-            # @param name [String] Body param: Slug identifier (lowercase, digits, hyphens). Unique within the orga
+            # @param name [String] Body param: Slug identifier (lowercase, digits, hyphens).
             #
-            # @param check_jti [Boolean, nil] Body param: Whether the jwt-bearer exchange enforces JTI single-use (replay prot
+            # @param check_jti [Boolean, nil] Body param: Whether the jwt-bearer exchange enforces JTI single-use (replay…
             #
             # @param jwks [Anthropic::Models::Beta::Organization::Federation::BetaJWKSDiscovery, Anthropic::Models::Beta::Organization::Federation::BetaJWKSExplicitURL, Anthropic::Models::Beta::Organization::Federation::BetaJWKSInline] Body param: How signing keys are obtained. Defaults to OIDC discovery.
             #
-            # @param max_jwt_lifetime_seconds [Integer, nil] Body param: Maximum allowed iat→exp spread for assertions from this issuer (1-17
+            # @param max_jwt_lifetime_seconds [Integer, nil] Body param: Maximum allowed iat→exp spread for assertions from this issuer…
             #
             # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
             #
@@ -49,7 +49,8 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Organization::Federation::IssuerCreateParams
             def create(params)
-              parsed, options = Anthropic::Beta::Organization::Federation::IssuerCreateParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::Federation::IssuerCreateParams.dump_request(params)
               header_params = {betas: "anthropic-beta"}
               @client.request(
                 qualifiers: {beta: "true"},
@@ -84,7 +85,11 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Organization::Federation::IssuerRetrieveParams
             def retrieve(federation_issuer_id, params = {})
-              parsed, options = Anthropic::Beta::Organization::Federation::IssuerRetrieveParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::Federation::IssuerRetrieveParams.dump_request(
+                  params,
+                  :federation_issuer_id
+                )
               @client.request(
                 qualifiers: {beta: "true"},
                 span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_FEDERATION_ISSUERS_RETRIEVE,
@@ -119,17 +124,17 @@ module Anthropic
             #
             # @param federation_issuer_id [String] Path param: ID of the federation issuer to update.
             #
-            # @param check_jti [Boolean, nil] Body param: Whether the jwt-bearer exchange enforces JTI single-use (replay prot
+            # @param check_jti [Boolean, nil] Body param: Whether the jwt-bearer exchange enforces JTI single-use (replay…
             #
-            # @param issuer_url [String, nil] Body param: Replaces the `iss` claim value to match against. For discovery-mode
+            # @param issuer_url [String, nil] Body param: Replaces the `iss` claim value to match against.
             #
             # @param jwks [Anthropic::Models::Beta::Organization::Federation::BetaJWKSDiscovery, Anthropic::Models::Beta::Organization::Federation::BetaJWKSExplicitURL, Anthropic::Models::Beta::Organization::Federation::BetaJWKSInline, nil] Body param: Replaces the entire JWKS configuration.
             #
-            # @param jwks_polling_disabled [Boolean, nil] Body param: Only `false` is accepted, to re-enable polling after the system paus
+            # @param jwks_polling_disabled [Boolean, nil] Body param: Only `false` is accepted, to re-enable polling after the system…
             #
-            # @param max_jwt_lifetime_seconds [Integer, nil] Body param: Maximum allowed iat→exp spread for assertions from this issuer (1-17
+            # @param max_jwt_lifetime_seconds [Integer, nil] Body param: Maximum allowed iat→exp spread for assertions from this issuer…
             #
-            # @param name [String, nil] Body param: Replaces the slug identifier (lowercase, digits, hyphens). Unique wi
+            # @param name [String, nil] Body param: Replaces the slug identifier (lowercase, digits, hyphens).
             #
             # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional header to specify the beta version(s) you want to use.
             #
@@ -141,7 +146,11 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Organization::Federation::IssuerUpdateParams
             def update(federation_issuer_id, params = {})
-              parsed, options = Anthropic::Beta::Organization::Federation::IssuerUpdateParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::Federation::IssuerUpdateParams.dump_request(
+                  params,
+                  :federation_issuer_id
+                )
               header_params = {betas: "anthropic-beta"}
               @client.request(
                 qualifiers: {beta: "true"},
@@ -183,7 +192,8 @@ module Anthropic
             # @see Anthropic::Models::Beta::Organization::Federation::IssuerListParams
             def list(params = {})
               query_params = [:include_archived, :limit, :page]
-              parsed, options = Anthropic::Beta::Organization::Federation::IssuerListParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::Federation::IssuerListParams.dump_request(params)
               query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
               @client.request(
                 qualifiers: {beta: "true"},
@@ -226,7 +236,11 @@ module Anthropic
             #
             # @see Anthropic::Models::Beta::Organization::Federation::IssuerArchiveParams
             def archive(federation_issuer_id, params = {})
-              parsed, options = Anthropic::Beta::Organization::Federation::IssuerArchiveParams.dump_request(params)
+              parsed, options =
+                Anthropic::Beta::Organization::Federation::IssuerArchiveParams.dump_request(
+                  params,
+                  :federation_issuer_id
+                )
               @client.request(
                 qualifiers: {beta: "true"},
                 span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_FEDERATION_ISSUERS_ARCHIVE,

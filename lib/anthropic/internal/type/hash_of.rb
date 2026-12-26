@@ -61,9 +61,7 @@ module Anthropic
         #
         # @return [Boolean]
         def ==(other)
-          # rubocop:disable Layout/LineLength
           other.is_a?(Anthropic::Internal::Type::HashOf) && other.nilable? == nilable? && other.item_type == item_type
-          # rubocop:enable Layout/LineLength
         end
 
         # @api public
@@ -108,7 +106,7 @@ module Anthropic
                   exactness[:yes] += 1
                   nil
                 else
-                  Anthropic::Internal::Type::Converter.coerce(target, val, state: state)
+                  Internal::Type::Converter.coerce(target, val, state: state)
                 end
 
               exactness[:no] += 1 unless k.is_a?(Symbol)
@@ -129,7 +127,7 @@ module Anthropic
           target = item_type
           if value.is_a?(Hash)
             value.transform_values do
-              Anthropic::Internal::Type::Converter.dump(target, _1, state: state)
+              Internal::Type::Converter.dump(target, _1, state: state)
             end
           else
             super
@@ -168,7 +166,7 @@ module Anthropic
         #   @option spec [Boolean] :"nil?"
         def initialize(type_info, spec = {})
           @item_type_fn = Anthropic::Internal::Type::Converter.type_info(type_info || spec)
-          @meta = Anthropic::Internal::Type::Converter.meta_info(type_info, spec)
+          @meta = Internal::Type::Converter.meta_info(type_info, spec)
           @nilable = spec.fetch(:nil?, false)
         end
 
@@ -178,7 +176,7 @@ module Anthropic
         #
         # @return [String]
         def inspect(depth: 0)
-          items = Anthropic::Internal::Type::Converter.inspect(item_type, depth: depth.succ)
+          items = Internal::Type::Converter.inspect(item_type, depth: depth.succ)
 
           "#{self.class}[#{[items, nilable? ? 'nil' : nil].compact.join(' | ')}]"
         end

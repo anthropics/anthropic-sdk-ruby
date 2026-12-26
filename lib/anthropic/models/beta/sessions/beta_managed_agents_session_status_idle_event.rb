@@ -30,7 +30,9 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionEndTurn, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionRequiresAction, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionRetriesExhausted, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionBudgetReached, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionRefusal]
           required :stop_reason,
-                   union: -> { Anthropic::Beta::Sessions::BetaManagedAgentsSessionStatusIdleEvent::StopReason }
+                   union: -> {
+                     Anthropic::Beta::Sessions::BetaManagedAgentsSessionStatusIdleEvent::StopReason
+                   }
 
           # @!attribute type
           #
@@ -48,7 +50,7 @@ module Anthropic
           #
           #   @param processed_at [Time] Timestamp of status change.
           #
-          #   @param stop_details [Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionRefusalStopDetails, nil] Structured information about why the session stopped. `null` when there is nothi
+          #   @param stop_details [Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionRefusalStopDetails, nil] Structured information about why the session stopped.
           #
           #   @param stop_reason [Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionEndTurn, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionRequiresAction, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionRetriesExhausted, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionBudgetReached, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionRefusal]
           #
@@ -63,11 +65,12 @@ module Anthropic
             # The agent completed its turn naturally and is ready for the next user message.
             variant :end_turn, -> { Anthropic::Beta::Sessions::BetaManagedAgentsSessionEndTurn }
 
-            # The agent is idle waiting on one or more blocking user-input events (tool confirmation, custom tool result, etc.). Resolving all of them transitions the session back to running.
+            # The agent is idle waiting on one or more blocking user-input events (tool confirmation, custom tool result, etc.). Resolving all of them transitions the session back to running. If the session has `async_tools` enabled, it can also go back to running after some of them are resolved, after an accepted `user.message`, or with no input from the client.
             variant :requires_action, -> { Anthropic::Beta::Sessions::BetaManagedAgentsSessionRequiresAction }
 
             # The turn ended because repeated errors exhausted the retry budget or an error escalated to `retry_status: 'exhausted'`.
-            variant :retries_exhausted, -> { Anthropic::Beta::Sessions::BetaManagedAgentsSessionRetriesExhausted }
+            variant :retries_exhausted,
+                    -> { Anthropic::Beta::Sessions::BetaManagedAgentsSessionRetriesExhausted }
 
             # The agent stopped because the session's tracked list cost reached its budget, or because its usage includes a model with no list price (which the budget cannot measure). Raise the budget to continue — or, if raising is rejected because a model has no list price, remove the budget.
             variant :budget_reached, -> { Anthropic::Beta::Sessions::BetaManagedAgentsSessionBudgetReached }
@@ -102,7 +105,7 @@ module Anthropic
             #
             # @param args [Hash{Symbol=>Object}] Attributes for the chosen variant.
             #
-            #   @option args [Array<String>] :event_ids The ids of events the agent is blocked on. Resolving fewer than all re-emits
+            #   @option args [Array<String>] :event_ids The ids of events the agent is blocked on.
             #
             # @raise [ArgumentError]
             # @return [Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionEndTurn, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionRequiresAction, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionRetriesExhausted, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionBudgetReached, Anthropic::Models::Beta::Sessions::BetaManagedAgentsSessionRefusal]

@@ -6,6 +6,8 @@ module Anthropic
       Beta::BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError
 
     module Beta
+      # @deprecated BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError has been renamed
+      # to BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonErrorObject
       BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError =
         Anthropic::Models::Beta::BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonErrorObject
     end

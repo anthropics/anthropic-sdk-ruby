@@ -23,7 +23,7 @@ module Anthropic
               #
               # @param target [Anthropic::Models::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagSlackChannelBundleTargetCreate, Anthropic::Models::Beta::Organization::ClaudeTag::Bundles::BetaClaudeTagSlackWorkspaceBundleTargetCreate] Body param
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #
@@ -37,11 +37,15 @@ module Anthropic
               # @see Anthropic::Models::Beta::Organization::ClaudeTag::Bundles::TargetCreateParams
               def create(bundle_id, params)
                 parsed, options =
-                  Anthropic::Beta::Organization::ClaudeTag::Bundles::TargetCreateParams.dump_request(params)
+                  Anthropic::Beta::Organization::ClaudeTag::Bundles::TargetCreateParams.dump_request(
+                    params,
+                    :bundle_id
+                  )
                 @client.request(
                   qualifiers: {beta: "true"},
                   span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_CLAUDE_TAG_BUNDLES_TARGETS_CREATE,
                   span_attributes: {"anthropic.organization.claude_tag.bundle.id" => bundle_id},
+                  span_created_id: "anthropic.organization.claude_tag.bundle.target.id",
                   span_route: "/v1/organizations/claude_tag/bundles/{bundle_id}/targets",
                   method: :post,
                   path: ["v1/organizations/claude_tag/bundles/%1$s/targets", bundle_id],
@@ -64,11 +68,11 @@ module Anthropic
               #
               # @overload retrieve(target_id, bundle_id:, betas: nil, request_options: {})
               #
-              # @param target_id [String] Path param: The Bundle Target's identifier, starting with `btgt_`. Attach Bundle
+              # @param target_id [String] Path param: The Bundle Target's identifier, starting with `btgt_`.
               #
               # @param bundle_id [String] Path param: The Bundle's identifier, starting with `capp_`.
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #
@@ -82,7 +86,10 @@ module Anthropic
               # @see Anthropic::Models::Beta::Organization::ClaudeTag::Bundles::TargetRetrieveParams
               def retrieve(target_id, params)
                 parsed, options =
-                  Anthropic::Beta::Organization::ClaudeTag::Bundles::TargetRetrieveParams.dump_request(params)
+                  Anthropic::Beta::Organization::ClaudeTag::Bundles::TargetRetrieveParams.dump_request(
+                    params,
+                    :target_id
+                  )
                 bundle_id =
                   parsed.delete(:bundle_id) do
                     raise ArgumentError.new("missing required path argument #{_1}")
@@ -118,11 +125,11 @@ module Anthropic
               #
               # @param bundle_id [String] Path param: The Bundle's identifier, starting with `capp_`.
               #
-              # @param limit [Integer] Query param: Number of items to return per page, between 1 and 100. Defaults to
+              # @param limit [Integer] Query param: Number of items to return per page, between 1 and 100.
               #
               # @param page [String] Query param: Opaque cursor from a previous response's `next_page`.
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #
@@ -137,7 +144,10 @@ module Anthropic
               def list(bundle_id, params = {})
                 query_params = [:limit, :page]
                 parsed, options =
-                  Anthropic::Beta::Organization::ClaudeTag::Bundles::TargetListParams.dump_request(params)
+                  Anthropic::Beta::Organization::ClaudeTag::Bundles::TargetListParams.dump_request(
+                    params,
+                    :bundle_id
+                  )
                 query = Anthropic::Internal::Util.encode_query_params(parsed.slice(*query_params))
                 @client.request(
                   qualifiers: {beta: "true"},
@@ -167,11 +177,11 @@ module Anthropic
               #
               # @overload delete(target_id, bundle_id:, betas: nil, request_options: {})
               #
-              # @param target_id [String] Path param: The Bundle Target's identifier, starting with `btgt_`. Attach Bundle
+              # @param target_id [String] Path param: The Bundle Target's identifier, starting with `btgt_`.
               #
               # @param bundle_id [String] Path param: The Bundle's identifier, starting with `capp_`.
               #
-              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send
+              # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: This endpoint is in beta: requests must send…
               #
               # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
               #
@@ -185,7 +195,10 @@ module Anthropic
               # @see Anthropic::Models::Beta::Organization::ClaudeTag::Bundles::TargetDeleteParams
               def delete(target_id, params)
                 parsed, options =
-                  Anthropic::Beta::Organization::ClaudeTag::Bundles::TargetDeleteParams.dump_request(params)
+                  Anthropic::Beta::Organization::ClaudeTag::Bundles::TargetDeleteParams.dump_request(
+                    params,
+                    :target_id
+                  )
                 bundle_id =
                   parsed.delete(:bundle_id) do
                     raise ArgumentError.new("missing required path argument #{_1}")

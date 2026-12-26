@@ -19,7 +19,7 @@ module Anthropic
             | (^(top arg0) -> top))?,
             page: Class?,
             stream: Class?,
-            model: Anthropic::Internal::Type::Converter::input?,
+            model: Internal::Type::Converter::input?,
             qualifiers: ::Hash[Symbol, String]?,
             span_name: String?,
             span_attributes: ::Hash[String, top]?,
@@ -27,7 +27,7 @@ module Anthropic
             span_route: String?,
             span_query: ::Array[String]?,
             span_content_query: ::Array[String]?,
-            options: Anthropic::request_opts?
+            options: request_opts?
           }
         type request_input =
           {
@@ -39,7 +39,7 @@ module Anthropic
             timeout: Float,
             qualifiers: ::Hash[Symbol, String]?,
             user_header_keys: ::Array[String],
-            cast_to: Anthropic::Internal::Type::Converter::input?,
+            cast_to: Internal::Type::Converter::input?,
             stream: Class?,
             unwrap: (Symbol
             | Integer
@@ -48,7 +48,7 @@ module Anthropic
             span_query: ::Array[String]?,
             span_content_query: ::Array[String]?,
             options: ::Hash[Symbol, top],
-            middleware: ::Array[Anthropic::Middleware::entry],
+            middleware: ::Array[Middleware::entry],
             metadata: ::Hash[Symbol, top]
           }
 
@@ -57,7 +57,7 @@ module Anthropic
         PLATFORM_HEADERS: ::Hash[String, String]
 
         def self.validate!: (
-          Anthropic::Internal::Transport::BaseClient::request_components req
+          Internal::Transport::BaseClient::request_components req
         ) -> void
 
         def self.should_retry?: (
@@ -66,14 +66,14 @@ module Anthropic
         ) -> bool
 
         def self.follow_redirect: (
-          Anthropic::Internal::Transport::BaseClient::request_input request,
+          Internal::Transport::BaseClient::request_input request,
           status: Integer,
           response_headers: ::Hash[String, String],
           ?span: top?
-        ) -> Anthropic::Internal::Transport::BaseClient::request_input
+        ) -> Internal::Transport::BaseClient::request_input
 
         def self.reap_connection!: (
-          Integer | Anthropic::Errors::APIConnectionError status,
+          Integer | Errors::APIConnectionError status,
           stream: Enumerable[String]?
         ) -> void
 
@@ -92,19 +92,20 @@ module Anthropic
         attr_reader idempotency_header: String?
 
         # @api private
-        attr_reader requester: Anthropic::Internal::Transport::PooledNetRequester
+        attr_reader requester: Internal::Transport::PooledNetRequester
 
-        attr_reader middleware: ::Array[Anthropic::Middleware::entry]
+        attr_reader middleware: ::Array[Middleware::entry]
 
         def initialize: (
           base_url: String,
           ?proxy: (String | URI::Generic)?,
           ?timeout: Float,
+          ?stream_idle_timeout: Float?,
           ?max_retries: Integer,
           ?initial_retry_delay: Float,
           ?max_retry_delay: Float,
-          ?open_telemetry: Anthropic::Internal::Tracing::client_option?,
-          ?middleware: Anthropic::Middleware::entry_or_array?,
+          ?open_telemetry: Internal::Tracing::client_option?,
+          ?middleware: Middleware::entry_or_array?,
           ?headers: ::Hash[String, (String
           | Integer
           | ::Array[(String | Integer)?])?],
@@ -114,7 +115,7 @@ module Anthropic
 
         private def auth_headers: -> ::Hash[String, String]
 
-        private def provider_middleware: -> Anthropic::Middleware::entry?
+        private def provider_middleware: -> Middleware::entry?
 
         def retry_request?: (
           Integer status,
@@ -139,9 +140,9 @@ module Anthropic
         private def generate_idempotency_key: -> String
 
         private def build_request: (
-          Anthropic::Internal::Transport::BaseClient::request_components req,
-          Anthropic::request_options opts
-        ) -> Anthropic::Internal::Transport::BaseClient::request_input
+          Internal::Transport::BaseClient::request_components req,
+          request_options opts
+        ) -> Internal::Transport::BaseClient::request_input
 
         private def retry_delay: (
           ::Hash[String, String] headers,
@@ -149,7 +150,7 @@ module Anthropic
         ) -> Float
 
         def send_request: (
-          Anthropic::Internal::Transport::BaseClient::request_input request,
+          Internal::Transport::BaseClient::request_input request,
           redirect_count: Integer,
           retry_count: Integer,
           send_retry_header: bool,
@@ -170,7 +171,7 @@ module Anthropic
           | (^(top arg0) -> top))?,
           ?page: Class?,
           ?stream: Class?,
-          ?model: Anthropic::Internal::Type::Converter::input?,
+          ?model: Internal::Type::Converter::input?,
           ?qualifiers: ::Hash[Symbol, String]?,
           ?span_name: String?,
           ?span_attributes: ::Hash[String, top]?,
@@ -178,17 +179,33 @@ module Anthropic
           ?span_route: String?,
           ?span_query: ::Array[String]?,
           ?span_content_query: ::Array[String]?,
-          ?options: Anthropic::request_opts?
+          ?options: request_opts?
         ) -> top
 
         private def execute_request: (
-          Anthropic::Internal::Transport::BaseClient::request_components req,
+          Internal::Transport::BaseClient::request_components req,
           ?span: top?
         ) ?{
           (Integer status, ::Hash[String, String] headers) -> void
         } -> top
 
         def inspect: -> String
+      end
+
+      class RetryControl
+        def self.of: (APIRequest req) -> RetryControl?
+
+        def send_with_retries: (
+          APIRequest req,
+          Middleware::next_callable nxt
+        ) -> APIResponse
+
+        def stop_retries: -> void
+
+        def initialize: (
+          on_send: Middleware::callable,
+          on_stop: ^-> void
+        ) -> void
       end
     end
   end

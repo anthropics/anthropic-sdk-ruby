@@ -4,7 +4,8 @@ module Anthropic
   module Models
     module Beta
       module Bedrock
-        # The caller that made a request: a person or an IAM role.
+        # The caller that made a request: a person, an IAM role, an IAM user or an AWS
+        # account's root user. Treat a `type` you don't know as an unknown caller.
         module BetaManagedAgentsCallerIdentity
           extend Anthropic::Internal::Type::Union
 
@@ -12,7 +13,9 @@ module Anthropic
             T.type_alias do
               T.any(
                 Anthropic::Beta::Bedrock::BetaManagedAgentsPersonActor,
-                Anthropic::Beta::Bedrock::BetaManagedAgentsRoleActor
+                Anthropic::Beta::Bedrock::BetaManagedAgentsRoleActor,
+                Anthropic::Beta::Bedrock::BetaManagedAgentsIAMUserActor,
+                Anthropic::Beta::Bedrock::BetaManagedAgentsRootUserActor
               )
             end
 
@@ -36,6 +39,16 @@ module Anthropic
             ROLE_ACTOR =
               T.let(
                 :role_actor,
+                Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity::Type::TaggedSymbol
+              )
+            IAM_USER_ACTOR =
+              T.let(
+                :iam_user_actor,
+                Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity::Type::TaggedSymbol
+              )
+            ROOT_USER_ACTOR =
+              T.let(
+                :root_user_actor,
                 Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity::Type::TaggedSymbol
               )
 
@@ -69,7 +82,8 @@ module Anthropic
               issuer: String,
               subject: String,
               arn: String,
-              role_id: String
+              role_id: String,
+              iam_user_id: String
             ).returns(
               Anthropic::Beta::Bedrock::BetaManagedAgentsCallerIdentity::Variants
             )
@@ -83,7 +97,9 @@ module Anthropic
             # The IAM role's ARN.
             arn: nil,
             # The IAM role's unique ID.
-            role_id: nil
+            role_id: nil,
+            # The IAM user's unique ID.
+            iam_user_id: nil
           )
           end
         end

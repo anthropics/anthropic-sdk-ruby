@@ -83,6 +83,18 @@ module Anthropic
         sig { returns(T.nilable(String)) }
         attr_accessor :recommended_model
 
+        # Whether another model can take over the turn with a token. `null` when the
+        # request does not enable `resumption`. When it is set, `fallback_credit_token`
+        # and `fallback_has_prefill_claim` are `null`.
+        sig do
+          returns(
+            T.nilable(
+              Anthropic::Beta::BetaRefusalStopDetailsResumption::Variants
+            )
+          )
+        end
+        attr_accessor :resumption
+
         sig { returns(Symbol) }
         attr_accessor :type
 
@@ -97,6 +109,13 @@ module Anthropic
             fallback_credit_token: T.nilable(String),
             fallback_has_prefill_claim: T.nilable(T::Boolean),
             recommended_model: T.nilable(String),
+            resumption:
+              T.nilable(
+                T.any(
+                  Anthropic::Beta::BetaResumptionAvailableOnOtherModel::OrHash,
+                  Anthropic::Beta::BetaResumptionUnavailable::OrHash
+                )
+              ),
             type: Symbol
           ).returns(T.attached_class)
         end
@@ -154,6 +173,10 @@ module Anthropic
           # was overloaded); names the fallback model the caller can retry directly. Null
           # otherwise.
           recommended_model:,
+          # Whether another model can take over the turn with a token. `null` when the
+          # request does not enable `resumption`. When it is set, `fallback_credit_token`
+          # and `fallback_has_prefill_claim` are `null`.
+          resumption:,
           type: :refusal
         )
         end
@@ -169,6 +192,10 @@ module Anthropic
               fallback_credit_token: T.nilable(String),
               fallback_has_prefill_claim: T.nilable(T::Boolean),
               recommended_model: T.nilable(String),
+              resumption:
+                T.nilable(
+                  Anthropic::Beta::BetaRefusalStopDetailsResumption::Variants
+                ),
               type: Symbol
             }
           )
@@ -202,7 +229,7 @@ module Anthropic
               Anthropic::Beta::BetaRefusalStopDetails::Category::TaggedSymbol
             )
 
-          # The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+          # The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
           FRONTIER_LLM =
             T.let(
               :frontier_llm,
@@ -220,6 +247,13 @@ module Anthropic
           GENERAL_HARMS =
             T.let(
               :general_harms,
+              Anthropic::Beta::BetaRefusalStopDetails::Category::TaggedSymbol
+            )
+
+          # The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
+          CRYPTANALYSIS =
+            T.let(
+              :cryptanalysis,
               Anthropic::Beta::BetaRefusalStopDetails::Category::TaggedSymbol
             )
 

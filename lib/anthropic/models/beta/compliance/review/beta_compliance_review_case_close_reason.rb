@@ -14,7 +14,9 @@ module Anthropic
             #
             #   @return [Symbol, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewCaseCloseReason::Type]
             required :type,
-                     enum: -> { Anthropic::Beta::Compliance::Review::BetaComplianceReviewCaseCloseReason::Type }
+                     enum: -> {
+                       Anthropic::Beta::Compliance::Review::BetaComplianceReviewCaseCloseReason::Type
+                     }
 
             # @!method initialize(type:)
             #   Why a review case closed.
@@ -23,7 +25,7 @@ module Anthropic
             #   {Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewCaseCloseReason}
             #   for more details.
             #
-            #   @param type [Symbol, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewCaseCloseReason::Type] `responded` means that Anthropic recorded a response. `window_ended` means that
+            #   @param type [Symbol, Anthropic::Models::Beta::Compliance::Review::BetaComplianceReviewCaseCloseReason::Type] `responded` means that Anthropic recorded a response.
 
             # `responded` means that Anthropic recorded a response. `window_ended` means that
             # the time to respond ended with no response. `ended_by_anthropic` means that

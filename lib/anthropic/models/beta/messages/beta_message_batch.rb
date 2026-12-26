@@ -56,7 +56,8 @@ module Anthropic
           #   Processing status of the Message Batch.
           #
           #   @return [Symbol, Anthropic::Models::Beta::Messages::BetaMessageBatch::ProcessingStatus]
-          required :processing_status, enum: -> { Anthropic::Beta::Messages::BetaMessageBatch::ProcessingStatus }
+          required :processing_status,
+                   enum: -> { Anthropic::Beta::Messages::BetaMessageBatch::ProcessingStatus }
 
           # @!attribute request_counts
           #   Tallies requests within the Message Batch, categorized by their status.
@@ -92,21 +93,21 @@ module Anthropic
           #
           #   @param id [String] Unique object identifier.
           #
-          #   @param archived_at [Time, nil] RFC 3339 datetime string representing the time at which the Message Batch was ar
+          #   @param archived_at [Time, nil] RFC 3339 datetime string representing the time at which the Message Batch was…
           #
-          #   @param cancel_initiated_at [Time, nil] RFC 3339 datetime string representing the time at which cancellation was initiat
+          #   @param cancel_initiated_at [Time, nil] RFC 3339 datetime string representing the time at which cancellation was…
           #
-          #   @param created_at [Time] RFC 3339 datetime string representing the time at which the Message Batch was cr
+          #   @param created_at [Time] RFC 3339 datetime string representing the time at which the Message Batch was…
           #
-          #   @param ended_at [Time, nil] RFC 3339 datetime string representing the time at which processing for the Messa
+          #   @param ended_at [Time, nil] RFC 3339 datetime string representing the time at which processing for the…
           #
-          #   @param expires_at [Time] RFC 3339 datetime string representing the time at which the Message Batch will e
+          #   @param expires_at [Time] RFC 3339 datetime string representing the time at which the Message Batch will…
           #
           #   @param processing_status [Symbol, Anthropic::Models::Beta::Messages::BetaMessageBatch::ProcessingStatus] Processing status of the Message Batch.
           #
           #   @param request_counts [Anthropic::Models::Beta::Messages::BetaMessageBatchRequestCounts] Tallies requests within the Message Batch, categorized by their status.
           #
-          #   @param results_url [String, nil] URL to a `.jsonl` file containing the results of the Message Batch requests. Spe
+          #   @param results_url [String, nil] URL to a `.jsonl` file containing the results of the Message Batch requests.
           #
           #   @param type [Symbol, :message_batch] Object type.
 

@@ -18,7 +18,7 @@ module Anthropic
           #
           # @overload retrieve(betas: nil, request_options: {})
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional. Send `efs-2026-10-01` in this header to use this endpoint's beta featu
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Optional.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
@@ -26,7 +26,8 @@ module Anthropic
           #
           # @see Anthropic::Models::Beta::Organization::ComplianceSettingRetrieveParams
           def retrieve(params = {})
-            parsed, options = Anthropic::Beta::Organization::ComplianceSettingRetrieveParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::ComplianceSettingRetrieveParams.dump_request(params)
             @client.request(
               qualifiers: {beta: "true"},
               span_name: Anthropic::Internal::Tracing::SpanName::ORGANIZATION_COMPLIANCE_SETTINGS_RETRIEVE,
@@ -49,12 +50,11 @@ module Anthropic
           # enabled.
           #
           # A request that sets `state` to its current value succeeds and leaves the
-          # resource unchanged. A `disabled` request stays in effect until a later `enabled`
-          # request or the organization's next provisioning action that enables Access
-          # Transparency: enabling Access Transparency also enables the Compliance API,
-          # which serves its activity events, so such provisioning (including re-runs)
-          # re-enables the Compliance API even after a `disabled` request. Automated
-          # provisioning never disables compliance settings.
+          # resource unchanged. Automated provisioning never disables compliance settings.
+          #
+          # A `disabled` request that would turn the Compliance API off can be refused with
+          # a 400 error (`error_code` `compliance_api_in_use`) if the organization has a
+          # feature that requires it. The error message says which feature.
           #
           # Some parameter documentations has been truncated, see
           # {Anthropic::Models::Beta::Organization::ComplianceSettingUpdateParams} for more
@@ -62,19 +62,21 @@ module Anthropic
           #
           # @overload update(state:, betas: nil, request_options: {})
           #
-          # @param state [Anthropic::Models::Beta::Organization::BetaComplianceSettingsStateEnabledParam, Anthropic::Models::Beta::Organization::BetaComplianceSettingsStateDisabledParam] Body param: Desired state. Accepts the string shorthand "enabled" or "disabled"
+          # @param state [Anthropic::Models::Beta::Organization::BetaComplianceSettingsStateEnabledParam, Anthropic::Models::Beta::Organization::BetaComplianceSettingsStateDisabledParam] Body param: Desired state.
           #
-          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional. Send `efs-2026-10-01` in this header to use this endpoin
+          # @param betas [Array<Symbol, String, Anthropic::Models::AnthropicBeta>] Header param: Optional.
           #
           # @param request_options [Anthropic::RequestOptions, Hash{Symbol=>Object}, nil]
           #
+          # @raise [Anthropic::Models::Organization::ComplianceAPIInUseError]
           # @raise [Anthropic::Models::SandboxEgressRestrictedError]
           #
           # @return [Anthropic::Models::Beta::Organization::BetaComplianceSettings]
           #
           # @see Anthropic::Models::Beta::Organization::ComplianceSettingUpdateParams
           def update(params)
-            parsed, options = Anthropic::Beta::Organization::ComplianceSettingUpdateParams.dump_request(params)
+            parsed, options =
+              Anthropic::Beta::Organization::ComplianceSettingUpdateParams.dump_request(params)
             header_params = {betas: "anthropic-beta"}
             @client.request(
               qualifiers: {beta: "true"},

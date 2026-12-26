@@ -12,10 +12,14 @@ module Anthropic
               discriminator :type
 
               variant :organization,
-                      -> { Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeManagedSettingsOrganizationModeParam }
+                      -> {
+                        Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeManagedSettingsOrganizationModeParam
+                      }
 
               variant :rbac_groups,
-                      -> { Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeManagedSettingsRBACGroupsModeParam }
+                      -> {
+                        Anthropic::Beta::Organization::ClaudeCode::ManagedSettings::BetaClaudeCodeManagedSettingsRBACGroupsModeParam
+                      }
 
               module Type
                 extend Anthropic::Internal::Type::Enum

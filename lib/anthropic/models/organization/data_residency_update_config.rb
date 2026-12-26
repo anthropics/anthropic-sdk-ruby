@@ -26,9 +26,9 @@ module Anthropic
         #   Some parameter documentations has been truncated, see
         #   {Anthropic::Models::Organization::DataResidencyUpdateConfig} for more details.
         #
-        #   @param allowed_inference_geos [Symbol, :unrestricted, Array<Symbol, Anthropic::Models::Organization::AllowedInferenceGeo>, nil] Permitted inference geo values. Use 'unrestricted' to allow all geos, or a list
+        #   @param allowed_inference_geos [Symbol, :unrestricted, Array<Symbol, Anthropic::Models::Organization::AllowedInferenceGeo>, nil] Permitted inference geo values.
         #
-        #   @param default_inference_geo [Symbol, Anthropic::Models::Organization::DataResidencyUpdateConfig::DefaultInferenceGeo, nil] Default inference geo applied when requests omit the parameter. Must be a member
+        #   @param default_inference_geo [Symbol, Anthropic::Models::Organization::DataResidencyUpdateConfig::DefaultInferenceGeo, nil] Default inference geo applied when requests omit the parameter.
 
         # Permitted inference geo values. Use 'unrestricted' to allow all geos, or a list
         # of specific geos.
@@ -39,7 +39,9 @@ module Anthropic
 
           variant const: :unrestricted
 
-          variant -> { Anthropic::Models::Organization::DataResidencyUpdateConfig::AllowedInferenceGeos::AllowedInferenceGeoArray }
+          variant -> {
+            Anthropic::Models::Organization::DataResidencyUpdateConfig::AllowedInferenceGeos::AllowedInferenceGeoArray
+          }
 
           # @!method self.variants
           #   @return [Array(Symbol, :unrestricted, Array<Symbol, Anthropic::Models::Organization::AllowedInferenceGeo>)]

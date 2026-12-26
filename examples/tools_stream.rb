@@ -26,7 +26,7 @@ end
 
 stream = anthropic.messages.stream(
   max_tokens: 1024,
-  model: "claude-sonnet-5-5",
+  model: "claude-sonnet-5-6",
   tools: [GetWeatherInput, GetTime],
   messages: [
     {

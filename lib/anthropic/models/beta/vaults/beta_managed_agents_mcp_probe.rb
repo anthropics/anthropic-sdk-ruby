@@ -12,9 +12,7 @@ module Anthropic
           #
           #   @return [Anthropic::Models::Beta::Vaults::BetaManagedAgentsRefreshHTTPResponse, nil]
           required :http_response,
-                   -> {
-                     Anthropic::Beta::Vaults::BetaManagedAgentsRefreshHTTPResponse
-                   },
+                   -> { Anthropic::Beta::Vaults::BetaManagedAgentsRefreshHTTPResponse },
                    nil?: true
 
           # @!attribute method_
@@ -29,7 +27,7 @@ module Anthropic
           #   Some parameter documentations has been truncated, see
           #   {Anthropic::Models::Beta::Vaults::BetaManagedAgentsMCPProbe} for more details.
           #
-          #   @param http_response [Anthropic::Models::Beta::Vaults::BetaManagedAgentsRefreshHTTPResponse, nil] The HTTP error response from the MCP server, or `null` if the MCP server didn't
+          #   @param http_response [Anthropic::Models::Beta::Vaults::BetaManagedAgentsRefreshHTTPResponse, nil] The HTTP error response from the MCP server, or `null` if the MCP server didn't…
           #
           #   @param method_ [String] The MCP method that failed (for example `initialize` or `tools/list`).
         end
