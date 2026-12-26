@@ -245,6 +245,23 @@ class Anthropic::Credentials::CredentialsFileTest < Minitest::Test
     assert_requested(:post, "https://api.anthropic.com/v1/oauth/token", times: 1)
   end
 
+  def test_malformed_credentials_file_error_omits_token
+    write_config("test", {"authentication" => {"type" => "user_oauth"}})
+    path = File.join(@tmpdir, "credentials", "test.json")
+
+    ['{"access_token": sk-ant-oat01-secret}', "sk-ant-oat01-secret"].each do |content|
+      File.write(path, content, perm: 0o600)
+
+      error = assert_raises(Anthropic::Errors::ConfigurationError) do
+        Anthropic::Credentials::CredentialsFile.new("test").call
+      end
+
+      assert_includes(error.message, "Credentials file at #{path} is not valid JSON")
+      refute_includes(error.full_message, "sk-ant-oat01-secret")
+      assert_nil(error.cause)
+    end
+  end
+
   def test_rejects_path_traversal_in_profile_name
     error = assert_raises(Anthropic::Errors::ConfigurationError) do
       Anthropic::Credentials::CredentialsFile.new("foo/../credentials/production")
