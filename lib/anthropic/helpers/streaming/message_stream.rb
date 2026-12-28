@@ -80,7 +80,6 @@ module Anthropic
         # @api public
         #
         # Returns all text content blocks concatenated into a single string.
-        # NOTE: Currently the API will only respond with a single content block.
         #
         # @return [String]
         def accumulated_text
