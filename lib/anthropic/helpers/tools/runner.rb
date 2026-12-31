@@ -336,7 +336,7 @@ module Anthropic
             resumption, container = params.values_at(:resumption, :container)
             brk, response = blk.call(params)
             # A stream that ended before `message_start` has no message.
-            return if @thread && response.nil?
+            return if response.nil?
 
             retrying = !current_messages.equal?(messages) && current_messages == sent_messages
             if !retrying && Resumption.sends_token?(params) && params[:resumption].equal?(resumption)
@@ -602,7 +602,7 @@ module Anthropic
         #
         # @param compaction [Anthropic::Models::Beta::BetaCompactionConfig, Hash{Symbol=>Object}]
         #
-        # @return [Boolean] whether the caller asked for a single message
+        # @return [Boolean] whether the runner should stop after this request
         private def compact(compaction, &blk)
           check_can_compact!(params)
           request = {**without_compaction_incompatible_params(params), compaction:}
@@ -614,6 +614,7 @@ module Anthropic
           end
 
           brk, response = blk.call(request)
+          return true if response.nil?
 
           if response.content.any? { block_type(_1) == :compaction && !read_field(_1, :content).to_s.empty? }
             keep_removals_from_history

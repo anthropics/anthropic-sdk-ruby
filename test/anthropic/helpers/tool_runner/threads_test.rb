@@ -1145,12 +1145,34 @@ class Anthropic::Test::Helpers::ToolRunner::ThreadsTest < Minitest::Test
   end
 
   def test_a_stream_that_ends_before_the_reply_starts_ends_the_run
-    serve(sse(*tool_events("msg_1")), sse({type: "ping"}))
-    runner = new_runner
+    [{}, {thread: false}].each do |options|
+      start_over
+      serve(sse(*tool_events("msg_1")), sse({type: "ping"}), sse(*text_events("msg_2")))
+      runner = new_runner(**options)
 
-    replies = runner.run_until_finished
+      replies = runner.run_until_finished
 
-    assert_equal([["msg_1"], 2, false], [replies.map(&:id), @requests.length, runner.finished?])
+      assert_equal([["msg_1"], 2, false], [replies.map(&:id), @requests.length, runner.finished?])
+      assert_equal(["msg_2"], runner.run_until_finished.map(&:id))
+      assert_equal([[1, 2]], @adder.calls)
+    end
+  end
+
+  def test_closing_a_compaction_stream_before_the_reply_starts_preserves_the_history
+    [{}, {thread: false}].each do |options|
+      start_over
+      serve(sse(*text_events("msg_closed")), sse(*text_events("msg_1")))
+      runner = new_runner(**options)
+      runner.compact_before_next_turn
+
+      runner.each_streaming(&:close)
+
+      assert_equal(1, @requests.length)
+      refute(runner.finished?)
+      assert_equal(["msg_1"], runner.run_until_finished.map(&:id))
+      assert_equal([user_wire("add")], bodies.last[:messages])
+      refute_operator(bodies.last, :key?, :compaction)
+    end
   end
 
   # The options of a runner on each client whose platform has no message threads.
