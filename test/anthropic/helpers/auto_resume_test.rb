@@ -81,6 +81,44 @@ class Anthropic::Test::Helpers::AutoResumeTest < Minitest::Test
     assert_equal(2, @events.count { _1.type == :message_delta })
   end
 
+  def test_a_resumed_stream_forwards_metadata_from_its_hidden_start
+    @streams = true
+    dropped = {type: "thinking_dropped", path: "messages.1.content.0", reason: "model_binding_mismatch"}
+    events = done.events(2)
+    events.first[:message][:input_transformations] = [dropped]
+    serve_turn(timeout("T1", THINKING), sse(*events))
+    message = call
+
+    assert_equal([dropped], dump(message.input_transformations.to_a))
+    assert_equal([dropped], dump(@events[-2].input_transformations.to_a))
+  end
+
+  def test_a_resumed_whole_message_keeps_its_context_metadata
+    @streams = true
+    edit = {type: "clear_tool_uses_20250919", cleared_input_tokens: 150, cleared_tool_uses: 2}
+    whole = done.message(2).merge(context_management: {applied_edits: [edit]})
+    serve_turn(timeout("T1"), sse({type: "message_start", message: whole}, {type: "message_stop"}))
+    message = call
+
+    assert_equal([edit], dump(message.context_management&.applied_edits.to_a))
+    assert_equal([edit], dump(@events[-2].context_management&.applied_edits.to_a))
+  end
+
+  def test_a_resumed_stream_keeps_replacement_metadata_on_the_last_delta
+    @streams = true
+    events = done.events(2)
+    events.first[:message][:input_transformations] = [
+      {type: "thinking_dropped", path: "messages.1.content.0", reason: "model_binding_mismatch"}
+    ]
+    events[-2][:input_transformations] = []
+    progress = {type: "message_delta", delta: {stop_reason: nil}, usage: {output_tokens: 2}}
+    serve_turn(timeout("T1", THINKING), sse(*events.insert(-3, progress)))
+    message = call
+
+    assert_equal([nil, []], @events.select { _1.type == :message_delta }.map(&:input_transformations))
+    assert_equal([], message.input_transformations)
+  end
+
   def test_a_resumed_response_can_arrive_whole_in_message_start
     @streams = true
     tool_use = {type: "tool_use", id: "a", name: "read", input: {path: "one"}}

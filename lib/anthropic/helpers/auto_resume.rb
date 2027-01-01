@@ -369,7 +369,9 @@ module Anthropic
 
         *earlier, message_delta, message_stop = @tail
         container, usage = @turn.message.values_at(:container, :usage)
-        message_delta = {**message_delta, delta: {**message_delta[:delta], container:}, usage:}
+        # The resumed message_start was hidden. Its snapshot also includes any replacements from later deltas.
+        metadata = @turn.message.slice(:input_transformations, :context_management).compact
+        message_delta = {**message_delta, **metadata, delta: {**message_delta[:delta], container:}, usage:}
         [@held, *earlier, message_delta, message_stop].compact
       end
 
