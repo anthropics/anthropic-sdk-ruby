@@ -880,7 +880,7 @@ module Anthropic
             @turn = turn
             @ended = false
             @snapshot = nil
-            @finished_blocks = 0
+            @finished_blocks = Set.new.compare_by_identity
             super(raw_stream:, tools: request.tools, models: request.models)
           end
 
@@ -898,8 +898,8 @@ module Anthropic
           def build_events(event:, message_snapshot:)
             @snapshot = message_snapshot
             case event.type
-            in :content_block_stop
-              @finished_blocks = message_snapshot.content.length
+            in :content_block_stop unless event.incomplete
+              @finished_blocks.add(message_snapshot.content[event.index])
             in :message_stop unless @ended
               @ended = true
               message_snapshot.id = @turn.message[:id] if @turn&.resumed?
@@ -925,15 +925,14 @@ module Anthropic
             end
           end
 
-          # The part of the reply worth keeping: the content blocks that finished, and the block
-          # after them if it is a text block with text. Any other unfinished block is dropped,
-          # because its input or signature is incomplete.
+          # Parallel blocks can finish in any order. Keep them in message order, along with
+          # unfinished text. Other unfinished blocks may lack complete inputs or signatures.
           #
           # @return [Anthropic::Models::Beta::BetaMessage, nil]
           def partial_reply
-            content = @snapshot.content.to_a.first(@finished_blocks)
-            open = @snapshot.content.to_a[@finished_blocks]
-            content << open if open&.type == :text && !open.text.empty?
+            content = @snapshot.content.to_a.select do |block|
+              @finished_blocks.include?(block) || (block.type == :text && !block.text.empty?)
+            end
             return nil if content.empty?
 
             Anthropic::Internal::Type::Converter.coerce(

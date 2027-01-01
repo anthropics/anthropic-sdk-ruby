@@ -1487,6 +1487,54 @@ class Anthropic::Test::Helpers::Threads::BetaMessageThreadTest < Minitest::Test
     end
   end
 
+  def test_partial_reply_replays_only_the_finished_parallel_tool_call
+    tool = {type: "tool_use", name: "lookup", input: {}}
+    [0, 1].each do |finished|
+      start_over
+      serve(
+        sse(
+          message_start("msg_1"),
+          block_start(0, {**tool, id: "toolu_0"}),
+          block_start(1, {**tool, id: "toolu_1"}),
+          json_delta(1 - finished, '{"query":'),
+          json_delta(finished, '{"query":"q"}'),
+          block_stop(finished)
+        ),
+        reply("msg_2")
+      )
+      thread = new_thread(tools: TOOLS)
+      thread.stream(user("a")).until_done
+      id = "toolu_#{finished}"
+      result = {type: "tool_result", tool_use_id: id, content: "found"}
+      thread.send_message({role: :user, content: [result]})
+
+      call = {**tool, id: id, input: {query: "q"}}
+      assert_equal({type: "create"}, bodies[1][:thread])
+      assert_equal(
+        [user_wire("a"), {role: "assistant", content: [call]}, {role: "user", content: [result]}],
+        bodies[1][:messages]
+      )
+    end
+  end
+
+  def test_partial_reply_drops_a_parallel_tool_shifted_by_an_incomplete_stop
+    serve(
+      sse(
+        message_start("msg_1"),
+        block_start(0, {type: "thinking", thinking: "", signature: ""}),
+        block_start(1, {type: "tool_use", id: "toolu_1", name: "lookup", input: {}}),
+        json_delta(1, "{"),
+        {**block_stop(0), incomplete: true}
+      ),
+      reply("msg_2")
+    )
+    thread = new_thread(tools: TOOLS)
+    thread.stream(user("a")).until_done
+    thread.send_message(user("b"))
+
+    assert_equal([user_wire("a"), user_wire("b")], bodies[1][:messages])
+  end
+
   def test_partial_reply_does_not_count_an_incomplete_block_as_finished
     serve(
       sse(
